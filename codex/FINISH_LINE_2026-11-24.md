@@ -112,8 +112,39 @@ previously OOM-killed systemd. Acer's runner carries a 4 GiB floor guard.
 
 ### Real mathematics still open — not sweep work
 
+> **UPDATED 2026-11-28. Item 1 below was closed four days after this doc was
+> written, and the original bullet is kept verbatim so the record of what was
+> thought open is not erased.** When a scoping doc and the tree disagree, the
+> tree wins — check each item against the tree before working it.
+>
+> * **`localAt` injectivity — CLOSED 2026-11-25**, in
+>   `PF/KMS/LocalAtInjective_2026_11_25.lean`. The proof is simplicity of
+>   `M₃(ℂ)`, not slot extraction: a *unital* algebra hom out of a simple ring
+>   has kernel `⊥` (`IsSimpleRing.matrix` + `DivisionRing.isSimpleRing` +
+>   `IsSimpleRing.one_mem_of_ne_zero_mem`). Nothing about the tensor product is
+>   used, so it holds for an arbitrary index set. That discharged the
+>   non-commuting-pair hypothesis and gave
+>   `modular_flow_separates_regions_at_site`.
+> * **And the hypothesis that file left is CLOSED 2026-11-28**
+>   (`2d06559f`, `42a8ec16`), in
+>   `PF/KMS/ModularFlowSeparationUnconditional_2026_11_28.lean`. Its scope note
+>   had said "Invertibility is still a hypothesis … That is the one hypothesis
+>   left, down from two." It is now zero:
+>   `modular_flow_separates_regions_at_site_unconditional` has **no hypothesis
+>   binders**. The route avoids any Kronecker-determinant formula — the
+>   statement is `IsUnit`, not a value, so `witnessWeight = diag(1,2,1)` being
+>   a unit travels through `localAt` (a unital `AlgHom`) and
+>   `netAlgEquivLevel` (an `AlgEquiv`) by `IsUnit.map`. The same commit proves
+>   `IsUnit (netAlgEquivLevel k w).det ↔ IsUnit w`, so that hypothesis was
+>   never a matrix-level artefact, and generalises the separation from one-site
+>   regions to **every nonempty region**
+>   (`every_nonempty_region_is_separated`). **Not Haag duality** — the converse
+>   inclusion `𝒜(S)' = 𝒜(S^c)` is open and is disclaimed in the module.
+>
+> So the list below is now **four** items, all Clay-scale or upstream-blocked.
+
 * `localAt` injectivity — would make today's `modular_flow_separates_regions`
-  unconditional. **Also a clean mathlib PR candidate.**
+  unconditional. **Also a clean mathlib PR candidate.** *(CLOSED — see above.)*
 * YM's 5 Bochner–Minlos items — a genuine formalization project.
 * BSD analytic rank — mathlib has **no** elliptic-curve L-function. Upstream.
 * Hodge Voisin R2 — appJ's own scope calls it Fields-medal-grade.
