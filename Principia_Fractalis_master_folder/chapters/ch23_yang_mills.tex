@@ -319,13 +319,81 @@ For Yang-Mills, $\mathcal{S}$ is the space of test gauge fields, $\mathcal{S}'$ 
 
 \subsection{Construction of the Measure}
 
-\begin{theorem}[Existence of Yang-Mills Measure]\label{thm:ym-measure-exists}
-For the fractal Yang-Mills action $S_{FYM}$, the functional:
+\begin{theorem}[Existence of the Yang--Mills measure --- \textbf{conditional}]\label{thm:ym-measure-exists}
+For the fractal Yang--Mills action $S_{FYM}$, consider the functional
 \begin{equation}
-C(f) = \frac{1}{Z} \int \mathcal{D}A \, e^{-S_{FYM}[A] + i\int A \cdot f}
+C(f) = \frac{1}{Z} \int \mathcal{D}A \, e^{-S_{FYM}[A] + i\int A \cdot f}.
 \end{equation}
-satisfies the conditions of Minlos theorem. Hence, a unique probability measure $\mu_{YM}$ exists on the space of gauge field configurations.
+\textbf{Suppose} that
+\begin{enumerate}
+\item the gauge-field test space $\mathcal{S}_A$ is nuclear;
+\item $C$ is normalised ($C(0)=1$), positive definite, and continuous at $0$; and
+\item the cylindrical measure determined by $C$ on the finite-dimensional
+  projections is $\sigma$-additive on the cylindrical $\sigma$-algebra.
+\end{enumerate}
+\textbf{Then} by Theorem~\ref{thm:minlos} there is a unique probability measure
+$\mu_{YM}$ on $\mathcal{S}_A'$ whose characteristic functional is $C$.
+
+\textbf{None of (i)--(iii) is established, here or in the Lean corpus}, and
+(iii) is the Minlos condition itself --- the step nuclearity is supposed to
+supply. The previous unconditional reading of this statement (``satisfies the
+conditions of Minlos theorem. Hence, a unique probability measure $\mu_{YM}$
+exists'') is \textbf{withdrawn as unsupported}, corrected 2026-11-28. The
+implication above is what is actually available, and as an implication it is
+simply Minlos applied.
 \end{theorem}
+
+\paragraph{What is formalised, and what is not (2026-11-28).}
+This is the one place in the chapter where the manuscript asserted a
+Clay-adjacent existence result whose formal support had been deliberately
+removed, so the Lean position is recorded here rather than left to be inferred.
+
+\emph{Retired by deletion.} The axiom \texttt{bochner\_minlos\_existence} and its
+three consumers --- \texttt{gaussian\_measure\_exists},
+\texttt{qft\_measure\_foundation} and
+\texttt{yang\_mills\_measure\_exists\_proven} --- were deleted on 2026-05-14,
+together with \texttt{bochner\_minlos\_uniqueness} (2026-05-10) and
+\texttt{minlos\_sigma\_additivity} (2026-05-11). The record is in
+\texttt{PF/BochnerMinlos.lean}, whose own words are that ``the framework no
+longer makes claims about Yang--Mills/QFT measure existence in Lean''. That was
+the right call and it is why the theorem above is conditional.
+
+\emph{Proved, and substantial.} The \emph{Bochner} half of the route is real
+analysis over \textsc{Mathlib}, in \texttt{PF/CylindricalMeasures.lean}: for a
+normalised positive-definite $C$ on an abelian group, $C(0)\ge 0$ is real
+(\texttt{pos\_def\_zero\_nonneg}, \texttt{pos\_def\_zero\_imaginary}), $C$ is
+Hermitian (\texttt{pos\_def\_hermitian}), $|C|\le 1$
+(\texttt{pos\_def\_normalized\_bounded}), and the modulus inequality
+\begin{equation}
+\lVert C(s) - C(t)\rVert^2 \;\le\; 2\bigl(1 - \operatorname{Re} C(s-t)\bigr)
+\end{equation}
+holds (\texttt{pos\_def\_modulus\_inequality}), from which continuity at $0$
+upgrades to continuity everywhere
+(\texttt{pos\_def\_continuous\_of\_continuous\_at\_zero}). In the converse
+direction, the characteristic function of \emph{any} probability measure on an
+inner-product space is positive definite
+(\texttt{charFun\_positive\_definite}). Finite-dimensional \emph{uniqueness} is
+available outright (\texttt{finite\_dim\_bochner\_uniqueness}, via
+\textsc{Mathlib}'s \texttt{Measure.ext\_of\_charFun}). Gaussian witnesses exist
+at $\mathbb{R}^n$ and at $\mathbb{R}^4$
+(\texttt{PF/YM\_BochnerMinlosFinNWitness.lean},
+\texttt{PF/YM\_BochnerMinlosR4Witness.lean}). All seven modules sit inside
+\texttt{PF.lean}'s import closure and carry zero \texttt{sorry} and zero
+\texttt{native\_decide}.
+
+\emph{Not proved --- and this is exactly hypothesis (iii).} The
+functional-to-measure direction is scaffolding and is marked as such in the
+source: \texttt{CharacteristicFunctional.toCylindricalMeasure} has body
+\texttt{Measure.dirac 0} with the comment ``Placeholder: actual construction via
+finite-dim Bochner'', and \texttt{CylindricalMeasure.isSigmaAdditive} is a
+\emph{definition} of the Minlos condition rather than a theorem that it holds.
+The measurable structure on $\mathcal{S}'(\mathbb{R}^d)$ is modelled as the
+discrete $\sigma$-algebra, not the cylindrical one. Upstream, \textsc{Mathlib}
+at the pinned toolchain has no nuclear-space typeclass, no classical Bochner
+existence theorem, and no L\'evy continuity theorem, so (i) and (iii) cannot be
+discharged here at all. The removal condition is explicit: those three upstream
+results, after which the consumers can be reinstated as theorems of formalised
+analysis rather than as axiom-dependent placeholders.
 
 \begin{remark}[Status of Analytical Construction]
 The complete rigorous proof requires:
@@ -801,6 +869,27 @@ not register it as ledgered. The content below is a restatement, not a change.
   $SU(3)$ Yang--Mills with a mass gap. Untouched by anything above. The
   remaining lift is the thermodynamic limit $L\to\infty$ and
   Osterwalder--Schrader reconstruction.
+\item \textbf{WITHDRAWN AS UNSUPPORTED, and restated as a conditional
+  (2026-11-28)} --- Theorem~\ref{thm:ym-measure-exists}'s former unconditional
+  conclusion, ``a unique probability measure $\mu_{YM}$ exists''. Its formal
+  support was \emph{deleted} on 2026-05-14 --- the axiom
+  \texttt{bochner\_minlos\_existence} and its consumer
+  \texttt{yang\_mills\_measure\_exists\_proven} among them --- and
+  \texttt{PF/BochnerMinlos.lean} states that the framework makes no Lean claim
+  of Yang--Mills measure existence. The theorem now carries its three
+  hypotheses explicitly and none is discharged. This is the only place the
+  chapter asserted a Clay-adjacent existence result in a \texttt{theorem}
+  environment without support, and it is corrected rather than annotated.
+\item \textbf{KERNEL-VERIFIED, and previously uncredited in this book} --- the
+  \emph{Bochner} half of the Minlos route, in
+  \texttt{PF/CylindricalMeasures.lean}: Hermitian symmetry, $|C|\le 1$, the
+  modulus inequality, continuity from continuity at zero, positive
+  definiteness of the characteristic function of any probability measure, and
+  finite-dimensional uniqueness. Seven modules, in closure, zero
+  \texttt{sorry}. The complementary fact is stated with it: the
+  functional-to-measure map is a \texttt{Measure.dirac 0} placeholder and
+  $\sigma$-additivity is a definition, not a theorem. See the scope note at
+  Theorem~\ref{thm:ym-measure-exists}.
 \item \textbf{VACUOUS AS STATED, now gravestoned in the kernel
   (2026-11-27)} --- the Lean Props named for this axis.
   \texttt{YangMillsExistenceAndMassGap} and
@@ -819,7 +908,7 @@ not register it as ledgered. The content below is a restatement, not a change.
 
 \end{itemize}
 
-\textbf{Future Work}: The complete analytical construction using Minlos theorem, verification of the remaining Osterwalder--Schrader axioms, and proof of continuum limit convergence remain open problems requiring advanced measure theory and functional analysis.  The $L^2$ reflection positivity landed 2026-11-13 closes one named sub-step of that programme.
+\textbf{Future Work}: The complete analytical construction using Minlos theorem, verification of the remaining Osterwalder--Schrader axioms, and proof of continuum limit convergence remain open problems requiring advanced measure theory and functional analysis.  The $L^2$ reflection positivity landed 2026-11-13 closes one named sub-step of that programme.  Within the Minlos route specifically, the ordered residue is now explicit (see the scope note at Theorem~\ref{thm:ym-measure-exists}): the Bochner half is formalised, and what is owed is a nuclear-space typeclass, the classical Bochner existence theorem and L\'evy continuity upstream, after which $\sigma$-additivity --- hypothesis (iii) --- becomes provable rather than assumed.
 
 \section*{Exercises}
 
