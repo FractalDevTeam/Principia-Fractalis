@@ -195,6 +195,80 @@ interchangeable and are not being merged. None of this revives $0.95$ for the
 matrix form, since a monotone reparametrisation of a threshold is a different
 number.
 
+\paragraph{But the link to the action-admissible form is obstructed
+(added 2026-11-28).}
+The paragraph above closes the \emph{lower} link of a chain this chapter needs,
+and so raises the upper one. Of the five forms only \emph{one} can appear in a
+covariant local action: $\mathrm{Tr}(F_\nabla \wedge F_\nabla)$ \emph{is} the
+Pontryagin density, so coupling a scalar to it is the standard axion coupling
+--- local, gauge-invariant, already a top form --- whereas the entanglement form
+of Proposition~\ref{prop:quantum-consciousness} is a nonlinear functional of the
+\emph{state} and is not a local form on the base at all. The $\text{ch}_2$ that
+\emph{sources} $\Lambda_{\text{eff}}$ in the boxed formula must therefore be the
+Chern--Weil form, while the $\text{ch}_2$ the gate
+$\Theta(\text{ch}_2 - 0.95)$ reads is the entanglement form. Identifying the two
+is what the mechanism tacitly requires, and the natural way of doing so is now
+\textbf{proved impossible}, in
+\texttt{PF/Ch2ChernWeilEntanglementJoin\_2026\_11\_28.lean}.
+
+\emph{First, the two live on disjoint classes.} The Chern--Weil degree-4
+invariant $\mathrm{pf}$ is pinned on \emph{skew} matrices
+($\theta^{\top} = -\theta$), while the identification of the previous paragraph
+needs a \emph{symmetric} argument of unit trace. A matrix that is both is its
+own negative, hence zero (\texttt{skew\_and\_symm\_imp\_zero}), and that matrix
+has trace $0$, not $1$ (\texttt{no\_density\_shape\_is\_skew}); its Frobenius
+norm vanishes as well, so $\text{ch}_2^{\mathrm{mat}}$ is $0/0$ there and the
+identification's own positivity hypothesis fails too
+(\texttt{frobSq\_eq\_zero\_on\_the\_overlap}). There is no argument on which
+both halves of the chain can be evaluated.
+
+\emph{Second, and this is the sharp statement, the matrix form is constant on
+the Chern--Weil class.} For every skew $W$ with $\|W\|_F \neq 0$,
+\begin{equation}
+\frac{\mathrm{Tr}(W^2) - (\mathrm{Tr}\,W)^2}{2\|W\|_F^2} = -\tfrac{1}{2}
+\quad \text{identically,}
+\end{equation}
+because a skew matrix is traceless and satisfies
+$\mathrm{Tr}(W^2) = -\|W\|_F^2$ --- the exact mirror of the symmetric identity
+used in the previous paragraph
+(\texttt{trace\_mul\_self\_eq\_neg\_frobSq\_of\_skew},
+\texttt{ch2Matrix\_eq\_neg\_half\_of\_skew}). That is the general fact behind the
+lone witness $\text{ch}_2^{\mathrm{mat}}(\text{pure rotation}) = -1/2$ already
+cited in Remark~\ref{rem:ch2-matrix-range-2026-10-03}. Meanwhile $\mathrm{pf}$
+attains \emph{every} real value on that same class
+(\texttt{pf\_surjective}), and a surjection cannot factor through a constant:
+there is \textbf{no} function $g$ with
+$\mathrm{pf}\,\theta = g\big(\text{ch}_2^{\mathrm{mat}}(\theta)\big)$
+(\texttt{pf\_is\_not\_a\_function\_of\_ch2Matrix}). The witnesses are the
+$\theta = e_{12} \pm e_{34}$ of
+Remark~\ref{rem:ch2-matrix-range-2026-10-03}: same determinant, same
+$\text{ch}_2^{\mathrm{mat}}$, opposite $\mathrm{pf}$. So even where the matrix
+form \emph{is} defined on Chern--Weil data it carries no information about the
+Chern--Weil invariant. The converse direction holds only for an empty reason,
+the constant function (\texttt{ch2Matrix\_is\_trivially\_a\_function\_of\_pf});
+one direction is impossible and the other is vacuous, and neither is a link.
+
+\emph{What this does and does not establish.} It does \textbf{not} prove that no
+bridge between the two forms exists. Both formulas are formally defined on all
+$4 \times 4$ matrices; what is proved concerns the classes on which each one
+\emph{means} what the mechanism needs it to mean. A bridge by a \emph{map} ---
+some $\rho$ carrying a skew curvature $\theta$ to a density-shaped
+$\rho(\theta)$ --- is not excluded, and this book does not claim that it is.
+What is established is where such a map would have to carry its weight: it
+cannot be an inclusion, a restriction or the identity, the classes being
+disjoint; and it cannot read the Chern--Weil invariant off the matrix form's
+value. All of the content would have to sit in the map itself. The free
+function $\text{ch}_2(\mathcal{C}(x))$ in the boxed formula is therefore not a
+normalisation choice but \textbf{the open object of the mechanism}, and it is
+named here rather than carried implicitly. The two disjointness results are
+proved for an arbitrary finite index type, so the obstruction is not an
+artefact of four dimensions.
+
+\textbf{PROVEN (kernel-verified).} All eleven named results sit on the axiom bar
+$[\mathtt{propext}, \mathtt{Classical.choice}, \mathtt{Quot.sound}]$ with zero
+project axioms. Two negative controls were run and both fail to elaborate:
+making the two witnesses equal, and claiming $+1/2$ in place of $-1/2$.
+
 \paragraph{What this naming costs, stated rather than hidden.}
 The tower does not select $0.95$. Every threshold in $(8/9,\,26/27]$ has the
 same first-crossing level, an interval of width $2/27$ witnessed at $9/10$,

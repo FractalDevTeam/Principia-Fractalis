@@ -710,7 +710,22 @@ matrix formula is a rotation-versus-strain balance, whose real content is
 already proved --- for a traceless velocity-gradient tensor it is
 $\le 0$ exactly when $\|S\|_F \le \|\Omega\|_F$, which is Chapter~22's emergence
 condition --- and \texttt{matrix\_form\_excluded} proves it could never have
-carried $0.95$. Chapter~4's form is void until the missing Haar measure on
+carried $0.95$. On pure rotation that balance is not merely
+negative but \emph{pinned}: for every skew $W$ with $\|W\|_F \neq 0$ the matrix
+formula equals $-\tfrac{1}{2}$ identically, since a skew matrix is traceless and
+satisfies $\mathrm{Tr}(W^2) = -\|W\|_F^2$
+(\texttt{ch2Matrix\_eq\_neg\_half\_of\_skew}, 2026-11-28, generalising the lone
+$2 \times 2$ witness \texttt{ch2Matrix\_pureRotation} above to every finite
+index type). That has a consequence for part~(A) which is recorded in
+Chapter~\ref{ch:field-equations}: because the matrix formula is \emph{constant}
+on exactly the skew class where the Chern--Weil invariant $\mathrm{pf}$ of the
+sign discussion above is \emph{surjective}, no function of the matrix formula
+can recover $\mathrm{pf}$ (\texttt{pf\_is\_not\_a\_function\_of\_ch2Matrix}), and
+no matrix is both skew and density-shaped
+(\texttt{skew\_and\_symm\_imp\_zero}). The form that carries the \emph{name} and
+the form that carries the \emph{threshold} therefore cannot be identified by
+evaluating them on a common argument --- which does not show that no bridge
+exists, only that it would have to be a map, carrying all of its own content. Chapter~4's form is void until the missing Haar measure on
 $\mathrm{Aut}(\mathcal{T}_\infty)$ is settled, that group not being locally
 compact. Chapter~31's band ratio is unbounded
 (\texttt{band\_ratio\_excluded}), so for it $0.95$ is a waypoint and not a
