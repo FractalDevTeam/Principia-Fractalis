@@ -63,6 +63,21 @@ witness.
   own: at every site the flow genuinely *moves* an observable of that site's
   region. This is the half that is not a fixed-point statement, isolated so it
   can be cited without the quantifier tail.
+* `modular_flow_separates_every_region_containing_a_site` --- the same
+  separation for an **arbitrary** region `S`, not just a one-site one, with no
+  extra hypothesis. `LocalAtInjective_2026_11_25`'s scope note disclaimed any
+  statement "about `regionAlgebra` for `|S| > 1`"; that restriction was not
+  needed, because r354's `localAt_mem_regionAlgebra` is already stated for an
+  arbitrary region and needs only `i ∈ S`, and a region disjoint from `S` is in
+  particular disjoint from `{i}`.
+* `every_nonempty_region_is_separated` --- the quantifier-correct headline: for
+  **every nonempty region** there *exists* a weight whose modular flow moves
+  some observable of that region's algebra while fixing every observable of
+  every region index-disjoint from it. This is the Haag--Kastler-shaped
+  statement: the modular flow of a region is non-trivial on the region and
+  trivial on everything index-disjoint from it. Nonemptiness is genuinely
+  needed --- the empty region's algebra is the scalars, which every inner
+  automorphism fixes, so there is nothing to move.
 
 ## Scope --- carried forward unchanged, and not widened
 
@@ -77,9 +92,14 @@ The parent files' scope notes apply verbatim and nothing here relaxes them:
   above.
 * At `k = 0` there is no site, so `Fin k` is empty and the statement is
   vacuously true there. It has content at every `k >= 1`, and the content is an
-  inequality, not a marker.
-* This says nothing about the image of `localAt` being a proper subalgebra, nor
-  about `regionAlgebra` for regions of more than one site.
+  inequality, not a marker. Likewise the empty region is excluded by hypothesis
+  in `every_nonempty_region_is_separated` rather than silently included.
+* This says nothing about the image of `localAt` being a proper subalgebra.
+* **Not Haag duality.** The region's algebra is shown to be *moved* by a flow
+  that *fixes* the disjoint complement; nothing here says the fixed-point
+  algebra of that flow **equals** the complement's algebra, nor that
+  `𝒜(S)' = 𝒜(S^c)`. The separation is one-directional, and the converse
+  inclusion is open.
 
 **Negative control.** Replacing `witnessWeight` by a singular weight must break
 the discharge: `IsUnit (det E01) = IsUnit 0` is false in `C`, and `E01` is
@@ -218,6 +238,67 @@ theorem modular_flow_moves_an_observable (k : ℕ) (i : Fin k) :
       (localAt (Fin k) i witnessElem) ≠ localAt (Fin k) i witnessElem :=
   (modular_flow_separates_regions_at_site_unconditional k i).1.2
 
+/-! ## §4b — And it extends from one-site regions to EVERY region
+
+`LocalAtInjective_2026_11_25`'s scope note says it claims nothing "about
+`regionAlgebra` for `|S| > 1`". That restriction turns out not to be needed, and
+no new mathematics is required to lift it: r354's `localAt_mem_regionAlgebra`
+is already stated for an arbitrary region `S`, needing only `i ∈ S`, so the
+moved observable lies in `𝒜(S)` for every region containing the site. The
+fixed-point clause transfers because a region disjoint from `S` is in particular
+disjoint from `{i}` whenever `i ∈ S`.
+
+This is the Haag--Kastler-shaped statement: **the modular flow of a region is
+non-trivial on that region and trivial on everything index-disjoint from it.**
+Still no spacetime --- see the header. -/
+
+/-- **★★★ The separation for EVERY region containing a site, unconditionally.**
+
+    For any region `S` and any site `i ∈ S`, the flow of `witnessWeight` at `i`:
+
+    * **moves** an observable of `𝒜(S)`, and
+    * **fixes every** observable of **every** region index-disjoint from `S`.
+
+    Generalises `modular_flow_separates_regions_at_site_unconditional` from
+    `S = {i}` to arbitrary `S`, with no extra hypothesis. -/
+theorem modular_flow_separates_every_region_containing_a_site
+    (k : ℕ) (i : Fin k) (S : Set (Fin k)) (hi : i ∈ S) :
+    (localAt (Fin k) i witnessElem ∈ regionAlgebra (Fin k) S ∧
+       netModularAut k (netAlgEquivLevel k (localAt (Fin k) i witnessWeight))
+         (localAt (Fin k) i witnessElem) ≠ localAt (Fin k) i witnessElem) ∧
+    ∀ T : Set (Fin k), (∀ p ∈ S, ∀ q ∈ T, p ≠ q) →
+      ∀ v : Net k, v ∈ regionAlgebra (Fin k) T →
+        netModularAut k (netAlgEquivLevel k (localAt (Fin k) i witnessWeight)) v = v := by
+  refine ⟨⟨localAt_mem_regionAlgebra (Fin k) hi _,
+           modular_flow_moves_an_observable k i⟩, ?_⟩
+  intro T hST v hv
+  refine (modular_flow_separates_regions_at_site_unconditional k i).2 T ?_ v hv
+  intro p hp q hq
+  have hpi : p = i := Set.mem_singleton_iff.mp hp
+  rw [hpi]
+  exact hST i hi q hq
+
+/-- **★★★ Every nonempty region is separated from its disjoint complement.**
+
+    The quantifier-correct form: for every nonempty region `S` there **exists** a
+    weight whose modular flow moves some observable of `𝒜(S)` while fixing every
+    observable of every region index-disjoint from `S`.
+
+    No hypothesis binders beyond `k` and the nonemptiness of `S`, which is
+    genuinely needed: the empty region's algebra is the scalars, on which every
+    inner automorphism acts trivially, so there is nothing to move. -/
+theorem every_nonempty_region_is_separated (k : ℕ) (S : Set (Fin k))
+    (hS : S.Nonempty) :
+    ∃ X : Level k,
+      (∃ a : Net k, a ∈ regionAlgebra (Fin k) S ∧ netModularAut k X a ≠ a) ∧
+      ∀ T : Set (Fin k), (∀ p ∈ S, ∀ q ∈ T, p ≠ q) →
+        ∀ v : Net k, v ∈ regionAlgebra (Fin k) T → netModularAut k X v = v := by
+  obtain ⟨i, hi⟩ := hS
+  obtain ⟨⟨hmem, hmove⟩, hfix⟩ :=
+    modular_flow_separates_every_region_containing_a_site k i S hi
+  exact ⟨netAlgEquivLevel k (localAt (Fin k) i witnessWeight),
+         ⟨localAt (Fin k) i witnessElem, hmem, hmove⟩, hfix⟩
+
 /-! ## §5 — One citable bundle -/
 
 /-- **`modular_flow_separation_unconditional_bundle`** — the four facts.
@@ -256,6 +337,8 @@ binders are `(k : ℕ)` and `(i : Fin k)`. -/
 #check @PF.KMS.isUnit_det_localAt_witnessWeight
 #check @PF.KMS.modular_flow_separates_regions_at_site_unconditional
 #check @PF.KMS.modular_flow_moves_an_observable
+#check @PF.KMS.modular_flow_separates_every_region_containing_a_site
+#check @PF.KMS.every_nonempty_region_is_separated
 #check @PF.KMS.modular_flow_separation_unconditional_bundle
 
 #print axioms PF.KMS.isUnit_det_of_isUnit_net
@@ -269,4 +352,6 @@ binders are `(k : ℕ)` and `(i : Fin k)`. -/
 #print axioms PF.KMS.isUnit_det_localAt_witnessWeight
 #print axioms PF.KMS.modular_flow_separates_regions_at_site_unconditional
 #print axioms PF.KMS.modular_flow_moves_an_observable
+#print axioms PF.KMS.modular_flow_separates_every_region_containing_a_site
+#print axioms PF.KMS.every_nonempty_region_is_separated
 #print axioms PF.KMS.modular_flow_separation_unconditional_bundle
