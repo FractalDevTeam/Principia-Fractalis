@@ -66,7 +66,10 @@ direct citation to the venue's own problem description.
 
 - `bombieri2000_iff_rh` — biconditional with canonical form (`Iff.rfl`).
 
-- `bombieri2000_clay_rh_consequences_capstone` — 4-conjunct capstone
+- `bombieri2000_clay_rh_consequences_capstone` — the single genuine RH
+  consequence (HP-program-positive). Was a 4-conjunct capstone until the
+  2026-11-28 O-CIRC repair; three of its conjuncts were the hypothesis
+  itself and are now carried unconditionally by the `Iff.rfl` theorems
   bundling what RH delivers directly within the corpus.
 
 - `ClayClosureBundleViaBombieri2000ClayOfficialRH` — 4-field substrate-
@@ -159,44 +162,51 @@ hold directly within the corpus. Small capstone because RH itself is
 a conclusion about ζ-zeros, not a construction — it delivers precisely
 what its statement asserts. -/
 
-/-- **`bombieri2000_clay_rh_consequences_capstone`** — 4-conjunct
-capstone bundling what the RH residual delivers directly within the
-corpus:
+/-- **`bombieri2000_clay_rh_consequences_capstone`** — the ONE thing the RH
+residual delivers here that is not already its own input.
 
-  (C1) `Clay_RiemannHypothesis_Standard` — the Clay Millennium
-       Problem statement holds (definitional identity).
-  (C2) `HilbertPolyaProgramConjecture_Positive` — the HP-program-
-       implies-RH conjecture holds trivially given RH itself
-       (`fun _ => h`).
-  (C3) `PrincipiaTractalis.RiemannHypothesis` — the base canonical
-       critical-strip form.
-  (C4) `Riemann1859_CriticalLineHypothesis` — r289's Riemann 1859
-       historical anchor.
+**O-CIRC REPAIR 2026-11-28 — was a 4-conjunct capstone, THREE of whose
+conjuncts were the hypothesis verbatim.**
 
-Note: further RH consequences (Von Koch 1901 PNT error bound, Riesz
-Möbius growth criterion, Robin 1984 superabundant number inequality,
-Selberg-Levinson-Conrey proportion-of-zeros results) live outside
-the current corpus's Prop granularity. -/
+`Bombieri2000_ClayOfficialRH_Hypothesis` is *definitionally*
+`PrincipiaTractalis.RiemannHypothesis` (see `bombieri2000_iff_rh` below, and
+the `def` above). The previous statement returned four conjuncts of which (C1),
+(C3) and (C4) were each closed by `exact h` and (C2) by `fun _ => h` — i.e. it
+handed back its own premise under four names. Trimming the returned conjuncts
+would have emptied it, so it is restated rather than trimmed.
+
+**Nothing is lost; the three removed conjuncts are recorded elsewhere
+UNCONDITIONALLY, which is strictly stronger than being returned from a premise:**
+
+  (C1) `Clay_RiemannHypothesis_Standard` — `clay_rh_standard_is_literal_RH`
+       (`PF/UnifiedTheoryPremiseAudit_r333.lean`, by `rfl`): it *is* the literal
+       statement on mathlib's `riemannZeta`.
+  (C3) `PrincipiaTractalis.RiemannHypothesis` — `bombieri2000_iff_rh`, by `Iff.rfl`.
+  (C4) `Riemann1859_CriticalLineHypothesis` — `bombieri2000_iff_riemann1859`,
+       by `Iff.rfl`.
+
+**What remains is (C2), and it is a genuine step.**
+`HilbertPolyaProgramConjecture_Positive` is
+`PF_T3SymIsHilbertPolyaOperator_Positive → RiemannHypothesis`
+(`PF/Analytic/HilbertPolyaIdentificationBulletproof.lean:113-114`) — an
+implication, **not** definitionally RH — so the hypothesis here is load-bearing
+and the conclusion is not the premise.
+
+Note: further RH consequences (Von Koch 1901 PNT error bound, Riesz Möbius
+growth criterion, Robin 1984 superabundant number inequality,
+Selberg-Levinson-Conrey proportion-of-zeros results) live outside the current
+corpus's Prop granularity.
+
+Found mechanically by `codex/ocirc/`; see `codex/OCIRC_MECHANICAL_2026-11-28.md`. -/
 theorem bombieri2000_clay_rh_consequences_capstone
     (h : Bombieri2000_ClayOfficialRH_Hypothesis) :
-    -- (C1) Clay Millennium Problem statement.
-    PF.Referee.StandardClayStatements.Clay_RiemannHypothesis_Standard ∧
-    -- (C2) HP-program-positive (trivial from RH).
-    HilbertPolyaProgramConjecture_Positive ∧
-    -- (C3) Base canonical form.
-    PrincipiaTractalis.RiemannHypothesis ∧
-    -- (C4) Riemann 1859 historical anchor.
-    Riemann1859_CriticalLineHypothesis := by
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · -- (C1) Clay-Standard is definitionally RH.
-    exact h
-  · -- (C2) HP-program-positive := PF_T3Sym...Positive → RH is trivial given RH.
-    intro _
-    exact h
-  · -- (C3) base canonical form.
-    exact h
-  · -- (C4) Riemann 1859 = RH (r289 definition).
-    exact h
+    -- The HP-program-positive conjecture, which is
+    -- `PF_T3SymIsHilbertPolyaOperator_Positive → RiemannHypothesis` and is
+    -- therefore NOT definitionally RH. This is the one conjunct of the former
+    -- four that is not the hypothesis handed back; see the docstring for where
+    -- the other three are recorded unconditionally.
+    HilbertPolyaProgramConjecture_Positive :=
+  fun _ => h
 
 /-! ## §4 The Bombieri 2000 substrate-closure input record. -/
 

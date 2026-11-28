@@ -2,9 +2,6 @@ OCircFamily.lean:108:13: warning: `Lean.ConstantInfo.isTheorem` has been depreca
 FIRES PrincipiaTractalis.UnifiedClayClosureViaFullyAtomicResiduals.polylog_gives_conj_golden_modulation
    conjuncts 2 · vacuous premises 0 · CONTAINING premises:
    [Eq, LT.lt]
-FIRES PrincipiaTractalis.UnifiedClayClosureViaBombieri2000ClayOfficialRH.bombieri2000_clay_rh_consequences_capstone
-   conjuncts 4 · vacuous premises 0 · CONTAINING premises:
-   [PrincipiaTractalis.UnifiedClayClosureViaBombieri2000ClayOfficialRH.Bombieri2000_ClayOfficialRH_Hypothesis]
 FIRES PrincipiaTractalis.UnifiedClayClosureViaFullyAtomicResiduals.polylog_gives_heur_branch_selection
    conjuncts 2 · vacuous premises 0 · CONTAINING premises:
    [Eq, LT.lt]
@@ -15,7 +12,7 @@ FIRES PrincipiaTractalis.UnifiedClayClosureViaCohen2025Ch21CanonicalPair.cohen20
    conjuncts 12 · vacuous premises 0 · CONTAINING premises:
    [PrincipiaTractalis.UnifiedClayClosureViaRouteBAndPPinning.AlphaOfClassP_CanonicalPinning,
  PrincipiaTractalis.UnifiedClayClosureViaRouteBAndFullPinning.AlphaOfClassNP_CanonicalPinning]
-═══ «UnifiedClayClosure»: examined 76 theorems, FIRED on 5, skipped 90 field accessors
+═══ «UnifiedClayClosure»: examined 76 theorems, FIRED on 4, skipped 90 field accessors
 FIRES PrincipiaTractalis.PrincipiaFractalisMillenniumSupremeCapstoneUniversal.principia_fractalis_millennium_supreme_capstone_universal_at_HEAD
    conjuncts 22 · vacuous premises 0 · CONTAINING premises:
    [PrincipiaTractalis.UnifiedClayClosureViaRouteBSpecificXiAndRiemann1859AndFullPinning.Riemann1859_CriticalLineHypothesis,
