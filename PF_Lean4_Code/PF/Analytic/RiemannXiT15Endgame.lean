@@ -3,10 +3,41 @@
 
 **The T = 15 endgame: top-edge union -> boundary zero-free -> count identity.**
 
-STAGED, NOT YET BUILT.  This module consumes `RiemannXiTopUnion.H_TOP_discharged`,
-which exists only once EVERY box in the partition of [1/2, 1] has a kernel-green
-capstone.  Building it before then will fail at the import, by design -- it must
-never appear to succeed on a partial union.
+**BUILT AND VERIFIED.**  The "STAGED, NOT YET BUILT" notice this header carried
+until 2026-11-28 was true when it was written (2026-09-05) and is false now; it
+has been corrected rather than left standing, because a load-bearing file that
+understates its own status is as much a defect as one that overstates it.
+
+Measured 2026-11-28 against committed source, nothing dirty in the working tree:
+
+| check | result |
+|---|---|
+| elaborates from committed source | RC=0, zero errors, zero warnings |
+| `#check @xi_T15_zero_count_identity_unconditional` | **no binders at all** |
+| `#print axioms` (all three theorems) | `[propext, Classical.choice, Quot.sound]` |
+| `sorryAx` / `ofReduceBool` | **absent** |
+| `sorry` / `native_decide` in the 43-file chain, comments stripped | 0 / 0 |
+| git parity across the 43 chain files | 43 tracked, 0 dirty, 0 untracked |
+
+This module consumes `RiemannXiTopUnion.H_TOP_discharged`, which exists only once
+EVERY box in the partition of [1/2, 1] has a kernel-green capstone.  Building it
+before then will fail at the import, by design -- it must never appear to succeed
+on a partial union.  That guard is unchanged and still correct.
+
+**WHAT THIS IS, AND WHAT IT IS NOT.**  It is the exact zero-count identity for
+the classical entire Riemann xi on the single rectangle `[0,1] x [0,15]`,
+unconditionally.  It is **NOT** the Riemann Hypothesis, and it is not evidence
+for it: a zero *count* on one bounded rectangle says nothing about the location
+of zeros outside it, and nothing about infinitely many zeros.  See
+`codex/RELEASE_GATE_r331b.md` item F8, whose own words are that "any release text
+implying more is the failure mode this project has already been audited for."
+
+**AUTHORISATION, unchanged by this edit.**  The release gate's **G4** (Pablo
+reviews the endgame chain live -- the referee step) and **G5** (explicit
+go-ahead to push) are NOT satisfied by this correction and are not claimed to be.
+This module is also NOT yet imported from `PF.lean`, so it sits outside the
+`PFClosure` CI gate; bringing it inside is part of the referee step, not a
+side effect of fixing a stale sentence.
 
 ## What this module needs, exactly
 
