@@ -1,3 +1,9 @@
+# O-CIRC BASELINE 2026-11-28 — known premise-contains-conclusion instances.
+# Any name NOT on this list that the sweep reports is a NEW regression.
+# Sweep 1 patterns: UnifiedClayClosure, MillenniumSupremeCapstone, MillenniumPosition
+# Sweep 2 patterns: Unassailable, framework_finishes, SuperCapstone, ClayResidualFrontier, Bulletproof
+#
+# TIER A (26) — a CLAY PROBLEM (RH) is the returned conjunct. Severe.
 PrincipiaTractalis.PrincipiaFractalisMillenniumSupremeCapstoneUniversal.principia_fractalis_millennium_supreme_capstone_universal_at_HEAD
 PrincipiaTractalis.UnifiedClayClosureDualCitationAggregate.unified_clay_closure_via_aggregate_route_dirichlet1858_r299
 PrincipiaTractalis.UnifiedClayClosureDualCitationAggregate.unified_clay_closure_via_aggregate_route_ibm_quantum_r299
@@ -24,3 +30,16 @@ PrincipiaTractalis.UnifiedClayClosureViaRouteBRefinedDirichlet1858AndFullPinning
 PrincipiaTractalis.UnifiedClayClosureViaRouteBSpecificXiAndFullPinning.unified_clay_closure_via_route_b_specific_xi_and_full_pinning_r288
 PrincipiaTractalis.UnifiedClayClosureViaRouteBSpecificXiAndRiemann1859AndFullPinning.unified_clay_closure_via_route_b_specific_xi_and_riemann1859_and_full_pinning_r289
 PrincipiaTractalis.UnifiedClayClosureViaTitchmarsh1951DirichletBoundary.unified_clay_closure_via_titchmarsh1951_dirichlet_boundary_r295
+#
+# TIER B (3) — an OPEN CONJECTURE (FourPublishedHPProgramAnchors_Disjunction)
+#   is assumed and re-listed as a delivered conjunct. Premise is correct
+#   practice per COMPLETION_THEOREM_DRAFT 6.4; only the conclusion listing is wrong.
+PF.Referee.UnassailableClayClosure_2026_06_18.framework_unassailable_clay_closure_2026_06_18
+PF.Referee.UnassailableClayClosure_2026_06_18.unassailable_all_four_atomic_facts_at_substrate_tier
+PF.Referee.UnassailableClayClosure_With_BSD_NamedAnchors_2026_06_19.framework_bulletproofed_all_four_plus_BSD_substrate_inhabitance
+#
+# CLEAN under the same instrument, recorded so a future sweep can detect drift:
+#   PrincipiaTractalis.SubstrateRigidity.T_infinity_rigidity   (the central theorem)
+#   MillenniumPosition r302/r303                               (0 of 4)
+#   framework_finishes_all_six_clay_axes_bulletproof + 6 axes  (0 of 10)
+#   SuperCapstone (0 of 2) - ClayResidualFrontier (0 of 8) - Bulletproof (0 of 11)

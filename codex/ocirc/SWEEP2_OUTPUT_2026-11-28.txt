@@ -1,0 +1,15 @@
+OCircUnassailable.lean:101:13: warning: `Lean.ConstantInfo.isTheorem` has been deprecated: May be inaccurate for theorems imported under the module system, use `Lean.getOriginalConstKind?` instead
+FIRES PF.Referee.UnassailableClayClosure_2026_06_18.framework_unassailable_clay_closure_2026_06_18
+   conjuncts 17 · vacuous premises 0 · CONTAINING premises:
+   [PrincipiaTractalis.HilbertPolyaProgram_Substrate_Anchors.FourPublishedHPProgramAnchors_Disjunction]
+FIRES PF.Referee.UnassailableClayClosure_2026_06_18.unassailable_all_four_atomic_facts_at_substrate_tier
+   conjuncts 16 · vacuous premises 0 · CONTAINING premises:
+   [PrincipiaTractalis.HilbertPolyaProgram_Substrate_Anchors.FourPublishedHPProgramAnchors_Disjunction]
+FIRES PF.Referee.UnassailableClayClosure_With_BSD_NamedAnchors_2026_06_19.framework_bulletproofed_all_four_plus_BSD_substrate_inhabitance
+   conjuncts 33 · vacuous premises 0 · CONTAINING premises:
+   [PrincipiaTractalis.HilbertPolyaProgram_Substrate_Anchors.FourPublishedHPProgramAnchors_Disjunction]
+═══ «Unassailable»: examined 5 theorems, FIRED on 3, skipped 0 field accessors
+═══ «framework_finishes»: examined 10 theorems, FIRED on 0, skipped 0 field accessors
+═══ «SuperCapstone»: examined 2 theorems, FIRED on 0, skipped 0 field accessors
+═══ «ClayResidualFrontier»: examined 8 theorems, FIRED on 0, skipped 0 field accessors
+═══ «Bulletproof»: examined 11 theorems, FIRED on 0, skipped 3 field accessors
