@@ -1,36 +1,29 @@
-# O-CIRC BASELINE — updated 2026-11-28 AFTER the Tier A repair.
+# O-CIRC BASELINE — updated 2026-11-28 after Tier A AND Tier B.
 # Any name NOT on this list that the sweep reports is a NEW regression.
 #
-# TIER A (RH) — COMPLETE. 21 instances repaired across 22 modules;
-#   the sweep went from 26 firing to 5. See codex/OCIRC_MECHANICAL_2026-11-28.md
-#   and RESWEEP_AFTER_TIERA_2026-11-28.txt. Nothing RH-shaped fires now.
+# TIER A (RH) — COMPLETE. 21 instances, 22 modules. Sweep 26 -> 5.
+# TIER B (FourPublishedHPProgramAnchors_Disjunction) — COMPLETE. 3 instances.
+#   Sweep 3 -> 0, and all three theorems became UNCONDITIONAL (#check @
+#   shows no binders), because once the returned conjunct went the
+#   hypothesis was consumed by nothing. A strengthening, not a trim.
 #
-# STILL FIRING (5) — none is RH; two separate doctrine questions:
+# STILL FIRING (5). None is RH and none is the HP disjunction. Two
+# separate doctrine questions, both deliberate and documented:
 #
-#  (a) hardy1914 == conclusion E2, the X3 case (Hardy nonemptiness, not RH):
+#  (a) hardy1914 == conclusion E2 — the Hardy NONEMPTINESS, not RH (X3):
 PrincipiaTractalis.PrincipiaFractalisMillenniumSupremeCapstoneUniversal.principia_fractalis_millennium_supreme_capstone_universal_at_HEAD
 #
-#  (b) the alpha-pair split -- conjuncts 1-2 are the hypothesis's two halves:
+#  (b) the alpha-pair split — conjuncts 1-2 are the hypothesis's halves:
 PrincipiaTractalis.UnifiedClayClosureViaCohen2025Ch21CanonicalPair.cohen2025_ch21_canonical_pair_consequences_capstone
 #
 #  (c) polylog_iff_atomic_pair is Iff.rfl, so PolylogEigenvalueConjecture IS
 #      PolylogAtomic_HeurBranchSelection /\ PolylogAtomic_ConjGoldenModulation.
-#      Note PolylogEigenvalueConjecture is the open conjecture the P-vs-NP
-#      discharge is conditional on (COMPLETION_THEOREM_DRAFT 6.4, X9):
+#      That Prop is the open conjecture the P-vs-NP discharge rides on (X9):
 PrincipiaTractalis.UnifiedClayClosureViaFullyAtomicResiduals.polylog_gives_conj_golden_modulation
 PrincipiaTractalis.UnifiedClayClosureViaFullyAtomicResiduals.polylog_gives_heur_branch_selection
 PrincipiaTractalis.UnifiedClayClosureViaFullyAtomicResiduals.polylog_via_atomic_pair
 #
-# TIER B (3) — an OPEN CONJECTURE assumed and re-listed as delivered.
-#   FourPublishedHPProgramAnchors_Disjunction. Premise is correct practice
-#   per COMPLETION_THEOREM_DRAFT 6.4; only the conclusion listing is wrong.
-#   NOT yet repaired:
-PF.Referee.UnassailableClayClosure_2026_06_18.framework_unassailable_clay_closure_2026_06_18
-PF.Referee.UnassailableClayClosure_2026_06_18.unassailable_all_four_atomic_facts_at_substrate_tier
-PF.Referee.UnassailableClayClosure_With_BSD_NamedAnchors_2026_06_19.framework_bulletproofed_all_four_plus_BSD_substrate_inhabitance
-#
 # CLEAN under the same instrument, recorded so drift is detectable:
-#   PrincipiaTractalis.SubstrateRigidity.T_infinity_rigidity   (the central theorem)
-#   MillenniumPosition r302/r303                               (0 of 4)
-#   framework_finishes_all_six_clay_axes_bulletproof + 6 axes   (0 of 10)
-#   SuperCapstone (0 of 2) - ClayResidualFrontier (0 of 8) - Bulletproof (0 of 11)
+#   PrincipiaTractalis.SubstrateRigidity.T_infinity_rigidity  (the central theorem)
+#   Unassailable (0 of 5) - framework_finishes (0 of 10) - SuperCapstone (0 of 2)
+#   ClayResidualFrontier (0 of 8) - Bulletproof (0 of 11) - MillenniumPosition (0 of 4)

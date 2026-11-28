@@ -112,18 +112,25 @@ theorem framework_bulletproofed_clay_closure_2026_06_19
     asserted by `trivial`. Fact (c) now carries its real content and is taken
     as an explicit hypothesis below. Facts (b) and (d) are NOT yet repaired:
     (d) is still `True ∧ True ∧ True` and (b) is `True ∧ True ∧
-    (0 < riemannFirstZeroOrdinate_substrate)`. Clauses (a) and (e) are real. -/
-theorem framework_bulletproofed_all_four_plus_BSD_substrate_inhabitance
-    (h_hp_program :
-      PrincipiaTractalis.HilbertPolyaProgram_Substrate_Anchors.FourPublishedHPProgramAnchors_Disjunction) :
-    -- Four atomic facts at substrate-anchor tier
+    (0 < riemannFirstZeroOrdinate_substrate)`. Clauses (a) and (e) are real. 
+**O-CIRC REPAIR 2026-11-28 — now UNCONDITIONAL.**
+
+The four-fact clause listed `FourPublishedHPProgramAnchors_Disjunction`, which
+was this theorem's own hypothesis arriving back through
+`unassailable_all_four_atomic_facts_at_substrate_tier`. Removing it left the
+hypothesis dead, so it is gone and the theorem has **no binders**. The BSD
+17-curve clause is untouched and was always axiom-free.
+-/
+theorem framework_bulletproofed_all_four_plus_BSD_substrate_inhabitance :
+    -- Substrate-anchor-tier atomic facts. The four-anchor disjunction was
+    -- removed as a delivered conjunct — it was this theorem's own hypothesis
+    -- handed back (O-CIRC repair 2026-11-28), which left the hypothesis dead.
     (PrincipiaTractalis.HilbertPolyaPositiveReductionToCountability.PositiveOnLineZetaZeroOrdinatesCountable ∧
      PrincipiaTractalis.Hardy1914_NonemptyZetaOnLineZeros_Anchor.Hardy1914_Odlyzko_TypedAnchorBundle ∧
-     PrincipiaTractalis.HilbertPolyaProgram_Substrate_Anchors.FourPublishedHPProgramAnchors_Disjunction ∧
      PF.Empirical.EmpiricalAlphaIdent_Substrate_Anchors.EmpiricalAlphaIdentificationHypothesis_Substrate) ∧
     -- BSD 17-curve V4 readings axiom-free
     AllSeventeenV4ReadingsKnown :=
-  ⟨unassailable_all_four_atomic_facts_at_substrate_tier h_hp_program,
+  ⟨unassailable_all_four_atomic_facts_at_substrate_tier,
    allSeventeenV4ReadingsKnown_axiom_free⟩
 
 /-! ## §3 — Scope statement (no-axiom typed Prop) -/

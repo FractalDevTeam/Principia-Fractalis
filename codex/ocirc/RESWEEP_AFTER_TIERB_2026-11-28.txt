@@ -1,0 +1,6 @@
+OCircUnassailable.lean:101:13: warning: `Lean.ConstantInfo.isTheorem` has been deprecated: May be inaccurate for theorems imported under the module system, use `Lean.getOriginalConstKind?` instead
+═══ «Unassailable»: examined 5 theorems, FIRED on 0, skipped 0 field accessors
+═══ «framework_finishes»: examined 10 theorems, FIRED on 0, skipped 0 field accessors
+═══ «SuperCapstone»: examined 2 theorems, FIRED on 0, skipped 0 field accessors
+═══ «ClayResidualFrontier»: examined 8 theorems, FIRED on 0, skipped 0 field accessors
+═══ «Bulletproof»: examined 11 theorems, FIRED on 0, skipped 3 field accessors

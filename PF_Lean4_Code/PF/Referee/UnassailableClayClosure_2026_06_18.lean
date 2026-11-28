@@ -126,20 +126,52 @@ explicit hypotheses and deriving the six Clay Standards from them. -/
 
     This is the framework's COMPLETE substrate-anchor inhabitance
     accounting for the four atomic facts that the bulletproof V3
-    closure rests on. -/
-theorem unassailable_all_four_atomic_facts_at_substrate_tier
-    (h_hp_program : FourPublishedHPProgramAnchors_Disjunction) :
+    closure rests on. 
+**O-CIRC REPAIR 2026-11-28 — now UNCONDITIONAL; it used to return its own premise.**
+
+Conjunct (c) `FourPublishedHPProgramAnchors_Disjunction` was the hypothesis
+`h_hp_program` handed straight back (`exact h_hp_program` in the anonymous
+constructor), so the theorem carried no information on it. With (c) removed the
+hypothesis was consumed by nothing — the r337 shape — and has been removed too.
+
+**The theorem is therefore strictly STRONGER than before: no binders at all**
+(PF_REFRESHER §6). The remaining three conjuncts were always discharged by
+standalone theorems, so nothing was ever conditional on the disjunction.
+
+The four-anchor disjunction remains a genuine OPEN conjecture and is still
+carried as an explicit hypothesis wherever it is actually used; see
+`FourPublishedHPProgramAnchors_Disjunction` at
+`PF/Analytic/HilbertPolyaProgram_Substrate_Anchors.lean:281`, whose own docstring
+records that these anchors were `Prop := True` until the 2026-11-04 repair gave
+them real content.
+
+The name is unchanged (`feedback_no_downgrades`) although it now delivers three.
+Found mechanically by `codex/ocirc/`.
+
+**O-CIRC REPAIR 2026-11-28 — now UNCONDITIONAL.**
+
+Clause 1 listed `FourPublishedHPProgramAnchors_Disjunction`, which was this
+theorem's own hypothesis handed back through
+`unassailable_all_four_atomic_facts_at_substrate_tier`. With that conjunct gone
+the hypothesis is dead and has been removed, so the theorem has **no binders**
+(PF_REFRESHER §6).
+
+Clause 2 is untouched and is the honest part: it is universally quantified over
+the three Wave 56 capsules, none of which is RH — `HilbertPolyaProgramConjecture_Positive`
+is an *implication* — so it is a real conditional, and the auditor does not fire
+on it.
+-/
+theorem unassailable_all_four_atomic_facts_at_substrate_tier :
     -- (a) — UNCONDITIONAL
     PositiveOnLineZetaZeroOrdinatesCountable ∧
     -- (b) — Wave 59 substrate-anchor bundle inhabited
     Hardy1914_Odlyzko_TypedAnchorBundle ∧
-    -- (c) — Wave 59 four-anchor disjunction inhabited
-    FourPublishedHPProgramAnchors_Disjunction ∧
     -- (d) — Wave 59 three-anchor substrate-version inhabited
+    --       (former conjunct (c), the four-anchor disjunction, was this
+    --        theorem's own hypothesis returned — O-CIRC repair 2026-11-28)
     EmpiricalAlphaIdentificationHypothesis_Substrate :=
   ⟨positive_on_line_zeta_zero_ordinates_countable_discharged,
    hardy1914_odlyzko_typed_anchor_bundle_holds,
-   h_hp_program,
    empirical_alpha_ident_substrate_holds⟩
 
 /-! ## §2 — Conditional six-Clay-Standard discharge from named content
@@ -225,12 +257,12 @@ theorem framework_unassailable_clay_closure_under_typed_capsules
     frontier. The substrate force is locked in; each remaining residual
     is incremental research formalization at the same tier as Bridge 5.
 -/
-theorem framework_unassailable_clay_closure_2026_06_18
-    (h_hp_program : FourPublishedHPProgramAnchors_Disjunction) :
-    -- Clause 1: all four atomic facts at substrate-anchor tier
+theorem framework_unassailable_clay_closure_2026_06_18 :
+    -- Clause 1: the substrate-anchor-tier atomic facts. The four-anchor
+    -- disjunction was removed as a delivered conjunct — it was this theorem's
+    -- own hypothesis handed back (O-CIRC repair 2026-11-28).
     (PositiveOnLineZetaZeroOrdinatesCountable ∧
      Hardy1914_Odlyzko_TypedAnchorBundle ∧
-     FourPublishedHPProgramAnchors_Disjunction ∧
      EmpiricalAlphaIdentificationHypothesis_Substrate) ∧
     -- Clause 2: conditional six-Clay-Standard closure from named capsules
     (∀ (h_nonempty_capsule : PositiveOnLineZetaZeroOrdinatesNonempty)
@@ -248,7 +280,7 @@ theorem framework_unassailable_clay_closure_2026_06_18
         PF.Referee.BSDCapstoneTypedBridgeV5.PF_BSDEncodingV5 ∧
       PF.Referee.StandardClayStatements.Clay_Hodge_Standard
         PF.Referee.HodgeCapstoneTypedBridge.PF_HodgeEncoding) := by
-  refine ⟨unassailable_all_four_atomic_facts_at_substrate_tier h_hp_program, ?_⟩
+  refine ⟨unassailable_all_four_atomic_facts_at_substrate_tier, ?_⟩
   intro h_nonempty_capsule h_program_capsule h_alpha_capsule
   exact framework_unassailable_clay_closure_under_typed_capsules
     h_nonempty_capsule h_program_capsule h_alpha_capsule
