@@ -24,13 +24,46 @@ EVERY box in the partition of [1/2, 1] has a kernel-green capstone.  Building it
 before then will fail at the import, by design -- it must never appear to succeed
 on a partial union.  That guard is unchanged and still correct.
 
-**WHAT THIS IS, AND WHAT IT IS NOT.**  It is the exact zero-count identity for
+**WHAT THIS IS, AND WHAT IT IS NOT.**  It is the argument-principle identity for
 the classical entire Riemann xi on the single rectangle `[0,1] x [0,15]`,
 unconditionally.  It is **NOT** the Riemann Hypothesis, and it is not evidence
 for it: a zero *count* on one bounded rectangle says nothing about the location
 of zeros outside it, and nothing about infinitely many zeros.  See
 `codex/RELEASE_GATE_r331b.md` item F8, whose own words are that "any release text
 implying more is the failure mode this project has already been audited for."
+
+**AND "ZERO-COUNT" OVERSTATES IT, including in this theorem's own name.**
+Nothing here is counted.  The left-hand side is an **unevaluated** contour
+integral and the right-hand side an **unevaluated** multiplicity sum over the
+set `finite_zeros_rectangle` produces.  No value is computed -- not 1, not 2,
+not anything -- and nothing is proved about where the interior zeros lie.
+`RiemannXiFullRectangleBoundary_r331e`'s own docstring states the same four
+non-claims for its rectangle: not an evaluation of the contour integer, not a
+proof that the multiplicity sum equals the on-line count, not a proof that all
+interior zeros lie on the critical line, not `riemannHypothesis_below_15`.  The
+name is kept -- renaming a proved theorem is not the repair -- but it must never
+be quoted without this paragraph.
+
+**FRESHNESS, measured rather than assumed, and it resolves cleanly.**
+`lake build --no-build` reports `r331b`, `RiemannXiTopUnion` and this module
+out-of-date, which would make the table above rest on stale artifacts.  It does
+not, and the reason is a timestamp:
+
+* `RiemannXiTopUnion.lean`'s olean is dated 2026-09-04 while its source is dated
+  2026-09-25, so Lake invalidates it -- but the source was **touched**
+  (checkout/copy), not edited.
+* Re-elaborating that **current** source today: exit 0, zero errors, zero
+  warnings, 23.5 s, 5.6 GB peak.
+* The olean it produces is **md5-identical** to the one on disk
+  (`04837f46e152d90977edd8db588c8258`).
+* This module then elaborates against a 10,058-olean farm carrying that freshly
+  built artifact: exit 0, all three theorems on the three-axiom bar, zero
+  `sorryAx`, zero `ofReduceBool`.
+
+So Lake's verdict is an artifact of modification times, and the verification
+above is current, not historical.  What is still NOT claimed is a full-chain
+rebuild from scratch: the 18 box bridges and 4,343 panel modules were loaded
+from oleans, not re-elaborated, and doing that is days of compute.
 
 **AUTHORISATION, unchanged by this edit.**  The release gate's **G4** (Pablo
 reviews the endgame chain live -- the referee step) and **G5** (explicit

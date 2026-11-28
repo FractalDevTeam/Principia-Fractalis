@@ -447,12 +447,31 @@ $[0,1]$)}~$\to$~r330~$\to$~r331a~$\to$~r331b~$\to$~r331c. r331c
 (\texttt{PF/Analytic/RiemannXiTopEdge\_r331c.lean}, commit
 \texttt{34dd98db}, 2026-09-22, 101~L) closes the TOP EDGE
 $\text{Re}\,\xi\langle\sigma,15\rangle < -1/10^4$ on
-$\sigma \in [0,1]$ via r331b + r326 reflection --- four kernel-clean
+$\sigma \in [0,1]$ via r331b + r326 reflection --- four
 theorems (\texttt{re\_reflect}, \texttt{top\_edge\_re\_neg\_full},
-\texttt{top\_edge\_neg\_xi\_re\_pos}, \texttt{top\_edge\_ne\_zero}).
-r331d (bottom edge, symmetric via conjugation at $t = -15$)
-in progress. r327 argument-principle threading to
-\texttt{riemannHypothesis\_below\_15} follows once r331d lands.
+\texttt{top\_edge\_neg\_xi\_re\_pos}, \texttt{top\_edge\_ne\_zero}), each
+carrying only domain binders.
+\textbf{Gate disclosure, added 2026-11-28:} the module defining those four
+theorems is \emph{outside} \texttt{PF.lean}'s import closure, so the
+\texttt{PFClosure} continuous-integration target never builds it, and at the
+time of writing Lake marks its dependency \texttt{r331b} out-of-date (from
+rebuild ordering, not source drift). The word ``kernel-clean'' stood here
+without that disclosure and has been removed; these four are cited as
+\emph{proved in source and outside the gate}, in the same form
+Chapter~\ref{ch:riemann-hypothesis}'s ledger uses for
+\texttt{rh\_below\_15\_conditional}.
+r331d (bottom edge, symmetric via conjugation at $t = -15$) is
+\textbf{complete} --- five theorems, domain binders only; the earlier
+``in progress'' is corrected. \textbf{But the threading did not follow:} this
+entry previously read that r327's argument-principle threading to
+\texttt{riemannHypothesis\_below\_15} ``follows once r331d lands''. r331d
+landed, and it does not follow. The threading additionally requires the three
+right-edge sign facts R1, R2, R3, which are substantive quantified
+inequalities, open, and labelled open at their definition sites. What r327 does
+supply, given the boundary, is the \emph{argument principle} --- an identity
+between an unevaluated contour integral and an unevaluated multiplicity sum.
+Neither side is evaluated, so it is not a zero \emph{count}, and it is not
+\texttt{riemannHypothesis\_below\_15}.
 
 \item \textbf{Pillar 5 --- CLASSICAL PRIME-COUNTING APPARATUS
 RE-VERIFIED (Brun B1 + Mertens M1--M5).} Brun B1
