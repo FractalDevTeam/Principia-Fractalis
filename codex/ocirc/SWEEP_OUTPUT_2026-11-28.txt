@@ -1,0 +1,90 @@
+OCircFamily.lean:108:13: warning: `Lean.ConstantInfo.isTheorem` has been deprecated: May be inaccurate for theorems imported under the module system, use `Lean.getOriginalConstKind?` instead
+FIRES PrincipiaTractalis.UnifiedClayClosureViaFullyAtomicResiduals.polylog_gives_conj_golden_modulation
+   conjuncts 2 · vacuous premises 0 · CONTAINING premises:
+   [Eq, LT.lt]
+FIRES PrincipiaTractalis.UnifiedClayClosureDualCitationAggregate.unified_clay_closure_via_aggregate_route_dirichlet1858_r299
+   conjuncts 6 · vacuous premises 0 · CONTAINING premises:
+   [PrincipiaTractalis.UnifiedClayClosureViaRouteBSpecificXiAndRiemann1859AndFullPinning.Riemann1859_CriticalLineHypothesis,
+ PrincipiaTractalis.UnifiedClayClosureViaBombieri2000ClayOfficialRH.Bombieri2000_ClayOfficialRH_Hypothesis]
+FIRES PrincipiaTractalis.UnifiedClayClosureDualCitationAggregate.unified_clay_closure_via_aggregate_route_ibm_quantum_r299
+   conjuncts 6 · vacuous premises 0 · CONTAINING premises:
+   [PrincipiaTractalis.UnifiedClayClosureViaRouteBSpecificXiAndRiemann1859AndFullPinning.Riemann1859_CriticalLineHypothesis,
+ PrincipiaTractalis.UnifiedClayClosureViaBombieri2000ClayOfficialRH.Bombieri2000_ClayOfficialRH_Hypothesis]
+FIRES PrincipiaTractalis.UnifiedClayClosureViaRouteBSpecificXiAndRiemann1859AndFullPinning.unified_clay_closure_via_route_b_specific_xi_and_riemann1859_and_full_pinning_r289
+   conjuncts 6 · vacuous premises 0 · CONTAINING premises:
+   [PrincipiaTractalis.UnifiedClayClosureViaRouteBSpecificXiAndRiemann1859AndFullPinning.Riemann1859_CriticalLineHypothesis]
+FIRES PrincipiaTractalis.UnifiedClayClosureViaBombieri2000ClayOfficialRH.bombieri2000_clay_rh_consequences_capstone
+   conjuncts 4 · vacuous premises 0 · CONTAINING premises:
+   [PrincipiaTractalis.UnifiedClayClosureViaBombieri2000ClayOfficialRH.Bombieri2000_ClayOfficialRH_Hypothesis]
+FIRES PrincipiaTractalis.UnifiedClayClosureViaIBMQuantumEmpiricalCanonicalPair.unified_clay_closure_via_ibm_quantum_2025_empirical_canonical_pair_r296
+   conjuncts 6 · vacuous premises 0 · CONTAINING premises:
+   [PrincipiaTractalis.UnifiedClayClosureViaBombieri2000ClayOfficialRH.Bombieri2000_ClayOfficialRH_Hypothesis]
+FIRES PrincipiaTractalis.UnifiedClayClosureViaOdlyzkoNamedXi.unified_clay_closure_via_odlyzko_named_xi_r293
+   conjuncts 6 · vacuous premises 0 · CONTAINING premises:
+   [PrincipiaTractalis.UnifiedClayClosureViaRouteBSpecificXiAndRiemann1859AndFullPinning.Riemann1859_CriticalLineHypothesis]
+FIRES PrincipiaTractalis.UnifiedClayClosureViaFullyAtomicResiduals.polylog_gives_heur_branch_selection
+   conjuncts 2 · vacuous premises 0 · CONTAINING premises:
+   [Eq, LT.lt]
+FIRES PrincipiaTractalis.UnifiedClayClosureViaRouteBAndRH.unified_clay_closure_via_route_b_and_rh_r285
+   conjuncts 6 · vacuous premises 0 · CONTAINING premises:
+   [PrincipiaTractalis.RiemannHypothesis]
+FIRES PrincipiaTractalis.UnifiedClayClosureDualCitationAggregate.unified_clay_closure_via_dual_citation_aggregate_r299
+   conjuncts 6 · vacuous premises 0 · CONTAINING premises:
+   [PrincipiaTractalis.UnifiedClayClosureViaRouteBSpecificXiAndRiemann1859AndFullPinning.Riemann1859_CriticalLineHypothesis,
+ PrincipiaTractalis.UnifiedClayClosureViaBombieri2000ClayOfficialRH.Bombieri2000_ClayOfficialRH_Hypothesis]
+FIRES PrincipiaTractalis.UnifiedClayClosureViaDirichlet1858OriginalLectures.unified_clay_closure_via_dirichlet1858_original_lectures_r298
+   conjuncts 6 · vacuous premises 0 · CONTAINING premises:
+   [PrincipiaTractalis.UnifiedClayClosureViaBombieri2000ClayOfficialRH.Bombieri2000_ClayOfficialRH_Hypothesis]
+FIRES PrincipiaTractalis.UnifiedClayClosureViaCohen2025Ch21CanonicalPair.unified_clay_closure_via_cohen2025_ch21_canonical_pair_r292
+   conjuncts 6 · vacuous premises 0 · CONTAINING premises:
+   [PrincipiaTractalis.UnifiedClayClosureViaRouteBSpecificXiAndRiemann1859AndFullPinning.Riemann1859_CriticalLineHypothesis]
+FIRES PrincipiaTractalis.UnifiedClayClosureViaFullyAtomicResiduals.polylog_via_atomic_pair
+   conjuncts 4 · vacuous premises 0 · CONTAINING premises:
+   [Eq, LT.lt]
+FIRES PrincipiaTractalis.UnifiedClayClosureViaBombieri2000ClayOfficialRH.unified_clay_closure_via_bombieri2000_clay_official_rh_r294
+   conjuncts 6 · vacuous premises 0 · CONTAINING premises:
+   [PrincipiaTractalis.UnifiedClayClosureViaBombieri2000ClayOfficialRH.Bombieri2000_ClayOfficialRH_Hypothesis]
+FIRES PrincipiaTractalis.UnifiedClayClosureViaRouteBSpecificXiAndFullPinning.unified_clay_closure_via_route_b_specific_xi_and_full_pinning_r288
+   conjuncts 6 · vacuous premises 0 · CONTAINING premises:
+   [PrincipiaTractalis.RiemannHypothesis]
+FIRES PrincipiaTractalis.UnifiedClayClosureDualCitationAggregate.unified_clay_closure_via_aggregate_route_titchmarsh1951_r299
+   conjuncts 6 · vacuous premises 0 · CONTAINING premises:
+   [PrincipiaTractalis.UnifiedClayClosureViaRouteBSpecificXiAndRiemann1859AndFullPinning.Riemann1859_CriticalLineHypothesis,
+ PrincipiaTractalis.UnifiedClayClosureViaBombieri2000ClayOfficialRH.Bombieri2000_ClayOfficialRH_Hypothesis]
+FIRES PrincipiaTractalis.UnifiedClayClosureViaTitchmarsh1951DirichletBoundary.unified_clay_closure_via_titchmarsh1951_dirichlet_boundary_r295
+   conjuncts 6 · vacuous premises 0 · CONTAINING premises:
+   [PrincipiaTractalis.UnifiedClayClosureViaBombieri2000ClayOfficialRH.Bombieri2000_ClayOfficialRH_Hypothesis]
+FIRES PrincipiaTractalis.UnifiedClayClosureViaRefinedDirichlet1858AndCanonicalPair.unified_clay_closure_via_refined_dirichlet1858_and_canonical_pair_r291
+   conjuncts 6 · vacuous premises 0 · CONTAINING premises:
+   [PrincipiaTractalis.UnifiedClayClosureViaRouteBSpecificXiAndRiemann1859AndFullPinning.Riemann1859_CriticalLineHypothesis]
+FIRES PrincipiaTractalis.UnifiedClayClosureViaRouteBAndPPinning.unified_clay_closure_via_route_b_and_p_pinning_r286
+   conjuncts 6 · vacuous premises 0 · CONTAINING premises:
+   [PrincipiaTractalis.RiemannHypothesis]
+FIRES PrincipiaTractalis.UnifiedClayClosureViaRouteBRefinedDirichlet1858AndFullPinning.unified_clay_closure_via_route_b_refined_dirichlet1858_and_full_pinning_r290
+   conjuncts 6 · vacuous premises 0 · CONTAINING premises:
+   [PrincipiaTractalis.UnifiedClayClosureViaRouteBSpecificXiAndRiemann1859AndFullPinning.Riemann1859_CriticalLineHypothesis]
+FIRES PrincipiaTractalis.UnifiedClayClosureViaRouteBAndFullPinning.unified_clay_closure_via_route_b_and_full_pinning_r287
+   conjuncts 6 · vacuous premises 0 · CONTAINING premises:
+   [PrincipiaTractalis.RiemannHypothesis]
+FIRES PrincipiaTractalis.UnifiedClayClosureDualCitationAggregate.unified_clay_closure_via_aggregate_route_platt2011_r299
+   conjuncts 6 · vacuous premises 0 · CONTAINING premises:
+   [PrincipiaTractalis.UnifiedClayClosureViaRouteBSpecificXiAndRiemann1859AndFullPinning.Riemann1859_CriticalLineHypothesis,
+ PrincipiaTractalis.UnifiedClayClosureViaBombieri2000ClayOfficialRH.Bombieri2000_ClayOfficialRH_Hypothesis]
+FIRES PrincipiaTractalis.UnifiedClayClosureViaHardyAndRH.unified_clay_closure_via_hardy_and_rh_r284
+   conjuncts 6 · vacuous premises 0 · CONTAINING premises:
+   [PrincipiaTractalis.RiemannHypothesis]
+FIRES PrincipiaTractalis.UnifiedClayClosureViaPlatt2011RigorousXi.unified_clay_closure_via_platt2011_rigorous_xi_r297
+   conjuncts 6 · vacuous premises 0 · CONTAINING premises:
+   [PrincipiaTractalis.UnifiedClayClosureViaBombieri2000ClayOfficialRH.Bombieri2000_ClayOfficialRH_Hypothesis]
+FIRES PrincipiaTractalis.UnifiedClayClosureViaCohen2025Ch21CanonicalPair.cohen2025_ch21_canonical_pair_consequences_capstone
+   conjuncts 12 · vacuous premises 0 · CONTAINING premises:
+   [PrincipiaTractalis.UnifiedClayClosureViaRouteBAndPPinning.AlphaOfClassP_CanonicalPinning,
+ PrincipiaTractalis.UnifiedClayClosureViaRouteBAndFullPinning.AlphaOfClassNP_CanonicalPinning]
+═══ «UnifiedClayClosure»: examined 76 theorems, FIRED on 25, skipped 90 field accessors
+FIRES PrincipiaTractalis.PrincipiaFractalisMillenniumSupremeCapstoneUniversal.principia_fractalis_millennium_supreme_capstone_universal_at_HEAD
+   conjuncts 23 · vacuous premises 0 · CONTAINING premises:
+   [PrincipiaTractalis.UnifiedClayClosureViaRouteBSpecificXiAndRiemann1859AndFullPinning.Riemann1859_CriticalLineHypothesis,
+ PrincipiaTractalis.UnifiedClayClosureViaBombieri2000ClayOfficialRH.Bombieri2000_ClayOfficialRH_Hypothesis,
+ PF.Analytic.RH_FrameworkStandardDischarge_NamedAnchors_2026_06_19.Hardy1914_published_theorem_substrate_citation]
+═══ «MillenniumSupremeCapstone»: examined 4 theorems, FIRED on 1, skipped 4 field accessors
+═══ «MillenniumPosition»: examined 4 theorems, FIRED on 0, skipped 11 field accessors
