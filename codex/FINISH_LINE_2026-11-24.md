@@ -144,7 +144,22 @@ previously OOM-killed systemd. Acer's runner carries a 4 GiB floor guard.
 > So the list below is now **four** items, all Clay-scale or upstream-blocked.
 
 * `localAt` injectivity — would make today's `modular_flow_separates_regions`
-  unconditional. **Also a clean mathlib PR candidate.** *(CLOSED — see above.)*
+  unconditional. **Also a clean mathlib PR candidate.** *(CLOSED — see above.
+  And the "mathlib PR candidate" half was **WRONG**, measured at the pin
+  2026-11-28: mathlib already carries the general fact as
+  `RingHom.injective` in `Mathlib/RingTheory/SimpleRing/Basic.lean:64` —
+  "every ring homomorphism from a simple ring to a nontrivial ring is
+  injective", with `IsSimpleRing R` and `Nontrivial S` — alongside
+  `IsSimpleRing.injective_ringHom_or_subsingleton_codomain` (:56) and
+  `iff_injective_ringHom` (:80). `PF/KMS/LocalAtInjective_2026_11_25.lean`
+  **consumes** it in one term,
+  `(localAt ι i : Site →ₐ[ℂ] SubstrateNet ι).toRingHom.injective`. So there is
+  nothing to upstream here. PF's own contribution on this line is the
+  application — discharging `Nontrivial (SubstrateNet ι)` from r358's
+  `net_nontrivial` to get `localAt_injective_fin` unconditionally, and lifting
+  r350's site-level non-commuting witness to the net — which is real and is
+  unaffected. Nothing is withdrawn; only a label that would have cost an
+  upstream PR slot.)*
 * YM's 5 Bochner–Minlos items — a genuine formalization project.
 * BSD analytic rank — mathlib has **no** elliptic-curve L-function. Upstream.
 * Hodge Voisin R2 — appJ's own scope calls it Fields-medal-grade.
