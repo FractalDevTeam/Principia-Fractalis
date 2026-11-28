@@ -145,12 +145,23 @@ from ONE citable aggregate input, derive BOTH:
 
 The framework's referee-facing surface at HEAD as ONE citable input
 consuming the ENTIRE honest-scope substrate closure PLUS the
-mathlib-native second front. -/
+mathlib-native second front.
+
+**O-CIRC REPAIR 2026-11-28 — RH removed from the delivered conjunction.**
+
+`Clay_RiemannHypothesis_Standard` is *definitionally* `RiemannHypothesis`
+(`PF/Referee/StandardClayStatements.lean:36-37`) and reaches this statement
+as a hypothesis through `ClayClosureBundleDualCitationAggregate`, whose
+fields `bombieri2000_clay_official` and `riemann1859_original_conjecture`
+are both that same Prop. Delivering it was therefore information-free. The
+premise is untouched; only the claim that RH is an *output* is gone.
+
+Found mechanically by `codex/ocirc/`; see `codex/OCIRC_MECHANICAL_2026-11-28.md`.
+-/
 theorem unified_clay_closure_and_route_b_via_dual_citation_aggregate_r300
     (h : ClayClosureBundleDualCitationAggregate) :
     -- (1) Substrate-linkage Clay-Standard six-axis conjunction.
-    (PF.Referee.StandardClayStatements.Clay_RiemannHypothesis_Standard ∧
-     PF.Referee.StandardClayStatements.Clay_PvsNP_Standard
+    (PF.Referee.StandardClayStatements.Clay_PvsNP_Standard
        PF.Referee.PNPCapstoneTypedBridge.PF_ComplexityEncoding ∧
      PF.Referee.StandardClayStatements.Clay_NavierStokes_Standard
        PF.NavierStokes.NSPDETypedUpgradeV2.PF_NS3DEncodingV2 ∧

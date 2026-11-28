@@ -1,0 +1,25 @@
+OCircFamily.lean:108:13: warning: `Lean.ConstantInfo.isTheorem` has been deprecated: May be inaccurate for theorems imported under the module system, use `Lean.getOriginalConstKind?` instead
+FIRES PrincipiaTractalis.UnifiedClayClosureViaFullyAtomicResiduals.polylog_gives_conj_golden_modulation
+   conjuncts 2 · vacuous premises 0 · CONTAINING premises:
+   [Eq, LT.lt]
+FIRES PrincipiaTractalis.UnifiedClayClosureViaBombieri2000ClayOfficialRH.bombieri2000_clay_rh_consequences_capstone
+   conjuncts 4 · vacuous premises 0 · CONTAINING premises:
+   [PrincipiaTractalis.UnifiedClayClosureViaBombieri2000ClayOfficialRH.Bombieri2000_ClayOfficialRH_Hypothesis]
+FIRES PrincipiaTractalis.UnifiedClayClosureViaFullyAtomicResiduals.polylog_gives_heur_branch_selection
+   conjuncts 2 · vacuous premises 0 · CONTAINING premises:
+   [Eq, LT.lt]
+FIRES PrincipiaTractalis.UnifiedClayClosureViaFullyAtomicResiduals.polylog_via_atomic_pair
+   conjuncts 4 · vacuous premises 0 · CONTAINING premises:
+   [Eq, LT.lt]
+FIRES PrincipiaTractalis.UnifiedClayClosureViaCohen2025Ch21CanonicalPair.cohen2025_ch21_canonical_pair_consequences_capstone
+   conjuncts 12 · vacuous premises 0 · CONTAINING premises:
+   [PrincipiaTractalis.UnifiedClayClosureViaRouteBAndPPinning.AlphaOfClassP_CanonicalPinning,
+ PrincipiaTractalis.UnifiedClayClosureViaRouteBAndFullPinning.AlphaOfClassNP_CanonicalPinning]
+═══ «UnifiedClayClosure»: examined 76 theorems, FIRED on 5, skipped 90 field accessors
+FIRES PrincipiaTractalis.PrincipiaFractalisMillenniumSupremeCapstoneUniversal.principia_fractalis_millennium_supreme_capstone_universal_at_HEAD
+   conjuncts 22 · vacuous premises 0 · CONTAINING premises:
+   [PrincipiaTractalis.UnifiedClayClosureViaRouteBSpecificXiAndRiemann1859AndFullPinning.Riemann1859_CriticalLineHypothesis,
+ PrincipiaTractalis.UnifiedClayClosureViaBombieri2000ClayOfficialRH.Bombieri2000_ClayOfficialRH_Hypothesis,
+ PF.Analytic.RH_FrameworkStandardDischarge_NamedAnchors_2026_06_19.Hardy1914_published_theorem_substrate_citation]
+═══ «MillenniumSupremeCapstone»: examined 4 theorems, FIRED on 1, skipped 4 field accessors
+═══ «MillenniumPosition»: examined 4 theorems, FIRED on 0, skipped 11 field accessors

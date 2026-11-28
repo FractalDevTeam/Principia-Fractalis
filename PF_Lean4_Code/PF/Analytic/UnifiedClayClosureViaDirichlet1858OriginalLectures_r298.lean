@@ -275,10 +275,26 @@ to venue:
 - RH: Riemann 1859 original ↔ Bombieri 2000 Clay-official
 - Canonical α-pair: Cohen 2025 Ch 21 § 4 manuscript ↔ IBM Quantum 2025 empirical
 - Xi witness: Odlyzko 1987 foundational ↔ Platt 2011 rigorous verified
-- Dirichlet 1858: Dirichlet 1858 original ↔ Titchmarsh 1951 § 2.1 modern-classical -/
+- Dirichlet 1858: Dirichlet 1858 original ↔ Titchmarsh 1951 § 2.1 modern-classical
+
+**O-CIRC REPAIR 2026-11-28 — the RH conjunct is removed from the CONCLUSION.**
+
+`Clay_RiemannHypothesis_Standard` is *definitionally* `RiemannHypothesis`
+(`PF/Referee/StandardClayStatements.lean:36-37`), and this theorem's input
+bundle carries RH as a hypothesis field. Listing RH as a delivered conjunct
+made the statement `RH → (RH ∧ …)` — valid, but carrying no information on
+that conjunct while the name says closure. The premise is unchanged and
+still visible in the signature; only the claim that RH is an *output* is
+gone. The theorem now states what was always true: given the named
+residuals, of which RH is one, the other FIVE Clay statements hold on the
+framework encodings.
+
+Found mechanically by `codex/ocirc/` — see `codex/OCIRC_MECHANICAL_2026-11-28.md`
+and `codex/ocirc/BASELINE_2026-11-28.txt`. Discharges
+`UNIFIED_THEORY_PROOF_PROGRAM.md` §5b.
+-/
 theorem unified_clay_closure_via_dirichlet1858_original_lectures_r298
     (h : ClayClosureBundleViaDirichlet1858OriginalLectures) :
-    PF.Referee.StandardClayStatements.Clay_RiemannHypothesis_Standard ∧
     PF.Referee.StandardClayStatements.Clay_PvsNP_Standard
       PF.Referee.PNPCapstoneTypedBridge.PF_ComplexityEncoding ∧
     PF.Referee.StandardClayStatements.Clay_NavierStokes_Standard

@@ -162,10 +162,30 @@ This surfaces the framework's total Millennium position at HEAD as a
 direct implication from FOUR precisely-named residuals — with the
 second RH residual EXPOSED as the Riemann Hypothesis itself rather
 than shrouded behind the HP-program implication shape (per r274
-honest-scope framework-first doctrine). -/
+honest-scope framework-first doctrine).
+
+**O-CIRC REPAIR 2026-11-28 — the RH conjunct is removed from the CONCLUSION.**
+
+`Clay_RiemannHypothesis_Standard` is *definitionally* `RiemannHypothesis`
+(`PF/Referee/StandardClayStatements.lean:36-37`), and this bundle's field
+`rh` IS `RiemannHypothesis`. Listing it as a delivered conjunct made the
+statement `RH → (RH ∧ …)`: valid, but carrying no information on that
+conjunct, while the theorem name says closure. The premise is unchanged and
+still exposed in the signature; only the false claim that RH is an *output*
+is gone. What the theorem now states is what was always true — given the
+four named residuals, of which RH is one, the other FIVE Clay statements
+hold on the framework encodings.
+
+`unified_clay_closure_via_fully_atomic_r283` is outside this family and
+still returns all six, so the composition takes `.2` here. Downstream
+members need no proof change: their predecessor now returns five.
+
+Found mechanically by `codex/ocirc/` (O-CIRC auditor), which discharges
+`UNIFIED_THEORY_PROOF_PROGRAM.md` §5b. Baseline:
+`codex/ocirc/BASELINE_2026-11-28.txt`.
+-/
 theorem unified_clay_closure_via_hardy_and_rh_r284
     (h : ClayClosureBundleViaHardyAndRH) :
-    PF.Referee.StandardClayStatements.Clay_RiemannHypothesis_Standard ∧
     PF.Referee.StandardClayStatements.Clay_PvsNP_Standard
       PF.Referee.PNPCapstoneTypedBridge.PF_ComplexityEncoding ∧
     PF.Referee.StandardClayStatements.Clay_NavierStokes_Standard
@@ -176,8 +196,8 @@ theorem unified_clay_closure_via_hardy_and_rh_r284
       PF.Referee.BSDCapstoneTypedBridgeV5.PF_BSDEncodingV5 ∧
     PF.Referee.StandardClayStatements.Clay_Hodge_Standard
       PF.Referee.HodgeCapstoneTypedBridge.PF_HodgeEncoding :=
-  unified_clay_closure_via_fully_atomic_r283
-    (bundleViaHardyAndRH_to_fullyAtomic h)
+  (unified_clay_closure_via_fully_atomic_r283
+    (bundleViaHardyAndRH_to_fullyAtomic h)).2
 
 /-! ## §4 r274 anchor — the doctrinal justification for the exchange.
 

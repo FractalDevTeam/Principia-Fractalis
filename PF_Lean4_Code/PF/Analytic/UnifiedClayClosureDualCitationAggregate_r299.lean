@@ -240,10 +240,26 @@ def aggregate_to_titchmarsh1951Modern
 
 /-- **`unified_clay_closure_via_aggregate_route_dirichlet1858_r299`** —
 the six Clay-Standard statements obtained from the aggregate via the
-r298 Dirichlet 1858 original-lectures leaf route. -/
+r298 Dirichlet 1858 original-lectures leaf route.
+
+**O-CIRC REPAIR 2026-11-28 — the RH conjunct is removed from the CONCLUSION.**
+
+`Clay_RiemannHypothesis_Standard` is *definitionally* `RiemannHypothesis`
+(`PF/Referee/StandardClayStatements.lean:36-37`), and this theorem's input
+bundle carries RH as a hypothesis field. Listing RH as a delivered conjunct
+made the statement `RH → (RH ∧ …)` — valid, but carrying no information on
+that conjunct while the name says closure. The premise is unchanged and
+still visible in the signature; only the claim that RH is an *output* is
+gone. The theorem now states what was always true: given the named
+residuals, of which RH is one, the other FIVE Clay statements hold on the
+framework encodings.
+
+Found mechanically by `codex/ocirc/` — see `codex/OCIRC_MECHANICAL_2026-11-28.md`
+and `codex/ocirc/BASELINE_2026-11-28.txt`. Discharges
+`UNIFIED_THEORY_PROOF_PROGRAM.md` §5b.
+-/
 theorem unified_clay_closure_via_aggregate_route_dirichlet1858_r299
     (h : ClayClosureBundleDualCitationAggregate) :
-    PF.Referee.StandardClayStatements.Clay_RiemannHypothesis_Standard ∧
     PF.Referee.StandardClayStatements.Clay_PvsNP_Standard
       PF.Referee.PNPCapstoneTypedBridge.PF_ComplexityEncoding ∧
     PF.Referee.StandardClayStatements.Clay_NavierStokes_Standard
@@ -262,7 +278,6 @@ six Clay-Standard statements obtained from the aggregate via the r297
 Platt 2011 rigorous-verified leaf route. -/
 theorem unified_clay_closure_via_aggregate_route_platt2011_r299
     (h : ClayClosureBundleDualCitationAggregate) :
-    PF.Referee.StandardClayStatements.Clay_RiemannHypothesis_Standard ∧
     PF.Referee.StandardClayStatements.Clay_PvsNP_Standard
       PF.Referee.PNPCapstoneTypedBridge.PF_ComplexityEncoding ∧
     PF.Referee.StandardClayStatements.Clay_NavierStokes_Standard
@@ -281,7 +296,6 @@ the six Clay-Standard statements obtained from the aggregate via the
 r296 IBM Quantum 2025 empirical leaf route. -/
 theorem unified_clay_closure_via_aggregate_route_ibm_quantum_r299
     (h : ClayClosureBundleDualCitationAggregate) :
-    PF.Referee.StandardClayStatements.Clay_RiemannHypothesis_Standard ∧
     PF.Referee.StandardClayStatements.Clay_PvsNP_Standard
       PF.Referee.PNPCapstoneTypedBridge.PF_ComplexityEncoding ∧
     PF.Referee.StandardClayStatements.Clay_NavierStokes_Standard
@@ -300,7 +314,6 @@ the six Clay-Standard statements obtained from the aggregate via the
 r295 Titchmarsh 1951 modern-classical leaf route. -/
 theorem unified_clay_closure_via_aggregate_route_titchmarsh1951_r299
     (h : ClayClosureBundleDualCitationAggregate) :
-    PF.Referee.StandardClayStatements.Clay_RiemannHypothesis_Standard ∧
     PF.Referee.StandardClayStatements.Clay_PvsNP_Standard
       PF.Referee.PNPCapstoneTypedBridge.PF_ComplexityEncoding ∧
     PF.Referee.StandardClayStatements.Clay_NavierStokes_Standard
@@ -338,7 +351,6 @@ Framework's total honest-scope substrate-closure surface at HEAD
 presented as a direct implication from ONE input record. -/
 theorem unified_clay_closure_via_dual_citation_aggregate_r299
     (h : ClayClosureBundleDualCitationAggregate) :
-    PF.Referee.StandardClayStatements.Clay_RiemannHypothesis_Standard ∧
     PF.Referee.StandardClayStatements.Clay_PvsNP_Standard
       PF.Referee.PNPCapstoneTypedBridge.PF_ComplexityEncoding ∧
     PF.Referee.StandardClayStatements.Clay_NavierStokes_Standard

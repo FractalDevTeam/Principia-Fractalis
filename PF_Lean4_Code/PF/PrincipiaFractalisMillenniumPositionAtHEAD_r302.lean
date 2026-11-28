@@ -21,7 +21,8 @@ first-class named citable objects:
 ## Framework-first position
 
 The 6 Clay axes remain ONE bundle: `clay_six_axis_standard` is one
-field carrying the entire Clay-Standard six-axis conjunction. Route B
+field carrying the FIVE delivered Clay-Standard axes — RH is a premise,
+not an output (O-CIRC repair 2026-11-28). Route B
 mathlib-native second front sits alongside as `route_b_*` fields on
 the same output structure — the framework's total position at HEAD is
 ONE named object, not fragmented per-axis records.
@@ -40,7 +41,7 @@ single `ClayClosureBundleUniversal` consumer.
     · `countability_unconditional` : `PositiveOnLineZetaZeroOrdinatesCountable`
     · `alpha_ns`, `alpha_bsd`, `alpha_ym`, `alpha_poincare` : α-skeleton
     · `alpha_r76_doubling` : α_NS = 2·α_BSD
-    · `clay_six_axis_standard` : Clay-Standard six-axis conjunction
+    · `clay_six_axis_standard` : the five delivered Clay-Standard axes
     · `route_b_zeta_half_re_neg` : (riemannZeta (1/2 : ℂ)).re < 0
     · `route_b_hardy_nonempty` : `PositiveOnLineZetaZeroOrdinatesNonempty`
 
@@ -110,18 +111,38 @@ Eleven semantic fields grouping the framework's total position:
     · `alpha_ns`, `alpha_bsd`, `alpha_ym`, `alpha_poincare`
     · `alpha_r76_doubling`         : α_NS = 2·α_BSD
 
-  Six-axis Clay-Standard bundle:
-    · `clay_six_axis_standard`     : Clay-Standard six-axis conjunction
+  Clay-Standard bundle — five delivered, RH is a premise:
+    · `clay_six_axis_standard`     : the five delivered Clay-Standard axes
                                      on PF-substrate encodings
 
   Route B mathlib-native second front:
     · `route_b_zeta_half_re_neg`   : (riemannZeta (1/2 : ℂ)).re < 0
     · `route_b_hardy_nonempty`     : `PositiveOnLineZetaZeroOrdinatesNonempty`
 
-Framework-first: the 6 Clay axes remain ONE bundle in one field, the
+Framework-first: the Clay axes remain ONE bundle in one field (five
+delivered, RH a premise), the
 Route B mathlib-native second front sits alongside on the same output
 structure, and the framework's total position at HEAD is ONE named
-object. -/
+object.
+
+**O-CIRC REPAIR 2026-11-28 — `clay_six_axis_standard` carries FIVE, not six.**
+
+The RH conjunct was removed from that field. `Clay_RiemannHypothesis_Standard`
+is definitionally `RiemannHypothesis`
+(`PF/Referee/StandardClayStatements.lean:36-37`), and the (C') aggregate route
+that inhabits this structure carries RH as a hypothesis field of
+`ClayClosureBundleDualCitationAggregate` — so delivering RH there was
+information-free.
+
+NOTHING IS LOST. The (C) bulletproof route genuinely derives RH from
+`HilbertPolyaProgramConjecture_Positive`, an implication; r301's (C) conjunct
+was deliberately left intact and still carries it, and the bulletproof
+inhabitant here supplies `hC_bp.2`.
+
+The field name is unchanged on purpose — see `feedback_no_downgrades`. RH is
+now visibly a PREMISE of this position rather than one of its outputs.
+Found mechanically by `codex/ocirc/`.
+-/
 structure PrincipiaFractalisMillenniumPositionAtHEAD where
   /-- (A) Substrate σ machine grand capstone at boundary: σ(0) = 1. -/
   sigma_at_boundary : PrincipiaTractalis.SigmaAbscissa.sigma 0 = 1
@@ -144,9 +165,9 @@ structure PrincipiaFractalisMillenniumPositionAtHEAD where
   alpha_r76_doubling :
     PrincipiaTractalis.CrossMillenniumSharedInvariants.α_NS
       = 2 * PrincipiaTractalis.CrossMillenniumSharedInvariants.α_BSD
-  /-- (C / C') Six-axis Clay-Standard bundle on PF-substrate encodings. -/
+  /-- (C / C') The five delivered Clay-Standard axes on PF-substrate
+      encodings. RH is a PREMISE, not an output — O-CIRC repair 2026-11-28. -/
   clay_six_axis_standard :
-    PF.Referee.StandardClayStatements.Clay_RiemannHypothesis_Standard ∧
     PF.Referee.StandardClayStatements.Clay_PvsNP_Standard
       PF.Referee.PNPCapstoneTypedBridge.PF_ComplexityEncoding ∧
     PF.Referee.StandardClayStatements.Clay_NavierStokes_Standard
@@ -212,7 +233,7 @@ theorem pf_millennium_position_at_HEAD_via_bulletproof_from_universal
     alpha_ym := hB3,
     alpha_poincare := hB4,
     alpha_r76_doubling := hB5,
-    clay_six_axis_standard := hC_bp,
+    clay_six_axis_standard := hC_bp.2,
     route_b_zeta_half_re_neg := hE1,
     route_b_hardy_nonempty := hE2
   }

@@ -215,10 +215,26 @@ numerical-verification-tradition, or manuscript citations:
   Cohen 2025 Ch 21 § 4 (framework's manuscript-primary canonical α-pair)
 
 Shoulder-of-giants labelling discipline complete across all four
-residual leg types at the substrate-closure BUNDLE surface. -/
+residual leg types at the substrate-closure BUNDLE surface.
+
+**O-CIRC REPAIR 2026-11-28 — the RH conjunct is removed from the CONCLUSION.**
+
+`Clay_RiemannHypothesis_Standard` is *definitionally* `RiemannHypothesis`
+(`PF/Referee/StandardClayStatements.lean:36-37`), and this theorem's input
+bundle carries RH as a hypothesis field. Listing RH as a delivered conjunct
+made the statement `RH → (RH ∧ …)` — valid, but carrying no information on
+that conjunct while the name says closure. The premise is unchanged and
+still visible in the signature; only the claim that RH is an *output* is
+gone. The theorem now states what was always true: given the named
+residuals, of which RH is one, the other FIVE Clay statements hold on the
+framework encodings.
+
+Found mechanically by `codex/ocirc/` — see `codex/OCIRC_MECHANICAL_2026-11-28.md`
+and `codex/ocirc/BASELINE_2026-11-28.txt`. Discharges
+`UNIFIED_THEORY_PROOF_PROGRAM.md` §5b.
+-/
 theorem unified_clay_closure_via_odlyzko_named_xi_r293
     (h : ClayClosureBundleViaOdlyzkoNamedXi) :
-    PF.Referee.StandardClayStatements.Clay_RiemannHypothesis_Standard ∧
     PF.Referee.StandardClayStatements.Clay_PvsNP_Standard
       PF.Referee.PNPCapstoneTypedBridge.PF_ComplexityEncoding ∧
     PF.Referee.StandardClayStatements.Clay_NavierStokes_Standard

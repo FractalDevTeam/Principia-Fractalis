@@ -255,10 +255,26 @@ Dual anchoring pattern now established for THREE of the four residual
 legs — Xi witness (r293 foundational / r297 rigorous verified), RH
 (r289 original / r294 Clay-official), canonical α-pair (r292 manuscript-
 analytical / r296 empirical/hardware). Only the Dirichlet 1858 residual
-leg (r295 Titchmarsh 1951 § 2.1) awaits a dual complementary anchor. -/
+leg (r295 Titchmarsh 1951 § 2.1) awaits a dual complementary anchor.
+
+**O-CIRC REPAIR 2026-11-28 — the RH conjunct is removed from the CONCLUSION.**
+
+`Clay_RiemannHypothesis_Standard` is *definitionally* `RiemannHypothesis`
+(`PF/Referee/StandardClayStatements.lean:36-37`), and this theorem's input
+bundle carries RH as a hypothesis field. Listing RH as a delivered conjunct
+made the statement `RH → (RH ∧ …)` — valid, but carrying no information on
+that conjunct while the name says closure. The premise is unchanged and
+still visible in the signature; only the claim that RH is an *output* is
+gone. The theorem now states what was always true: given the named
+residuals, of which RH is one, the other FIVE Clay statements hold on the
+framework encodings.
+
+Found mechanically by `codex/ocirc/` — see `codex/OCIRC_MECHANICAL_2026-11-28.md`
+and `codex/ocirc/BASELINE_2026-11-28.txt`. Discharges
+`UNIFIED_THEORY_PROOF_PROGRAM.md` §5b.
+-/
 theorem unified_clay_closure_via_platt2011_rigorous_xi_r297
     (h : ClayClosureBundleViaPlatt2011RigorousXi) :
-    PF.Referee.StandardClayStatements.Clay_RiemannHypothesis_Standard ∧
     PF.Referee.StandardClayStatements.Clay_PvsNP_Standard
       PF.Referee.PNPCapstoneTypedBridge.PF_ComplexityEncoding ∧
     PF.Referee.StandardClayStatements.Clay_NavierStokes_Standard

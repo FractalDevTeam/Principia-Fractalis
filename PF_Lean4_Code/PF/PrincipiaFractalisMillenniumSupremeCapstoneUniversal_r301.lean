@@ -159,7 +159,21 @@ concrete facts on the universal input `h`:
   AND `PositiveOnLineZetaZeroOrdinatesNonempty` (via r300 bridge on
   `h.aggregate`).
 
-The framework's total position, from ONE input, as ONE theorem. -/
+The framework's total position, from ONE input, as ONE theorem.
+
+**O-CIRC REPAIR 2026-11-28 — RH dropped from the (C') aggregate bundle only.**
+
+Of this theorem's three RH occurrences exactly one was a definitional
+containment. (C') is quantified over `ClayClosureBundleDualCitationAggregate`,
+which carries RH as a field, so delivering RH there was information-free.
+(C) is left intact: its `ClayClosureBundleBulletproof` carries
+`HilbertPolyaProgramConjecture_Positive`, an IMPLICATION rather than RH, so
+that conditional is honest. (D3) is also left intact: it is modus ponens
+from `hardy1914` and `mayer1991_cohen2025`, neither of which IS RH — that is
+entailment, not identity, and is the separate finding r333 records.
+
+Found mechanically by `codex/ocirc/`; see `codex/OCIRC_MECHANICAL_2026-11-28.md`.
+-/
 theorem principia_fractalis_millennium_supreme_capstone_universal_at_HEAD
     (h : ClayClosureBundleUniversal) :
     -- (A) Substrate σ machine grand capstone.
@@ -186,8 +200,7 @@ theorem principia_fractalis_millennium_supreme_capstone_universal_at_HEAD
      PF.Referee.StandardClayStatements.Clay_Hodge_Standard
        PF.Referee.HodgeCapstoneTypedBridge.PF_HodgeEncoding) ∧
     -- (C') Six-axis Clay bundle via r299 aggregate route on h.aggregate.
-    (PF.Referee.StandardClayStatements.Clay_RiemannHypothesis_Standard ∧
-     PF.Referee.StandardClayStatements.Clay_PvsNP_Standard
+    (PF.Referee.StandardClayStatements.Clay_PvsNP_Standard
        PF.Referee.PNPCapstoneTypedBridge.PF_ComplexityEncoding ∧
      PF.Referee.StandardClayStatements.Clay_NavierStokes_Standard
        PF.NavierStokes.NSPDETypedUpgradeV2.PF_NS3DEncodingV2 ∧

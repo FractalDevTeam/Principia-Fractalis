@@ -74,7 +74,19 @@ Layer (C', NEW) adds the dual-citation aggregate route via
 `unified_clay_closure_via_dual_citation_aggregate_r299`.
 
 The extension is proved by composing r273's five-layer capstone with
-r299's aggregate closure. -/
+r299's aggregate closure.
+
+**O-CIRC REPAIR 2026-11-28 — RH removed from the delivered conjunction.**
+
+`Clay_RiemannHypothesis_Standard` is *definitionally* `RiemannHypothesis`
+(`PF/Referee/StandardClayStatements.lean:36-37`) and reaches this statement
+as a hypothesis through `ClayClosureBundleDualCitationAggregate`, whose
+fields `bombieri2000_clay_official` and `riemann1859_original_conjecture`
+are both that same Prop. Delivering it was therefore information-free. The
+premise is untouched; only the claim that RH is an *output* is gone.
+
+Found mechanically by `codex/ocirc/`; see `codex/OCIRC_MECHANICAL_2026-11-28.md`.
+-/
 theorem principia_fractalis_millennium_supreme_capstone_extended_v2_at_HEAD :
     -- (A) Substrate σ machine grand capstone at HEAD.
     (∃ _p : Prop, _p = True ∧
@@ -118,7 +130,6 @@ theorem principia_fractalis_millennium_supreme_capstone_extended_v2_at_HEAD :
         HilbertPolyaPositiveReductionToCountability.PositiveOnLineZetaZeroOrdinatesNonempty) ∧
     -- (C', NEW) Six-axis Clay bundle via dual-citation aggregate route.
     (∀ (h : ClayClosureBundleDualCitationAggregate),
-      PF.Referee.StandardClayStatements.Clay_RiemannHypothesis_Standard ∧
       PF.Referee.StandardClayStatements.Clay_PvsNP_Standard
         PF.Referee.PNPCapstoneTypedBridge.PF_ComplexityEncoding ∧
       PF.Referee.StandardClayStatements.Clay_NavierStokes_Standard
