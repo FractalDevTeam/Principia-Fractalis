@@ -141,16 +141,38 @@ of mathematics and contains no proof of this statement --- it could not, since
 $\mathcal{T}_\infty$ is defined in the present work. It is cited here for the
 conceptual framing of Grothendieck's thought, which is what it supplies.
 
-There is no formalisation: a corpus-wide search of the Lean companion finds
-\emph{zero} modules mentioning a topos, and none relating
-$\mathcal{T}_\infty$ to a sheaf category. This is a \emph{specified task}
-rather than an impossibility --- the pinned mathlib carries 76 files under
-\texttt{CategoryTheory/Sites}, so sites, Grothendieck topologies and sheaves are
-available to state the claim against. What would be required, in order: define
-$\mathcal{C}_{\text{FRO}}$ as a category; verify that $J_{\text{fractal}}$
-satisfies the Grothendieck-topology axioms; prove
-$A_k \cong \text{Sh}(\mathcal{C}_k, J_k)$ at a single finite level; and only
-then address the limit.
+What would be required, in order: define $\mathcal{C}_{\text{FRO}}$ as a
+category; verify that $J_{\text{fractal}}$ satisfies the Grothendieck-topology
+axioms; prove $A_k \cong \text{Sh}(\mathcal{C}_k, J_k)$ at a single finite
+level; and only then address the limit. Revision 2 carries out the first two of
+those four, and the status of the theorem above is unchanged by it.
+
+The companion module
+\texttt{PF/Grothendieck/TernaryFractalSite\_2026\_11\_29.lean} realises
+$\mathcal{C}_{\text{FRO}}$ as the poset of ternary words under refinement. That
+is not a free choice of model: the substrate is the Glimm UHF algebra at
+$3^\infty$, whose level-$k$ factor is indexed by exactly the ternary words of
+length $k$, so the word poset is the substrate tower read as a site. On it the
+module constructs a Grothendieck topology with \texttt{top\_mem'},
+\texttt{pullback\_stable'} and \texttt{transitive'} all discharged, and exhibits
+the base-3 subdivision family $\{wi \to w\}_{i<3}$ as a covering sieve
+(\texttt{subdivision\_mem}). The construction is shown non-vacuous three ways:
+the empty sieve never covers (\texttt{bot\_not\_mem}), a complete subdivision
+does, and an \emph{incomplete} one does not
+(\texttt{firstChildOnly\_not\_mem}) --- so the topology separates complete from
+partial subdivision rather than admitting every family.
+
+Two limits on that, both material. First, the constructed topology is
+\emph{not} proved equal to $J_{\text{fractal}}$: $J_{\text{fractal}}$ is
+specified above by the coherence condition on $R_f$, the constructed topology is
+specified by refinement-density, and the companion proves only that the latter
+\emph{contains} the base-3 subdivision covers. Identifying the two is open and
+is not claimed. Second, steps three and four are untouched --- nothing in the
+companion identifies $A_k$ with a sheaf category, and as the step-three
+statement stands its two sides, a $C^*$-algebra and a category of sheaves,
+would first have to be placed in a common category before the claim could be
+stated at all. Theorem~\ref{thm:timeless_topos} therefore remains asserted, and
+$\mathcal{T}_\infty$ is not shown to be a topos.
 
 \begin{greenbox}[What Does This Mean?]
 \textbf{🟢 Interpretation:} The Timeless Field is not a "place" but a \textbf{logical structure}. It's the category of all possible fractal coherences. When we say "$\Phi$ exists in $\mathcal{T}_\infty$," we mean "$\Phi$ is a sheaf satisfying the fractal gluing conditions."
@@ -473,10 +495,14 @@ same scheme as the chapters.
 \item \textbf{ASSERTED (not derived)} --- Theorem~\ref{thm:timeless_topos},
   $\mathcal{T}_\infty \simeq \text{Sh}(\mathcal{C}_{\text{FRO}},
   J_{\text{fractal}})$. The accompanying sketch is a three-step programme whose
-  first step is not carried out; the site is not constructed; no Lean module in
-  the companion mentions a topos. Formalisable in principle --- the pinned
-  mathlib provides \texttt{CategoryTheory/Sites} --- and therefore a specified
-  task, not an impossibility.
+  first step is not carried out and the identification of $A_k$ with a sheaf
+  category is not proved. The \emph{site}, however, is now constructed:
+  revision 2's \texttt{TernaryFractalSite\_2026\_11\_29} builds
+  $\mathcal{C}_{\text{FRO}}$ as a category together with a Grothendieck
+  topology on it, all three axioms verified and the base-3 subdivision covers
+  exhibited. That discharges the first two of the four requirements listed
+  after the proof sketch. It does not prove this theorem, and the constructed
+  topology is not claimed to be $J_{\text{fractal}}$.
 \item \textbf{ASSERTED (not derived)} ---
   Theorem~\ref{thm:consciousness_cohomology}, $\Phi(\mathcal{C}) =
   H^1(\mathcal{C}, \mathbb{R})$. Supported by analogy; both sides would first
@@ -492,13 +518,32 @@ same scheme as the chapters.
   offered as analogy and carry no mathematical claim.
 \end{itemize}
 
-One connection the spine asserts is \emph{absent} from this manuscript and is
-recorded here rather than left implicit: no chapter or appendix relates the
-churn observable to the gluing arrow. The Lean companion now proves that the
-Frobenius churn scales by exactly $3$ under the substrate's own connecting map,
-so that the $3^{-k}$-weighted churn is the quantity that descends to
-$\mathcal{T}_\infty$; connecting that to the sheaf picture of this appendix is
-open, and is not claimed anywhere in this book.
+One connection the spine asserts was \emph{absent} from this manuscript, and
+revision 2 supplies half of it. The Lean companion proves that the Frobenius
+churn scales by exactly $3$ under the substrate's own connecting map, so that
+the $3^{-k}$-weighted churn is the quantity that descends to
+$\mathcal{T}_\infty$; that weight was found operator-side, by hand. On the site
+constructed in \texttt{TernaryFractalSite\_2026\_11\_29} the same weight is not
+a choice. The coherence condition displayed in
+Theorem~\ref{thm:timeless_topos}, taken at $\Psi_{\text{RQG}} \equiv 1$, is
+exact additivity across subdivision; additivity alone pins the \emph{class} of
+admissible weights to the Bernoulli products of total mass one
+(\texttt{prodWeight\_coherent}), and adding the substrate's own level-symmetry
+together with normalisation picks out $3^{-k}$ \emph{uniquely}
+(\texttt{coherent\_eq\_uniformWeight}). The converse holds too:
+$\Psi_{\text{RQG}} \equiv 1$ is the only constant weight that the substrate's
+$3^{-k}$ satisfies (\texttt{psi\_one\_forced}). Both hypotheses are shown
+load-bearing, so the uniqueness is sharp rather than an artefact of
+over-strong assumptions --- an asymmetric Bernoulli weight is coherent and
+normalised but is not $3^{-k}$, and the zero assignment is coherent and
+symmetric but is not $3^{-k}$ either. Two independent routes, the UHF
+connecting map and the gluing arithmetic of the site, therefore select the same
+weight, with no fitted constant anywhere.
+
+What remains open is the other half, and it is the larger half: the quantity
+the site relates to is the \emph{weight}, not the churn, and no sheaf of churn
+values is constructed. The result above does not relate the churn observable
+itself to the gluing arrow, and this book claims no more than that.
 
 \subsection{Open Questions}
 

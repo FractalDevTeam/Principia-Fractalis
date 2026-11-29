@@ -122,6 +122,7 @@ import PF.FiveWayFalsifiability
 import PF.Referee.MinimalSubstrateRigidityAnchorNecessity
 import PF.Referee.MinimalSubstrateRigidityIndependence
 import PF.Cosmology.VortexCavitationBridgeChecks
+import PF.Grothendieck.TernaryFractalSite_2026_11_29
 
 namespace PF.Referee.BookClaimLedger
 
@@ -1197,20 +1198,67 @@ def entry_clinical_unformalised : ClaimEntry where
     EMPIRICAL-UNTESTED per entry_ch2_threshold_empirical."
   obligation := PUnit.unit
 
-def entry_grothendieck_unformalised : ClaimEntry where
+def entry_grothendieck_site_open : ClaimEntry where
   id := "appendix-grothendieck"
   source := "appendix_grothendieck"
-  register := .unformalised
-  inventoryStatus := "no Lean counterpart — 0 citations"
-  leanName := ""
+  register := .openStatement
+  inventoryStatus := "OPEN — steps 1-2 of 4 landed 2026-11-29"
+  leanName := "PF/Grothendieck/TernaryFractalSite_2026_11_29.lean"
   statement := True
-  note := "The Grothendieck appendix. ZERO Lean citations. The corpus has \
-    375 files touching Grothendieck/descent/sheaf/gluing vocabulary -- \
-    including AlgebraicDeRhamD1Descent_r355 -- so this is the largest \
-    content-to-binding gap in the book: a great deal of Lean, and an \
-    appendix that cites none of it. The Grothendieck-gluing arrow of the \
-    spine has no formal anchor in the manuscript as written."
+  note := "The appendix asserts T_inf = Sh(C_FRO, J_fractal) and its own \
+    scope note lists four ordered requirements. (1) Define C_FRO as a \
+    category and (2) verify the Grothendieck-topology axioms LANDED \
+    2026-11-29 in TernaryFractalSite_2026_11_29: C_FRO is the poset of \
+    ternary words under refinement -- forced, not chosen, since the \
+    substrate's level-k UHF factor at 3^inf is indexed by exactly those -- \
+    and fractalTopology discharges top_mem', pullback_stable' and \
+    transitive' by hand, with the base-3 subdivision family exhibited as a \
+    covering sieve. Non-vacuity is tested three ways: bot never covers, a \
+    complete subdivision does, an INCOMPLETE one does not. (3) The \
+    identification of A_k with a sheaf category and (4) the limit are \
+    UNTOUCHED, and as (3) stands its two sides are a C-star algebra and a \
+    category of sheaves, which must be placed in a common category before \
+    the claim can be stated at all. ALSO NOT CLAIMED: fractalTopology is \
+    NOT proved equal to J_fractal. J_fractal is specified in the book by \
+    the coherence condition on R_f; fractalTopology is specified by \
+    refinement-density and is proved only to CONTAIN the subdivision \
+    covers. T_inf is not shown to be a topos and the appendix's theorem \
+    stays ASSERTED. This entry's earlier verdict -- ZERO Lean citations, no \
+    formal anchor for the spine's gluing arrow -- is superseded as to the \
+    SITE, and stands as to the THEOREM."
   obligation := PUnit.unit
+
+/-- The weight the gluing arrow forces. Kernel-linked: the obligation below
+    carries the term, so this cannot drift from the prose. -/
+def entry_grothendieck_weight_forced : ClaimEntry where
+  id := "appendix-grothendieck-weight"
+  source := "appendix_grothendieck"
+  register := .proved
+  inventoryStatus := "KERNEL-VERIFIED"
+  leanName := "PrincipiaTractalis.FractalSite.TWord.fractal_site_constructed"
+  statement :=
+    PrincipiaTractalis.FractalSite.TWord.Coherent
+        PrincipiaTractalis.FractalSite.TWord.uniformWeight
+      ∧ (∀ c : ℝ, PrincipiaTractalis.FractalSite.TWord.CoherentW (fun _ => c)
+          PrincipiaTractalis.FractalSite.TWord.uniformWeight → c = 1)
+  note := "ChurnUHFScaling_2026_11_26 proved operator-side that the \
+    Frobenius churn scales by exactly 3 under the substrate's connecting \
+    map, so the 3^(-k)-weighted churn is the quantity that can live on the \
+    limit. The fractal site reaches the SAME weight by an independent \
+    route: the appendix's own coherence condition at Psi = 1 is additivity \
+    across subdivision, which pins the CLASS to the Bernoulli products of \
+    total mass one, and level-symmetry plus normalisation then picks \
+    3^(-k) UNIQUELY. Psi = 1 is forced in turn -- it is the only constant \
+    weight that 3^(-k) satisfies, and that is the second conjunct carried \
+    here. Both hypotheses of the uniqueness are shown load-bearing (an \
+    asymmetric Bernoulli weight, and the zero assignment), so the result \
+    is sharp rather than an artefact of over-strong hypotheses. SCOPE: the \
+    quantity the site relates to is the WEIGHT, not the churn. No sheaf of \
+    churn values is constructed and the churn observable itself is still \
+    not related to the gluing arrow."
+  obligation := PLift.up
+    ⟨PrincipiaTractalis.FractalSite.TWord.uniformWeight_coherent,
+     PrincipiaTractalis.FractalSite.TWord.psi_one_forced⟩
 
 /-- The ledger. -/
 def ledger : List ClaimEntry :=
@@ -1249,7 +1297,7 @@ def ledger : List ClaimEntry :=
     entry_invariants_independent, entry_five_way_falsifiability,
     entry_ch08_unformalised, entry_ch11_unformalised,
     entry_ch12_unformalised, entry_clinical_unformalised,
-    entry_grothendieck_unformalised ]
+    entry_grothendieck_site_open, entry_grothendieck_weight_forced ]
 
 /-! ## §4 — The gates
 
@@ -1259,9 +1307,9 @@ asserted. They are deliberately cheap, so they can run in CI. -/
 /-- Coverage gate: the ledger has the expected number of entries. Bump
     this deliberately when an entry is added, so a silent deletion fails
     the build. -/
-theorem ledger_coverage : ledger.length = 57 := rfl
+theorem ledger_coverage : ledger.length = 58 := rfl
 
-/-- **The honesty gate.** Six of these ten entries are *not* in the
+/-- **The honesty gate.** Seven of these twelve entries are *not* in the
     `proved` register, and the type system has already forced each to
     discharge its own obligation — in particular the three `analogue`
     entries each exhibit, in the kernel, what the encoded claim is
@@ -1280,8 +1328,10 @@ theorem ledger_registers :
     entry_ns_encoding.register = .analogue ∧
     entry_fermat_encoding.register = .analogue ∧
     entry_fermat_n4_diff.register = .proved ∧
-    entry_rh_external.register = .external :=
-  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+    entry_rh_external.register = .external ∧
+    entry_grothendieck_site_open.register = .openStatement ∧
+    entry_grothendieck_weight_forced.register = .proved :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- **★ The carriers, by `rfl`.**
 
@@ -1319,5 +1369,7 @@ theorem analogue_entries_disclosed :
 #print axioms ledger_coverage
 #print axioms ledger_registers
 #print axioms analogue_entries_disclosed
+#print axioms entry_grothendieck_site_open
+#print axioms entry_grothendieck_weight_forced
 
 end PF.Referee.BookClaimLedger
