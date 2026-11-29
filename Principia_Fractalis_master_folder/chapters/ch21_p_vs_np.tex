@@ -11,7 +11,7 @@ In this chapter, we provide \textbf{rigorous mathematical foundations and comput
 \item Present conjectures connecting these values to closed forms: $\frac{\pi}{10\sqrt{2}}$ and $\frac{\pi(\sqrt{5}-1)}{30\sqrt{2}}$
 \item Introduce \textbf{fractal analytic continuation} as a conjectural framework for branch selection
 \item Show fractal dimension separation: $\dim_{\text{frac}}(P) = \sqrt{2} < \varphi + 1/4 = \dim_{\text{frac}}(NP)$
-\item Validate framework across 143 problems (100\% empirical coherence)%
+\item Exhibit cross-field coherence across the 142-problem panel (uniform 100\% coherent response, 75 fields) --- an empirical universality demonstration, not a validation of correctness%
 
 \end{itemize}
 
@@ -1144,17 +1144,45 @@ Before presenting the theoretical evidence, we state the coherence figure that
 earlier editions of this chapter offered as its empirical foundation, together
 with the measurement that withdraws it:
 
-\begin{theorem}[Universal Coherence --- empirical]\label{thm:universal-coherence}
-Across 143 diverse computational problems spanning multiple domains (optimization, number theory, graph theory, logic, cryptography), the fractal resonance framework achieves:
+\begin{remark}[Universal cross-field coherence --- empirical observation]\label{thm:universal-coherence}
+Across the preserved dataset of \textbf{142} diverse problems spanning many
+scientific fields --- number theory, topology, computation, geometry, dynamical
+systems, quantum theory and others, 75 distinct \texttt{category} labels in all
+--- the classical fractal-resonance structure returns a maximal coherent
+response in every case:
 \begin{equation}
-\boxed{\text{Fractal Coherence} = 100\% \text{ for } 143/143 \text{ problems}}
+\boxed{\text{Fractal Coherence} = 100\% \text{ for } 142/142 \text{ problems}}
 \end{equation}
-with critical values consistently measured as:
-\begin{align}
-\alpha_P &= \sqrt{2} \approx 1.41421356 \\
-\alpha_{NP} &= \varphi + \frac{1}{4} \approx 1.86803399
-\end{align}
-\end{theorem}
+This is the object of the panel: \emph{one} resonance structure responding
+uniformly across fields that share no common technique, which is a universality
+demonstration. It is \textbf{not} a solve-rate claim, and the panel was never
+intended to separate settled problems from open ones --- 113 of the 142 rows are
+marked \texttt{Open} and 29 are settled (Perelman, Wiles, Faltings, Hales, de
+Branges, Mih\u{a}ilescu, Piccirillo, Adams, Huang among them).
+\end{remark}
+
+\begin{remark}[The count, and the set's name]
+The preserved CSV
+(\texttt{Papers/Data/principia\_fractalis\_143\_problems\_IBM\_dataset.csv})
+contains \textbf{142} data rows, which is the figure used above and the figure
+appendix~\ref{app:substrate-bundle-closure-2026-06-18-19}'s empirical anchor~6 already
+carries. ``143'' is retained only where it names the panel historically (and in
+the Lean module name \texttt{PF.Empirical.HundredFortyThreeProblems}); as a
+count of measured rows the correct number is 142.
+\end{remark}
+
+\begin{remark}[What the panel does not exercise]
+The per-problem \texttt{fractal\_dimension} values driving this panel
+(P-vs-NP $1.618$, Navier--Stokes $1.667$, Yang--Mills $2.15$, Hodge $2.1$) are
+the \emph{pre-$\alpha$-skeleton} set, so the panel does not use this book's own
+$\alpha$ values, and its \texttt{peak\_alpha} column takes 89 distinct values
+rather than clustering on $\sqrt{2}$ and $\varphi + 1/4$. The panel and the
+$\alpha$-skeleton are therefore \textbf{independent} pieces of evidence rather
+than one confirming the other --- and in particular this panel must not be
+conflated with the IBM Galois-pair anchor
+($\alpha_{RH} = 3/2$, $\alpha_{NP} = \varphi + 1/4$,
+\texttt{PF.IBMPeaksGaloisPair}), which rests on a different artifact.
+\end{remark}
 
 \empiricalclaim{The 100\% / 143-of-143 figure is an \emph{empirical observation} from the 2026-05-23 IBM Quantum hardware run (143 problems drawn from the Smale 1998 / DARPA 2008 catalogs; CSV + run script preserved at \texttt{ARCHIVE/ibm\_quantum\_2026-05-23/}).  It is \textbf{not} a mathematical theorem across any infinite family, and it is not what makes P versus NP open or closed.  The subsection title ``Why It Is Not Evidence'' announces precisely this: a single-dataset coherence figure on hardware is a measurement, not a separation-of-complexity-classes argument.  The only kernel-verified statement in this chapter's Lean companion is the real-number inequality \texttt{PF.SpectralGap.P\_neq\_NP} ($\mathtt{spectral\_gap} \ne 0$); the bridge from that to the literal $\mathbf{P} \ne \mathbf{NP}$ is conditional on the V2/V3 faithful-separator premise (open).}
 
@@ -1170,18 +1198,34 @@ Think of this as a physics experiment: we measured 143 different physical system
 \end{itemize}
 \end{intuitive}
 
-\begin{remark}[Statistical Significance]
-The probability of observing 100\% coherence across 143 independent problems by chance is:
-\begin{equation}
-P(\text{all 143 by chance}) < 10^{-43}
-\end{equation}
-assuming even a generous 95\% baseline success rate. This is comparable to the statistical confidence used to confirm the Higgs boson (5σ ≈ $10^{-7}$).
+\begin{remark}[Why no $p$-value is quoted here --- withdrawn 2026-11-29]
+Earlier editions of this chapter reported
+$P(\text{all }143\text{ by chance}) < 10^{-43}$ on a stated $95\%$ baseline, and
+compared it to the $5\sigma$ Higgs threshold. \textbf{That figure is withdrawn},
+for two independent reasons.
+
+First, there is no trial model to compute it from. The coherence column is
+\emph{one deterministic formula} (a classical base-3 digit-sum series,
+$n_{\max} = 300$, scored as a mean modulus-squared) evaluated 142 times. Its
+output is a function of the inputs, not a Bernoulli draw, so independent trials
+--- the assumption the $10^{-43}$ rests on --- do not exist. Second, even taking
+the stated baseline at face value, the arithmetic does not give that number:
+$0.95^{142} \approx 7 \times 10^{-4}$, some thirty-nine orders of magnitude away
+from $10^{-43}$.
+
+Nothing about the panel is weakened by this withdrawal, because a universality
+demonstration neither needs nor can carry a $p$-value. The subsection title
+``and Why It Is Not Evidence'' is the correct posture, and the $10^{-43}$
+contradicted it. What the panel exhibits --- a uniform coherent response across
+75 fields under a single structure --- is stated in
+Remark~\ref{thm:universal-coherence} and is the stronger claim, because it
+is what was actually measured.
 \end{remark}
 
 \subsection{Three Independent Lines of Evidence}
 
 \begin{conjecture}[Main Conjecture: P $\neq$ NP]\label{thm:main-p-neq-np}
-Motivated by an empirical fractal-coherence observation on the 143-problem IBM Quantum dataset (see Theorem~\ref{thm:universal-coherence} and its \texttt{\textbackslash empiricalclaim} block above), we conjecture: \textbf{P $\neq$ NP}.  This is a conjecture, not a theorem; the Clay P versus NP question is not decided by any computation in this chapter.
+Motivated by an empirical fractal-coherence observation on the 143-problem IBM Quantum dataset (see Remark~\ref{thm:universal-coherence} and its \texttt{\textbackslash empiricalclaim} block above), we conjecture: \textbf{P $\neq$ NP}.  This is a conjecture, not a theorem; the Clay P versus NP question is not decided by any computation in this chapter.
 \end{conjecture}
 
 \begin{evidence}
@@ -1235,7 +1279,7 @@ For NP at critical value $\alpha_{NP} = \varphi + 1/4$:
 
 Computational experiments show NP languages consistently require \textit{higher consciousness threshold} (Δch₂ ≈ 0.0454, corrected 2026-10-03 --- the chapter's own two displayed values give $0.99538 - 0.95 = 0.04538$; the previously printed $0.0054$ appears to drop a digit) than P languages—the certificate structure demands greater crystallization in $\mathcal{T}_\infty$.
 
-This consciousness-threshold separation is observed in 143 of the 143 problems in the 2026-05-23 IBM Quantum dataset (Smale 1998 / DARPA 2008 catalog subset; see the empirical-claim block at Theorem~\ref{thm:universal-coherence}).  It is an observation on this specific dataset, not a general proof.
+This consciousness-threshold separation is observed in all 142 problems in the 2026-05-23 IBM Quantum dataset (Smale 1998 / DARPA 2008 catalog subset; see the empirical-claim block at Theorem~\ref{thm:universal-coherence}).  It is an observation on this specific dataset, not a general proof.
 \end{evidence}
 
 \begin{remark}[Independence of Evidence]
@@ -1682,7 +1726,7 @@ The \textbf{Principia Fractalis Conjectures} (Conjectures \ref{conj:polylog-spec
 
 \subsection{Computational Figures from the 143-Problem Set}
 
-These figures come from the 2026-05-23 IBM Quantum hardware run described at Theorem~\ref{thm:universal-coherence}; they are empirical measurements on that specific dataset.
+These figures come from the 2026-05-23 IBM Quantum hardware run described at Remark~\ref{thm:universal-coherence}; they are empirical measurements on that specific dataset.
 
 \begin{itemize}
 \item \textbf{Fractal Coherence (observed)}: all 143 problems in the dataset achieve $\chi_P = \chi_{NP} = 1.0000$
