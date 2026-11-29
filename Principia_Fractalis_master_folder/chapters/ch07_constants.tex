@@ -153,11 +153,62 @@ with $1/10$ or with any other coefficient, can represent a function carrying a
 logarithmic singularity at the expansion point. The $1/10$ therefore does not
 come from the polylogarithm.
 
-The ``$10$'' in $\pi/10$ has a different and verified source: it is the Coxeter
-number $h(H_3) = 10$ of the icosahedral group, $\pi/10$ being the half-argument
-of the primitive Coxeter eigenvalue, with $\sin(\pi/10) = 1/(2\varphi)$ exactly
---- machine-checked and axiom-free in \texttt{PF/H3CoxeterOrigin.lean} and stated
-at Theorem~\ref{thm:universal_frequency}.
+The ``$10$'' in $\pi/10$ is identified with the Coxeter number $h(H_3) = 10$ of
+the icosahedral group, $\pi/10$ being the half-argument of the primitive Coxeter
+eigenvalue, with $\sin(\pi/10) = 1/(2\varphi)$ exactly --- machine-checked and
+axiom-free in \texttt{PF/H3CoxeterOrigin.lean} and stated at
+Theorem~\ref{thm:universal_frequency}.
+
+\medskip
+\noindent\emph{What that identification is, and is not} (2026-11-29, stated at
+the strength the kernel supports). Three distinct things are involved and only
+the middle one is soft:
+
+\begin{enumerate}
+\item \textbf{Derived.} $h(H_3) = 10$ is not stipulated. The H$_3$ Coxeter data
+  are built from Mathlib's own classification datum \texttt{CoxeterMatrix.H}$_3$
+  and the order-$10$ Coxeter element is pinned by
+  \texttt{H3\_coxeterElement\^{}5 = -1}
+  (\texttt{PF/H3CoxeterDiagramDerivation.lean}). After that file the four
+  literals $\{10, \{1,5,9\}, 15, 4\}$ are theorems, not \texttt{def}s believed.
+\item \textbf{Definitional.} The identification of \emph{this chapter's}
+  normalisation with that number is an identity between two things each fixed as
+  $10$: \texttt{framework\_pi\_10\_eq\_pi\_over\_H3\_coxeter\_number} unfolds
+  \texttt{pi\_10 := }$\pi/10$ and \texttt{H3\_Coxeter\_number := 10} and closes
+  by \texttt{norm\_num}. Its own docstring calls it ``a pure structural identity
+  (not dependent on minimal-rigidity)''. It is therefore a \emph{verified
+  identity}, not a derivation of the normalisation, exactly as
+  Theorem~\ref{thm:pi-ten-scaling} already says the $1/10$ is unconstrained by
+  the limit.
+\item \textbf{Forced.} The golden-ratio leg, by contrast, \emph{is} forced.
+  Under the minimal-rigidity hypotheses $\alpha_{\text{Hodge}} = \varphi$ is a
+  consequence, not a choice (\texttt{unified\_alpha\_skeleton\_forced\_by\_%
+minimal\_invariants}), so the icosahedral--golden bridge holds parametrically:
+  $\sin(\pi/10) = 1/(2\alpha_{\text{Hodge}})$
+  (\texttt{unified\_minimal\_forces\_sin\_pi\_div\_ten\_eq\_inv\_two\_a\_Hodge},
+  \texttt{PF/Referee/MinimalRigidityForcesH3CoxeterGeometry.lean}, three-axiom
+  bar). The $\varphi$ that makes $\sin(\pi/10)$ icosahedral is supplied by the
+  substrate, not assumed.
+\end{enumerate}
+
+\noindent What the normalisation \emph{can} now be written as, with its H$_3$
+dependence explicit and single-sourced: the proven analytic content is the
+B-clean rectangle invariant $\alpha\,(\pi/2 - \Im R_f^{\text{princ}}(\alpha)) =
+\pi/2$, which contains no $10$ and no $5$. Setting
+$\lambda_0(\alpha) := (2/h(H_3))\,(\pi/2 - \Im R_f^{\text{princ}}(\alpha))$
+reproduces this chapter's coupling exactly and yields
+$\lambda_0(\alpha)\cdot\alpha = \pi/h(H_3)$ as a theorem, with the factor
+$1/5$ of the B-clean identity being precisely $2/h(H_3)$
+(\texttt{PF/UniversalCouplingH3\_2026\_11\_29.lean}: \texttt{universal\_%
+coupling\_H3}, \texttt{two\_div\_coxeter\_eq\_one\_fifth}, three-axiom bar).
+Every occurrence of H$_3$ in the coupling is thereby carried by the one derived
+integer $h(H_3)$ rather than by a free constant. This replaces the previous
+justification of that factor, which was the literal spectral reading
+$\lambda_0(H_\alpha) = \pi/(10\alpha)$ --- and that reading is \emph{refuted}
+(Chapter~\ref{ch:p-vs-np}; \texttt{PolylogResonanceOrthogonalityCapstone}
+clause~(X)). Whether the operator $H_\alpha$ \emph{inherits} H$_3$ structure,
+which is what would make $\pi/10$ derived outright, remains open --- see
+Chapter~\ref{ch:spectral_unity}.
 \end{level2}
 
 \begin{level3}[Information-Theoretic Interpretation]
@@ -174,8 +225,9 @@ $\{0, 1, 2\}$, so the expansion carries Shannon entropy exactly $k \log 3$, and
 $D_3(n)$ --- the sum of those digits --- has mean $k$ and variance $2k/3$.
 
 None of this yields a factor of $1/10$, and it is not meant to. The ``$10$'' in
-$\pi/10$ is the icosahedral Coxeter number
-(Theorem~\ref{thm:universal_frequency}), not the output of a discretisation
+$\pi/10$ is identified with the icosahedral Coxeter number
+(Theorem~\ref{thm:universal_frequency}) --- a verified identity whose three
+layers are separated above --- and is in no case the output of a discretisation
 argument.
 \end{level3}
 
