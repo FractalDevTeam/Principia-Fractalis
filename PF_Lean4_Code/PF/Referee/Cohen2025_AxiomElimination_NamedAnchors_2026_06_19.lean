@@ -46,29 +46,35 @@ namespace PF.Referee.Cohen2025_AxiomElimination_NamedAnchors_2026_06_19
 /-- **Cohen 2025 p_eq_np_spectrum_collapse elimination citation marker.**
     Prior-work artifact at `Papers/PriorWork_AxiomElimination_Nov2025/`.
     Bibliographic reference. -/
-def Cohen2025_EliminationOfPEqNPSpectrumCollapse_Anchor : Prop := True
+def Cohen2025_EliminationOfPEqNPSpectrumCollapse_Anchor : String :=
+  "**Cohen 2025 p_eq_np_spectrum_collapse elimination citation marker.** Prior-work artifact at `Papers/PriorWork_AxiomElimination_Nov2025/`. Bibliographic reference."
 
 /-- **Cohen 2025 operator_collapse_under_p_eq_np elimination citation marker.**
     P=NP → α_NP = α_P. Same prior-work. Bibliographic reference. -/
-def Cohen2025_EliminationOfOperatorCollapseUnderPEqNP_Anchor : Prop := True
+def Cohen2025_EliminationOfOperatorCollapseUnderPEqNP_Anchor : String :=
+  "**Cohen 2025 operator_collapse_under_p_eq_np elimination citation marker.** P=NP → α_NP = α_P. Same prior-work. Bibliographic reference."
 
 /-- **Cohen 2025 shell_has_natural_frequency elimination citation marker.**
     Toroidal quantization. Same prior-work. Bibliographic reference. -/
-def Cohen2025_EliminationOfShellHasNaturalFrequency_Anchor : Prop := True
+def Cohen2025_EliminationOfShellHasNaturalFrequency_Anchor : String :=
+  "**Cohen 2025 shell_has_natural_frequency elimination citation marker.** Toroidal quantization. Same prior-work. Bibliographic reference."
 
 /-- **Cohen 2025 embedding_strictly_monotone elimination citation marker.**
     Spectral embedding monotonicity via r²/(1+r²). Same prior-work.
     Bibliographic reference. -/
-def Cohen2025_EliminationOfEmbeddingStrictlyMonotone_Anchor : Prop := True
+def Cohen2025_EliminationOfEmbeddingStrictlyMonotone_Anchor : String :=
+  "**Cohen 2025 embedding_strictly_monotone elimination citation marker.** Spectral embedding monotonicity via r²/(1+r²). Same prior-work. Bibliographic reference."
 
 /-- **Cohen 2025 certificate-elimination strategy citation marker.**
     P=NP eliminates certificates → operator forms converge → α converges
     → λ₀ converges. Same prior-work. Bibliographic reference. -/
-def Cohen2025_CertificateEliminationStrategy_Anchor : Prop := True
+def Cohen2025_CertificateEliminationStrategy_Anchor : String :=
+  "**Cohen 2025 certificate-elimination strategy citation marker.** P=NP eliminates certificates → operator forms converge → α converges → λ₀ converges. Same prior-work. Bibliographic reference."
 
 /-- **Cohen 2025 four-axiom-replacement audit citation marker.** The
     audit-trail certificate for the four-axiom elimination path.
     Same prior-work. Bibliographic reference. -/
-def Cohen2025_FourAxiomReplacementAudit_Anchor : Prop := True
+def Cohen2025_FourAxiomReplacementAudit_Anchor : String :=
+  "**Cohen 2025 four-axiom-replacement audit citation marker.** The audit-trail certificate for the four-axiom elimination path. Same prior-work. Bibliographic reference."
 
 end PF.Referee.Cohen2025_AxiomElimination_NamedAnchors_2026_06_19

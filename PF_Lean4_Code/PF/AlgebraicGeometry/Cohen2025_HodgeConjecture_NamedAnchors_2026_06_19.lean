@@ -61,31 +61,37 @@ namespace PF.AlgebraicGeometry.Cohen2025_HodgeConjecture_NamedAnchors_2026_06_19
     Theorem "Main Theorem - Resolution of the Hodge Conjecture". Prior-
     work artifact at `Papers/PriorWork_HodgeConjecture_2025/`.
     Bibliographic reference. -/
-def Cohen2025_HodgeMainTheorem_Anchor : Prop := True
+def Cohen2025_HodgeMainTheorem_Anchor : String :=
+  "**Cohen 2025 Main Theorem citation marker.** 'Complete Proof of the Hodge Conjecture via Consciousness Crystallization, Fractal Resonance, and Spectral Concentration', Pablo Cohen, 2025 manuscript, Theorem 'Main Theorem - Resolution of the Hodge Conjecture'. Prior- work artifact at `Papers/PriorWork_HodgeConjecture_2025/`. Bibliographic reference."
 
 /-- **Cohen 2025 Universal Threshold citation marker.** The σ_c = 0.95
     percolation-derived threshold. Same manuscript, "Percolation
     Threshold" theorem. Bibliographic reference. -/
-def Cohen2025_UniversalThreshold095_Anchor : Prop := True
+def Cohen2025_UniversalThreshold095_Anchor : String :=
+  "**Cohen 2025 Universal Threshold citation marker.** The σ_c = 0.95 percolation-derived threshold. Same manuscript, 'Percolation Threshold' theorem. Bibliographic reference."
 
 /-- **Cohen 2025 Spectral Concentration → Algebraic citation marker.**
     σ_conc(ξ) ≥ 0.95 forces ξ ∈ Alg^p(X) via Hankel rank extraction.
     Same manuscript. Bibliographic reference. -/
-def Cohen2025_SpectralConcentrationForcesAlgebraic_Anchor : Prop := True
+def Cohen2025_SpectralConcentrationForcesAlgebraic_Anchor : String :=
+  "**Cohen 2025 Spectral Concentration → Algebraic citation marker.** σ_conc(ξ) ≥ 0.95 forces ξ ∈ Alg^p(X) via Hankel rank extraction. Same manuscript. Bibliographic reference."
 
 /-- **Cohen 2025 Cross-Variety Validation citation marker.**
     σ = 1.000000 across Calabi-Yau threefolds, K3 surfaces, abelian
     varieties, complete intersections. JSON validation artifacts
     preserved in prior-work tree. Bibliographic reference. -/
-def Cohen2025_PerfectSigmaUnityCrossVarietyValidation_Anchor : Prop := True
+def Cohen2025_PerfectSigmaUnityCrossVarietyValidation_Anchor : String :=
+  "**Cohen 2025 Cross-Variety Validation citation marker.** σ = 1.000000 across Calabi-Yau threefolds, K3 surfaces, abelian varieties, complete intersections. JSON validation artifacts preserved in prior-work tree. Bibliographic reference."
 
 /-- **Cohen 2025 Golden-Ratio Optimality citation marker.** Optimality
     of the golden ratio for spectral concentration in R_f^α.
     Bibliographic reference. -/
-def Cohen2025_OptimalityOfGoldenRatio_Anchor : Prop := True
+def Cohen2025_OptimalityOfGoldenRatio_Anchor : String :=
+  "**Cohen 2025 Golden-Ratio Optimality citation marker.** Optimality of the golden ratio for spectral concentration in R_f^α. Bibliographic reference."
 
 /-- **Cohen 2025 Hodge-α = π/2 citation marker.** Hodge-axis assignment
     in the unified six-axis α-table. Bibliographic reference. -/
-def Cohen2025_HodgeAlphaEqualsPiOverTwo_Anchor : Prop := True
+def Cohen2025_HodgeAlphaEqualsPiOverTwo_Anchor : String :=
+  "**Cohen 2025 Hodge-α = π/2 citation marker.** Hodge-axis assignment in the unified six-axis α-table. Bibliographic reference."
 
 end PF.AlgebraicGeometry.Cohen2025_HodgeConjecture_NamedAnchors_2026_06_19

@@ -54,36 +54,43 @@ namespace PF.Referee.Cohen2025_UnifiedClayChallenge_NamedAnchors_2026_06_19
     of nuclear C*-algebras over fractal operator spaces. Prior-work
     artifact at `Papers/PriorWork_ClayMillenniumChallenge_2025/`.
     Bibliographic reference. -/
-def Cohen2025_TimelessFieldPhi_Anchor : Prop := True
+def Cohen2025_TimelessFieldPhi_Anchor : String :=
+  "**Cohen 2025 Timeless Field Φ citation marker.** Projective limit of nuclear C*-algebras over fractal operator spaces. Prior-work artifact at `Papers/PriorWork_ClayMillenniumChallenge_2025/`. Bibliographic reference."
 
 /-- **Cohen 2025 Fractal Resonance Function citation marker.**
     R_f(α, x) via inverse Mellin transform of
     ζ_f(s) = Σ χ_α(n) n^{-s}. Same manuscript. Bibliographic reference. -/
-def Cohen2025_FractalResonanceFunction_Anchor : Prop := True
+def Cohen2025_FractalResonanceFunction_Anchor : String :=
+  "**Cohen 2025 Fractal Resonance Function citation marker.** R_f(α, x) via inverse Mellin transform of ζ_f(s) = Σ χ_α(n) n^{-s}. Same manuscript. Bibliographic reference."
 
 /-- **Cohen 2025 critical-point principle citation marker.**
     ∇_α R_f = 0 as cross-axis selection mechanism. Same manuscript.
     Bibliographic reference. -/
-def Cohen2025_UniversalCriticalPointPrinciple_Anchor : Prop := True
+def Cohen2025_UniversalCriticalPointPrinciple_Anchor : String :=
+  "**Cohen 2025 critical-point principle citation marker.** ∇_α R_f = 0 as cross-axis selection mechanism. Same manuscript. Bibliographic reference."
 
 /-- **Cohen 2025 IBM hardware RH coherence citation marker.**
     Coherence = 1.0000, energy = 1.0000, impedance = 0.0001, solution
     time = 0.0321 s. Same manuscript. Bibliographic reference. -/
-def Cohen2025_IBMHardwareRHCoherenceUnity_Anchor : Prop := True
+def Cohen2025_IBMHardwareRHCoherenceUnity_Anchor : String :=
+  "**Cohen 2025 IBM hardware RH coherence citation marker.** Coherence = 1.0000, energy = 1.0000, impedance = 0.0001, solution time = 0.0321 s. Same manuscript. Bibliographic reference."
 
 /-- **Cohen 2025 six-axis verification metrics citation marker.**
     Table 1 of the manuscript: metrics across P vs NP, RH, NS, YM,
     BSD, Hodge. Same manuscript. Bibliographic reference. -/
-def Cohen2025_SixAxisVerificationMetrics_Anchor : Prop := True
+def Cohen2025_SixAxisVerificationMetrics_Anchor : String :=
+  "**Cohen 2025 six-axis verification metrics citation marker.** Table 1 of the manuscript: metrics across P vs NP, RH, NS, YM, BSD, Hodge. Same manuscript. Bibliographic reference."
 
 /-- **Cohen 2025 383× speedup citation marker.** Average speedup
     383.37× vs traditional quantum computing (Table 2). Same manuscript.
     Bibliographic reference. -/
-def Cohen2025_QuantumSpeedup383x_Anchor : Prop := True
+def Cohen2025_QuantumSpeedup383x_Anchor : String :=
+  "**Cohen 2025 383× speedup citation marker.** Average speedup 383.37× vs traditional quantum computing (Table 2). Same manuscript. Bibliographic reference."
 
 /-- **Cohen 2025 C_QC coupling citation marker.** Consciousness-coupling
     term C_QC = ∫ R_f* dR_f as YM / BSD cross-axis link. Same manuscript.
     Bibliographic reference. -/
-def Cohen2025_ConsciousnessCouplingCQC_Anchor : Prop := True
+def Cohen2025_ConsciousnessCouplingCQC_Anchor : String :=
+  "**Cohen 2025 C_QC coupling citation marker.** Consciousness-coupling term C_QC = ∫ R_f* dR_f as YM / BSD cross-axis link. Same manuscript. Bibliographic reference."
 
 end PF.Referee.Cohen2025_UnifiedClayChallenge_NamedAnchors_2026_06_19
