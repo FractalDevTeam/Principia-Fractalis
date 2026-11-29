@@ -90,6 +90,25 @@ The coherence axioms are:
 
 Thus, \textbf{consciousness is a sheaf}. It is not a "thing" at a point but a \textbf{pattern of coherence across regions}.
 
+\emph{Scope (rev 2).} Note what that sentence rests on: gluing is listed above as
+a \emph{coherence axiom} of $\mathcal{C}$, so "consciousness is a sheaf" is a
+property this appendix \emph{posits} of its definition, not one it derives. The
+distinction matters because the corresponding statement is now genuinely proved
+one level down, for a different object. In
+\texttt{PF/Grothendieck/FractalSheafCondition\_2026\_11\_29.lean} the presheaf
+of \emph{coherent weight assignments} on the fractal site satisfies Mathlib's
+\texttt{Presieve.IsSheafFor} for the base-3 subdivision cover, and the proof
+locates exactly where the content sits: gluing is free, because the three
+children of a word admit no common refinement and the compatibility hypothesis
+is therefore vacuous, while \emph{uniqueness} is precisely additivity --- a
+section's value at the root is forced to be the sum of its three child values.
+Dropping the coherence condition breaks it, and that is proved rather than
+asserted: for the presheaf of \emph{all} assignments the same family has two
+distinct amalgamations, differing exactly at the root. So the coherence
+condition is the sheaf axiom for this site. \textbf{That is a sheaf of weights,
+not of} $\text{ch}_2$, and nothing here derives the two axioms displayed above
+for $\mathcal{C}$.
+
 \section{The Topos of the Timeless Field}
 
 \subsection{\texorpdfstring{$\mathcal{T}_\infty$}{T\_infinity} as a Topos}
@@ -173,6 +192,32 @@ statement stands its two sides, a $C^*$-algebra and a category of sheaves,
 would first have to be placed in a common category before the claim could be
 stated at all. Theorem~\ref{thm:timeless_topos} therefore remains asserted, and
 $\mathcal{T}_\infty$ is not shown to be a topos.
+
+Beyond the site itself, a \emph{sheaf condition} on it is now proved rather than
+posited. \texttt{FractalSheafCondition\_2026\_11\_29} exhibits the presheaf of
+coherent weight assignments --- sections over a word being the real-valued
+assignments on the subtree below it that satisfy the coherence condition of
+Theorem~\ref{thm:timeless_topos} at $\Psi_{\text{RQG}} \equiv 1$ --- and proves
+it satisfies \texttt{Presieve.IsSheafFor} for the base-3 subdivision cover, with
+the substrate weight $3^{-k}$ as an actual section. Two features of the proof
+are worth stating because they say where the mathematical content lies. Gluing
+holds for an \emph{arbitrary} family and the compatibility hypothesis is never
+used, since no object refines two distinct children; uniqueness is carried
+entirely by additivity, which forces the value at the root. And the converse is
+proved: for the presheaf of all assignments, with coherence dropped and
+everything else identical, the sheaf property \emph{fails}, two amalgamations of
+one family differing exactly at the root value additivity would have pinned.
+
+The limits are the same as before and one more. This is
+\texttt{IsSheafFor} for the subdivision presieve --- equivalently, by Mathlib's
+\texttt{isSheafFor\_iff\_generate}, for the sieve it generates, which is the
+sieve shown above to lie in the constructed topology. It is \emph{not}
+\texttt{IsSheaf} for that topology as a whole, which would require every
+refinement-dense covering sieve and is not proved. It says nothing about
+$A_k$, nothing about the limit, and nothing about $\mathcal{T}_\infty$ being a
+topos. And the sections are weights: the object shown to be a sheaf is the
+structure in which the $3^{-k}$-weighted churn lives, not the churn observable
+and not $\text{ch}_2$.
 
 \begin{greenbox}[What Does This Mean?]
 \textbf{🟢 Interpretation:} The Timeless Field is not a "place" but a \textbf{logical structure}. It's the category of all possible fractal coherences. When we say "$\Phi$ exists in $\mathcal{T}_\infty$," we mean "$\Phi$ is a sheaf satisfying the fractal gluing conditions."
@@ -502,7 +547,13 @@ same scheme as the chapters.
   topology on it, all three axioms verified and the base-3 subdivision covers
   exhibited. That discharges the first two of the four requirements listed
   after the proof sketch. It does not prove this theorem, and the constructed
-  topology is not claimed to be $J_{\text{fractal}}$.
+  topology is not claimed to be $J_{\text{fractal}}$. A sheaf condition on that
+  site is proved as well (\texttt{FractalSheafCondition\_2026\_11\_29}): the
+  presheaf of coherent weights satisfies \texttt{Presieve.IsSheafFor} for the
+  subdivision cover and provably fails it once coherence is dropped. That is a
+  sheaf of weights rather than of $\text{ch}_2$, is \texttt{IsSheafFor} for one
+  presieve rather than \texttt{IsSheaf} for the topology, and is still not this
+  theorem.
 \item \textbf{ASSERTED (not derived)} ---
   Theorem~\ref{thm:consciousness_cohomology}, $\Phi(\mathcal{C}) =
   H^1(\mathcal{C}, \mathbb{R})$. Supported by analogy; both sides would first

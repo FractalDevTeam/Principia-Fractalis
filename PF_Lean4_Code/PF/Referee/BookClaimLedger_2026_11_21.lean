@@ -123,6 +123,7 @@ import PF.Referee.MinimalSubstrateRigidityAnchorNecessity
 import PF.Referee.MinimalSubstrateRigidityIndependence
 import PF.Cosmology.VortexCavitationBridgeChecks
 import PF.Grothendieck.TernaryFractalSite_2026_11_29
+import PF.Grothendieck.FractalSheafCondition_2026_11_29
 
 namespace PF.Referee.BookClaimLedger
 
@@ -1260,6 +1261,43 @@ def entry_grothendieck_weight_forced : ClaimEntry where
     ⟨PrincipiaTractalis.FractalSite.TWord.uniformWeight_coherent,
      PrincipiaTractalis.FractalSite.TWord.psi_one_forced⟩
 
+/-- The sheaf condition on the fractal site. Kernel-linked: the obligation
+    carries both directions, so neither can drift from the prose. -/
+def entry_grothendieck_sheaf : ClaimEntry where
+  id := "appendix-grothendieck-sheaf"
+  source := "appendix_grothendieck"
+  register := .proved
+  inventoryStatus := "KERNEL-VERIFIED"
+  leanName := "PrincipiaTractalis.FractalSite.TWord.sheaf_condition_established"
+  statement :=
+    CategoryTheory.Presieve.IsSheafFor PrincipiaTractalis.FractalSite.TWord.cohPresheaf
+        (PrincipiaTractalis.FractalSite.TWord.subdivision (PrincipiaTractalis.FractalSite.TWord.mk []))
+      ∧ ¬ CategoryTheory.Presieve.IsSheafFor PrincipiaTractalis.FractalSite.TWord.allPresheaf
+        (PrincipiaTractalis.FractalSite.TWord.subdivision (PrincipiaTractalis.FractalSite.TWord.mk []))
+  note := "The appendix DEFINES a presheaf of consciousness fields and lists \
+    gluing among its coherence AXIOMS, so its 'consciousness is a sheaf' is \
+    posited of that definition, not derived. One level down the analogous \
+    statement is now PROVED, for weights: the presheaf of coherent weight \
+    assignments satisfies Presieve.IsSheafFor for the base-3 subdivision \
+    cover. The proof locates the content -- gluing is FREE (the three \
+    children admit no common refinement, so Compatible is vacuous and is \
+    never used, recorded as isSheafFor_subdivision_of_any_family), while \
+    UNIQUENESS is exactly additivity, which forces the root value. The \
+    converse is the second conjunct here and it is proved, not asserted: \
+    drop coherence, keep everything else, and the sheaf property FAILS -- \
+    for the presheaf of all assignments one family has two amalgamations \
+    differing exactly at the root. Non-vacuity: cohUniform is a section, \
+    and cohUniform != cohZero, so sections are not a one-point type. \
+    SCOPE: IsSheafFor for ONE presieve (equivalently, via mathlib's \
+    isSheafFor_iff_generate, the sieve it generates, which subdivision_mem \
+    puts in fractalTopology) -- NOT IsSheaf for the whole topology, which \
+    would need every refinement-dense sieve. A sheaf of WEIGHTS, not of \
+    ch_2 and not of the churn observable. Says nothing about A_k, the \
+    limit, or T_inf being a topos."
+  obligation := PLift.up
+    ⟨PrincipiaTractalis.FractalSite.TWord.isSheafFor_subdivision (PrincipiaTractalis.FractalSite.TWord.mk []),
+     PrincipiaTractalis.FractalSite.TWord.not_isSheafFor_allPresheaf (PrincipiaTractalis.FractalSite.TWord.mk [])⟩
+
 /-- The ledger. -/
 def ledger : List ClaimEntry :=
   [ -- substrate layer
@@ -1297,7 +1335,8 @@ def ledger : List ClaimEntry :=
     entry_invariants_independent, entry_five_way_falsifiability,
     entry_ch08_unformalised, entry_ch11_unformalised,
     entry_ch12_unformalised, entry_clinical_unformalised,
-    entry_grothendieck_site_open, entry_grothendieck_weight_forced ]
+    entry_grothendieck_site_open, entry_grothendieck_weight_forced,
+    entry_grothendieck_sheaf ]
 
 /-! ## §4 — The gates
 
@@ -1307,9 +1346,9 @@ asserted. They are deliberately cheap, so they can run in CI. -/
 /-- Coverage gate: the ledger has the expected number of entries. Bump
     this deliberately when an entry is added, so a silent deletion fails
     the build. -/
-theorem ledger_coverage : ledger.length = 58 := rfl
+theorem ledger_coverage : ledger.length = 59 := rfl
 
-/-- **The honesty gate.** Seven of these twelve entries are *not* in the
+/-- **The honesty gate.** Seven of these thirteen entries are *not* in the
     `proved` register, and the type system has already forced each to
     discharge its own obligation — in particular the three `analogue`
     entries each exhibit, in the kernel, what the encoded claim is
@@ -1330,8 +1369,9 @@ theorem ledger_registers :
     entry_fermat_n4_diff.register = .proved ∧
     entry_rh_external.register = .external ∧
     entry_grothendieck_site_open.register = .openStatement ∧
-    entry_grothendieck_weight_forced.register = .proved :=
-  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+    entry_grothendieck_weight_forced.register = .proved ∧
+    entry_grothendieck_sheaf.register = .proved :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- **★ The carriers, by `rfl`.**
 
@@ -1371,5 +1411,6 @@ theorem analogue_entries_disclosed :
 #print axioms analogue_entries_disclosed
 #print axioms entry_grothendieck_site_open
 #print axioms entry_grothendieck_weight_forced
+#print axioms entry_grothendieck_sheaf
 
 end PF.Referee.BookClaimLedger
