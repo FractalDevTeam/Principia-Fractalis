@@ -478,9 +478,45 @@ predicts it will fire.
 This converts the sharpest open obligation from a reading task into a gate that
 runs on every build, which is what directive §7 asks of the kernel-trust standard.
 
-**Parallel, cheap, no build required:** close `B-N51` by auditing the eight fields
-of `ClayClosureBundleDualCitationAggregate` (r299:116) — still open, still the last
-unaudited premise bundle feeding r301.
+**`B-N51` — CLOSED 2026-11-29** (`04118c7f`,
+`PF/Referee/BN51DualCitationAggregateAudit_2026_11_29.lean`, three-axiom bar).
+The original bullet is kept verbatim below, per this document's convention.
+
+The audit returns three findings, each now a theorem rather than a note:
+
+1. **Eight fields, four propositions.** Each leg's two fields are the *same*
+   Prop under two citation names — r299 says so itself ("per-leg consistency
+   proved via `Iff.rfl`"), but the consequence is that the bundle is a
+   FOUR-hypothesis record wearing eight labels. Dual anchoring is bibliographic
+   provenance, not logical strength:
+   `Dirichlet1858_PowerSeriesLimit_EqualsProductForm`, `Xi_Positive_At_15`,
+   `PrincipiaTractalis.RiemannHypothesis`, `AlphaOfClass_CanonicalPair`.
+2. **One of the four IS the conclusion's first conjunct — §3.1's prediction
+   fires.** `Clay_RiemannHypothesis_Standard` is definitionally
+   `PrincipiaTractalis.RiemannHypothesis` (`StandardClayStatements.lean:36`),
+   i.e. the literal `∀ s, 0 < s.re → s.re < 1 → riemannZeta s = 0 → s.re = 1/2`,
+   and two of the eight fields have exactly that type. The headline six-axis
+   implication therefore carries **no information on the RH axis**: that
+   conjunct is a projection of the hypothesis, and either field discharges it
+   alone. The containment sits **one `def` deep**, invisible to a text search of
+   the conclusion — which is precisely why §3.1 requires the check to be
+   mechanical rather than editorial.
+3. **The other five axes survive intact.** `Clay_PvsNP_Standard`,
+   `Clay_NavierStokes_Standard`, `Clay_YangMillsMassGap_Standard`,
+   `Clay_BSD_Standard`, `Clay_Hodge_Standard` are each parameterised on a PF
+   encoding and none of the four hypotheses has any of their types, so that
+   implication is **not** circular. `five_axes_without_rh` extracts it as the
+   statement a referee should be shown. They remain conditional interfaces
+   (class C5), not discharges.
+
+Nothing in r299 was deleted, weakened or renamed; the audit is additive in the
+manner of r216.
+
+**Original bullet, kept verbatim:**
+
+> **Parallel, cheap, no build required:** close `B-N51` by auditing the eight fields
+> of `ClayClosureBundleDualCitationAggregate` (r299:116) — still open, still the last
+> unaudited premise bundle feeding r301.
 
 ## 6. WHAT THIS PROGRAM DOES NOT SAY
 
