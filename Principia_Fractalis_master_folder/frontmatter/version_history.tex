@@ -16,6 +16,98 @@ This book is under active development. Version numbers follow semantic versionin
 
 \section*{Version Log}
 
+\subsection*{Version 2.8.3 (November 29, 2026) -- THE UNIVERSAL COUPLING BECOMES AN $H_3$ THEOREM + THE $10^{-43}$ WITHDRAWN + LAST NON-PANEL MODULE BUILT}
+\begin{itemize}
+
+\item \textbf{The universal coupling is now an $H_3$ theorem, and the
+unexplained $1/5$ is $2/h(H_3)$.} The proven analytic content behind
+$\lambda_0 = \pi/(10\alpha)$ is the B-clean rectangle invariant
+$\alpha\,(\pi/2 - \Im R_f^{\text{princ}}(\alpha)) = \pi/2$, which contains
+\emph{no} $10$ and no $5$ --- as the corpus states in its own proof script,
+where Step~3 gives the identity and Step~5 multiplies by $1/5$ purely to
+produce $\pi/(10\alpha)$. That factor's only justification had been the literal
+spectral reading $\lambda_0(H_\alpha) = \pi/(10\alpha)$, and \emph{that reading
+is refuted} (Wave~17). Since $1/5 = 2/h(H_3)$ exactly, and $h(H_3) = 10$ is
+\emph{derived} from \textsc{Mathlib}'s own \texttt{CoxeterMatrix.H}$_3$ with
+the order-$10$ Coxeter element pinned by
+\texttt{H3\_coxeterElement\^{}5 = -1}, the coupling can be written
+$\lambda_0(\alpha) := (2/h(H_3))\,(\pi/2 - \Im R_f^{\text{princ}}(\alpha))$,
+yielding $\lambda_0(\alpha)\cdot\alpha = \pi/h(H_3)$ as a theorem in which the
+$10$ appears exactly once, as a derived integer. Six declarations, three-axiom
+bar (\texttt{PF/UniversalCouplingH3\_2026\_11\_29.lean}). \emph{This does not
+prove that $H_\alpha$ inherits $H_3$ structure}, which is the open question
+Chapter~\ref{ch:spectral_unity} already states correctly; it removes a free
+constant and makes the dependence explicit and single-sourced.
+
+\item \textbf{ch07: the $H_3$ attribution of the ``$10$'' was one phrase doing
+three jobs.} The chapter said the $10$ had ``a different and verified source'',
+which simultaneously overstated the weak leg and omitted the strong one. Three
+distinct things are now separated. \emph{Derived}: $h(H_3) = 10$ genuinely is,
+from the Coxeter diagram. \emph{Definitional}: the identification of this
+chapter's normalisation with that number --- the supporting theorem unfolds two
+definitions each fixed as $10$ and closes by \texttt{norm\_num}, its own
+docstring calling it ``a pure structural identity'', which is also exactly what
+Theorem~\ref{thm:pi-ten-scaling} already said four paragraphs earlier when it
+noted the $1/10$ ``is not constrained by this limit''. \emph{Forced}: the
+golden-ratio leg, which the chapter had not mentioned at all ---
+$\alpha_{\text{Hodge}} = \varphi$ is a \emph{consequence} of the
+minimal-rigidity hypotheses, so $\sin(\pi/10) = 1/(2\alpha_{\text{Hodge}})$
+holds parametrically. The $\varphi$ that makes $\sin(\pi/10)$ icosahedral is
+supplied by the substrate, not assumed.
+
+\item \textbf{ch21: the $10^{-43}$ significance figure is withdrawn, and the
+panel is described as what it is.} The chapter reported
+$P(\text{all }143\text{ by chance}) < 10^{-43}$ on a stated $95\%$ baseline and
+compared it to the $5\sigma$ Higgs threshold. Withdrawn for two independent
+reasons: there is no trial model --- the coherence column is \emph{one
+deterministic formula} evaluated 142 times, a function of its inputs rather
+than a Bernoulli draw --- and even on the stated baseline the arithmetic gives
+$0.95^{142} \approx 7\times10^{-4}$, thirty-nine orders of magnitude away. The
+preserved dataset has \textbf{142} rows, not 143 (Appendix~L's empirical
+anchor~6 already said so), and the figure is no longer boxed as a
+\texttt{theorem} --- an empirical panel is now a numbered remark, and the
+chapter objective reads \emph{exhibit cross-field coherence} rather than
+\emph{validate}. \textbf{What the panel shows is stated more strongly than
+before}: one resonance structure returning a maximal coherent response across
+\textbf{75 distinct fields}, over 113 problems marked Open and 29 settled. Also
+recorded, because a referee needs it: the panel runs on the
+\emph{pre-$\alpha$-skeleton} dimensions, so it does not exercise this book's own
+$\alpha$ values and is \emph{independent} evidence rather than confirmation of
+them --- and it must not be conflated with the IBM Galois-pair anchor, which
+rests on a different artifact.
+
+\item \textbf{An $O$-CIRC capstone had routed around its own repairs.} The
+$H_3$-combinatorial capstone cited by Chapter~\ref{ch:substrate-theorem} as
+expressing the $H_3$ data ``as functions of \emph{forced} framework
+$\alpha$-values'' discharged two of its six clauses by \texttt{rfl} and by a
+single hypothesis --- precisely the two routes its own standalone lemmas had
+been repaired to avoid, with comments recording both repairs. The repair had
+never reached the citable surface. Demonstrated mechanically rather than
+asserted: a file with no rigidity hypotheses at all compiles the clause
+$(5 : \mathbb{R}) = \alpha_{HN}$ by \texttt{rfl}. All four affected proofs now
+route through the forced skeleton. \textbf{No statement is weakened}; all six
+clauses are verbatim what they were, and only the proofs now consume the
+hypotheses the theorem takes.
+
+\item \textbf{The two next-step bridges landed.} The external-RH bridge (10
+declarations, ending in \texttt{mathlib\_RH\_discharges\_corpus\_RH\_family})
+and the BSD Mordell--Weil first instances (15 declarations, including the
+seventeen-to-sixteen reduction and two curves discharged) were written,
+compiled, and then left untracked with zero \texttt{PF.lean} imports --- the
+same defect class disclosed in Version~2.8.2. All 25 declarations verify on the
+three-axiom bar, four of them needing only \texttt{propext}.
+
+\item \textbf{Build state: the last non-panel module is built.}
+\texttt{PF.Analytic.Box900Bridge\_t14p5} elaborates clean on the three-axiom
+bar, which leaves \textbf{zero} non-panel modules unbuilt across the corpus:
+every module that gates anything now compiles against source byte-identical to
+the published tree. The remaining gap is panel families only. The import
+closure stands at 1{,}777 modules and 495{,}371 lines with zero
+\texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, zero
+\texttt{ofReduceBool} and zero project axioms.
+
+\end{itemize}
+
 \subsection*{Version 2.8.2 (November 28, 2026) -- EXTERNAL RH SETTLEMENT RECORDED + FOUR BOOK-VS-KERNEL DEFECTS REPAIRED}
 \begin{itemize}
 
