@@ -100,12 +100,47 @@ Match the Lean state's axiom-count discipline:
   (declared identically in both provers).
 * Headline theorems' axiom dependencies traceable via `Print Assumptions`.
 
-## Independent Verification
+## Cross-prover status — NOT independent verification
 
-Both Lean 4 and Coq mechanizations are intended as independent
-referee-grade verifications of the same mathematical claims. Discrepancies
-between the two ports would indicate either a formalization bug or a
-mathematical subtlety worth investigating.
+**This section previously read "Both Lean 4 and Coq mechanizations are intended
+as independent referee-grade verifications of the same mathematical claims."
+That sentence is withdrawn, 2026-11-29**, because it contradicted the correction
+at the top of this very file: the 2026-07-26 entry withdraws the claim of
+"independent cross-prover verification of the same theorems" as **false**, and
+the 2026-08-04 scope statement below calls this layer "a declaration-level
+structural-shape mirror, not an independent mathematical verification". A reader
+citing the old paragraph reproduced precisely the overstatement the rest of the
+file retracts.
+
+What is true, and is the only statement that should be used anywhere:
+
+* **`PF_Real/` is the citable layer, and it is clean.** Measured
+  2026-11-29 with comments stripped: **5 files, 141 `Theorem`/`Lemma`, 141
+  `Qed`, and zero `Admitted`, zero `Axiom`, zero `Parameter`, zero
+  `exact I`, zero `: True.`** Every headline theorem is followed by
+  `Print Assumptions` reading "Closed under the global context". Its scope limit
+  is hard and must travel with any citation: **finite-dimensional core only**.
+  Rocq/mathcomp has no C\*-algebra theory, so the completion-tier results are
+  **not** mirrored — including the project's central theorem
+  `T_infinity_rigidity`. Only the finite tower and trace coherence beneath it
+  are present.
+* **`PF/` is a shape mirror and is never citable.** The majority of its
+  `Proof … Qed` blocks are the one-liner `Proof. exact I. Qed.` proving `True`,
+  and it carries `Axiom`/`Parameter` declarations. Its coverage also stops at
+  **2026-07-08 (Lean arc r101)**: nothing from r120 onward is mirrored in any
+  form. **Do not read a filename as coverage** — the `BSD*` and `RH*Mayer*`
+  files are earlier capstone-wave shape mirrors, *not* counterparts of the
+  r129+ arcs despite the similar names.
+* **No gate connects the Coq layer to the book or to Lean.** The book→Lean and
+  Lean→book citation gates both exist and run; there is no Coq equivalent, which
+  is how the filename trap above survives. Until one exists, the Coq layer's
+  status is this paragraph and nothing stronger.
+
+The original observation worth keeping: a genuine discrepancy between
+`PF_Real/` and its Lean counterpart would indicate either a formalization bug or
+a mathematical subtlety worth investigating. That is a reason to compare the two
+**where `PF_Real/` actually has coverage** — it is not a claim that the ports
+verify the same body of results.
 
 ---
 
