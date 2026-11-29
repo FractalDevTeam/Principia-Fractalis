@@ -4,7 +4,58 @@
 \begin{chapterobjectives}
 In this chapter, we give a conditional, heuristic reduction of the third Millennium Problem through vortex emergence theory. \textbf{Global existence and smoothness for 3D Navier--Stokes is \emph{not} proven here and remains open}; the Clay statement is untouched.
 
-\emph{Status update, 2026-11-10} (commit \texttt{909d944f}, file \texttt{PF/NS3DVortexStretchingBoundedDischarge.lean}).  The hypothesis \texttt{VortexStretchingBoundedHypothesis}, previously named as the single Clay bar in earlier revisions, is now \textbf{discharged at every Galerkin cutoff $n$} on the three-axiom bar $[\mathtt{propext}, \mathtt{Classical.choice}, \mathtt{Quot.sound}]$.  The remaining Clay bar is the three-item \emph{Route A} chain, blocked on mathlib's absence of $L^2$-sided convolution and Minkowski-integral infrastructure: (i) Schwartz dense in $L^2$ (via mollification, reduces to (iii)); (ii) convergence of Galerkin to the weak formulation (depends on (i)); (iii) the direct Young inequality $\lVert f \star g\rVert_{L^2} \le \lVert f\rVert_{L^1}\,\lVert g\rVert_{L^2}$ for the exponent triple $(p, q, r) = (1, 2, 2)$.  Build order is (iii) first; see \texttt{codex/NS\_ROUTEA\_GAP\_IS\_ORDERED\_2026-10-29.md}.
+\emph{Status update, 2026-11-10} (commit \texttt{909d944f}, file \texttt{PF/NS3DVortexStretchingBoundedDischarge.lean}).  The hypothesis \texttt{VortexStretchingBoundedHypothesis}, previously named as the single Clay bar in earlier revisions, is now \textbf{discharged at every Galerkin cutoff $n$} on the three-axiom bar $[\mathtt{propext}, \mathtt{Classical.choice}, \mathtt{Quot.sound}]$.  \textbf{What remains separates into three tiers, not one bar} (corrected
+2026-11-28; earlier revisions of this chapter called the \emph{Route A} chain
+``the remaining Clay bar'', which is a category error --- see the note below).
+
+\begin{description}
+\item[Tier 1 --- open mathematics, and this is the Clay problem.] An \emph{a
+  priori} bound on the vorticity, uniform in $T$: \texttt{VorticityAPrioriBound}
+  in \texttt{PF/NavierStokes/Fefferman2000\_Faithful\_Slots\_2026\_11\_21.lean},
+  whose header states it in these words --- ``This is open. It is the Clay
+  problem. Everything unknown about 3D Navier--Stokes sits here and nowhere else
+  in this chain.'' It is also precisely the estimate this chapter's
+  emergence-point mechanism purports to supply, and since 2026-11-27 it is what
+  the Lean hypothesis \texttt{fractalEmergenceNoBlowup} \emph{means}.
+\item[Tier 2 --- formalisation debt on classical theorems.] Fujita--Kato 1964
+  local existence and Beale--Kato--Majda 1984 continuation. Both are true
+  theorems of the literature; neither is in \textsc{Mathlib}. They are work, not
+  open questions.
+\item[Tier 3 --- absent \textsc{Mathlib} infrastructure: the \emph{Route A}
+  chain.] (i) Schwartz dense in $L^2$ (via mollification, reduces to (iii));
+  (ii) convergence of Galerkin to the weak formulation (depends on (i));
+  (iii) the direct Young inequality
+  $\lVert f \star g\rVert_{L^2} \le \lVert f\rVert_{L^1}\,\lVert g\rVert_{L^2}$
+  at $(p,q,r) = (1,2,2)$. These form one ordered dependency chain rooted at
+  (iii), so the build order is (iii), then (i), then (ii); see
+  \texttt{codex/NS\_ROUTEA\_GAP\_IS\_ORDERED\_2026-10-29.md}, which measures the
+  absence of both the convolution--$L^p$ pairing and Minkowski's integral
+  inequality.
+\end{description}
+
+\noindent\textbf{Which alternative these tiers are about.} Fefferman's problem
+statement offers alternatives; the three tiers above are the bar for \textbf{(A)},
+existence and smoothness on $\mathbb{R}^3$ with no forcing, which is the primary
+conjecture. Alternative \textbf{(C)}, breakdown in the presence of an admissible
+external force, is stated \emph{separately and faithfully} in the kernel as
+\texttt{Clay\_NS\_BreakdownWithForce\_Fefferman2000\_C}, with Fefferman's own
+decay condition written out as \texttt{AdmissibleForcing} and a proof that the
+class is non-empty. That is the alternative the 2026 external
+finite-time-blowup work addresses, and it is why the two-anchor framing was
+retired on 2026-10-21 (see the amendment later in this chapter): the forced
+problem is not the unforced one. Nothing in the three tiers above is a statement
+about (C). Alternatives (B) --- the periodic analogue --- and (D) are not written
+in this corpus at all.
+
+\noindent\textbf{Why the earlier wording was wrong.} Route A is the
+infrastructure needed to \emph{construct and connect weak solutions} inside
+Lean; its predecessor spec's own verdict is that ``the library gives Route A its
+plumbing for free and none of its analysis.'' Landing all three items yields a
+weak-solution framework --- it does not yield global regularity. Calling it ``the
+remaining Clay bar'' told a reader that 3D Navier--Stokes is three
+\textsc{Mathlib} lemmas away. It is not: three \textsc{Mathlib} lemmas away is
+the ability to \emph{state} Leray--Hopf weak solutions in Lean. The Clay bar is
+Tier 1 and has not moved.
 
 We will:
 \begin{itemize}
@@ -333,12 +384,28 @@ The dimension $\log 2 / \log 3$ connects to the ternary (base-3) structure of re
 
 \section{Resolution of Navier-Stokes}
 
-\noindent\textbf{Read this section with the scope note (below, line 401) in hand.}  The section title is retained for continuity of cross-references; \emph{Resolution} here means a \emph{heuristic / substrate-level reduction}, not a Clay-form proof.  Global regularity of 3D Navier--Stokes is not established in this corpus and remains open.  As of 2026-11-10 the previously-named \texttt{VortexStretchingBoundedHypothesis} is \emph{discharged} at every Galerkin truncation; the Clay bar is now the Route A three-item chain (see the Scope note).
+\noindent\textbf{Read this section with the scope note (below, line 401) in hand.}  The section title is retained for continuity of cross-references; \emph{Resolution} here means a \emph{heuristic / substrate-level reduction}, not a Clay-form proof.  Global regularity of 3D Navier--Stokes is not established in this corpus and remains open.  As of 2026-11-10 the previously-named \texttt{VortexStretchingBoundedHypothesis} is \emph{discharged} at every Galerkin truncation.  The Clay bar is \textbf{unchanged} by that discharge: it is the uniform-in-$T$ vorticity \emph{a priori} bound \texttt{VorticityAPrioriBound} (Tier 1 of the three tiers listed at the head of this chapter).  The \emph{Route A} chain is Tier 3 --- absent \textsc{Mathlib} infrastructure for the Galerkin-to-weak passage --- and is not the Clay bar; see the Scope note.
 
 \subsection{Why Infinities Cannot Occur}
 
 \begin{theorem}[No Finite-Time Blowup --- conditional]\label{thm:no-blowup}
-Conditional on the Route A three-item chain (Schwartz dense in $L^2$ via mollification; Galerkin $\to$ weak formulation; direct Young for $L^1 \star L^2 \to L^2$), solutions to the Navier--Stokes equations with smooth initial data cannot develop finite-time singularities.  As of 2026-11-10, the specific hypothesis \texttt{VortexStretchingBoundedHypothesis} on which this statement previously rested is \emph{discharged} at every Galerkin cutoff $n$ on the three-axiom bar.
+Conditional on the uniform-in-$T$ vorticity \emph{a priori} bound
+\texttt{VorticityAPrioriBound}, solutions to the Navier--Stokes equations with
+smooth initial data cannot develop finite-time singularities.
+
+\emph{Antecedent corrected 2026-11-28.}  This theorem previously read
+``conditional on the Route A three-item chain''.  That implication is
+\textbf{false}: Route A's three items are absent \textsc{Mathlib}
+infrastructure for constructing and connecting weak solutions, and they do not
+imply global regularity --- if they did, 3D Navier--Stokes would follow from
+three library lemmas.  The antecedent above is the one this section's own
+argument reasons towards, and it is the one the kernel's repointed hypothesis
+\texttt{fractalEmergenceNoBlowup} has \emph{meant} since 2026-11-27
+($\alpha = 3\pi/2 \Rightarrow$ \texttt{VorticityAPrioriBound}); the book's
+statement was lagging that repoint.  As of 2026-11-10 the separate hypothesis
+\texttt{VortexStretchingBoundedHypothesis}, on which this statement rested in
+still earlier revisions, is \emph{discharged} at every Galerkin cutoff $n$ on
+the three-axiom bar --- necessary, not sufficient.
 \end{theorem}
 
 \begin{proof}
@@ -400,7 +467,7 @@ Since potential singularities spontaneously reorganize into stable emergence poi
 Therefore, smooth solutions exist globally: $\mathbf{u} \in C^\infty(\mathbb{R}^3 \times [0, \infty))$.
 \end{proof}
 
-\noindent\emph{Scope note (2026-07-23; amended 2026-11-14): this is a heuristic/physical argument, not a machine-checked proof.  The no-blowup statement is exactly the Clay bar.  As of 2026-11-10, the previously-named \texttt{VortexStretchingBoundedHypothesis} is \emph{discharged} at every Galerkin truncation $n$ on the three-axiom bar (file \texttt{PF/NS3DVortexStretchingBoundedDischarge.lean}, commit \texttt{909d944f}).  The current Clay bar is the Route A three-item ordered chain: Schwartz dense in $L^2$, Galerkin $\to$ weak formulation, and the direct Young inequality $\lVert f \star g\rVert_{L^2} \le \lVert f\rVert_{L^1}\lVert g\rVert_{L^2}$ for $(1, 2, 2)$; build order is Young first (per \texttt{codex/NS\_ROUTEA\_GAP\_IS\_ORDERED\_2026-10-29.md}).  Global regularity of 3D Navier--Stokes is not established here and remains open.  See the Verification status ledger below.}
+\noindent\emph{Scope note (2026-07-23; amended 2026-11-14): this is a heuristic/physical argument, not a machine-checked proof.  The no-blowup statement is exactly the Clay bar.  As of 2026-11-10, the previously-named \texttt{VortexStretchingBoundedHypothesis} is \emph{discharged} at every Galerkin truncation $n$ on the three-axiom bar (file \texttt{PF/NS3DVortexStretchingBoundedDischarge.lean}, commit \texttt{909d944f}).  The Clay bar is the uniform-in-$T$ vorticity \emph{a priori} bound \texttt{VorticityAPrioriBound} --- Tier 1 of the three tiers at the head of this chapter --- and the discharge above does not move it.  The \emph{Route A} ordered chain (Schwartz dense in $L^2$; Galerkin $\to$ weak formulation; the direct Young inequality $\lVert f \star g\rVert_{L^2} \le \lVert f\rVert_{L^1}\lVert g\rVert_{L^2}$ at $(1,2,2)$, build order Young first, per \texttt{codex/NS\_ROUTEA\_GAP\_IS\_ORDERED\_2026-10-29.md}) is Tier 3: absent \textsc{Mathlib} infrastructure for the Galerkin-to-weak passage, not the Clay bar.  Earlier revisions of this note called Route A ``the current Clay bar''; corrected 2026-11-28.  Global regularity of 3D Navier--Stokes is not established here and remains open.  See the Verification status ledger below.}
 
 \subsection{Energy Budget at Emergence Points}
 
@@ -738,7 +805,7 @@ The chapter now has two distinct ledger entries on Navier--Stokes:
 \begin{itemize}
 \item \textbf{Mechanism (framework reading).} Counter-rotating vortices spontaneously form, creating emergence points.  Heuristic / substrate-level content, not a Clay-form proof.
 \item \textbf{Result (framework reading).} Potential singularities transform into zero-energy N-states.
-\item \textbf{Reduction (kernel-verified sub-step).} At every Galerkin truncation $n$, the vortex-stretching bound previously named \texttt{VortexStretchingBoundedHypothesis} is \emph{discharged} on the three-axiom bar $[\mathtt{propext}, \mathtt{Classical.choice}, \mathtt{Quot.sound}]$ (commit \texttt{909d944f}, 2026-11-10, file \texttt{PF/NS3DVortexStretchingBoundedDischarge.lean}).  The standing Clay bar is now the \emph{Route A} three-item ordered chain: (i) Schwartz dense in $L^2$ via mollification; (ii) convergence of Galerkin to the weak formulation; (iii) the direct Young inequality $\lVert f \star g\rVert_{L^2} \le \lVert f\rVert_{L^1}\lVert g\rVert_{L^2}$ for $(p, q, r) = (1, 2, 2)$.  Build order is (iii) first (per \texttt{codex/NS\_ROUTEA\_GAP\_IS\_ORDERED\_2026-10-29.md}).  The continuum limit $n \to \infty$ sits behind (ii).
+\item \textbf{Reduction (kernel-verified sub-step).} At every Galerkin truncation $n$, the vortex-stretching bound previously named \texttt{VortexStretchingBoundedHypothesis} is \emph{discharged} on the three-axiom bar $[\mathtt{propext}, \mathtt{Classical.choice}, \mathtt{Quot.sound}]$ (commit \texttt{909d944f}, 2026-11-10, file \texttt{PF/NS3DVortexStretchingBoundedDischarge.lean}).  The standing Clay bar is \textbf{unchanged} by that discharge --- it is the uniform-in-$T$ vorticity \emph{a priori} bound \texttt{VorticityAPrioriBound}, Tier 1 of the three tiers at the head of this chapter, consistent with ledger item 2 above and with item 3's ``the vorticity bound is an open estimate, not a theorem''.  What the \emph{Route A} three-item ordered chain blocks is the \emph{Galerkin-to-weak passage}, Tier 3: (i) Schwartz dense in $L^2$ via mollification; (ii) convergence of Galerkin to the weak formulation; (iii) the direct Young inequality $\lVert f \star g\rVert_{L^2} \le \lVert f\rVert_{L^1}\lVert g\rVert_{L^2}$ for $(p, q, r) = (1, 2, 2)$, build order (iii) first (per \texttt{codex/NS\_ROUTEA\_GAP\_IS\_ORDERED\_2026-10-29.md}).  The continuum limit $n \to \infty$ sits behind (ii).  Earlier revisions of this bullet called Route A the standing Clay bar, contradicting ledger item 3 two paragraphs above; corrected 2026-11-28.
 \item \textbf{Fractal structure (framework reading).} Base-3 hierarchy connects to $\mathcal{R}_f(3\pi/2, s)$.  $\alpha_{\textsf{NS}} = 3\pi/2$ is asserted framework structure, not an anchored value (the 2026-10-21 audit reclassified this: Clay lists Navier--Stokes \emph{Active}; no settled external anchor exists on this axis).
 \item \textbf{Consciousness (empirical hypothesis, untested).} Emergence points achieve $\mathrm{ch}_2 \ge 0.95$ threshold.  Awaits experiment.
 \item \textbf{Applications.} Vortex computing, energy, quantum technology.  Speculative engineering, not mathematical content.
