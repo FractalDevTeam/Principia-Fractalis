@@ -82,12 +82,16 @@ theorem unified_minimal_forces_H3_coxeter_number_eq_a_YM_mul_a_HN
     (H3_Coxeter_number : ℝ) =
       u.sector1.a_YM *
       PF.NumberTheory.HadwigerNelsonFrameworkAttack.alpha_HN := by
-  obtain ⟨_, _, h_YM, _, _, _, _, _, _, _⟩ :=
+  obtain ⟨_, _, h_YM, _, _, h_PvNP, _, _, _, _⟩ :=
     unified_alpha_skeleton_forced_by_minimal_invariants
       u hM h_P h_P_pos h_Hodge_pos h_QG_pos
-  rw [h_YM]
-  -- Goal: (10:ℝ) = 2 * alpha_HN = 2 * 5 = 10.
-  show (H3_Coxeter_number : ℝ) = 2 * (5 : ℝ)
+  -- `show ... = 2 * (5 : ℝ)` would take `alpha_HN` from its DEFINITION, the
+  -- same vacuous route §3 rejected for exponent 5. Route the `alpha_HN` factor
+  -- through the forced `a_PvNP` as well, so both factors are rigidity-supplied.
+  have h_HN := PF.Referee.MinimalRigidityForcesNonClayAlphasExtended.unified_minimal_forces_alpha_HN_eq_four_a_PvNP
+    u hM h_P h_P_pos h_Hodge_pos h_QG_pos
+  rw [h_YM, h_HN, h_PvNP]
+  show (H3_Coxeter_number : ℝ) = 2 * (4 * (5 / 4))
   unfold H3_Coxeter_number
   norm_num
 
@@ -165,12 +169,15 @@ theorem unified_minimal_forces_H3_exponent_sum_eq_a_RH_mul_a_YM_mul_a_HN
     ((H3_exponent_sum : ℕ) : ℝ) =
       u.sector1.a_RH * u.sector1.a_YM *
       PF.NumberTheory.HadwigerNelsonFrameworkAttack.alpha_HN := by
-  obtain ⟨_, h_RH, h_YM, _, _, _, _, _, _, _⟩ :=
+  obtain ⟨_, h_RH, h_YM, _, _, h_PvNP, _, _, _, _⟩ :=
     unified_alpha_skeleton_forced_by_minimal_invariants
       u hM h_P h_P_pos h_Hodge_pos h_QG_pos
-  rw [h_RH, h_YM]
-  -- Goal: (15:ℝ) = (3/2) * 2 * alpha_HN = (3/2)·2·5 = 15.
-  show (H3_exponent_sum : ℝ) = (3/2) * 2 * (5 : ℝ)
+  -- Same repair as §1: the `alpha_HN` factor goes through the forced `a_PvNP`
+  -- rather than through its definition.
+  have h_HN := PF.Referee.MinimalRigidityForcesNonClayAlphasExtended.unified_minimal_forces_alpha_HN_eq_four_a_PvNP
+    u hM h_P h_P_pos h_Hodge_pos h_QG_pos
+  rw [h_RH, h_YM, h_HN, h_PvNP]
+  show (H3_exponent_sum : ℝ) = (3/2) * 2 * (4 * (5 / 4))
   unfold H3_exponent_sum
   norm_num
 
@@ -240,8 +247,14 @@ theorem unified_minimal_forces_H3_combinatorial_structure_capstone
             u hM h_P h_P_pos h_Hodge_pos h_QG_pos
   · exact unified_minimal_forces_H3_exponent_9_eq_RH_fibre
             u hM h_P h_P_pos h_Hodge_pos h_QG_pos
-  · rfl
-  · exact h_P.symm
+  -- (C3) and (C4) were discharged by `rfl` and `exact h_P.symm`, which are
+  -- EXACTLY the two routes §3 and §3' repaired the standalone lemmas to avoid
+  -- (`rfl` reads `alpha_HN` off its definition; `h_P.symm` leaves `hM` dead).
+  -- The repair had not reached this citable surface. It does now.
+  · exact_mod_cast unified_minimal_forces_H3_exponent_5_eq_a_HN
+            u hM h_P h_P_pos h_Hodge_pos h_QG_pos
+  · exact_mod_cast unified_minimal_forces_H3_exponent_1_eq_a_Poincare
+            u hM h_P h_P_pos h_Hodge_pos h_QG_pos
   · exact unified_minimal_forces_H3_exponent_sum_eq_a_RH_mul_a_YM_mul_a_HN
             u hM h_P h_P_pos h_Hodge_pos h_QG_pos
   · exact unified_minimal_forces_H3_exponent_gap_eq_two_a_YM
