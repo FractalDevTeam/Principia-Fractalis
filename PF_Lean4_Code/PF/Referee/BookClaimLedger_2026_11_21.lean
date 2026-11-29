@@ -124,6 +124,7 @@ import PF.Referee.MinimalSubstrateRigidityIndependence
 import PF.Cosmology.VortexCavitationBridgeChecks
 import PF.Grothendieck.TernaryFractalSite_2026_11_29
 import PF.Grothendieck.FractalSheafCondition_2026_11_29
+import PF.Grothendieck.FractalLevel_2026_11_29
 
 namespace PF.Referee.BookClaimLedger
 
@@ -1298,6 +1299,49 @@ def entry_grothendieck_sheaf : ClaimEntry where
     ⟨PrincipiaTractalis.FractalSite.TWord.isSheafFor_subdivision (PrincipiaTractalis.FractalSite.TWord.mk []),
      PrincipiaTractalis.FractalSite.TWord.not_isSheafFor_allPresheaf (PrincipiaTractalis.FractalSite.TWord.mk [])⟩
 
+/-- Iterated subdivision: the fractal site at every depth. Kernel-linked. -/
+def entry_grothendieck_level : ClaimEntry where
+  id := "appendix-grothendieck-level"
+  source := "appendix_grothendieck"
+  register := .proved
+  inventoryStatus := "KERNEL-VERIFIED"
+  leanName := "PrincipiaTractalis.FractalSite.TWord.level_separatedness_established"
+  statement :=
+    (∀ n : ℕ, CategoryTheory.Presieve.IsSeparatedFor PrincipiaTractalis.FractalSite.TWord.cohPresheaf
+        (PrincipiaTractalis.FractalSite.TWord.levelPresieve n (PrincipiaTractalis.FractalSite.TWord.mk [])))
+      ∧ (∀ (n : ℕ) (s t : PrincipiaTractalis.FractalSite.TWord.Coh),
+          (∀ r : List (Fin 3), n ≤ r.length → s.val r = t.val r) → s = t)
+  note := "The fractal structure is not one level, so the depth-1 sheaf \
+    result is carried to EVERY depth n. coh_determined_by_depth_ge: a \
+    coherent weight assignment is determined by its values at relative \
+    depths >= n. The proof is pure additivity run DOWNWARD -- each node is \
+    the sum of its three children, so agreement from depth n onward forces \
+    depth n-1, then n-2, up to the root. Consequence: the coherent-weight \
+    presheaf is SEPARATED (mathlib Presieve.IsSeparatedFor) for the depth-n \
+    cover at every n, i.e. amalgamations over an iterated subdivision are \
+    unique. levelPresieve_one proves the depth-1 cover IS the base-3 \
+    subdivision family, so depth 1 here is the uniqueness half of the sheaf \
+    theorem in FractalSheafCondition_2026_11_29. \
+    WHY 'depth >= n' AND NOT 'depth = n', which is mathematics and not a \
+    technicality: values at one depth determine everything ABOVE them and \
+    nothing BELOW -- two coherent assignments can agree at depth n and \
+    differ at depth n+1 by redistributing mass between siblings while \
+    keeping each sibling-sum fixed. A section over a depth-n word carries \
+    its whole subtree, which is exactly the right hypothesis. \
+    SCOPE: SEPARATEDNESS only at general n -- EXISTENCE of an amalgamation \
+    at depth n is NOT proved here (only depth 1 has it), so this is not the \
+    full sheaf condition at depth n; mathlib's IsSeparatedFor.isSheafFor is \
+    the remaining step and needs that existence. No statement about any \
+    Grothendieck topology: fractalTopology (refinement-density) was a \
+    CONVENIENCE CHOICE for discharging the axioms cheaply and is recorded as \
+    NOT proved equal to J_fractal, which the book generates from the \
+    subdivision covers; the depth-n covers here are those iterated \
+    subdivision families, and relating the two is open. Nothing about \
+    T_inf, a topos, A_k, ch_2 or the churn observable."
+  obligation := PLift.up
+    ⟨fun n => PrincipiaTractalis.FractalSite.TWord.isSeparatedFor_levelPresieve n (PrincipiaTractalis.FractalSite.TWord.mk []),
+     fun n _ _ h => PrincipiaTractalis.FractalSite.TWord.coh_determined_by_depth_ge n h⟩
+
 /-- The ledger. -/
 def ledger : List ClaimEntry :=
   [ -- substrate layer
@@ -1336,7 +1380,7 @@ def ledger : List ClaimEntry :=
     entry_ch08_unformalised, entry_ch11_unformalised,
     entry_ch12_unformalised, entry_clinical_unformalised,
     entry_grothendieck_site_open, entry_grothendieck_weight_forced,
-    entry_grothendieck_sheaf ]
+    entry_grothendieck_sheaf, entry_grothendieck_level ]
 
 /-! ## §4 — The gates
 
@@ -1346,9 +1390,9 @@ asserted. They are deliberately cheap, so they can run in CI. -/
 /-- Coverage gate: the ledger has the expected number of entries. Bump
     this deliberately when an entry is added, so a silent deletion fails
     the build. -/
-theorem ledger_coverage : ledger.length = 59 := rfl
+theorem ledger_coverage : ledger.length = 60 := rfl
 
-/-- **The honesty gate.** Seven of these thirteen entries are *not* in the
+/-- **The honesty gate.** Seven of these fourteen entries are *not* in the
     `proved` register, and the type system has already forced each to
     discharge its own obligation — in particular the three `analogue`
     entries each exhibit, in the kernel, what the encoded claim is
@@ -1370,8 +1414,9 @@ theorem ledger_registers :
     entry_rh_external.register = .external ∧
     entry_grothendieck_site_open.register = .openStatement ∧
     entry_grothendieck_weight_forced.register = .proved ∧
-    entry_grothendieck_sheaf.register = .proved :=
-  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+    entry_grothendieck_sheaf.register = .proved ∧
+    entry_grothendieck_level.register = .proved :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- **★ The carriers, by `rfl`.**
 
@@ -1412,5 +1457,6 @@ theorem analogue_entries_disclosed :
 #print axioms entry_grothendieck_site_open
 #print axioms entry_grothendieck_weight_forced
 #print axioms entry_grothendieck_sheaf
+#print axioms entry_grothendieck_level
 
 end PF.Referee.BookClaimLedger
