@@ -16,6 +16,91 @@ This book is under active development. Version numbers follow semantic versionin
 
 \section*{Version Log}
 
+\subsection*{Version 2.8.2 (November 28, 2026) -- EXTERNAL RH SETTLEMENT RECORDED + FOUR BOOK-VS-KERNEL DEFECTS REPAIRED}
+\begin{itemize}
+
+\item \textbf{The external RH settlement enters the governing layer.}
+Chapter~\ref{ch:riemann-hypothesis}'s Verification status block gains an
+\textbf{EXTERNAL SETTLEMENT} register. On 2026-11-20 a 175{,}187-file Lean~4
+archive claiming RH and the Dirichlet GRH was released; on 2026-11-21 the Lean
+and \textsc{Mathlib} communities, endorsed by the Lean FRO and the
+\textsc{Mathlib} Initiative, stated full confidence in the classical-RH proof,
+having compared the statement against \textsc{Mathlib}'s own
+\texttt{RiemannHypothesis} with two independent tools. The kernel's claim
+ledger has carried this since 2026-11-21 as \texttt{entry\_rh\_external}
+(register \texttt{external}); the manuscript carried nothing, and this closes
+that gap. \textbf{Four caveats are recorded with it}, each load-bearing: it is
+\emph{not} Clay-certified (publication, two years and general acceptance are
+still required), so the anchor set of this book is \textbf{unchanged} and
+Poincar\'e remains the one settled anchor, Clay having \emph{awarded} it in
+2010; no complete human-readable account is published; the archive is not
+merged into \textsc{Mathlib} and needs a current \textsc{Mathlib} that this
+corpus's pin cannot import; and this corpus's own RH predicate is
+strip-restricted where \textsc{Mathlib}'s quantifies over the whole plane, so
+\textsc{Mathlib}'s is strictly stronger and the two are equivalent only
+through a theorem that is not definitional. \emph{Nothing in the chapter's
+three strands is upgraded.} The ``RH remains open, as it has throughout the
+corpus's history'' sentence in Honest scope, rev~2 is amended rather than
+deleted: it was accurate when written and remains exactly accurate about this
+corpus.
+
+\item \textbf{ch23: the Yang--Mills measure-existence theorem was
+unsupported.} \texttt{thm:ym-measure-exists} asserted, inside a
+\texttt{theorem} environment, that ``a unique probability measure $\mu_{YM}$
+exists''. The formal support for precisely that was \emph{deleted} on
+2026-05-14 --- the axiom \texttt{bochner\_minlos\_existence} and its three
+consumers, \texttt{PF/BochnerMinlos.lean} recording in its own words that
+``the framework no longer makes claims about Yang--Mills/QFT measure existence
+in Lean''. The theorem is restated as the conditional it always was, with its
+three hypotheses lifted out of the remark below it and into the statement,
+where a referee reads them. \textbf{And the Minlos work it never credited is
+now credited}: the Bochner half is real analysis over \textsc{Mathlib} ---
+Hermitian symmetry, $|C| \le 1$, the modulus inequality, continuity from
+continuity at zero, positive definiteness of any probability measure's
+characteristic function, and finite-dimensional uniqueness --- across seven
+modules inside the import closure with zero \texttt{sorry}. The complementary
+fact is stated with it: the functional-to-measure map is a
+\texttt{Measure.dirac 0} placeholder and $\sigma$-additivity is a definition,
+not a theorem.
+
+\item \textbf{ch22: ``the Clay bar is Route~A'' was a category error, in five
+places.} Route~A is three absent \textsc{Mathlib} items for the
+Galerkin-to-weak passage; the Clay bar is the uniform-in-$T$ vorticity
+\emph{a priori} bound, which the kernel states in those words. The chapter
+contradicted itself two paragraphs apart, and
+Theorem~\ref{thm:no-blowup} carried a \emph{false} antecedent --- Route~A does
+not imply global regularity. The antecedent is corrected to
+\texttt{VorticityAPrioriBound}, which is what the section's own argument
+reasons toward and what the kernel's repointed
+\texttt{fractalEmergenceNoBlowup} has meant since 2026-11-27. Route~A keeps
+its real role as Tier~3 of a three-tier taxonomy, and the distinction between
+Fefferman's alternative (A) and the forced alternative (C) is made explicit.
+
+\item \textbf{ch06/ch08: the Chern--Weil $\leftrightarrow$ entanglement join
+is obstructed.} The dark-energy mechanism is sourced by the only
+action-admissible $\mathrm{ch}_2$ form and tested by a different one. The two
+live on classes meeting only at zero, and on the Chern--Weil class the matrix
+form is the \emph{constant} $-1/2$ while the degree-4 invariant is surjective
+--- so no function of one gives the other. The scope is stated in its own
+paragraph: this closes the shared-domain route, not every route, and the free
+function $\mathrm{ch}_2(\mathcal{C}(x))$ is thereby named as the mechanism's
+open object rather than a normalisation choice.
+
+\item \textbf{Front matter: four $\xi$-edge declarations were cited as
+``kernel-clean'' from outside the gate.} The r331c citations in this version
+history carried that phrase with no disclosure that the defining module sits
+outside \texttt{PF.lean}'s closure; the phrase is removed and the disclosure
+added in the form Chapter~\ref{ch:riemann-hypothesis}'s ledger already uses.
+Two stale statements in the same paragraph are corrected --- r331d is
+\emph{complete}, not ``in progress'', and the argument-principle threading to
+\texttt{riemannHypothesis\_below\_15} did \emph{not} follow when r331d landed,
+because it additionally needs the three right-edge sign facts. The title
+page's unqualified ``which have no \texttt{.olean}'' clause is corrected: the
+oleans exist, and the accurate reason those results are not gate-verified is
+that the modules are outside the closure.
+
+\end{itemize}
+
 \subsection*{Version 2.8.1 (November 28, 2026) -- O-CIRC PREMISE-CONTAINMENT REPAIR}
 \begin{itemize}
 \item \textbf{What was wrong.} Twenty-nine theorems took a proposition as a

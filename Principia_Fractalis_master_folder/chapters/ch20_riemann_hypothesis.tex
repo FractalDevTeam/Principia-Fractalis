@@ -2,7 +2,7 @@
 \label{ch:riemann-hypothesis}
 
 \begin{chapterobjectives}
-In this chapter, we present the corpus's contribution to the Riemann Hypothesis.  \textbf{The Clay statement remains open}; nothing in this chapter closes it.  Two rigorous strands and one substrate-level anchor are advanced here:
+In this chapter, we present the corpus's contribution to the Riemann Hypothesis.  \textbf{Nothing in this chapter closes the Clay statement.}  (On the problem itself: an external Lean proof was released 2026-11-20 and endorsed by the Lean FRO and the \textsc{Mathlib} Initiative on 2026-11-21 --- not Clay-certified, not this corpus's work, and it upgrades nothing below.  The \textbf{EXTERNAL SETTLEMENT} register in this chapter's Verification status block carries it, with four caveats.)  Two rigorous strands and one substrate-level anchor are advanced here:
 \begin{itemize}
 \item \textbf{Conditional spectral reduction.}  Construct a self-adjoint operator $\tilde T_3^{\textsf{sym}}$ whose eigenvalues biject with the imaginary parts of the Riemann $\xi$ zeros on $[0, 15]$ \emph{conditional on} the two named open propositions $\mathtt{HilbertPolyaProgramConjecture\_Positive}$ and $\mathtt{RHSpectralSurjectivityConjecture}$.  Four Hilbert-P\'olya formulations collapse to this reduction via $\mathtt{hilbert\_polya\_formulations\_equivalent}$ and $\mathtt{hilbert\_polya\_implies\_RH}$.
 \item \textbf{Unconditional box-local zero-free region.}  The ``Legion'' interval-arithmetic march, routed through auto-generated Fourier panels, delivers a kernel-verified zero-free box $\{s : 0 \le \sigma \le 1,\, 0 \le t \le c\}$ for $c = 829/64 \approx 12.84375$ (frontier reached 2026-11-10; files in git at commit \texttt{92524e10}).  The march is \emph{blocked} at the next panel beyond $c = 829/64$ by an analytic gate (LHS $1.108 > 1$ at $D = 1$, not $r$-tunable); no bounded continuation target is currently available.
@@ -629,9 +629,20 @@ independent strands, none of them closing RH:
   (Section \ref{sec:substrate-self-corroboration-book}), which is a
   substrate reading and is \emph{asserted/empirical}, not derived.
 \end{enumerate}
-RH remains open, as it has throughout the corpus's history.  The
+\textbf{None of these three strands closes RH, and that is unchanged.}  The
 operational frontier is the box wall at $c = 829/64$; the conceptual
 frontier is the $\tilde{T}_3^{\textsf{sym}}$ named-open propositions.
+
+\emph{Amended 2026-11-28.}  This paragraph previously read ``RH remains open,
+as it has throughout the corpus's history.''  That was written before
+2026-11-20 and is no longer accurate about the \emph{problem}, though it
+remains exactly accurate about this \emph{corpus}: an external Lean proof of
+RH and of the Dirichlet GRH was released on 2026-11-20 and endorsed by the
+Lean FRO and the \textsc{Mathlib} Initiative on 2026-11-21. It is not
+Clay-certified and it is not this corpus's work; see the
+\textbf{EXTERNAL SETTLEMENT} register in the Verification status block below
+for the four caveats and for what does and does not follow for the strands
+above. Nothing in the three strands is upgraded by it.
 
 \subsection{Dirichlet eta extension: companion zero-structure (rev 2, 2026-11-18)}
 \label{sec:ch20-rev2-eta-structure}
@@ -768,6 +779,51 @@ The chapter's principal claims, each checked against the Lean declaration it
 names. The chapter states four times that the Clay statement remains open; this
 block says precisely what is delivered instead.
 \begin{itemize}
+
+\item \textbf{EXTERNAL SETTLEMENT (2026-11-20), NOT Clay-certified ---
+and it is not this corpus's result} (entry added 2026-11-28; the kernel's
+claim ledger has carried it since 2026-11-21 as
+\texttt{entry\_rh\_external}, register \texttt{external}).
+
+On 2026-11-20 Levent Alp\"oge released a 175{,}187-file Lean~4 archive
+claiming the Riemann Hypothesis and the generalized Riemann Hypothesis for
+Dirichlet $L$-functions, developed with an unreleased Claude model. On
+2026-11-21 the Lean and \textsc{Mathlib} communities, endorsed by the Lean FRO
+and the \textsc{Mathlib} Initiative, stated full confidence in the
+classical-RH proof. The checks that carry weight are mechanical: the statement
+proved is \textsc{Mathlib}'s own \texttt{RiemannHypothesis}, compared against
+\textsc{Mathlib}'s statement by two independent tools and matching exactly;
+many parties reproduced the compilation to the same proof export; and the
+archive depends directly only on \textsc{Mathlib}.
+
+\emph{Four caveats, each load-bearing.} (i) It is \textbf{not Clay-certified}
+--- publication, two years, and general acceptance are all still required, so
+this is a different register from Poincar\'e, which Clay \emph{awarded} in
+2010; the anchor set of this book is unchanged. (ii) No complete
+human-readable account of the proof has been published; the verification is
+machine-level. (iii) The archive is a downstream library and is \textbf{not
+merged into \textsc{Mathlib}}, and it requires a current \textsc{Mathlib},
+which this corpus's pinned toolchain cannot import --- so nothing here can
+cite it as an available theorem. (iv) This corpus's own RH predicate is
+\emph{not} \textsc{Mathlib}'s: \texttt{PF/SpectralBijection.lean}'s
+\texttt{RiemannHypothesis} is restricted to the critical strip
+$0 < \Re s < 1$, while \textsc{Mathlib}'s quantifies over the whole plane and
+excludes the trivial zeros by naming them. \textsc{Mathlib}'s is strictly
+stronger; the two are classically equivalent only through the
+no-zeros-outside-the-strip theorem, which is not definitional. The implication
+from \textsc{Mathlib}'s statement to this corpus's elaborates in a few lines
+(a strip zero is neither a trivial zero nor $s = 1$); the converse is not
+available here and is not claimed.
+
+\emph{What it changes, and what it does not.} Every theorem in this corpus
+that takes RH as a hypothesis becomes conditional on an externally
+\emph{verified} statement rather than on an open conjecture --- which is a
+change in the status of the hypothesis, not in any theorem of this chapter.
+It does not close the Clay statement, it does not discharge the three
+right-edge sign facts that \texttt{rh\_below\_15\_conditional} rests on, and
+it does not retroactively prove anything the chapter's three strands left
+conditional. The chapter's own route remains independent and conditional, as
+the registers below record.
 
 \item \textbf{PROVEN (kernel-verified), and inside the build gate} --- the
 Dirichlet eta extension and its zero structure: the pointwise zero
