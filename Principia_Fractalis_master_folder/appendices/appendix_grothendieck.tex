@@ -843,10 +843,76 @@ symmetric but is not $3^{-k}$ either. Two independent routes, the UHF
 connecting map and the gluing arithmetic of the site, therefore select the same
 weight, with no fitted constant anywhere.
 
-What remains open is the other half, and it is the larger half: the quantity
-the site relates to is the \emph{weight}, not the churn, and no sheaf of churn
-values is constructed. The result above does not relate the churn observable
-itself to the gluing arrow, and this book claims no more than that.
+The other half --- which earlier printings of this section called the larger
+half, and said was open --- is now closed, and closed positively. The churn
+observable \emph{is} related to the gluing arrow. It glues at a different weight
+than the substrate weight does, and the reason is that the churn is
+\textbf{quadratic} in the state while the weight is linear.
+
+\texttt{FractalChurn\allowbreak Gluing\_\allowbreak 2026\_\allowbreak
+11\_\allowbreak 30} proves one identity that covers both quantities. Write an observable as scaling by $r$ at each refinement step. Then
+the coherence condition displayed in Theorem~\ref{thm:timeless_topos}, taken at
+a constant $\Psi_{\text{RQG}} \equiv c$, is satisfiable, for an observable
+that vanishes nowhere, exactly when
+\begin{equation}
+3 \, r \, c = 1,
+\end{equation}
+where the $3$ is the branching of the site, $r$ is the observable's own scaling
+and $c$ is the gluing weight
+(\texttt{scaling\_\allowbreak determines\_\allowbreak psi} for necessity,
+\texttt{coherentW\_\allowbreak of\_\allowbreak scaling} for sufficiency).
+Substituting the two values, neither of which is posited here:
+
+\begin{itemize}
+\item the substrate weight $3^{-k}$ has $r = 1/3$, and the identity forces
+  $c = 1$ --- which \emph{recovers} \texttt{psi\_one\_forced}, proved separately
+  and by a different route above, so the identity is checked against an
+  independently established instance rather than asserted and used once;
+\item the \textbf{Frobenius churn} has $r = 3$, and the identity then forces
+  $c = 1/9$. That value of $r$ is not an assumption either; see below.
+\end{itemize}
+
+The churn's scaling factor is the companion's own theorem.
+\texttt{churnFrobenius\_\allowbreak substrateEmbed\allowbreak Matrix}, in
+\texttt{ChurnUHF\allowbreak Scaling\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 26},
+proves that the churn multiplies by exactly $3$ under the UHF connecting map,
+and it is re-exported as \texttt{churn\_\allowbreak one\_\allowbreak
+step\_\allowbreak ratio} so that the hypothesis used above is discharged by a
+kernel-checked fact about the actual Frobenius churn rather than posited.
+
+And $1/9 = (1/3)^2$. The churn is a squared distance ---
+\texttt{churnFrobenius} is one half the sum of squared entry norms --- so it has
+degree two in the state, where the weight has degree one. \textbf{The gluing
+weight's exponent reads off the observable's degree.} The site does not prefer
+the weight over the churn; it assigns each observable its own coherence
+condition, and $\Psi_{\text{RQG}} \equiv 1$ is the condition for degree one.
+
+That also turns the gap this section used to record into an identity. At
+$\Psi_{\text{RQG}} \equiv 1$ the churn is coherent \emph{if and only if it
+vanishes identically}
+(\texttt{churn\_\allowbreak coherent\_\allowbreak at\_\allowbreak psi\_\allowbreak
+one\_\allowbreak iff\_\allowbreak zero}), because the condition reads
+$F = 9F$. So the sheaf of coherent weights genuinely does not carry the churn,
+exactly as stated before --- but because $3 \cdot 3 \cdot 1 = 9 \neq 1$, and not
+for want of a result.
+
+Finally the two sheaves are the same object.
+\texttt{coherentW\_\allowbreak one\_\allowbreak ninth\_\allowbreak iff\_\allowbreak
+rescaled} shows that $F$ satisfies the churn condition precisely when
+$w \mapsto (1/9)^{\,\text{depth}(w)} F(w)$ satisfies the weight condition, both
+being the single pointwise statement that $9F(w)$ equals the sum over the three
+children. So the sheaf of churn values on
+$(\mathcal{C}_{\text{FRO}}, \texttt{fractalJ})$ is the sheaf of coherent weights
+composed with a rescaling, and everything already proved for that sheaf ---
+separatedness at every depth, existence at every depth, and
+\texttt{isSheaf\_\allowbreak fractalJ} --- transports across it. No second
+gluing argument is required, and none is given.
+
+What this does \emph{not} do: it relates the churn observable at a fixed pair of
+states, not a sheaf of \emph{pairs} of states; it says nothing about
+$\text{ch}_2$; and it does not touch the obstructions at requirements three and
+four, which compare the site with $A_k$ and with the substrate --- a different
+question from which observables glue on the site.
 
 \subsection{Open Questions}
 

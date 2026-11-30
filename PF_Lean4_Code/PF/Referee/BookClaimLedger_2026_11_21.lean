@@ -134,6 +134,7 @@ import PF.Grothendieck.FractalJSheaf_2026_11_30
 import PF.Grothendieck.FractalJIdentification_2026_11_30
 import PF.Grothendieck.FractalLevelAlgebra_2026_11_30
 import PF.Grothendieck.FractalLimitObstruction_2026_11_30
+import PF.Grothendieck.FractalChurnGluing_2026_11_30
 
 namespace PF.Referee.BookClaimLedger
 
@@ -1730,6 +1731,63 @@ def entry_grothendieck_limit_obstructed : ClaimEntry where
     rintro ⟨m, ⟨e⟩⟩
     exact (PrincipiaTractalis.FractalSite.TWord.no_algEquiv_substrate m).false e)
 
+/-- The CHURN observable glues on the fractal site, at Psi = 1/9. The appendix's
+own "larger half". Kernel-linked. -/
+def entry_grothendieck_churn_glues : ClaimEntry where
+  id := "appendix-grothendieck-churn-observable-glues"
+  source := "appendix_grothendieck"
+  register := .proved
+  inventoryStatus := "KERNEL-VERIFIED"
+  leanName := "PrincipiaTractalis.FractalSite.TWord.churn_observable_glues"
+  statement :=
+    ∀ F : PrincipiaTractalis.FractalSite.TWord → ℝ, PrincipiaTractalis.FractalSite.TWord.ScalesBy 3 F →
+      PrincipiaTractalis.FractalSite.TWord.CoherentW (fun _ => 1 / 9) F
+  note := "The appendix's Verification-status section closes: 'What remains \
+    open is the other half, and it is the larger half: the quantity the site \
+    relates to is the WEIGHT, not the churn, and no sheaf of churn values is \
+    constructed.' This closes it, and POSITIVELY -- the churn observable IS \
+    related to the gluing arrow; it glues at a different weight. \
+    ONE IDENTITY COVERS BOTH OBSERVABLES. For an observable scaling by r \
+    under refinement and nonzero somewhere, the appendix's coherence \
+    condition at a constant Psi = c is satisfiable iff 3*r*c = 1 \
+    (scaling_determines_psi, coherentW_of_scaling, coherentW_const_iff). The \
+    3 is the branching of the site, r the observable's own scaling, c the \
+    gluing weight. Substituting: the substrate weight 3^(-k) has r = 1/3 and \
+    forces c = 1; the Frobenius churn has r = 3 and forces c = 1/9. \
+    NEITHER r IS POSITED. r = 3 for churn is churnFrobenius_substrateEmbedMatrix \
+    of ChurnUHFScaling_2026_11_26, re-exported as churn_one_step_ratio so the \
+    hypothesis is discharged by a corpus theorem about the actual Frobenius \
+    churn. r = 1/3 for the weight is uniformWeight_scalesBy. \
+    AND THE IDENTITY IS CROSS-CHECKED: weight_psi_one_forced derives \
+    psi_one_forced from it, and psi_one_forced was proved separately and by a \
+    different route in TernaryFractalSite_2026_11_29. So the identity is \
+    checked against an independently proved instance, not asserted and used \
+    once. \
+    WHY 1/9 IS THE INTERESTING NUMBER: 1/9 = (1/3)^2. churnFrobenius is \
+    (1/2)*(sum of squared entry norms) -- QUADRATIC in the state -- while the \
+    weight is linear. The gluing weight's exponent reads off the observable's \
+    DEGREE in the state: degree one glues at (1/3)^0 = 1, degree two at \
+    (1/3)^2. The site does not prefer the weight; it assigns each observable \
+    its own coherence condition, and Psi_RQG == 1 is the condition for degree \
+    one. \
+    THE APPENDIX'S GAP, NOW AN IDENTITY: at Psi == 1 the churn is coherent \
+    IFF it vanishes identically (churn_coherent_at_psi_one_iff_zero), because \
+    the condition becomes F w = 9 * F w. Same shape as coherent_const_eq_zero. \
+    So the weight sheaf genuinely does not carry the churn -- for the reason \
+    3*3*1 = 9 != 1, not for want of results. \
+    STRUCTURAL: coherentW_one_ninth_iff_rescaled -- F satisfies the churn \
+    condition iff (1/9)^depth * F satisfies the WEIGHT condition. Both reduce \
+    to the single pointwise statement 9*F w = sum over the three children, \
+    which is why the equivalence is exact. So the churn sheaf is the \
+    coherent-weight sheaf transported by a rescaling, and isSheaf_fractalJ \
+    carries over -- no second gluing argument is needed and none is given. \
+    SCOPE: this relates the churn OBSERVABLE to the gluing arrow at a fixed \
+    pair of states. It does not construct a sheaf of PAIRS of states, says \
+    nothing about ch_2, and does not touch the requirement (3) and (4) \
+    obstructions, which compare the site with A_k and with the substrate -- a \
+    different question from which observables glue on the site."
+  obligation := PLift.up (fun _ h => PrincipiaTractalis.FractalSite.TWord.churn_coherentW_one_ninth h)
+
 /-- The ledger. -/
 def ledger : List ClaimEntry :=
   [ -- substrate layer
@@ -1774,7 +1832,8 @@ def ledger : List ClaimEntry :=
     entry_grothendieck_j_sheaf,
     entry_grothendieck_j_identified, entry_grothendieck_literal_degenerate,
     entry_grothendieck_level_algebra_obstructed,
-    entry_grothendieck_limit_obstructed ]
+    entry_grothendieck_limit_obstructed,
+    entry_grothendieck_churn_glues ]
 
 /-! ## §4 — The gates
 
@@ -1784,9 +1843,9 @@ asserted. They are deliberately cheap, so they can run in CI. -/
 /-- Coverage gate: the ledger has the expected number of entries. Bump
     this deliberately when an entry is added, so a silent deletion fails
     the build. -/
-theorem ledger_coverage : ledger.length = 69 := rfl
+theorem ledger_coverage : ledger.length = 70 := rfl
 
-/-- **The honesty gate.** Ten of these twenty-three entries are *not* in the
+/-- **The honesty gate.** Ten of these twenty-four entries are *not* in the
     `proved` register, and the type system has already forced each to
     discharge its own obligation — in particular the three `analogue`
     entries each exhibit, in the kernel, what the encoded claim is
@@ -1818,9 +1877,10 @@ theorem ledger_registers :
     entry_grothendieck_j_identified.register = .proved ∧
     entry_grothendieck_literal_degenerate.register = .refuted ∧
     entry_grothendieck_level_algebra_obstructed.register = .refuted ∧
-    entry_grothendieck_limit_obstructed.register = .refuted :=
+    entry_grothendieck_limit_obstructed.register = .refuted ∧
+    entry_grothendieck_churn_glues.register = .proved :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
-   rfl, rfl, rfl, rfl, rfl⟩
+   rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- **★ The carriers, by `rfl`.**
 
@@ -1871,5 +1931,6 @@ theorem analogue_entries_disclosed :
 #print axioms entry_grothendieck_literal_degenerate
 #print axioms entry_grothendieck_level_algebra_obstructed
 #print axioms entry_grothendieck_limit_obstructed
+#print axioms entry_grothendieck_churn_glues
 
 end PF.Referee.BookClaimLedger
