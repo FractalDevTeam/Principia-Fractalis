@@ -1796,7 +1796,36 @@ relating the 9 $\alpha$-instances, all lifted parametrically.
 \item \texttt{Minimal\allowbreak{}Rigidity\allowbreak{}Forces\allowbreak{}Graph\allowbreak{}Isomorphism\allowbreak{}Prediction} ---
 the framework's prediction for the 144th problem (graph
 isomorphism, GI) $\alpha_{GI} = \phi + 1/4 = u.\mathrm{sector2}.a_{NP}$,
-forced parametrically. This is the next blind empirical test.
+forced parametrically.
+
+  \emph{Status corrected (2026-11-29): this test has been run, and it failed.}
+  Earlier revisions called it ``the next blind empirical test''. It was executed
+  on 2026-06-21, before this correction, and did not meet its own
+  pre-registered criterion. Two runs are on record in
+  \texttt{Papers/Data/ForwardPrediction/}:
+  \texttt{gi\_144th\_exploratory\_run\_2026-06-21} reports a fine
+  \texttt{peak\_alpha} of $1.0000000000$ against a predicted
+  $\varphi + 1/4 \approx 1.8680$, i.e.\ $|\Delta| \approx 0.868$ versus the
+  pre-registered tolerance of $10^{-4}$, and records
+  \texttt{VERDICT (pure-coherence sweep): FAIL}; and
+  \texttt{gi\_directed\_spectral\_2026-06-21} finds
+  \texttt{peak\_alpha} $= 1.0000$ on \emph{all ten} seeds, reporting the result
+  as closer to the P-class value than to the NP-class one
+  ($\Delta_{NP} = 0.8680$, $\Delta_{P} = 0.4142$). The prediction is therefore
+  \textbf{REFUTED at its own stated tolerance}, and nothing in this book should
+  be read as awaiting its outcome.
+
+  Two things travel with that, in fairness and against it. In fairness: the
+  exploratory run states its own methodological caveat --- its coherence sweep
+  is purely analytic and ``does not directly produce \texttt{peak\_alpha}'', so
+  a reader may judge that the instrument does not cleanly test the prediction,
+  and a fair re-test would need a different one. Against it: the directed
+  spectral run was written precisely to address that, asked whether the
+  substrate-resonance machinery peaks at $\varphi + 1/4$, and returned
+  $1.0000$ on every seed. One further consequence must be stated rather than
+  left implicit: the two look-elsewhere scripts in \texttt{Papers/Methods/}
+  rest their empirical case on ``the chronologically pre-registered forward
+  prediction'', which is this one. That support does not exist.
 
 \item \texttt{Minimal\allowbreak{}Rigidity\allowbreak{}Forces\allowbreak{}Alpha\allowbreak{}Basis\allowbreak{}Decomposition} ---
 the 9 substrate-forced $\alpha$-values expressed over the

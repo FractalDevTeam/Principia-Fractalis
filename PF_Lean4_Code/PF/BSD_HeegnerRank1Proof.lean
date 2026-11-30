@@ -285,8 +285,25 @@ literature theorems. -/
     [as 37 ≡ 1 mod 4] and `(7/37) = (37/7) = (37 mod 7 / 7) =
     (2/7) = +1`, so `(−7/37) = +1`).
 
-    The Heegner hypothesis is a content-bearing structural Prop
-    parametrised by the curve. -/
+    **PLACEHOLDER -- NOT content-bearing, and NOT parametrised in
+    effect (description corrected 2026-11-29).** The body is `True` and
+    the curve binder is discarded (`_E`), so this is the same
+    proposition for every curve and carries no Heegner content
+    whatsoever. An earlier version of this docstring called it "a
+    content-bearing structural Prop parametrised by the curve"; both
+    halves were false and are withdrawn.
+
+    Measured 2026-11-29: this name and `LDerivativeAtOneNonZero` below
+    are consumed at **153 in-code sites across 16 files**, all inside
+    `PF.lean`'s closure -- **the largest single vacuity surface in the
+    corpus**. They are kept, rather than deleted, precisely because
+    those 153 sites depend on them; removing them would break the
+    per-curve files without making anything truer.
+
+    The FAITHFUL statement exists and is proved: `HeegnerSplitCondition`
+    in `PF/BSD_HeegnerHypothesis_Faithful_2026_11_21.lean`, which reads
+    its arguments and separates `Q(sqrt -7)` from `Q(sqrt -2)` on this
+    same curve. Cite that, not this. -/
 def HeegnerHypothesisSatisfied (_E : WeierstrassCurve ℚ) : Prop := True
 
 /-- E_{37.a1} satisfies the Heegner hypothesis. The witnessing
@@ -295,8 +312,19 @@ theorem heegnerHypothesisSatisfied_E37a1 :
     HeegnerHypothesisSatisfied E_rank_one := trivial
 
 /-- **L-derivative non-vanishing** at s = 1 for an elliptic curve
-    `E/ℚ`. The structural Prop carrying the analytic-rank-1 content
-    of E_{37.a1}: `L'(E_{37.a1}, 1) ≈ 0.30599977... ≠ 0`. -/
+    `E/ℚ` -- **as a PLACEHOLDER only (description corrected
+    2026-11-29).** The intended content is
+    `L'(E_{37.a1}, 1) ≈ 0.30599977... ≠ 0`, the analytic half of
+    Gross-Zagier-Kolyvagin. This def carries none of it: the body is
+    `True` and the curve binder is discarded. An earlier docstring
+    called it "the structural Prop carrying the analytic-rank-1
+    content"; that was false and is withdrawn.
+
+    It is blocked upstream rather than merely unwritten: mathlib has no
+    elliptic-curve L-function at this toolchain pin, so `L'(E, 1)` is
+    not expressible here at all. That is the honest reason, and it is
+    also why this one cannot be repaired the way
+    `HeegnerSplitCondition` repaired the Heegner half. -/
 def LDerivativeAtOneNonZero (_E : WeierstrassCurve ℚ) : Prop := True
 
 /-- E_{37.a1}'s L-derivative at 1 is non-zero (LMFDB-anchored:

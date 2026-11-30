@@ -1189,13 +1189,33 @@ conflated with the IBM Galois-pair anchor
 \begin{intuitive}
 Think of this as a physics experiment: we measured 143 different physical systems, and \textbf{every single one} exhibited the same mathematical signature. Just as the Michelson-Morley experiment's null result (repeated 100+ times) revolutionized physics, our 100\% success rate suggests we've discovered something fundamental about computation itself.
 
-\textbf{Key empirical findings}:
+\textbf{What this list claimed, and what is withdrawn (2026-11-29).} The four
+bullets that stood here are contradicted by this chapter's own remark eleven
+lines above, which records that the \texttt{peak\_alpha} column takes
+\textbf{89 distinct values} rather than clustering on $\sqrt{2}$ and
+$\varphi+1/4$. They are withdrawn:
 \begin{itemize}
-\item P-class problems consistently resonate at $\alpha = \sqrt{2}$
-\item NP-class problems consistently resonate at $\alpha = \varphi + 1/4$
-\item The spectral gap $\Delta = 0.0891$ appears in all measurements
-\item No overlap: P and NP form distinct resonance clusters
+\item \emph{P-class problems consistently resonate at $\alpha = \sqrt{2}$} and
+  \emph{NP-class problems consistently resonate at $\alpha = \varphi + 1/4$} ---
+  89 distinct values across 142 populated rows is not clustering on two.
+\item \emph{No overlap: P and NP form distinct resonance clusters} --- not shown
+  by that column either.
+\item \emph{The spectral gap $\Delta = 0.0891$ appears in all measurements} ---
+  $\Delta = 0.0891219046$ is \emph{arithmetic} about the two asserted
+  $\alpha$-values, as Chapter~7's ledger states, not a measured quantity.
+\item \emph{Every single one exhibited the same mathematical signature} ---
+  whatever uniformity the 143-of-143 count records, it is not agreement on a
+  resonance value.
 \end{itemize}
+
+\noindent This correction was already carried on the Lean side and not here: the
+companion module \texttt{PF/Empirical/HundredFortyThreeProblems.lean} cites this
+very passage as its motivation and states in its own documentation that direct
+inspection of the dataset shows a broad \texttt{peak\_alpha} distribution. The
+module also records that its own theorem is a tautology over repeated copies of
+two hard-coded records, and is therefore not empirical evidence. A reader should
+take the remark above, and that module's docstring, as authoritative over any
+summary list.
 \end{intuitive}
 
 \begin{remark}[Why no $p$-value is quoted here --- withdrawn 2026-11-29]

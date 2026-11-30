@@ -476,6 +476,23 @@ Held to the standard of the machine-checked corpus:
 \begin{itemize}
 \item \textbf{EMPIRICAL HYPOTHESIS --- UNTESTED} --- the entire RQG completion of Geometric Unity: the regularised shiab operator (Theorem~\ref{thm:rqg_shiab_welldefined}), the holographic $13\text{D}\to4\text{D}$ projection (Theorem~\ref{thm:holographic_projection}), and the BRST count $\dim H^2=78$ (Theorem~\ref{thm:rqg_cohomology}). These are framework-internal constructions, not kernel-verified; the projection's own proof carries a 2026-05-18 disclosure that the dimension arithmetic does not yield 4 and that the 4D count is empirical input.
 \item \textbf{ASSERTED --- refuted at the stated numerical close} --- the two routes claiming $\text{ch}_2=0.95$: the 14D anomaly cancellation (Theorem~\ref{thm:anomaly_cancel}) and the Gaussian $\langle|\Psi_{\text{RQG}}|^2\rangle$ (Proposition~\ref{prop:rqg_mean}). the anomaly route misses by $\approx1570\times$ and the Gaussian route yields $\approx0.7837$, not $0.95$. The threshold survives only via its independent Ch~6 Chern--Weil route, not via this chapter.
+  \emph{Superseded in part (2026-11-29).} The final clause, naming the
+  Chapter~6 Chern--Weil route as a surviving derivation, is stale and should not
+  be read as one. The paragraph ``The $\text{ch}_2$ form this chapter uses,
+  named (2026-11-28)'' later in this chapter establishes the opposite with a
+  machine-checked citation: the normalised Chern--Weil density \emph{cannot}
+  carry the number, because its $\mathrm{Tr}(F_\nabla \wedge F_\nabla)$ is not
+  sign-definite, so $\mathrm{Ch}_2 \geq 0$ must be supplied as a hypothesis
+  rather than derived (\texttt{nonnegativity\_must\_be\_hypothesised} in
+  \texttt{PF/ChernWeilDegree4SignIndefinite\_2026\_11\_26.lean}). Chapter~6's own
+  ledger independently labels the value $0.95$ and all four of its
+  ``derivations'' \textbf{EMPIRICAL HYPOTHESIS --- UNTESTED}, and
+  Chapter~6 states that its Derivation~4 ``does not force
+  $\varepsilon^* = 1/20$ uniquely''. The honest consolidated position is
+  therefore that \textbf{no surviving derivation of
+  $\text{ch}_2 = 0.95$ is claimed anywhere in this book}: it is a framework
+  postulate, exactly as Chapter~7's ledger treats the $\alpha$-values. Nothing
+  proved in this chapter depends on the threshold being derived.
 
 \item \textbf{ASSERTED --- refuted at the stated numerical close (added
 2026-10-05)} --- the muon $g-2$ ``anomaly resolution'' of

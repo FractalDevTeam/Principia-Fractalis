@@ -126,6 +126,7 @@ import PF.Grothendieck.TernaryFractalSite_2026_11_29
 import PF.Grothendieck.FractalSheafCondition_2026_11_29
 import PF.Grothendieck.FractalLevel_2026_11_29
 import PF.Grothendieck.FractalLevelSheaf_2026_11_29
+import PF.Referee.BN51DualCitationAggregateAudit_2026_11_29  -- 2026-11-29 GATED HERE: B-N51 landed with no olean and outside PF.lean's closure, so nothing checked it. The ledger is in the closure, so importing it here gates the module without touching PF.lean (whose trailing doc block makes appends hazardous).
 
 namespace PF.Referee.BookClaimLedger
 
