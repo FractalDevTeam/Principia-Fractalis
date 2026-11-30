@@ -132,6 +132,7 @@ import PF.Referee.H1Resolution_2026_11_30
 import PF.Grothendieck.FractalJ_2026_11_30  -- 2026-11-29 GATED HERE: B-N51 landed with no olean and outside PF.lean's closure, so nothing checked it. The ledger is in the closure, so importing it here gates the module without touching PF.lean (whose trailing doc block makes appends hazardous).
 import PF.Grothendieck.FractalJSheaf_2026_11_30
 import PF.Grothendieck.FractalJIdentification_2026_11_30
+import PF.Grothendieck.FractalLevelAlgebra_2026_11_30
 
 namespace PF.Referee.BookClaimLedger
 
@@ -1627,6 +1628,59 @@ def entry_grothendieck_literal_degenerate : ClaimEntry where
     rintro ⟨J, hJ, hne⟩
     exact hne (PrincipiaTractalis.FractalSite.TWord.literal_reading_forces_trivial J hJ))
 
+/-- Requirement (3) of the appendix's four-item order -- the sketch's Step 1,
+`A_k iso Sh(C_k, J_k)` -- is OBSTRUCTED, not merely unproved. Kernel-linked. -/
+def entry_grothendieck_level_algebra_obstructed : ClaimEntry where
+  id := "appendix-grothendieck-requirement-three-obstructed"
+  source := "appendix_grothendieck"
+  register := .refuted
+  inventoryStatus := "KERNEL-VERIFIED (negation)"
+  leanName := "PrincipiaTractalis.FractalSite.TWord.requirement_three_obstructed"
+  statement :=
+    ∃ k : ℕ, 1 ≤ k ∧ Nonempty (PrincipiaTractalis.FractalSite.TWord.LeafFun k ≃ₐ[ℂ] PrincipiaTractalis.FractalSite.TWord.Ak k)
+  note := "The appendix's proof sketch opens 'Step 1: Show A_k iso \
+    Sh(C_k, J_k)', and the appendix's own scope note says the two sides -- a \
+    C*-algebra and a category of sheaves -- 'would first have to be placed in \
+    a common category before the claim could be stated at all'. That is \
+    correct, and doing the placing settles it NEGATIVELY. \
+    UNSTATABLE AS WRITTEN: Sh(C_k, J_k) is a category and A_k is an algebra, \
+    so there is no iso between them to assert. The nearest statable \
+    comparison replaces the topos by its algebra of functions on points, \
+    which is how a topos is compared with an algebra at all. \
+    WHAT THE SITE GIVES: the leaves of the level-k site are the ternary words \
+    of length exactly k, 3^k of them (card_leaf), and a coherent section is \
+    FREELY specified on them -- that is isSheafFor_levelPresieve, already \
+    proved, whose gluing holds for an ARBITRARY family because distinct words \
+    of equal length admit no common refinement. So the level-k data is the \
+    algebra of functions on 3^k points. A_k is M_{3^k}(C), the level-k \
+    factor of Glimm UHF at 3^inf. \
+    OBSTRUCTED BY TWO INDEPENDENT ROUTES. Dimension: 3^k vs 9^k, so not even \
+    a LINEAR isomorphism exists (no_linearEquiv) -- the obstruction is not \
+    about algebra structure. Commutativity: functions on a set commute, \
+    M_{3^k}(C) does not, witnessed by two matrix units indexed by the \
+    site's own leaves (Ak_noncomm, no_algEquiv). Same pattern as the 3^(-k) \
+    weight verdict: two methods, same answer, so the result is robust rather \
+    than cautious. \
+    SHARP AT THE BOUNDARY: at k = 0 there is one leaf and A_0 = C, both sides \
+    one-dimensional, so the claim is TRUE at k=0 and fails at every k >= 1 \
+    (level_zero_agrees). The hypothesis 1 <= k is load-bearing. \
+    THE POSITIVE RESULT, and it is the repair: the site sees exactly the \
+    COMMUTATIVE CORE. leafFun_embeds_as_diagonal exhibits the level-k data \
+    inside A_k as the DIAGONAL, injectively and multiplicatively -- the \
+    maximal abelian subalgebra whose 3^k minimal projections are the leaves -- \
+    and leaf_tower matches the site's refinement map to the connecting map's \
+    index tripling. So the level-k site is the Gelfand dual of the diagonal \
+    MASA of A_k, NOT of A_k; the off-diagonal 9^k - 3^k dimensions, all the \
+    noncommutativity, are absent from the topos. \
+    SCOPE: this is a category-level obstruction, so it will not yield to more \
+    work on the site, and it is present at EVERY finite level, so the natural \
+    limit argument inherits it. It does NOT refute thm:timeless_topos, which \
+    is about T_inf and not about A_k -- it removes the only route the sketch \
+    proposed. Requirement (4), the limit, remains untouched."
+  obligation := PLift.up (by
+    rintro ⟨k, hk, ⟨e⟩⟩
+    exact (PrincipiaTractalis.FractalSite.TWord.no_algEquiv k hk).false e)
+
 /-- The ledger. -/
 def ledger : List ClaimEntry :=
   [ -- substrate layer
@@ -1669,7 +1723,8 @@ def ledger : List ClaimEntry :=
     entry_grothendieck_level_sheaf, entry_odet_impossibility,
     entry_h1_ym_inhabitable, entry_grothendieck_j_fractal,
     entry_grothendieck_j_sheaf,
-    entry_grothendieck_j_identified, entry_grothendieck_literal_degenerate ]
+    entry_grothendieck_j_identified, entry_grothendieck_literal_degenerate,
+    entry_grothendieck_level_algebra_obstructed ]
 
 /-! ## §4 — The gates
 
@@ -1679,9 +1734,9 @@ asserted. They are deliberately cheap, so they can run in CI. -/
 /-- Coverage gate: the ledger has the expected number of entries. Bump
     this deliberately when an entry is added, so a silent deletion fails
     the build. -/
-theorem ledger_coverage : ledger.length = 67 := rfl
+theorem ledger_coverage : ledger.length = 68 := rfl
 
-/-- **The honesty gate.** Eight of these twenty-one entries are *not* in the
+/-- **The honesty gate.** Nine of these twenty-two entries are *not* in the
     `proved` register, and the type system has already forced each to
     discharge its own obligation — in particular the three `analogue`
     entries each exhibit, in the kernel, what the encoded claim is
@@ -1711,9 +1766,10 @@ theorem ledger_registers :
     entry_grothendieck_j_fractal.register = .proved ∧
     entry_grothendieck_j_sheaf.register = .proved ∧
     entry_grothendieck_j_identified.register = .proved ∧
-    entry_grothendieck_literal_degenerate.register = .refuted :=
+    entry_grothendieck_literal_degenerate.register = .refuted ∧
+    entry_grothendieck_level_algebra_obstructed.register = .refuted :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
-   rfl, rfl, rfl⟩
+   rfl, rfl, rfl, rfl⟩
 
 /-- **★ The carriers, by `rfl`.**
 
@@ -1762,5 +1818,6 @@ theorem analogue_entries_disclosed :
 #print axioms entry_grothendieck_j_sheaf
 #print axioms entry_grothendieck_j_identified
 #print axioms entry_grothendieck_literal_degenerate
+#print axioms entry_grothendieck_level_algebra_obstructed
 
 end PF.Referee.BookClaimLedger

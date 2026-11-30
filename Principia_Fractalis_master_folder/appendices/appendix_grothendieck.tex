@@ -197,7 +197,10 @@ What would be required, in order: define $\mathcal{C}_{\text{FRO}}$ as a
 category; verify that $J_{\text{fractal}}$ satisfies the Grothendieck-topology
 axioms; prove $A_k \cong \text{Sh}(\mathcal{C}_k, J_k)$ at a single finite
 level; and only then address the limit. Revision 2 carries out the first two of
-those four, and the status of the theorem above is unchanged by it.
+those four and settles the third \emph{negatively} --- it is obstructed, by a
+dimension count and independently by commutativity, as recorded below --- so of
+the four it is the limit that remains genuinely open. The status of the theorem
+above is unchanged by any of this.
 
 The companion module
 \texttt{PF/Grothendieck/TernaryFractalSite\_2026\_11\_29.lean} realises
@@ -266,12 +269,60 @@ covering condition; conversely a full level is prefix-free of weight sum $1$.
 
 The weight identity is therefore not a side constraint imposed on the covers. It
 \emph{is} the covering condition, and that is the precise sense in which this
-appendix's displayed equation was a statement about covering all along. Second, steps three and four are untouched --- nothing in the
-companion identifies $A_k$ with a sheaf category, and as the step-three
-statement stands its two sides, a $C^*$-algebra and a category of sheaves,
-would first have to be placed in a common category before the claim could be
-stated at all. Theorem~\ref{thm:timeless_topos} therefore remains asserted, and
-$\mathcal{T}_\infty$ is not shown to be a topos.
+appendix's displayed equation was a statement about covering all along. Second, requirement three --- the third of the four listed above,
+$A_k \cong \text{Sh}(\mathcal{C}_k, J_k)$ at one finite level, which is Step~1
+of the sketch and should not be confused with the sketch's Step~3 --- is no
+longer untouched. It is \textbf{obstructed}, and
+\texttt{PF/\allowbreak Grothendieck/\allowbreak FractalLevelAlgebra\_\allowbreak
+2026\_\allowbreak 11\_\allowbreak 30.lean} locates the obstruction. The
+observation this appendix already made is the right one: the two sides are a
+$C^*$-algebra and a category of sheaves, and must be placed in a common category
+before the claim can be stated at all. Doing that placing is what settles it.
+
+The nearest statable comparison replaces the topos by its algebra of functions
+on points, which is how a topos is compared with an algebra in the first place.
+The leaves of the level-$k$ site are the ternary words of length exactly $k$;
+there are $3^k$ of them (\texttt{card\_leaf}), and a coherent section is
+\emph{freely} specified on them, because gluing at a single depth holds for an
+arbitrary family --- distinct words of equal length admit no common refinement,
+so there is no constraint on the leaf values at all. The level-$k$ site's data is
+therefore the algebra of functions on $3^k$ points. And $A_k$, the level-$k$
+factor of the Glimm UHF algebra at $3^\infty$, is $M_{3^k}(\mathbb{C})$.
+
+Those two are comparable, and they are \emph{not} isomorphic for any
+$k \geq 1$, by two independent routes. \textbf{Dimension}: the function algebra
+has dimension $3^k$ and $A_k$ has $9^k$, so there is not even a \emph{linear}
+isomorphism (\texttt{no\_\allowbreak linearEquiv}) --- the obstruction is not
+about algebra structure at all. \textbf{Commutativity}: functions on a set
+commute and $M_{3^k}(\mathbb{C})$ does not, witnessed by two matrix units
+indexed by the site's own leaves (\texttt{Ak\_\allowbreak noncomm}, then
+\texttt{no\_\allowbreak algEquiv}). The boundary is sharp: at $k = 0$ there is
+one leaf and $A_0 = \mathbb{C}$, both sides one-dimensional, so the claim is
+\emph{true} at $k = 0$ and fails at every $k \geq 1$.
+
+What survives is positive, and worth stating in its own right: the site is not
+blind to $A_k$, it sees exactly its commutative core.
+\texttt{leafFun\_\allowbreak embeds\_\allowbreak as\_\allowbreak diagonal}
+exhibits the level-$k$ site's data inside $A_k$ as the \textbf{diagonal} --- the
+maximal abelian subalgebra whose $3^k$ minimal projections are the leaves --- by
+an injective and multiplicative embedding, and \texttt{leaf\_tower} matches the
+site's refinement map against the connecting map's index tripling,
+$3^k \to 3^{k+1}$ on the diagonal against $9^k \to 9^{k+1}$ on the algebra. So
+the honest replacement for requirement three is this: \emph{the level-$k$ site
+is the Gelfand dual of the diagonal MASA of $A_k$, not of $A_k$.} The
+off-diagonal $9^k - 3^k$ dimensions --- all of the noncommutativity, which is
+the entire physical content of a $C^*$-algebra --- are absent from
+$\text{Sh}(\mathcal{C}_k, J_k)$.
+
+This is a category-level obstruction rather than an unfinished computation, so
+it will not yield to further work on the site, and it is present at every finite
+level, so the natural limit argument inherits it --- which bears directly on
+requirement four, though requirement four itself remains untouched. None of this
+refutes Theorem~\ref{thm:timeless_topos}, which is a statement about
+$\mathcal{T}_\infty$ and not about $A_k$; what it removes is the only route the
+sketch proposed to it. The theorem therefore remains asserted, and
+$\mathcal{T}_\infty$ is \textbf{not} shown to be a topos --- now for a located
+reason rather than for want of trying.
 
 Beyond the site itself, a \emph{sheaf condition} on it is now proved rather than
 posited. \texttt{FractalSheafCondition\_2026\_11\_29} exhibits the presheaf of
@@ -706,8 +757,15 @@ to find.
   The same file proves that the specification \emph{without} its non-overlap
   clause forces the discrete topology, which is the defect the correction after
   the theorem records. Requirement (2) of the four is therefore discharged for
-  the book's own object rather than for a convenient one. Requirements (3) and
-  (4) remain untouched, and none of this is this theorem.
+  the book's own object rather than for a convenient one. Requirement (3) is
+  settled \textbf{negatively}: \texttt{FractalLevelAlgebra\_\allowbreak
+  2026\_\allowbreak 11\_\allowbreak 30} proves that $A_k$ and the level-$k$
+  site's function algebra are not isomorphic for any $k \geq 1$ --- by dimension
+  ($3^k$ against $9^k$, ruling out even a linear isomorphism) and independently
+  by commutativity --- while exhibiting the site's data inside $A_k$ as the
+  diagonal MASA, which is what the site is actually dual to. Requirement (4),
+  the limit, remains untouched. None of this is this theorem, and the
+  obstruction does not refute it: it removes the route the sketch proposed.
 \item \textbf{ASSERTED (not derived)} ---
   Theorem~\ref{thm:consciousness_cohomology}, $\Phi(\mathcal{C}) =
   H^1(\mathcal{C}, \mathbb{R})$. Supported by analogy; both sides would first
