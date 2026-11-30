@@ -105,8 +105,11 @@ section's value at the root is forced to be the sum of its three child values.
 Dropping the coherence condition breaks it, and that is proved rather than
 asserted: for the presheaf of \emph{all} assignments the same family has two
 distinct amalgamations, differing exactly at the root. So the coherence
-condition is the sheaf axiom for this site. \textbf{That is a sheaf of weights,
-not of} $\text{ch}_2$, and nothing here derives the two axioms displayed above
+condition is the sheaf axiom for this site. That statement is not confined to
+one cover: \texttt{FractalJSheaf\_2026\_11\_30} proves
+\texttt{Presieve.IsSheaf} for the whole topology of iterated subdivision, and
+the coherence-free presheaf fails that too. \textbf{All of it is a sheaf of
+weights, not of} $\text{ch}_2$, and nothing here derives the two axioms displayed above
 for $\mathcal{C}$.
 
 \section{The Topos of the Timeless Field}
@@ -181,12 +184,38 @@ does, and an \emph{incomplete} one does not
 (\texttt{firstChildOnly\_not\_mem}) --- so the topology separates complete from
 partial subdivision rather than admitting every family.
 
-Two limits on that, both material. First, the constructed topology is
-\emph{not} proved equal to $J_{\text{fractal}}$: $J_{\text{fractal}}$ is
-specified above by the coherence condition on $R_f$, the constructed topology is
-specified by refinement-density, and the companion proves only that the latter
-\emph{contains} the base-3 subdivision covers. Identifying the two is open and
-is not claimed. Second, steps three and four are untouched --- nothing in the
+Two limits on that, both material. First, that topology is \emph{not} proved
+equal to $J_{\text{fractal}}$ --- and the reason is worth stating, because
+revision 2 then narrowed it. The topology of
+\texttt{TernaryFractalSite\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 29}
+is specified by
+\emph{refinement-density}: a convenience choice, taken because it made the three
+axioms cheap, and recorded in that module as not equal to $J_{\text{fractal}}$,
+which is specified above by the coherence condition on $R_f$. That module proves
+only that its topology \emph{contains} the base-3 subdivision covers.
+
+\texttt{PF/\allowbreak Grothendieck/\allowbreak FractalJ\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 30.lean} replaces that scaffolding
+with the faithful object. Its topology \texttt{fractalJ} is specified by
+\emph{iterated subdivision}: a sieve covers $w$ exactly when it contains a full
+level of refinements of $w$, which is what iterating the base-3 cover produces.
+All three axioms are discharged. Transitivity is the one that resists, and the
+obvious route --- take a uniform depth by maximising over all $3^n$ words at
+depth $n$ --- needs a supremum over an indexed family of words; running the
+induction on the \emph{depth} instead reduces it to a maximum over the three
+children of a single word (\texttt{levelCover\_\allowbreak transitive}), which
+is why that
+module is short. The same three-way non-vacuity check is re-run against the new
+object: the empty sieve never covers (\texttt{fractalJ\_\allowbreak bot\_\allowbreak not\_\allowbreak mem}), a
+complete subdivision generates a cover
+(\texttt{subdivision\_\allowbreak generates\_\allowbreak fractalJ}), and an
+\emph{incomplete} one does
+not (\texttt{fractalJ\_\allowbreak firstChildOnly\_\allowbreak not\_\allowbreak mem}).
+
+So the gap that remains is narrower than the one stated above, and it should be
+stated precisely. \texttt{fractalJ} and $J_{\text{fractal}}$ agree on the
+\emph{generating families}, which is the part the coherence condition on $R_f$
+pins down; they are specified differently and are not proved identical. The
+earlier refinement-dense topology did not even agree on the generators. Second, steps three and four are untouched --- nothing in the
 companion identifies $A_k$ with a sheaf category, and as the step-three
 statement stands its two sides, a $C^*$-algebra and a category of sheaves,
 would first have to be placed in a common category before the claim could be
@@ -221,16 +250,52 @@ a wrong aggregation would break that equality. At no depth is the compatibility
 hypothesis used: distinct words of equal length admit no common refinement, so
 these covers are disjoint and compatibility carries no information.
 
-The limits are the same as before and one more. This is
-\texttt{IsSheafFor} for the subdivision presieve --- equivalently, by Mathlib's
-\texttt{isSheafFor\_iff\_generate}, for the sieve it generates, which is the
-sieve shown above to lie in the constructed topology. It is \emph{not}
-\texttt{IsSheaf} for that topology as a whole, which would require every
-refinement-dense covering sieve and is not proved. It says nothing about
-$A_k$, nothing about the limit, and nothing about $\mathcal{T}_\infty$ being a
-topos. And the sections are weights: the object shown to be a sheaf is the
-structure in which the $3^{-k}$-weighted churn lives, not the churn observable
-and not $\text{ch}_2$.
+One limit stated in revision 2's first pass has since been removed, and that
+removal is the whole content of
+\texttt{PF/Grothendieck/FractalJSheaf\_2026\_11\_30.lean}. What the depth-$n$
+results give is \texttt{IsSheafFor} for each level cover --- equivalently, by
+Mathlib's \texttt{isSheafFor\_iff\_generate}, for the sieve each one generates.
+That is not yet \texttt{IsSheaf} for the topology, and the obstruction is real
+rather than bookkeeping: \texttt{IsSheafFor} is not monotone upward in the
+presieve. A larger presieve imposes more compatibility conditions on a family,
+which helps, but it also demands that the amalgamation match more arrows, which
+does not, and neither half of the existence-and-uniqueness statement transports
+for free.
+
+The step is now carried out. First, the sieve generated by the depth-$n$ cover
+is exactly the sieve of refinements at depth $\geq n$
+(\texttt{generate\_levelPresieve\_eq\_levelSieve}): a refinement at depth
+$\geq n$ factors through its own truncation at depth exactly $n$. So the level
+covers and \texttt{fractalJ}'s covering sieves are the same families, which is
+what makes the two halves of this appendix's formalisation about one object.
+Mathlib's \texttt{isSheafFor\_subsieve\_aux} --- the Elephant's C2.1.6 ---
+then reduces an arbitrary covering sieve to a single further fact: that the
+presheaf is \emph{separated} for every pullback of a level sieve. That fact is
+arithmetic and not formal, and it is where the site does the work. The pullback
+of a level sieve along $f : Y \to w$ consists of the refinements of $Y$ that are
+deep enough \emph{measured from} $w$, so two amalgamations are forced to agree
+on every section of relative depth at least $\text{len}(w) + n - \text{len}(Y)$,
+and a coherent assignment is pinned down by its values from any one depth
+downward (\texttt{coh\_determined\_by\_depth\_ge} again). No gluing is redone;
+existence is carried over wholesale from the level cover.
+
+The conclusion is \texttt{isSheaf\_fractalJ}: the presheaf of coherent weights
+is a sheaf on the site $(\mathcal{C}_{\text{FRO}}, \texttt{fractalJ})$ --- for
+every object and every covering sieve, with no hypotheses and no binders. It is
+non-vacuous in the same sense as the one-cover result was, now at the level of
+the whole topology: the presheaf of \emph{all} assignments, coherence dropped
+and everything else identical, is \emph{not} a \texttt{fractalJ}-sheaf
+(\texttt{not\_isSheaf\_allPresheaf}). The topology is therefore fine enough to
+see the fractal relation, rather than coarse enough to make the sheaf condition
+cheap.
+
+The limits that remain are the ones that were never about the sheaf condition.
+This says nothing about $A_k$, nothing about the limit, and nothing about
+$\mathcal{T}_\infty$ being a topos; and \texttt{fractalJ} is not proved
+identical to $J_{\text{fractal}}$ as this appendix words it, only to agree with
+it on the generating families. And the sections are weights: the object shown to
+be a sheaf is the structure in which the $3^{-k}$-weighted churn lives, not the
+churn observable and not $\text{ch}_2$.
 
 \begin{greenbox}[What Does This Mean?]
 \textbf{🟢 Interpretation:} The Timeless Field is not a "place" but a \textbf{logical structure}. It's the category of all possible fractal coherences. When we say "$\Phi$ exists in $\mathcal{T}_\infty$," we mean "$\Phi$ is a sheaf satisfying the fractal gluing conditions."
@@ -576,9 +641,15 @@ to find.
   site is proved as well (\texttt{FractalSheafCondition\_2026\_11\_29}): the
   presheaf of coherent weights satisfies \texttt{Presieve.IsSheafFor} for the
   subdivision cover and provably fails it once coherence is dropped. That is a
-  sheaf of weights rather than of $\text{ch}_2$, is \texttt{IsSheafFor} for one
-  presieve rather than \texttt{IsSheaf} for the topology, and is still not this
-  theorem.
+  sheaf of weights rather than of $\text{ch}_2$, and is still not this theorem.
+  Since 2026-11-30 it is no longer confined to one presieve.
+  \texttt{FractalJ\_2026\_11\_30} replaces the refinement-dense scaffolding
+  with \texttt{fractalJ}, the topology of iterated subdivision, and
+  \texttt{FractalJSheaf\_2026\_11\_30} proves \texttt{IsSheaf} for that
+  topology as a whole (\texttt{isSheaf\_fractalJ}), with the coherence-free
+  presheaf provably failing it (\texttt{not\_isSheaf\_allPresheaf}). What is
+  still not proved is that \texttt{fractalJ} \emph{is} $J_{\text{fractal}}$ as
+  worded above; the two agree on the generating families.
 \item \textbf{ASSERTED (not derived)} ---
   Theorem~\ref{thm:consciousness_cohomology}, $\Phi(\mathcal{C}) =
   H^1(\mathcal{C}, \mathbb{R})$. Supported by analogy; both sides would first
