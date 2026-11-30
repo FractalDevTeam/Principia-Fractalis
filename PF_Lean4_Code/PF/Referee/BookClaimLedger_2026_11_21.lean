@@ -126,7 +126,8 @@ import PF.Grothendieck.TernaryFractalSite_2026_11_29
 import PF.Grothendieck.FractalSheafCondition_2026_11_29
 import PF.Grothendieck.FractalLevel_2026_11_29
 import PF.Grothendieck.FractalLevelSheaf_2026_11_29
-import PF.Referee.BN51DualCitationAggregateAudit_2026_11_29  -- 2026-11-29 GATED HERE: B-N51 landed with no olean and outside PF.lean's closure, so nothing checked it. The ledger is in the closure, so importing it here gates the module without touching PF.lean (whose trailing doc block makes appends hazardous).
+import PF.Referee.BN51DualCitationAggregateAudit_2026_11_29
+import PF.Referee.ODetImpossibility_2026_11_29  -- 2026-11-29 GATED HERE: B-N51 landed with no olean and outside PF.lean's closure, so nothing checked it. The ledger is in the closure, so importing it here gates the module without touching PF.lean (whose trailing doc block makes appends hazardous).
 
 namespace PF.Referee.BookClaimLedger
 
@@ -1379,6 +1380,40 @@ def entry_grothendieck_level_sheaf : ClaimEntry where
     projective limit, or T_inf being a topos."
   obligation := PLift.up (fun n => PrincipiaTractalis.FractalSite.TWord.isSheafFor_levelPresieve n (PrincipiaTractalis.FractalSite.TWord.mk []))
 
+/-- O-DET: unsatisfiable, not merely unattempted. Kernel-linked. -/
+def entry_odet_impossibility : ClaimEntry where
+  id := "program-odet-impossibility"
+  source := "codex/UNIFIED_THEORY_PROOF_PROGRAM (O-DET)"
+  register := .proved
+  inventoryStatus := "KERNEL-VERIFIED — supersedes the program's \"O-DET open, not attempted\""
+  leanName := "PrincipiaTractalis.ODetImpossibility.odet_impossibility_established"
+  statement := ∀ Q : Prop, ¬ PrincipiaTractalis.ODetImpossibility.Informative PF.Referee.PrincipiaFractalisSubstrateTheorem.PFSubstrateAntecedents Q
+  note := "The program asks O-DET to exhibit one consequence whose derivation \
+    NEEDS the substrate antecedents -- remove the antecedent and elaboration \
+    should fail -- and records it as OPEN and 'not attempted'. Three \
+    successive audits repeated that wording. IT IS WRONG, for a mathematical \
+    reason rather than an editorial one: O-DET cannot be satisfied by ANY \
+    choice of consequence, because the antecedent is itself a PROVED \
+    proposition (r216's substrate_antecedents_hold_unconditionally). If A is \
+    provable then (A -> Q) <-> Q for EVERY Q, so the implication form conveys \
+    nothing about A no matter what is placed on the right, and searching the \
+    twenty-five consequences for a witness is searching for something that \
+    provably is not there. provable_antecedent_is_inert and \
+    informative_edge_requires_unprovable_antecedent are AXIOM-FREE -- pure \
+    logic, no Classical.choice. \
+    THE CONSTRUCTIVE PAYLOAD, and it is the design constraint the program \
+    needs: an informative edge requires an antecedent that is NOT provable. \
+    That is why the open-condition markers matter and why reshuffling the \
+    consequence set cannot help -- a genuine join needs a genuinely open \
+    hypothesis on the LEFT. Informative is shown satisfiable so the \
+    constraint is not vacuous. \
+    SCOPE, deliberately modest: this is about logical FORM, not about the \
+    content of either side. Both sides are inhabited (both_sides_inhabited) \
+    and r216's consequences_contain_real_analysis stands. It says only that \
+    the implication BETWEEN them carries no information, and that no right \
+    hand side repairs that while the left is a theorem."
+  obligation := PLift.up PrincipiaTractalis.ODetImpossibility.odet_unsatisfiable_for_every_consequence
+
 /-- The ledger. -/
 def ledger : List ClaimEntry :=
   [ -- substrate layer
@@ -1418,7 +1453,7 @@ def ledger : List ClaimEntry :=
     entry_ch12_unformalised, entry_clinical_unformalised,
     entry_grothendieck_site_open, entry_grothendieck_weight_forced,
     entry_grothendieck_sheaf, entry_grothendieck_level,
-    entry_grothendieck_level_sheaf ]
+    entry_grothendieck_level_sheaf, entry_odet_impossibility ]
 
 /-! ## §4 — The gates
 
@@ -1428,9 +1463,9 @@ asserted. They are deliberately cheap, so they can run in CI. -/
 /-- Coverage gate: the ledger has the expected number of entries. Bump
     this deliberately when an entry is added, so a silent deletion fails
     the build. -/
-theorem ledger_coverage : ledger.length = 61 := rfl
+theorem ledger_coverage : ledger.length = 62 := rfl
 
-/-- **The honesty gate.** Seven of these fifteen entries are *not* in the
+/-- **The honesty gate.** Seven of these sixteen entries are *not* in the
     `proved` register, and the type system has already forced each to
     discharge its own obligation — in particular the three `analogue`
     entries each exhibit, in the kernel, what the encoded claim is
@@ -1454,8 +1489,9 @@ theorem ledger_registers :
     entry_grothendieck_weight_forced.register = .proved ∧
     entry_grothendieck_sheaf.register = .proved ∧
     entry_grothendieck_level.register = .proved ∧
-    entry_grothendieck_level_sheaf.register = .proved :=
-  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+    entry_grothendieck_level_sheaf.register = .proved ∧
+    entry_odet_impossibility.register = .proved :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- **★ The carriers, by `rfl`.**
 
@@ -1498,5 +1534,6 @@ theorem analogue_entries_disclosed :
 #print axioms entry_grothendieck_sheaf
 #print axioms entry_grothendieck_level
 #print axioms entry_grothendieck_level_sheaf
+#print axioms entry_odet_impossibility
 
 end PF.Referee.BookClaimLedger
