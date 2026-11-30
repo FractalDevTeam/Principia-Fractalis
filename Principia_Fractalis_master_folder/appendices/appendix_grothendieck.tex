@@ -197,10 +197,12 @@ What would be required, in order: define $\mathcal{C}_{\text{FRO}}$ as a
 category; verify that $J_{\text{fractal}}$ satisfies the Grothendieck-topology
 axioms; prove $A_k \cong \text{Sh}(\mathcal{C}_k, J_k)$ at a single finite
 level; and only then address the limit. Revision 2 carries out the first two of
-those four and settles the third \emph{negatively} --- it is obstructed, by a
-dimension count and independently by commutativity, as recorded below --- so of
-the four it is the limit that remains genuinely open. The status of the theorem
-above is unchanged by any of this.
+those four and settles the third and the fourth \emph{negatively} --- both are
+obstructed, and the obstructions are recorded below. So all four items are now
+settled: the first two positively, the last two by located obstructions rather
+than by want of effort. The status of the theorem above is unchanged by any of
+this, for the reason given below: the obstructions close the route its sketch
+proposes without refuting its statement.
 
 The companion module
 \texttt{PF/Grothendieck/TernaryFractalSite\_2026\_11\_29.lean} realises
@@ -315,14 +317,44 @@ the entire physical content of a $C^*$-algebra --- are absent from
 $\text{Sh}(\mathcal{C}_k, J_k)$.
 
 This is a category-level obstruction rather than an unfinished computation, so
-it will not yield to further work on the site, and it is present at every finite
-level, so the natural limit argument inherits it --- which bears directly on
-requirement four, though requirement four itself remains untouched. None of this
-refutes Theorem~\ref{thm:timeless_topos}, which is a statement about
-$\mathcal{T}_\infty$ and not about $A_k$; what it removes is the only route the
-sketch proposed to it. The theorem therefore remains asserted, and
+it will not yield to further work on the site.
+
+And requirement four, the limit, is obstructed too --- by facts this corpus
+already had. \texttt{PF/\allowbreak SubstrateNotCommutative\_\allowbreak r217.lean}
+proved at stage r217, kernel-clean and unconditional, that the substrate
+$\mathcal{T}_\infty$ (the object \texttt{TimelessFieldCompletion} that
+\texttt{T\_\allowbreak infinity\_\allowbreak rigidity} lands in) is not
+commutative, and more: that
+$\text{Spec}(\mathcal{T}_\infty) = \emptyset$ --- there is no nonzero
+multiplicative $\mathbb{C}$-linear functional on it at all.
+\texttt{PF/\allowbreak Grothendieck/\allowbreak
+FractalLimitObstruction\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 30.lean}
+draws the consequence and reproves nothing:
+\texttt{no\_\allowbreak commutative\_\allowbreak algEquiv\_\allowbreak substrate}
+shows no commutative $\mathbb{C}$-algebra \emph{whatsoever} is isomorphic to the
+substrate, and \texttt{no\_\allowbreak algEquiv\_\allowbreak substrate} shows no
+level's function algebra is, for the sharper reason: evaluation at a leaf is a
+character, so the site's algebra has a point for every leaf, while the substrate
+has \emph{no points}. A function algebra on a nonempty set always has
+characters. That is why no site can be the Gelfand dual of
+$\mathcal{T}_\infty$ --- a reason with nothing to do with dimensions, sizes or
+the choice of topology.
+
+Note the contrast with requirement three, which is informative rather than
+decorative. Requirement three's obstruction needs $k \geq 1$ and the claim is
+\emph{true} at $k = 0$. Requirement four's holds at \emph{every} level,
+including $k = 0$, because $\mathbb{C}$ is the function algebra on a point while
+$\mathcal{T}_\infty$ is the function algebra on nothing. The finite levels fail
+by a measurement; the limit fails by having nothing to measure.
+
+None of this refutes Theorem~\ref{thm:timeless_topos}. That theorem asserts an
+equivalence of \emph{categories}, and nothing here constructs or refutes one;
+what is refuted is every comparison routed through functions on points, which is
+the only comparison the sketch offers and the only one under which the two sides
+are comparable at all. The theorem therefore remains asserted, and
 $\mathcal{T}_\infty$ is \textbf{not} shown to be a topos --- now for a located
-reason rather than for want of trying.
+reason rather than for want of trying, with all four of this appendix's own
+requirements discharged or obstructed.
 
 Beyond the site itself, a \emph{sheaf condition} on it is now proved rather than
 posited. \texttt{FractalSheafCondition\_2026\_11\_29} exhibits the presheaf of
@@ -764,8 +796,16 @@ to find.
   ($3^k$ against $9^k$, ruling out even a linear isomorphism) and independently
   by commutativity --- while exhibiting the site's data inside $A_k$ as the
   diagonal MASA, which is what the site is actually dual to. Requirement (4),
-  the limit, remains untouched. None of this is this theorem, and the
-  obstruction does not refute it: it removes the route the sketch proposed.
+  the limit, is settled \textbf{negatively} as well:
+  \texttt{FractalLimitObstruction\_\allowbreak 2026\_\allowbreak 11\_\allowbreak
+  30} draws on r217's unconditional
+  $\text{Spec}(\mathcal{T}_\infty) = \emptyset$ to show that no commutative
+  algebra at all --- in particular no level's function algebra, at any level
+  including $k=0$ --- is isomorphic to the substrate, because the site's algebra
+  has a character per leaf and the substrate has none. All four requirements are
+  therefore settled, the first two positively. None of this is this theorem, and
+  the obstructions do not refute it: they remove the route the sketch
+  proposed.
 \item \textbf{ASSERTED (not derived)} ---
   Theorem~\ref{thm:consciousness_cohomology}, $\Phi(\mathcal{C}) =
   H^1(\mathcal{C}, \mathbb{R})$. Supported by analogy; both sides would first

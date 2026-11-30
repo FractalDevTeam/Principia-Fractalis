@@ -133,6 +133,7 @@ import PF.Grothendieck.FractalJ_2026_11_30  -- 2026-11-29 GATED HERE: B-N51 land
 import PF.Grothendieck.FractalJSheaf_2026_11_30
 import PF.Grothendieck.FractalJIdentification_2026_11_30
 import PF.Grothendieck.FractalLevelAlgebra_2026_11_30
+import PF.Grothendieck.FractalLimitObstruction_2026_11_30
 
 namespace PF.Referee.BookClaimLedger
 
@@ -1681,6 +1682,54 @@ def entry_grothendieck_level_algebra_obstructed : ClaimEntry where
     rintro ⟨k, hk, ⟨e⟩⟩
     exact (PrincipiaTractalis.FractalSite.TWord.no_algEquiv k hk).false e)
 
+/-- Requirement (4) of the appendix's four-item order -- the limit -- is
+OBSTRUCTED, by r217's empty Gelfand spectrum. Kernel-linked. -/
+def entry_grothendieck_limit_obstructed : ClaimEntry where
+  id := "appendix-grothendieck-requirement-four-obstructed"
+  source := "appendix_grothendieck"
+  register := .refuted
+  inventoryStatus := "KERNEL-VERIFIED (negation)"
+  leanName := "PrincipiaTractalis.FractalSite.TWord.no_algEquiv_substrate"
+  statement :=
+    ∃ m : ℕ, Nonempty (PrincipiaTractalis.FractalSite.TWord.LeafFun m ≃ₐ[ℂ] PrincipiaTractalis.SubstrateTimelessFieldCompletion.TimelessFieldCompletion)
+  note := "The appendix's fourth and last requirement is 'only then address \
+    the limit'. It is obstructed, and the obstruction needed nothing new \
+    about the substrate -- the facts were proved at stage r217 and sat one \
+    file away from the appendix that needed them. \
+    WHAT r217 ALREADY HAD, kernel-clean and unconditional: \
+    substrate_not_commutative (exists a b, a*b != b*a) and, sharper, \
+    gelfandSpectrum_eq_empty -- Spec(T_inf) = EMPTY, i.e. there is NO nonzero \
+    multiplicative C-linear functional on the substrate at all \
+    (no_nonzero_multiplicative_functional). Neither is reproved here; both \
+    are cited and used. \
+    ROUTE ONE, commutativity: no_commutative_algEquiv_substrate shows no \
+    commutative C-algebra WHATSOEVER is isomorphic to the substrate, so the \
+    site's function algebra is excluded along with every other. \
+    ROUTE TWO, and this is the real obstruction: the site HAS POINTS and the \
+    substrate has NONE. Evaluation at a leaf is a character \
+    (leafFun_has_character, every conjunct rfl since the operations are \
+    pointwise), so the level-m function algebra has one character per leaf; \
+    transported across any isomorphism it would be a nonzero multiplicative \
+    functional on T_inf, and there are none. A function algebra on a \
+    nonempty set always has characters. So no site can be the Gelfand dual \
+    of the substrate -- for a reason with nothing to do with dimensions, \
+    sizes, or the choice of topology. \
+    THE CONTRAST WITH REQUIREMENT (3) IS INFORMATIVE. That obstruction needs \
+    k >= 1 and the claim is TRUE at k = 0. This one holds at EVERY m, m = 0 \
+    included, because C is the function algebra on a point while T_inf is \
+    the function algebra on nothing. The finite levels fail by a \
+    measurement; the limit fails by having nothing to measure. \
+    SCOPE: this does NOT refute thm:timeless_topos, which asserts an \
+    equivalence of CATEGORIES; nothing here constructs or refutes one. What \
+    is refuted is every comparison routed through functions on points, which \
+    is the only comparison the sketch offers and the only one under which \
+    the two sides are comparable at all. With this, all four of the \
+    appendix's own requirements are settled: (1) and (2) positively, (3) and \
+    (4) by located obstructions. See four_item_order_settled."
+  obligation := PLift.up (by
+    rintro ⟨m, ⟨e⟩⟩
+    exact (PrincipiaTractalis.FractalSite.TWord.no_algEquiv_substrate m).false e)
+
 /-- The ledger. -/
 def ledger : List ClaimEntry :=
   [ -- substrate layer
@@ -1724,7 +1773,8 @@ def ledger : List ClaimEntry :=
     entry_h1_ym_inhabitable, entry_grothendieck_j_fractal,
     entry_grothendieck_j_sheaf,
     entry_grothendieck_j_identified, entry_grothendieck_literal_degenerate,
-    entry_grothendieck_level_algebra_obstructed ]
+    entry_grothendieck_level_algebra_obstructed,
+    entry_grothendieck_limit_obstructed ]
 
 /-! ## §4 — The gates
 
@@ -1734,9 +1784,9 @@ asserted. They are deliberately cheap, so they can run in CI. -/
 /-- Coverage gate: the ledger has the expected number of entries. Bump
     this deliberately when an entry is added, so a silent deletion fails
     the build. -/
-theorem ledger_coverage : ledger.length = 68 := rfl
+theorem ledger_coverage : ledger.length = 69 := rfl
 
-/-- **The honesty gate.** Nine of these twenty-two entries are *not* in the
+/-- **The honesty gate.** Ten of these twenty-three entries are *not* in the
     `proved` register, and the type system has already forced each to
     discharge its own obligation — in particular the three `analogue`
     entries each exhibit, in the kernel, what the encoded claim is
@@ -1767,9 +1817,10 @@ theorem ledger_registers :
     entry_grothendieck_j_sheaf.register = .proved ∧
     entry_grothendieck_j_identified.register = .proved ∧
     entry_grothendieck_literal_degenerate.register = .refuted ∧
-    entry_grothendieck_level_algebra_obstructed.register = .refuted :=
+    entry_grothendieck_level_algebra_obstructed.register = .refuted ∧
+    entry_grothendieck_limit_obstructed.register = .refuted :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
-   rfl, rfl, rfl, rfl⟩
+   rfl, rfl, rfl, rfl, rfl⟩
 
 /-- **★ The carriers, by `rfl`.**
 
@@ -1819,5 +1870,6 @@ theorem analogue_entries_disclosed :
 #print axioms entry_grothendieck_j_identified
 #print axioms entry_grothendieck_literal_degenerate
 #print axioms entry_grothendieck_level_algebra_obstructed
+#print axioms entry_grothendieck_limit_obstructed
 
 end PF.Referee.BookClaimLedger
