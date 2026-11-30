@@ -104,6 +104,49 @@ differently-named objects are the *same* object.
 | **H3** | **The substrate may be too weak to express any Clay problem.** Nothing in the completion construction mentions ζ, elliptic curves, Hodge classes or Navier–Stokes | Exhibit any nonvacuous theorem mentioning both `TimelessFieldCompletion` and a standard object, whose proof uses a substrate property | open-ended |
 | **H4** | Systematic unused-hypothesis sweep across all capstones | Lean's unused-variable linter over the capstone set | mechanical |
 
+### H1 — ANSWERED 2026-11-30. No inconsistency. The row above is preserved as written.
+
+**Settled by the first of the two routes the row asked for: an inhabitant was
+exhibited.** It already existed in the kernel and this register never checked
+it. `pfBridge5Witness` discharges all fifteen clauses and
+`PF_YM_bridge5_yields_Clay_YangMillsMassGap_substrate` proves
+`∃ T, satisfiesClayAxioms T ∧ massGap T > 0`. **The YM sector is CONSISTENT,
+not refuted on its own encoding.** H1's specific worry also dissolves: the
+three `Δ` conditions are jointly satisfiable and `Δ = 3/2` satisfies them.
+
+Recorded in the kernel as `entry_h1_ym_inhabitable`
+(`PF/Referee/H1Resolution_2026_11_30.lean`), on the three-axiom bar.
+
+**The answer is the opposite of reassuring, and that is why it is worth
+filing.** A conjunction is cheap to inhabit when its hard conjuncts carry no
+hard content:
+
+* **Four of the fifteen clauses are literally `True`**, proved by `rfl` --
+  definitional, not an interpretation: `OSRP_Compatible_Interacting_Ham_Open`,
+  `GlimmJaffe_OS_SU2_TypedAnchor`, `StreaterWightman_SU2_TypedAnchor`,
+  `OsterwalderSchrader_SU2_TypedAnchor`.
+* Of the remainder, eight are properties of the fixed `2 × 2` matrix
+  `!![1, 1/2; 1/2, 1]`, two of a chosen Gaussian, three inequalities at `3/2`.
+* `BochnerMinlosR4TypedStatement` asks for an atomless probability measure on
+  **ℝ⁴**, not on `𝒮'(ℝ⁴)`. Bochner-Minlos is a theorem about nuclear spaces; a
+  Gaussian on a 4-dimensional vector space is not an instance of it.
+* `ContinuumMassGapInfDimTypedStatement` carries **no infinite-dimensionality
+  hypothesis** despite `InfDim` in its name --
+  `infDim_predicate_has_a_finite_dimensional_witness` inhabits it with
+  `H := ℝ`. *In fairness:* the corpus's own witness uses `lp (fun _ : ℕ => ℝ) 2`,
+  a genuine infinite-dimensional space, which is the honest choice. The point
+  is that nothing downstream may **rely** on infinite-dimensionality.
+* That predicate asks for only **one** eigenvector with eigenvalue `Δ`. A mass
+  gap is a statement about the whole spectrum, `spec(H) ⊆ {0} ∪ [Δ, ∞)`; an
+  eigenvalue bounded below by 1 is not a gap.
+
+So H1 leaves this table, and the YM axis sits where
+`entry_ym_clay_capstone` already put it: **vacuous, not contradictory**, and
+awaiting the written reduction that would move its register to `analogue`. This
+is the mechanical half of that reduction.
+
+**H2, H3 and H4 remain unprobed.**
+
 ---
 
 ## SUMMARY

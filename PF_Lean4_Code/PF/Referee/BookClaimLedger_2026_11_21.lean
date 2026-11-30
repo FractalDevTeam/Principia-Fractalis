@@ -127,7 +127,8 @@ import PF.Grothendieck.FractalSheafCondition_2026_11_29
 import PF.Grothendieck.FractalLevel_2026_11_29
 import PF.Grothendieck.FractalLevelSheaf_2026_11_29
 import PF.Referee.BN51DualCitationAggregateAudit_2026_11_29
-import PF.Referee.ODetImpossibility_2026_11_29  -- 2026-11-29 GATED HERE: B-N51 landed with no olean and outside PF.lean's closure, so nothing checked it. The ledger is in the closure, so importing it here gates the module without touching PF.lean (whose trailing doc block makes appends hazardous).
+import PF.Referee.ODetImpossibility_2026_11_29
+import PF.Referee.H1Resolution_2026_11_30  -- 2026-11-29 GATED HERE: B-N51 landed with no olean and outside PF.lean's closure, so nothing checked it. The ledger is in the closure, so importing it here gates the module without touching PF.lean (whose trailing doc block makes appends hazardous).
 
 namespace PF.Referee.BookClaimLedger
 
@@ -1414,6 +1415,57 @@ def entry_odet_impossibility : ClaimEntry where
     hand side repairs that while the left is a theorem."
   obligation := PLift.up PrincipiaTractalis.ODetImpossibility.odet_unsatisfiable_for_every_consequence
 
+/-- H1 (YM encoding inhabitability) resolved. Kernel-linked. -/
+def entry_h1_ym_inhabitable : ClaimEntry where
+  id := "countermodel-h1-ym-inhabitable"
+  source := "codex/UNIFICATION_COUNTERMODEL_LEDGER (risk H1)"
+  register := .proved
+  inventoryStatus := "KERNEL-VERIFIED — H1 answered NEGATIVELY (no inconsistency)"
+  leanName := "PrincipiaTractalis.H1Resolution.h1_resolved"
+  statement :=
+    PF.Referee.StandardClayStatements.Clay_YangMillsMassGap_Standard
+      PrincipiaTractalis.YangMills.Bridge5_YM_SubstrateDischarge.PF_YMEncodingBridge5
+  note := "Risk H1 asked whether the YM encoding is INCONSISTENT rather than \
+    merely vacuous: satisfiesClayAxioms demands 0 < D and 1 <= D and D != 1 \
+    alongside twelve analytic conjuncts, and if the fifteen-fold conjunction \
+    were uninhabitable then the existential is FALSE and the YM sector is \
+    refuted on its own encoding. The register asked for an inhabitant of \
+    Bridge5SubstrateQYM or a proof that none exists. \
+    ANSWERED NEGATIVELY: an inhabitant already existed in the kernel and the \
+    register never checked. pfBridge5Witness discharges all fifteen clauses \
+    and PF_YM_bridge5_yields_Clay_YangMillsMassGap_substrate proves the \
+    existential, so the sector is CONSISTENT, not refuted. H1's specific \
+    worry also dissolves -- the three D conditions are jointly satisfiable \
+    and D = 3/2 satisfies them. \
+    AND THE ANSWER IS THE OPPOSITE OF REASSURING, which is the point of \
+    filing it here. FOUR of the fifteen clauses are literally True, proved \
+    by rfl so it is definitional and not an interpretation: \
+    OSRP_Compatible_Interacting_Ham_Open, GlimmJaffe_OS_SU2_TypedAnchor, \
+    StreaterWightman_SU2_TypedAnchor, OsterwalderSchrader_SU2_TypedAnchor. \
+    Of the rest, eight are properties of the fixed 2x2 matrix \
+    !![1, 1/2; 1/2, 1], two of a chosen Gaussian, three inequalities at \
+    D = 3/2. The two clauses whose NAMES carry the hard mathematics are \
+    weaker than they read: BochnerMinlosR4TypedStatement asks for an \
+    atomless probability measure on R^4, NOT on the nuclear space S'(R^4), \
+    so it is not an instance of Bochner-Minlos at all; and \
+    ContinuumMassGapInfDimTypedStatement has NO infinite-dimensionality \
+    hypothesis despite InfDim in its name -- it is inhabited here by H := R, \
+    one-dimensional. In fairness the corpus's own witness uses lp 2, a \
+    genuine infinite-dimensional space, which is the honest choice; the \
+    point is that nothing downstream may RELY on infinite-dimensionality. \
+    That predicate also asks for only ONE eigenvector with eigenvalue D, \
+    and a mass gap is a statement about the whole spectrum \
+    (spec(H) subset 0 union [D, infinity)), so an eigenvalue bounded \
+    below by 1 is not a gap. \
+    CONSEQUENCE: H1 moves out of 'live risks not yet probed'. The YM axis is \
+    vacuous rather than contradictory, which is where this ledger's \
+    entry_ym_clay_capstone already places it, and this supplies the \
+    mechanical half of the reduction that entry says it is waiting for. \
+    Nothing here proves or disproves Clay Yang-Mills, and the genuine \
+    finite-dimensional content (symmetric PSD 2x2 facts, propagator \
+    analysis) is untouched and correctly scoped in its own files."
+  obligation := PLift.up PrincipiaTractalis.H1Resolution.h1_encoding_is_inhabitable
+
 /-- The ledger. -/
 def ledger : List ClaimEntry :=
   [ -- substrate layer
@@ -1453,7 +1505,8 @@ def ledger : List ClaimEntry :=
     entry_ch12_unformalised, entry_clinical_unformalised,
     entry_grothendieck_site_open, entry_grothendieck_weight_forced,
     entry_grothendieck_sheaf, entry_grothendieck_level,
-    entry_grothendieck_level_sheaf, entry_odet_impossibility ]
+    entry_grothendieck_level_sheaf, entry_odet_impossibility,
+    entry_h1_ym_inhabitable ]
 
 /-! ## §4 — The gates
 
@@ -1463,9 +1516,9 @@ asserted. They are deliberately cheap, so they can run in CI. -/
 /-- Coverage gate: the ledger has the expected number of entries. Bump
     this deliberately when an entry is added, so a silent deletion fails
     the build. -/
-theorem ledger_coverage : ledger.length = 62 := rfl
+theorem ledger_coverage : ledger.length = 63 := rfl
 
-/-- **The honesty gate.** Seven of these sixteen entries are *not* in the
+/-- **The honesty gate.** Seven of these seventeen entries are *not* in the
     `proved` register, and the type system has already forced each to
     discharge its own obligation — in particular the three `analogue`
     entries each exhibit, in the kernel, what the encoded claim is
@@ -1490,8 +1543,9 @@ theorem ledger_registers :
     entry_grothendieck_sheaf.register = .proved ∧
     entry_grothendieck_level.register = .proved ∧
     entry_grothendieck_level_sheaf.register = .proved ∧
-    entry_odet_impossibility.register = .proved :=
-  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+    entry_odet_impossibility.register = .proved ∧
+    entry_h1_ym_inhabitable.register = .proved :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- **★ The carriers, by `rfl`.**
 
@@ -1535,5 +1589,6 @@ theorem analogue_entries_disclosed :
 #print axioms entry_grothendieck_level
 #print axioms entry_grothendieck_level_sheaf
 #print axioms entry_odet_impossibility
+#print axioms entry_h1_ym_inhabitable
 
 end PF.Referee.BookClaimLedger
