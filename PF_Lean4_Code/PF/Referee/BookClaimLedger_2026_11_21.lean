@@ -125,6 +125,7 @@ import PF.Cosmology.VortexCavitationBridgeChecks
 import PF.Grothendieck.TernaryFractalSite_2026_11_29
 import PF.Grothendieck.FractalSheafCondition_2026_11_29
 import PF.Grothendieck.FractalLevel_2026_11_29
+import PF.Grothendieck.FractalLevelSheaf_2026_11_29
 
 namespace PF.Referee.BookClaimLedger
 
@@ -1342,6 +1343,41 @@ def entry_grothendieck_level : ClaimEntry where
     ⟨fun n => PrincipiaTractalis.FractalSite.TWord.isSeparatedFor_levelPresieve n (PrincipiaTractalis.FractalSite.TWord.mk []),
      fun n _ _ h => PrincipiaTractalis.FractalSite.TWord.coh_determined_by_depth_ge n h⟩
 
+/-- The sheaf condition at EVERY depth. Kernel-linked. -/
+def entry_grothendieck_level_sheaf : ClaimEntry where
+  id := "appendix-grothendieck-level-sheaf"
+  source := "appendix_grothendieck"
+  register := .proved
+  inventoryStatus := "KERNEL-VERIFIED"
+  leanName := "PrincipiaTractalis.FractalSite.TWord.level_sheaf_condition_established"
+  statement :=
+    ∀ n : ℕ, CategoryTheory.Presieve.IsSheafFor PrincipiaTractalis.FractalSite.TWord.cohPresheaf
+      (PrincipiaTractalis.FractalSite.TWord.levelPresieve n (PrincipiaTractalis.FractalSite.TWord.mk []))
+  note := "Existence of amalgamations at every depth, which closes the sheaf \
+    condition for EVERY iterated base-3 subdivision cover and not just the \
+    one-level cover. Construction: aggregate the depth-n data UPWARD by \
+    additivity, recursing on the DEFICIT n - |r| rather than on |r|, which \
+    is what removes any case split from the definition -- deficit 0 reads \
+    the datum off the depth-n truncation, deficit k+1 sums the three \
+    children. Uniqueness comes from FractalLevel's \
+    coh_determined_by_depth_ge. CROSS-CHECKED, not just rc=0: \
+    glueLevel_one_eq_glue proves that at n = 1 this construction REPRODUCES \
+    the independently written three-way glue of \
+    FractalSheafCondition_2026_11_29, which a wrong aggregation would break. \
+    Compatibility is never used at any depth -- words of equal length admit \
+    no common refinement, so the cover is disjoint and the hypothesis \
+    carries no information; recorded as \
+    isSheafFor_levelPresieve_of_any_family. \
+    SCOPE: IsSheafFor for the depth-n PRESIEVES, one per n (and for the \
+    sieves they generate). NOT IsSheaf for any Grothendieck topology. \
+    fractalTopology (refinement-density) was a convenience choice for \
+    discharging the axioms and is NOT proved equal to J_fractal, which the \
+    book generates from the subdivision covers; these depth-n covers ARE \
+    those iterated subdivision families, and relating the two is open. A \
+    sheaf of WEIGHTS -- nothing about ch_2, the churn observable, A_k, the \
+    projective limit, or T_inf being a topos."
+  obligation := PLift.up (fun n => PrincipiaTractalis.FractalSite.TWord.isSheafFor_levelPresieve n (PrincipiaTractalis.FractalSite.TWord.mk []))
+
 /-- The ledger. -/
 def ledger : List ClaimEntry :=
   [ -- substrate layer
@@ -1380,7 +1416,8 @@ def ledger : List ClaimEntry :=
     entry_ch08_unformalised, entry_ch11_unformalised,
     entry_ch12_unformalised, entry_clinical_unformalised,
     entry_grothendieck_site_open, entry_grothendieck_weight_forced,
-    entry_grothendieck_sheaf, entry_grothendieck_level ]
+    entry_grothendieck_sheaf, entry_grothendieck_level,
+    entry_grothendieck_level_sheaf ]
 
 /-! ## §4 — The gates
 
@@ -1390,9 +1427,9 @@ asserted. They are deliberately cheap, so they can run in CI. -/
 /-- Coverage gate: the ledger has the expected number of entries. Bump
     this deliberately when an entry is added, so a silent deletion fails
     the build. -/
-theorem ledger_coverage : ledger.length = 60 := rfl
+theorem ledger_coverage : ledger.length = 61 := rfl
 
-/-- **The honesty gate.** Seven of these fourteen entries are *not* in the
+/-- **The honesty gate.** Seven of these fifteen entries are *not* in the
     `proved` register, and the type system has already forced each to
     discharge its own obligation — in particular the three `analogue`
     entries each exhibit, in the kernel, what the encoded claim is
@@ -1415,8 +1452,9 @@ theorem ledger_registers :
     entry_grothendieck_site_open.register = .openStatement ∧
     entry_grothendieck_weight_forced.register = .proved ∧
     entry_grothendieck_sheaf.register = .proved ∧
-    entry_grothendieck_level.register = .proved :=
-  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+    entry_grothendieck_level.register = .proved ∧
+    entry_grothendieck_level_sheaf.register = .proved :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- **★ The carriers, by `rfl`.**
 
@@ -1458,5 +1496,6 @@ theorem analogue_entries_disclosed :
 #print axioms entry_grothendieck_weight_forced
 #print axioms entry_grothendieck_sheaf
 #print axioms entry_grothendieck_level
+#print axioms entry_grothendieck_level_sheaf
 
 end PF.Referee.BookClaimLedger

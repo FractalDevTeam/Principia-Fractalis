@@ -208,6 +208,19 @@ proved: for the presheaf of all assignments, with coherence dropped and
 everything else identical, the sheaf property \emph{fails}, two amalgamations of
 one family differing exactly at the root value additivity would have pinned.
 
+A fractal is not one level of refinement, and the result does not stop at one.
+For \emph{every} depth $n$ the same presheaf is a sheaf for the depth-$n$
+iterated subdivision cover (\texttt{isSheafFor\_levelPresieve}). Uniqueness is
+additivity run downward: a coherent assignment is fixed by its values at depths
+$\geq n$ (\texttt{coh\_determined\_by\_depth\_ge}), the bound being `$\geq n$'
+and not `$= n$' because one depth determines everything coarser than it and
+nothing finer. Existence is an explicit upward aggregation of the depth-$n$ data
+(\texttt{glueLevel}), which at $n = 1$ is proved to reproduce the three-way
+gluing (\texttt{glueLevel\_one\_eq\_glue}) --- a check on the construction, since
+a wrong aggregation would break that equality. At no depth is the compatibility
+hypothesis used: distinct words of equal length admit no common refinement, so
+these covers are disjoint and compatibility carries no information.
+
 The limits are the same as before and one more. This is
 \texttt{IsSheafFor} for the subdivision presieve --- equivalently, by Mathlib's
 \texttt{isSheafFor\_iff\_generate}, for the sieve it generates, which is the
