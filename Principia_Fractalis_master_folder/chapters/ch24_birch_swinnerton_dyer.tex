@@ -886,6 +886,64 @@ above and the Clay equality is untouched. Sixteen of the twenty are lower
 bounds only, so ``rank exactly $n$'' remains unreachable for those
 independently of the $L$-function gap.
 
+\emph{The upper bound: an engine, and the frontier as one elementary
+statement (2026-12-01).} The two exact values above \emph{are} upper bounds ---
+$\operatorname{rank} = 0$ bounds from both sides --- and they were the
+corpus's only ones. Beyond them the chapter had no tool at all: the single
+upper-bound lemma in the Lean tree derived $\operatorname{rank} = 0$ from
+\emph{every} point being $2$-torsion, and there was nothing for
+$\operatorname{rank} \le n$. That machinery now exists, built on mathlib's
+\texttt{rank\allowbreak{}\_le}, in
+\texttt{BSD\allowbreak{}Rank\allowbreak{}Upper\allowbreak{}Bound\allowbreak{}\_2026\_12\_01}.
+
+Its content is an equivalence. Say that a group is \emph{pairwise dependent}
+when any two of its elements satisfy a nontrivial integral relation --- for a
+curve, when any two rational points $P, Q$ admit integers $a, b$, not both
+zero, with $aP + bQ = O$. Then
+\texttt{rank\allowbreak{}\_le\allowbreak{}\_one\allowbreak{}\_iff\allowbreak{}\_pairwise\allowbreak{}Dependent}
+proves, in both directions, that this is the \emph{same statement} as
+$\operatorname{rank}_{\mathbb{Z}} E(\mathbb{Q}) \le 1$. Combined with any of
+the sixteen lower bounds it gives an exact-rank criterion: for $E_{37a1}$,
+$\operatorname{rank} = 1$ holds precisely when every two rational points on
+$y^2 + y = x^3 - x$ satisfy such a relation. That would be the first exact
+\emph{positive} rank in this corpus.
+
+\textbf{This reformulates the gap; it does not shrink it.} Because the
+equivalence is exact, the remaining mathematics is exactly as hard as before,
+and the \emph{weeks of work} that the project's own scoping assigns to a
+$2$-descent via isogeny --- the descent map, the local conditions at the bad
+primes, the image computation --- is not avoided by restating it. What changes
+is that the restatement needs no \emph{infrastructure}. A descent map, a Selmer
+group and local-solubility machinery are all absent from this dependency pin,
+and the criterion above mentions none of them: it is one Diophantine sentence
+about pairs of rational points, which can be attacked directly. The same move
+is made for the Riemann axis in Chapter~\ref{ch:riemann-hypothesis}, where the
+single classical input is named \texttt{No\allowbreak{}Zeros\allowbreak{}Outside\allowbreak{}Strip}
+and everything around it proved.
+
+An engine whose hypothesis might be unsatisfiable, or might hold everywhere,
+would certify nothing, so both are excluded on curves this chapter already
+uses. The rank-$0$ curve $y^2 = x^3 + x$ \emph{satisfies} the hypothesis ---
+every rational point is $2$-torsion --- and the engine then returns
+$\operatorname{rank} \le 1$ end to end, consistent with the exact value
+obtained independently. And for $389a1$ and $5077a1$ the hypothesis is
+\emph{provably false}, since their regulator-determinant bounds put the rank at
+$\ge 2$ and $\ge 3$. So pairwise dependence genuinely separates
+$\operatorname{rank} \le 1$ from $\operatorname{rank} \ge 2$ here, rather than
+holding vacuously.
+
+One further consequence is a second route to an existing result. The new
+\texttt{rank\allowbreak{}\_eq\allowbreak{}\_zero\allowbreak{}\_of\allowbreak{}\_is\allowbreak{}Torsion}
+weakens the old hypothesis from ``every point is $2$-torsion'' to ``every point
+has finite order'' --- the exact dual of the infinite-order certificates that
+carry all sixteen lower bounds --- and re-derives
+$\operatorname{rank}_{\mathbb{Z}} E(\mathbb{Q}) = 0$ for $y^2 = x^3 + x$
+through it, without passing through the $2$-torsion-specific lemma. Ledger
+entries \texttt{ch24-rank-upper-bound-engine} and, for the open half,
+\texttt{ch24-rank-one-frontier-open}, whose register is
+\texttt{openStatement}: the reduction to it is kernel-verified, the statement
+itself is not proved and is not claimed.
+
 \item \textbf{PROVEN (kernel-verified)} --- the Heegner split condition, with
 teeth. \texttt{SplitsAt}~$p$~$d$ is genuine arithmetic in $\mathbb{Z}/p$, and
 \texttt{heegner\_split\_condition\_nine\_curves} discharges it for nine curves

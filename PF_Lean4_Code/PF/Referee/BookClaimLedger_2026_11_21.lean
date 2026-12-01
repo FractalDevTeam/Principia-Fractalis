@@ -140,6 +140,7 @@ import PF.Grothendieck.FractalCh2Gate_2026_11_30
 import PF.Analytic.ExternalRHBridge_2026_11_30
 import PF.Analytic.RHConditionalChainClosure_2026_11_30
 import PF.Ch24RankRegistry_2026_12_01
+import PF.BSDRankUpperBound_2026_12_01
 
 namespace PF.Referee.BookClaimLedger
 
@@ -879,6 +880,58 @@ def entry_ch24_rank_registry : ClaimEntry where
     method does NOT transfer to the rank-ge-1 family, which has trivial \
     2-torsion. Not BSD and not progress toward it."
   obligation := PLift.up @PrincipiaTractalis.Ch24RankRegistry.ch24_rank_registry
+
+/-- **★ The rank UPPER-bound engine, and the frontier as one elementary Prop.** -/
+def entry_bsd_rank_upper_engine : ClaimEntry where
+  id := "ch24-rank-upper-bound-engine"
+  source := "ch24_birch_swinnerton_dyer / 2026-12-01 landing"
+  register := .proved
+  inventoryStatus := "KERNEL-VERIFIED (2026-12-01)"
+  leanName := "PrincipiaTractalis.BSDRankUpperBound.bsd_rank_upper_bound_engine"
+  statement := type_of% @PrincipiaTractalis.BSDRankUpperBound.bsd_rank_upper_bound_engine
+  note := "The tree's only upper-bound tool was rank_eq_zero_of_two_torsion \
+    (rank 0 from every point being 2-torsion) and there was NOTHING for \
+    rank <= n. This supplies the general machinery from mathlib's rank_le and \
+    proves PairwiseDependent M -- every two elements satisfy a nontrivial \
+    integral relation -- EQUIVALENT to Module.rank Z M <= 1, both directions. \
+    Hence for any curve with a known lower bound of 1, rank = 1 iff \
+    PairwiseDependent. THIS REFORMULATES THE GAP AND DOES NOT SHRINK IT: the \
+    equivalence is exact so the mathematics is as hard as before, but the open \
+    content no longer needs INFRASTRUCTURE -- no descent map, no Selmer group, \
+    no local-solubility machinery, none of which exists at this pin. Same move \
+    as ExternalRHBridge's NoZerosOutsideStrip. Non-vacuity AND sharpness are \
+    proved on real curves: y^2 = x^3 + x satisfies the Prop (every point \
+    2-torsion) and the engine returns rank <= 1 end to end; 389a1 and 5077a1 \
+    provably do NOT satisfy it, from the corpus's own regulator-determinant \
+    bounds. Also generalises the rank-0 engine from 2-torsion to arbitrary \
+    finite order -- the dual of the ~IsOfFinAddOrder certificates carrying all \
+    sixteen lower bounds -- and re-derives Ecurve_rank_eq_zero through it, a \
+    second independent route to an existing headline. NO curve's rank is newly \
+    determined and nothing touches L(E,s)."
+  obligation := PLift.up @PrincipiaTractalis.BSDRankUpperBound.bsd_rank_upper_bound_engine
+
+/-- The BSD rank frontier, named: one elementary Prop, not proved. -/
+def entry_bsd_rank_frontier_open : ClaimEntry where
+  id := "ch24-rank-one-frontier-open"
+  source := "ch24_birch_swinnerton_dyer / 2026-12-01"
+  register := .openStatement
+  inventoryStatus := "OPEN -- named, with the reduction to it kernel-verified"
+  leanName := "PrincipiaTractalis.BSDRankUpperBound.e37a1_rank_eq_one_iff_pairwiseDependent"
+  statement :=
+    PrincipiaTractalis.BSDRankUpperBound.PairwiseDependent
+      PrincipiaTractalis.DuplicationFormula37a1.E37a1.toAffine.Point
+  note := "THE open content of the BSD rank upper bound in this corpus, stated \
+    with no infrastructure: do any two rational points on y^2 + y = x^3 - x \
+    satisfy a nontrivial integral relation? By \
+    e37a1_rank_eq_one_iff_pairwiseDependent this is EQUIVALENT to \
+    Module.rank Z E_37a1(Q) = 1, which would be the first exact POSITIVE rank \
+    in the repository. The reduction is kernel-verified; the Prop is NOT \
+    proved and is not claimed. codex/BSD_NEXT_STEPS_2026-11-11.md prices the \
+    classical route (2-descent via isogeny, local conditions at 2, 5, infinity) \
+    as weeks of work with no shortcut, and that pricing stands -- what changed \
+    is that the remaining step needs mathematics rather than missing mathlib \
+    infrastructure."
+  obligation := PUnit.unit
 
 /-- Claim 22 — the Clay BSD capstone V5. -/
 def entry_bsd_clay_v5 : ClaimEntry where
@@ -2122,7 +2175,8 @@ def ledger : List ClaimEntry :=
     entry_ns_steady_transport, entry_ns_encoding,
     -- Birch-Swinnerton-Dyer
     entry_bsd_rank0_a, entry_bsd_rank0_b, entry_bsd_rank_ge_one,
-    entry_ch24_rank_registry,
+    entry_ch24_rank_registry, entry_bsd_rank_upper_engine,
+    entry_bsd_rank_frontier_open,
     entry_bsd_clay_v5, entry_bsd_heegner,
     -- Hodge
     entry_hodge_derham, entry_hodge_clay, entry_hodge_numeric_refutation,
@@ -2164,9 +2218,9 @@ asserted. They are deliberately cheap, so they can run in CI. -/
 /-- Coverage gate: the ledger has the expected number of entries. Bump
     this deliberately when an entry is added, so a silent deletion fails
     the build. -/
-theorem ledger_coverage : ledger.length = 77 := rfl
+theorem ledger_coverage : ledger.length = 79 := rfl
 
-/-- **The honesty gate.** Eleven of these thirty-one entries are *not* in the
+/-- **The honesty gate.** Twelve of these thirty-three entries are *not* in the
     `proved` register, and the type system has already forced each to
     discharge its own obligation — in particular the three `analogue`
     entries each exhibit, in the kernel, what the encoded claim is
@@ -2206,9 +2260,11 @@ theorem ledger_registers :
     entry_two_anchor_ns_leg_localized.register = .proved ∧
     entry_positive_complete_oracle_refuted.register = .refuted ∧
     entry_rh_chain_closed_both_ends.register = .proved ∧
-    entry_ch24_rank_registry.register = .proved :=
+    entry_ch24_rank_registry.register = .proved ∧
+    entry_bsd_rank_upper_engine.register = .proved ∧
+    entry_bsd_rank_frontier_open.register = .openStatement :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
-   rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+   rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- **★ The carriers, by `rfl`.**
 
@@ -2267,5 +2323,7 @@ theorem analogue_entries_disclosed :
 #print axioms entry_positive_complete_oracle_refuted
 #print axioms entry_rh_chain_closed_both_ends
 #print axioms entry_ch24_rank_registry
+#print axioms entry_bsd_rank_upper_engine
+#print axioms entry_bsd_rank_frontier_open
 
 end PF.Referee.BookClaimLedger
