@@ -203,6 +203,25 @@ structure SimultaneousClayClosureBundle : Prop where
 
 /-! ## §4 — The simultaneous closure theorem -/
 
+/-! ### H4 FINDING, 2026-12-01 — the `_anchor` hypothesis below is doubly empty.
+
+**Unused:** the proof draws everything from the `SimultaneousClayClosureBundle`
+fields and never mentions `_anchor`, so the theorem's name advertises a
+dependency its proof does not have.
+
+**And inert, which is worse and more instructive:**
+`PerelmanAnchorInput` is `(framework_alpha).a_Poincare = 1` while `α_Poincare`
+is *defined* to be `1`, so `perelmanAnchorInput_holds` discharges it by
+unfolding. A provable antecedent gives `(A → Q) ↔ Q` for every `Q`
+(`H4CapstoneHypothesisSweep_2026_12_01.perelman_anchor_input_is_inert`), so
+there is nothing to use — the unusedness is not a repairable oversight.
+
+**This says nothing against Perelman's theorem**, which is real, Clay-awarded,
+and this corpus's one settled external anchor. What is empty is this *encoding*
+of it: an assertion that a chosen definition equals its own value.
+`entry_alpha_values` already registers the α-values as `.posit` — "DEFINITIONS,
+not derivations" — so this Prop is a tautology by construction. Same class as
+the eight refuted oracle Props and `HilbertPolyaProgramConjecture`. -/
 /-- **★★★★★ THE PERELMAN-ANCHORED SIMULTANEOUS CLOSURE ★★★★★** —
     `perelman_anchor_yields_simultaneous_clay_closure`.
 

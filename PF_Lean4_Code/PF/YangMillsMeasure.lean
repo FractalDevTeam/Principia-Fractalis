@@ -207,7 +207,13 @@ noncomputable def yangMillsCharacteristic (N : ℕ) (hN : N ≥ 2) :
     reduces to exp(0) = 1, and the integral over a Dirac measure at the
     zero distribution evaluates to 1. The genuine non-trivial measure
     construction requires the real covariance plus Bochner-Minlos.
-    Tracked in rev2 ch23. -/
+    Tracked in rev2 ch23.
+
+    **H4 corroboration, 2026-12-01:** the `_hN : N ≥ 2` hypothesis is
+    measurably **unused** in the proof below. That is evidence FOR the
+    caveat above rather than a separate defect — a construction that
+    cannot depend on the gauge-group rank is not constructing a gauge
+    theory. Found by the H4 capstone unused-hypothesis sweep. -/
 theorem yang_mills_construction_complete (N : ℕ) (_hN : N ≥ 2) :
     ∃ (μ : ProbabilityMeasureOnDual 4) (G : CovarianceOperator 4),
       MeasureTheory.IsProbabilityMeasure μ.measure ∧

@@ -238,6 +238,20 @@ theorem PF_BSD_capstone_yields_Clay_BSD_standardV2 :
 
 /-! ## §6 — Conditional V2 capstone via framework typed hypotheses -/
 
+/-! ### H4 FINDING, 2026-12-01 — the "conditional" capstone below is NOT
+conditional.
+
+Its `_h` hypothesis is **unused**: the entire proof is the unconditional
+`PF_BSD_capstone_yields_Clay_BSD_standardV2` directly above. Since that
+consequent is unconditionally available, the implication holds for *every*
+antecedent and carries no information —
+`H4CapstoneHypothesisSweep_2026_12_01.bsdV2_conditional_is_inert` proves it
+equivalent to `True`. So this declaration is strictly redundant with the
+unconditional one and does not cover the residual case its name suggests.
+
+Nothing is deleted: the name is cited and deletion is a Pablo decision. Found by
+the H4 unused-hypothesis sweep over 1,341 capstone-shaped declarations; this
+pattern occurs identically in V2, V3, V4 and V5 by inheritance. -/
 /-- **V2 conditional capstone** — accepts a per-curve framework
     typed-rank-zero certificate (Gross-Zagier 1986, Kolyvagin 1990,
     Bhargava-Skinner-Zhang 2014 anchors as hypotheses on the

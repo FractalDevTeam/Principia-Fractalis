@@ -129,6 +129,7 @@ import PF.Grothendieck.FractalLevelSheaf_2026_11_29
 import PF.Referee.BN51DualCitationAggregateAudit_2026_11_29
 import PF.Referee.ODetImpossibility_2026_11_29
 import PF.Referee.H3Resolution_2026_12_01
+import PF.Referee.H4CapstoneHypothesisSweep_2026_12_01
 import PF.Referee.H1Resolution_2026_11_30
 import PF.Grothendieck.FractalJ_2026_11_30  -- 2026-11-29 GATED HERE: B-N51 landed with no olean and outside PF.lean's closure, so nothing checked it. The ledger is in the closure, so importing it here gates the module without touching PF.lean (whose trailing doc block makes appends hazardous).
 import PF.Grothendieck.FractalJSheaf_2026_11_30
@@ -977,6 +978,41 @@ def entry_h3_settled : ClaimEntry where
     the substrate -- that is a definability question and is not settled here -- \
     and nothing here diminishes T_infinity_rigidity, which stays .proved."
   obligation := PLift.up @PF.Referee.H3Resolution.h3_settled_negatively
+
+/-- **★ Countermodel risk H4 — the capstone unused-hypothesis sweep — carried
+out, with its two findings in the kernel.** -/
+def entry_h4_sweep : ClaimEntry where
+  id := "risk-h4-capstone-hypothesis-sweep"
+  source := "codex/UNIFICATION_COUNTERMODEL_LEDGER.md H4 / 2026-12-01"
+  register := .proved
+  inventoryStatus := "KERNEL-VERIFIED (sweep findings)"
+  leanName := "PF.Referee.H4CapstoneHypothesisSweep.h4_sweep_carried_out"
+  statement := type_of% @PF.Referee.H4CapstoneHypothesisSweep.h4_sweep_carried_out
+  note := "H4 asked for a systematic unused-hypothesis sweep over the capstone \
+    set, the last of the four risks. MEASURED: linter.unusedVariables is NEVER \
+    disabled in this tree, so an unused binder can only survive by being \
+    _-marked by the author. 10,913 sources give 1,341 capstone-shaped \
+    declarations, SEVEN with _-marked binders, EIGHT binders -- and TWO of \
+    those eight are my own method's FALSE POSITIVES, because an _ prefix only \
+    SUPPRESSES the linter and does not mean unused: \
+    hs_sigma_scaffolds_imply_wave56_named_gap_closure uses both of its _-marked \
+    scaffolds as conjunction components. Six genuinely unused, and four of the \
+    six are one defect inherited four times. FINDING ONE: \
+    perelman_anchor_yields_simultaneous_clay_closure never uses its _anchor, \
+    and the hypothesis is also INERT -- PerelmanAnchorInput is \
+    a_Poincare = 1 while alpha_Poincare is DEFINED to be 1, so it is provable \
+    by unfolding and (A -> Q) <-> Q for every Q. Not a claim against \
+    Perelman's theorem, which is real and Clay-awarded; what is empty is this \
+    ENCODING, an assertion that a chosen definition equals its value, which \
+    entry_alpha_values already registers as .posit. FINDING TWO: all four BSD \
+    ..._conditional capstones (V2-V5) are equivalent to True, their consequents \
+    being unconditionally available directly above them, so they are strictly \
+    redundant and do not cover the residual case their names suggest. THIRD, \
+    corroboration only: yang_mills_construction_complete does not use its \
+    N >= 2, which supports the zero-placeholder caveat its own docstring \
+    already carries. NOTHING deleted and nothing withdrawn; 1,335 of 1,341 \
+    capstones use every hypothesis they declare."
+  obligation := PLift.up @PF.Referee.H4CapstoneHypothesisSweep.h4_sweep_carried_out
 
 /-- The BSD rank frontier, named: one elementary Prop, not proved. -/
 def entry_bsd_rank_frontier_open : ClaimEntry where
@@ -2257,7 +2293,7 @@ def ledger : List ClaimEntry :=
     entry_bsd_rank0_a, entry_bsd_rank0_b, entry_bsd_rank_ge_one,
     entry_ch24_rank_registry, entry_bsd_rank_upper_engine,
     entry_bsd_rank_frontier_open, entry_bsd_rank_one_generator,
-    entry_h3_settled,
+    entry_h3_settled, entry_h4_sweep,
     entry_bsd_clay_v5, entry_bsd_heegner,
     -- Hodge
     entry_hodge_derham, entry_hodge_clay, entry_hodge_numeric_refutation,
@@ -2299,9 +2335,9 @@ asserted. They are deliberately cheap, so they can run in CI. -/
 /-- Coverage gate: the ledger has the expected number of entries. Bump
     this deliberately when an entry is added, so a silent deletion fails
     the build. -/
-theorem ledger_coverage : ledger.length = 81 := rfl
+theorem ledger_coverage : ledger.length = 82 := rfl
 
-/-- **The honesty gate.** Twelve of these thirty-five entries are *not* in the
+/-- **The honesty gate.** Twelve of these thirty-six entries are *not* in the
     `proved` register, and the type system has already forced each to
     discharge its own obligation — in particular the three `analogue`
     entries each exhibit, in the kernel, what the encoded claim is
@@ -2345,10 +2381,11 @@ theorem ledger_registers :
     entry_bsd_rank_upper_engine.register = .proved ∧
     entry_bsd_rank_frontier_open.register = .openStatement ∧
     entry_bsd_rank_one_generator.register = .proved ∧
-    entry_h3_settled.register = .proved :=
+    entry_h3_settled.register = .proved ∧
+    entry_h4_sweep.register = .proved :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
    rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
-   rfl⟩
+   rfl, rfl⟩
 
 /-- **★ The carriers, by `rfl`.**
 
@@ -2411,5 +2448,6 @@ theorem analogue_entries_disclosed :
 #print axioms entry_bsd_rank_frontier_open
 #print axioms entry_bsd_rank_one_generator
 #print axioms entry_h3_settled
+#print axioms entry_h4_sweep
 
 end PF.Referee.BookClaimLedger

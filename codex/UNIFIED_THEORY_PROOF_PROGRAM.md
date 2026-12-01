@@ -600,7 +600,52 @@ arxiv math actually proves" section prescribes — is discharged by
 `KatoRellichInputPMap_proven`. Anything that needs the operator should cite
 that, not the refuted global-LinearMap form.
 
-**H4 remains unprobed.**
+**H4 is answered too — see below. All four risks are now addressed.**
+
+### H4 — CARRIED OUT 2026-12-01. The row above is preserved as written.
+
+**The sweep.** `linter.unusedVariables` is **never disabled anywhere in this
+tree** and the tree elaborates clean, so an unused binder can only survive by
+being `_`-marked by its author. Over 10,913 sources: **1,341** capstone-shaped
+declarations, **7** with `_`-marked binders, **8** binders.
+
+**A correction to the method, before the findings.** An `_` prefix only
+*suppresses* the linter — it does not mean unused. Testing whether each binder
+occurs in its proof body cuts 8 to **6**:
+`hs_sigma_scaffolds_imply_wave56_named_gap_closure` *uses* both of its `_`-marked
+scaffolds, as conjunction components. **A sweep on the prefix alone over-reports
+by a quarter**, and anyone repeating this should test occurrence, not spelling.
+
+**Finding one — the Perelman anchor hypothesis is doubly empty.**
+`perelman_anchor_yields_simultaneous_clay_closure` never uses its `_anchor`; the
+proof takes everything from the bundle. And the hypothesis is *also* inert:
+`PerelmanAnchorInput` is `a_Poincare = 1` while `α_Poincare` is **defined** to be
+`1`, so it is provable by unfolding and `(A → Q) ↔ Q` for every `Q`. The
+unusedness is therefore not a repairable oversight — there is nothing to use.
+**This is not a claim against Perelman's theorem**, which is real, Clay-awarded,
+and the corpus's one settled anchor; what is empty is this *encoding* of it,
+which asserts that a chosen definition equals its own value.
+`entry_alpha_values` already registers the α-values as `.posit`.
+
+**Finding two — four capstones named `_conditional` are not conditional.**
+`PF_BSD_capstone_yields_Clay_BSD_standardV2_conditional` through `V5` each have,
+as their whole proof, the unconditional theorem directly above, hypothesis
+discarded. Each is therefore equivalent to `True`, proved in
+`H4CapstoneHypothesisSweep_2026_12_01`. Strictly redundant, and they do not
+cover the residual case their names suggest. **Nothing deleted** — deletion is
+Pablo's call and the names are cited.
+
+**Third, corroboration only.** `yang_mills_construction_complete` does not use
+its `N ≥ 2`. Its docstring already carries a ⚠ caveat that the proof runs
+against the zero placeholder; an unused gauge-rank hypothesis is evidence *for*
+that caveat, not a new defect.
+
+**1,335 of 1,341 capstones use every hypothesis they declare.** Nothing is
+withdrawn. Ledger: `entry_h4_sweep`, `.proved`, kernel-linked to
+`h4_sweep_carried_out`.
+
+**All four countermodel risks H1–H4 are now answered.**
+
 
 ### H3 — ANSWERED 2026-12-01, NEGATIVELY. The row above is preserved as written.
 
