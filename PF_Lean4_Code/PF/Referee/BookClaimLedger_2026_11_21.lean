@@ -128,6 +128,7 @@ import PF.Grothendieck.FractalLevel_2026_11_29
 import PF.Grothendieck.FractalLevelSheaf_2026_11_29
 import PF.Referee.BN51DualCitationAggregateAudit_2026_11_29
 import PF.Referee.ODetImpossibility_2026_11_29
+import PF.Referee.H3Resolution_2026_12_01
 import PF.Referee.H1Resolution_2026_11_30
 import PF.Grothendieck.FractalJ_2026_11_30  -- 2026-11-29 GATED HERE: B-N51 landed with no olean and outside PF.lean's closure, so nothing checked it. The ledger is in the closure, so importing it here gates the module without touching PF.lean (whose trailing doc block makes appends hazardous).
 import PF.Grothendieck.FractalJSheaf_2026_11_30
@@ -936,6 +937,46 @@ def entry_bsd_rank_one_generator : ClaimEntry where
     389a1 (not_cyclicZ_E389a1), so the hypothesis is neither vacuous nor \
     trivially available."
   obligation := PLift.up @PrincipiaTractalis.BSDRankOneFromGenerator.bsd_rank_one_from_generator
+
+/-- **★ Countermodel risk H3 — the program's only edge test — settled
+NEGATIVELY.** -/
+def entry_h3_settled : ClaimEntry where
+  id := "risk-h3-edge-test-settled"
+  source := "codex/UNIFICATION_COUNTERMODEL_LEDGER.md H3 / 2026-12-01"
+  register := .proved
+  inventoryStatus := "KERNEL-VERIFIED (negative settlement)"
+  leanName := "PF.Referee.H3Resolution.h3_settled_negatively"
+  statement := type_of% @PF.Referee.H3Resolution.h3_settled_negatively
+  note := "H3 asked: exhibit a NONVACUOUS theorem naming both \
+    TimelessFieldCompletion and a standard object, whose proof uses a substrate \
+    property. It had stood unprobed since it was written and the open-state \
+    audit calls it the ONE edge test the program has, bearing directly on the \
+    section-13 success criterion. MEASURED 2026-12-01 over all 10,912 PF \
+    sources: 49 files name the substrate, THREE name both it and any of \
+    riemannZeta / WeierstrassCurve / EllipticCurve / LSeries / NavierStokes / \
+    HodgeClass / Module.rank, and all three do so in PROSE -- a module \
+    docstring, a tooling comment, and ledger note strings. NOT ONE LINE in the \
+    tree has the substrate and a standard object together. TWO ROUTES CLOSED. \
+    (1) LOGICAL: every live substrate fact is a THEOREM -- the antecedents, \
+    non-commutativity, the empty spectrum -- so provable_antecedent_is_inert \
+    gives (fact -> Q) <-> Q for EVERY Q, and none is ever Informative. This is \
+    O-DET's argument met from the other side: O-DET asked whether some \
+    CONSEQUENCE could make the edge informative, H3 whether some STANDARD \
+    OBJECT could; neither can, for one reason. (2) MULTIPLICATIVE EVALUATION: a \
+    Clay statement's content is numerical and the natural extraction is a \
+    character, but Spec(T_inf) is EMPTY and no multiplicative functional takes \
+    any nonzero value, so no Clay number is readable off the substrate that \
+    way. THE ROUTE NOT CLOSED, named precisely: a linear-but-NOT-multiplicative \
+    functional, i.e. the canonical UHF trace, which escapes (2). That is not a \
+    fresh opportunity -- it is exactly where J1 died, entry_pi_obstruction \
+    having measured the trace range as Z[1/3] with the ratio the alpha-web \
+    needs outside it. So H3 and J1 fail through the same channel. DESIGN \
+    CONSTRAINT, explicit: an informative substrate edge needs a hypothesis that \
+    is NOT provable AND an evaluation that is NOT multiplicative; nothing in \
+    the corpus has either. NOT CLAIMED: that no Clay problem is DEFINABLE from \
+    the substrate -- that is a definability question and is not settled here -- \
+    and nothing here diminishes T_infinity_rigidity, which stays .proved."
+  obligation := PLift.up @PF.Referee.H3Resolution.h3_settled_negatively
 
 /-- The BSD rank frontier, named: one elementary Prop, not proved. -/
 def entry_bsd_rank_frontier_open : ClaimEntry where
@@ -2216,6 +2257,7 @@ def ledger : List ClaimEntry :=
     entry_bsd_rank0_a, entry_bsd_rank0_b, entry_bsd_rank_ge_one,
     entry_ch24_rank_registry, entry_bsd_rank_upper_engine,
     entry_bsd_rank_frontier_open, entry_bsd_rank_one_generator,
+    entry_h3_settled,
     entry_bsd_clay_v5, entry_bsd_heegner,
     -- Hodge
     entry_hodge_derham, entry_hodge_clay, entry_hodge_numeric_refutation,
@@ -2257,9 +2299,9 @@ asserted. They are deliberately cheap, so they can run in CI. -/
 /-- Coverage gate: the ledger has the expected number of entries. Bump
     this deliberately when an entry is added, so a silent deletion fails
     the build. -/
-theorem ledger_coverage : ledger.length = 80 := rfl
+theorem ledger_coverage : ledger.length = 81 := rfl
 
-/-- **The honesty gate.** Twelve of these thirty-four entries are *not* in the
+/-- **The honesty gate.** Twelve of these thirty-five entries are *not* in the
     `proved` register, and the type system has already forced each to
     discharge its own obligation — in particular the three `analogue`
     entries each exhibit, in the kernel, what the encoded claim is
@@ -2302,9 +2344,11 @@ theorem ledger_registers :
     entry_ch24_rank_registry.register = .proved ∧
     entry_bsd_rank_upper_engine.register = .proved ∧
     entry_bsd_rank_frontier_open.register = .openStatement ∧
-    entry_bsd_rank_one_generator.register = .proved :=
+    entry_bsd_rank_one_generator.register = .proved ∧
+    entry_h3_settled.register = .proved :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
-   rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+   rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
+   rfl⟩
 
 /-- **★ The carriers, by `rfl`.**
 
@@ -2366,5 +2410,6 @@ theorem analogue_entries_disclosed :
 #print axioms entry_bsd_rank_upper_engine
 #print axioms entry_bsd_rank_frontier_open
 #print axioms entry_bsd_rank_one_generator
+#print axioms entry_h3_settled
 
 end PF.Referee.BookClaimLedger

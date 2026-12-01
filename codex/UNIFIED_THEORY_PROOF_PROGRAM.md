@@ -600,5 +600,52 @@ arxiv math actually proves" section prescribes — is discharged by
 `KatoRellichInputPMap_proven`. Anything that needs the operator should cite
 that, not the refuted global-LinearMap form.
 
-**H3 and H4 remain unprobed.** H3 (the substrate too weak to express any Clay
+**H4 remains unprobed.**
+
+### H3 — ANSWERED 2026-12-01, NEGATIVELY. The row above is preserved as written.
+
+**Measured first.** Across all 10,912 `PF/**/*.lean` sources, **49** name
+`TimelessFieldCompletion` and **three** name both it and any of `riemannZeta`,
+`WeierstrassCurve`, `EllipticCurve`, `LSeries`, `NavierStokes`, `HodgeClass`,
+`Module.rank`. All three are prose: a module docstring in
+`SubstrateUHFCanonicalTrace.lean` (whose actual theorem is about `Fin 9 → ℂ`, a
+*commutative* algebra, with no ζ), a tooling comment in `Audit/PremiseAudit.lean`,
+and `note` string literals in the book-claim ledger. **Not one line in the tree
+has the substrate and a standard object together.** So the test is unsatisfied as
+a matter of fact; `PF/Referee/H3Resolution_2026_12_01.lean` says why it is
+unsatisfiable on the two available routes.
+
+**Route one, the logical route, is INERT.** Every live substrate fact is a
+theorem — `substrate_antecedents_hold_unconditionally`,
+`substrate_not_commutative`, `gelfandSpectrum_eq_empty`. By
+`provable_antecedent_is_inert`, a provable `A` gives `(A → Q) ↔ Q` for **every**
+`Q`, so an implication from a substrate fact to a Clay statement is logically the
+Clay statement alone, and no substrate fact is ever `Informative`. This is
+O-DET's argument met from the other side: O-DET asked whether some *consequence*
+could make the edge informative, H3 whether some *standard object* could. Neither
+can, for one reason.
+
+**Route two, multiplicative evaluation, is EMPTY.** A Clay statement's content is
+numerical and the natural extraction is a character. `Spec(T_∞) = ∅` and
+`no_nonzero_multiplicative_functional` force every multiplicative ℂ-linear φ to
+vanish identically, so (`no_multiplicative_route_to_a_nonzero_value`) no such φ
+takes **any** nonzero value anywhere on the substrate.
+
+**The route NOT closed, named precisely.** A linear but *not* multiplicative
+functional — the canonical UHF **trace** — escapes route two, and the corpus has
+one. This is not a fresh opportunity: it is exactly where **J1** died.
+`entry_pi_obstruction` measured the trace range as `ℤ[1/3]`, with the ratio the
+α-web needs lying outside it. **H3 and J1 fail through the same channel.**
+
+**The design constraint, explicit:** an informative substrate edge needs a
+hypothesis that is **not provable** and an evaluation that is **not
+multiplicative**. Nothing in the corpus has either property.
+
+**Not claimed:** that no Clay problem is *definable* from the substrate. That is
+a definability question, is not provable in this file, and is not asserted.
+`T_infinity_rigidity` is untouched and stays `.proved`.
+
+Ledger: `entry_h3_settled`, register `.proved`, kernel-linked to
+`h3_settled_negatively`. **H4 remains unprobed.**
+ H3 (the substrate too weak to express any Clay
 problem) is the only edge test the program has, and it is the one that matters.
