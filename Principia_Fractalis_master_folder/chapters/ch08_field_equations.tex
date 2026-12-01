@@ -924,3 +924,53 @@ The mathematics \textbf{demands} this extension. Any framework excluding conscio
 
 \item \textbf{(Quantum Decoherence)} Derive the exact decoherence rate suppression formula including all consciousness field couplings. Under what conditions is the effect large enough to detect?
 \end{enumerate}
+
+\subsection*{Verification status --- Lean binding, added 2026-12-01}
+
+This chapter carried \textbf{zero} Lean citations until now, while the corpus
+held three modules bearing directly on it. The binding is recorded here; what
+it establishes is narrower than the chapter's thesis and is stated as such.
+
+\begin{itemize}
+\item \textbf{The three named Props in}
+\texttt{PF/General\allowbreak{}Relativity.lean} are discharged, namely
+
+\nopagebreak
+{\ttfamily\small\noindent
+ModifiedEinsteinWithConsciousnessHypothesis\\
+EnergyInformationEquivalenceHypothesis\\
+DarkEnergyAsLambdaEffHypothesis\par}
+
+\noindent
+but that module's own successor records their bodies as
+\emph{True-equivalent}: each is satisfied by a trivial witness.
+\textbf{They are not evidence for the field equations.}
+
+\item \textbf{What is genuinely proved} is in
+\texttt{PF/General\allowbreak{}Relativity\allowbreak{}Contentful\allowbreak{}\_2026\_10\_08.lean},
+and most of it is \emph{negative}, which is the useful part:
+\texttt{matter\allowbreak{}\_divergence\allowbreak{}\_not\allowbreak{}\_forced} exhibits a
+configuration where matter divergence is not forced;
+\texttt{combined\allowbreak{}\_divergence\allowbreak{}\_needs\allowbreak{}\_metric\allowbreak{}\_compatibility}
+and \texttt{…\_needs\allowbreak{}\_bianchi} prove the combined conservation law
+\emph{fails} without those inputs; \texttt{classical\allowbreak{}\_energy\allowbreak{}\_not\allowbreak{}\_forced\allowbreak{}\_conserved}
+likewise. The modified continuity equation is proved \emph{both}
+\texttt{satisfiable} and \texttt{refutable}, so it is a genuine constraint and
+not a tautology. \texttt{consciousness\allowbreak{}\_modification\allowbreak{}\_vanishes\allowbreak{}\_at\allowbreak{}\_zero}
+shows the modification is trivial at $\text{ch}_2 = 0$.
+
+\item \textbf{And one hard constraint against the chapter's own regime.}
+\texttt{PF/Ch08Ch14\allowbreak{}Modified\allowbreak{}Relativity.lean} proves
+\texttt{order\allowbreak{}\_unity\allowbreak{}\_effect\allowbreak{}\_is\allowbreak{}\_excluded}: the
+PPN bound $\alpha_3$ satisfies $\alpha_3 < 1$ with $1/\alpha_3 = 10^{20}$, so an
+order-unity modification is excluded by twenty orders of magnitude, and
+\texttt{alpha3\allowbreak{}\_is\allowbreak{}\_the\allowbreak{}\_binding\allowbreak{}\_bound}
+identifies $\alpha_3$ as the binding one of the three.
+\end{itemize}
+
+\noindent
+\textbf{Not established:} the modified Einstein field equations themselves. No
+Lean declaration derives them, and none is claimed to. What the binding provides
+is a consistency perimeter --- which inputs the conservation law needs, and how
+small the admissible modification is.
+

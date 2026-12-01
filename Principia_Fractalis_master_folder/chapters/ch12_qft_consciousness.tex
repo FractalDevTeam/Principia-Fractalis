@@ -606,3 +606,39 @@ All testable. All falsifiable. All physics.
 \item \textbf{(Experimental Design)} Design a collider experiment to search for psychon production. What are the backgrounds? How would you distinguish psychons from neutrinos?
 \end{enumerate}
 
+\subsection*{Verification status --- Lean binding, added 2026-12-01}
+
+This chapter carried \textbf{zero} Lean citations and no verification-status
+block, while \texttt{PF/\allowbreak{}Conscious\allowbreak{}ness/\allowbreak{}Ch12\allowbreak{}QFT\allowbreak{}Lagran\allowbreak{}gian.lean}
+formalises its structural content. Both gaps close here.
+
+\begin{itemize}
+\item \textbf{Mass scales, as bracketed numerical facts.}
+\texttt{mC\allowbreak{}\_UV\allowbreak{}\_bracket} places the UV mass in
+$(2.0,3.0)\times 10^{18}$\,GeV and \texttt{mC\allowbreak{}\_IR\allowbreak{}\_bracket}
+the IR mass in $(5.0\times 10^{-15}, 2.0\times 10^{-14})$\,GeV;
+\texttt{m\allowbreak{}\_C\allowbreak{}\_ratio\allowbreak{}\_thirty\allowbreak{}\_two\allowbreak{}\_OoM}
+brackets their ratio between $10^{31}$ and $10^{33}$, and
+\texttt{log\allowbreak{}\_mC\allowbreak{}\_ratio\allowbreak{}\_bracket} the
+logarithm between $70$ and $80$. These are verified inequalities on the
+chapter's own stated values, not derivations of them.
+
+\item \textbf{Two algebraic identities on the Planck ratio.}
+\texttt{mC\allowbreak{}\_over\allowbreak{}\_MPlanck\allowbreak{}\_eq\allowbreak{}\_inv\allowbreak{}\_two\allowbreak{}\_sqrt\allowbreak{}\_five}
+and \texttt{…\_eq\_inv\_four\_phi\_minus\_two} give two closed forms for
+$m_C/M_{\text{Planck}}$.
+
+\item \textbf{Asymptotic freedom, as a criterion with both sides.}
+\texttt{b\allowbreak{}\_0\allowbreak{}\_pos\allowbreak{}\_iff} proves
+$b_0 > 0 \iff 11 N_c > 2 N_f$, and it is applied twice:
+\texttt{trinification\allowbreak{}\_asymp\allowbreak{}\_free} at $(3,1)$ and
+\texttt{full\allowbreak{}\_SM\allowbreak{}\_asymp\allowbreak{}\_free} at
+$(3,16)$. The iff is what makes these non-vacuous --- the criterion can fail.
+\end{itemize}
+
+\noindent
+\textbf{Not established:} that the consciousness field exists, or that the
+Lagrangian is the correct one. The module's own scope note calls its content
+\emph{structural}, and the brackets above verify arithmetic about posited
+values rather than deriving the values.
+

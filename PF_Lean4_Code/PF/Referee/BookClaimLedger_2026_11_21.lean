@@ -1469,38 +1469,70 @@ def entry_ch08_unformalised : ClaimEntry where
   id := "ch08-modified-field-equations"
   source := "ch08_field_equations"
   register := .unformalised
-  inventoryStatus := "no Lean counterpart — 0 citations"
-  leanName := ""
+  inventoryStatus := "BOUND 2026-12-01; the CLAIM remains unformalised"
+  leanName := "PrincipiaTractalis.Ch08Ch14ModifiedRelativity.order_unity_effect_is_excluded"
   statement := True
-  note := "The modified Einstein field equations. ZERO Lean citations in \
-    the chapter. The corpus has GeneralRelativity.lean and \
-    Ch08Ch14ModifiedRelativity.lean, but the chapter cites neither, so \
-    there is no book-to-Lean binding to audit here."
+  note := "The modified Einstein field equations. The chapter had ZERO Lean \
+    citations; a verification-status block added 2026-12-01 binds it to \
+    the three modules that bear on it, and the register STAYS \
+    .unformalised because THE CLAIM ITSELF still has no Lean counterpart \
+    -- what the binding supplies is a consistency perimeter. Measured: all \
+    three modules are non-vacuous, zero Prop := True. The three named \
+    Props in GeneralRelativity.lean ARE discharged but their bodies are \
+    True-equivalent by that module's own successor's account, so they are \
+    NOT evidence for the field equations. The genuine content is in \
+    GeneralRelativityContentful_2026_10_08 and is mostly NEGATIVE: \
+    matter_divergence_not_forced; \
+    combined_divergence_needs_metric_compatibility and ..._needs_bianchi, \
+    both of not-forall form; classical_energy_not_forced_conserved; and \
+    the modified continuity equation proved BOTH satisfiable AND \
+    refutable, which is what makes it a constraint rather than a \
+    tautology. Plus one hard bound against the chapter's own regime: \
+    order_unity_effect_is_excluded gives 1/alpha_3 = 10^20, excluding an \
+    order-unity modification by twenty orders of magnitude."
   obligation := PUnit.unit
 
 def entry_ch11_unformalised : ClaimEntry where
   id := "ch11-geometric-unity-weinstein"
   source := "ch11_geometric_unity + appE_weinstein"
   register := .unformalised
-  inventoryStatus := "no Lean counterpart — 0 citations in either file"
-  leanName := ""
+  inventoryStatus := "BOUND 2026-12-01; the rescue CLAIM remains unformalised"
+  leanName := "PrincipiaTractalis.GravitomagneticRescue.optical_frame_drag_bracket"
   statement := True
-  note := "The Weinstein Geometric Unity rescue. ZERO Lean citations in \
-    the chapter AND zero in its appendix. Thirteen corpus files mention \
-    Weinstein (WeinsteinGUResonantRescue, GravitomagneticRescue), so the \
-    material exists -- it is the BINDING from book to Lean that is absent."
+  note := "The Weinstein Geometric Unity rescue. The chapter AND its appendix had \
+    ZERO Lean citations; bound 2026-12-01. Register STAYS .unformalised: \
+    the RESCUE claim has no Lean counterpart. The genuine content is the \
+    gravitomagnetic bound -- optical_frame_drag_bracket puts the effect \
+    below 10^-28 and ratio_to_earth_dragging at 10^-14 of Earth's -- plus \
+    the conservation criterion and the ch2 strain/rotation extremes. TWO \
+    THINGS THE BINDING FLAGS RATHER THAN CITES AS SUPPORT: brst_H2_eq_78 \
+    and brst_H2_matches_E6_dim_aux are literally 78 = 78 by rfl, with 78 = \
+    48+26+4 by decide, so they record a numerical coincidence and not a \
+    cohomology computation; and muon_g2_prediction_holds concerns a \
+    prediction WITHDRAWN as a zero-degree-of-freedom fitting artefact, \
+    recorded as withdrawn in entry_cosmology_five -- it is named in the \
+    book only to say it must not be used as support anywhere."
   obligation := PUnit.unit
 
 def entry_ch12_unformalised : ClaimEntry where
   id := "ch12-qft-consciousness"
   source := "ch12_qft_consciousness"
   register := .unformalised
-  inventoryStatus := "no Lean counterpart — 0 citations"
-  leanName := ""
+  inventoryStatus := "BOUND 2026-12-01; the field-theory CLAIM remains unformalised"
+  leanName := "PrincipiaTractalis.Consciousness.Ch12QFTLagrangian.b_0_pos_iff"
   statement := True
-  note := "QFT and consciousness. ZERO Lean citations, though \
-    Consciousness/Ch12QFTLagrangian.lean exists in the corpus. Same \
-    pattern as ch11: content present, binding absent."
+  note := "QFT and consciousness. The chapter had ZERO Lean citations AND no \
+    verification-status block; both closed 2026-12-01, so this entry also \
+    retires one row of the 2026-12-01 missing-block list. Register STAYS \
+    .unformalised: neither the existence of the field nor the correctness \
+    of the Lagrangian has a Lean counterpart, and the module's own scope \
+    note calls its content STRUCTURAL. What is verified: the mass-scale \
+    brackets (mC_UV_bracket, mC_IR_bracket, m_C_ratio_thirty_two_OoM, \
+    log_mC_ratio_bracket) are inequalities about the chapter's own POSITED \
+    values rather than derivations of them; two closed forms for \
+    m_C/M_Planck; and asymptotic freedom as a criterion with BOTH sides -- \
+    b_0_pos_iff proves b_0 > 0 iff 11*N_c > 2*N_f, applied at (3,1) and \
+    (3,16), the iff being what makes those applications non-vacuous."
   obligation := PUnit.unit
 
 def entry_clinical_unformalised : ClaimEntry where

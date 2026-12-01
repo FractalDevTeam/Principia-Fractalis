@@ -752,4 +752,43 @@ rather than derived --- proved in
 (\texttt{nonnegativity\_must\_be\_hypothesised}) --- and its normaliser is not
 shown to be finite.
 
+\subsection*{Verification status --- Lean binding, added 2026-12-01}
+
+This chapter and its appendix carried \textbf{zero} Lean citations while two
+modules addressed them. The binding, with its limits stated first. Both modules
+are non-vacuous: neither contains a \texttt{Prop := True}.
+
+\begin{itemize}
+\item \textbf{The genuine content is the gravitomagnetic bound}, in\\
+{\ttfamily\small PF/GravitomagneticRescue.lean}\\
+which proves that the optical frame-dragging effect at $10^{15}$ is below
+$10^{-28}$, and places it at $10^{-14}$ of Earth's:\\
+{\ttfamily\small optical\_frame\_drag\_bracket}\\
+{\ttfamily\small ratio\_to\_earth\_dragging}\\
+It also proves the conservation criterion\\
+{\ttfamily\small conservation\_iff\_compensating\_divergence}\\
+and the $\text{ch}_2$ strain/rotation decomposition at its extremes.
+
+\item \textbf{Two citations a reader should NOT take as physics.} In\\
+{\ttfamily\small PF/Consciousness/WeinsteinGUResonantRescue.lean}\\
+the declarations\\
+{\ttfamily\small brst\_H2\_eq\_78}\\
+{\ttfamily\small brst\_H2\_matches\_E6\_dim\_aux}\\
+are literally $78 = 78$ by \texttt{rfl}, and the Standard-Model decomposition
+$78 = 48 + 26 + 4$ holds by \texttt{decide}. They record a numerical
+coincidence, not a cohomology computation.
+
+\item \textbf{And one that is WITHDRAWN.} That same module contains\\
+{\ttfamily\small muon\_g2\_prediction\_holds}\\
+The muon $g-2$ prediction was \textbf{withdrawn as a zero-degree-of-freedom
+fitting artefact} and is recorded as withdrawn in the cosmology ledger entry.
+It is named here only to say so: \emph{it must not be used as support
+anywhere.}
+\end{itemize}
+
+\noindent
+\textbf{Not established:} that Geometric Unity is rescued. The resonant
+correction structure is inhabited and its amplitude bracketed strictly between
+$0$ and $1$, and the frame-dragging effect is bounded --- the rescue claim
+itself has no Lean counterpart.
 
