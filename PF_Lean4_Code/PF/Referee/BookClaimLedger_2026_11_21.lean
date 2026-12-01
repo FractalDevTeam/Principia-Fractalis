@@ -1519,7 +1519,7 @@ def entry_ch12_unformalised : ClaimEntry where
   source := "ch12_qft_consciousness"
   register := .unformalised
   inventoryStatus := "BOUND 2026-12-01; the field-theory CLAIM remains unformalised"
-  leanName := "PrincipiaTractalis.Consciousness.Ch12QFTLagrangian.b_0_pos_iff"
+  leanName := "PrincipiaTractalis.Consciousness.Ch12QFT.b_0_pos_iff"
   statement := True
   note := "QFT and consciousness. The chapter had ZERO Lean citations AND no \
     verification-status block; both closed 2026-12-01, so this entry also \
@@ -1532,7 +1532,10 @@ def entry_ch12_unformalised : ClaimEntry where
     values rather than derivations of them; two closed forms for \
     m_C/M_Planck; and asymptotic freedom as a criterion with BOTH sides -- \
     b_0_pos_iff proves b_0 > 0 iff 11*N_c > 2*N_f, applied at (3,1) and \
-    (3,16), the iff being what makes those applications non-vacuous."
+    (3,16), the iff being what makes those applications non-vacuous. NB the \
+    module FILE is Ch12QFTLagrangian.lean but its NAMESPACE is \
+    Consciousness.Ch12QFT -- do not derive the one from the other; a \
+    leanName is a STRING and a wrong one elaborates clean."
   obligation := PUnit.unit
 
 def entry_clinical_unformalised : ClaimEntry where
