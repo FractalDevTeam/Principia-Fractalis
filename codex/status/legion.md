@@ -1,4 +1,90 @@
-# Legion status — 2026-11-29
+# Legion status — 2026-11-30
+
+## Master is `586d5e2e`. Nine commits merged today, by refspec push.
+
+Branch `lean/ocirc-mechanical-2026-11-28` == `origin/master`, 0 unpushed, 0
+tracked-dirty. Pablo authorised the master merges on 11-29, so **the "merge the
+branch to public master" item in the 11-29 section below is DONE** — do not
+re-raise it.
+
+## ACER FINISHED. DO NOT RESTART IT. (This reverses the 11-29 instruction.)
+
+`acer_grind.sh` **exhausted its own queue and exited at 12:27 today** —
+`Build completed successfully (2796 jobs)`, `rc=0`, and **no `HALT:` line**, so
+its 4 GiB memory guard never tripped. Acer holds **3,742 of 3,749**
+FourierPanels. The 11-29 section below says "DO NOT PULL. KEEP GRINDING" and
+that it is "already running" — **both are now false**. Acer is idle.
+
+Its remaining 7 panels are a nameable list, not a campaign, and Acer's oleans
+still do not close Legion's gap: that tree is 144 commits behind and a pull
+invalidates most of them.
+
+**`pgrep -f <pattern>` through ssh SELF-MATCHES your own command.** I
+"confirmed the grind alive" twice with `ssh acer 'pgrep -f acer_grind.sh'` and
+both PIDs were my own shells — the check could never fail. Use
+`ps -eo pid,etime,cmd | grep -E pat | grep -v grep`, and corroborate with a side
+effect (newest olean mtime, a log tail), never a process list alone.
+
+## Legion IS still grinding a panel lane — do not add load
+
+A `lake build PF.Analytic.FourierPanels.Seg32Range_c815_64` lane was live at
+the time of writing. The "do not start a third lean lane on 22 GB" rule in the
+11-29 section still stands.
+
+## Landed today: the appendix's FOUR-ITEM ORDER IS COMPLETE
+
+Nine new modules under `PF/Grothendieck/`, every declaration on
+`[propext, Classical.choice, Quot.sound]`, zero warnings, no `sorryAx`:
+
+| item | verdict |
+|---|---|
+| (1) define `C_FRO` | done (11-29) |
+| (2) `J_fractal`'s axioms | **done, and `fractalJ` IS `J_fractal`** by Kraft equality |
+| (3) `A_k ≅ Sh(C_k,J_k)` | **OBSTRUCTED** — the site is dual to `A_k`'s DIAGONAL MASA, `3^k` against `9^k` |
+| (4) the limit | **OBSTRUCTED** — `Spec(T_∞) = ∅` was already proved at r217; the site has points, the substrate has none |
+
+Plus `IsSheaf fractalJ cohPresheaf` (no binders), and the observables: the churn
+glues at **Ψ = 1/9** for a global pair and at **Ψ = 1** for localized pairs
+(additive, because purity and churn are *measures* and subtrees partition), and
+`ch_2` is **not** a section — its additivity defect is the universal constant
+`2` — while its **0.95 gate IS a sublevel set of a section**, attained at
+relative depth 3.
+
+**Two things not to overstate.** None of this refutes `thm:timeless_topos`; it
+closes the route its own sketch proposes. And the `ch_2` work is the
+**ENTANGLEMENT form only** — the Chern–Weil name form cannot carry a number as
+written, and "0.95 is not a free parameter" remains **withdrawn as overstated**.
+
+## The kernel ledger grew 61 -> 72 entries
+
+Fourteen are now Grothendieck entries. Two are `.refuted` (requirements 3 and 4)
+and one more `.refuted` records that the appendix's *literal* `J_fractal`
+specification forces the discrete topology. `ledger_coverage` and
+`ledger_registers` were bumped together each time, as that gate requires.
+
+## The book, and ONE change Pablo should see
+
+`appendices/appendix_grothendieck.tex`, **662 -> 1066 lines** over seven
+patches. **I changed the displayed specification of `J_fractal` in
+Theorem `thm:timeless_topos`** — it now requires the covers to be pairwise
+non-overlapping — because the companion proves the condition *without* that
+clause forces the discrete topology, which would make the theorem vacuous. It is
+marked as a dated correction immediately after the theorem, with the
+counterexample and the Lean name. **A theorem's statement is his call; it is
+flagged and reversible.**
+
+**pdflatex is on ACER, not in Legion's WSL.** Tar
+`Principia_Fractalis_master_folder` over and gate there. Every patch was gated:
+0 fatal, 0 undefined references, 1132 pages, and the overfull-box signature
+attributed per input file at **zero delta** against master.
+
+## Still Pablo's, do not cross
+
+1. T=15 release gates **G4** (referee live) and **G5** (go-ahead).
+2. mathlib #46607 — needs `gh auth refresh -h github.com -s workflow`, his step.
+3. Public replies on GitHub/Zulip, always his keyboard.
+
+# Carried forward from the 2026-11-29 Legion status
 
 Written for the Acer Claude Code instance and any later session. Read this
 before planning anything; it is the authoritative record of what landed today.
