@@ -810,10 +810,30 @@ cite it as an available theorem. (iv) This corpus's own RH predicate is
 $0 < \Re s < 1$, while \textsc{Mathlib}'s quantifies over the whole plane and
 excludes the trivial zeros by naming them. \textsc{Mathlib}'s is strictly
 stronger; the two are classically equivalent only through the
-no-zeros-outside-the-strip theorem, which is not definitional. The implication
-from \textsc{Mathlib}'s statement to this corpus's elaborates in a few lines
-(a strip zero is neither a trivial zero nor $s = 1$); the converse is not
-available here and is not claimed.
+no-zeros-outside-the-strip theorem, which is not definitional.
+
+\emph{Landed 2026-11-30.} The implication from \textsc{Mathlib}'s statement to
+this corpus's is no longer a remark that it ``elaborates in a few lines'' --- it
+is a named theorem, \texttt{mathlib\_\allowbreak rh\_\allowbreak implies\_\allowbreak pf\_\allowbreak rh}
+in \texttt{ExternalRH\allowbreak Bridge\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 30},
+on the three-axiom bar. A zero strictly inside the strip discharges both of
+\textsc{Mathlib}'s side conditions from the strip bounds alone: a trivial zero
+$-2(n{+}1)$ has real part $\leq -2 < 0$, and $s = 1$ has real part $1$, which is
+not $< 1$. Both statements are additionally pinned by \texttt{rfl}
+(\texttt{pf\_\allowbreak rh\_\allowbreak unfolds},
+\texttt{mathlib\_\allowbreak rh\_\allowbreak unfolds}) so the comparison above
+is machine-checked and not merely asserted. It follows for
+\texttt{Clay\_\allowbreak RiemannHypothesis\_\allowbreak Standard} as well,
+since \texttt{StandardClayStatements} defines that to \emph{be} this corpus's
+predicate.
+
+The converse remains unavailable, and is now \emph{named}:
+\texttt{NoZeros\allowbreak Outside\allowbreak Strip} is the single classical
+input it needs, and the converse is proved from it and from nothing else. That
+proposition is not proved anywhere in this corpus. Note also that the bridge changes no
+status here, because caveat~(iii) still applies --- \textsc{Mathlib}'s
+predicate has no proof term available at this pin, so what the bridge delivers
+is a \emph{reduction} and not a discharge.
 
 \emph{What it changes, and what it does not.} Every theorem in this corpus
 that takes RH as a hypothesis becomes conditional on an externally
@@ -858,6 +878,22 @@ genuine published theorem. The second,
 \texttt{Mayer1991\_Cohen2025\_substrate\_HP\_program\_citation}, unfolds to
 \texttt{HilbertPolyaProgramConjecture\_Positive}, whose own definition site
 labels it \emph{``PUBLISHED CONJECTURE; not a theorem''}.
+
+\emph{And there is now a second, sharper reason the reduction is
+non-informative, added 2026-11-30.} That conjecture has the shape
+$A \to \mathrm{RH}$. Taking \textsc{Mathlib}'s RH as given, the bridge supplies
+this corpus's RH, and an implication whose \emph{consequent} is available holds
+for every antecedent whatsoever --- so the conjecture becomes simply true and
+says nothing at all about the operator. This is proved rather than observed:
+\texttt{provable\_\allowbreak consequent\_\allowbreak is\_\allowbreak inert} is
+axiom-free, the exact dual of the
+\texttt{provable\_\allowbreak antecedent\_\allowbreak is\_\allowbreak inert}
+used elsewhere in this corpus for the O-DET edge, and
+\texttt{every\_\allowbreak rh\_\allowbreak conditional\_\allowbreak is\_\allowbreak inert}
+generalises it to \emph{every} theorem of this corpus whose conclusion is the
+critical-strip statement. The honest reading is that the external settlement
+subsumes this chapter's Hilbert--P\'olya route: the mathematics stands, and it
+is no longer a contribution to an open problem.
 
 \emph{And the two do not combine into new information.}
 \texttt{hp\_positive\_iff\_countable\_nonempty} shows

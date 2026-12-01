@@ -137,6 +137,7 @@ import PF.Grothendieck.FractalLimitObstruction_2026_11_30
 import PF.Grothendieck.FractalChurnGluing_2026_11_30
 import PF.Grothendieck.FractalPairChurn_2026_11_30
 import PF.Grothendieck.FractalCh2Gate_2026_11_30
+import PF.Analytic.ExternalRHBridge_2026_11_30
 
 namespace PF.Referee.BookClaimLedger
 
@@ -1902,6 +1903,61 @@ def entry_grothendieck_ch2_gate : ClaimEntry where
     and are not evidence about this gate."
   obligation := PLift.up (fun n p w _ => PrincipiaTractalis.FractalSite.TWord.gate_iff_purity_section n p w)
 
+/-- The external-RH bridge: mathlib's `RiemannHypothesis` implies PF's.
+Kernel-linked. NOT an anchor and NOT a proof of PF's RH at this pin. -/
+def entry_rh_external_bridge : ClaimEntry where
+  id := "ch20-external-rh-bridge"
+  source := "ch20_riemann_hypothesis"
+  register := .proved
+  inventoryStatus := "KERNEL-VERIFIED (implication)"
+  leanName := "PrincipiaTractalis.ExternalRHBridge.mathlib_rh_implies_pf_rh"
+  statement :=
+    _root_.RiemannHypothesis → PrincipiaTractalis.RiemannHypothesis
+  note := "Alpoege 2026-11-20, endorsed by the Lean FRO and the Mathlib \
+    Initiative 2026-11-21, proves MATHLIB's RiemannHypothesis. This corpus \
+    has its own RiemannHypothesis and IT IS NOT THE SAME PROP -- which is the \
+    whole reason this entry exists. \
+    mathlib: forall s, zeta s = 0 -> not(exists n, s = -2(n+1)) -> s != 1 -> \
+    re s = 1/2, quantified over the WHOLE PLANE with the trivial zeros \
+    excluded BY NAME. PF: forall s, 0 < re s -> re s < 1 -> zeta s = 0 -> \
+    re s = 1/2, restricted to the OPEN STRIP. Mathlib's is STRICTLY \
+    STRONGER; the two are classically equivalent only via \
+    no-zeros-outside-the-closed-strip, a theorem and not a definitional \
+    unfolding. So the external result does NOT discharge PF's RH by rfl. \
+    pf_rh_unfolds and mathlib_rh_unfolds pin both statements by rfl so the \
+    comparison is machine-checked rather than asserted. \
+    THE BRIDGE: a zero strictly inside the strip discharges both of mathlib's \
+    side conditions from the strip bounds alone -- a trivial zero -2(n+1) has \
+    real part <= -2 < 0, and s = 1 has real part 1, not < 1. Hence also \
+    Clay_RiemannHypothesis_Standard, which StandardClayStatements defines to \
+    BE PF's RiemannHypothesis. \
+    THE CONVERSE IS NOT AVAILABLE, and is named rather than hand-waved: \
+    NoZerosOutsideStrip is the one classical input it needs, and \
+    pf_rh_implies_mathlib_rh_of_noZerosOutsideStrip proves the converse FROM \
+    it. That Prop is not proved anywhere in this corpus. \
+    THE HONEST COST, as a theorem not a caveat: provable_consequent_is_inert \
+    (AXIOM-FREE, the dual of ODetImpossibility's \
+    provable_antecedent_is_inert) gives (A -> Q) iff True whenever Q holds. \
+    So hp_program_inert_given_mathlib_rh: given mathlib's RH the published \
+    Hilbert-Polya program conjecture is simply TRUE and says nothing about \
+    the operator; and every_rh_conditional_is_inert generalises it to EVERY \
+    PF implication concluding in PF's RH. The RH-axis work -- the box march, \
+    rh_below_15_conditional, the HP operator route -- remains valid \
+    mathematics but is no longer a contribution to an open problem. \
+    WHAT THIS IS NOT. It is NOT a proof of PF's RH at this pin: Alpoege's \
+    library needs current mathlib and this corpus pins eed770a4, so \
+    _root_.RiemannHypothesis has NO PROOF TERM available here. This is a \
+    REDUCTION. And THE ANCHOR SET IS UNCHANGED AND REMAINS ONE, Poincare -- \
+    the external settlement is not Clay-certified (publication, two years, \
+    general acceptance), which is why entry_rh_external's register is \
+    .external and never .proved. Nothing here is an anchor and nothing here \
+    is this corpus's result. \
+    ALSO REPAIRED BY THIS: SpectralBijection.lean's RH docstring asserted \
+    that mathlib 'does not currently expose it as a named predicate'. False, \
+    and false AT THIS PIN -- mathlib has it at RiemannZeta.lean:156. The \
+    docstring now records the two-Props relation and points at the bridge."
+  obligation := PLift.up PrincipiaTractalis.ExternalRHBridge.mathlib_rh_implies_pf_rh
+
 /-- The ledger. -/
 def ledger : List ClaimEntry :=
   [ -- substrate layer
@@ -1949,7 +2005,8 @@ def ledger : List ClaimEntry :=
     entry_grothendieck_limit_obstructed,
     entry_grothendieck_churn_glues,
     entry_grothendieck_pair_churn,
-    entry_grothendieck_ch2_gate ]
+    entry_grothendieck_ch2_gate,
+    entry_rh_external_bridge ]
 
 /-! ## §4 — The gates
 
@@ -1959,9 +2016,9 @@ asserted. They are deliberately cheap, so they can run in CI. -/
 /-- Coverage gate: the ledger has the expected number of entries. Bump
     this deliberately when an entry is added, so a silent deletion fails
     the build. -/
-theorem ledger_coverage : ledger.length = 72 := rfl
+theorem ledger_coverage : ledger.length = 73 := rfl
 
-/-- **The honesty gate.** Ten of these twenty-six entries are *not* in the
+/-- **The honesty gate.** Ten of these twenty-seven entries are *not* in the
     `proved` register, and the type system has already forced each to
     discharge its own obligation — in particular the three `analogue`
     entries each exhibit, in the kernel, what the encoded claim is
@@ -1996,9 +2053,10 @@ theorem ledger_registers :
     entry_grothendieck_limit_obstructed.register = .refuted ∧
     entry_grothendieck_churn_glues.register = .proved ∧
     entry_grothendieck_pair_churn.register = .proved ∧
-    entry_grothendieck_ch2_gate.register = .proved :=
+    entry_grothendieck_ch2_gate.register = .proved ∧
+    entry_rh_external_bridge.register = .proved :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
-   rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+   rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- **★ The carriers, by `rfl`.**
 
@@ -2052,5 +2110,6 @@ theorem analogue_entries_disclosed :
 #print axioms entry_grothendieck_churn_glues
 #print axioms entry_grothendieck_pair_churn
 #print axioms entry_grothendieck_ch2_gate
+#print axioms entry_rh_external_bridge
 
 end PF.Referee.BookClaimLedger

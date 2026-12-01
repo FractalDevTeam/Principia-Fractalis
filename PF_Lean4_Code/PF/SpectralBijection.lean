@@ -507,8 +507,26 @@ theorem T3_sym_RH_precondition
     exactly the nontrivial zeros (the trivial zeros at negative even
     integers and the pole at $s = 1$ are excluded by the strict bounds).
 
-    This is the canonical Lean formulation of RH; mathlib does not
-    currently expose it as a named predicate. -/
+    This is PF's critical-strip formulation. **Mathlib DOES expose a
+    named predicate** -- `RiemannHypothesis` at
+    `Mathlib/NumberTheory/LSeries/RiemannZeta.lean:156` -- and it is a
+    *different and strictly stronger* Prop: it quantifies over the whole
+    plane and excludes the trivial zeros by naming them, where this one
+    restricts to the open strip. The two are classically equivalent only
+    through "no zeros outside the closed strip", which is a theorem and not
+    a definitional unfolding, so Mathlib's statement does **not** discharge
+    this one by `rfl`.
+
+    The implication Mathlib `⟹` this one is proved in
+    `PF/Analytic/ExternalRHBridge_2026_11_30.lean`
+    (`mathlib_rh_implies_pf_rh`); the converse is isolated there as
+    `NoZerosOutsideStrip` and is **not** proved in this corpus.
+
+    *Corrected 2026-11-30.* The previous text asserted that mathlib "does
+    not currently expose it as a named predicate". That was false, and false
+    at this pin -- the same defect class the manuscript already records,
+    except that this one fails at the pin too rather than only against
+    master. -/
 def RiemannHypothesis : Prop :=
   ∀ s : ℂ, 0 < s.re → s.re < 1 → riemannZeta s = 0 → s.re = 1/2
 
