@@ -136,6 +136,7 @@ import PF.Grothendieck.FractalLevelAlgebra_2026_11_30
 import PF.Grothendieck.FractalLimitObstruction_2026_11_30
 import PF.Grothendieck.FractalChurnGluing_2026_11_30
 import PF.Grothendieck.FractalPairChurn_2026_11_30
+import PF.Grothendieck.FractalCh2Gate_2026_11_30
 
 namespace PF.Referee.BookClaimLedger
 
@@ -1846,6 +1847,61 @@ def entry_grothendieck_pair_churn : ClaimEntry where
     uniquely, and that is cited rather than redone. Still nothing about ch_2."
   obligation := PLift.up (fun n a b w hw => PrincipiaTractalis.FractalSite.TWord.churnBelow_additive n a b w hw)
 
+/-- ch_2 on the site, ENTANGLEMENT form: the purity glues, ch_2 does not (defect
+= the universal constant 2), but the 0.95 gate is a sublevel set of a section.
+Kernel-linked. -/
+def entry_grothendieck_ch2_gate : ClaimEntry where
+  id := "appendix-grothendieck-ch2-gate-on-the-site"
+  source := "appendix_grothendieck"
+  register := .proved
+  inventoryStatus := "KERNEL-VERIFIED"
+  leanName := "PrincipiaTractalis.FractalSite.TWord.ch2_gate_on_the_site"
+  statement :=
+    ∀ (n : ℕ) (p : List (Fin 3) → ℝ) (w : PrincipiaTractalis.FractalSite.TWord),
+      w.len < n →
+        ((19 / 20 : ℝ) ≤ PrincipiaTractalis.FractalSite.TWord.ch2Below n p w
+          ↔ PrincipiaTractalis.FractalSite.TWord.purityBelow n p w ≤ 1 / 20)
+  note := "Every other entry in this family ended 'nothing here concerns \
+    ch_2'. This is that line's removal condition. \
+    WHICH ch_2 -- THIS MATTERS MORE THAN THE THEOREM. The 2026-10-05 \
+    settlement names FIVE forms and the finer \
+    CH2_SEMANTIC_DISAMBIGUATION_LEDGER_2026-09-14 names SEVEN classes, and \
+    the settlement SPLITS them: the NAME ch_2 goes to the normalised \
+    Chern-Weil density, which CANNOT CARRY A NUMBER as written (Tr(F wedge F) \
+    not sign-definite, normaliser a family indexed by rank, Ch_2 >= 0 open) -- \
+    never attach 0.95 to it; the THRESHOLD 0.95 goes to the ENTANGLEMENT form \
+    1 - Tr(rho^2). THIS ENTRY IS THE ENTANGLEMENT FORM AND NOTHING ELSE, and \
+    it uses Ch2ThresholdSelection's own ch2OfPurity and threshold_iff_purity \
+    rather than reproving them. \
+    POSITIVE HALF: for the diagonal states the site carries -- and it carries \
+    exactly those, being the Gelfand dual of the diagonal MASA by \
+    leafFun_embeds_as_diagonal -- the purity is a sum of squares over leaves, \
+    and purityBelow_additive shows it is ADDITIVE across subdivision by the \
+    same partition argument as the pair-churn. Purity is a measure, measures \
+    add, so the purity IS a section of the coherent-weight sheaf. \
+    THE OBSTRUCTION, AND ITS SIZE IS A UNIVERSAL CONSTANT: ch_2 = 1 - p is an \
+    AFFINE function of that section, and ch2Below_defect proves the additivity \
+    defect is exactly 2, for EVERY state and EVERY word. It carries no \
+    information about the state at all -- three copies of the 1 triple a \
+    constant that additivity requires to vanish. So ch_2 is never a section \
+    (ch2Below_not_coherent). Same fact as coherent_const_eq_zero seen through \
+    the affine offset. THE NORMALISATION THAT PUTS ch_2 IN [0,1], AND SO LETS \
+    IT CARRY A THRESHOLD AT ALL, IS EXACTLY WHAT TAKES IT OFF THE SHEAF. \
+    BUT THE GATE IS A CONDITION ON THE SHEAF: threshold_iff_purity turns \
+    0.95 <= ch_2 into purity <= 1/20, and the purity is a section. So the gate \
+    is a SUBLEVEL SET of a coherent weight (gate_iff_purity_section). Not \
+    vacuous: the uniform state on 3^n leaves has purity exactly 3^(-n) \
+    (purityBelow_uniform), so the gate is attained at relative depth 3, on 27 \
+    leaves (ch2_gate_attained_at_depth_three). That is the single-factor \
+    statement; the bipartite one forcing tower level >= 6 is \
+    bipartite_needs_both_factors, already in the corpus and cited. \
+    STANDING CAUTIONS REPRODUCED so they are not lost: '0.95 is not a free \
+    parameter' was WITHDRAWN as overstated -- every threshold in (8/9, 26/27] \
+    has the same first-crossing level; and the clinical chapters compute NONE \
+    of the five forms, so their >= 0.95 findings are a different observable \
+    and are not evidence about this gate."
+  obligation := PLift.up (fun n p w _ => PrincipiaTractalis.FractalSite.TWord.gate_iff_purity_section n p w)
+
 /-- The ledger. -/
 def ledger : List ClaimEntry :=
   [ -- substrate layer
@@ -1892,7 +1948,8 @@ def ledger : List ClaimEntry :=
     entry_grothendieck_level_algebra_obstructed,
     entry_grothendieck_limit_obstructed,
     entry_grothendieck_churn_glues,
-    entry_grothendieck_pair_churn ]
+    entry_grothendieck_pair_churn,
+    entry_grothendieck_ch2_gate ]
 
 /-! ## §4 — The gates
 
@@ -1902,9 +1959,9 @@ asserted. They are deliberately cheap, so they can run in CI. -/
 /-- Coverage gate: the ledger has the expected number of entries. Bump
     this deliberately when an entry is added, so a silent deletion fails
     the build. -/
-theorem ledger_coverage : ledger.length = 71 := rfl
+theorem ledger_coverage : ledger.length = 72 := rfl
 
-/-- **The honesty gate.** Ten of these twenty-five entries are *not* in the
+/-- **The honesty gate.** Ten of these twenty-six entries are *not* in the
     `proved` register, and the type system has already forced each to
     discharge its own obligation — in particular the three `analogue`
     entries each exhibit, in the kernel, what the encoded claim is
@@ -1938,9 +1995,10 @@ theorem ledger_registers :
     entry_grothendieck_level_algebra_obstructed.register = .refuted ∧
     entry_grothendieck_limit_obstructed.register = .refuted ∧
     entry_grothendieck_churn_glues.register = .proved ∧
-    entry_grothendieck_pair_churn.register = .proved :=
+    entry_grothendieck_pair_churn.register = .proved ∧
+    entry_grothendieck_ch2_gate.register = .proved :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
-   rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+   rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- **★ The carriers, by `rfl`.**
 
@@ -1993,5 +2051,6 @@ theorem analogue_entries_disclosed :
 #print axioms entry_grothendieck_limit_obstructed
 #print axioms entry_grothendieck_churn_glues
 #print axioms entry_grothendieck_pair_churn
+#print axioms entry_grothendieck_ch2_gate
 
 end PF.Referee.BookClaimLedger

@@ -959,10 +959,71 @@ What remains outside all of this: $C(w)$ is additive above depth $n$ and not
 below it, a depth-$n$ pair being level-$n$ data, so it is a section on the
 level-$n$ site rather than on all of $\mathcal{C}_{\text{FRO}}$ --- extending it
 downward to a global section is what the depth-$n$ sheaf theorem already does,
-uniquely. Nothing here concerns $\text{ch}_2$. And none of it touches the
-obstructions at requirements three and four, which compare the site with $A_k$
-and with the substrate --- a different question from which observables glue on
-the site.
+uniquely. And none of it touches the obstructions at requirements three and
+four, which compare the site with $A_k$ and with the substrate --- a different
+question from which observables glue on the site.
+
+\medskip
+
+\emph{And $\text{ch}_2$.} Every result above closed with the remark that none of
+it concerned $\text{ch}_2$. That remark is now removable, for one of the five
+forms, and which form it is matters more than the theorem.
+
+The 2026-10-05 settlement \emph{splits} the name from the threshold. The name
+$\text{ch}_2$ belongs to the normalised Chern--Weil density, and that form
+\textbf{cannot carry a number as written}: $\mathrm{Tr}(F \wedge F)$ is not
+sign-definite, the normaliser is a family indexed by the rank, and
+$\text{Ch}_2 \geq 0$ is open. The threshold $0.95$ belongs instead to the
+\textbf{entanglement form} $1 - \mathrm{Tr}(\rho_A^2)$, the only one of the five
+that is rigorous, lands in $[0,1]$ and attains $0.95$. \textbf{What follows is
+about the entanglement form and nothing else}, and it uses
+\texttt{Ch2Threshold\allowbreak Selection}'s own
+\texttt{ch2\allowbreak OfPurity} and
+\texttt{threshold\_\allowbreak iff\_\allowbreak purity} rather than reproving
+them.
+
+The positive half is that the \emph{purity} glues. For the diagonal states the
+site carries --- and it carries exactly those, being the Gelfand dual of the
+diagonal MASA --- the purity of a state is a sum of squares over leaves, so
+writing $P(w)$ for the contribution of $w$'s subtree,
+\texttt{purityBelow\_\allowbreak additive} gives
+$P(w) = \sum_{i<3} P(U_i)$ by the same partition argument as the pair-churn. The
+purity is a measure and measures add, so \emph{the purity is a section of the
+coherent-weight sheaf}.
+
+The obstruction is that $\text{ch}_2 = 1 - P$ is an \emph{affine} function of
+that section, and the constant is fatal.
+\texttt{ch2Below\_\allowbreak defect} proves
+\begin{equation}
+\Bigl(\sum_{i<3} \text{ch}_2(U_i)\Bigr) - \text{ch}_2(U) = 2
+\end{equation}
+for \emph{every} state and every $U$ above depth $n$. The defect is a universal
+constant: it carries no information about the state, because summing three
+copies of the $1$ in $1-P$ triples a constant that additivity requires to
+vanish. So $\text{ch}_2$ is never a section of the sheaf
+(\texttt{ch2Below\_\allowbreak not\_\allowbreak coherent}) --- the same fact as
+``a nonzero constant is never coherent'', seen through the affine offset.
+\textbf{The normalisation that puts $\text{ch}_2$ in $[0,1]$, and so lets it
+carry a threshold at all, is exactly what takes it off the sheaf.} That is why
+this site relates to weights rather than to $\text{ch}_2$, stated now as an
+identity rather than as an absence.
+
+But the \emph{gate} needs no such thing, because the threshold is a statement
+about the purity. Since $0.95 \leq \text{ch}_2$ iff $P \leq 1/20$, and $P$ is a
+section, \textbf{the gate is a sublevel set of a coherent weight on the fractal
+site} (\texttt{gate\_\allowbreak iff\_\allowbreak purity\_\allowbreak section}).
+It is attained there, with an explicit depth: the uniform state on the $3^n$
+leaves has purity exactly $3^{-n}$, so the gate is crossed at relative depth
+$3$, on $27$ leaves. That is the single-factor statement; the bipartite one,
+which forces tower level $\geq 6$, is already in the companion and is cited, not
+redone.
+
+Two standing cautions, repeated here so that nothing above is read as more than
+it is. ``$0.95$ is not a free parameter'' was \textbf{withdrawn as overstated}
+--- every threshold in $(8/9, 26/27]$ has the same first-crossing level. And the
+clinical chapters compute \emph{none} of the five forms, so their
+$\geq 0.95$ findings concern a different observable and are not evidence about
+this gate.
 
 \subsection{Open Questions}
 
