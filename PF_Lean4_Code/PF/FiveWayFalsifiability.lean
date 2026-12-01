@@ -9,9 +9,13 @@
 A single kernel-clean citable theorem bundling the full two-anchor
 α-cascade of the TOE framework. Given:
 
-  * **Two external anchors** — Perelman `α_Poincaré = 1` (2003) and
-    settled `α_NS = 3π/2` (Sept 2026 Lean-verified
-    NS/Euler blow-up work).
+  * **One settled external anchor** — Perelman `α_Poincaré = 1`
+    (2003, Clay-awarded 2010) — **plus the framework's own asserted**
+    `α_NS = 3π/2`, supplied as the hypothesis `hNS`. The 2026 NS/Euler
+    blow-up chain (Córdoba–Martínez-Zoroa; Buckmaster–Alpöge; OpenAI) is
+    cited as substantial external mathematics, establishes blow-up in the
+    regimes it treats, and does **not** produce this value; Clay lists
+    Navier–Stokes open. See `PF/TwoAnchorCascadeCapstone.lean`.
   * **Seven framework structural identities** — I6, I7, I8, I9, QG-bridge,
     Wave 22 (α_P² = α_YM), and the Hodge–NP link.
   * **Physical positivity** on `α_P`, `α_Hodge`, `α_QG`.
@@ -37,9 +41,15 @@ into a scientifically testable object with 5 remaining checks:
   4. `α_BSD = 3π/4` — from Birch-Swinnerton-Dyer resolution.
   5. `α_P = √2` (with `α_NP = φ + 1/4`) — from P vs NP resolution.
 
-Two anchors are validated externally: `α_Poincaré = 1` (Perelman) and
-`α_NS = 3π/2` (settled, Clay prize review pending
-the OpenAI claim; framework's `α_NS = 3π/2` prediction is compatible).
+**One** input is validated externally: `α_Poincaré = 1` (Perelman,
+Clay-awarded 2010). `α_NS = 3π/2` is the framework's own assertion —
+compatible with, but not produced by, the 2026 external NS/Euler chain —
+and it enters below only as the hypothesis `hNS`. Of the seven forced
+values **only `α_BSD` depends on it**: `perelman_only_cascade` and
+`bsd_free_without_ns_leg` in `PF/TwoAnchorCascadeCapstone.lean` state and
+certify that split. So four of the five open-Millennium checks above
+(α_RH, α_YM, α_Hodge, α_P/α_NP) descend from the one Clay-awarded anchor
+plus named identities.
 
 ## Kernel status
 
@@ -67,14 +77,16 @@ lemma alpha_QG_from_two_anchors
 
 /-- **Five-way falsifiability capstone.**
 
-Given the two external anchors and the framework's structural
-identities, all seven remaining α-values in the substrate are
-uniquely determined. -/
+Given the one settled external anchor, the framework's asserted `α_NS`
+supplied as a hypothesis, and the framework's structural identities, all
+seven remaining α-values in the substrate are uniquely determined.
+
+Only `α_BSD` consumes `hNS`; see `perelman_only_cascade`. -/
 theorem five_way_falsifiability
     (aPoin aRH aNS aYM aBSD aQG aH aP aNP : ℝ)
-    -- Two external anchors
-    (hPoin : aPoin = 1)                             -- Perelman 2003
-    (hNS : aNS = 3 * Real.pi / 2)                   -- OpenAI Sept 2026
+    -- The one settled anchor, and the framework's own asserted value
+    (hPoin : aPoin = 1)                             -- Perelman 2003, Clay-awarded
+    (hNS : aNS = 3 * Real.pi / 2)                   -- ASSERTED by the framework
     -- Structural identities
     (I6 : aNS = 2 * aBSD)
     (I7 : aYM = aPoin + 1)
@@ -105,14 +117,14 @@ theorem five_way_falsifiability
 
 If any of the seven forced α-values fails to match a future
 externally-established value for that Millennium problem, then at
-least one of the structural identities or one of the two anchors is
-refuted.
+least one of the structural identities, the Poincaré anchor, or the
+framework's asserted `α_NS` is refuted.
 
 This is the direct logical contrapositive of `five_way_falsifiability`
 and requires no additional proof. -/
 theorem framework_falsifiable_at_five_points
     (aPoin aRH aNS aYM aBSD aQG aH aP aNP : ℝ)
-    -- Anchors
+    -- The one settled anchor, and the framework's own asserted value
     (hPoin : aPoin = 1)
     (hNS : aNS = 3 * Real.pi / 2)
     -- Identities

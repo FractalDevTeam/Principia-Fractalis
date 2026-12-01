@@ -34,7 +34,8 @@ assumed, not forced".
 ## What this file does instead
 
 It quantifies over **nine unknown reals** and supplies the invariants as
-**hypotheses**. The two settled anchors then pin the remaining five (seven
+**hypotheses**. The one settled anchor (Perelman, Clay-awarded) together with
+the framework's own asserted `α_NS` then pins the remaining five (seven
 values, five open Clay axes). Nothing is unfolded; every conclusion is obtained
 from the hypotheses.
 
@@ -44,8 +45,8 @@ forced by an equation with a side condition".
 
 ## The honest content
 
-**Claimed.** Given the two anchors and the invariant system, the remaining seven
-α-values are *uniquely determined*. The positivity/branch side conditions are
+**Claimed.** Given the Poincaré anchor, the asserted `α_NS`, and the invariant
+system, the remaining seven α-values are *uniquely determined*. The positivity/branch side conditions are
 load-bearing: without them the quadratics admit a second root, and §4 exhibits
 the wrong roots explicitly.
 
@@ -103,15 +104,15 @@ theorem golden_branch {x : ℝ} (hx : 1 < x) (h : x ^ 2 = x + 1) : x = φ := by
 
 /-- **★★★ `cascade_from_two_anchors` ★★★**
 
-Nine unknown reals. Two settled anchors. Seven invariants as hypotheses. The
-remaining seven α-values are forced.
+Nine unknown reals. One settled anchor, the framework's asserted `α_NS`, and
+seven invariants as hypotheses. The remaining seven α-values are forced.
 
 No α constant is unfolded anywhere in the proof — the conclusions come from the
 hypotheses alone, which is precisely what the previous formulation could not
 claim. -/
 theorem cascade_from_two_anchors
     (aPoin aYM aRH aNS aBSD aP aQG aHodge aNP : ℝ)
-    -- the two settled external anchors
+    -- the one settled external anchor, and the asserted α_NS
     (hPoin : aPoin = 1)
     (hNS   : aNS = 3 * Real.pi / 2)
     -- invariants, as premises
@@ -149,7 +150,8 @@ theorem cascade_from_two_anchors
 
 /-! ## §3 — The five open Clay axes, extracted
 
-Poincaré and NS are settled externally. These five are the open ones. -/
+Poincaré is settled externally (Clay-awarded 2010). `α_NS` is the framework's
+own asserted value, not an external result. These five are the open ones. -/
 
 /-- **α_YM forced.** -/
 theorem YM_forced {aPoin aYM : ℝ} (hPoin : aPoin = 1) (i7 : aYM = aPoin + 1) :

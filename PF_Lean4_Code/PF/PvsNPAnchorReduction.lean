@@ -4,8 +4,14 @@
 **Date**: 2026-09-25
 **Landing**: TOE — P vs NP subsystem under the two-anchor cascade.
 
-Given the two external anchors (Perelman + settled NS) and
-the framework's structural identities, the P and NP α-values are forced:
+Given the **one** settled external anchor (Perelman, Clay-awarded 2010) and
+the framework's structural identities, the P and NP α-values are forced.
+
+This subsystem never touches `α_NS`: no theorem below binds it, so the
+retired "second anchor" is not merely unnecessary here, it is absent from
+every statement. The names keep "two_anchors" because the manuscript
+cites them; see `PF/TwoAnchorCascadeCapstone.lean` for why the framing was
+retired and what replaced it. Forced values:
 
     α_P  = √2       (via α_P² = α_YM = α_Poincaré + 1 = 2, positivity)
     α_NP = φ + 1/4  (via α_NP - α_Hodge = 1/4, α_Hodge = φ from I8+pos)

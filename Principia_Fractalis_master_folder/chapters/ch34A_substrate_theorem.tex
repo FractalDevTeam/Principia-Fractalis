@@ -2165,6 +2165,31 @@ the framework's own asserted $\alpha_{\text{NS}}$, and (ii) the kernel-clean
 structural identities that connect them. Conditionality on an assertion is
 weaker than conditionality on an anchor, and the $\alpha_{\text{BSD}}$ row in
 particular depends on it.
+
+\noindent\textbf{How far that assertion reaches, measured (2026-11-30).}
+It reaches exactly one row, and that is now proved rather than inspected.
+Three of the four outputs of \texttt{two\allowbreak{}\_anchor\_cascade} ---
+$\alpha_{\text{YM}}$, $\alpha_{\text{RH}}$ and $\alpha_{\text{QG}}^2$ --- are
+forced by the Perelman anchor and the structural identities alone, and the
+theorem recording this does not bind the asserted value:
+\texttt{perelman\allowbreak{}\_only\_cascade} quantifies over
+$\alpha_{\text{Poincar\'e}}$, $\alpha_{\text{RH}}$, $\alpha_{\text{YM}}$ and
+$\alpha_{\text{QG}}$ only, so $\alpha_{\text{NS}}$ is absent from its
+\emph{type}, not merely unused in its proof. The asserted value enters through
+I6 alone, and as a transport rather than as structure:
+\texttt{bsd\allowbreak{}\_from\_ns\_leg} gives $\alpha_{\text{BSD}} =
+\alpha_{\text{NS}}/2$ with no anchor at all, so whatever $\alpha_{\text{NS}}$
+is, $\alpha_{\text{BSD}}$ is half of it. And that dependence is load-bearing
+exactly once: \texttt{bsd\allowbreak{}\_free\allowbreak{}\_without\_ns\_leg}
+keeps the anchor and \emph{all four} structural identities, I6 included, drops
+only $\alpha_{\text{NS}} = 3\pi/2$, and then exhibits an admissible assignment
+for \emph{every} real value of $\alpha_{\text{BSD}}$. So the cascade's entire
+exposure to the framework's own assertion is one degree of freedom at one
+node, certified by counter-model rather than estimated --- the same discipline
+as the anchor-necessity and invariant-independence counter-models above. Four
+of the five open-Millennium falsifiability points therefore rest on the
+Clay-awarded anchor plus named identities; the fifth, $\alpha_{\text{BSD}}$,
+rests on the assertion.
 The remaining downstream task per axis is not to determine the
 value---which the cascade already does---but to formalize the
 mathlib-carrier statement of the corresponding Clay problem and
@@ -2175,8 +2200,10 @@ framework is a \emph{prediction machine} for the numerical/algebraic
 form each $\alpha_X$ must take on any consistent Millennium
 formalization; equivalently, it is scientifically falsifiable at five
 distinct points---any future Clay resolution yielding a different
-$\alpha_X$ signature refutes at least one anchor or one identity, and
-the substrate cascade with it. What remains to be done on each of
+$\alpha_X$ signature refutes the Perelman anchor, the framework's
+\emph{asserted} $\alpha_{\text{NS}}$, or one identity, and the substrate
+cascade with it. For four of the five points the asserted value is not among
+the premises at all, by \texttt{perelman\allowbreak{}\_only\_cascade} above. What remains to be done on each of
 the five open axes is not to determine the $\alpha$-value but to
 carry that value across to a formalized mathlib statement of the
 literal Clay problem---a mathlib-carrier task, not a substrate
@@ -2190,7 +2217,12 @@ Kernel-clean, all with only
 \item \texttt{PF/TwoAnchorCascadeCapstone.lean} ---
 \texttt{two\_anchor\_cascade} and \texttt{two\_anchor\_zero\_dof}.
 Derives $\alpha_{\text{YM}}$, $\alpha_{\text{RH}}$, $\alpha_{\text{BSD}}$,
-$\alpha_{\text{QG}}$ from the two anchors + I6, I7, I9, QG-bridge.
+$\alpha_{\text{QG}}$ from the Perelman anchor and the framework's asserted
+$\alpha_{\text{NS}}$, with I6, I7, I9 and the QG-bridge. Extended 2026-11-30
+with \texttt{perelman\allowbreak{}\_only\_cascade},
+\texttt{bsd\allowbreak{}\_from\_ns\_leg},
+\texttt{two\allowbreak{}\_anchor\_cascade\allowbreak{}\_factors} and
+\texttt{bsd\allowbreak{}\_free\allowbreak{}\_without\_ns\_leg}.
 \item \texttt{PF/HodgeQuadraticFromTwoAnchors.lean} ---
 \texttt{hodge\_from\_two\_anchors}. Derives $\alpha_{\text{Hodge}} =
 \varphi$ from I8 + positivity.

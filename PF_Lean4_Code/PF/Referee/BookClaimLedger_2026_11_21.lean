@@ -1101,11 +1101,17 @@ def entry_two_anchor_zero_dof : ClaimEntry where
   inventoryStatus := "KERNEL-VERIFIED (outside the inventory's scope)"
   leanName := "PF.TwoAnchorCascade.two_anchor_zero_dof"
   statement := type_of% @PF.TwoAnchorCascade.two_anchor_zero_dof
-  note := "Given the two external anchors (a_Poincare = 1 from Perelman, \
-    a_NS = 3pi/2 from the 2026 NS chain) plus the structural identities, \
-    any alternative assignment satisfying the same identities coincides -- \
-    zero degrees of freedom. A uniqueness result about the cascade, not \
-    about physics."
+  note := "Given the ONE settled external anchor (a_Poincare = 1, Perelman, \
+    Clay-awarded 2010) and the framework's OWN ASSERTED a_NS = 3pi/2 \
+    supplied as a hypothesis, plus the structural identities, any \
+    alternative assignment satisfying the same identities coincides -- zero \
+    degrees of freedom GIVEN BOTH NUMERICAL INPUTS. A uniqueness result \
+    about the cascade, not about physics, and NOT the claim that the \
+    framework has no free parameters: entry_two_anchor_ns_leg_localized \
+    withdraws the asserted a_NS and finds a_BSD free. The 2026 NS chain is \
+    cited external mathematics that does not produce 3pi/2; the \
+    second-anchor framing is retired (INSTRUCTIONS_FOR_EVERY_AI 0.2, ch34A \
+    sec:two-anchor-cascade, ch22, ch34)."
   obligation := PLift.up @PF.TwoAnchorCascade.two_anchor_zero_dof
 
 /-- **★ A counter-model showing the Perelman anchor does real work.** -/
@@ -1146,13 +1152,38 @@ def entry_five_way_falsifiability : ClaimEntry where
   inventoryStatus := "KERNEL-VERIFIED (outside the inventory's scope)"
   leanName := "PF.TwoAnchorCascade.five_way_falsifiability"
   statement := type_of% @PF.TwoAnchorCascade.five_way_falsifiability
-  note := "The cascade's exposure: from two anchors plus the identities, \
-    five further alpha-values are forced, so an external result \
-    contradicting any one of them refutes an anchor or an identity. RH was \
-    one of those five points and was settled externally 2026-11-20 -- \
-    consistent with the framework, which asserts RH. Four points remain \
-    live."
+  note := "The cascade's exposure: from the one settled anchor, the \
+    framework's asserted a_NS, and the identities, five further \
+    alpha-values are forced, so an external result contradicting any one of \
+    them refutes the anchor, the asserted value, or an identity. FOUR of \
+    the five -- a_RH, a_YM, a_Hodge, a_P/a_NP -- need only the \
+    Clay-awarded anchor (perelman_only_cascade); only a_BSD consumes the \
+    asserted a_NS. RH was one of those five points and was settled \
+    externally 2026-11-20 -- consistent with the framework, which asserts \
+    RH. Four points remain live."
   obligation := PLift.up @PF.TwoAnchorCascade.five_way_falsifiability
+
+/-- **★ The asserted a_NS is load-bearing for exactly one alpha-value.** -/
+def entry_two_anchor_ns_leg_localized : ClaimEntry where
+  id := "ch34A-two-anchor-ns-leg-localized"
+  source := "ch34A_substrate_theorem"
+  register := .proved
+  inventoryStatus := "KERNEL-VERIFIED (2026-11-30)"
+  leanName := "PF.TwoAnchorCascade.bsd_free_without_ns_leg"
+  statement := type_of% @PF.TwoAnchorCascade.bsd_free_without_ns_leg
+  note := "A counter-model. Keep the Poincare anchor and ALL FOUR structural \
+    identities, I6 included, and drop only the framework's asserted \
+    a_NS = 3pi/2: then a_BSD is free, every real being realizable. So the \
+    cascade's entire dependence on the framework's own asserted value is \
+    localized to the single output a_BSD and certified to be exactly one \
+    degree of freedom. The companion perelman_only_cascade forces the other \
+    three outputs (a_YM, a_RH, a_QG^2) without binding a_NS at all -- not \
+    even as a variable. Same discipline as entry_anchor_necessary: the \
+    framework building a counter-model against itself. Landed 2026-11-30, \
+    when the retired two-anchor register -- repaired in the manuscript on \
+    the 2026-09-29 audit -- was finally carried into the four Lean files \
+    that ch34 sec:two-anchor-verification tells a referee to build."
+  obligation := PLift.up @PF.TwoAnchorCascade.bsd_free_without_ns_leg
 
 /-! ### The chapters with no Lean at all
 
@@ -1993,6 +2024,7 @@ def ledger : List ClaimEntry :=
     entry_substrate_noncomm, entry_substrate_closure,
     entry_two_anchor_zero_dof, entry_anchor_necessary,
     entry_invariants_independent, entry_five_way_falsifiability,
+    entry_two_anchor_ns_leg_localized,
     entry_ch08_unformalised, entry_ch11_unformalised,
     entry_ch12_unformalised, entry_clinical_unformalised,
     entry_grothendieck_site_open, entry_grothendieck_weight_forced,
@@ -2016,9 +2048,9 @@ asserted. They are deliberately cheap, so they can run in CI. -/
 /-- Coverage gate: the ledger has the expected number of entries. Bump
     this deliberately when an entry is added, so a silent deletion fails
     the build. -/
-theorem ledger_coverage : ledger.length = 73 := rfl
+theorem ledger_coverage : ledger.length = 74 := rfl
 
-/-- **The honesty gate.** Ten of these twenty-seven entries are *not* in the
+/-- **The honesty gate.** Ten of these twenty-eight entries are *not* in the
     `proved` register, and the type system has already forced each to
     discharge its own obligation — in particular the three `analogue`
     entries each exhibit, in the kernel, what the encoded claim is
@@ -2054,9 +2086,10 @@ theorem ledger_registers :
     entry_grothendieck_churn_glues.register = .proved ∧
     entry_grothendieck_pair_churn.register = .proved ∧
     entry_grothendieck_ch2_gate.register = .proved ∧
-    entry_rh_external_bridge.register = .proved :=
+    entry_rh_external_bridge.register = .proved ∧
+    entry_two_anchor_ns_leg_localized.register = .proved :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
-   rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+   rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- **★ The carriers, by `rfl`.**
 
@@ -2111,5 +2144,6 @@ theorem analogue_entries_disclosed :
 #print axioms entry_grothendieck_pair_churn
 #print axioms entry_grothendieck_ch2_gate
 #print axioms entry_rh_external_bridge
+#print axioms entry_two_anchor_ns_leg_localized
 
 end PF.Referee.BookClaimLedger
