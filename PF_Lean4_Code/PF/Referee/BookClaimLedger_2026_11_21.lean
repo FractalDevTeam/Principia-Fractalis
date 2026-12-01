@@ -135,6 +135,7 @@ import PF.Grothendieck.FractalJIdentification_2026_11_30
 import PF.Grothendieck.FractalLevelAlgebra_2026_11_30
 import PF.Grothendieck.FractalLimitObstruction_2026_11_30
 import PF.Grothendieck.FractalChurnGluing_2026_11_30
+import PF.Grothendieck.FractalPairChurn_2026_11_30
 
 namespace PF.Referee.BookClaimLedger
 
@@ -1788,6 +1789,63 @@ def entry_grothendieck_churn_glues : ClaimEntry where
     different question from which observables glue on the site."
   obligation := PLift.up (fun _ h => PrincipiaTractalis.FractalSite.TWord.churn_coherentW_one_ninth h)
 
+/-- The sheaf of PAIRS: the churn between two localized states is ADDITIVE
+across subdivision, i.e. coherent at Psi = 1. Kernel-linked. -/
+def entry_grothendieck_pair_churn : ClaimEntry where
+  id := "appendix-grothendieck-pair-churn-additive"
+  source := "appendix_grothendieck"
+  register := .proved
+  inventoryStatus := "KERNEL-VERIFIED"
+  leanName := "PrincipiaTractalis.FractalSite.TWord.churnBelow_additive"
+  statement :=
+    ∀ (n : ℕ) (a b : List (Fin 3) → ℝ) (w : PrincipiaTractalis.FractalSite.TWord),
+      w.len < n →
+        PrincipiaTractalis.FractalSite.TWord.churnBelow n a b w
+          = ∑ i : Fin 3, PrincipiaTractalis.FractalSite.TWord.churnBelow n a b (w.child i)
+  note := "FractalChurnGluing_2026_11_30 related the churn to the gluing arrow \
+    for one FIXED pair of states, and recorded that it did not treat a sheaf \
+    of PAIRS. This does. \
+    THE OBJECT: a localized state at relative depth n assigns an amplitude to \
+    each of the 3^n leaves of a subtree; churnBelow n a b w is the churn \
+    accumulated INSIDE w's subtree, and restriction along w.child i -> w is \
+    restriction of the pair to that child's subtree. \
+    THE THEOREM: above depth n the pair-churn is ADDITIVE, with NO weight -- \
+    which is the appendix's coherence condition at Psi_RQG == 1, the very \
+    condition the sheaf of coherent weights satisfies. So for localized pairs \
+    the churn is not merely RELATED to the gluing arrow; it is a section of \
+    the same sheaf. \
+    THE PROOF IS A PARTITION, NOT A COMPUTATION. The depth-n leaves below w \
+    split by the first digit of their relative path into the depth-n leaves \
+    below each child (levelPaths_succ_eq, sum_levelPaths_succ); the three \
+    pieces are disjoint because the heads differ; and the churn is a sum over \
+    leaves. The churn is additive BECAUSE IT IS A MEASURE and the subtrees \
+    partition. \
+    IT IS THE REAL FROBENIUS CHURN, ON THE SUBALGEBRA THE SITE IS DUAL TO. \
+    frobeniusSq_diagonal: the Frobenius squared distance between two DIAGONAL \
+    states is exactly the leaf sum, the off-diagonal entries cancelling. And \
+    the diagonal is precisely what FractalLevelAlgebra_2026_11_30 proved the \
+    level-k site to be the Gelfand dual of (leafFun_embeds_as_diagonal). The \
+    two results lock together: the site sees the diagonal MASA, and ON the \
+    diagonal MASA the churn glues additively. \
+    NON-VACUOUS: churnBelow_pos_of_ne -- strictly positive as soon as the \
+    states differ at a single leaf, so the additivity is not a statement \
+    about zero. \
+    NO CONFLICT WITH Psi = 1/9, AND THAT IS A THEOREM NOT A REMARK. Those are \
+    two presheaf structures on the same observable, differing in the \
+    restriction map: Psi = 1/9 is ONE GLOBAL pair viewed at finer levels \
+    through the UHF connecting map, which replicates the state and triples \
+    its Frobenius norm (ScalesBy 3, so 3*r*c = 1 gives c = 1/9); Psi = 1 is a \
+    pair LOCALIZED to a subtree with the churn totalled over it, and subtrees \
+    partition. scalesBy_three_and_additive_forces_zero proves an observable \
+    satisfying BOTH vanishes identically, so the two readings are provably \
+    distinct structures and cannot be confused. \
+    SCOPE: churnBelow is additive ABOVE depth n and not below it -- a depth-n \
+    pair is level-n data, so this is a section of the coherent-weight sheaf \
+    on the level-n site, not on all of C_FRO. Extending it downward to a \
+    global section is exactly what isSheafFor_levelPresieve already does, \
+    uniquely, and that is cited rather than redone. Still nothing about ch_2."
+  obligation := PLift.up (fun n a b w hw => PrincipiaTractalis.FractalSite.TWord.churnBelow_additive n a b w hw)
+
 /-- The ledger. -/
 def ledger : List ClaimEntry :=
   [ -- substrate layer
@@ -1833,7 +1891,8 @@ def ledger : List ClaimEntry :=
     entry_grothendieck_j_identified, entry_grothendieck_literal_degenerate,
     entry_grothendieck_level_algebra_obstructed,
     entry_grothendieck_limit_obstructed,
-    entry_grothendieck_churn_glues ]
+    entry_grothendieck_churn_glues,
+    entry_grothendieck_pair_churn ]
 
 /-! ## §4 — The gates
 
@@ -1843,9 +1902,9 @@ asserted. They are deliberately cheap, so they can run in CI. -/
 /-- Coverage gate: the ledger has the expected number of entries. Bump
     this deliberately when an entry is added, so a silent deletion fails
     the build. -/
-theorem ledger_coverage : ledger.length = 70 := rfl
+theorem ledger_coverage : ledger.length = 71 := rfl
 
-/-- **The honesty gate.** Ten of these twenty-four entries are *not* in the
+/-- **The honesty gate.** Ten of these twenty-five entries are *not* in the
     `proved` register, and the type system has already forced each to
     discharge its own obligation — in particular the three `analogue`
     entries each exhibit, in the kernel, what the encoded claim is
@@ -1878,9 +1937,10 @@ theorem ledger_registers :
     entry_grothendieck_literal_degenerate.register = .refuted ∧
     entry_grothendieck_level_algebra_obstructed.register = .refuted ∧
     entry_grothendieck_limit_obstructed.register = .refuted ∧
-    entry_grothendieck_churn_glues.register = .proved :=
+    entry_grothendieck_churn_glues.register = .proved ∧
+    entry_grothendieck_pair_churn.register = .proved :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
-   rfl, rfl, rfl, rfl, rfl, rfl⟩
+   rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- **★ The carriers, by `rfl`.**
 
@@ -1932,5 +1992,6 @@ theorem analogue_entries_disclosed :
 #print axioms entry_grothendieck_level_algebra_obstructed
 #print axioms entry_grothendieck_limit_obstructed
 #print axioms entry_grothendieck_churn_glues
+#print axioms entry_grothendieck_pair_churn
 
 end PF.Referee.BookClaimLedger

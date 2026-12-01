@@ -908,11 +908,61 @@ separatedness at every depth, existence at every depth, and
 \texttt{isSheaf\_\allowbreak fractalJ} --- transports across it. No second
 gluing argument is required, and none is given.
 
-What this does \emph{not} do: it relates the churn observable at a fixed pair of
-states, not a sheaf of \emph{pairs} of states; it says nothing about
-$\text{ch}_2$; and it does not touch the obstructions at requirements three and
-four, which compare the site with $A_k$ and with the substrate --- a different
-question from which observables glue on the site.
+The restriction to one fixed pair of states is also removable, and
+\texttt{FractalPair\allowbreak Churn\_\allowbreak 2026\_\allowbreak
+11\_\allowbreak 30} removes it. A \emph{localized} state at relative depth $n$
+assigns an amplitude to each of the $3^n$ leaves of a subtree; given two of
+them, write $C(w)$ for the churn accumulated \emph{inside} $w$'s subtree, and
+let restriction along $U_i \to U$ be restriction of the pair to that child's
+subtree. Then for every $w$ strictly above depth $n$
+\begin{equation}
+C(w) = \sum_{i < 3} C(U_i),
+\end{equation}
+with \textbf{no weight at all} (\texttt{churnBelow\_\allowbreak additive}) ---
+which is the coherence condition of
+Theorem~\ref{thm:timeless_topos} at $\Psi_{\text{RQG}} \equiv 1$, the very
+condition the sheaf of coherent weights satisfies. For localized pairs the churn
+is therefore not merely \emph{related} to the gluing arrow; it is a section of
+the same sheaf.
+
+The proof is a partition rather than a computation. The depth-$n$ leaves below
+$w$ split, by the first digit of their relative path, into the depth-$n$ leaves
+below each child; the three pieces are disjoint because those digits differ; and
+the churn is a sum over leaves. So the churn is additive \emph{because it is a
+measure and the subtrees partition}. It is also not a statement about zero:
+\texttt{churnBelow\_\allowbreak pos\_\allowbreak of\_\allowbreak ne} gives
+strict positivity as soon as the two states differ at a single leaf.
+
+And it is the genuine Frobenius churn, on exactly the subalgebra this appendix
+has already shown the site to be dual to.
+\texttt{frobeniusSq\_\allowbreak diagonal} proves that the Frobenius squared
+distance between two \emph{diagonal} states is precisely that leaf sum, the
+off-diagonal entries cancelling in pairs --- and the diagonal is what
+requirement three's positive half identified as the site's Gelfand dual. The two
+results lock together: the site sees the diagonal MASA, and on the diagonal MASA
+the churn glues additively.
+
+That leaves an apparent tension worth settling explicitly, since this appendix
+now carries both $\Psi_{\text{RQG}} \equiv 1/9$ and $\Psi_{\text{RQG}} \equiv 1$
+for the churn. They are two presheaf structures on the same observable, and what
+differs is the restriction map. At $1/9$ the sections are one \emph{global} pair
+of states viewed at successively finer levels through the UHF connecting map,
+which replicates the state and so triples its Frobenius norm. At $1$ the
+sections are a pair \emph{localized} to a subtree, with the churn totalled over
+that subtree. The distinction is a theorem and not a remark:
+\texttt{scalesBy\_\allowbreak three\_\allowbreak and\_\allowbreak
+additive\_\allowbreak forces\_\allowbreak zero} shows that an observable which
+is both would vanish identically, so no nonzero churn can satisfy the two
+conditions at once and the readings cannot be conflated.
+
+What remains outside all of this: $C(w)$ is additive above depth $n$ and not
+below it, a depth-$n$ pair being level-$n$ data, so it is a section on the
+level-$n$ site rather than on all of $\mathcal{C}_{\text{FRO}}$ --- extending it
+downward to a global section is what the depth-$n$ sheaf theorem already does,
+uniquely. Nothing here concerns $\text{ch}_2$. And none of it touches the
+obstructions at requirements three and four, which compare the site with $A_k$
+and with the substrate --- a different question from which observables glue on
+the site.
 
 \subsection{Open Questions}
 
