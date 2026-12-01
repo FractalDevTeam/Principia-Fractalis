@@ -998,6 +998,7 @@ import PF.E83a1RankOne_r139  -- r139: 1 <= Module.rank Z E83a1(Q) (kappa=470)
 import PF.E89a1RankOne_r140  -- r140: 1 <= Module.rank Z E89a1(Q) (kappa=220)
 import PF.E101a1RankOne_r141  -- r141: 1 <= Module.rank Z E101a1(Q) (kappa=373, generator (-1,0))
 import PF.E106a1RankOne_r142  -- r142: 1 <= Module.rank Z E106a1(Q) (composite conductor, Lc=848, kappa=38896)
+import PF.Ch24RankRegistry_2026_12_01  -- 2026-12-01 ch24's Mordell-Weil rank registry: the chapter's SIXTEEN rank-ge-1 curves, the two strengthenings (389a1>=2, 5077a1>=3) and the two EXACT rank-0 values, as one hypothesis-free theorem on the three-axiom bar. Importing it also CLOSES A GATE GAP: E_80b, E_91a1, E_102a1, E_131a1 and E_141a1 were counted by ch24 but were outside this aggregator's closure, so five of the sixteen rested on modules no gate covered. Algebraic ranks only -- mathlib has no L(E,s), so no analytic rank and no BSD equality is touched. Two naming traps are written out in the file: E43a1 vs E_43a1 are DIFFERENT Lean objects for one LMFDB curve, and the two exact-rank theorems are both about an object called `Ecurve` which is y^2=x^3+x in one file and y^2=x^3-x (32a2) in the other.
 import PF.E389a1RankOne_r143  -- r143 (W0): 389a1 substrate for the independence arc; rank >= 1 corollary
 import PF.DuplicationHeightUpper389a1_r145  -- r145 (W1): upper duplication bound; two-sided window [H^4/1728, 17 H^4]
 import PF.E5077a1RankOne_r144  -- r144 (W0): 5077a1 substrate (Buhler-Gross-Zagier rank-3 curve); rank >= 1 corollary

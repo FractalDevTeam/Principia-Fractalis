@@ -139,6 +139,7 @@ import PF.Grothendieck.FractalPairChurn_2026_11_30
 import PF.Grothendieck.FractalCh2Gate_2026_11_30
 import PF.Analytic.ExternalRHBridge_2026_11_30
 import PF.Analytic.RHConditionalChainClosure_2026_11_30
+import PF.Ch24RankRegistry_2026_12_01
 
 namespace PF.Referee.BookClaimLedger
 
@@ -838,13 +839,46 @@ def entry_bsd_rank_ge_one : ClaimEntry where
   source := "ch24_birch_swinnerton_dyer / inventory Claim 21"
   register := .proved
   inventoryStatus := "KERNEL-VERIFIED"
-  leanName := "PrincipiaTractalis.E91a1RankOneCapstone20261022.E91a1_rank_ge_one"
-  statement := type_of% @PrincipiaTractalis.E91a1RankOneCapstone20261022.E91a1_rank_ge_one
-  note := "Multi-smul non-torsion points give the lower bound. Fifteen \
-    such curves across the corpus by the 2026-11-16 count. Lower bounds, \
-    not exact ranks, and no analytic rank -- so the Clay equality is not \
-    touched."
-  obligation := PLift.up @PrincipiaTractalis.E91a1RankOneCapstone20261022.E91a1_rank_ge_one
+  leanName := "PrincipiaTractalis.Ch24RankRegistry.sixteen_rank_ge_one"
+  statement := type_of% @PrincipiaTractalis.Ch24RankRegistry.sixteen_rank_ge_one
+  note := "REPOINTED 2026-12-01 from one curve's theorem to the whole set, \
+    and the count corrected. Multi-smul non-torsion points give the lower \
+    bound. SIXTEEN curves -- 37a1 43a1 53a1 61a1 79a1 80b 83a1 89a1 91a1 \
+    101a1 102a1 106a1 131a1 141a1 389a1 5077a1 -- matching ch24's own \
+    corrected count, and now checkable from this entry's TYPE rather than \
+    asserted in prose; the note previously said fifteen by a 2026-11-16 \
+    count while pointing at E91a1 alone. Five of the sixteen (80b, 91a1, \
+    102a1, 131a1, 141a1) were outside PF.lean's closure until the registry \
+    was imported. Lower bounds, not exact ranks, and no analytic rank -- \
+    mathlib has no L(E,s) -- so the Clay equality is not touched."
+  obligation := PLift.up @PrincipiaTractalis.Ch24RankRegistry.sixteen_rank_ge_one
+
+/-- **★ ch24's whole Mordell-Weil rank picture in one declaration.** -/
+def entry_ch24_rank_registry : ClaimEntry where
+  id := "ch24-rank-registry"
+  source := "ch24_birch_swinnerton_dyer / 2026-12-01 landing"
+  register := .proved
+  inventoryStatus := "KERNEL-VERIFIED (2026-12-01)"
+  leanName := "PrincipiaTractalis.Ch24RankRegistry.ch24_rank_registry"
+  statement := type_of% @PrincipiaTractalis.Ch24RankRegistry.ch24_rank_registry
+  note := "Twenty claims, no hypotheses, one axiom print: the sixteen \
+    rank-ge-1 lower bounds, the two strengthenings (389a1 >= 2 by a \
+    regulator determinant, 5077a1 >= 3) and the two EXACT rank-0 values. \
+    The chapter asserted the count in prose and nothing checked it; the \
+    pre-existing bundle covered ten. TWO NAMING TRAPS are written into the \
+    statement because unqualified they mislead: E43a1 and E_43a1 are \
+    DIFFERENT Lean objects for the same LMFDB curve (appK's 'two naming \
+    patterns'), and the two exact-rank theorems are both about an object \
+    called Ecurve -- y^2 = x^3 + x in one file, y^2 = x^3 - x (32a2) in the \
+    other -- so read unqualified the two conjuncts look like one claim \
+    twice, and there is no object named Ecurve32a2 despite the theorem \
+    name. ALGEBRAIC ranks only. Sixteen of the twenty are lower bounds, so \
+    'rank exactly n' stays unreachable for those independently of the \
+    L-function gap; the two exact values are rank 0 by 2-descent over \
+    mathlib's not_fermat_42 and this corpus's not_fermat_42_sub, and that \
+    method does NOT transfer to the rank-ge-1 family, which has trivial \
+    2-torsion. Not BSD and not progress toward it."
+  obligation := PLift.up @PrincipiaTractalis.Ch24RankRegistry.ch24_rank_registry
 
 /-- Claim 22 — the Clay BSD capstone V5. -/
 def entry_bsd_clay_v5 : ClaimEntry where
@@ -2088,6 +2122,7 @@ def ledger : List ClaimEntry :=
     entry_ns_steady_transport, entry_ns_encoding,
     -- Birch-Swinnerton-Dyer
     entry_bsd_rank0_a, entry_bsd_rank0_b, entry_bsd_rank_ge_one,
+    entry_ch24_rank_registry,
     entry_bsd_clay_v5, entry_bsd_heegner,
     -- Hodge
     entry_hodge_derham, entry_hodge_clay, entry_hodge_numeric_refutation,
@@ -2129,9 +2164,9 @@ asserted. They are deliberately cheap, so they can run in CI. -/
 /-- Coverage gate: the ledger has the expected number of entries. Bump
     this deliberately when an entry is added, so a silent deletion fails
     the build. -/
-theorem ledger_coverage : ledger.length = 76 := rfl
+theorem ledger_coverage : ledger.length = 77 := rfl
 
-/-- **The honesty gate.** Eleven of these thirty entries are *not* in the
+/-- **The honesty gate.** Eleven of these thirty-one entries are *not* in the
     `proved` register, and the type system has already forced each to
     discharge its own obligation — in particular the three `analogue`
     entries each exhibit, in the kernel, what the encoded claim is
@@ -2170,9 +2205,10 @@ theorem ledger_registers :
     entry_rh_external_bridge.register = .proved ∧
     entry_two_anchor_ns_leg_localized.register = .proved ∧
     entry_positive_complete_oracle_refuted.register = .refuted ∧
-    entry_rh_chain_closed_both_ends.register = .proved :=
+    entry_rh_chain_closed_both_ends.register = .proved ∧
+    entry_ch24_rank_registry.register = .proved :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
-   rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+   rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- **★ The carriers, by `rfl`.**
 
@@ -2230,5 +2266,6 @@ theorem analogue_entries_disclosed :
 #print axioms entry_two_anchor_ns_leg_localized
 #print axioms entry_positive_complete_oracle_refuted
 #print axioms entry_rh_chain_closed_both_ends
+#print axioms entry_ch24_rank_registry
 
 end PF.Referee.BookClaimLedger

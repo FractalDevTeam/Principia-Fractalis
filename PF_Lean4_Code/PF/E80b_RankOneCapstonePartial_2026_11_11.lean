@@ -1,8 +1,25 @@
 /-
 # PF.E80b_RankOneCapstonePartial_2026_11_11 — partial capstone for E_80b
 
+**COMPLETED, AND THIS HEADER WAS STALE — corrected 2026-12-01.** The
+"NOT yet delivered" list below was written when the file was a landing
+pad, and **every item on it now exists in this file**: `xs_three` (155),
+`naiveHeight_xs_three` (165), the `xs_not_torsion` propagation invariant
+(315), the bundled induction, `X_two_pow_smul` (362), `orbit_infinite`
+(373), and the final `E_80b_rank_ge_one` (392), which is unconditional
+and on the three-axiom bar. A reader trusting the header would conclude
+that 80b has no rank bound — and would then read ch24's count of sixteen
+rank-≥ 1 curves as an overcount, when it is correct. The list is kept
+below, marked, rather than deleted: it is the record of what the session
+budget actually was, and the gap between it and the file is the finding.
+
+The filename keeps "Partial". Renaming a module that other files import
+— `Ch24RankRegistry_2026_12_01` now does — buys accuracy in one string
+and costs every citation of it; the manuscript's own precedent on this
+(ch34A's two-anchor section) is to repair the claim and keep the name.
+
 Partial continuation of `E80b_RankOne_2026_11_11.lean`.  This file
-delivers the pieces that are feasible under a bounded session budget:
+delivers the pieces that were feasible under a bounded session budget:
 
   * `P_80b : E_80b.toAffine.Point` — the classical congruent-number
     witness `(-4, 6)`, nonsingular on E_80b.
@@ -15,7 +32,8 @@ delivers the pieces that are feasible under a bounded session budget:
   * `kap`, `kap_cast`, `kap_pos` — the universal curve constant
     `CL(0, -50, 0, -625) = 144,750,000,000,000`, computed by `norm_num`.
 
-**NOT yet delivered (future sessions):**
+**NOT yet delivered (future sessions)** — **SUPERSEDED 2026-12-01: all
+three bullets are now delivered in this file; see the correction above.**
 
   * `xs_three` and `naiveHeight_xs_three` — these involve the 53-digit
     `xs 3 ≈ 6.24 × 10⁵²`, which is a `norm_num` stress test that may

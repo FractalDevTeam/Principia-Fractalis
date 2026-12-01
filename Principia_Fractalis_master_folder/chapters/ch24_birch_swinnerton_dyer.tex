@@ -844,6 +844,48 @@ explicit point with an infinite doubling orbit.
 rank-$\ge 1$ bounds in one place and ``eleven'' in another. Both are wrong; the
 corpus has sixteen.
 
+\emph{And the sixteen are now checkable from a type rather than counted in
+prose (2026-12-01).} The count above was correct and nothing verified it: the
+pre-existing bundle covered ten, and this entry's ledger row said ``fifteen''
+while pointing at a single curve's theorem.
+\texttt{Ch24\allowbreak{}Rank\allowbreak{}Registry\allowbreak{}\_2026\_12\_01}
+now carries all twenty of this chapter's rank claims --- the sixteen lower
+bounds, the two strengthenings
+($389a1 \ge 2$ by a regulator determinant, $5077a1 \ge 3$), and the two exact
+rank-$0$ values --- as one theorem with \emph{no hypotheses}, so a single
+\texttt{\#print axioms} covers the set and the sixteen can be read off the
+statement.
+
+Two findings came with it, and both are bookkeeping rather than mathematics.
+First, \textbf{five of the sixteen were outside the gated closure}: $80b$,
+$91a1$, $102a1$, $131a1$ and $141a1$ had unconditional theorems and built
+object files, but \texttt{PF.lean} --- the aggregator that defines what
+``gated'' means here --- did not import them, so five sixteenths of this
+chapter's headline count rested on modules no gate covered. The registry
+imports all sixteen, and \texttt{PF.lean} imports the registry. Second, the
+$80b$ module's own header listed its final theorem under ``\emph{NOT yet
+delivered (future sessions)}'' while proving it; every item on that list now
+exists in the file. A reader trusting that header would have read this
+chapter's sixteen as an overcount.
+
+\emph{Two naming traps, written into the registry's statement because
+unqualified they mislead.} \texttt{E43a1} and \texttt{E\_43a1} are
+\emph{different} Lean objects for the same LMFDB curve --- the ``two naming
+patterns'' Appendix~\ref{app:residual-compaction-2026-06-15-16} records --- so a count that
+merges them double-counts. And the two exact-rank theorems are both stated
+about an object called \texttt{Ecurve}, which is $y^2 = x^3 + x$ in one file
+and $y^2 = x^3 - x$ (that is $32a2$) in the other; read unqualified, the two
+conjuncts look like the same claim twice, and there is no object named
+\texttt{Ecurve32a2} despite the theorem bearing that name. Every name in the
+registry is therefore fully qualified.
+
+None of this moves the Birch--Swinnerton-Dyer conjecture. These are
+\emph{algebraic} (Mordell--Weil) ranks on mathlib's \texttt{Module.rank}; there
+is no $L(E,s)$ at this dependency pin, so no analytic rank appears anywhere
+above and the Clay equality is untouched. Sixteen of the twenty are lower
+bounds only, so ``rank exactly $n$'' remains unreachable for those
+independently of the $L$-function gap.
+
 \item \textbf{PROVEN (kernel-verified)} --- the Heegner split condition, with
 teeth. \texttt{SplitsAt}~$p$~$d$ is genuine arithmetic in $\mathbb{Z}/p$, and
 \texttt{heegner\_split\_condition\_nine\_curves} discharges it for nine curves
