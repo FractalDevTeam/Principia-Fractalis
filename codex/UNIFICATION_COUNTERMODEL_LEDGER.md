@@ -147,6 +147,60 @@ is the mechanical half of that reduction.
 
 **H2, H3 and H4 remain unprobed.**
 
+### H2 / R5 — ANSWERED 2026-12-01. The rows above are preserved as written.
+
+**The premise is correct and the conclusion is wrong.**
+
+`KatoRellichInput α` **is** proved false by its own file, and more sharply than
+the gate assumed: `PF/Operators/KatoRellichDischarge.lean` proves
+`KatoRellichInput_false` for **every** `α > 1/2`, plus the two named instances
+`KatoRellichInput_false_sqrt2` and `KatoRellichInput_false_phi_quarter` at the
+two P-vs-NP alpha-values. Axiom-free. The argument is Hellinger-Toeplitz: a
+symmetric linear map on a **complete** inner-product space is automatically
+continuous, hence norm-bounded, while the diagonal coefficients satisfy
+`v_alpha_coeff alpha (2^k) >= k/alpha` and are unbounded in `k`. So no
+`EllTwoNat ->L[C] EllTwoNat` can encode this unbounded operator **regardless of
+prover or library** — the file says so, and it is right.
+
+**Reachability, measured 2026-12-01.** Six files mention it and **all six are
+direct imports of `PF.lean`**, i.e. inside the gated closure:
+
+| file | role |
+|---|---|
+| `Operators/KatoRellichDischarge.lean` | proves it FALSE — the refutation itself |
+| `Operators/VAlphaExplicit.lean` | takes `(hKR : KatoRellichInput alpha)` as a HYPOTHESIS (485, 502, 504) |
+| `Operators/VariationalDischarge.lean` | same, as a HYPOTHESIS (146, 161, 162) |
+| `Operators/VAlphaPMapShape.lean` | shape work for the repaired Prop |
+| `Operators/VAlphaPMapDischarge.lean` | **proves the REPAIRED Prop**: `KatoRellichInputPMap_proven` |
+| `Operators/VAlphaExplicitFromArxiv.lean` | single mention |
+
+**So the contamination is VACUITY, not unsoundness.** A false antecedent makes
+an implication true and uninformative; it cannot make it unsound. Nothing can
+discharge `KatoRellichInput`, so no unconditional claim in the corpus rests on
+it — which is the property gate **F4** actually cares about. The same structure
+as the eight refuted positive-complete oracle Props on the RH axis
+(`entry_positive_complete_oracle_refuted`), and the same remedy applies: the
+implications are inert, and the repaired form is the live one.
+
+**F4's wording needs a correction and its box is NOT ticked here** (release
+gates are Pablo's). As written F4 reads *"`KatoRellichInput` (proved false by
+its own file) is not cited anywhere as support"*. Literally read, it is cited —
+in five closure files beyond its own refutation. The condition that is actually
+satisfied, and the one worth gating on, is: **no theorem in the corpus asserts a
+conclusion that depends on `KatoRellichInput` being true**, because the Prop is
+false and therefore undischargeable. Recommend F4 be reworded to that and then
+assessed.
+
+**The repair already exists and is proven.** `KatoRellichInputPMap` — the
+`LinearPMap`/dense-submodule encoding that the discharge file's own "what the
+arxiv math actually proves" section prescribes — is discharged by
+`KatoRellichInputPMap_proven`. Anything that needs the operator should cite
+that, not the refuted global-LinearMap form.
+
+**H3 and H4 remain unprobed.** H3 (the substrate too weak to express any Clay
+problem) is the only edge test the program has, and it is the one that matters.
+
+
 ---
 
 ## SUMMARY

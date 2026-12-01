@@ -1905,8 +1905,17 @@ def entry_grothendieck_level_algebra_obstructed : ClaimEntry where
     index tripling. So the level-k site is the Gelfand dual of the diagonal \
     MASA of A_k, NOT of A_k; the off-diagonal 9^k - 3^k dimensions, all the \
     noncommutativity, are absent from the topos. \
-    SCOPE: this is a category-level obstruction, so it will not yield to more \
-    work on the site, and it is present at EVERY finite level, so the natural \
+    SCOPE, corrected 2026-12-01: what is proved is a DIMENSION count (3^k vs \
+    9^k) and a COMMUTATIVITY fact, both invariants of these two particular \
+    algebras, obstructing the comparison the sketch proposes -- the topos \
+    replaced by its algebra of functions on points. An earlier version of \
+    this note called it a category-level obstruction that would not yield to \
+    more work on the site; neither follows from a dimension count and both \
+    are WITHDRAWN. The module-category placing is not addressed, and the \
+    invariant that would settle every placing at once is the CENTRE (a \
+    Morita invariant: dim 1 for a matrix algebra, 3^k for a commutative \
+    one), which is NOT proved -- mathlib has no Matrix.center lemma at this \
+    pin. It is it is present at EVERY finite level, so the natural \
     limit argument inherits it. It does NOT refute thm:timeless_topos, which \
     is about T_inf and not about A_k -- it removes the only route the sketch \
     proposed. Requirement (4), the limit, remains untouched."

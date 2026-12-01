@@ -114,6 +114,7 @@ this section is mandatory, not cosmetic.
 | F2 | Every undischarged named conjecture still in the repo is listed as undischarged | ☐ |
 | F3 | r330 is described as a superseded ALTERNATIVE route that still carries an unproven `hTaylor` hypothesis — never as part of the proved chain | ☐ |
 | F4 | `KatoRellichInput` (proved false by its own file) is not cited anywhere as support | ☐ |
+| F4-note 2026-12-01 | **Assessed, NOT ticked.** It IS cited, in five closure files beyond its own refutation, but only as a HYPOTHESIS, so those theorems are vacuous rather than unsound and no unconditional claim depends on it. Reword F4 to "no theorem asserts a conclusion depending on KatoRellichInput being true" and then assess. The repaired Prop KatoRellichInputPMap is PROVEN. See the H2/R5 answer in UNIFICATION_COUNTERMODEL_LEDGER.md. | ☐ |
 | F5 | Stale docstrings in touched files updated (esp. r328 §7 "classical-but-unformalized" bottom edge — now discharged by r329b) | ☐ |
 | F6 | `DISPATCH_OWNERSHIP.md` build-lock notice removed or marked historical | ☐ |
 | F7 | Progress notes accurate: box counts, timings, what closed when | ☐ |

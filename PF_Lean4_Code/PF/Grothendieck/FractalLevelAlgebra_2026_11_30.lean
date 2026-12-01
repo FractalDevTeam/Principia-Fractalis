@@ -77,7 +77,7 @@ So the honest replacement for Step 1 is:
 That is why no amount of work on the site will make `T_infinity` a topos by this
 route: a topos of sheaves of sets over a poset site is Boolean here, and a
 Boolean object cannot carry noncommutative data. Requirement (3) is not an
-unfinished computation; it is a **category-level obstruction**, and this file
+unfinished computation; it is an obstruction **to the comparison the sketch proposes**, and this file
 locates it.
 
 ## Scope
@@ -220,6 +220,27 @@ theorem level_zero_agrees :
 
 /-! ## 6. Capstone -/
 
+/-! ### SCOPE, stated exactly (corrected 2026-12-01).** What is proved below is a
+**dimension count** (`3 ^ k` vs `9 ^ k`, so `no_linearEquiv`) and a
+**commutativity** fact (`Ak_noncomm`, so `no_algEquiv`). Both are invariants
+of these two particular algebras, and they obstruct the comparison the
+appendix's sketch proposes: the topos replaced by its algebra of functions
+on points, which is how a topos is compared with an algebra at all.
+
+**An earlier version of this docstring called that a "category-level
+obstruction" and inferred that it "will not yield to more work on the
+site". Neither is warranted by a dimension count, and both are withdrawn.**
+
+The other natural placing — comparing `A_k`'s *module* category with the
+sheaf category — is **not** addressed here. It is expected to fail too, by a
+count of simple objects (one for `Mod-M_{3^k}(ℂ)`, `3 ^ k` for sheaves on
+`3 ^ k` points), and the invariant that would settle both readings at once
+is the **centre**: `Z(M_{3^k}(ℂ))` is one-dimensional while a commutative
+algebra is its own centre, and the centre is a Morita invariant. **That is
+not proved here** — mathlib at this pin has no `Matrix.center` lemma, so it
+is real work rather than a corollary. Until it is done, the obstruction
+below is robust *for the sketch's comparison* and silent on the others. -/
+
 /-- **Requirement (3) of the appendix's four-item order, settled.**
 
 1. The level-`k` site has `3 ^ k` leaves and its data is free on them.
@@ -232,7 +253,7 @@ theorem level_zero_agrees :
    `k = 1`.
 
 Step 1 of the proof sketch is therefore **not an unfinished computation but a
-category-level obstruction**: what the site is dual to is the diagonal MASA of
+obstruction to the sketch's own route**: what the site is dual to is the diagonal MASA of
 `A_k`, and the off-diagonal `9 ^ k - 3 ^ k` dimensions -- the noncommutativity,
 which is the entire physical content of a `C^*`-algebra -- are absent from
 `Sh(C_k, J_k)`. -/
