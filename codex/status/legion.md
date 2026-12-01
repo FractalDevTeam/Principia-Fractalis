@@ -1,11 +1,90 @@
 # Legion status — 2026-11-30
 
-## Master is `586d5e2e`. Nine commits merged today, by refspec push.
+## Master is `eec18ba5`. Eleven commits merged today, by refspec push.
 
 Branch `lean/ocirc-mechanical-2026-11-28` == `origin/master`, 0 unpushed, 0
 tracked-dirty. Pablo authorised the master merges on 11-29, so **the "merge the
 branch to public master" item in the 11-29 section below is DONE** — do not
 re-raise it.
+
+## Landed late today, AFTER the sections below were written
+
+Two items, both pushed, neither mentioned further down. Read these before
+planning anything on the RH axis or the α-cascade.
+
+**1. The external-RH bridge — `PF/Analytic/ExternalRHBridge_2026_11_30.lean`,
+nine declarations, one AXIOM-FREE.** Alpöge 2026-11-20 (endorsed by the Lean
+FRO and the Mathlib Initiative 11-21) proves **mathlib's**
+`RiemannHypothesis`. This corpus has its own `RiemannHypothesis` and **it is a
+different, strictly weaker Prop** — mathlib quantifies over the whole plane and
+names the trivial zeros; PF restricts to the open strip. `pf_rh_unfolds` and
+`mathlib_rh_unfolds` pin both by `rfl`, so the comparison is machine-checked.
+**Namespace trap, and it is the whole game:** inside `namespace
+PrincipiaTractalis` the bare name resolves to **PF's**, so mathlib's must be
+written `_root_.RiemannHypothesis` — get it wrong and the bridge is a tautology
+that still compiles. The converse gap is a **named** Prop
+(`NoZerosOutsideStrip`), not prose. And the cost is a theorem, not a caveat:
+`provable_consequent_is_inert` (axiom-free) gives
+`every_rh_conditional_is_inert` — given mathlib's RH, **every** PF theorem
+whose conclusion is the strip statement is inert. So the box march,
+`rh_below_15_conditional` and the HP-operator route remain valid mathematics
+and are no longer contributions to an open problem. **The anchor set is still
+ONE**: `entry_rh_external`'s register stays `.external`, never `.proved`.
+`SpectralBijection.lean`'s docstring claim that "mathlib does not expose RH as
+a named predicate" was FALSE AT THIS PIN and is repaired.
+
+**2. The two-anchor cascade — the retired framing finally reached the Lean
+layer, and the α_NS dependence is now localized to ONE value.** The
+manuscript retired the "second settled anchor" framing for Navier–Stokes on a
+**2026-09-29** audit finding (`codex/TWO_ANCHOR_STRATEGIC_UPDATE_2026-09-25.md`
+notice 2: "`hNS` is a hypothesis, not a fact the external NS mathematics
+produces"). ch22, ch34 and ch34A all carried the repair. **The four Lean files
+`ch34` §`sec:two-anchor-verification` tells a referee to build did not** — they
+still said "two settled external anchors" and "Both anchors are settled". A
+referee following the book's own instructions would have read the opposite of
+the chapter that sent them. Fixed in all four plus
+`AlphaCascadeFromTwoAnchors_r339`.
+
+**Nothing was renamed.** Module, theorems and `\label{sec:two-anchor-cascade}`
+all keep "two-anchor" — that is **ch34A's own adjudication**, which repaired
+the claim and kept the section. Use it as the precedent for this shape of
+defect.
+
+Two false sentences in the old header are gone: that
+`PerelmanAnchoredAlphaCascade` "already derives every α-value from
+α_Poincaré = 1 alone" (it `unfold`s *defined* constants, and α_BSD transports
+**from** α_NS there), and that the NS hypothesis "reduces residual
+conditionality" (adding a hypothesis strictly increases it).
+
+**The measurement:** `hNS` is used for **exactly one** of the four capstone
+outputs. α_YM (`hP,I7`), α_RH (`hP,I7,I9`) and α_QG² (`hP,hQG`) never touch
+it; only α_BSD (`hNS,I6`) does. Four new theorems, three-axiom bar:
+`perelman_only_cascade` (three outputs from the one Clay-awarded anchor — α_NS
+and α_BSD are not even *variables*, so the independence is a property of the
+**type**), `bsd_from_ns_leg` (α_BSD = α_NS/2 from I6 alone: a transport, not
+structure), `two_anchor_cascade_factors` (the factorization kernel-witnessed),
+and **`bsd_free_without_ns_leg`** — the counter-model: keep the anchor and
+**all four** identities, I6 included, drop only α_NS = 3π/2, and α_BSD is free
+for every real. The framework's entire exposure to its own asserted value is
+**one degree of freedom at one node, certified**. Method: `r339` §4's (exhibit
+the second solution a dropped condition admits) applied to the *leg* instead of
+a branch.
+
+**This is an upgrade, not a softening** — four of the five open-Millennium
+falsifiability points now rest on the Clay-awarded anchor plus named
+identities. `PvsNPAnchorReduction` turns out never to bind α_NS in any
+theorem at all.
+
+**Ledger 72 → 74.** `entry_rh_external_bridge` and
+`entry_two_anchor_ns_leg_localized`, both `.proved`, both kernel-linked.
+`ledger_coverage` and `ledger_registers` must always be bumped **together**;
+the honesty gate now reads ten of twenty-eight. Two existing notes were
+repaired for the retired framing.
+
+**Book:** ch20 966→1002, ch34A 2365→2401, ch34 1192→1217. Acer gate on both
+landings: 3 passes, 0 fatal, 0 undefined references, 1133 pages, overfull
+signature at **zero delta** by WIDTH multiset — compare widths, never line
+numbers, because your own insertions renumber later paragraphs.
 
 ## ACER FINISHED. DO NOT RESTART IT. (This reverses the 11-29 instruction.)
 
