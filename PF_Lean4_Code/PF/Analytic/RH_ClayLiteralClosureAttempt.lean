@@ -72,15 +72,33 @@ spectral correspondence with the SCPO biconditional and the literal Clay RH form
     `LiteralRH_from_OnLineCompleteValidPositiveOracleAndOffLineExclusion` —
     the literal Clay RH follows from
       (a) the existence of a valid + on-line-complete + positive ordinate
-          enumeration (a Hardy 1914 + Odlyzko numerical-extension fact:
-          mathematically known unconditionally but unformalised in mathlib)
+          enumeration. **CORRECTED 2026-11-30: this is NOT a "Hardy 1914 +
+          Odlyzko fact known unconditionally" -- it is FALSE**, refuted in
+          this tree 2026-10-06. Hardy and Odlyzko enumerate UPPER-HALF-PLANE
+          ordinates; on-line completeness as written demands every on-line
+          zero, negative ordinates included, which no positive sequence can
+          supply.
       (b) the off-line-zero exclusion (= literal Clay RH itself).
     This shows that (a) by itself is INSUFFICIENT — the literal Clay content
     is precisely (b).
 
   **C8 — The genuinely-closer-to-closed residual**
     `OnLineOrdinateOracleExists` — the existence of a valid + on-line-complete
-    + positive ordinate sequence ℕ → ℝ. This is a Hardy 1914 + Odlyzko
+    + positive ordinate sequence ℕ → ℝ.
+
+    **CORRECTED 2026-11-30: this Prop is FALSE**, and so is
+    `StripCompletePositiveOracleExists`; both were refuted in this tree on
+    2026-10-06 by the SAME one-line argument
+    (`PositiveCompleteOracleRefutation`, axiom-free), so the comparison below
+    is between two false Props and the "genuinely closer to closed" reading
+    does not survive. The slip is visible in this very paragraph: the
+    Hardy + Odlyzko fact is about ζ-zeros IN THE UPPER HALF-PLANE, and the
+    last clause below correctly names the set `{t | ζ⟨1/2,t⟩ = 0 ∧ 0 < t}` —
+    but the Prop as defined quantifies over ALL on-line `t`, negative ones
+    included, which no positive sequence can enumerate. The
+    `_Positive`-restricted forms match the cited mathematics and are untouched.
+
+    The original reasoning, kept for the record. This is a Hardy 1914 + Odlyzko
     numerical fact: every nontrivial ζ-zero in the upper half-plane has a
     positive imaginary part, and an enumeration exists. The Lean content of
     this Prop is GENUINELY closer to closed than `StripCompletePositiveOracleExists`
@@ -115,10 +133,13 @@ spectral correspondence with the SCPO biconditional and the literal Clay RH form
 ## What this file does NOT claim
 
   * Does NOT prove `LiteralClayRiemannHypothesis` axiom-free.
-  * Does NOT prove `PF_T3SymIsHilbertPolyaOperator` axiom-free.
-  * Does NOT prove `OnLineOrdinateOracleExists` axiom-free (Hardy 1914 +
-    Odlyzko unformalised content for the ℕ-indexed enumeration of on-line
-    ordinates).
+  * Does NOT prove `PF_T3SymIsHilbertPolyaOperator` axiom-free -- and as of
+    2026-10-06 NOBODY can, because it is FALSE
+    (`PositiveCompleteOracleRefutation.not_PF_T3SymIsHilbertPolyaOperator`).
+  * Does NOT prove `OnLineOrdinateOracleExists` axiom-free -- likewise FALSE
+    (`PositiveCompleteOracleRefutation.not_onLineOrdinateOracleExists`). The
+    Hardy 1914 + Odlyzko content supports only the `_Positive` restriction,
+    not the unrestricted form this file names.
   * Does NOT enumerate ζ-zeros beyond the Wave 58 cascade k ≤ 49 prefix
     (those are constructed witnesses; the canonical T₃^sym coincidence is
     the published HP content).

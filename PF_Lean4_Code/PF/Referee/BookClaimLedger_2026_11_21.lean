@@ -138,6 +138,7 @@ import PF.Grothendieck.FractalChurnGluing_2026_11_30
 import PF.Grothendieck.FractalPairChurn_2026_11_30
 import PF.Grothendieck.FractalCh2Gate_2026_11_30
 import PF.Analytic.ExternalRHBridge_2026_11_30
+import PF.Analytic.RHConditionalChainClosure_2026_11_30
 
 namespace PF.Referee.BookClaimLedger
 
@@ -481,11 +482,90 @@ def entry_hp_implies_rh : ClaimEntry where
   inventoryStatus := "CONDITIONAL REDUCTION"
   leanName := "PrincipiaTractalis.HilbertPolyaIdentificationPrecise.hilbert_polya_implies_RH"
   statement := type_of% @PrincipiaTractalis.HilbertPolyaIdentificationPrecise.hilbert_polya_implies_RH
-  note := "The IMPLICATION is kernel-verified; its antecedents \
-    (HilbertPolyaProgramConjecture_Positive, \
-    RHSpectralSurjectivityConjecture) are open. Registered `proved` \
-    because the Lean theorem -- an implication -- is what is proved."
+  note := "CORRECTED 2026-11-30, twice over. (1) The antecedents named here \
+    were the WRONG ONES: hilbert_polya_implies_RH takes \
+    PF_T3SymIsHilbertPolyaOperator and HilbertPolyaProgramConjecture (the \
+    UNRESTRICTED forms), not HilbertPolyaProgramConjecture_Positive, and \
+    RHSpectralSurjectivityConjecture does not appear in it at all. (2) Those \
+    antecedents are not `open` -- the first is FALSE, refuted in this tree on \
+    2026-10-06 (entry_positive_complete_oracle_refuted), and the second is \
+    therefore PROVABLE, discharged in three tokens by \
+    RHConditionalChainClosure.hp_program_conjecture_is_provable. So this \
+    theorem is VACUOUS: ledger_hp_theorem_needs_only_the_refuted_front shows \
+    its whole content is the refuted front. The register stays `proved` \
+    because the Lean implication IS proved -- a true statement about an empty \
+    hypothesis class -- and that is exactly why the note has to say so. Use \
+    the _Positive variants in HilbertPolyaIdentificationBulletproof for the \
+    live form; ch20 records that their operator premise is discharged \
+    unconditionally, leaving the positive program conjecture equivalent to RH \
+    itself."
   obligation := PLift.up @PrincipiaTractalis.HilbertPolyaIdentificationPrecise.hilbert_polya_implies_RH
+
+/-- **★ EIGHT positive-complete oracle Props are FALSE** — the corpus
+refuting its own RH-axis hypothesis class, axiom-free, from two results it
+already held. -/
+def entry_positive_complete_oracle_refuted : ClaimEntry where
+  id := "rh-positive-complete-oracle-refuted"
+  source := "ch20_riemann_hypothesis / 2026-10-06 landing"
+  register := .refuted
+  inventoryStatus := "KERNEL-VERIFIED (negation)"
+  leanName :=
+    "PrincipiaTractalis.PositiveCompleteOracleRefutation.not_PF_T3SymIsHilbertPolyaOperator"
+  statement :=
+    PrincipiaTractalis.HilbertPolyaIdentificationPrecise.PF_T3SymIsHilbertPolyaOperator
+  note := "The Prop that fronts this corpus's RH-axis headline theorems is \
+    FALSE, and so are seven siblings: StripCompletePositiveOracleExists, \
+    OnLineOrdinateOracleExists, BerryKeatingHamiltonianHypothesis, \
+    ConnesTraceFormulaHypothesis, BostConnesKMSPhaseTransition, \
+    Mayer_T3Sym_CanonicalSpectrum_HitsAllZetaZeros and \
+    Mayer1991_SymmetricQuotientHasZetaSpectrum. One argument kills all eight: \
+    r324 gives an unconditional on-line zero with 1 < t < 15, \
+    XiRealWitness.riemannZeta_conj turns it into a zero at 1/2 - i t, and no \
+    all-positive oracle can enumerate a zero of negative ordinate. NOTHING \
+    TRUE BECAME FALSE: no theorem in the corpus PROVES any of the eight, so \
+    every occurrence is a hypothesis or one side of a biconditional between \
+    two false Props -- this is the removal of a vacuity, not the withdrawal \
+    of a result, and it says nothing whatever about RH. Two files diagnosed \
+    it in prose in June 2026 and the response was to add repaired _Positive \
+    variants while leaving the eight originals standing with their \
+    published-conjecture docstrings intact; the _Positive variants are \
+    untouched and the module proves it \
+    (refutation_witness_is_outside_the_positive_form). Entered in the ledger \
+    2026-11-30, having had no ledger row and no manuscript surface for eight \
+    weeks."
+  obligation := PLift.up
+    PrincipiaTractalis.PositiveCompleteOracleRefutation.not_PF_T3SymIsHilbertPolyaOperator
+
+/-- **★ The RH-conditional chain is closed from BOTH ends** — for two
+independent reasons, neither of which is a proof of RH. -/
+def entry_rh_chain_closed_both_ends : ClaimEntry where
+  id := "ch20-rh-conditional-chain-closed"
+  source := "ch20_riemann_hypothesis / 2026-11-30 landing"
+  register := .proved
+  inventoryStatus := "KERNEL-VERIFIED (2026-11-30)"
+  leanName :=
+    "PrincipiaTractalis.RHConditionalChainClosure.rh_conditional_chain_closed_from_both_ends"
+  statement := type_of%
+    @PrincipiaTractalis.RHConditionalChainClosure.rh_conditional_chain_closed_from_both_ends
+  note := "ANTECEDENT END: the unrestricted HP front is false, so everything \
+    fronted by it is vacuous -- and PF's HilbertPolyaProgramConjecture, whose \
+    docstring read 'Status: PUBLISHED CONJECTURE', is therefore a THEOREM, \
+    discharged in three tokens. That is a fact about this ENCODING, not about \
+    the published Hilbert-Polya conjecture, which is untouched: the encoding \
+    demands an oracle simultaneously line-complete and everywhere positive. \
+    CONSEQUENT END: given mathlib's externally proved RH, every PF \
+    implication concluding in PF's strip statement is inert \
+    (every_rh_conditional_is_inert). The two ends are INDEPENDENT -- the \
+    first is arithmetic internal to this corpus, established 2026-10-06 and \
+    needing nothing external; the second rests on the 2026-11-20 settlement. \
+    THE ONE LIVE DIRECTION, bridged: RH -> X for X other than RH is neither \
+    vacuous nor inert, and the spectral route's strip/line gap now collapses \
+    from an externally verified theorem -- strip-surjectivity and on-line \
+    surjectivity coincide, with the forward half needing no hypothesis at \
+    all, so what remains open on that route is OnLineSurjectivityConjecture \
+    alone. Claims nothing about RH, and the anchor set remains one."
+  obligation := PLift.up
+    @PrincipiaTractalis.RHConditionalChainClosure.rh_conditional_chain_closed_from_both_ends
 
 /-- Claim 7 — `ξ` has no off-line zeros in `|t| ≤ 15`, conditional on
     three right-edge sign facts. -/
@@ -1996,6 +2076,7 @@ def ledger : List ClaimEntry :=
     entry_alpha_values, entry_alpha_identity,
     -- Riemann Hypothesis
     entry_hp_implies_rh, entry_rh_below_15, entry_rh_box_march,
+    entry_positive_complete_oracle_refuted, entry_rh_chain_closed_both_ends,
     entry_rh_clay_capstone, entry_hardy_faithful, entry_rh_external,
     -- P vs NP
     entry_spectral_gap, entry_pnp_bridge, entry_ibm_coherence,
@@ -2048,9 +2129,9 @@ asserted. They are deliberately cheap, so they can run in CI. -/
 /-- Coverage gate: the ledger has the expected number of entries. Bump
     this deliberately when an entry is added, so a silent deletion fails
     the build. -/
-theorem ledger_coverage : ledger.length = 74 := rfl
+theorem ledger_coverage : ledger.length = 76 := rfl
 
-/-- **The honesty gate.** Ten of these twenty-eight entries are *not* in the
+/-- **The honesty gate.** Eleven of these thirty entries are *not* in the
     `proved` register, and the type system has already forced each to
     discharge its own obligation — in particular the three `analogue`
     entries each exhibit, in the kernel, what the encoded claim is
@@ -2087,9 +2168,11 @@ theorem ledger_registers :
     entry_grothendieck_pair_churn.register = .proved ∧
     entry_grothendieck_ch2_gate.register = .proved ∧
     entry_rh_external_bridge.register = .proved ∧
-    entry_two_anchor_ns_leg_localized.register = .proved :=
+    entry_two_anchor_ns_leg_localized.register = .proved ∧
+    entry_positive_complete_oracle_refuted.register = .refuted ∧
+    entry_rh_chain_closed_both_ends.register = .proved :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
-   rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+   rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- **★ The carriers, by `rfl`.**
 
@@ -2145,5 +2228,7 @@ theorem analogue_entries_disclosed :
 #print axioms entry_grothendieck_ch2_gate
 #print axioms entry_rh_external_bridge
 #print axioms entry_two_anchor_ns_leg_localized
+#print axioms entry_positive_complete_oracle_refuted
+#print axioms entry_rh_chain_closed_both_ends
 
 end PF.Referee.BookClaimLedger

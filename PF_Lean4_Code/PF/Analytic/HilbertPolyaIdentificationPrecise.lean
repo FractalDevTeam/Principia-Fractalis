@@ -504,14 +504,37 @@ provide TWO theorems:
   * `hilbert_polya_implies_RH_conjectural`: a typed Prop encoding
     the published HP-implies-RH content as a typed hypothesis.
 
-The honest statement is: discharging HP is logically equivalent to
-discharging RH, modulo numerical-oracle existence. -/
+The honest statement WAS: discharging HP is logically equivalent to
+discharging RH, modulo numerical-oracle existence.
+
+**CORRECTED 2026-11-30. It is not equivalent to RH — it is FALSE.**
+`PF_T3SymIsHilbertPolyaOperator` was refuted in this tree on 2026-10-06
+(`PositiveCompleteOracleRefutation.not_PF_T3SymIsHilbertPolyaOperator`,
+axiom-free): it demands an oracle that is complete on the whole critical
+line AND everywhere positive, and since a zero at `1/2 + it` forces one at
+`1/2 - it`, no function is both. A false Prop is equivalent to RH only if
+RH is false, so the sentence above cannot stand. Every theorem below that
+is fronted by this Prop is VACUOUS, and
+`RHConditionalChainClosure_2026_11_30` states that where the ledger and the
+manuscript can see it. The repaired `_Positive` variants in
+`HilbertPolyaIdentificationBulletproof` are untouched and are what a reader
+should use. Nothing true became false: no theorem here PROVES this Prop. -/
 
 /-- The PUBLISHED content of the Hilbert-Pólya conjecture: if a
     Hilbert-Pólya operator exists for ζ, then RH holds. This is
     the central conjectural content of the Hilbert-Pólya program.
 
-    Status: PUBLISHED CONJECTURE; encoded as a typed hypothesis. -/
+    Status (corrected 2026-11-30): **NOT a conjecture — this Prop is
+    PROVABLE**, because its antecedent `PF_T3SymIsHilbertPolyaOperator` is
+    false (refuted 2026-10-06, see above). `False → anything` is a theorem,
+    so `RHConditionalChainClosure_2026_11_30`'s
+    `hp_program_conjecture_is_provable` discharges this in three tokens.
+
+    That is a fact about this ENCODING, not about the Hilbert-Polya
+    conjecture, which is untouched: the published conjecture concerns an
+    operator whose spectrum is the zeta-zero ordinate SET, where this Prop
+    quantifies over an oracle required to be simultaneously line-complete
+    and positive. Use the `_Positive` variants for the live form. -/
 def HilbertPolyaProgramConjecture : Prop :=
   PF_T3SymIsHilbertPolyaOperator → RiemannHypothesis
 

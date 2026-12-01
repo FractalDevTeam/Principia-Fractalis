@@ -902,10 +902,59 @@ countability together with nonemptiness, and
 \texttt{positive\_on\_line\_zeta\_zero\_ordinates\_countable\_discharged}
 discharges countability \emph{unconditionally}. So the operator premise follows
 from the first premise alone, and the second premise is therefore logically
-equivalent to the Riemann Hypothesis itself. The corpus records this in its own
-words: \texttt{HilbertPolyaIdentificationPrecise.lean} states that discharging
-\texttt{PF\_T3SymIsHilbertPolyaOperator} is logically equivalent to
-discharging RH. The discharge is honest, and it transports nothing.
+equivalent to the Riemann Hypothesis itself. The discharge is honest, and it
+transports nothing.
+
+\emph{And a third reason, older than both and independent of the external
+settlement: the unrestricted form of the operator premise is not open but
+false.} On 2026-10-06 this corpus refuted
+\texttt{PF\_\allowbreak{}T3Sym\allowbreak{}Is\allowbreak{}Hilbert\allowbreak{}Polya\allowbreak{}Operator} ---
+the \emph{un}restricted Prop, not the positive variant discussed above ---
+together with seven siblings, axiom-free, from two results it already held.
+One argument kills all eight: r324 supplies an unconditional on-line zero with
+$1 < t < 15$; this tree's own \texttt{riemannZeta\allowbreak \_conj} turns it
+into a zero at $1/2 - it$; and no everywhere-positive oracle can enumerate a
+zero of negative ordinate. The other seven are
+\texttt{StripComplete\allowbreak PositiveOracle\allowbreak Exists},
+\texttt{OnLineOrdinate\allowbreak OracleExists}, the Berry--Keating, Connes and
+Bost--Connes encodings, and the two Mayer spectrum Props.
+
+Two consequences follow, and the second is sharp. Every implication fronted by
+one of the eight is a statement about an empty hypothesis class. And PF's
+\texttt{Hilbert\allowbreak{}Polya\allowbreak{}Program\allowbreak{}Conjecture}, which is \emph{defined} as
+that refuted Prop implying RH and whose docstring read ``PUBLISHED
+CONJECTURE'', is therefore a \textbf{theorem} --- discharged in three tokens by
+\texttt{hp\_\allowbreak program\_\allowbreak conjecture\_\allowbreak is\_\allowbreak provable}.
+That is a fact about this \emph{encoding} and not about the published
+Hilbert--P\'olya conjecture, which is untouched: the published conjecture
+concerns an operator whose spectrum is the $\zeta$-zero ordinate set, where the
+encoding demanded an oracle simultaneously complete on the whole critical line
+and everywhere positive. The corpus's repaired
+\texttt{\_Positive} variants are untouched and the refutation module proves it,
+exhibiting the refuting witness as lying outside their domain.
+
+\emph{Nothing true became false.} No theorem in this corpus \emph{proves} any
+of the eight, so every occurrence was a hypothesis or one side of a
+biconditional between two false Props. This is the removal of a vacuity, not
+the withdrawal of a result, and it says nothing whatever about the Riemann
+Hypothesis: refuting a false hypothesis neither proves nor disproves it. A free
+upgrade came with it --- the \emph{partial} Berry--Keating form carries no
+completeness clause, so the constant oracle at r324's zero satisfies it
+outright, replacing a vacuous conditional with a theorem.
+
+So this chapter's Hilbert--P\'olya route is closed from \textbf{both} ends, for
+reasons that do not depend on each other: the antecedent of the unrestricted
+form is false (2026-10-06, internal arithmetic), and the consequent of every
+form is available (2026-11-20, external settlement). The single citable record
+is
+\texttt{rh\_\allowbreak conditional\_\allowbreak chain\_\allowbreak closed\_\allowbreak from\_\allowbreak both\_\allowbreak ends}.
+It also carries the one direction that is neither vacuous nor inert: an
+implication $\mathrm{RH} \to X$ with $X$ other than RH is live content, and for
+the spectral route the external result collapses strip-surjectivity into
+on-line surjectivity --- the forward half needing no hypothesis at all --- so
+what remains open there is \texttt{OnLine\allowbreak Surjectivity\allowbreak Conjecture}
+alone. Ledger entries \texttt{rh-positive-complete-oracle-refuted} and
+\texttt{ch20-rh-conditional-chain-closed}; the coverage gate moves to $76$.
 
 \item \textbf{CONDITIONAL REDUCTION, module outside the gate} ---
 \texttt{rh\_below\_15\_conditional}, which places every $\Xi$-zero in the
