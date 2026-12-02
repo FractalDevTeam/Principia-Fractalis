@@ -1,232 +1,109 @@
-# Lean per-module status coverage — 2026-12-02 (CORRECTED same day)
+# Lean per-module status coverage — 2026-12-02 (THIRD revision, and the last by regex)
 
-## The correction, first
+## Three figures, two of them mine and wrong
 
-**An earlier version of this record said 223 claim-making modules declare no
-scope. The number is 190, and even 190 is an upper bound.** Both halves of the
-instrument over-reported, in the same direction, and the corpus was more honest
-than the instrument said both times. Both failures are stated here so the figure
-is auditable rather than trusted.
+| shipped | figure | why it was wrong |
+|---|---|---|
+| first | 223 claim-makers declare no scope | scope vocabulary too narrow; **and** the claim detector fires on ordinary mathematics (`complete`, `closure`, `master` are C*-algebra and PDE words here) |
+| second | the `MinimalRigidityForces*` family is "46 of 46 self-declaring" | **far too generous** — it counted `parametric` (45 of 46) and `ZERO project axioms` (46 of 46) as declarations. Hygiene is exactly what this record rules does not count, and in this family *parametric* means the clause is stated over the substrate assignment, which is a **strengthening** claim, not a limit. Counted backwards. |
+| **this one** | **13 of 46** carry a genuine limit declaration | tiered, and each tier is a limit on what is established |
 
-**Over-report 1 — the scope vocabulary was too narrow.** The
-`MinimalRigidityForces*` family (46 modules) declares itself **46 of 46** in its
-own idiom: conjuncts labelled *re-exported* or *alpha-independent*, a
-`DECLARED REDUNDANCY` notice, and two explicit `#audit_premises` adjudications,
-one of which reads *"`#audit_premises` reports them CONTAINED. That report is
-correct."* and then gives the reason the clauses are kept rather than deleted.
-The regex contained none of that vocabulary.
+**Stop iterating the pattern.** Three passes produced three answers. The
+instrument for "does this module declare its scope" is reading; what follows is
+what survived reading.
 
-**Over-report 2 — the claim detector fires on ordinary mathematics.** It flags
-any theorem whose name contains *complete*, *closure*, *master*, *resolution*.
-In this corpus those words are C*-algebra and PDE vocabulary:
-`SubstrateCompletionSimplicity`, `SubstrateUHFTraceIsFaithful`,
-`NS3D_LerayProjector`, `Analytic.MercerExpansionSummable`,
-`NavierStokes.FujitaKato1964.*`, `Analytic.MatrixEntry` (2,471 lines).
-**A theorem that the Leray projector is idempotent has nothing to scope.**
+## The rigidity family, by tier
 
-## Corrected result
+| tier | count |
+|---|---|
+| an audit adjudication (`#audit_premises` / `CONTAINED` / `DECLARED REDUNDANCY`) | **3** |
+| labels a conjunct *re-exported* or *alpha-independent* | **8** |
+| explicit limit language (not-a-discharge / does-not-prove / remains-open) | **4** |
+| **at least one of the above — genuinely declared** | **13** |
+| only `parametric` and/or hygiene — **not** declared | **33** |
+
+The 3 adjudications are the standard the other 33 should meet. One reads:
+
+> "Under the new substrate statements they are hypotheses, and
+> `#audit_premises` reports them CONTAINED. **That report is correct.** They are
+> kept, not deleted, for one reason: the clauses are true, and these bundles are
+> cited elsewhere as complete layer enumerations…"
+
+That is exemplary: it names the finding, accepts it, and gives the reason for
+keeping the clauses. **It also tells us what the honest scope of the family is**
+— a conjunct that is re-exported or alpha-independent does not follow from the
+rigidity hypothesis, and a conjunct that is literally a field of the hypothesis
+is returned rather than derived.
+
+## The 190 undeclared, decomposed by what the claim theorem is ABOUT
+
+Classifying by the claim theorem's statement rather than the filename — the
+filename is what mis-fired the first time:
 
 | | |
 |---|---|
-| `PF.lean` closure imports (all resolving) | **1,381** |
-| modules matching the claim-shaped-theorem test | **722** |
-| …declaring scope in the corpus's own vocabulary | **532** (74 per cent) |
-| …declaring none | **190** |
-| of those, clearly mathematical infrastructure *by module name* | **85** |
-| of those, not classified by that test | **105** |
-| of the 190, carrying only a hygiene claim | **162** |
+| alpha-identity modules (claim mentions two or more alpha constants) | **74** |
+| mathematics infrastructure | **83** |
+| neither | **33** |
 
-"ZERO project axioms" and "ZERO sorries" are **hygiene**, not scope: they say
-the proof is clean, not that the claim is bounded. They are deliberately **not**
-counted, because crediting them would flatter the corpus.
+**The alpha family is 74, not the 58 I first counted** — `^Alpha.*Bundle$` missed
+16, including `AlphaHodgeHyperbolicLadderBridges`,
+`AlphaNPHodgeCrossPowerProducts` and
+`AllNineAlphaNumericalBrackets_2026_06_24`. Reading them confirms they are all
+the same kind: a classical identity with alpha-labels substituted — Machin's
+formula as `pi/4 = alpha_BSD/3`, the Basel problem as `alpha_QG^4/24`,
+Gelfond–Schneider as `(alpha_YM^alpha_P)^alpha_P = 4`, cosh/sinh at
+`log alpha_Hodge` giving Lucas numbers. `AlphaIdentityFamilyStatus_2026_12_02`
+states that family's status and proves the representative case; its coverage
+claim should read **74**, not 58.
 
-**The 105 figure is a list to read, not a verdict.** Calling them
-"framework-level" would assert something the keyword test cannot deliver, which
-is the exact error this correction is about.
+## What is actually left, named
 
-## What is genuinely closed
+### The 33 rigidity modules with no genuine declaration
 
-* **The alpha-identity bundle family (58).**
-  `AlphaIdentityFamilyStatus_2026_12_02` cites
-  `AlphaWebDegreesOfFreedom_r124` (the alpha-web is rank-8 in nine unknowns,
-  `alpha_BSD` not pinned, the `1/4` free, three invariants redundant),
-  re-exports it so the dependency is real, and proves the representative case:
-  the Strassnitzky bundle's framework form is **equivalent to**
-  `arctan(1/2) + arctan(1/3) = pi/4`.
-* **The `MinimalRigidityForces*` family (46).** Already self-declaring, 46 of
-  46. **Nothing to do, and nothing to "fix".**
+* `MinimalRigidityForces143ProblemCoherence`
+* `MinimalRigidityForcesAlphaArchitecturalIdentities`
+* `MinimalRigidityForcesAlphaBasisDecomposition`
+* `MinimalRigidityForcesAlphaSkeletonLogLayer`
+* `MinimalRigidityForcesConsciousnessMassBridge`
+* `MinimalRigidityForcesCosmologicalSuppression`
+* `MinimalRigidityForcesCrossMillenniumMoreInvariants`
+* `MinimalRigidityForcesCrossMillenniumSharedInvariants`
+* `MinimalRigidityForcesFrameworkExperimentalWins`
+* `MinimalRigidityForcesGraphIsomorphismPrediction`
+* `MinimalRigidityForcesH3CombinatorialStructure`
+* `MinimalRigidityForcesH3CoxeterGeometry`
+* `MinimalRigidityForcesH3UnifiedAlgebraicStructure`
+* `MinimalRigidityForcesHermitianRealization`
+* `MinimalRigidityForcesHodgeGroundStateClean`
+* `MinimalRigidityForcesIBMGaloisPair`
+* `MinimalRigidityForcesIBMNineWayBound`
+* `MinimalRigidityForcesIBMSearchRange`
+* `MinimalRigidityForcesIITPhiThreshold`
+* `MinimalRigidityForcesIITSaturationIdentity`
+* `MinimalRigidityForcesM1Glueball`
+* `MinimalRigidityForcesModularSphereBridge`
+* `MinimalRigidityForcesNeutrinoRatio`
+* `MinimalRigidityForcesNonClayAlphas`
+* `MinimalRigidityForcesNonClayAlphasExtended`
+* `MinimalRigidityForcesNonClayAlphasFinal`
+* `MinimalRigidityForcesParticlePhysicsCapstone`
+* `MinimalRigidityForcesPerelmanAnchoredCascade`
+* `MinimalRigidityForcesPerelmanWEntropyScaling`
+* `MinimalRigidityForcesPiRationalSubstructure`
+* `MinimalRigidityForcesScalarFingerprints`
+* `MinimalRigidityForcesSharpBracketSaturation`
+* `MinimalRigidityForcesSpectralGapContent`
 
-## The 190, by name — infrastructure first
+### The 33 that are neither alpha nor infrastructure
 
-### Clearly mathematical infrastructure by name (85)
-
-* `PF.AlphaGaussianIntegralBundle`
-* `PF.AlphaNPSubstrateOverdeterminationBundle`
-* `PF.Analytic.CosineKernelPositiveDefinite`
-* `PF.Analytic.HPPositiveViaHardyAndCountability_r281`
-* `PF.Analytic.HankelTermwiseInterchange`
-* `PF.Analytic.KernelSelfSimilarityHilbertSchmidt`
-* `PF.Analytic.KernelSelfSimilarityUniform`
-* `PF.Analytic.MatrixEntry`
-* `PF.Analytic.MercerExpansionSummable`
-* `PF.Analytic.RayleighRitzUpperBound`
-* `PF.Analytic.RiemannXiBottomEdgeUnconditional_r329b`
-* `PF.Analytic.RiemannXiThetaBoxEnclosure_r331a`
-* `PF.Analytic.TraceLimit`
-* `PF.Analytic.TruncatedOperatorPSD`
-* `PF.Analytic.UnifiedClayClosureViaFullyAtomicResiduals_r283`
-* `PF.Analytic.UnifiedClayClosureViaHardyAtomic_r282`
-* `PF.Analytic.UnifiedClayClosureViaRouteBSpecificXiAndRiemann1859AndFullPinning_r289`
-* `PF.Analytic.Xi15CompletedZeta0Reduction_r308`
-* `PF.Analytic.XiRealWitness`
-* `PF.Analytic.XiThetaIntegral`
-* `PF.ForMathlib.CfcMemTwoSidedIdeal`
-* `PF.GaussLevelThree_r211`
-* `PF.NS3D_ConcreteDivFreeHsInner`
-* `PF.NS3D_ConcreteDivFreeHsNorm`
-* `PF.NS3D_ConcreteDivFreeVectorSpace`
-* `PF.NS3D_DivFreeLinearEquiv`
-* `PF.NS3D_EvolutionRHS`
-* `PF.NS3D_FullSubstrateNSCapstone`
-* `PF.NS3D_GalerkinTruncation`
-* `PF.NS3D_HeatEnergyDecay`
-* `PF.NS3D_HeatEnergyMonotone`
-* `PF.NS3D_HeatEquationPerMode`
-* `PF.NS3D_HeatExpFormula`
-* `PF.NS3D_HeatGlobalEnergyDecay`
-* `PF.NS3D_HeatLerayCommutation`
-* `PF.NS3D_HeatSemigroup`
-* `PF.NS3D_HeatSemigroupHsContraction`
-* `PF.NS3D_HeatSemigroupProperty`
-* `PF.NS3D_LerayProjector`
-* `PF.NS3D_LerayProjectorLinear`
-* `PF.NS3D_MeanZeroDivFree`
-* `PF.NS3D_NonlinearBilinear`
-* `PF.NS3D_NonlinearScaling`
-* `PF.NS3D_NonlinearZeroMode`
-* `PF.NS3D_StokesOperator`
-* `PF.NS3D_StokesPositivity`
-* `PF.NS3D_StokesSymmetric`
-* `PF.NS3D_SupportedSubmodule`
-* `PF.NS3D_Wave51BFullClosure`
-* `PF.NavierStokes.FujitaKato1964.ConvectiveDerivative`
-* `PF.NavierStokes.FujitaKato1964.FourierDivFree`
-* `PF.NavierStokes.FujitaKato1964.HeatEvolveLinear`
-* `PF.NavierStokes.FujitaKato1964.HeatLerayCompose`
-* `PF.NavierStokes.FujitaKato1964.HeatLerayContractsSobolev`
-* `PF.NavierStokes.FujitaKato1964.HeatPreservesDivFree`
-* `PF.NavierStokes.FujitaKato1964.LerayImageIsDivFree`
-* `PF.NavierStokes.FujitaKato1964.LerayLinear`
-* `PF.NavierStokes.FujitaKato1964.LerayProjectorFourier`
-* `PF.NavierStokes.FujitaKato1964.LerayProjectorOperator`
-* `PF.NavierStokes.FujitaKato1964.SmallDataInH12`
-* `PF.NavierStokes.FujitaKato1964.SobolevSeminormFiniteness`
-* `PF.NavierStokes.FujitaKato1964.SobolevSeminormVector`
-* `PF.NavierStokes.FujitaKato1964.VectorPartialDeriv`
-* `PF.Operators.VAlphaPMapDischarge`
-* `PF.Operators.VariationalDischarge`
-* `PF.Referee.MinimalSubstrateRigiditySector2`
-* `PF.Referee.MinimalSubstrateRigidityUnified`
-* `PF.Referee.SubstrateRigidityCrossDomainSuperCapstone`
-* `PF.SubstrateBase3Embed`
-* `PF.SubstrateBase3Levels`
-* `PF.SubstrateBase3RingHom`
-* `PF.SubstrateCompletionSimplicity`
-* `PF.SubstrateCondExpContraction`
-* `PF.SubstrateConditionalExpectation`
-* `PF.SubstrateDirectLimit`
-* `PF.SubstrateDirectLimitSimplicity`
-* `PF.SubstrateMatrixUnitaryAveraging`
-* `PF.SubstrateSpectralBump`
-* `PF.SubstrateTimelessFieldNorm`
-* `PF.SubstrateUHFTraceIsFaithful`
-* `PF.SubstrateUHFTraceIsPositive`
-* `PF.SubstrateUHFTraceIsStarPreserving`
-* `PF.SubstrateUHFTraceLipschitz`
-* `PF.SubstrateUHFTraceOnLambdaMatrixClosedForm`
-* `PF.SubstrateUHFTraceOnSkeletonMatrices`
-
-### Not classified by the keyword test (105) — read before judging
-
-* `PF.AllNineAlphaNumericalBrackets_2026_06_24`
-* `PF.AlphaArctanStrassnitzkyBundle`
-* `PF.AlphaArctanSumPiBundle`
-* `PF.AlphaBSDIntegralBundle`
-* `PF.AlphaBaselSumBundle`
-* `PF.AlphaBerahaNumberBundle`
-* `PF.AlphaBernoulliFrameworkBundle`
-* `PF.AlphaComplexUnitAlgebraBundle`
-* `PF.AlphaDifferenceOfSquaresBundle`
-* `PF.AlphaEulerIdentityComplexBundle`
-* `PF.AlphaExpDirectBundle`
-* `PF.AlphaExponentialDecayIntegralBundle`
-* `PF.AlphaFiveFourthsUnifiedBundle`
-* `PF.AlphaFourAxisLinearIdentitiesBundle`
-* `PF.AlphaGammaAtAlphaBundle`
-* `PF.AlphaGammaFunctionAxisAnchorBundle`
-* `PF.AlphaGelfondSchneiderBundle`
-* `PF.AlphaGeometricSeriesBundle`
-* `PF.AlphaGoldenAnglePhyllotaxisBundle`
 * `PF.AlphaGoldenTrigIdentitiesBundle`
-* `PF.AlphaHarmonicTwoBundle`
-* `PF.AlphaHodgeGoldenIdentitiesBundle`
-* `PF.AlphaHodgeHyperbolicFibonacciLadderExtension`
-* `PF.AlphaHodgeHyperbolicLadderBridges`
-* `PF.AlphaHodgeHyperbolicLadderRanks6And7`
-* `PF.AlphaHodgeHyperbolicLadderRanks8And9`
-* `PF.AlphaHodgeHyperbolicLucasLadderExtension`
-* `PF.AlphaHodgeHyperbolicSixFoldBundle`
-* `PF.AlphaHodgePowerFibonacciRecursionBundle`
-* `PF.AlphaHodgeSelfConjugationBundle`
-* `PF.AlphaHodgeSqrtFiveBundle`
-* `PF.AlphaInverseTrigAxisAnchorBundle`
-* `PF.AlphaLeibnizIntegralBundle`
-* `PF.AlphaLeibnizSeriesBundle`
 * `PF.AlphaMachinFormulaBundle`
-* `PF.AlphaMachinLikePiFormulasBundle`
-* `PF.AlphaMediantFareyBundle`
-* `PF.AlphaNPHodgeCrossPowerProducts`
-* `PF.AlphaNPVietaGaloisConnectionBundle`
-* `PF.AlphaNSBSDHigherPowersBundle`
-* `PF.AlphaNSBSDLinearCombinations`
-* `PF.AlphaNSBSDPowersRank7To9`
-* `PF.AlphaNSBSDQGRatioBundle`
-* `PF.AlphaPNewtonIterationBundle`
-* `PF.AlphaParityComplexExponentialBundle`
-* `PF.AlphaPentagonalCosBundle`
-* `PF.AlphaPentagonalSinBundle`
-* `PF.AlphaPiAxesRatioBundle`
-* `PF.AlphaPythagoreanTripleBundle`
-* `PF.AlphaQGFundamentalPeriodAnchorBundle`
-* `PF.AlphaQGRank13To16ZetaEight`
-* `PF.AlphaQGRationalAxesProductBundle`
-* `PF.AlphaQGTwelfthZetaSixBridge`
-* `PF.AlphaRHYMHigherPowersBundle`
-* `PF.AlphaRationalAlgebraicRatiosBundle`
-* `PF.AlphaRationalDecompositionBundle`
-* `PF.AlphaSelfInvolutionBundle`
-* `PF.AlphaSilverRatioBundle`
-* `PF.AlphaSqrtPiViaQGDividedByPBundle`
-* `PF.AlphaStirlingFormulaBundle`
-* `PF.AlphaThreePiTripleIdentity`
-* `PF.AlphaTrigDirectBundle`
-* `PF.AlphaTrigIntegralAxisAnchorBundle`
-* `PF.AlphaTrigPiAlphaBundle`
-* `PF.AlphaTrigTangentExtension`
-* `PF.AlphaTripleProductBundle`
-* `PF.AlphaWallisProductBundle`
-* `PF.AlphaYMHyperbolicLogBundle`
-* `PF.AlphaZetaFourSumBundle`
 * `PF.Ch09QuantumEnhancementRefutationAttempt`
 * `PF.ClassicalAnchoringMetaCapstone_2026_06_17`
-* `PF.CrossAxisProductGapFills`
-* `PF.CrossMillenniumAlgebraicAxisCrossBridges`
-* `PF.CrossMillenniumHodgeNPRatios`
-* `PF.FrameworkMillenniumAnswerMaster`
 * `PF.Lambda0CrossClassStructure_2026_06_25`
 * `PF.Lambda0SquaredClosedForms_2026_06_25`
 * `PF.PerelmanCascadeComplete_r127`
-* `PF.Poincare_FrameworkMillenniumAnswer`
 * `PF.PrincipiaFractalisMillenniumPositionAtHEAD_r302`
 * `PF.PrincipiaFractalisMillenniumPositionUniqueness_r303`
 * `PF.Referee.MinimalRigidityForces143ProblemCoherence`
@@ -254,8 +131,13 @@ is the exact error this correction is about.
 * `PF.TuringEncoding.Cohen2025_PNeqNP_Spectral_NamedAnchors_2026_06_19`
 * `PF.VAlphaNotConfining_r348`
 
-## Instrument lesson
+Several appear on both lists; that is not double counting, it is the same module
+classified on two different axes (family membership, and declaration status).
 
-Two keyword tests of mine over-reported in the same measurement and in the same
-direction. **Before reporting a coverage gap: sample the flagged set and read
-it.** Everything above is what survived that.
+## Instrument lesson, stated so it is not repeated
+
+Keyword classification of *honesty language* does not converge. Scope language
+has no fixed vocabulary, hygiene claims look like scope claims to a regex, and a
+word can mean the opposite of what the pattern assumes (`parametric`). Three
+iterations, three answers, two of them wrong in opposite directions. Sample and
+read; quote the tiered count, never a single number.

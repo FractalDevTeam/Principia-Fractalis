@@ -1244,7 +1244,28 @@ def entry_alpha_identity_family_status : ClaimEntry where
     to scope. Hygiene claims ('ZERO project axioms', 'ZERO sorries') are \
     deliberately NOT counted as scope, since crediting them would flatter the \
     corpus. The remaining 105 are a list to read, not a verdict. Nothing \
-    renamed, reproved or weakened; every bundle's theorem stands."
+    renamed, reproved or weakened; every bundle's theorem stands. CORRECTED \
+    A SECOND TIME, and this correction is to my own correction: I then said the \
+    MinimalRigidityForces* family is '46 OF 46' self-declaring, which was FAR \
+    TOO GENEROUS -- it counted `parametric` (45 of 46) and 'ZERO project \
+    axioms' (46 of 46) as declarations. Hygiene is exactly what I ruled does \
+    not count, and in that family `parametric` means the clause is stated over \
+    the substrate assignment, i.e. a STRENGTHENING claim, not a limit, so I \
+    counted it backwards. TIERED AND HONEST: 3 carry an audit adjudication \
+    (#audit_premises / CONTAINED / DECLARED REDUNDANCY), 8 label a conjunct \
+    re-exported or alpha-independent, 4 carry explicit limit language, so 13 OF \
+    46 are genuinely declared and 33 are not. Those 33 are named in the codex \
+    record and are real remaining work; the 3 adjudications are the standard \
+    they should meet. ALSO CORRECTED: the alpha-identity family is 74 modules, \
+    not the 58 this entry claims -- classifying by the claim theorem's subject \
+    rather than the filename finds 16 more, and reading confirms all are the \
+    same kind (a classical identity with alpha-labels substituted: Machin, \
+    Basel, Gelfond-Schneider, the Lucas ladder at log alpha_Hodge). THE \
+    INSTRUMENT LESSON, since three regex passes gave three answers and two were \
+    wrong in opposite directions: keyword classification of honesty language \
+    does not converge -- scope language has no fixed vocabulary, hygiene looks \
+    like scope to a regex, and a word can mean the opposite of what the pattern \
+    assumes. Sample and read; quote the tiered count, never a single number."
   obligation := PLift.up @PF.Referee.AlphaIdentityFamilyStatus.alpha_identity_family_status
 
 /-- The BSD rank frontier, named: one elementary Prop, not proved. -/
