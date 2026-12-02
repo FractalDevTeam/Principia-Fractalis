@@ -146,6 +146,7 @@ import PF.BSDRankUpperBound_2026_12_01
 import PF.BSDRankOneFromGenerator_2026_12_01
 import PF.Referee.AggregatorBundleVacuity_2026_12_01
 import PF.Referee.PrioritySubstrateDischargeVacuity_2026_12_01
+import PF.Referee.Wave56CascadeCollapse_2026_12_02
 
 namespace PF.Referee.BookClaimLedger
 
@@ -1145,6 +1146,50 @@ def entry_priority_discharge_vacuity : ClaimEntry where
     rather than open, and nothing here advances any of them. Nothing renamed, \
     deleted or weakened."
   obligation := PLift.up @PF.Referee.PrioritySubstrateDischargeVacuity.six_priority_discharges_all_iff_True
+
+def entry_wave56_cascade_collapse : ClaimEntry where
+  id := "wave56-cascade-collapses-to-one-conjunct"
+  source := "codex/TRUE_PROP_AUDIT_2026-08-01.md section 0 and section 5 / 2026-12-02"
+  register := .proved
+  inventoryStatus := "KERNEL-VERIFIED (collapse)"
+  leanName := "PF.Referee.Wave56CascadeCollapse.cascade_delivers_exactly_one_conditional_conjunct"
+  statement := type_of% @PF.Referee.Wave56CascadeCollapse.cascade_delivers_exactly_one_conditional_conjunct
+  note := "Closes the HEADLINE finding of the 2026-08-01 Prop := True audit, \
+    four months after it was raised. That audit opened with this cascade: the \
+    framework's top-level cross-millennium theorem concludes a six-fold \
+    conjunction in which FIVE OF THE SIX CONJUNCTS ARE True, so only R1 \
+    carries content and R1 is itself behind two unproved hypotheses. Its \
+    section 5 allowed two treatments -- give the placeholders content as r182 \
+    did for BSD, or remove them from the conjunction so the capstone states \
+    what it proves. The FIRST was taken for BSD the same day \
+    (BSDRankChainReal_r182, four clauses with no True in them plus \
+    clause_three_is_inhabited). The second was never taken for the other four, \
+    and measured before writing: NO theorem anywhere stated what the \
+    conclusion amounts to. Now proved: each of R2-R6 iff True, and \
+    cascade_conclusion_iff_R1 -- the six-fold conclusion is equivalent to its \
+    FIRST CONJUNCT ALONE. So the cascade delivers one conditional and five \
+    tautologies. IN FAIRNESS, and it is why this is a missing statement rather \
+    than a concealment: all five placeholders have carried a VACUITY BANNER \
+    since 2026-08-04, their own section says 'documentation placeholders, NOT \
+    axioms; each is defined as True so the cascade is axiom-free', and the file \
+    carries a Prop asserting the meta-cascade is framework-internal and not a \
+    Clay discharge. What was missing was the arithmetic. REMOVAL CONDITION, \
+    MEASURED over 6,860 mathlib files at this pin, not asserted: (R4) Hodge \
+    codim-2 and (R6) YM continuum lift CANNOT BE STATED here at all -- \
+    ChowGroup 0 files, AlgebraicCycle 0, ComplexManifold 0, Wightman 0, \
+    Osterwalder 0 -- which is absent infrastructure, a different thing from \
+    neglect; (R2) and (R3) are not blocked that way (riemannZeta 9 files, \
+    SchwartzMap 3, and the corpus owns the faithful Fefferman statement and \
+    VorticityAPrioriBound), so they have targets when someone does that work, \
+    and this file deliberately does not attempt them. ALSO RECORDED: a naming \
+    hazard that broke the first draft -- TWO distinct Props share the final \
+    component PolylogEigenvalueConjecture, one in \
+    PolylogConjecturePrimeDecoupledAttempt and one in TuringEncoding, and the \
+    cascade uses the TuringEncoding one, so opening the other namespace \
+    silently retargets the statement to a different proposition. Everything is \
+    fully qualified. Nothing renamed, deleted or weakened; the five \
+    placeholders and all their use sites stand."
+  obligation := PLift.up @PF.Referee.Wave56CascadeCollapse.cascade_delivers_exactly_one_conditional_conjunct
 
 /-- The BSD rank frontier, named: one elementary Prop, not proved. -/
 def entry_bsd_rank_frontier_open : ClaimEntry where
@@ -2462,6 +2507,7 @@ def ledger : List ClaimEntry :=
     entry_bsd_rank_frontier_open, entry_bsd_rank_one_generator,
     entry_h3_settled, entry_h4_sweep,
     entry_aggregator_bundle_vacuity, entry_priority_discharge_vacuity,
+    entry_wave56_cascade_collapse,
     entry_bsd_clay_v5, entry_bsd_heegner,
     -- Hodge
     entry_hodge_derham, entry_hodge_clay, entry_hodge_numeric_refutation,
@@ -2503,9 +2549,9 @@ asserted. They are deliberately cheap, so they can run in CI. -/
 /-- Coverage gate: the ledger has the expected number of entries. Bump
     this deliberately when an entry is added, so a silent deletion fails
     the build. -/
-theorem ledger_coverage : ledger.length = 84 := rfl
+theorem ledger_coverage : ledger.length = 85 := rfl
 
-/-- **The honesty gate.** Twelve of these thirty-eight entries are *not* in the
+/-- **The honesty gate.** Twelve of these thirty-nine entries are *not* in the
     `proved` register, and the type system has already forced each to
     discharge its own obligation — in particular the three `analogue`
     entries each exhibit, in the kernel, what the encoded claim is
@@ -2552,10 +2598,11 @@ theorem ledger_registers :
     entry_h3_settled.register = .proved ∧
     entry_h4_sweep.register = .proved ∧
     entry_aggregator_bundle_vacuity.register = .proved ∧
-    entry_priority_discharge_vacuity.register = .proved :=
+    entry_priority_discharge_vacuity.register = .proved ∧
+    entry_wave56_cascade_collapse.register = .proved :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
    rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
-   rfl, rfl, rfl, rfl⟩
+   rfl, rfl, rfl, rfl, rfl⟩
 
 /-- **★ The carriers, by `rfl`.**
 
@@ -2621,5 +2668,6 @@ theorem analogue_entries_disclosed :
 #print axioms entry_h4_sweep
 #print axioms entry_aggregator_bundle_vacuity
 #print axioms entry_priority_discharge_vacuity
+#print axioms entry_wave56_cascade_collapse
 
 end PF.Referee.BookClaimLedger
