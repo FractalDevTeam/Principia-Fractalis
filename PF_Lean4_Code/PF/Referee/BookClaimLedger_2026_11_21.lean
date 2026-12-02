@@ -147,6 +147,7 @@ import PF.BSDRankOneFromGenerator_2026_12_01
 import PF.Referee.AggregatorBundleVacuity_2026_12_01
 import PF.Referee.PrioritySubstrateDischargeVacuity_2026_12_01
 import PF.Referee.Wave56CascadeCollapse_2026_12_02
+import PF.Referee.AlphaIdentityFamilyStatus_2026_12_02
 
 namespace PF.Referee.BookClaimLedger
 
@@ -1190,6 +1191,45 @@ def entry_wave56_cascade_collapse : ClaimEntry where
     fully qualified. Nothing renamed, deleted or weakened; the five \
     placeholders and all their use sites stand."
   obligation := PLift.up @PF.Referee.Wave56CascadeCollapse.cascade_delivers_exactly_one_conditional_conjunct
+
+def entry_alpha_identity_family_status : ClaimEntry where
+  id := "alpha-identity-bundle-family-status"
+  source := "Lean per-module status coverage / 2026-12-02"
+  register := .proved
+  inventoryStatus := "KERNEL-VERIFIED (family status)"
+  leanName := "PF.Referee.AlphaIdentityFamilyStatus.alpha_identity_family_status"
+  statement := type_of% @PF.Referee.AlphaIdentityFamilyStatus.alpha_identity_family_status
+  note := "The Lean-side counterpart to the book's per-chapter Verification \
+    status blocks, which are now complete. MEASURED over PF.lean's closure \
+    (1,381 imports, all resolving): 722 modules declare a capstone- or \
+    discharge-shaped theorem, 499 of them declare their scope under some \
+    convention, and 223 declare none -- of which 58 are the Alpha*Bundle \
+    family, the largest undeclared cluster. Scope language was counted \
+    generously (Scope, Status, Honest scope, What this does not, NOT a \
+    discharge, VACUITY BANNER, Removal condition, remains open, ADDITIVE \
+    ONLY), so the 499 is a floor not a flattery. THE ANALYSIS WAS NEVER THE \
+    GAP and is not restated here: AlphaWebDegreesOfFreedom_r124 already proves \
+    the alpha-web is a RANK-8 SYSTEM IN NINE UNKNOWNS whose solution set is \
+    one-dimensional, that alpha_BSD is NOT PINNED, that the 1/4 offset is a \
+    FREE PARAMETER and that three of the eleven invariants are REDUNDANT -- \
+    its own capstone docstring says calling the web rigid is not accurate -- \
+    and AlphaArchitecturalIdentities says in its header that the identities \
+    hold OF the chosen values and are not derivations of them. The gap was \
+    that a referee reading a bundle met no pointer to either. This file cites \
+    them, RE-EXPORTS them so the dependency is real (deleting either breaks \
+    compilation), and proves the representative case rather than asserting it: \
+    with alpha_YM = 2, alpha_RH = 3/2, alpha_Poincare = 1 and \
+    alpha_BSD = 3pi/4, the Strassnitzky bundle's framework form is EQUIVALENT \
+    TO the classical arctan(1/2) + arctan(1/3) = pi/4, so the substitution is \
+    the whole of the framework's contribution to it. The identity is true, \
+    correctly proved, and cannot be evidence for the alpha-values because it \
+    holds of them. NOT SAID: that the alpha-values are arbitrary -- the P and \
+    NP values are IBM-Quantum measurements and entry_alpha_values registers \
+    the set .posit; auditing a measurement as a defect is a different error. \
+    NOT COVERED: the other 165 unscoped claim-makers, named as a list in \
+    codex/LEAN_MODULE_STATUS_COVERAGE_2026-12-02.md rather than described. \
+    Nothing renamed, reproved or weakened; every bundle's theorem stands."
+  obligation := PLift.up @PF.Referee.AlphaIdentityFamilyStatus.alpha_identity_family_status
 
 /-- The BSD rank frontier, named: one elementary Prop, not proved. -/
 def entry_bsd_rank_frontier_open : ClaimEntry where
@@ -2507,7 +2547,7 @@ def ledger : List ClaimEntry :=
     entry_bsd_rank_frontier_open, entry_bsd_rank_one_generator,
     entry_h3_settled, entry_h4_sweep,
     entry_aggregator_bundle_vacuity, entry_priority_discharge_vacuity,
-    entry_wave56_cascade_collapse,
+    entry_wave56_cascade_collapse, entry_alpha_identity_family_status,
     entry_bsd_clay_v5, entry_bsd_heegner,
     -- Hodge
     entry_hodge_derham, entry_hodge_clay, entry_hodge_numeric_refutation,
@@ -2549,9 +2589,9 @@ asserted. They are deliberately cheap, so they can run in CI. -/
 /-- Coverage gate: the ledger has the expected number of entries. Bump
     this deliberately when an entry is added, so a silent deletion fails
     the build. -/
-theorem ledger_coverage : ledger.length = 85 := rfl
+theorem ledger_coverage : ledger.length = 86 := rfl
 
-/-- **The honesty gate.** Twelve of these thirty-nine entries are *not* in the
+/-- **The honesty gate.** Twelve of these forty entries are *not* in the
     `proved` register, and the type system has already forced each to
     discharge its own obligation — in particular the three `analogue`
     entries each exhibit, in the kernel, what the encoded claim is
@@ -2599,10 +2639,11 @@ theorem ledger_registers :
     entry_h4_sweep.register = .proved ∧
     entry_aggregator_bundle_vacuity.register = .proved ∧
     entry_priority_discharge_vacuity.register = .proved ∧
-    entry_wave56_cascade_collapse.register = .proved :=
+    entry_wave56_cascade_collapse.register = .proved ∧
+    entry_alpha_identity_family_status.register = .proved :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
    rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
-   rfl, rfl, rfl, rfl, rfl⟩
+   rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- **★ The carriers, by `rfl`.**
 
@@ -2669,5 +2710,6 @@ theorem analogue_entries_disclosed :
 #print axioms entry_aggregator_bundle_vacuity
 #print axioms entry_priority_discharge_vacuity
 #print axioms entry_wave56_cascade_collapse
+#print axioms entry_alpha_identity_family_status
 
 end PF.Referee.BookClaimLedger
