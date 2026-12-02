@@ -144,6 +144,7 @@ import PF.Analytic.RHConditionalChainClosure_2026_11_30
 import PF.Ch24RankRegistry_2026_12_01
 import PF.BSDRankUpperBound_2026_12_01
 import PF.BSDRankOneFromGenerator_2026_12_01
+import PF.Referee.AggregatorBundleVacuity_2026_12_01
 
 namespace PF.Referee.BookClaimLedger
 
@@ -1013,6 +1014,64 @@ def entry_h4_sweep : ClaimEntry where
     already carries. NOTHING deleted and nothing withdrawn; 1,335 of 1,341 \
     capstones use every hypothesis they declare."
   obligation := PLift.up @PF.Referee.H4CapstoneHypothesisSweep.h4_sweep_carried_out
+
+def entry_aggregator_bundle_vacuity : ClaimEntry where
+  id := "aggregator-bundle-vacuity-five-fully-empty"
+  source := "codex/TRUE_PROP_AUDIT_2026-08-01.md section 5 / 2026-12-01"
+  register := .proved
+  inventoryStatus := "KERNEL-VERIFIED (bundle-level disclosure)"
+  leanName := "PF.Referee.AggregatorBundleVacuity.five_bundles_all_iff_True"
+  statement := type_of% @PF.Referee.AggregatorBundleVacuity.five_bundles_all_iff_True
+  obligation := PLift.up @PF.Referee.AggregatorBundleVacuity.five_bundles_all_iff_True
+  note := "The marker layer was already disclosed and this entry does not \
+    claim otherwise: re-measured 2026-12-01, comment-stripped, the tree holds \
+    226 `Prop := True` definitions, 90 carrying the explicit VACUITY BANNER \
+    placed by the 2026-08-04 sweep and 215 of 226 carrying a banner or \
+    disclosing prose in scope; the other eleven are each covered by a dated \
+    instrument (11-23 the seven dotted-name Hodge conditions, which also \
+    corrected ASSERTED from 8 to 15; 11-25 Andrews-Curtis and the GI \
+    citations; 11-27 the three Clay-axis markers) or by a kernel equivalence \
+    (wave56_5_gaps_all_iff_True, osrp_two_props_all_iff_True, \
+    mumford_nine_props_all_iff_True, heegner_pair_both_iff_True). ZERO are \
+    left undisclosed. What was missing is one level up: the banners sit on the \
+    FIELDS, and no declaration said an entire capstone BUNDLE is logically \
+    empty -- the objection the 11-23 file raised for its seven and nobody \
+    generalised. MEASURED over all 455 structures: 46 carry a True-bodied \
+    field, 104 such fields between them, 45 of the 46 in the closure, and FIVE \
+    are fully vacuous -- FrameworkMetaArchitecture 12/12, \
+    FrameworkResourceSynthesisWave47 10/10, \
+    MumfordFirstPrinciplesPrerequisites 8/8, FrameworkHeadlineWave29To39 7/7, \
+    CrossMillenniumOpenFrontierInventory.Inventory 6/6. Forty-three declared \
+    fields, every one True. Each is now proved equivalent to True FROM ITS OWN \
+    capstone theorem, so nothing is asserted that the corpus had not already \
+    asserted; the five are proved mutually equivalent, which is the measure of \
+    the cost (a twelve-field meta-architecture and a six-axis open-frontier \
+    inventory are the same proposition); and three are proved to transport \
+    nothing, via provable_antecedent_is_inert from the O-DET result, so none \
+    can ever be a premise. IN FAIRNESS, and it is why this is disclosure and \
+    not a downgrade: all five files already disclaim DISCHARGE in their own \
+    headers (META-AGGREGATION ONLY, bundling != discharge), Wave47 says its \
+    bundle holds trivially, and the 2026-11-10 rewire pinned each *_holds to a \
+    real capstone via `have _ :=` so deleting real content breaks the build. \
+    But not-a-discharge and logically-empty are different claims and only the \
+    weaker was stated. The axiom bar corroborates independently: four of the \
+    five equivalences print `does not depend on any axioms`, which per the \
+    11-27 adjudication identifies a declaration stating True, while \
+    frameworkMetaArchitecture_iff_True carries the three BECAUSE the 11-10 \
+    rewire works -- so the bar distinguishes a rewired bundle from an \
+    un-rewired one, and extending that rewire to the other four is the \
+    recommendation. Also repaired: ONE docstring in the corpus denied its own \
+    vacuity rather than omitting it -- HeegnerHypothesis at \
+    BSD_GrossZagier1986Formalization.lean:174 was documented `content-bearing \
+    (NOT True-shaped)` while its body is True and both binders are discarded, \
+    contradicting its own file header; the 11-29 sweep withdrew that phrasing \
+    from the two siblings in BSD_HeegnerRank1Proof.lean and missed this third \
+    site. Withdrawn in place, repointed at the faithful HeegnerSplitCondition \
+    and at heegner_true_identifies_distinct_fields. NOTHING renamed, deleted \
+    or weakened anywhere, and the open mathematics behind the ASSERTED markers \
+    (Bochner-Minlos on nuclear spaces, Wightman reconstruction, Schwartz \
+    reflection, mass-gap propagation, OS-RP compatibility, Mumford from first \
+    principles) is NOT advanced by this and must not be cited as if it were."
 
 /-- The BSD rank frontier, named: one elementary Prop, not proved. -/
 def entry_bsd_rank_frontier_open : ClaimEntry where
@@ -2329,6 +2388,7 @@ def ledger : List ClaimEntry :=
     entry_ch24_rank_registry, entry_bsd_rank_upper_engine,
     entry_bsd_rank_frontier_open, entry_bsd_rank_one_generator,
     entry_h3_settled, entry_h4_sweep,
+    entry_aggregator_bundle_vacuity,
     entry_bsd_clay_v5, entry_bsd_heegner,
     -- Hodge
     entry_hodge_derham, entry_hodge_clay, entry_hodge_numeric_refutation,
@@ -2370,9 +2430,9 @@ asserted. They are deliberately cheap, so they can run in CI. -/
 /-- Coverage gate: the ledger has the expected number of entries. Bump
     this deliberately when an entry is added, so a silent deletion fails
     the build. -/
-theorem ledger_coverage : ledger.length = 82 := rfl
+theorem ledger_coverage : ledger.length = 83 := rfl
 
-/-- **The honesty gate.** Twelve of these thirty-six entries are *not* in the
+/-- **The honesty gate.** Twelve of these thirty-seven entries are *not* in the
     `proved` register, and the type system has already forced each to
     discharge its own obligation — in particular the three `analogue`
     entries each exhibit, in the kernel, what the encoded claim is
@@ -2417,10 +2477,11 @@ theorem ledger_registers :
     entry_bsd_rank_frontier_open.register = .openStatement ∧
     entry_bsd_rank_one_generator.register = .proved ∧
     entry_h3_settled.register = .proved ∧
-    entry_h4_sweep.register = .proved :=
+    entry_h4_sweep.register = .proved ∧
+    entry_aggregator_bundle_vacuity.register = .proved :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
    rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
-   rfl, rfl⟩
+   rfl, rfl, rfl⟩
 
 /-- **★ The carriers, by `rfl`.**
 
@@ -2484,5 +2545,6 @@ theorem analogue_entries_disclosed :
 #print axioms entry_bsd_rank_one_generator
 #print axioms entry_h3_settled
 #print axioms entry_h4_sweep
+#print axioms entry_aggregator_bundle_vacuity
 
 end PF.Referee.BookClaimLedger

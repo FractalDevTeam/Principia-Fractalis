@@ -167,10 +167,31 @@ structure ImaginaryQuadraticData where
     abstract this as a typed Prop indexed by the curve `E` and the
     imaginary quadratic data `K`.
 
-    The Heegner hypothesis as a Prop is content-bearing (NOT `True`-
-    shaped) at the framework's encoding layer — it carries the
-    arithmetic relationship between the conductor of `E` and the
-    discriminant of `K`. -/
+    **WITHDRAWN 2026-12-01.** This docstring previously said the Prop is
+    "content-bearing (NOT `True`-shaped) at the framework's encoding layer",
+    carrying "the arithmetic relationship between the conductor of `E` and
+    the discriminant of `K`". That was false of the declaration below, whose
+    body is `True` and which discards BOTH binders, and it contradicted this
+    file's own header ("are `def … := True`"). The sentence is the one
+    case in the corpus of a marker docstring denying its own vacuity rather
+    than omitting it; the 2026-11-29 sweep withdrew the same phrasing from the
+    two sibling declarations in `BSD_HeegnerRank1Proof.lean` and missed this
+    third site, in this file.
+
+    What is true: the paragraph above states the hypothesis that SHOULD be
+    encoded here, and `PF/BSD_HeegnerHypothesis_Faithful_2026_11_21.lean`
+    encodes it — `HeegnerSplitCondition N K`, decidable arithmetic over
+    `ZMod p`, with nine of the corpus's rank-1 curves proved and
+    `not_heegner_37_neg8` proving a non-example. The cost of the placeholder
+    is measured there by `heegner_true_identifies_distinct_fields`:
+    `ℚ(√−7)` and `ℚ(√−2)` splitting at `E_37a1` are
+    the SAME proposition by `rfl`, so this predicate cannot distinguish a field
+    that splits from one that does not, and therefore cannot be a hypothesis of
+    Gross–Zagier. Bundle-level disclosure:
+    `PF/Referee/AggregatorBundleVacuity_2026_12_01.lean`.
+
+    Nothing is renamed or removed: the definition and all of its use sites are
+    unchanged, because the defect was the description, not the declaration. -/
 def HeegnerHypothesis
     (_E : WeierstrassCurve ℚ) (_K : ImaginaryQuadraticData) : Prop :=
   True  -- typed abstraction; on specific curves it expands to
