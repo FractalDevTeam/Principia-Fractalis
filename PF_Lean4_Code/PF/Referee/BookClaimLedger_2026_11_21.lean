@@ -145,6 +145,7 @@ import PF.Ch24RankRegistry_2026_12_01
 import PF.BSDRankUpperBound_2026_12_01
 import PF.BSDRankOneFromGenerator_2026_12_01
 import PF.Referee.AggregatorBundleVacuity_2026_12_01
+import PF.Referee.PrioritySubstrateDischargeVacuity_2026_12_01
 
 namespace PF.Referee.BookClaimLedger
 
@@ -1089,6 +1090,61 @@ def entry_aggregator_bundle_vacuity : ClaimEntry where
     (Bochner-Minlos on nuclear spaces, Wightman reconstruction, Schwartz \
     reflection, mass-gap propagation, OS-RP compatibility, Mumford from first \
     principles) is NOT advanced by this and must not be cited as if it were."
+
+def entry_priority_discharge_vacuity : ClaimEntry where
+  id := "priority-substrate-discharges-six-trivially-satisfiable"
+  source := "OPEN_PROBLEMS.md Priorities 1b/2/3a/3b/4a/4b / 2026-12-01"
+  register := .proved
+  inventoryStatus := "KERNEL-VERIFIED (disclosure + pivot)"
+  leanName := "PF.Referee.PrioritySubstrateDischargeVacuity.six_priority_discharges_all_iff_True"
+  statement := type_of% @PF.Referee.PrioritySubstrateDischargeVacuity.six_priority_discharges_all_iff_True
+  note := "Found by the full open-state audit of 2026-12-01, which read \
+    OPEN_PROBLEMS.md at the repo root for the first time -- it is the \
+    framework's own open list (Priorities 1a-5b) and hard rule 1 should have \
+    surfaced it months ago. The capstone \
+    r63_r78_priorities_1_2_3_4_combined_substrate_discharge_capstone, IN the \
+    closure, bundles sixteen conjuncts under the docstring claim that all \
+    problems of Priorities 1-4 now have explicit substrate discharge \
+    witnesses. NOT THE FINDING, and not re-litigated: the Priority 1a block \
+    (C1-C8 plus Conjecture_8_X_2) is ALREADY disclosed exemplarily -- \
+    ExtremalTraceUniquenessProofPlan's 2026-08-23 header states that \
+    C1 = exists T : Type, True and C2..C8 = C_prev -> True are definitional \
+    trivialities, that the discharge is a definitional artifact, that the \
+    mathematical conjecture is FALSE per r123's \
+    no_nine_distinct_tracial_states, and says in capitals DO NOT CITE them. \
+    THE FINDING is the other six: L3Operator (exists e : R, e = log 3), \
+    DarkEnergyCPL (exists w0 wa equal to -phi/2 and -1/phi), SpectralIsolation \
+    (exists lam, forall i, lam i = pi/(10 alpha_i)), I5VortexDoubling (exists \
+    aNS aBSD Z, aNS = Z aBSD and Z = 2), LambdaQCDCandidate and \
+    LambdaEffMechanism (exists f, forall x, f x = formula). Each is EXISTENCE \
+    OF AN OBJECT EQUAL TO A FORMULA -- a definition restated as a theorem, \
+    discharged by supplying the definition. Measured before writing: the \
+    triviality is stated in NONE of the four defining files; their 'Prop-level \
+    substrate discharge, classical realization remains future work' note is a \
+    direction flag and is silent on satisfiability-by-unfolding. All six are \
+    proved equivalent to True. THE TEETH are sharper than iff-True: each holds \
+    with the named constant replaced by an ARBITRARY one, so log 3, phi, 78pi, \
+    pi/10 and the alpha-skeleton are not constrained by the Props named after \
+    them -- a statement true of every real cannot be about log 3, and I5's \
+    Prop never mentions the corpus's own alpha-skeleton at all. THE PIVOT, \
+    because each file does prove something real within a few lines: \
+    substrate_I5_alpha_NS_eq_two_alpha_BSD proves skeleton 8 = 2 * skeleton 6 \
+    OUTRIGHT, which IS the I5 invariant Problem 2 asks about, making that \
+    existential redundant rather than merely vacuous; likewise the L3 and 78pi \
+    closed forms, re-exported here by name. THE SEVENTH CONJUNCT IS A \
+    DIFFERENT WEAKNESS and is not over-generalised: AlphaBSDkFour reduces to \
+    the equation skeleton 6 = 3pi/4 about a named object, which holds by \
+    unfolding the alpha-skeleton -- the J2 class of tautologies among chosen \
+    constants, entry_alpha_values .posit, not an existential wrapper. ALSO \
+    RECORDED: the empty-bar diagnostic that carried the aggregator-bundle \
+    disclosure CANNOT work here, because all six Props mention R and an empty \
+    bar is unobtainable for such a Prop -- all six iff-True theorems print the \
+    three axioms, so the kernel equivalences are the only instrument. NOT A \
+    VERDICT on any Priority problem: 1b, 2, 3a, 3b, 4a and 4b remain OPEN at \
+    the classical level exactly as OPEN_PROBLEMS.md describes, 1a is falsified \
+    rather than open, and nothing here advances any of them. Nothing renamed, \
+    deleted or weakened."
+  obligation := PLift.up @PF.Referee.PrioritySubstrateDischargeVacuity.six_priority_discharges_all_iff_True
 
 /-- The BSD rank frontier, named: one elementary Prop, not proved. -/
 def entry_bsd_rank_frontier_open : ClaimEntry where
@@ -2405,7 +2461,7 @@ def ledger : List ClaimEntry :=
     entry_ch24_rank_registry, entry_bsd_rank_upper_engine,
     entry_bsd_rank_frontier_open, entry_bsd_rank_one_generator,
     entry_h3_settled, entry_h4_sweep,
-    entry_aggregator_bundle_vacuity,
+    entry_aggregator_bundle_vacuity, entry_priority_discharge_vacuity,
     entry_bsd_clay_v5, entry_bsd_heegner,
     -- Hodge
     entry_hodge_derham, entry_hodge_clay, entry_hodge_numeric_refutation,
@@ -2447,9 +2503,9 @@ asserted. They are deliberately cheap, so they can run in CI. -/
 /-- Coverage gate: the ledger has the expected number of entries. Bump
     this deliberately when an entry is added, so a silent deletion fails
     the build. -/
-theorem ledger_coverage : ledger.length = 83 := rfl
+theorem ledger_coverage : ledger.length = 84 := rfl
 
-/-- **The honesty gate.** Twelve of these thirty-seven entries are *not* in the
+/-- **The honesty gate.** Twelve of these thirty-eight entries are *not* in the
     `proved` register, and the type system has already forced each to
     discharge its own obligation — in particular the three `analogue`
     entries each exhibit, in the kernel, what the encoded claim is
@@ -2495,10 +2551,11 @@ theorem ledger_registers :
     entry_bsd_rank_one_generator.register = .proved ∧
     entry_h3_settled.register = .proved ∧
     entry_h4_sweep.register = .proved ∧
-    entry_aggregator_bundle_vacuity.register = .proved :=
+    entry_aggregator_bundle_vacuity.register = .proved ∧
+    entry_priority_discharge_vacuity.register = .proved :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
    rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
-   rfl, rfl, rfl⟩
+   rfl, rfl, rfl, rfl⟩
 
 /-- **★ The carriers, by `rfl`.**
 
@@ -2563,5 +2620,6 @@ theorem analogue_entries_disclosed :
 #print axioms entry_h3_settled
 #print axioms entry_h4_sweep
 #print axioms entry_aggregator_bundle_vacuity
+#print axioms entry_priority_discharge_vacuity
 
 end PF.Referee.BookClaimLedger

@@ -640,3 +640,44 @@ target as `BrunTheorem`. Kernel-clean. Zero project axioms.
 
 Subsequent r318b–r318e are open research work.  Do not conflate the
 r318a landing with a proof of Brun's theorem.
+
+---
+
+## 2026-12-01 — Lean reconciliation: the "substrate discharges" do not close Priorities 1b, 2, 3a, 3b, 4a, 4b
+
+**Nothing in the problem statements above is corrected by this section.** They
+say these problems are OPEN, and that remains right. What was missing is a
+pointer in the other direction: the Lean corpus contains a capstone,
+`r63_r78_priorities_1_2_3_4_combined_substrate_discharge_capstone`
+(`PF/Priority4SubstrateDischarge.lean:241`, inside `PF.lean`'s closure), whose
+docstring says *"All problems of `OPEN_PROBLEMS.md` Priorities 1, 2, 3, and 4
+now have explicit substrate discharge witnesses in Lean 4."* A reader arriving
+from this file could take that as closure. It is not.
+
+Six of its sixteen conjuncts are **existence of an object equal to a formula**,
+discharged by supplying the definition they name:
+
+* **1b** `SpectralIsolationConjecture` — `∃ lam, ∀ i, lam i = π/(10·α_i)`
+* **2** `I5VortexDoublingConjecture` — `∃ aNS aBSD Z, aNS = Z·aBSD ∧ Z = 2`
+* **3a** `LambdaQCDCandidateSubstrateConjecture` — `∃ f, ∀ M s, f M s = M·exp(-10s/π)`
+* **3b** `L3OperatorSubstrateConjecture` — `∃ e : ℝ, e = log 3`
+* **4a** `DarkEnergyCPLSubstrateConjecture` — `∃ w0 wa, w0 = -(φ/2) ∧ wa = -(1/φ)`
+* **4b** `LambdaEffMechanismSubstrateConjecture` — two such existentials
+
+`PF/Referee/PrioritySubstrateDischargeVacuity_2026_12_01.lean` proves all six
+equivalent to `True`, and proves the sharper fact that **each holds with the
+named constant replaced by an arbitrary one** — so `log 3`, `φ`, `78π`, `π/10`
+and the α-skeleton are not constrained by the Props named after them.
+
+**What those files DO prove is named there too.** For Problem 2 in particular,
+`substrate_I5_alpha_NS_eq_two_alpha_BSD` proves
+`substrate_alpha_skeleton 8 = 2 · substrate_alpha_skeleton 6` outright — the I5
+invariant itself — which makes the existential beside it redundant rather than
+merely empty. Problem 3c's `AlphaBSDkFourSubstrateConjecture` is **not** in this
+list: it reduces to the equation `substrate_alpha_skeleton 6 = 3π/4`, a tautology
+among chosen constants (the α-values are `.posit`), which is a different and
+weaker-looking but distinct defect.
+
+**Status of the six problems: unchanged — OPEN.** Priority 1a remains
+**FALSIFIED** per the 2026-08-23 reconciliation above. Full record:
+`codex/PRIORITY_SUBSTRATE_DISCHARGE_VACUITY_2026-12-01.md`.
