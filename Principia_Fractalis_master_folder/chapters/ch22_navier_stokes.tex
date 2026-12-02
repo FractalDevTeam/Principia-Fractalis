@@ -453,18 +453,48 @@ At the emergence points created by these pairs:
 \begin{equation}
 \lim_{r \to 0} |\mathbf{u}(\mathbf{x}_0 + r\hat{n})| = 0
 \end{equation}
-but vorticity remains bounded:
+and the vorticity satisfies a \emph{rate} bound --- which, read carefully, is
+not a bound on $\boldsymbol{\omega}$:
 \begin{equation}
 \lim_{r \to 0} \frac{|\boldsymbol{\omega}(\mathbf{x}_0 + r\hat{n})|}{r^{-1}} = C < \infty
 \end{equation}
 
-The would-be singularity transforms into a zero-velocity emergence point with finite vorticity gradient.
+\emph{Statement corrected 2026-12-01.}  This display previously carried the
+sentence ``but vorticity remains bounded''.  It states the opposite: the limit
+being finite means $r\,|\boldsymbol{\omega}| \to C$, hence
+$|\boldsymbol{\omega}| \sim C/r \to \infty$ as $r \to 0$.  What is bounded is
+the \emph{ratio} to $r^{-1}$, not the vorticity.  The content is a
+\textbf{blow-up rate} --- $|\boldsymbol{\omega}| = O(r^{-1})$ at the emergence
+point --- and that is worth stating correctly rather than removing, since $C/r$
+is the borderline scale-invariant rate for 3D Navier--Stokes.  The sentence
+following the display also called the displayed quantity a ``vorticity
+gradient''; it is $\boldsymbol{\omega}$ itself.
 
-\textbf{Step 5: Global Regularity}
+The would-be singularity becomes a zero-velocity emergence point at which the
+vorticity grows no faster than $C/r$.
 
-Since potential singularities spontaneously reorganize into stable emergence points, and emergence points themselves have bounded quantities, singularities cannot develop in finite time.
+\textbf{Step 5: No Blow-Up, Conditionally}
 
-Therefore, smooth solutions exist globally: $\mathbf{u} \in C^\infty(\mathbb{R}^3 \times [0, \infty))$.
+Since potential singularities reorganize into emergence points, and at those
+points the vorticity grows no faster than $C/r$, a finite-time singularity
+cannot form \emph{provided} that rate is uniform in $T$ --- which is exactly the
+antecedent \texttt{VorticityAPrioriBound} of Theorem~\ref{thm:no-blowup}.
+
+Therefore, \emph{conditional on} \texttt{VorticityAPrioriBound}, smooth
+solutions exist globally:
+\begin{equation}
+\mathbf{u} \in C^\infty(\mathbb{R}^3 \times [0, \infty)).
+\end{equation}
+
+\emph{Conclusion scoped 2026-12-01.}  This step previously asserted that
+$C^\infty$ conclusion \emph{unconditionally} --- which is the Clay statement,
+and which overshot the very theorem this is the proof of, since
+Theorem~\ref{thm:no-blowup} is stated ``conditional on
+\texttt{VorticityAPrioriBound}''.  A pointwise rate at each emergence point does
+not by itself deliver the uniform-in-$T$ \emph{a priori} bound; supplying that
+passage is the open Tier~1 problem named at the head of this chapter.  Nothing
+is deleted and no step is weakened: the argument is unchanged and now concludes
+what it establishes.
 \end{proof}
 
 \noindent\emph{Scope note (2026-07-23; amended 2026-11-14): this is a heuristic/physical argument, not a machine-checked proof.  The no-blowup statement is exactly the Clay bar.  As of 2026-11-10, the previously-named \texttt{VortexStretchingBoundedHypothesis} is \emph{discharged} at every Galerkin truncation $n$ on the three-axiom bar (file \texttt{PF/NS3DVortexStretchingBoundedDischarge.lean}, commit \texttt{909d944f}).  The Clay bar is the uniform-in-$T$ vorticity \emph{a priori} bound \texttt{VorticityAPrioriBound} --- Tier 1 of the three tiers at the head of this chapter --- and the discharge above does not move it.  The \emph{Route A} ordered chain (Schwartz dense in $L^2$; Galerkin $\to$ weak formulation; the direct Young inequality $\lVert f \star g\rVert_{L^2} \le \lVert f\rVert_{L^1}\lVert g\rVert_{L^2}$ at $(1,2,2)$, build order Young first, per \texttt{codex/NS\_ROUTEA\_GAP\_IS\_ORDERED\_2026-10-29.md}) is Tier 3: absent \textsc{Mathlib} infrastructure for the Galerkin-to-weak passage, not the Clay bar.  Earlier revisions of this note called Route A ``the current Clay bar''; corrected 2026-11-28.  Global regularity of 3D Navier--Stokes is not established here and remains open.  See the Verification status ledger below.}
@@ -700,8 +730,9 @@ that smeared the whole layer would itself be an error.
 \item \textbf{WHAT THIS DOES NOT CHANGE.} The Clay problem is untouched, exactly
 as this chapter's opening objectives and its 2026-07-23 scope note (amended
 2026-11-14) say. (That note is a scope note, not a per-claim ledger; this
-chapter has no \textbf{Verification status} block, which is recorded as an
-outstanding gap in the Grothendieck appendix's ledger.) Nothing above makes global regularity more or
+chapter's \textbf{Verification status} block is at the end of this chapter,
+added 2026-12-01, which closes the outstanding gap recorded in the Grothendieck
+appendix's ledger.) Nothing above makes global regularity more or
 less open. What changes is the reading of the typed layer: it should not be
 cited --- here or upstream as
 \texttt{PFSubstrateConsequences.NS\_via\_substrate} --- as substrate-level
@@ -802,6 +833,54 @@ three items):
   that the hypothesis now names the open estimate instead of naming nothing.
 
 \end{enumerate}
+
+\paragraph{Verification status (2026-12-01).}
+Added to close the two references this chapter already made to it: the
+2026-07-23 scope note's ``See the Verification status ledger below'', and the
+audit item recording that this chapter had no such block.
+\begin{itemize}
+\item \textbf{OPEN --- and it is the Clay problem.} Global existence and
+  smoothness for 3D Navier--Stokes. Nothing in this chapter closes it. The
+  operative bar is the uniform-in-$T$ vorticity \emph{a priori} bound
+  \texttt{VorticityAPrioriBound}, Tier~1 of the three tiers at the head of this
+  chapter.
+\item \textbf{PROVEN (kernel-verified, three-axiom bar)} --- vortex stretching
+  bounded at every Galerkin truncation $\mathrm{NS3D}_n$
+  (\texttt{PF/NS3DVortexStretchingBoundedDischarge.lean}, 2026-11-10).
+  \emph{Necessary, not sufficient}: the continuum passage $n \to \infty$ is the
+  standing barrier and is not attempted here.
+\item \textbf{CORRECTED 2026-12-01, and it was load-bearing} --- Step~4 read
+  ``but vorticity remains bounded'' above a display giving
+  $|\boldsymbol{\omega}| \sim C/r$, i.e.\ \emph{unbounded}, and Step~5 then
+  concluded global $C^\infty$ \emph{unconditionally} --- the Clay statement.
+  Step~4 now states the blow-up rate $|\boldsymbol{\omega}| = O(r^{-1})$ it
+  actually displays, and Step~5 is scoped to \texttt{VorticityAPrioriBound},
+  the antecedent of the theorem it proves. This was the last live
+  prose-over-kernel overreach on this axis.
+\item \textbf{HEURISTIC, not machine-checked} --- the vortex-emergence argument
+  of the \emph{Resolution of Navier--Stokes} section, exactly as its scope note
+  says. The section title is retained for cross-reference continuity;
+  \emph{Resolution} there means a substrate-level reduction.
+\item \textbf{FALSIFIED} --- the map's Navier--Stokes row. Predicted
+  $-1.3080$ (sign kernel-proven) against the measured Kolmogorov
+  $-5/3 = -1.6667$: a clear miss of $0.359$, not rescued by the
+  Iroshnikov--Kraichnan exponent. Recorded in full above with the exponent
+  $\sigma(\alpha_{\text{NS}})$ written out.
+\item \textbf{VACUOUS, and now kernel-visible} --- the typed Fujita--Kato layer
+  audited earlier in this chapter: local and global existence are the same
+  proposition there, the bilinear map is the constant zero, and ``linearised''
+  is \emph{defined} as ``full''. It must not be cited as substrate-level
+  Navier--Stokes content. \textbf{The 31-file analytic layer beneath it is not
+  implicated} --- Leray projector, heat semigroup, Schwartz and Sobolev
+  machinery are real --- and a correction that smeared the whole layer would
+  itself be an error.
+\item \textbf{REPOINTED (2026-11-27)} --- the framework hypothesis
+  \texttt{fractalEmergenceNoBlowup} now means \texttt{VorticityAPrioriBound}
+  rather than a \texttt{Unit} placeholder; the superseded body's collapse is
+  proved in the gravestone module.
+\item \textbf{NOT AN ANCHOR} --- \S0.2 retires Navier--Stokes from the anchor
+  set. The count of settled external anchors is one, Poincar\'e.
+\end{itemize}
 
 \section{Conclusion}
 
