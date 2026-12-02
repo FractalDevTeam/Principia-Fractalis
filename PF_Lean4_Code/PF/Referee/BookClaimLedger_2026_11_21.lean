@@ -1228,7 +1228,23 @@ def entry_alpha_identity_family_status : ClaimEntry where
     the set .posit; auditing a measurement as a defect is a different error. \
     NOT COVERED: the other 165 unscoped claim-makers, named as a list in \
     codex/LEAN_MODULE_STATUS_COVERAGE_2026-12-02.md rather than described. \
-    Nothing renamed, reproved or weakened; every bundle's theorem stands."
+    CORRECTED THE SAME DAY, and the correction is to MY instrument, not to the \
+    corpus: the 223 above OVER-COUNTED and the number is 190, of which 85 \
+    are clearly mathematical infrastructure by module name. Two of my keyword \
+    tests over-reported in the same direction. First, the scope vocabulary was \
+    too narrow -- the MinimalRigidityForces* family declares itself 46 OF 46 in \
+    its own idiom, with conjuncts labelled re-exported or alpha-independent, a \
+    DECLARED REDUNDANCY notice, and two #audit_premises adjudications, one \
+    reading 'reports them CONTAINED. That report is correct.' together with the \
+    reason the clauses are kept. Second, the claim detector fires on ORDINARY \
+    MATHEMATICS: complete, closure, master and resolution are C*-algebra and \
+    PDE vocabulary here, so SubstrateUHFTraceIsFaithful, NS3D_LerayProjector, \
+    MercerExpansionSummable and the FujitaKato1964 analytic layer were all \
+    flagged -- and a theorem that the Leray projector is idempotent has nothing \
+    to scope. Hygiene claims ('ZERO project axioms', 'ZERO sorries') are \
+    deliberately NOT counted as scope, since crediting them would flatter the \
+    corpus. The remaining 105 are a list to read, not a verdict. Nothing \
+    renamed, reproved or weakened; every bundle's theorem stands."
   obligation := PLift.up @PF.Referee.AlphaIdentityFamilyStatus.alpha_identity_family_status
 
 /-- The BSD rank frontier, named: one elementary Prop, not proved. -/
