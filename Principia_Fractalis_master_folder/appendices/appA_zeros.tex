@@ -276,3 +276,49 @@ The first 10,000 zeros exhibit perfect consistency with:
 \end{enumerate}
 
 These zeros are not isolated mathematical curiosities—they are eigenvalues of the fractal resonance operator $H_\zeta$, connecting them to the fundamental structure of the Timeless Field.
+
+
+\paragraph{Verification status (2026-12-01).}
+\begin{itemize}
+\item \textbf{THE ZERO VALUES ARE CORRECT} --- checked, and this is the
+  load-bearing half. The tabulated 50-decimal ordinates agree with the standard
+  reference values; $t_1$ matches to all $51$ printed characters. Nothing below
+  disputes the numbers themselves.
+\item \textbf{COUNT OVERSTATED} --- the chapter title and nine places in the
+  prose say ``the first 10,000 zeros''. \textbf{Twenty} are tabulated here. The
+  10,000 exist and are standard, but they are not printed in this appendix, so
+  statements of the form ``the first 10,000 zeros exhibit \ldots'' are not
+  checkable against anything on these pages.
+\item \textbf{THE RESIDUAL COLUMN IS NOT A MEASUREMENT} --- the stated
+  Riemann--Siegel error bound is $10^{-48}$, and the $|\zeta(1/2+it_n)|$ column
+  reports values of order $10^{-51}$, three orders of magnitude \emph{below} the
+  method's own certified bound. A residual cannot be certified beneath the error
+  bound of the computation that produced it. \emph{Removal condition:} either
+  report the residuals at the bound, or state the higher-precision method that
+  justifies $10^{-51}$.
+\item \textbf{``$\Re(\rho_n) = 1/2$ to machine precision'' is true by
+  construction, not by verification} --- the computation evaluates $\zeta$
+  \emph{on} the line $s = 1/2 + it$, so the real part is $1/2$ by choice of
+  argument. What the sign-change test establishes is that $\zeta(1/2+it)$ has a
+  zero near $t_n$, which is consistent with the Riemann Hypothesis in this range
+  and is not a verification of it. Matching the count to the argument principle
+  (Turing's method) is what would be, and is not done here.
+\item \textbf{ASSERTED, and its one concrete instantiation is REFUTED in the
+  kernel} --- the closing sentence that these zeros ``are eigenvalues of the
+  fractal resonance operator $H_\zeta$''. The corpus's own attempt at exactly
+  that identification is disproved:
+\begin{center}
+\texttt{not\_PF\_T3SymIsHilbertPolyaOperator}
+\end{center}
+  (\texttt{PF/Analytic/PositiveCompleteOracleRefutation.lean}). So the sentence
+  must be read as a framework expectation, not a result, and must not be cited
+  as a Hilbert--P\'olya realisation.
+\item \textbf{NOT A MATHEMATICAL CLAIM} --- ``sacred geometry resonance
+  patterns'' in the Conclusion, and the resonance-coefficient table it refers
+  to. These are pattern observations with no stated test.
+\item \textbf{CORRECT AND ALREADY CORRECTED, not a defect} --- the base-3 parity
+  law $S_3(n) \equiv n \pmod 2$ cited in the Conclusion is exactly the invariant
+  this appendix's own 2026-11-23 correction established (what that correction
+  withdrew was the printed column, which had been $n \bmod 3$ and $n \bmod 9$).
+  The two passages agree.
+\end{itemize}
