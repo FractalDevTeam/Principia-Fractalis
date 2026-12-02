@@ -83,8 +83,35 @@ Four of the five equivalences print `does not depend on any axioms` — per the
 11-27 adjudication an empty bar identifies a declaration stating `True`.
 `frameworkMetaArchitecture_iff_True` carries the full three **because** the
 11-10 rewire works, so the bar distinguishes a rewired bundle from an un-rewired
-one. **Recommendation: extend that rewire to the other four.** Not done here;
-it changes those files' dependency graphs and belongs in its own operation.
+one.
+
+### UPDATE, same day: the rewire was applied
+
+`FrameworkHeadlineWave29To39` (7 fields), `Inventory` (6) and
+`FrameworkResourceSynthesisWave47` (2 of 10) now pin each discharge to a
+content-bearing capstone named in that field's own docstring. Every target was
+verified content-bearing by `#print axioms` **first**, which rejected two
+(`Voisin_and_Mumford_bypass_simultaneous`, `Mumford_algebraicity_witness`) that
+are themselves `True`-bodied — pinning to those would have been a fake rewire.
+Measured after: **four of the five equivalences now print the three axioms**;
+only Mumford's still prints the empty bar.
+
+**Mumford is deliberately not rewired.** Its P1–P8 docstrings each read
+"Status: MISSING" and name mathlib declarations that do not exist
+(`AbelianVariety.product`, `AbelianVariety.CycleClassMap`,
+`AbelianVariety.Mumford1970`, …). Those are **correctly** `True`; pinning them
+would make absent infrastructure look present.
+
+**The trade — a real cost, recorded.** The rewire buys a genuine dependency and
+pays for it by **destroying the empty-bar detector** on the four bundles it
+touched. Their vacuity is unchanged and still proved by the `↔ True` theorems,
+but the free diagnostic no longer fires. **Never rewire a vacuous bundle that
+does not already have a kernel `↔ True` theorem**, or the vacuity becomes
+invisible to both instruments at once.
+
+One more correction found while doing it: the Mumford capstone's docstring
+claimed `#print axioms` "returns only `[propext, Classical.choice, Quot.sound]`"
+when it measurably returns **none at all**.
 
 ## 3. The other 41 structures
 

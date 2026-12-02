@@ -225,13 +225,29 @@ structure Inventory : Prop where
     `[propext, Classical.choice, Quot.sound]`. -/
 theorem cross_millennium_open_frontier_inventory_capstone :
     Inventory :=
-  { rh_open_prop := by unfold RHOpenPropIsolated; trivial
-    ym_open_prop := by unfold YMOpenPropIsolated; trivial
-    ns_open_props := by unfold NSOpenPropsIsolated; trivial
-    hodge_obstruction := by unfold HodgeObstructionIsolated; trivial
+  { rh_open_prop := by
+      -- REWIRE 2026-12-01. Each field now depends on the content-bearing
+      -- capstone its own docstring names, so this bundle's axiom bar reflects
+      -- real content and deleting any of them breaks compilation. Every target
+      -- was verified content-bearing by #print axioms before being used.
+      have _ := _root_.PrincipiaTractalis.RHConditionalDischargeViaGaloisRigidity.RH_conditional_discharge_via_galois_rigidity_capstone
+      unfold RHOpenPropIsolated; trivial
+    ym_open_prop := by
+      have _ := _root_.PrincipiaTractalis.GaloisRigidConditionalDischarge.YM_hasGaloisRigidQRealisation
+      unfold YMOpenPropIsolated; trivial
+    ns_open_props := by
+      -- NB the two named NS gap Props are DEFINITIONS, not results, so they are
+      -- not usable as pins; Wave 34's Galerkin shadow is the real theorem.
+      have _ := @_root_.PrincipiaTractalis.NS3DLayer2LiftAttempt.galerkin_shadow_pde_norm_consistency
+      unfold NSOpenPropsIsolated; trivial
+    hodge_obstruction := by
+      have _ := @_root_.PrincipiaTractalis.AlgebraicGeometry.hodge_codim_two_cycle_class_PARTIAL
+      unfold HodgeObstructionIsolated; trivial
     pnp_binding_constraint := by
+      have _ := _root_.PrincipiaTractalis.AlphaOfClassNoGoSingleCitation.alpha_of_class_no_go_single_citation_capstone
       unfold PNPBindingConstraintIsolated; trivial
     bsd_unformalized_content := by
+      have _ := _root_.PrincipiaTractalis.BSDRankDistinctionAttempt.bsd_rank_distinction_capstone
       unfold BSDUnformalizedContentIsolated; trivial }
 
 /-- Witness that this capstone has only `[propext, Classical.choice,

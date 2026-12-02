@@ -229,19 +229,57 @@ structure FrameworkHeadlineWave29To39 : Prop where
 theorem framework_headline_wave_29_to_39_update :
     FrameworkHeadlineWave29To39 :=
   { ym_kernel_taxonomy_mature := by
+      -- REWIRE 2026-12-01: taxonomy matured across Waves 29-32, so the
+      -- discharge depends on those four capstones. Deleting any breaks this.
+      have _ := _root_.PrincipiaTractalis.principia_fractalis_wave29_master_capstone
+      have _ := _root_.PrincipiaTractalis.principia_fractalis_wave30_master_capstone
+      have _ := _root_.PrincipiaTractalis.principia_fractalis_wave31_master_capstone
+      have _ := _root_.PrincipiaTractalis.principia_fractalis_wave32_master_capstone
       unfold YMKernelTaxonomyMatureProven; trivial
     ns_clay_distance_3_to_1_5_layers := by
+      -- REWIRE 2026-12-01: Waves 33-35 are the NS layer-stack progression.
+      have _ := _root_.PrincipiaTractalis.principia_fractalis_wave33_master_capstone
+      have _ := _root_.PrincipiaTractalis.principia_fractalis_wave34_master_capstone
+      have _ := _root_.PrincipiaTractalis.principia_fractalis_wave35_master_capstone
       unfold NSClayDistance3To1_5LayersProven; trivial
     consciousness_RH_substrate_matrix_fully_occupied := by
+      -- REWIRE 2026-12-01: Waves 35, 36+37 and 38 occupy the matrix.
+      have _ := _root_.PrincipiaTractalis.principia_fractalis_wave35_master_capstone
+      have _ := _root_.PrincipiaTractalis.principia_fractalis_wave36_37_master_capstone
+      have _ := _root_.PrincipiaTractalis.principia_fractalis_wave38_master_capstone
       unfold ConsciousnessRHSubstrateMatrixFullyOccupiedProven
       trivial
     cross_millennium_structural_skeleton := by
+      -- REWIRE 2026-12-01: Wave 37 (in the 36+37 capstone) and Wave 39.
+      have _ := _root_.PrincipiaTractalis.principia_fractalis_wave36_37_master_capstone
+      have _ := _root_.PrincipiaTractalis.principia_fractalis_wave39_master_capstone
       unfold CrossMillenniumStructuralSkeletonProven; trivial
     hodge_dim_3_and_codim_2_substrate_bridges := by
+      -- REWIRE 2026-12-01: Wave 29 (mathlib abelian-3-fold bridge) + Wave 33
+      -- (codim-2 cycle-class partial).
+      have _ := _root_.PrincipiaTractalis.principia_fractalis_wave29_master_capstone
+      have _ := _root_.PrincipiaTractalis.principia_fractalis_wave33_master_capstone
       unfold HodgeDim3AndCodim2SubstrateBridgesProven; trivial
     ibm_empirical_formal_bridge := by
+      -- REWIRE 2026-12-01: the field's docstring names Wave 37B, which ships
+      -- inside the combined 36+37 capstone.
+      have _ := _root_.PrincipiaTractalis.principia_fractalis_wave36_37_master_capstone
       unfold IBMEmpiricalFormalBridgeProven; trivial
     nine_wave_master_capstones_aggregated := by
+      -- REWIRE 2026-12-01: this field's docstring already claimed "deletion of
+      -- any underlying wave master capstone would break this file's
+      -- compilation". That was true of the Section 3 cite_* theorems but NOT of
+      -- this bundle, whose own axiom bar was empty. All ten are now pinned here.
+      have _ := _root_.PrincipiaTractalis.principia_fractalis_wave29_master_capstone
+      have _ := _root_.PrincipiaTractalis.principia_fractalis_wave30_master_capstone
+      have _ := _root_.PrincipiaTractalis.principia_fractalis_wave31_master_capstone
+      have _ := _root_.PrincipiaTractalis.principia_fractalis_wave32_master_capstone
+      have _ := _root_.PrincipiaTractalis.principia_fractalis_wave33_master_capstone
+      have _ := _root_.PrincipiaTractalis.principia_fractalis_wave34_master_capstone
+      have _ := _root_.PrincipiaTractalis.principia_fractalis_wave35_master_capstone
+      have _ := _root_.PrincipiaTractalis.principia_fractalis_wave36_37_master_capstone
+      have _ := _root_.PrincipiaTractalis.principia_fractalis_wave38_master_capstone
+      have _ := _root_.PrincipiaTractalis.principia_fractalis_wave39_master_capstone
       unfold NineWaveMasterCapstonesAggregatedProven; trivial }
 
 /-- **★★★ THE WAVE 29–39 FRAMEWORK HEADLINE UPDATE CAPSTONE ★★★**

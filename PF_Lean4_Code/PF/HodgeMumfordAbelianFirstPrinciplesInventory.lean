@@ -324,8 +324,45 @@ theorem mumford_first_principles_skeleton_implication
     level Wave 47E bypass remains the framework's strongest current
     discharge on the codim-2 abelian-3-fold Hodge frontier.
 
-    Axiom-free; `#print axioms` returns only
-    `[propext, Classical.choice, Quot.sound]`. -/
+    **CORRECTED 2026-12-01.** This docstring previously said "Axiom-free;
+    `#print axioms` returns only `[propext, Classical.choice, Quot.sound]`".
+    Measured, it returns **"does not depend on any axioms"** — the empty bar,
+    not the three. That is not a stronger result: per the 2026-11-27
+    adjudication an empty bar is unobtainable for a `Prop` carrying real
+    analytic content, so it is the diagnostic that this capstone's conjuncts
+    are `True`. The sentence was obscuring exactly the signal a referee wants.
+
+**REWIRE ASSESSED 2026-12-01 — AND DELIBERATELY NOT APPLIED.**
+
+    The 2026-11-10 rewire makes a `Prop := True` tag's discharge depend on a
+    real capstone via `have _ := …`, so the axiom bar reflects real content and
+    deleting that content breaks compilation. On 2026-12-01 it was extended to
+    `FrameworkHeadlineWave29To39` and `CrossMillenniumOpenFrontierInventory`.
+    **It is not applied here, and that is the correct outcome rather than an
+    omission.**
+
+    P1–P8 are not claims about this corpus; each docstring reads
+    **"Status: MISSING"** and names a *mathlib declaration that does not exist*
+    — `AbelianVariety.product`, `AbelianVariety.PontryaginProduct`,
+    `AbelianVariety.Cohomology.Kunneth`, `AbelianVariety.CycleClassMap`,
+    `AbelianVariety.HodgeClassesArePontryagin`, `AbelianVariety.Mumford1970`.
+    A prerequisite that names absent infrastructure is **correctly** `True`:
+    pinning it to a real theorem would make absent infrastructure look present,
+    which is the opposite of the rewire's purpose.
+
+    Measured, not assumed: the two candidate pins in scope that looked usable —
+    `Voisin_and_Mumford_bypass_simultaneous` and
+    `Abelian3FoldDim22Substrate.Mumford_algebraicity_witness` — both print
+    *"does not depend on any axioms"*, i.e. they are themselves `True`-bodied,
+    so pinning to them would have been a fake rewire. And per
+    `HodgeMarkerAndAnchorDisclosure_2026_11_23`, mathlib at this pin has **zero**
+    files mentioning `ChowGroup`, `AlgebraicCycle` or `canonicalBundle`, so the
+    prerequisites cannot be stated here at all.
+
+    **Removal condition:** when mathlib gains abelian-variety Chow groups and a
+    cycle-class map, these eight stop being absence markers and become statable
+    — and then they get content, not a pin. Bundle-level disclosure meanwhile
+    lives in `PF/Referee/AggregatorBundleVacuity_2026_12_01.lean`. -/
 theorem hodge_mumford_abelian_first_principles_inventory_capstone :
     MumfordFirstPrinciplesPrerequisites ∧
     (MumfordFirstPrinciplesPrerequisites →

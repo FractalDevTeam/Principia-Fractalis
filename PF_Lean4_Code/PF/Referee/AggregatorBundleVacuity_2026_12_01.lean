@@ -308,32 +308,53 @@ The sentence is withdrawn in place, in that file, pointing at the faithful
 definition, its name and every one of its use sites are untouched** — the defect
 was the description, not the declaration. -/
 
-/-! ## §7 — The axiom bar corroborates this independently, and separates two cases
+/-! ## §7 — The axiom bar, and what the rewire did to it
 
-Measured on these very theorems. Per the 2026-11-27 adjudication an **empty**
-axiom bar is diagnostic rather than stronger: it is unobtainable for a `Prop`
-carrying real analytic content, so it identifies a declaration that states
-`True`. Four of the five bundle equivalences below print *"does not depend on any
-axioms"* —
+**Before the rewire (as this file was first pushed, master `56b0201d`).** Per
+the 2026-11-27 adjudication an **empty** axiom bar is diagnostic rather than
+stronger: it is unobtainable for a `Prop` carrying real analytic content, so it
+identifies a declaration that states `True`. Four of the five bundle
+equivalences printed *"does not depend on any axioms"* —
+`frameworkResourceSynthesisWave47_iff_True`,
+`mumfordFirstPrinciplesPrerequisites_iff_True`,
+`frameworkHeadlineWave29To39_iff_True` and
+`crossMillenniumOpenFrontierInventory_iff_True` — a second, independent route
+to the same verdict, arrived at without reading a single field. Only
+`frameworkMetaArchitecture_iff_True` carried the full
+`[propext, Classical.choice, Quot.sound]`, and the reason was the 2026-11-10
+rewire: that file's `*_holds` discharges each carry `have _ := <real capstone>`,
+so the real capstones' axiom use flows into the bundle. The bar could therefore
+tell a rewired bundle from an un-rewired one, and this section recommended
+extending the rewire.
 
-* `frameworkResourceSynthesisWave47_iff_True`
-* `mumfordFirstPrinciplesPrerequisites_iff_True`
-* `frameworkHeadlineWave29To39_iff_True`
-* `crossMillenniumOpenFrontierInventory_iff_True`
+**THE REWIRE HAS NOW BEEN APPLIED** (same day, the commit after this file's
+first). `FrameworkHeadlineWave29To39` (7 fields), `Inventory` (6 fields) and
+`FrameworkResourceSynthesisWave47` (2 of 10) now pin their discharges to
+content-bearing capstones named in their own docstrings; every target was
+verified content-bearing by `#print axioms` first, which rejected two
+(`Voisin_and_Mumford_bypass_simultaneous`,
+`Abelian3FoldDim22Substrate.Mumford_algebraicity_witness`) that are themselves
+`True`-bodied. Measured after: **four of the five equivalences now print the
+three axioms**, and only `mumfordFirstPrinciplesPrerequisites_iff_True` still
+prints the empty bar.
 
-— which is a second, independent route to the same verdict, arrived at without
-reading a single field.
+**Mumford is deliberately NOT rewired, and its empty bar is now meaningful
+rather than merely unremarked.** Its P1–P8 docstrings each read
+"Status: MISSING" and name mathlib declarations that *do not exist*
+(`AbelianVariety.product`, `AbelianVariety.CycleClassMap`,
+`AbelianVariety.Mumford1970`, …). A prerequisite naming absent infrastructure
+is **correctly** `True`; pinning it would make absent infrastructure look
+present, which is the opposite of the rewire's purpose.
 
-The fifth is the interesting one. `frameworkMetaArchitecture_iff_True` reports
-the full `[propext, Classical.choice, Quot.sound]`, and the reason is the
-2026-11-10 rewire: that file's `*_holds` discharges each carry `have _ := <real
-capstone>`, so the real capstones' axiom use flows into the bundle even though
-the bundle's own content is `True`. **So the rewire is doing exactly what it was
-built to do** — it makes the dependency real in the build graph — and the axiom
-bar can tell a rewired bundle from an un-rewired one. That asymmetry is a
-recommendation: the same rewire applied to the other four would give them the
-same property. It is not done here, because it changes those files' dependency
-graphs and belongs in its own operation. -/
+**THE TRADE, and it is the reason this file had to exist first.** The rewire
+buys a real dependency — the axiom bar reflects real content, and deleting a
+cited capstone now breaks the build — and it **pays for that by destroying the
+empty-bar detector** on the four bundles it touched. Their vacuity has not
+changed one bit: §2 still proves each of them equivalent to `True`. But the
+cheap diagnostic that would have let a referee notice it for free no longer
+fires. **After a rewire, the kernel `↔ True` theorems of §2 are the only
+disclosure left**, which is why they are stated here and why no future rewire
+should be applied to a vacuous bundle that lacks one. -/
 
 /-! ## §8 — Provenance of every number in this file
 

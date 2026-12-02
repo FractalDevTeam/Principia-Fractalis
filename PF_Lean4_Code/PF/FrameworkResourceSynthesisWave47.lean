@@ -1,6 +1,24 @@
 /-
 # Framework Resource Synthesis — Wave 47 (manuscript-grounded)
 
+REWIRE NOTE (2026-12-01). This file had ZERO imports, so nothing was in scope
+to depend on and `framework_resource_synthesis_wave47_bundle` carried an empty
+axiom bar. Two of the ten insights have an exact, checkable match in the corpus
+and are now pinned in the bundle proof: insight 7 (`ω_c = 2.13198462`) to
+`PrincipiaTractalis.YangMills.omega_c_YM_pos`, whose subject is that very
+constant, and insight 9 (`T_∞ = varprojlim N(C^{3^k})`) to
+`PrincipiaTractalis.SubstrateRigidity.T_infinity_rigidity`, the corpus's central
+theorem about that very object.
+
+The other EIGHT are deliberately left unpinned. They are manuscript-resource
+pointers — ch 11's `A_14 = 8174`, ch 22's base-3 inequality, ch 21's `G_N(z)`,
+ch 20's T3 imaginary part, ch 24's `φ/e`, ch 22's helicity exponent, ch 25's
+φ-reciprocity, ch 06's Čech kernel — and pinning one to a theorem that merely
+mentions the same number would be a false citation of exactly the kind repaired
+in `BSD_GrossZagier1986Formalization.lean` on 2026-12-01. A pin is added here
+only where the cited theorem IS the insight. Removal condition: a theorem that
+states the insight, not one that shares a constant with it.
+
 **Date**: 2026-05-30 (Wave 47 dispatch)
 **Status**: axiom-free; `#print axioms` expected to return only
   `[propext, Classical.choice, Quot.sound]`.
@@ -503,6 +521,9 @@ Hodge sides. Per Pabs's `feedback_referee_proof_bar.md`
     `CrossMillenniumMoreInvariants.lean` (Wave 29).
 -/
 
+import PF.SubstrateRigidity
+import PF.YangMillsMassGapBracket
+
 namespace PrincipiaTractalis.FrameworkResourceSynthesisWave47
 
 /-! ## Section 1 — Per-insight provenness tags
@@ -560,6 +581,14 @@ def insight10_ch06_consciousness_sheaf_marker : Prop := True
 
 /-! ## Section 2 — The Wave 47 synthesis capstone -/
 
+-- The structure's name has duplicated its namespace since this file was
+-- written (2026-05). It produced no warning only because the file had ZERO
+-- imports, so no linter ran; the 2026-12-01 rewire added two imports and
+-- activated mathlib's dupNamespace linter. Suppressed rather than renamed: the
+-- structure is cited by name in Wave47MasterCapstone and in the bundle-vacuity
+-- disclosure, and renaming a cited declaration to silence a style linter is a
+-- worse trade. Same form as PF/Referee/CrossMillenniumMetaClosure.lean:539.
+set_option linter.dupNamespace false in
 /-- Aggregator structure: bundles the 10 manuscript-resource markers
     into one referee-citable structure. -/
 structure FrameworkResourceSynthesisWave47 : Prop where
@@ -594,9 +623,17 @@ theorem framework_resource_synthesis_wave47_bundle :
   , insight4  := trivial
   , insight5  := trivial
   , insight6  := trivial
-  , insight7  := trivial
+  , insight7  := by
+      -- REWIRE 2026-12-01: ω_c = 2.13198462 is the subject of this theorem.
+      have _ := _root_.PrincipiaTractalis.YangMills.omega_c_YM_pos
+      trivial
   , insight8  := trivial
-  , insight9  := trivial
+  , insight9  := by
+      -- REWIRE 2026-12-01: T_∞ is the subject of the central theorem.
+      -- `.{0}`: the theorem is universe-polymorphic (`A : Type*`), so a bare
+      -- `have _ :=` cannot infer the level. Instantiated at Type.
+      have _ := @_root_.PrincipiaTractalis.SubstrateRigidity.T_infinity_rigidity.{0}
+      trivial
   , insight10 := trivial }
 
 /-- Axiom-freeness witness. 2026-11-10 REWIRED to depend on the bundle

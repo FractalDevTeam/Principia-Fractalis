@@ -1060,7 +1060,24 @@ def entry_aggregator_bundle_vacuity : ClaimEntry where
     frameworkMetaArchitecture_iff_True carries the three BECAUSE the 11-10 \
     rewire works -- so the bar distinguishes a rewired bundle from an \
     un-rewired one, and extending that rewire to the other four is the \
-    recommendation. Also repaired: ONE docstring in the corpus denied its own \
+    recommendation. REWIRE APPLIED THE SAME DAY, so that recommendation is \
+    discharged rather than left standing: Headline's 7 fields, Inventory's 6 \
+    and 2 of Wave47's 10 now pin their discharges to content-bearing \
+    capstones named in their own docstrings, every target verified \
+    content-bearing by #print axioms first -- which REJECTED two candidates \
+    (Voisin_and_Mumford_bypass_simultaneous and Mumford_algebraicity_witness) \
+    that are themselves True-bodied, so pinning to them would have been a \
+    fake rewire. Measured after: four of the five equivalences now print the \
+    three axioms. MUMFORD IS DELIBERATELY NOT REWIRED and that is the correct \
+    outcome, not an omission: its P1-P8 docstrings each read Status: MISSING \
+    and name mathlib declarations that DO NOT EXIST, so they are correctly \
+    True and pinning them would make absent infrastructure look present. THE \
+    TRADE, recorded because it is a real cost: the rewire destroys the \
+    empty-bar detector on the four bundles it touched -- their vacuity is \
+    unchanged and still proved, but the free diagnostic no longer fires, so \
+    the kernel iff-True theorems are now the only disclosure. Also corrected \
+    while fixing it: the Mumford capstone's docstring claimed #print axioms \
+    returns the three when it measurably returns NONE. Also repaired: ONE docstring in the corpus denied its own \
     vacuity rather than omitting it -- HeegnerHypothesis at \
     BSD_GrossZagier1986Formalization.lean:174 was documented `content-bearing \
     (NOT True-shaped)` while its body is True and both binders are discarded, \
