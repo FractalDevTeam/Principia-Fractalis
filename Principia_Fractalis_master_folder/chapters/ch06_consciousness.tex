@@ -261,10 +261,53 @@ For consciousness to emerge, integrated information must exceed local informatio
 Using random matrix theory, percolation theory on hypergraphs, and topological data analysis, rigorous analysis yields $\theta_c = 0.95$.
 \end{proof}
 
-\section{Rigorous Derivation via Chern--Weil Theory}
+\section{Rigorous Consequences of the Threshold via Chern--Weil Theory}
 \label{sec:rigorous-threshold}
 
-The preceding heuristic derivations all converge on $\text{ch}_2 \geq 0.95$. We now provide a \textit{rigorous mathematical proof} of this threshold using Chern--Weil theory, holonomy analysis, and spectral geometry.
+\paragraph{Heading corrected (2026-12-01).}
+Until this revision this section was headed ``Rigorous Derivation via
+Chern--Weil Theory'' and opened by promising ``a \textit{rigorous mathematical
+proof} of this threshold''. Both overstated what follows, and overstated it
+against this chapter's own settlement, so the claim is repaired here rather
+than left standing. \textbf{Nothing below is deleted or weakened}:
+Theorem~\ref{thm:threshold-rigorous}, the three quantitative lemmas and their
+proofs are retained exactly as they were, and the section label is unchanged.
+
+What the theorem establishes is a \emph{sufficiency}, not a derivation. It
+fixes $\varepsilon^\star \le 0.05$ and concludes global phase coherence, a
+spectral gap and dynamical stability. The value $0.95$ enters \emph{as} that
+choice of $\varepsilon^\star$: it is an input to the theorem, not a consequence
+of it, and no derivation of the value occurs here. The chapter's own
+``Verification status (2026-07-23)'' paragraph already states this scope, and
+Remark~\ref{rem:c2-scoping-2026-07-01} already records that Derivations~1--3
+are heuristic-convergence arguments that do not force a unique
+first-principles value.
+
+The sharper reason is the split settled later in this chapter by
+Remark~\ref{rem:ch2-matrix-range-2026-10-03}. The \emph{name} $\text{ch}_2$
+belongs to the normalised Chern--Weil density of
+Definition~\ref{def:ch2-hat-rigorous}; the \emph{threshold} $0.95$ belongs to
+the entanglement form $1 - \mathrm{Tr}(\rho_A^2)$ of
+Proposition~\ref{prop:quantum-consciousness} --- the only one of the five forms
+that is rigorous, lies in $[0,1]$, and attains $0.95$. The Chern--Weil form
+cannot carry a number as written, because $\mathrm{Tr}(F \wedge F)$ is not
+sign-definite; that is now a kernel theorem rather than a remark, since
+\begin{center}
+\texttt{nonnegativity\_must\_be\_hypothesised}
+\end{center}
+proves that ``$0 \le \mathrm{pf}\,\theta$ for every skew $\theta$'' is
+\emph{false}. So the range $[0,1]$ asserted in
+Remark~\ref{rem:range-rigorous} is an assumption, not a result, and a heading
+claiming to derive \emph{the} threshold in this section attaches $0.95$ to the
+one form the settlement says must never carry it. The normalisation gap that
+remains, and the rank-dependence that repairing it costs, are stated later in
+this chapter under ``The two named repairs, with what is and is not known''.
+
+\medskip
+\noindent
+The preceding heuristic derivations all converge on $\text{ch}_2 \geq 0.95$. What
+follows proves, rigorously, what that threshold \emph{implies} --- using
+Chern--Weil theory, holonomy analysis and spectral geometry.
 
 \subsection{Geometric and Analytic Setup}
 
