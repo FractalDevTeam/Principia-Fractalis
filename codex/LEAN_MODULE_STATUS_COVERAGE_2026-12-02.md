@@ -141,3 +141,87 @@ has no fixed vocabulary, hygiene claims look like scope claims to a regex, and a
 word can mean the opposite of what the pattern assumes (`parametric`). Three
 iterations, three answers, two of them wrong in opposite directions. Sample and
 read; quote the tiered count, never a single number.
+
+
+---
+
+## RESOLVED 2026-12-02 — the 33 rigidity modules, and what reading their proofs found
+
+`PF/Referee/MinimalRigidityFamilyStatus_2026_12_02.lean` (13 theorems, rc=0,
+twelve on the three-axiom bar) is the family-level status unit, registered as
+ledger entry **87** (`entry_rigidity_family_status`, both kernel gates bumped
+together: `ledger_coverage = 87`, 41 register rows = 41 `rfl`, 12 not-proved
+unchanged).
+
+### The finding, which no docstring in the family states
+
+**The standard hypothesis set pins all ten α-axes to named constants.** That is
+`unified_alpha_skeleton_forced_by_minimal_invariants`, already in the corpus:
+under `UnifiedMinimalInvariants u` plus the Poincaré anchor and three positivity
+hypotheses, sector 1's six axes and sector 2's four are each forced to a
+constant.
+
+So a clause written over `u` is **not** a general statement about assignments
+satisfying the invariants. The parameter ranges over a singleton.
+
+`MinimalRigidityForcesBSDConcordance` — one of the better-declared 13 — shows
+the mechanism in its own proof. It advertises:
+
+```
+  (B1) `bsd_distinguished_eigenvalue < u.sector1.a_RH` parametric.
+```
+
+and then its first move destructures the skeleton theorem to obtain
+`u.sector1.a_RH = 3/2`, builds `h_RH_match`, and discharges every *parametric*
+clause as `rw [h_RH_match]; exact <an unconditional lemma>`. **The parameter is
+eliminated, not used.**
+
+This is why my second figure was wrong in the direction it was. I had read
+`parametric` as a strengthening claim. It is neither a limit nor a
+strengthening; on these axes it is cosmetic.
+
+### What the module proves
+
+| § | content |
+|---|---|
+| §1 | the pinning, re-exported per axis (`pinned_a_RH`, `pinned_a_NP`) |
+| §2 | **the law, in full generality**: for *any* ten-place predicate `Q`, the parametric clause and its constant instance are equivalent under the standard hypotheses (`parametric_clause_is_its_constant_instance`) |
+| §3 | the law **instantiated on the real clauses** (B1), (B3) — each equivalent to a closed statement about `3/2`, and that statement then proved with **no substrate hypothesis**, from the α-independent rank-blind bracket alone |
+| §4 | the re-export case: a conjunct holding unconditionally is not forced by any hypothesis; instantiated on (B5), the clause BSDConcordance itself labels "re-exported, α-independent" |
+| §5 | the **CONTAINED** case by projection — three clauses are literally *fields* of `UnifiedMinimalInvariants`, and the one-line field accesses are the demonstration |
+
+§2 is the deliverable: the other 33 modules can cite one theorem instead of
+repeating prose, and it covers every clause in all 46.
+
+### What it does not say
+
+Not that the family is empty, wrong or unproved — every capstone is a real
+theorem, and the pinning it rests on
+(`framework_alpha_unique_under_perelman_anchor_minimal`) is substantial
+mathematics the module neither touches nor claims credit for. The finding is
+about **reporting**: a clause over `u` reads as more general than it is.
+
+Nothing is withdrawn. Per the exemplar's own reasoning — quoted in §5 — dropping
+true clauses to quiet an instrument would be the wrong trade.
+
+No formal link is asserted between `UnifiedMinimalInvariants` (ten axes) and the
+eleven-invariant `AlphaWeb` of `AlphaWebDegreesOfFreedom_r124`. Distinct
+objects; borrowing that file's rank-8-in-nine-unknowns result here would be the
+overreach this record exists to prevent.
+
+### Two instrument notes
+
+**A duplicate-constant check that came back clean.** `bsd_distinguished_eigenvalue`
+is opened into `BSDGaloisPairConcordance` from `MillenniumSix`, and the earlier
+`PolylogEigenvalueConjecture` incident was exactly this shape — two constants,
+one name, an `open` silently retargeting a statement. Checked before writing:
+there is **one** definition, `MillenniumSix.bsd_distinguished_eigenvalue :=
+phi / Real.exp 1`. `H3ExponentUnification` has a differently-*named*
+`bsd_distinguished_eigenvalue_H3`, so no shadowing. The trap did not fire this
+time because it was tested, not assumed.
+
+**An empty axiom bar that is correct.** `unconditional_conjunct_is_not_forced`
+prints no axioms. That is pure propositional logic with no real number in its
+statement, and is *not* the diagnostic signal of a `Prop := True` marker — which
+is an empty bar on a statement that mentions `ℝ`. The module says so in place so
+a referee reading the bar does not draw the wrong conclusion.

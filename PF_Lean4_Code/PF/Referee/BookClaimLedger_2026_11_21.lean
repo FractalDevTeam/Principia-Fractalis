@@ -148,6 +148,7 @@ import PF.Referee.AggregatorBundleVacuity_2026_12_01
 import PF.Referee.PrioritySubstrateDischargeVacuity_2026_12_01
 import PF.Referee.Wave56CascadeCollapse_2026_12_02
 import PF.Referee.AlphaIdentityFamilyStatus_2026_12_02
+import PF.Referee.MinimalRigidityFamilyStatus_2026_12_02
 
 namespace PF.Referee.BookClaimLedger
 
@@ -2561,6 +2562,18 @@ def entry_rh_external_bridge : ClaimEntry where
     docstring now records the two-Props relation and points at the bridge."
   obligation := PLift.up PrincipiaTractalis.ExternalRHBridge.mathlib_rh_implies_pf_rh
 
+/-- Family status for the 46 `MinimalRigidityForces*` modules: `parametric`
+    is cosmetic, because the standard hypothesis set pins all ten axes. -/
+def entry_rigidity_family_status : ClaimEntry where
+  id := "minimal-rigidity-family-status"
+  source := "Lean per-module status coverage / 2026-12-02"
+  register := .proved
+  inventoryStatus := "KERNEL-VERIFIED (family status)"
+  leanName := "PF.Referee.MinimalRigidityFamilyStatus.minimal_rigidity_family_status"
+  statement := type_of% @PF.Referee.MinimalRigidityFamilyStatus.minimal_rigidity_family_status
+  note := "The MinimalRigidityForces* family's status, and it corrects MY OWN FIGURE TWICE. I first folded this family into a '223 modules declare no scope' count, then said it is '46 OF 46 self-declaring, nothing to fix'. The second was worse: it counted `parametric` (45 of 46) and 'ZERO project axioms' (46 of 46) as scope declarations. Hygiene is not scope. TIERED AND HONEST: 3 carry an audit adjudication (#audit_premises / CONTAINED / DECLARED REDUNDANCY), 8 label a conjunct re-exported or alpha-independent, 4 carry explicit limit language -- so 13 OF 46 are genuinely declared and 33 are not. The 33 are named in codex/LEAN_MODULE_STATUS_COVERAGE_2026-12-02.md. WHAT READING THE PROOFS FOUND, which no docstring in the family says, and it is why `parametric` was counted backwards. The standard hypothesis set PINS ALL TEN ALPHA-AXES to named constants -- that is unified_alpha_skeleton_forced_by_minimal_invariants, already in the corpus -- so a clause written over the substrate assignment u is NOT a general statement about assignments satisfying the invariants. The parameter ranges over a singleton. MinimalRigidityForcesBSDConcordance shows the mechanism in its own proof: it advertises four conjuncts as parametric, then its first move destructures the skeleton theorem to get u.sector1.a_RH = 3/2 and discharges each one as `rw [h_RH_match]; exact <unconditional lemma>`. The parameter is eliminated, not used. THIS FILE PROVES THAT IN FULL GENERALITY, once: for ANY ten-place predicate Q, the parametric clause and its constant instance are EQUIVALENT under the standard hypotheses (parametric_clause_is_its_constant_instance). That is the theorem the other 33 can cite in place of the word parametric. It is then INSTANTIATED ON THE REAL CLAUSES rather than asserted: (B1) and (B3) are shown equivalent to closed statements about 3/2, and those closed statements are proved with NO substrate hypothesis at all, from the alpha-independent rank-blind bracket alone -- so the clause's content does not come from the rigidity hypothesis. Two further mechanisms are made provable rather than asserted: a conjunct holding unconditionally is not forced by any hypothesis, instantiated on (B5), the clause BSDConcordance itself labels 're-exported, alpha-independent'; and the CONTAINED case by projection -- three clauses are literally FIELDS of UnifiedMinimalInvariants, and the one-line field accesses are the demonstration that they are returned, not derived. WHAT THIS IS NOT. It is NOT a claim that the family is empty, wrong or unproved: every capstone is a real theorem on the three-axiom bar, and the pinning it rests on (framework_alpha_unique_under_perelman_anchor_minimal) is substantial mathematics this file neither touches nor claims credit for. The finding is about REPORTING -- a clause over u reads as more general than it is. NOTHING IS WITHDRAWN: per the exemplar's own reasoning, dropping true clauses to quiet an instrument would be the wrong trade, and that exemplar's DECLARED REDUNDANCY notice is quoted in the file as the standard the other 33 should meet. NOT ASSERTED: any formal link between UnifiedMinimalInvariants (ten axes) and the eleven-invariant AlphaWeb of AlphaWebDegreesOfFreedom_r124 -- distinct objects, and borrowing that file's rank-8-in-nine-unknowns result for this one would be the overreach this record exists to prevent. ON THE AXIOM BAR: twelve of the thirteen theorems carry the three axioms; unconditional_conjunct_is_not_forced prints an EMPTY bar, which is correct because it is pure propositional logic with no real number in its statement, and is NOT the diagnostic signal of a Prop := True marker (that is an empty bar on a statement mentioning the reals). The file says so in place."
+  obligation := PLift.up @PF.Referee.MinimalRigidityFamilyStatus.minimal_rigidity_family_status
+
 /-- The ledger. -/
 def ledger : List ClaimEntry :=
   [ -- substrate layer
@@ -2616,7 +2629,8 @@ def ledger : List ClaimEntry :=
     entry_grothendieck_churn_glues,
     entry_grothendieck_pair_churn,
     entry_grothendieck_ch2_gate,
-    entry_rh_external_bridge ]
+    entry_rh_external_bridge,
+    entry_rigidity_family_status ]
 
 /-! ## §4 — The gates
 
@@ -2626,9 +2640,9 @@ asserted. They are deliberately cheap, so they can run in CI. -/
 /-- Coverage gate: the ledger has the expected number of entries. Bump
     this deliberately when an entry is added, so a silent deletion fails
     the build. -/
-theorem ledger_coverage : ledger.length = 86 := rfl
+theorem ledger_coverage : ledger.length = 87 := rfl
 
-/-- **The honesty gate.** Twelve of these forty entries are *not* in the
+/-- **The honesty gate.** Twelve of these forty-one entries are *not* in the
     `proved` register, and the type system has already forced each to
     discharge its own obligation — in particular the three `analogue`
     entries each exhibit, in the kernel, what the encoded claim is
@@ -2677,10 +2691,11 @@ theorem ledger_registers :
     entry_aggregator_bundle_vacuity.register = .proved ∧
     entry_priority_discharge_vacuity.register = .proved ∧
     entry_wave56_cascade_collapse.register = .proved ∧
-    entry_alpha_identity_family_status.register = .proved :=
+    entry_alpha_identity_family_status.register = .proved ∧
+    entry_rigidity_family_status.register = .proved :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
    rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
-   rfl, rfl, rfl, rfl, rfl, rfl⟩
+   rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- **★ The carriers, by `rfl`.**
 
