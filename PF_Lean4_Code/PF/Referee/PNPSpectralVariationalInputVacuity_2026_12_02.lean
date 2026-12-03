@@ -58,9 +58,20 @@ kernel checks.
    `H_alpha_ground_state_eq_pi_10_alpha` takes `hGS : GroundStateVariationalInput
    α` as a hypothesis. A provable hypothesis is inert — O-DET's
    `provable_antecedent_is_inert` — so §2 re-derives the capstone's full
-   conclusion from `KatoRellichInput` **alone**. `KatoRellichInput` is *not*
-   provable and is a real gap; it is the operator-existence half. The
-   ground-state half carries nothing.
+   conclusion from `KatoRellichInput` **alone**. **CORRECTED 2026-12-02 (same
+   day): `KatoRellichInput` is not a gap either — it is PROVED FALSE.** I first
+   wrote here that it "is *not* provable and is a real gap". That was wrong, and
+   the corpus had already settled it:
+   `PF/Operators/KatoRellichDischarge.lean` proves `KatoRellichInput_false` for
+   **every** `α > 1/2` by Hellinger-Toeplitz — a symmetric map on a complete
+   space is continuous, hence bounded, while the diagonal coefficients are
+   unbounded — with named instances at both P-vs-NP α-values
+   (`KatoRellichInput_false_sqrt2`, `KatoRellichInput_false_phi_quarter`) and
+   `KatoRellichInput_iff_alpha_nonpos` showing it holds only when its own
+   antecedent is vacuous. §2b records this in the kernel. So the two named
+   "open inputs" are closed in OPPOSITE directions — one provable, one refuted —
+   and **neither leaves a live conditional**: the capstone has no content at any
+   `α > 1/2`.
 2. **The conclusion never links `lam0` to `H`.** §3 proves the conclusion is
    equivalent to `(∃ H, matrix coefficients agree) ∧ 0 < groundStateValue α` —
    a conjunction, with the `lam0` clause separable. The theorem named
@@ -94,8 +105,12 @@ settles that independently and far more strongly:
 `VAlphaExplicit`'s own header states "only a proof of P ≠ NP itself could"
 discharge the conjecture.
 
-It does **not** say `KatoRellichInput` is empty. It is a genuine open Prop and §2
-keeps it as the hypothesis it is.
+It does **not** add anything to the `KatoRellichInput` verdict, which is the
+corpus's own and predates this file: that Prop is **refuted**, not open, and the
+repaired form `KatoRellichInputPMap` is discharged by
+`KatoRellichInputPMap_proven`. Anything needing the operator should cite the
+repaired form. §2 keeps the refuted Prop as a hypothesis only to mirror the
+capstone's own shape; §2b states what that hypothesis is worth.
 
 It does **not** rename, reprove or weaken anything upstream, and it withdraws no
 theorem. `VAlphaExplicit`'s amendment already states the mathematical verdict;
@@ -106,6 +121,7 @@ ADDITIVE ONLY.
 -/
 import PF.Operators.VAlphaExplicit
 import PF.VAlphaGroundStateUpperBound_r347
+import PF.Operators.KatoRellichDischarge
 import PF.TuringEncoding.Cohen2025_PNeqNP_Spectral_NamedAnchors_2026_06_19
 import PF.Referee.ODetImpossibility_2026_11_29
 
@@ -149,8 +165,8 @@ theorem variational_input_is_inert {α : ℝ} (hα : 0 < α) (Q : Prop) :
 /-- **★ The conditional spectral capstone, re-derived from `KatoRellichInput`
     alone.** `H_alpha_ground_state_eq_pi_10_alpha` lists two named open inputs;
     this is its full conclusion with the variational one deleted. The
-    operator-existence gap is real and is kept as a hypothesis; the
-    ground-state gap was not a gap. -/
+    remaining hypothesis is kept to mirror the capstone's shape — but see §2b:
+    it is refuted, so this implication is vacuous, not conditional. -/
 theorem ground_state_capstone_needs_only_kato_rellich
     {α : ℝ} (hα : 1/2 < α) (hKR : KatoRellichInput α) :
     ∃ (H : EllTwoNat →ₗ[ℂ] EllTwoNat) (lam0 : ℝ),
@@ -164,6 +180,44 @@ theorem ground_state_capstone_needs_only_kato_rellich
   unfold groundStateValue
   have : (0 : ℝ) < α := by linarith
   positivity
+
+/-! ## §2b — CORRECTION: the remaining hypothesis is refuted, not open
+
+A provable antecedent is inert, `(A → Q) ↔ Q`. A **refuted** antecedent is
+worse: `(A → Q) ↔ True`, for every `Q`. Both of `VAlphaExplicit`'s two named
+open inputs land in one of those two cases, so the conditional spectral capstone
+has no content at any `α > 1/2`. -/
+
+/-- A refuted antecedent makes its implication vacuous, not conditional. -/
+theorem refuted_antecedent_is_vacuous {A : Prop} (hA : ¬ A) (Q : Prop) :
+    (A → Q) ↔ True :=
+  ⟨fun _ => trivial, fun _ a => absurd a hA⟩
+
+/-- **★ `KatoRellichInput` is refuted, not open.** The corpus's own theorem,
+    re-exported so the dependency is real. -/
+theorem kato_rellich_input_is_refuted {α : ℝ} (hα : 1/2 < α) :
+    ¬ KatoRellichInput α :=
+  KatoRellichInput_false hα
+
+/-- **★ Therefore §2's implication is vacuous.** Not "conditional on a real
+    gap" — conditioned on a false Prop, hence equivalent to `True` whatever the
+    conclusion. -/
+theorem kato_rellich_hypothesis_is_vacuous {α : ℝ} (hα : 1/2 < α) (Q : Prop) :
+    (KatoRellichInput α → Q) ↔ True :=
+  refuted_antecedent_is_vacuous (kato_rellich_input_is_refuted hα) Q
+
+/-- **Both named inputs, side by side at the two canonical α-values.** One
+    provable (hence inert), one refuted (hence vacuous). -/
+theorem the_two_named_inputs_at_alpha_P :
+    GroundStateVariationalInput (Real.sqrt 2)
+    ∧ ¬ KatoRellichInput (Real.sqrt 2) := by
+  have h : (1 : ℝ)/2 < Real.sqrt 2 := by
+    have h1 : (1 : ℝ) < Real.sqrt 2 := by
+      have := Real.sqrt_lt_sqrt (by norm_num : (0:ℝ) ≤ 1) (by norm_num : (1:ℝ) < 2)
+      rwa [Real.sqrt_one] at this
+    linarith
+  exact ⟨groundStateVariationalInput_is_provable (by positivity),
+         kato_rellich_input_is_refuted h⟩
 
 /-! ## §3 — The conclusion does not link `lam0` to `H`
 
@@ -285,6 +339,10 @@ theorem pnp_spectral_variational_input_status {α : ℝ} (hα : 1/2 < α) :
 #print axioms groundStateVariationalInput_iff_True
 #print axioms variational_input_is_inert
 #print axioms ground_state_capstone_needs_only_kato_rellich
+#print axioms refuted_antecedent_is_vacuous
+#print axioms kato_rellich_input_is_refuted
+#print axioms kato_rellich_hypothesis_is_vacuous
+#print axioms the_two_named_inputs_at_alpha_P
 #print axioms capstone_conclusion_splits
 #print axioms spectral_gap_consequence_is_unconditional
 #print axioms alpha_P_exceeds_half

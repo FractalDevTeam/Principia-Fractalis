@@ -151,6 +151,7 @@ import PF.Referee.AlphaIdentityFamilyStatus_2026_12_02
 import PF.Referee.MinimalRigidityFamilyStatus_2026_12_02
 import PF.Referee.PNPSpectralVariationalInputVacuity_2026_12_02
 import PF.Referee.AbsoluteCapstoneInheritedScope_2026_12_02
+import PF.Referee.J2AlphaSectorUnitChange_2026_12_02
 
 namespace PF.Referee.BookClaimLedger
 
@@ -2661,8 +2662,21 @@ def entry_pnp_spectral_variational_input : ClaimEntry where
     on the variational analysis -- a provable hypothesis is inert by O-DET's \
     provable_antecedent_is_inert, which this file CITES rather than \
     restates, and its full conclusion is re-derived from KatoRellichInput \
-    ALONE. KatoRellichInput is NOT provable, is a real gap, and is kept as a \
-    hypothesis: it is the operator-existence half. (2) The conclusion NEVER \
+    ALONE. CORRECTED THE SAME DAY, and this one changes the verdict: I wrote \
+    here that KatoRellichInput is NOT provable and is a real gap. THAT WAS \
+    WRONG -- it is PROVED FALSE, and the corpus had already settled it. \
+    PF/Operators/KatoRellichDischarge.lean proves KatoRellichInput_false for \
+    EVERY alpha > 1/2 by Hellinger-Toeplitz (a symmetric map on a complete \
+    space is continuous hence bounded, while the diagonal coefficients are \
+    unbounded), with named instances at BOTH P-vs-NP alpha-values and \
+    KatoRellichInput_iff_alpha_nonpos showing the Prop holds only when its \
+    own antecedent is vacuous. So the two named 'open inputs' are closed in \
+    OPPOSITE directions -- one PROVABLE hence inert, one REFUTED hence \
+    vacuous -- and NEITHER leaves a live conditional: the conditional \
+    spectral capstone has no content at any alpha > 1/2. The module's new \
+    section 2b states it in the kernel: refuted_antecedent_is_vacuous gives \
+    (A -> Q) <-> True for every Q when A is false, the mirror of O-DET's \
+    inertness law for a provable A. (2) The conclusion NEVER \
     LINKS lam0 TO H -- it is equivalent to (exists H with the arxiv matrix \
     coefficients) and (0 < groundStateValue alpha), a conjunction with the \
     lam0 clause separable, and the split needs no hypothesis at all. The \
@@ -2782,6 +2796,85 @@ def entry_absolute_capstone_scope : ClaimEntry where
   obligation := PLift.up
     @PF.Referee.AbsoluteCapstoneInheritedScope.absolute_capstone_inherited_scope
 
+/-- J2 answered: the alpha-to-sector edge exists and is a change of units.
+    The zeta bridge is one member of a free one-parameter family. -/
+def entry_j2_unit_change : ClaimEntry where
+  id := "j2-alpha-sector-unit-change"
+  source := "codex/UNIFIED_THEORY_PROOF_PROGRAM.md / 2026-12-02"
+  register := .proved
+  inventoryStatus := "KERNEL-VERIFIED (J2 present but unit-change)"
+  leanName :=
+    "PF.Referee.J2UnitChange.j2_is_a_unit_change"
+  statement := type_of%
+    @PF.Referee.J2UnitChange.j2_is_a_unit_change
+  note := "J2 (alpha -> sector) ANSWERED, and the program's own label was wrong in \
+    BOTH directions. codex/UNIFIED_THEORY_PROOF_PROGRAM.md section 2 marks \
+    J2 'narrative only'. THE EDGE EXISTS. MEASURED 2026-12-02 over 10,921 \
+    PF/**/*.lean sources, comments stripped and statements separated from \
+    proofs: 258 files name an alpha identifier; 94 theorem STATEMENTS name \
+    an alpha identifier AND a standard object; 64 of those go through the \
+    OPAQUE alpha_of_class (AlphaRealizationNoGo territory -- any realisation \
+    on the canonical pair is EQUIVALENT to ClassP != ClassNP, so they carry \
+    the no-go, not an edge); 30 carry a REAL alpha-value, across 13 files. \
+    Compare H3, which ran the same test for the SUBSTRATE and found the \
+    vocabularies never meet at all. J2 had never been run -- it is a \
+    different edge. OF THE 30, most co-mention inside a CONJUNCTION whose \
+    individual conjuncts do not relate the two: \
+    bsd_rank_blind_universal_concordance quantifies over WeierstrassCurve in \
+    (U1) and compares bsd_distinguished_eigenvalue to alpha_RH in (U3), and \
+    NO conjunct holds both a curve and an alpha. Where an alpha-relation IS \
+    a hypothesis to a sector conclusion -- wave57BSD_cascade_into_wave56BSD \
+    takes (alpha_RH * alpha_NS = alpha_NS + alpha_BSD) -> \
+    BSD_RankZero_E32a3_Statement -- the identity is PROVABLE (3/2 * 3pi/2 = \
+    3pi/2 + 3pi/4, both 9pi/4), hence INERT by O-DET; this file proves both \
+    the identity and the inertness. THE REAL EDGE IS IN \
+    PF/QuantumGravity.lean, and it is genuine: riemannZeta 2 = alpha_QG^4/24 \
+    and riemannZeta 4 = alpha_QG^8/1440 are correct non-vacuous theorems \
+    about MATHLIB's riemannZeta. So J2 is NOT narrative only. BUT THE BRIDGE \
+    IS A CHANGE OF UNITS, and the file's own docstring makes the J2 claim \
+    this file refutes: 'the framework's QG sector (substrate-rigid alpha_QG \
+    = sqrt(2pi)) ALGEBRAICALLY DETERMINES the RH sector's even-integer \
+    zeta-values', and the three pi-built axes are 'structural \
+    OVER-DETERMINATION ... their consistency is exactly the \
+    substrate-rigidity of the alpha-skeleton'. PROVED HERE: (1) the bridge \
+    CONTAINS NO ZETA -- alpha_QG^4/24 = pi^2/6 is an identity of reals, and \
+    alpha_QG is DEFINED as Real.sqrt (2 * Real.pi), so the alpha side is \
+    arithmetic while the zeta side is EULER's, in mathlib as \
+    riemannZeta_two; the bridge factors as (a mathlib closed form) composed \
+    with (an arithmetic identity) and neither factor mentions the substrate; \
+    same for zeta(4) = pi^4/90. (2) THE FAMILY, and the parameter is FREE: \
+    for EVERY c > 0, sqrt(c*pi) witnesses zeta(2) by the same identity, and \
+    alpha_QG is merely the instance c = 2. (3) A COUNTERFEIT AXIS does the \
+    same work -- sqrt(3*pi) witnesses zeta(2) exactly as well, so 'alpha_QG \
+    determines zeta(2)' has precisely the content of 'sqrt(3pi) determines \
+    zeta(2)', which is none; same shape as AlphaWebDegreesOfFreedom_r124's \
+    one-parameter solution variety and as the alpha-peaks being lattice \
+    points. (4) THE 'THREE-AXIS OVER-DETERMINATION' IS ONE FACT WITH THREE \
+    SUBSTITUTIONS: for every r != 0, zeta(2) = (r*pi)^2/(6r^2); the three \
+    'independent witnesses' are r = their own value, and their mutual \
+    consistency is DIVISION, not rigidity. (5) DIRECTION: the corpus proves \
+    zeta(2) = alpha_QG^4/24 AND alpha_QG^4 = 24*zeta(2) -- both are theorems \
+    there -- and a determination is not symmetric with its own inverse; two \
+    mutually derivable equalities are one fact in two notations, so 'alpha \
+    determines zeta' cannot be read off them. THE VERDICT IS AN UPGRADE, NOT \
+    A DEMOTION: J2's row should read 'PRESENT BUT UNIT-CHANGE', not \
+    'narrative only'. The edge is machine-checked; what it carries is a \
+    renaming. An alpha-value DEFINED as a multiple of a power of pi cannot \
+    inform a pi-closed-form, because the closed form is what fixes the \
+    constant. That is strictly more informative than 'narrative only' and \
+    also a sharper negative: H3 found the substrate and the standard objects \
+    never meet; J2 finds that where alpha-values and standard objects DO \
+    meet, the meeting is an identity whose parameter is free. WHAT THIS IS \
+    NOT: NOT a withdrawal of any theorem in PF/QuantumGravity.lean -- every \
+    one is true, correctly proved, and zeta(2) = alpha_QG^4/24 is a pleasant \
+    way to write Euler's result; the finding is about what such a theorem \
+    can be EVIDENCE FOR. NOT a claim that the alpha-values are arbitrary -- \
+    alpha_P and alpha_NP are IBM-Quantum measurements and entry_alpha_values \
+    registers the set .posit. NOT a claim about J1 (closed negatively by \
+    r332) or J3 (O-CORR)."
+  obligation := PLift.up
+    @PF.Referee.J2UnitChange.j2_is_a_unit_change
+
 /-- The ledger. -/
 def ledger : List ClaimEntry :=
   [ -- substrate layer
@@ -2840,7 +2933,8 @@ def ledger : List ClaimEntry :=
     entry_rh_external_bridge,
     entry_rigidity_family_status,
     entry_pnp_spectral_variational_input,
-    entry_absolute_capstone_scope ]
+    entry_absolute_capstone_scope,
+    entry_j2_unit_change ]
 
 /-! ## §4 — The gates
 
@@ -2850,9 +2944,9 @@ asserted. They are deliberately cheap, so they can run in CI. -/
 /-- Coverage gate: the ledger has the expected number of entries. Bump
     this deliberately when an entry is added, so a silent deletion fails
     the build. -/
-theorem ledger_coverage : ledger.length = 89 := rfl
+theorem ledger_coverage : ledger.length = 90 := rfl
 
-/-- **The honesty gate.** Twelve of these forty-three entries are *not* in the
+/-- **The honesty gate.** Twelve of these forty-four entries are *not* in the
     `proved` register, and the type system has already forced each to
     discharge its own obligation — in particular the three `analogue`
     entries each exhibit, in the kernel, what the encoded claim is
@@ -2904,10 +2998,11 @@ theorem ledger_registers :
     entry_alpha_identity_family_status.register = .proved ∧
     entry_rigidity_family_status.register = .proved ∧
     entry_pnp_spectral_variational_input.register = .proved ∧
-    entry_absolute_capstone_scope.register = .proved :=
+    entry_absolute_capstone_scope.register = .proved ∧
+    entry_j2_unit_change.register = .proved :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
    rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
-   rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+   rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- **★ The carriers, by `rfl`.**
 

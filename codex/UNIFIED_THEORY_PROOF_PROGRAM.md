@@ -694,3 +694,94 @@ Ledger: `entry_h3_settled`, register `.proved`, kernel-linked to
 `h3_settled_negatively`. **H4 remains unprobed.**
  H3 (the substrate too weak to express any Clay
 problem) is the only edge test the program has, and it is the one that matters.
+
+
+### J2 — ANSWERED 2026-12-02. The row above is preserved as written.
+
+**The label "narrative only" is wrong in both directions.** The edge exists, and
+what it carries is a change of units. `PF/Referee/J2AlphaSectorUnitChange_2026_12_02.lean`,
+10 theorems, rc=0, three-axiom bar; ledger entry **90**.
+
+**Measured first**, over all 10,921 `PF/**/*.lean` sources, comments and
+docstrings stripped and statements separated from proofs:
+
+| | |
+|---|---|
+| files naming an α identifier | **258** |
+| theorem **statements** naming an α identifier *and* a standard object | **94** |
+| …via the **opaque** `alpha_of_class` only | **64** |
+| …carrying a **real α-value** | **30**, across 13 files |
+
+H3 ran this test for the *substrate* and found the vocabularies never meet.
+**J2 is a different edge and had never been run.** The 64 `alpha_of_class`
+statements are `AlphaRealizationNoGo` territory — that function is opaque and any
+realisation on the canonical pair is *equivalent* to `ClassP ≠ ClassNP`.
+
+Of the 30 real-α statements, most co-mention inside a **conjunction** whose
+conjuncts do not relate the two. `bsd_rank_blind_universal_concordance` is the
+pattern: (U1) quantifies over `WeierstrassCurve ℚ`, (U3) compares
+`bsd_distinguished_eigenvalue` to `alpha_RH`, and no conjunct holds both. Where
+an α-relation *is* a hypothesis to a sector conclusion —
+`wave57BSD_cascade_into_wave56BSD` takes
+`(α_RH * α_NS = α_NS + α_BSD) → BSD_RankZero_E32a3_Statement` — the identity is
+provable (`3/2 · 3π/2 = 3π/2 + 3π/4`, both `9π/4`), hence **inert** by O-DET.
+
+**The real edge is `PF/QuantumGravity.lean`**, and it is genuine:
+`riemannZeta 2 = (alpha_QG : ℂ)^4 / 24` and
+`riemannZeta 4 = (alpha_QG : ℂ)^8 / 1440` are correct, non-vacuous theorems
+about **mathlib's** `riemannZeta`. That file also states the J2 claim outright:
+
+> "The framework's QG sector (substrate-rigid `α_QG = √(2π)`) **algebraically
+> determines** the RH sector's even-integer ζ-values up to rational constants."
+
+> "This is structural OVER-DETERMINATION: any one of the three axes fixes ζ(2).
+> The three witnesses must be MUTUALLY CONSISTENT — and their consistency is
+> exactly the substrate-rigidity of the α-skeleton."
+
+**Both sentences are refuted; the theorems they describe are not.** Proved:
+
+1. **The bridge contains no ζ.** `alpha_QG ^ 4 / 24 = π² / 6` is an identity of
+   reals, and `alpha_QG` is *defined* as `Real.sqrt (2 * Real.pi)`
+   (`QuantumGravity.lean:76`). So the bridge factors as *(a mathlib closed form —
+   Euler's `riemannZeta_two`)* ∘ *(an arithmetic identity)*, and **neither factor
+   mentions the substrate**. Same for `ζ(4) = π⁴/90`.
+2. **The parameter is free.** For every `c > 0`, `√(cπ)` witnesses ζ(2) by the
+   same identity: `riemannZeta 2 = (√(cπ))⁴ / (6c²)`. `α_QG` is `c = 2`.
+3. **A counterfeit axis does the same work.** `√(3π)` witnesses ζ(2) exactly as
+   well, so "α_QG determines ζ(2)" has the content of "√(3π) determines ζ(2)" —
+   none. Same shape as `r124`'s one-parameter solution variety, and as the
+   α-peaks being lattice points.
+4. **The "three-axis over-determination" is one fact with three substitutions.**
+   For every `r ≠ 0`, `ζ(2) = (rπ)² / (6r²)`. The three witnesses are `r =` their
+   own value; their mutual consistency is **division**, not rigidity.
+5. **Direction.** That file proves `ζ(2) = α_QG⁴/24` *and*
+   `α_QG⁴ = 24·ζ(2)`. A determination is not symmetric with its own inverse;
+   two mutually derivable equalities are one fact in two notations.
+
+**Verdict — an upgrade, not a demotion.** J2's row should read **"PRESENT BUT
+UNIT-CHANGE"**, not "narrative only". The edge is machine-checked; what it
+carries is a renaming. An α-value *defined* as a multiple of a power of π cannot
+inform a π-closed-form, because the closed form is what fixes the constant.
+
+That is strictly more informative than "narrative only", and a sharper negative:
+H3 found that the substrate and the standard objects never meet; J2 finds that
+where α-values and standard objects **do** meet, the meeting is an identity whose
+parameter is free.
+
+**Not said.** No theorem in `PF/QuantumGravity.lean` is withdrawn — every one is
+true and correctly proved, and `ζ(2) = α_QG⁴/24` is a pleasant way to write
+Euler's result; the finding is about what such a theorem can be *evidence for*.
+Not a claim that the α-values are arbitrary: `α_P` and `α_NP` are IBM-Quantum
+measurements and `entry_alpha_values` registers the set `.posit`. Nothing here
+touches J1 (closed negatively by r332) or J3 (`O-CORR`).
+
+**A correction landed with this, to the same day's own work.** The 2026-12-02
+P-vs-NP entry said `KatoRellichInput` "is not provable and is a real gap". It is
+**proved false** — `PF/Operators/KatoRellichDischarge.lean` gives
+`KatoRellichInput_false` for every `α > 1/2` by Hellinger–Toeplitz, with named
+instances at both P-vs-NP α-values, and `KatoRellichInput_iff_alpha_nonpos`
+showing the Prop holds only when its own antecedent is vacuous. So
+`VAlphaExplicit`'s two named "open inputs" are closed in **opposite** directions
+— one provable hence inert, one refuted hence vacuous — and **neither leaves a
+live conditional**. The module's new §2b states it in the kernel. This is the
+`R5` row, and it confirms what H2/R5 recorded on 2026-12-01.
