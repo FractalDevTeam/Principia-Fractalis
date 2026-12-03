@@ -16,6 +16,57 @@ This book is under active development. Version numbers follow semantic versionin
 
 \section*{Version Log}
 
+\subsection*{Version 2.8.6 (December 3, 2026, evening) -- SWEEP FOR THE DEFECT CLASS 2.8.5 FOUND: A CLAIM BOX CONTRADICTING ITS OWN CHAPTER'S VERIFICATION BLOCK}
+\begin{itemize}
+\item \textbf{Why:} the 2.8.5 repair to Chapter 34A's ``What the Two Forms Mean
+  Together'' box was an instance of a \emph{class} --- a claim box asserting
+  what its own chapter's Verification status block denies. The class was swept
+  rather than left to be rediscovered.
+\item \textbf{How it was swept:} all $82$ \texttt{keyidea} boxes, $31$
+  \texttt{chapterobjectives}, and the \texttt{greenbox} / \texttt{principle} /
+  \texttt{evidence} / \texttt{chapterabstract} environments, across the $36$
+  chapters carrying a Verification status block, matched for unhedged
+  proof-language against the downgrade vocabulary of their own block. That
+  produced $18$ candidates, which were then \emph{read}. Most were pedagogical
+  --- ``Three-Level Overview'' and ``what you'll learn'' boxes where ``we show''
+  is narrative framing, not a claim of proof --- and two were genuine.
+\item \textbf{Repaired (Chapter 34A, \S``The substrate-as-TOE answer'').} That
+  section's \emph{Framework-first} principle and \emph{Substrate-as-TOE form}
+  theorem are followed by a ``Framework-first scoping'' remark whose
+  \emph{Correction (2026-08-02)} already qualifies them well, naming Yang--Mills,
+  Hodge and BSD as substrate-restricted carriers. A \emph{second} correction now
+  covers three things that one does not reach. \textbf{(4)} The P-vs-NP axis
+  belongs on that list too, for a sharper reason: there the Clay statement at the
+  canonical encoding is equivalent to an inequality that holds with \emph{no
+  hypothesis}, so the axis is not restricted but \emph{vacuous}. \textbf{(5)} For
+  the $\alpha$-values, ``asserted'' is now too weak --- the law pinning the
+  $\alpha$-web's last free parameter is \emph{unreachable} from the substrate's
+  classifying invariant, not merely underived. \textbf{(6)} And ``downstream the
+  entire cross-domain content \emph{parametrically}'', in the principle itself,
+  overstates what ``parametrically'' buys: the same hypothesis set pins all ten
+  axes to constants, so a clause over the substrate assignment is provably
+  equivalent to its constant instance. The clauses remain true and the
+  compositions real; the 2026-08-02 correction and the master ledger still govern.
+\item \textbf{Repaired (Chapter 34, verification tiers).} The third tier of the
+  ``Three-Level Verification'' box was labelled \textbf{Rigorous Proof}, two
+  lines below a scope note stating that high-precision numerical agreement ``is
+  \textbf{not} a mathematical proof''. The tier is now \textbf{Certified High
+  Precision}, with the rename recorded in place. The protocol is unchanged.
+\item \textbf{Checked and deliberately not changed:} the remaining sixteen
+  candidates. Chapter 34's own box was flagged only by the words ``Rigorous
+  Proof'' and is otherwise already scoped by three separate notes; the
+  ``Three-Level'' and objectives boxes in Chapters 2, 9, 10, 11, 13, 14, 16, 18
+  and 31 are pedagogical framing, and each of those chapters carries its own
+  Verification status block. Flagging them would have been a false positive, and
+  they are listed here so the next sweep need not re-litigate them.
+\item \textbf{Gate:} rebuilt in place, three passes, same pinned control.
+  $1{,}148$ pages, zero \LaTeX{} errors, zero undefined references, overfull-hbox
+  width multiset identical to the control ($521$ boxes, $472$ distinct widths).
+  One self-inflicted error en route --- a duplicated closing brace that broke the
+  remark group --- was caught by the gate's error count and fixed before this
+  entry was written.
+\end{itemize}
+
 \subsection*{Version 2.8.5 (December 3, 2026) -- THE THREE JOINS LAND IN THE MANUSCRIPT: J1 UNREACHABLE, J2 A UNIT CHANGE, J3 A PROVABLE CONSEQUENT}
 \begin{itemize}
 \item \textbf{Repaired (self-contradiction):} Chapter 34A's ``What the Two Forms
