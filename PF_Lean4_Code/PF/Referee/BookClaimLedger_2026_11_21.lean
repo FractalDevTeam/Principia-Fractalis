@@ -152,6 +152,7 @@ import PF.Referee.MinimalRigidityFamilyStatus_2026_12_02
 import PF.Referee.PNPSpectralVariationalInputVacuity_2026_12_02
 import PF.Referee.AbsoluteCapstoneInheritedScope_2026_12_02
 import PF.Referee.J2AlphaSectorUnitChange_2026_12_02
+import PF.Referee.J3PNPCorrespondence_2026_12_03
 
 namespace PF.Referee.BookClaimLedger
 
@@ -2754,6 +2755,11 @@ def entry_absolute_capstone_scope : ClaimEntry where
     capstone's own level: (1) FOUR OF THE SIX Clay-Standards hold with NO \
     bundle hypothesis at all -- the upstream HONEST SCOPE sentence, in the \
     kernel; (2) therefore the headline needs THREE of the bundle's SEVEN \
+    -- CORRECTED 2026-12-03 TO TWO: pnp_classes_distinct is PROVABLE, not \
+    assumed, since ClassP != ClassNP is a theorem (the legacy InClassP \
+    specification defect forces ClassP = {empty, univ}); see \
+    entry_j3_pnp_correspondence and \
+    J3PNPCorrespondence_2026_12_03.simultaneous_closure_from_two_fields -- \
     fields (simultaneous_closure_from_three_fields), and the two unused \
     content-bearing fields are NAMED: ns_bootstrap, the Leray-Hopf \
     local-to-global bootstrap, which appears nowhere in the corpus outside \
@@ -2875,6 +2881,79 @@ def entry_j2_unit_change : ClaimEntry where
   obligation := PLift.up
     @PF.Referee.J2UnitChange.j2_is_a_unit_change
 
+/-- J3 / O-CORR for the P-vs-NP sector: the Clay statement there is a theorem
+    about a specification defect, and the faithful carrier is proper. -/
+def entry_j3_pnp_correspondence : ClaimEntry where
+  id := "j3-pnp-correspondence-and-classp-step-proper"
+  source := "codex/UNIFIED_THEORY_PROOF_PROGRAM.md 3.3 / 2026-12-03"
+  register := .proved
+  inventoryStatus := "KERNEL-VERIFIED (sector not faithful; ClassP_Step proper)"
+  leanName :=
+    "PF.Referee.J3PNPCorrespondence.j3_pnp_sector_status"
+  statement := type_of%
+    @PF.Referee.J3PNPCorrespondence.j3_pnp_sector_status
+  note := "J3 / O-CORR FOR THE P-vs-NP SECTOR, and the program record's row for it \
+    was WRONG. codex/UNIFIED_THEORY_PROOF_PROGRAM.md section 3.3 marks \
+    P-vs-NP 'YES, apparently. Statement shape is faithful; needs a dedicated \
+    audit of Machine/turingTimeComplexity.' THE AUDIT WAS ALREADY DONE, on \
+    2026-10-08, in PF/TuringEncoding/InClassPRepair_2026_10_08.lean -- two \
+    months before that row was written -- and its verdict is the opposite. \
+    THE SECTOR'S CLAY STATEMENT IS A THEOREM, NOT A HYPOTHESIS. \
+    Clay_PvsNP_Standard on PF_CanonicalComplexityEncoding is EQUIVALENT to \
+    ClassP != ClassNP (the corpus states that biconditional itself), and \
+    ClassP != ClassNP is proved outright with no hypothesis at \
+    InClassPRepair_2026_10_08.lean:524, because the legacy InClassP carries \
+    a SPECIFICATION DEFECT: its trailing-input clause (forall x c, M.accepts \
+    (x ++ c) <-> M.accepts x) at x := [] forces the decider's accept \
+    predicate to be CONSTANT, so legacy_ClassP_eq_pair gives ClassP = \
+    {empty, univ}; Lfirst is in ClassNP and not in ClassP and the separation \
+    follows in one line. The repair file's author said it plainly: 'the P != \
+    NP statement is not merely about a proxy, it is a one-line consequence \
+    of the specification defect. Nothing in the fractal-operator route is \
+    doing any work.' O-CORR VERDICT FOR THIS SECTOR: NOT FAITHFUL -- ClassP \
+    != ClassNP here is a fact about a mis-stated definition, not about \
+    complexity classes. A CORRECTION TO THIS SESSION'S OWN WORK, two days \
+    running: entry_absolute_capstone_scope said THREE of the bundle's seven \
+    fields suffice and described pnp_classes_distinct as the P-vs-NP half \
+    being ASSUMED. It is not assumed, it is PROVABLE, so TWO fields suffice, \
+    and both survivors are RH residuals one of which \
+    (HilbertPolyaProgramConjecture) its own definition site documents as \
+    'PUBLISHED CONJECTURE; not a theorem'. The six-axis simultaneous closure \
+    therefore reduces to: assume two RH residuals, get RH; the other five \
+    axes are unconditional on their encodings. Proved here as \
+    simultaneous_closure_from_two_fields. THE NEW MATHEMATICS, and it closes \
+    the repair file's OWN named gap (2) ('so P is a nontrivial class is \
+    EXHIBITED, NOT PROVED in the strong sense'): ClassP_Step IS A PROPER \
+    SUBCLASS of the languages. The argument: (1) TM is COUNTABLE -- states \
+    is a natural number and every other field is a function between finite \
+    types, so TM injects into a sigma over n of finite fibres; (2) A \
+    MACHINE'S LANGUAGE DOES NOT DEPEND ON ITS TIME BOUND, which is the \
+    mathematical content and exactly what the legacy carrier could not \
+    express -- halting states are FIXED POINTS of step, so once halted the \
+    verdict is stable (run_of_le_halted), hence DecidesInTime M L T for any \
+    admissible T forces L = langOf M where langOf M is the bound-free set of \
+    accepted strings; the time bound CERTIFIES halting, it does not SELECT \
+    the language; (3) therefore ClassP_Step is contained in the range of \
+    langOf, a countable set of languages; (4) and Set BinString is \
+    uncountable (2^aleph0 > aleph0 via Cardinal.cantor, with BinString \
+    infinite by the all-zero strings), so ClassP_Step != univ and SOME \
+    LANGUAGE IS NOT IN ClassP_Step. WHAT THIS DOES NOT SETTLE: it does NOT \
+    bear on PvsNP_Step and brings it no closer -- the repair file's \
+    deliberate silence there is correct and preserved, since properness of \
+    ClassP_Step inside ALL languages is not separation of ClassP_Step from \
+    ClassNP_Step. It does NOT name a language outside ClassP_Step: the \
+    argument is CARDINALITY, not diagonalisation. Gap (3) of the repair file \
+    (no reductions, no Cook-Levin, no complete problem) is untouched and \
+    stays open. It withdraws NO theorem -- legacy_ClassP_ne_ClassNP and the \
+    unconditional Clay P-vs-NP discharge are TRUE; what is added is that \
+    they are true for a reason that is not complexity theory. And it does \
+    NOT connect ClassP_Step to H_alpha, alpha_P = sqrt 2 or alpha_NP = phi + \
+    1/4 -- that the faithful carrier is ALPHA-WEB-INDEPENDENT is its chief \
+    virtue, and J2's verdict is why: the alpha layer reaches a sector only \
+    by renaming."
+  obligation := PLift.up
+    @PF.Referee.J3PNPCorrespondence.j3_pnp_sector_status
+
 /-- The ledger. -/
 def ledger : List ClaimEntry :=
   [ -- substrate layer
@@ -2934,7 +3013,8 @@ def ledger : List ClaimEntry :=
     entry_rigidity_family_status,
     entry_pnp_spectral_variational_input,
     entry_absolute_capstone_scope,
-    entry_j2_unit_change ]
+    entry_j2_unit_change,
+    entry_j3_pnp_correspondence ]
 
 /-! ## §4 — The gates
 
@@ -2944,9 +3024,9 @@ asserted. They are deliberately cheap, so they can run in CI. -/
 /-- Coverage gate: the ledger has the expected number of entries. Bump
     this deliberately when an entry is added, so a silent deletion fails
     the build. -/
-theorem ledger_coverage : ledger.length = 90 := rfl
+theorem ledger_coverage : ledger.length = 91 := rfl
 
-/-- **The honesty gate.** Twelve of these forty-four entries are *not* in the
+/-- **The honesty gate.** Twelve of these forty-five entries are *not* in the
     `proved` register, and the type system has already forced each to
     discharge its own obligation — in particular the three `analogue`
     entries each exhibit, in the kernel, what the encoded claim is
@@ -2999,10 +3079,11 @@ theorem ledger_registers :
     entry_rigidity_family_status.register = .proved ∧
     entry_pnp_spectral_variational_input.register = .proved ∧
     entry_absolute_capstone_scope.register = .proved ∧
-    entry_j2_unit_change.register = .proved :=
+    entry_j2_unit_change.register = .proved ∧
+    entry_j3_pnp_correspondence.register = .proved :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
    rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
-   rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+   rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- **★ The carriers, by `rfl`.**
 

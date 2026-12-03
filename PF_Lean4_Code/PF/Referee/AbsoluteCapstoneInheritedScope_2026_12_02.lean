@@ -115,6 +115,22 @@ that would give it content.
 It does **not** reach the literal mathlib tier for RH or P≠NP, and says so
 because its dependency says so.
 
+## CORRECTED 2026-12-03 — it is TWO fields, not three
+
+§2 below says three of the bundle's seven fields suffice, and §4 presents the
+P-vs-NP conjunct as the half that is *assumed*. **`pnp_classes_distinct` is not
+assumed — it is provable.** `ClassP ≠ ClassNP` is a theorem with no hypothesis
+(`InClassPRepair_2026_10_08.lean:524`), because the legacy `InClassP`'s
+trailing-input clause at `x := []` forces the decider's accept predicate to be
+constant and `ClassP = {∅, univ}`. So **two** fields suffice, both of them RH
+residuals, one documented at its own definition site as "PUBLISHED CONJECTURE;
+not a theorem".
+
+§2's theorem is correct as stated and is not changed; what was wrong was my
+count and my description of the P-vs-NP half. See
+`J3PNPCorrespondence_2026_12_03.simultaneous_closure_from_two_fields`, which
+derives this file's §2 conclusion from two fields by supplying the third.
+
 ADDITIVE ONLY. Nothing renamed, reproved or weakened.
 -/
 import PF.Referee.PerelmanAnchoredSimultaneousClosure

@@ -785,3 +785,105 @@ showing the Prop holds only when its own antecedent is vacuous. So
 — one provable hence inert, one refuted hence vacuous — and **neither leaves a
 live conditional**. The module's new §2b states it in the kernel. This is the
 `R5` row, and it confirms what H2/R5 recorded on 2026-12-01.
+
+
+### J3 / O-CORR, P-vs-NP sector — ANSWERED 2026-12-03. §3.3's row is preserved as written.
+
+**§3.3's row for P vs NP is wrong, and the audit it asks for was already done.**
+That row reads *"**YES, apparently.** Statement shape is faithful; needs a
+dedicated audit of `Machine`/`turingTimeComplexity`."* The audit exists —
+`PF/TuringEncoding/InClassPRepair_2026_10_08.lean`, dated **2026-10-08**, two
+months before the row was written — and its verdict is the opposite.
+`PF/Referee/J3PNPCorrespondence_2026_12_03.lean`, 11 theorems, rc=0; ledger
+entry **91**.
+
+#### The sector's Clay statement is a theorem, not a hypothesis
+
+`Clay_PvsNP_Standard PF_CanonicalComplexityEncoding` is **equivalent** to
+`ClassP ≠ ClassNP` — the corpus states that biconditional itself
+(`Clay_PvsNP_Standard_at_canonical_iff_classes_distinct`). And
+`ClassP ≠ ClassNP` is proved **with no hypothesis**
+(`InClassPRepair_2026_10_08.lean:524`), because the legacy `InClassP` carries a
+specification defect:
+
+```lean
+theorem legacy_accepts_const (M) (hinv : ∀ x c, M.accepts (x ++ c) ↔ M.accepts x) :
+    ∀ s, M.accepts s ↔ M.accepts []          -- x := [], and [] ++ c = c
+theorem legacy_ClassP_eq_pair : ClassP = {∅, Set.univ}
+```
+
+The trailing-input clause at `x := []` forces the decider's accept predicate to
+be **constant**, so `ClassP` has two members; `Lfirst` is in `ClassNP` and not in
+`ClassP`, and the separation is one line. The repair file's author:
+
+> "the P≠NP statement is not merely about a proxy, it is a one-line consequence
+> of the specification defect. Nothing in the fractal-operator route is doing any
+> work."
+
+**O-CORR verdict for this sector: NOT FAITHFUL.** The separation is a fact about
+a mis-stated definition, not about complexity classes.
+
+#### A correction to this session's own work
+
+`AbsoluteCapstoneInheritedScope_2026_12_02` said **three** of
+`SimultaneousClayClosureBundle`'s seven fields suffice, and described
+`pnp_classes_distinct` as the P-vs-NP half being *assumed*. It is **provable**,
+so **two** suffice — and both survivors are RH residuals, one of which
+(`HilbertPolyaProgramConjecture`) its own definition site documents as "PUBLISHED
+CONJECTURE; not a theorem". The six-axis simultaneous closure therefore reduces
+to: *assume two RH residuals, get RH; the other five axes are unconditional on
+their encodings.* Proved as `simultaneous_closure_from_two_fields`. A correction
+block was added to that module; nothing in it was deleted.
+
+#### The new mathematics: `ClassP_Step` is a PROPER subclass
+
+The repair file also supplies the **faithful** carrier — a real machine model
+with time *derived* not a free field, `CertBlind` a condition on the program,
+`IsPolyBound f := ∃ c k, f n ≤ c(n+1)^k` (fixing the legacy `T 0 = 0` bug), and a
+textbook Cook-1971 `VerifiesInTime`. It proves `ClassP_Step ⊆ ClassNP_Step`,
+exhibits `Lfirst ∈ ClassP_Step`, leaves `PvsNP_Step` **deliberately open**, and
+names its own gap (2):
+
+> "So 'P is a nontrivial class' is **exhibited, not proved in the strong
+> sense**."
+
+**Gap (2) is now closed.** The argument:
+
+1. **`TM` is countable** — `states : ℕ`, and every other field is a function
+   between finite types, so `TM` injects into `Σ n, TMData n` with finite fibres.
+2. **A machine's language does not depend on its time bound.** This is the
+   content, and it is exactly what the legacy carrier could not express. Halting
+   states are *fixed points* of `step`, so the verdict is stable once halted
+   (`run_of_le_halted`); hence `DecidesInTime M L T` for any admissible `T`
+   forces `L = langOf M`, where `langOf M = {x | ∃ t, halted ∧ verdict = true}`.
+   **The time bound certifies halting; it does not select the language.**
+3. So `ClassP_Step ⊆ Set.range langOf`, a countable set of languages.
+4. `Set BinString` is uncountable (`2^ℵ₀ > ℵ₀` via `Cardinal.cantor`, with
+   `BinString` infinite by the all-zero strings). Hence
+   **`ClassP_Step ≠ Set.univ`**: some language is not in `ClassP_Step`.
+
+#### What this does not settle
+
+It does **not** bear on `PvsNP_Step` and brings it no closer — properness of
+`ClassP_Step` inside *all* languages is not separation from `ClassNP_Step`, and
+the repair file's deliberate silence there is correct and preserved. It does
+**not** name a language outside `ClassP_Step`: the argument is **cardinality**,
+not diagonalisation. Gap (3) of the repair file — no reductions, no Cook–Levin,
+no complete problem — is untouched and stays open. It withdraws **no** theorem:
+`legacy_ClassP_ne_ClassNP` and the unconditional Clay discharge are true; what is
+added is that they are true for a reason that is not complexity theory. And it
+does **not** connect `ClassP_Step` to `H_α`, `α_P = √2` or `α_NP = φ + 1/4` —
+that the faithful carrier is **α-web-independent is its chief virtue**, and J2's
+verdict is why.
+
+#### Where the three joins now stand
+
+| join | status |
+|---|---|
+| **J1** substrate → α | CLOSED NEGATIVELY (r332) |
+| **J2** α → sector | **PRESENT BUT UNIT-CHANGE** (2026-12-02) |
+| **J3** encoding → Clay | **P-vs-NP sector: NOT FAITHFUL** (this entry). NS, YM, BSD, Hodge already recorded NOT faithful in §3.3. RH is the one faithful row — unparameterised, on mathlib's `riemannZeta`. |
+
+So of the six sectors, **one** carries a faithful statement, and that one is RH,
+whose Clay statement the corpus does not discharge (it reduces it to two named
+residuals, one a published conjecture).
