@@ -16,6 +16,74 @@ This book is under active development. Version numbers follow semantic versionin
 
 \section*{Version Log}
 
+\subsection*{Version 2.8.5 (December 3, 2026) -- THE THREE JOINS LAND IN THE MANUSCRIPT: J1 UNREACHABLE, J2 A UNIT CHANGE, J3 A PROVABLE CONSEQUENT}
+\begin{itemize}
+\item \textbf{Repaired (self-contradiction):} Chapter 34A's ``What the Two Forms
+  Mean Together'' box said ``A referee who accepts the implication form has
+  accepted both that the substrate exists and that it determines the
+  consequences. The framework's headline is \emph{both}.'' That contradicted the
+  same chapter's Verification status block, which grades the implication a
+  \textsc{conditional reduction --- documentary only} and states that accepting
+  it ``is not accepting that a substrate exists or that it determines
+  anything.'' The block is right. The box now says so, quotes the withdrawn
+  sentence verbatim, and records that \textbf{the framework's headline is the
+  unconditional form alone}. The theorem, both forms, and every label are
+  unchanged.
+\item \textbf{Added:} Chapter 34A, ``Verification status addendum: the three
+  joins (2026-12-03)''. The implication form asserts an edge between the
+  framework's layers; all three such edges are now settled in the kernel, and
+  they fail in three structurally different ways. \textbf{J1} (substrate
+  $\to\alpha$): the antecedent is \emph{unreachable} --- $L5$,
+  $\alpha_{\text{NS}} = \alpha_{\text{RH}}\pi$, pins the $\alpha$-web's last
+  free parameter, and $\pi$ is provably not a ratio of substrate trace-range
+  quantities, so $L5$ is not reachable from the substrate's classifying
+  invariant. This strengthens the block's earlier grade of
+  \textsc{asserted (not derived)} into a negative theorem. \textbf{J2}
+  ($\alpha\to$ sector): the antecedent is \emph{provable} --- the
+  $\alpha$-relations used as premises to sector conclusions are identities among
+  values the framework defines, hence inert; of $94$ theorem statements naming
+  both an $\alpha$ and a standard object, $64$ run through an \texttt{opaque}
+  function and the rest transport a change of units. \textbf{J3} (encoding
+  $\to$ Clay): the \emph{consequent} is provable --- on the P-vs-NP encoding the
+  Clay statement is equivalent to an inequality that holds outright.
+\item \textbf{Why those three exhaust it:} an implication carries information
+  only when its antecedent is not already settled. Unreachable antecedent,
+  provable antecedent, provable consequent --- there is no fourth way for a
+  machine-checked implication to carry nothing, which is why the absence of an
+  edge is recorded as a \emph{verdict} rather than an outstanding task.
+\item \textbf{Sharpened:} Chapter 21's Verification status item ``The classes in
+  \texttt{Complexity.lean} are not $\mathrm{P}$ and $\mathrm{NP}$''. The defect
+  is not only that \texttt{steps} is a free field: the trailing-input clause at
+  the empty input forces a decider's accept predicate to be constant, so that
+  class is $\{\emptyset,\mathrm{univ}\}$ and the separation follows \emph{with
+  no hypothesis}. The Clay P-vs-NP statement at the framework's canonical
+  encoding is equivalent to that inequality, so it holds unconditionally and
+  carries no complexity content. The original item is retained beneath, unchanged.
+\item \textbf{Updated:} Chapter 21's ``remaining gap'' item said ``There is no
+  step relation on \texttt{TMConfig} in the corpus.'' Still true of
+  \texttt{TMConfig}, but a carrier with a genuine step relation --- two tapes, a
+  total transition function, halting states as \emph{fixed points}, so time is
+  derived rather than carried as a free field --- does exist on its own machine
+  type, proves $\mathrm{P}\subseteq\mathrm{NP}$ for its classes, leaves its own
+  P-vs-NP question deliberately open, and is independent of the $\alpha$-web.
+  Its class is now also proved a \emph{proper} subclass of the languages. What
+  is missing is the bridge to \texttt{TMConfig}, not the step relation.
+\item \textbf{Nothing retracted.} The UHF substrate and its operator-algebraic
+  properties remain Chapter 34A's load-bearing result, graded
+  \textsc{proven} and untouched; so is the theorem that the substrate is forced
+  rather than chosen. No join is shown impossible: J1 is closed on one route,
+  J2's bridge exists, and the P-vs-NP axis has a faithful carrier already built.
+\item \textbf{Not claimed:} the $\alpha\to\zeta$ ``cross-axis'' reading that
+  prompted the J2 work appears only in a Lean docstring, never in this book, and
+  no book text was changed on that account. Chapter 11's
+  ``overdetermination'' of $|\Psi_{\text{RQG}}|^2 = 0.95$ is a different
+  argument and was left alone.
+\item \textbf{Gate:} compiled in place, three passes, against a pinned
+  pre-edit control. $1{,}145$ pages (from $1{,}143$), zero \LaTeX{} errors,
+  zero undefined references, and the overfull-hbox \emph{width multiset}
+  identical to the control ($521$ boxes, $472$ distinct widths, both sides).
+\end{itemize}
+
 \subsection*{Version 2.8.4 (December 1, 2026) -- CH 6 CHERN--WEIL HEADING CORRECTED: A SUFFICIENCY THEOREM, NOT A DERIVATION}
 \begin{itemize}
 \item \textbf{Corrected:} Chapter 6's section heading ``Rigorous Derivation via

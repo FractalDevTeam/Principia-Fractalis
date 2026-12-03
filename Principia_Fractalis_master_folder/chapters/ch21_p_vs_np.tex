@@ -1645,7 +1645,28 @@ chapter's objectives note and its conclusion both say this, and they are
 accurate.
 
 \item \textbf{The classes in \texttt{Complexity.lean} are not $\mathrm{P}$ and
-$\mathrm{NP}$.} \texttt{Machine} there has exactly two fields --- an
+$\mathrm{NP}$ --- and the separation there is a \textsc{theorem}, which is
+sharper (2026-12-03).} The defect is not only that \texttt{steps} is a free
+field. \texttt{InClassP}'s trailing-input clause $\forall x\,c,\;
+M.\mathrm{accepts}(x \mathbin{+\!\!+} c) \leftrightarrow
+M.\mathrm{accepts}(x)$, taken at $x = []$, forces a decider's accept predicate
+to be \emph{constant}; hence
+$\texttt{ClassP} = \{\emptyset, \mathrm{univ}\}$, the language of strings
+beginning with $1$ lies in \texttt{ClassNP} and not in \texttt{ClassP}, and
+$\texttt{ClassP} \neq \texttt{ClassNP}$ follows \emph{with no hypothesis}
+(\texttt{InClassP\allowbreak{}Repair\_\allowbreak{}2026\_10\_08}). Consequently the Clay P-vs-NP
+statement at the framework's canonical encoding --- which is \emph{equivalent}
+to that inequality --- holds unconditionally, and therefore carries no content
+about complexity. \emph{A one-line consequence of a specification defect}, in
+that file's own words, with nothing in the operator route doing any work. The
+counterpart faithful class, \texttt{ClassP\_Step}, is now also proved to be a
+\emph{proper} subclass of the languages: its machines are countable, a
+machine's language does not depend on its time bound (halting states being
+fixed points), and there are uncountably many languages. That closes the
+nontriviality gap the repair file had named for itself, and bears on neither
+$\texttt{PvsNP\_Step}$ nor the Clay question.
+
+\emph{The original item follows, unchanged.} \texttt{Machine} there has exactly two fields --- an
 \texttt{accepts} predicate and a \texttt{steps} count --- which are
 independent arbitrary functions, with the type parameters unused. So the
 polynomial-time bound constrains the chosen \texttt{steps} field rather than
@@ -1658,6 +1679,22 @@ not this one.
 not yet tied to the number of configuration transitions from the initial
 configuration, so ``polynomial time'' is not yet polynomial time \emph{of a
 computation}. There is no step relation on \texttt{TMConfig} in the corpus.
+
+\emph{Updated 2026-12-03.} That remains true of \texttt{TMConfig}, but the
+corpus does now contain a carrier with a genuine step relation, on its own
+machine type: \texttt{PF/\allowbreak{}TuringEncoding/\allowbreak{}InClassP\allowbreak{}Repair\_\allowbreak{}2026\_10\_08\allowbreak{}.lean}
+defines a two-tape \texttt{TM} with a total transition function, a
+step-indexed \texttt{run}, and halting states as \emph{fixed points} of
+\texttt{step}, so time is \emph{derived} rather than carried as a free field.
+On it, \texttt{CertBlind} is a condition on the program rather than on the
+accepted language, \texttt{IsPolyBound} uses $c\,(n+1)^k$ so that the empty
+input is not forced to zero steps, and \texttt{VerifiesInTime} is the textbook
+Cook-1971 form. That carrier proves $\texttt{ClassP\_Step} \subseteq
+\texttt{ClassNP\_Step}$, exhibits a non-trivial member, and leaves its own
+$\texttt{PvsNP\_Step}$ \emph{deliberately open}. It is also independent of
+the $\alpha$-web and says so. So the addition this item asks for exists; what
+is missing is the bridge from it to \texttt{TMConfig}, not the step relation
+itself.
 V4's own scope note names this as the next target. That single addition is what
 would make the time bound mean what its name says.
 

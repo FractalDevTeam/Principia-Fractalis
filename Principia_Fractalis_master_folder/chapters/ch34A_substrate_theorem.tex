@@ -794,10 +794,21 @@ verified}.
 A referee who accepts only the unconditional form has accepted
 that twenty-five framework consequences are machine-verified
 axiom-free, but has not accepted the philosophical claim that
-they share a substrate. A referee who accepts the implication
-form has accepted both that the substrate exists and that it
-determines the consequences. The framework's headline is
-\emph{both}.
+they share a substrate.
+
+\emph{Corrected 2026-12-03.} This box previously continued: ``A referee who
+accepts the implication form has accepted both that the substrate exists and
+that it determines the consequences. The framework's headline is \emph{both}.''
+That sentence contradicted this chapter's own Verification status block, which
+records the implication as a \textsc{conditional reduction --- documentary
+only} and states that ``accepting the implication is not accepting that a
+substrate exists or that it determines anything.'' The block is right and the
+sentence was wrong: the implication is proved by \emph{discarding} its
+antecedent (\texttt{PF/\allowbreak{}Substrate\allowbreak{}TheoremContent\_\allowbreak{}r216\allowbreak{}.lean}), so accepting it
+costs nothing and buys nothing. \textbf{The framework's headline is the
+unconditional form alone.} What the implication form expresses is the
+framework's intention, and \S\ref{par:three-joins-addendum} records what is
+now known about whether that intention is reachable.
 \end{keyidea}
 
 \section{V2 Substrate Refactors (2026-06-05)}
@@ -2330,6 +2341,85 @@ stale. Measured 2026-11-27: the \texttt{PFClosure} target builds at
 import closure of \textbf{1{,}771} modules; the manuscript compiles at
 \textbf{1{,}110} pages with zero \LaTeX{} errors and zero undefined citations
 or references.
+
+\paragraph{Verification status addendum: the three joins (2026-12-03).}
+\label{par:three-joins-addendum}
+The 2026-11-27 block above grades this chapter's claims. This addendum records
+what has since been settled about the \emph{edges between the framework's
+layers}, because that is what the implication form of the Substrate Theorem
+asserts and what \S13 of the proof directive asks for. The four layers are the
+substrate construction, the $\alpha$-skeleton, the Clay bridges and the
+empirical anchors; the three edges between them are the whole claim. All three
+are now settled in the kernel, and \emph{they fail in three structurally
+different ways}.
+
+\begin{itemize}
+
+\item \textbf{J1, substrate $\to$ $\alpha$ --- the antecedent is
+\textsc{unreachable}.} The block above grades the $\alpha$-values
+\textsc{asserted (not derived)}. That is now strengthened to a negative
+theorem. The law $L5$, $\alpha_{\text{NS}} = \alpha_{\text{RH}}\cdot\pi$, is the
+one that pins the $\alpha$-web's last free parameter --- without it the
+eleven-invariant system is a one-parameter family rather than a point
+(\texttt{AlphaWeb\allowbreak{}DegreesOf\allowbreak{}Freedom\_\allowbreak{}r124}). And
+\texttt{AlphaL5\allowbreak{}PiScaling\allowbreak{}Obstruction\_\allowbreak{}r332} proves that $\pi$ is \emph{not} a
+ratio of substrate trace-range quantities: for all $a,b \in \mathbb{Z}[1/3]$
+with $a \neq 0$, $b/a \neq \pi$. Since $\mathbb{Z}[1/3]$ is the range of the
+substrate's unique trace on $K_0(\mathcal{T}_\infty)$, $L5$ is not reachable
+from the substrate's classifying invariant. In that file's own words, the
+identity is ``true of the chosen numerals'' and ``unreachable from the
+substrate's invariant --- that is what target-encoded means.'' This closes the
+edge on the K-theoretic route, which is the only route this corpus has; a
+substrate whose invariant range exceeds $\mathbb{Z}[1/3]$ is not excluded,
+merely absent.
+
+\item \textbf{J2, $\alpha$ $\to$ sector --- the antecedent is
+\textsc{provable}.} Measured across all $10{,}921$ Lean sources (comments
+stripped, statements separated from proofs): $94$ theorem \emph{statements}
+name an $\alpha$ identifier together with a standard object of its sector. Of
+those, $64$ run through \texttt{alpha\_of\_class}, which is \texttt{opaque} and
+whose every realisation on the canonical pair is \emph{equivalent} to
+$\mathrm{P} \neq \mathrm{NP}$; $30$ carry a real $\alpha$-value. Where an
+$\alpha$-relation appears as a hypothesis to a sector conclusion --- for
+instance $\alpha_{\text{RH}}\alpha_{\text{NS}} = \alpha_{\text{NS}} +
+\alpha_{\text{BSD}}$, both sides $9\pi/4$ --- it is an identity among values
+this framework \emph{defines}, hence provable, hence inert: implying anything
+from it is equivalent to that thing. The edge exists and is machine-checked,
+but what it transports is a change of units, not a determination.
+
+\item \textbf{J3, encoding $\to$ Clay --- the \textsc{consequent} is
+provable.} On the P-vs-NP axis the Clay statement at the framework's canonical
+encoding is \emph{equivalent} to $\texttt{ClassP} \neq \texttt{ClassNP}$, and
+that holds outright with no hypothesis, because the legacy \texttt{InClassP}'s
+trailing-input clause at the empty input forces a decider's accept predicate to
+be constant and hence $\texttt{ClassP} = \{\emptyset, \mathrm{univ}\}$
+(\texttt{InClassP\allowbreak{}Repair\_\allowbreak{}2026\_10\_08}). A conclusion that already holds cannot
+be evidence for the route that reaches it. Chapter~\ref{ch:p-vs-np} records the
+same defect from the \texttt{steps}-field side; this is the sharper form.
+\S\ref{sec:substrate-consequences}'s remaining five sectors were already graded
+in the 2026-11-27 block and in the chapters concerned.
+
+\item \textbf{Why those three exhaust it.} An implication carries information
+only when its antecedent is not already settled; the general form is proved in
+\texttt{PF/\allowbreak{}Referee/\allowbreak{}H3Resolution\_\allowbreak{}2026\_12\_01\allowbreak{}.lean} as: an informative edge
+requires an unprovable antecedent. Unreachable antecedent, provable antecedent,
+provable consequent --- there is no fourth way for a machine-checked
+implication to carry nothing. That is why the absence of an edge here is a
+\emph{verdict} rather than an outstanding task. One citation point:
+\texttt{PF/\allowbreak{}Referee/\allowbreak{}ThreeJoins\allowbreak{}Verdict\_\allowbreak{}2026\_12\_03\allowbreak{}.lean}, theorem
+\texttt{three\_\allowbreak{}joins\_\allowbreak{}settled}.
+
+\item \textbf{What this does not say.} It does not withdraw a theorem. The UHF
+substrate and its operator-algebraic properties remain this chapter's
+load-bearing result, graded \textsc{proven} above and untouched; so does
+\texttt{T\_infinity\_rigidity}, which establishes that the substrate is forced
+rather than chosen. The negative results are themselves theorems. And no join
+is shown \emph{impossible}: J1 is closed on one route, J2's bridge exists, and
+the P-vs-NP axis has a faithful carrier already built and now proved to be a
+proper subclass of the languages. What is settled is that no edge between the
+layers is in the kernel today, which is the question \S13 asks.
+
+\end{itemize}
 
 \section{Chapter Summary}
 \label{sec:substrate-theorem-summary}
