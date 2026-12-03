@@ -151,3 +151,6 @@ probe_gate_*.lean
 
 # session scratch backups of the board file (2026-11-22)
 codex/status/legion.md.before-*
+
+# Pre-edit backups (local scratch, never published)
+*.before-*
