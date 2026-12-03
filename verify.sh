@@ -49,6 +49,19 @@
 # any axiom-checked theorem, empty the CITATION_AXIOMS array below and
 # the gate will enforce that stricter contract immediately.
 #
+# 2026-12-03 measurement, recorded so the decision can be made on evidence
+# rather than memory. On a clean `--depth 1` clone of master at 748976ee,
+# built on an independent 15 GB machine, this gate reported:
+#     PASS: 2515 axiom-checked theorem(s) inspected, token by token
+#     No citation axioms appeared: every inspected theorem is kernel-only.
+# Separately, none of the four names below is declared as an `axiom`
+# anywhere in PF/ (comments stripped: zero `axiom` declarations in the
+# whole tree), and `Mayer1991_Cohen2025_T3_sym_HP_program_citation` does
+# not occur in any source file at all. So all four entries are currently
+# dead whitelist, and emptying the array would tighten the contract with
+# no change in behaviour on today's corpus. That is a change to the
+# project's declared bar, so it is left to the author, not taken here.
+#
 # 2026-11-16 repair note. The previous verdict block filtered the axiom
 # log line-by-line with `grep -vE "propext|..."`. Every `#print axioms`
 # line contains `propext`, so that pipeline deleted every line it was
@@ -404,7 +417,7 @@ fi
 # mathlib's own CI artifacts for the revision pinned in lake-manifest.json, and
 # if the fetch fails we fall through and build from source instead. So a cache
 # miss makes the gate SLOW, it can never make the gate WRONG.
-echo "[2/4] Fetching prebuilt mathlib cache (lake exe cache get)..."
+echo "[2/5] Fetching prebuilt mathlib cache (lake exe cache get)..."
 if "${LAKE_BIN}" exe cache get 2>&1 | tail -3; then
   echo "        mathlib cache ready."
 else

@@ -269,10 +269,30 @@ lake build PFClosure
 Expected: 5,386 jobs clean. Every theorem in the summit chain reports kernel-only axioms
 `[propext, Classical.choice, Quot.sound]`.
 
-`PFClosure` is PF.lean and its transitive imports — the 1,653-module closure. `lake build PF`
-builds that *plus* roughly 1,200 standalone numerical panels that nothing in the book or the
-closure imports; several need upwards of 13 GB of memory each, so that target is for dedicated
-hardware, not for a laptop or a CI runner.
+`PFClosure` is PF.lean and its transitive imports. `lake build PF` builds that *plus* roughly
+1,200 standalone numerical panels that nothing in the book or the closure imports.
+
+**Corrected 2026-12-03: `PFClosure` is itself dedicated-hardware work, not a laptop build.**
+This paragraph previously attached that warning only to the `PF` target. Measured on a 22 GB
+box: `lake build PFClosure` reaches the `XiPanels` / `XiPanelsT15` quadrature chain, which *is*
+inside the closure, and each of those panels takes **8–10 GB resident and 150–240 s**. Two
+elaborate concurrently, so the floor is roughly **20 GB of RAM**, and Lake 5.0.0 at this
+toolchain has **no `--jobs` flag** with which to cap the parallelism. On 16 GB it will not
+finish. Budget hours, not minutes.
+
+**Use `./verify.sh` instead unless you specifically want the full closure.** It builds the
+501-module AxiomCheck closure, needs no special hardware, and is what CI gates — verified
+2026-12-03 from a clean `--depth 1` clone on a 15 GB / 12-core laptop: clone 794 MB, mathlib
+cache 7,199 files, `Build completed successfully (4123 jobs)`, then
+`PASS: 2515 axiom-checked theorem(s) inspected`, exit 0. Verbatim output:
+[`codex/REFEREE_CLEAN_CLONE_EVIDENCE_2026-12-03.txt`](codex/REFEREE_CLEAN_CLONE_EVIDENCE_2026-12-03.txt).
+
+**On the job numbers in this README.** Lake reports *jobs*, and a job count depends on what is
+already cached — the same `PFClosure` target was observed on 2026-12-03 reporting a total that
+rose from 3,963 to 4,588 *during a single run* as Lake discovered work. Job counts are
+therefore reproducible only against an identical cache state. The stable figures are the module
+count, and the verdicts: zero errors, zero `sorryAx`, zero project axioms, and every axiom
+token inside `[propext, Classical.choice, Quot.sound]`.
 
 ### Lean4Lean independent re-verification
 

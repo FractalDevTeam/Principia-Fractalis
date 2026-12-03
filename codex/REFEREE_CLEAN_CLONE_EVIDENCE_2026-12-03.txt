@@ -1,0 +1,77 @@
+Referee clean-clone evidence — ./verify.sh on an independent machine
+====================================================================
+
+Purpose. The badge certifies the AxiomCheck closure. This file records the
+gate being run the way a referee would run it: a fresh shallow clone of
+master on a machine that had no prior checkout, no PF oleans and no mathlib
+cache, with only git and elan present. Verbatim output, nothing elided.
+
+Date        : 2026-12-03
+Commit      : 748976ee (master)
+Clone        : git clone --depth 1 --branch master  → 794 MB
+Prior state : no PF_Lean4_Code checkout, 0 PF oleans, 0 mathlib oleans
+
+Host
+----
+  hostname : xluxx-Nitro-AN515-58
+  kernel   : Linux 7.0.0-43-generic
+  cores    : 12
+  RAM      : 15 GB total
+  swap     : 19 GB
+  toolchain: leanprover/lean4:v4.24.0-rc1
+
+Self-test first (the gate proving it can fail, before it reports a pass)
+-----------------------------------------------------------------------
+PF verify.sh self-test (classifier only; no Lean build)
+
+  ok   clean-three                  offenders=0 citations=0 records=1 trunc=0
+  ok   sorryax-beside-propext       offenders=1 citations=0 records=1 trunc=0
+  ok   project-axiom                offenders=1 citations=0 records=1 trunc=0
+  ok   named-citation               offenders=0 citations=1 records=1 trunc=0
+  ok   mixed-citation-and-sorry     offenders=1 citations=1 records=2 trunc=0
+  ok   no-axioms-line               offenders=0 citations=0 records=0 trunc=0
+  ok   empty-log                    offenders=0 citations=0 records=0 trunc=0
+  ok   wrapped-clean                offenders=0 citations=0 records=1 trunc=0
+  ok   wrapped-sorryax              offenders=1 citations=0 records=1 trunc=0
+  ok   wrapped-archive-axiom        offenders=1 citations=0 records=1 trunc=0
+  ok   wrapped-two-records          offenders=1 citations=1 records=2 trunc=0
+  ok   truncated-record             offenders=0 citations=0 records=1 trunc=1
+  ok   citation-module-qualified    offenders=0 citations=1 records=1 trunc=0
+  ok   real-info-prefix-wrapped     offenders=0 citations=1 records=1 trunc=0
+
+  self-test PASS — the classifier detects sorryAx and project axioms,
+  permits the kernel three, and reports named citation axioms separately.
+  An empty log yields zero evidence lines, which the gate treats as
+  INCONCLUSIVE (exit 3), never as PASS.
+
+Full run — verbatim ./verify.sh output
+-------------------------------------
+[1/5] Selecting Lean toolchain pinned in PF_Lean4_Code/lean-toolchain...
+        leanprover/lean4:v4.24.0-rc1 already present.
+[2/4] Fetching prebuilt mathlib cache (lake exe cache get)...
+Decompressing 7199 file(s)
+Unpacked in 4649 ms
+Completed successfully!
+        mathlib cache ready.
+[3/5] Building the AxiomCheck closure (501 modules)...
+        Build completed successfully (4123 jobs)
+[4/5] Running #print axioms on the headline theorems...
+[5/5] Verdict:
+
+  PASS: 2515 axiom-checked theorem(s) inspected, token by token
+  (wrapped multi-line axiom lists are joined before inspection).
+  Every dependency is permitted:
+    [propext, Classical.choice, Quot.sound]
+
+  No citation axioms appeared: every inspected theorem is kernel-only.
+
+  Build log:        /tmp/tmp.zvznJaEhK8
+  Axiom check log:  /tmp/tmp.q1Bq7e3zmq
+
+Exit code
+---------
+0
+
+Note. The step label printed as [2/4] in this run; that was a wrong
+denominator in verify.sh, fixed to [2/5] in the same commit that adds this
+file. The clone predates the fix, so the evidence is left as produced.
