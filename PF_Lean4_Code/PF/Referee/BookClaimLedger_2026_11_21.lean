@@ -153,6 +153,7 @@ import PF.Referee.PNPSpectralVariationalInputVacuity_2026_12_02
 import PF.Referee.AbsoluteCapstoneInheritedScope_2026_12_02
 import PF.Referee.J2AlphaSectorUnitChange_2026_12_02
 import PF.Referee.J3PNPCorrespondence_2026_12_03
+import PF.Referee.ThreeJoinsVerdict_2026_12_03
 
 namespace PF.Referee.BookClaimLedger
 
@@ -2954,6 +2955,77 @@ def entry_j3_pnp_correspondence : ClaimEntry where
   obligation := PLift.up
     @PF.Referee.J3PNPCorrespondence.j3_pnp_sector_status
 
+/-- The three joins as one citable verdict, with the taxonomy of how each
+    fails: unreachable antecedent, provable antecedent, provable consequent. -/
+def entry_three_joins_settled : ClaimEntry where
+  id := "three-joins-settled-with-failure-modes"
+  source := "codex/UNIFIED_THEORY_PROOF_PROGRAM.md 2 / 2026-12-03"
+  register := .proved
+  inventoryStatus := "KERNEL-VERIFIED (all three joins, three failure modes)"
+  leanName :=
+    "PF.Referee.ThreeJoinsVerdict.three_joins_settled"
+  statement := type_of%
+    @PF.Referee.ThreeJoinsVerdict.three_joins_settled
+  note := "THE THREE JOINS, AS ONE CITABLE VERDICT, AND THEY FAIL THREE DIFFERENT \
+    WAYS. codex/UNIFIED_THEORY_PROOF_PROGRAM.md section 2 says 'THE THREE \
+    MISSING JOINS J1, J2, J3 ARE THE WHOLE PROGRAM. Layers 1-4 each contain \
+    real work. No edge between them is established in the kernel.' All three \
+    are now settled, across three days and three modules; this is the single \
+    citation point. THIS FILE'S OWN SCOPE FIRST, since the same session \
+    documented compositions that dropped their parts' scope: sections 1-4 \
+    are RE-EXPORTS, no new mathematics is claimed there, and every conjunct \
+    is another file's theorem cited by name so deleting it breaks \
+    compilation. The ONE new thing is the TAXONOMY. An implication carries \
+    information only when its antecedent is not already settled -- \
+    H3Resolution_2026_12_01 proves the general form, 'for all A Q, \
+    Informative A Q implies not A', an informative edge REQUIRES AN \
+    UNPROVABLE ANTECEDENT. Each join fails that test DIFFERENTLY. J1 \
+    substrate -> alpha: THE ANTECEDENT IS UNREACHABLE. L5 (alpha_NS = \
+    alpha_RH * pi) is the law that pins the alpha-web's last free parameter, \
+    and r332 proves pi is not a ratio of substrate trace-range quantities -- \
+    the identity is TRUE OF THE CHOSEN NUMERALS and UNREACHABLE from the \
+    substrate's classifying invariant, which is r332's own phrase for \
+    target-encoded; r124 supplies the other half, that without L5 the \
+    eleven-invariant web is a one-parameter family, not a point. J2 alpha -> \
+    sector: THE ANTECEDENT IS PROVABLE. The alpha-relations appearing as \
+    premises to sector conclusions are identities among defined constants \
+    (alpha_RH * alpha_NS = alpha_NS + alpha_BSD, both sides 9pi/4), hence \
+    inert; and the one genuine alpha-to-standard-object bridge is a change \
+    of units whose parameter is free. J3 encoding -> Clay: THE CONSEQUENT IS \
+    PROVABLE. On the P-vs-NP encoding Clay_PvsNP_Standard IS ClassP != \
+    ClassNP, and that holds outright because the legacy InClassP forces \
+    ClassP = {empty, univ}; a conclusion that already holds cannot be \
+    evidence for the route that reaches it. THREE FAILURE MODES -- \
+    unreachable antecedent, provable antecedent, provable consequent -- and \
+    they exhaust the ways a kernel-checked implication can carry no \
+    information, which is why the program's 'no edge exists' is a VERDICT \
+    and not a to-do list. the_three_modes_are_distinct exhibits rather than \
+    asserts that no two of the blocking facts are the same proposition: one \
+    is about pi and Z[1/3], one an identity among the alpha-values, one a \
+    statement about languages. WHAT THIS DOES NOT SAY, AND IT MATTERS MOST \
+    HERE. It does NOT say the mathematics is worthless, and the program \
+    record says so first: 'The r331b endpoint is real unconditional \
+    analysis. The substrate tower is a real construction. The negative \
+    results are real theorems.' Add T_infinity_rigidity -- the substrate is \
+    FORCED, NOT CHOSEN, Glimm UHF at 3^infinity, three-axiom bar, \
+    O-CIRC-clean -- a genuine theorem inside Layer 1 untouched by any of \
+    this. It does NOT say any join is IMPOSSIBLE: J1 is closed on the \
+    substrate's K-THEORETIC ROUTE, the only route the corpus has, and a \
+    substrate whose invariant range exceeds Z[1/3] is not excluded, merely \
+    absent; J2's bridge EXISTS and is machine-checked, it is a renaming not \
+    a nullity; J3's P-vs-NP sector has a FAITHFUL CARRIER ALREADY BUILT \
+    (ClassP_Step, alpha-web-independent, now proved a proper subclass) and \
+    five of six sectors could in principle be restated on standard objects, \
+    which is exactly what O-CORR says. It retracts no theorem, renames \
+    nothing, and touches no .tex. AND IT DOES NOT SETTLE SECTION 13: the \
+    directive's success criterion is a closed Lean theorem that independent \
+    foundations DETERMINE the common structure and sector interfaces, and \
+    the three joins say no such edge is in the kernel today. WHETHER THAT \
+    READING IS PUBLISHED, AND IN WHAT WORDS, IS PABLO'S ALONE -- this entry \
+    records the measurement, not a decision."
+  obligation := PLift.up
+    @PF.Referee.ThreeJoinsVerdict.three_joins_settled
+
 /-- The ledger. -/
 def ledger : List ClaimEntry :=
   [ -- substrate layer
@@ -3014,7 +3086,8 @@ def ledger : List ClaimEntry :=
     entry_pnp_spectral_variational_input,
     entry_absolute_capstone_scope,
     entry_j2_unit_change,
-    entry_j3_pnp_correspondence ]
+    entry_j3_pnp_correspondence,
+    entry_three_joins_settled ]
 
 /-! ## §4 — The gates
 
@@ -3024,9 +3097,9 @@ asserted. They are deliberately cheap, so they can run in CI. -/
 /-- Coverage gate: the ledger has the expected number of entries. Bump
     this deliberately when an entry is added, so a silent deletion fails
     the build. -/
-theorem ledger_coverage : ledger.length = 91 := rfl
+theorem ledger_coverage : ledger.length = 92 := rfl
 
-/-- **The honesty gate.** Twelve of these forty-five entries are *not* in the
+/-- **The honesty gate.** Twelve of these forty-six entries are *not* in the
     `proved` register, and the type system has already forced each to
     discharge its own obligation — in particular the three `analogue`
     entries each exhibit, in the kernel, what the encoded claim is
@@ -3080,10 +3153,11 @@ theorem ledger_registers :
     entry_pnp_spectral_variational_input.register = .proved ∧
     entry_absolute_capstone_scope.register = .proved ∧
     entry_j2_unit_change.register = .proved ∧
-    entry_j3_pnp_correspondence.register = .proved :=
+    entry_j3_pnp_correspondence.register = .proved ∧
+    entry_three_joins_settled.register = .proved :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
    rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
-   rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+   rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- **★ The carriers, by `rfl`.**
 
