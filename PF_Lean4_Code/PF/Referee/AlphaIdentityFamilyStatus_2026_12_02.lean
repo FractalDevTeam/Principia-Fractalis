@@ -14,15 +14,31 @@ appendix. Asking the same question of the Lean side, over `PF.lean`'s closure
 | | |
 |---|---|
 | modules declaring a capstone/discharge-shaped theorem | **722** |
-| …of those carrying scope or status language | **499** |
-| …of those carrying **none** | **223** |
-| of that 223, the `Alpha*Bundle` family | **58** |
+| …of those carrying scope or status language | **532** |
+| …of those carrying **none** | **190** |
+| of that 190, the α-identity family | **74** |
 
 Scope language was counted generously — any of `Scope`, `Status`,
 `Honest scope`, `What this does not`, `NOT a discharge`, `VACUITY BANNER`,
-`Removal condition`, `remains open`, `ADDITIVE ONLY`. So 499 of 722 claim-making
+`Removal condition`, `remains open`, `ADDITIVE ONLY`. So 532 of 722 claim-making
 modules already declare themselves, which is the majority; this file closes the
 single largest undeclared cluster.
+
+**THE FIGURES ABOVE WERE CORRECTED, and the superseded ones are recorded rather
+than overwritten in silence.** This file first shipped 499 / 223 / 58. The scope
+test's vocabulary was too narrow and its claim detector fired on ordinary
+mathematics (`complete`, `closure`, `master` are C*-algebra and PDE words in this
+corpus), so the undeclared count fell 223 → **190**; and classifying by the claim
+theorem's subject rather than by filename found 16 more members of this family,
+so 58 → **74** — `^Alpha.*Bundle$` missed `AlphaHodgeHyperbolicLadderBridges`,
+`AlphaNPHodgeCrossPowerProducts` and `AllNineAlphaNumericalBrackets_2026_06_24`
+among others, and reading them confirms they are the same kind. A further pass
+found the subject test *itself* misses members whose claim names only one
+α-constant — `AlphaMachinFormulaBundle` (Machin's 1706 formula as
+`α_BSD/3`) and `AlphaGoldenTrigIdentitiesBundle` (`cos(π/5) = α_Hodge/2`) are
+both plainly this family and both landed outside the 74. **74 is therefore a
+floor, not a count.** Three keyword passes gave three answers; the instrument
+lesson is in `codex/LEAN_MODULE_STATUS_COVERAGE_2026-12-02.md`.
 
 ## What the corpus ALREADY proves about this family — cited, not restated
 
@@ -79,9 +95,13 @@ this one. What is added is the scope: an identity among the α-values cannot
 corroborate the α-values, because the system they satisfy is rank-8 in nine
 unknowns and admits every positive `α_BSD`.
 
-It does **not** cover the other 165 unscoped claim-making modules (223 − 58).
-They are a measured list, not a claim, and they are named in
-`codex/LEAN_MODULE_STATUS_COVERAGE_2026-12-02.md` for whoever takes them next.
+It does **not** cover the other 116 unscoped claim-making modules (190 − 74),
+of which 83 are plain mathematics infrastructure and 33 are neither. They are a
+measured list, not a claim, and they are named in
+`codex/LEAN_MODULE_STATUS_COVERAGE_2026-12-02.md`. Two of those families have
+since been taken: the 46 `MinimalRigidityForces*` modules by
+`MinimalRigidityFamilyStatus_2026_12_02`, and the P-vs-NP spectral axis by
+`PNPSpectralVariationalInputVacuity_2026_12_02`.
 
 ADDITIVE ONLY. No bundle is renamed, reproved or weakened.
 -/

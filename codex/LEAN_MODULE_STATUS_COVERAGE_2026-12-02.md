@@ -225,3 +225,111 @@ prints no axioms. That is pure propositional logic with no real number in its
 statement, and is *not* the diagnostic signal of a `Prop := True` marker — which
 is an empty bar on a statement that mentions `ℝ`. The module says so in place so
 a referee reading the bar does not draw the wrong conclusion.
+
+
+---
+
+## The OTHER 33, read 2026-12-02 — 20 were already covered, and 1 of the 13 was a real defect
+
+The second list ("neither α-identity nor mathematics infrastructure") decomposes
+on reading, and most of it was never new work:
+
+| | |
+|---|---|
+| already in the 46-module `MinimalRigidityForces*` family, i.e. covered by `MinimalRigidityFamilyStatus_2026_12_02` | **20** |
+| genuinely uncovered remainder | **13** |
+
+All 20 are also on list A. The codex note that "several appear on both lists"
+understated it: **every** rigidity entry in list B is on list A.
+
+### The 13, by what reading them found
+
+| verdict | modules |
+|---|---|
+| **α-identity family, missed by the ≥2-α-constants test** | `AlphaMachinFormulaBundle` (Machin 1706 as `α_BSD/3`), `AlphaGoldenTrigIdentitiesBundle` (`cos(π/5) = α_Hodge/2`) — both plainly this family, both outside the 74. **So 74 is a floor, not a count.** |
+| **already honest, vocabulary not in the keyword list** | `PerelmanCascadeComplete_r127` — its "Honest accounting" section says outright "It is **not** a derivation of the α-values from the substrate… The five structural laws remain to be derived; that is the open problem this cascade isolates", and `cascade_complete`'s docstring opens "Conditional on the five structural laws". Nothing owed. |
+| **self-declaring negative results** | `VAlphaNotConfining_r348`, `Ch09QuantumEnhancementRefutationAttempt` |
+| **self-declaring aggregate** | `ClassicalAnchoringMetaCapstone_2026_06_17` (`: True := trivial`, and its header says "does not introduce new theorems"), `PrincipiaFractalisMillenniumPositionUniqueness_r303` (header: the `Subsingleton` is Lean's **proof irrelevance** on an 11-field `Prop` structure) |
+| **λ₀-spectrum mathematics** | `Lambda0CrossClassStructure`, `Lambda0SquaredClosedForms`, `SpectralGapClosedForm` — identities that hold *of* defined constants, same shape as the α family |
+| **not yet read in full** | `PrincipiaFractalisMillenniumPositionAtHEAD_r302`, `PFFrameworkAbsoluteCapstone` |
+| **A REAL FINDING** | `Cohen2025_PNeqNP_Spectral_NamedAnchors_2026_06_19` → see below |
+
+### A false alarm worth recording
+
+`Ch09QuantumEnhancementRefutationAttempt` refutes a manuscript claim (ch09's
+`η ≈ 1.31` at 1000 qubits; the true value exceeds `10¹¹`). I went to check
+whether the book still carried the error. **It does not** — `ch09_spectral_unity.tex`
+lines 404–417 carry the correction in place, quote the original verbatim, give
+`η = 1.44×10¹²`, and a `Verification status (2026-07-23)` block at line 527
+records the whole refutation. Already repaired. Caught by reading the chapter
+rather than trusting the module's name.
+
+## THE FINDING: a named open input that is provable
+
+`PF/Referee/PNPSpectralVariationalInputVacuity_2026_12_02.lean` — 13 theorems,
+rc=0, ledger entry **88**.
+
+`PF/Operators/VAlphaExplicit.lean` names two remaining mathlib gaps as open
+`Prop`s. **One of them is not a gap.**
+
+```lean
+def GroundStateVariationalInput (α : ℝ) : Prop :=
+  1/2 < α → ∀ (H : EllTwoNat →ₗ[ℂ] EllTwoNat),
+    (∀ ψ φ, ⟪H ψ, φ⟫_ℂ = ⟪ψ, H φ⟫_ℂ) →
+    (∀ n m, ⟪H (lp.single 2 n 1), lp.single 2 m 1⟫_ℂ = ((h_alpha_basis α n m : ℝ) : ℂ)) →
+    ∃ (lam0 : ℝ), lam0 = groundStateValue α ∧ 0 < lam0
+```
+
+Its docstring says it packages the arxiv's variational analysis — "the
+variational infimum over unit vectors equals `groundStateValue α`,
+`inf_{‖ψ‖=1} re ⟨H ψ, ψ⟩ = π/(10·α)`".
+
+**The Prop does not state that.** The conclusion never mentions `H`. Take
+`lam0 := groundStateValue α`: the equation is `rfl`, the positivity is
+`π/(10α) > 0`. The operator quantifiers are inert and the whole `Prop` reduces to
+*"π/(10α) is positive"* — provable for every `α > 0`. **The docstring and the
+`Prop` disagree, and the `Prop` is what the kernel checks.**
+
+Three consequences, each proved rather than argued:
+
+1. **The conditional capstone is not conditional on the variational analysis.**
+   A provable hypothesis is inert (O-DET's `provable_antecedent_is_inert`, cited
+   so deleting it breaks compilation), and `H_alpha_ground_state_eq_pi_10_alpha`'s
+   full conclusion is re-derived from `KatoRellichInput` **alone**. That one is
+   *not* provable, is a real gap, and is kept as a hypothesis — it is the
+   operator-existence half.
+2. **The conclusion never links `lam0` to `H`.** It is equivalent to
+   `(∃ H, matrix coefficients agree) ∧ 0 < groundStateValue α` — and the split
+   needs no hypothesis at all, not even `α > 0`.
+3. **`H_alpha_spectral_gap_positive` needs none of its four named inputs.** What
+   survives is the arithmetic `π/(10√2) − π/(10(φ+1/4)) > 0`.
+
+And `r347` is instantiated at `α_P = √2` and `α_NP = φ + 1/4` — both exceed
+`1/2`, so both sit inside its refuted range. The intended claim is false at
+exactly the two values the anchors cite.
+
+### Why it matters rather than being bookkeeping
+
+`Cohen2026_GroundStateLambdaHP_Anchor` names `λ_0(H_P) = π/(10√2)` as "Main
+Theorem clause (a)" and is `def _ : Prop := True`. So **the anchor and the
+refutation of its own content hold simultaneously** — proved. A vacuous citation
+cannot be falsified by refuting what it cites. The 2026-11-27 disclosure
+identified that hazard in general; this is it biting on a claim this corpus has
+since refuted.
+
+### What was already honest, and is cited rather than restated
+
+* `VAlphaExplicit` is **AMENDED 2026-10-24** in its own header ("that closed form
+  is not `λ_0(H_α)`"), with a `SCOPE.` paragraph and a named repair direction.
+* `r347` refutes the value; `r348` refutes the **form** (`V_α` has a bounded
+  infinite level set, so no ground state is attained by an eigenvector).
+* `ClayAxisSubstratePositionMarkerDisclosure_2026_11_27` already proves the seven
+  Cohen anchors are each `True`, hence all one proposition.
+
+What none of them records is **which hypothesis carries the weight**, so the
+named-gap list reads as two gaps when it is one.
+
+**Not** a claim that P ≠ NP is unproved because of this —
+`AlphaRealizationNoGo` already makes `alpha_of_class` opaque, and
+`VAlphaExplicit`'s own header says only a proof of P ≠ NP could discharge the
+conjecture.

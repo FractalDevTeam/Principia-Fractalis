@@ -149,6 +149,7 @@ import PF.Referee.PrioritySubstrateDischargeVacuity_2026_12_01
 import PF.Referee.Wave56CascadeCollapse_2026_12_02
 import PF.Referee.AlphaIdentityFamilyStatus_2026_12_02
 import PF.Referee.MinimalRigidityFamilyStatus_2026_12_02
+import PF.Referee.PNPSpectralVariationalInputVacuity_2026_12_02
 
 namespace PF.Referee.BookClaimLedger
 
@@ -2571,8 +2572,135 @@ def entry_rigidity_family_status : ClaimEntry where
   inventoryStatus := "KERNEL-VERIFIED (family status)"
   leanName := "PF.Referee.MinimalRigidityFamilyStatus.minimal_rigidity_family_status"
   statement := type_of% @PF.Referee.MinimalRigidityFamilyStatus.minimal_rigidity_family_status
-  note := "The MinimalRigidityForces* family's status, and it corrects MY OWN FIGURE TWICE. I first folded this family into a '223 modules declare no scope' count, then said it is '46 OF 46 self-declaring, nothing to fix'. The second was worse: it counted `parametric` (45 of 46) and 'ZERO project axioms' (46 of 46) as scope declarations. Hygiene is not scope. TIERED AND HONEST: 3 carry an audit adjudication (#audit_premises / CONTAINED / DECLARED REDUNDANCY), 8 label a conjunct re-exported or alpha-independent, 4 carry explicit limit language -- so 13 OF 46 are genuinely declared and 33 are not. The 33 are named in codex/LEAN_MODULE_STATUS_COVERAGE_2026-12-02.md. WHAT READING THE PROOFS FOUND, which no docstring in the family says, and it is why `parametric` was counted backwards. The standard hypothesis set PINS ALL TEN ALPHA-AXES to named constants -- that is unified_alpha_skeleton_forced_by_minimal_invariants, already in the corpus -- so a clause written over the substrate assignment u is NOT a general statement about assignments satisfying the invariants. The parameter ranges over a singleton. MinimalRigidityForcesBSDConcordance shows the mechanism in its own proof: it advertises four conjuncts as parametric, then its first move destructures the skeleton theorem to get u.sector1.a_RH = 3/2 and discharges each one as `rw [h_RH_match]; exact <unconditional lemma>`. The parameter is eliminated, not used. THIS FILE PROVES THAT IN FULL GENERALITY, once: for ANY ten-place predicate Q, the parametric clause and its constant instance are EQUIVALENT under the standard hypotheses (parametric_clause_is_its_constant_instance). That is the theorem the other 33 can cite in place of the word parametric. It is then INSTANTIATED ON THE REAL CLAUSES rather than asserted: (B1) and (B3) are shown equivalent to closed statements about 3/2, and those closed statements are proved with NO substrate hypothesis at all, from the alpha-independent rank-blind bracket alone -- so the clause's content does not come from the rigidity hypothesis. Two further mechanisms are made provable rather than asserted: a conjunct holding unconditionally is not forced by any hypothesis, instantiated on (B5), the clause BSDConcordance itself labels 're-exported, alpha-independent'; and the CONTAINED case by projection -- three clauses are literally FIELDS of UnifiedMinimalInvariants, and the one-line field accesses are the demonstration that they are returned, not derived. WHAT THIS IS NOT. It is NOT a claim that the family is empty, wrong or unproved: every capstone is a real theorem on the three-axiom bar, and the pinning it rests on (framework_alpha_unique_under_perelman_anchor_minimal) is substantial mathematics this file neither touches nor claims credit for. The finding is about REPORTING -- a clause over u reads as more general than it is. NOTHING IS WITHDRAWN: per the exemplar's own reasoning, dropping true clauses to quiet an instrument would be the wrong trade, and that exemplar's DECLARED REDUNDANCY notice is quoted in the file as the standard the other 33 should meet. NOT ASSERTED: any formal link between UnifiedMinimalInvariants (ten axes) and the eleven-invariant AlphaWeb of AlphaWebDegreesOfFreedom_r124 -- distinct objects, and borrowing that file's rank-8-in-nine-unknowns result for this one would be the overreach this record exists to prevent. ON THE AXIOM BAR: twelve of the thirteen theorems carry the three axioms; unconditional_conjunct_is_not_forced prints an EMPTY bar, which is correct because it is pure propositional logic with no real number in its statement, and is NOT the diagnostic signal of a Prop := True marker (that is an empty bar on a statement mentioning the reals). The file says so in place."
+  note := "The MinimalRigidityForces* family's status, and it corrects MY OWN \
+    FIGURE TWICE. I first folded this family into a '223 modules declare no \
+    scope' count, then said it is '46 OF 46 self-declaring, nothing to fix'. \
+    The second was worse: it counted `parametric` (45 of 46) and 'ZERO \
+    project axioms' (46 of 46) as scope declarations. Hygiene is not scope. \
+    TIERED AND HONEST: 3 carry an audit adjudication (#audit_premises / \
+    CONTAINED / DECLARED REDUNDANCY), 8 label a conjunct re-exported or \
+    alpha-independent, 4 carry explicit limit language -- so 13 OF 46 are \
+    genuinely declared and 33 are not. The 33 are named in \
+    codex/LEAN_MODULE_STATUS_COVERAGE_2026-12-02.md. WHAT READING THE PROOFS \
+    FOUND, which no docstring in the family says, and it is why `parametric` \
+    was counted backwards. The standard hypothesis set PINS ALL TEN \
+    ALPHA-AXES to named constants -- that is \
+    unified_alpha_skeleton_forced_by_minimal_invariants, already in the \
+    corpus -- so a clause written over the substrate assignment u is NOT a \
+    general statement about assignments satisfying the invariants. The \
+    parameter ranges over a singleton. MinimalRigidityForcesBSDConcordance \
+    shows the mechanism in its own proof: it advertises four conjuncts as \
+    parametric, then its first move destructures the skeleton theorem to get \
+    u.sector1.a_RH = 3/2 and discharges each one as `rw [h_RH_match]; exact \
+    <unconditional lemma>`. The parameter is eliminated, not used. THIS FILE \
+    PROVES THAT IN FULL GENERALITY, once: for ANY ten-place predicate Q, the \
+    parametric clause and its constant instance are EQUIVALENT under the \
+    standard hypotheses (parametric_clause_is_its_constant_instance). That \
+    is the theorem the other 33 can cite in place of the word parametric. It \
+    is then INSTANTIATED ON THE REAL CLAUSES rather than asserted: (B1) and \
+    (B3) are shown equivalent to closed statements about 3/2, and those \
+    closed statements are proved with NO substrate hypothesis at all, from \
+    the alpha-independent rank-blind bracket alone -- so the clause's \
+    content does not come from the rigidity hypothesis. Two further \
+    mechanisms are made provable rather than asserted: a conjunct holding \
+    unconditionally is not forced by any hypothesis, instantiated on (B5), \
+    the clause BSDConcordance itself labels 're-exported, \
+    alpha-independent'; and the CONTAINED case by projection -- three \
+    clauses are literally FIELDS of UnifiedMinimalInvariants, and the \
+    one-line field accesses are the demonstration that they are returned, \
+    not derived. WHAT THIS IS NOT. It is NOT a claim that the family is \
+    empty, wrong or unproved: every capstone is a real theorem on the \
+    three-axiom bar, and the pinning it rests on \
+    (framework_alpha_unique_under_perelman_anchor_minimal) is substantial \
+    mathematics this file neither touches nor claims credit for. The finding \
+    is about REPORTING -- a clause over u reads as more general than it is. \
+    NOTHING IS WITHDRAWN: per the exemplar's own reasoning, dropping true \
+    clauses to quiet an instrument would be the wrong trade, and that \
+    exemplar's DECLARED REDUNDANCY notice is quoted in the file as the \
+    standard the other 33 should meet. NOT ASSERTED: any formal link between \
+    UnifiedMinimalInvariants (ten axes) and the eleven-invariant AlphaWeb of \
+    AlphaWebDegreesOfFreedom_r124 -- distinct objects, and borrowing that \
+    file's rank-8-in-nine-unknowns result for this one would be the \
+    overreach this record exists to prevent. ON THE AXIOM BAR: twelve of the \
+    thirteen theorems carry the three axioms; \
+    unconditional_conjunct_is_not_forced prints an EMPTY bar, which is \
+    correct because it is pure propositional logic with no real number in \
+    its statement, and is NOT the diagnostic signal of a Prop := True marker \
+    (that is an empty bar on a statement mentioning the reals). The file \
+    says so in place."
   obligation := PLift.up @PF.Referee.MinimalRigidityFamilyStatus.minimal_rigidity_family_status
+
+/-- The P-vs-NP spectral axis: one of the two named open inputs is provable,
+    hence inert, and the refuted value is the one the anchors cite. -/
+def entry_pnp_spectral_variational_input : ClaimEntry where
+  id := "pnp-spectral-variational-input-provable"
+  source := "Lean per-module status coverage / 2026-12-02"
+  register := .proved
+  inventoryStatus := "KERNEL-VERIFIED (named open input is provable)"
+  leanName :=
+    "PF.Referee.PNPSpectralVariationalInput.pnp_spectral_variational_input_status"
+  statement := type_of%
+    @PF.Referee.PNPSpectralVariationalInput.pnp_spectral_variational_input_status
+  note := "THE P-vs-NP SPECTRAL AXIS: A NAMED OPEN INPUT THAT IS PROVABLE. This \
+    came out of reading the last 13 undeclared claim-makers and it is not a \
+    reporting finding, it is a content finding. \
+    PF/Operators/VAlphaExplicit.lean names two remaining mathlib gaps as \
+    open Props. ONE OF THEM IS NOT A GAP. GroundStateVariationalInput's \
+    docstring says it packages the arxiv's variational analysis -- 'the \
+    variational infimum over unit vectors equals groundStateValue alpha, inf \
+    over unit psi of re <H psi, psi> = pi/(10*alpha)'. THE PROP DOES NOT \
+    STATE THAT. Its conclusion is 'exists lam0, lam0 = groundStateValue \
+    alpha and 0 < lam0', which NEVER MENTIONS H. Take lam0 := \
+    groundStateValue alpha: the equation is rfl and the positivity is pi/(10 \
+    alpha) > 0. So the operator quantifiers are inert and the whole Prop \
+    reduces to 'pi/(10 alpha) is positive', true for every alpha > 0. This \
+    file PROVES it; the docstring and the Prop disagree and the Prop is what \
+    the kernel checks. THREE CONSEQUENCES, each proved: (1) the conditional \
+    spectral capstone H_alpha_ground_state_eq_pi_10_alpha is NOT conditional \
+    on the variational analysis -- a provable hypothesis is inert by O-DET's \
+    provable_antecedent_is_inert, which this file CITES rather than \
+    restates, and its full conclusion is re-derived from KatoRellichInput \
+    ALONE. KatoRellichInput is NOT provable, is a real gap, and is kept as a \
+    hypothesis: it is the operator-existence half. (2) The conclusion NEVER \
+    LINKS lam0 TO H -- it is equivalent to (exists H with the arxiv matrix \
+    coefficients) and (0 < groundStateValue alpha), a conjunction with the \
+    lam0 clause separable, and the split needs no hypothesis at all. The \
+    theorem named ..._ground_state_eq_pi_10_alpha does not say pi/(10 alpha) \
+    is H's ground-state energy. (3) The 'spectral-gap consequence' \
+    H_alpha_spectral_gap_positive needs NO hypotheses -- all four of its \
+    named open inputs are inert; what survives is the arithmetic pi/(10 sqrt \
+    2) - pi/(10 (phi + 1/4)) > 0. AND THE INTENDED CLAIM IS REFUTED AT \
+    EXACTLY THE TWO VALUES CITED: r347 is instantiated here at alpha_P = \
+    sqrt 2 and alpha_NP = phi + 1/4, both of which exceed 1/2 and so sit \
+    inside its refuted range -- at each, an explicit unit vector has \
+    Rayleigh quotient strictly below pi/(10 alpha) AND strictly negative \
+    while pi/(10 alpha) > 0. THE REASON THIS MATTERS rather than being \
+    bookkeeping: Cohen2026_GroundStateLambdaHP_Anchor names lambda_0(H_P) = \
+    pi/(10 sqrt 2) as 'Main Theorem clause (a)' and is def _ : Prop := True, \
+    so THE ANCHOR AND THE REFUTATION OF ITS OWN CONTENT HOLD SIMULTANEOUSLY \
+    -- proved. A vacuous citation cannot be falsified by refuting what it \
+    cites. WHAT WAS ALREADY HONEST and is cited, not restated: \
+    VAlphaExplicit is AMENDED 2026-10-24 in its own header ('that closed \
+    form is not lambda_0(H_alpha)'), carries a SCOPE paragraph and names the \
+    repair direction; r347 and r348 are the refutations of the value and of \
+    the FORM (V_alpha has a bounded infinite level set, so no ground state \
+    is attained); and ClayAxisSubstratePositionMarkerDisclosure_2026_11_27 \
+    already proves the seven Cohen anchors are each True hence all one \
+    proposition. What none of them records is WHICH HYPOTHESIS CARRIES THE \
+    WEIGHT, so the named-gap list could be read as two gaps when it is one. \
+    WHAT THIS IS NOT: not a claim that P != NP is unproved because of this \
+    -- AlphaRealizationNoGo already makes alpha_of_class opaque and \
+    VAlphaExplicit's own header says only a proof of P != NP could discharge \
+    the conjecture. Nothing renamed, reproved or weakened; no theorem \
+    withdrawn. ON THE AXIOM BAR: twelve of the thirteen theorems carry the \
+    three axioms. groundStateLambdaHP_anchor_iff_True prints an EMPTY bar \
+    and here that IS the finding -- the anchor's statement mentions no real \
+    number because the anchor IS True -- whereas section 1's equivalence \
+    carries the three axioms because GroundStateVariationalInput genuinely \
+    is about reals and operators: it is provable, but it is not True by \
+    definition."
+  obligation := PLift.up
+    @PF.Referee.PNPSpectralVariationalInput.pnp_spectral_variational_input_status
 
 /-- The ledger. -/
 def ledger : List ClaimEntry :=
@@ -2630,7 +2758,8 @@ def ledger : List ClaimEntry :=
     entry_grothendieck_pair_churn,
     entry_grothendieck_ch2_gate,
     entry_rh_external_bridge,
-    entry_rigidity_family_status ]
+    entry_rigidity_family_status,
+    entry_pnp_spectral_variational_input ]
 
 /-! ## §4 — The gates
 
@@ -2640,9 +2769,9 @@ asserted. They are deliberately cheap, so they can run in CI. -/
 /-- Coverage gate: the ledger has the expected number of entries. Bump
     this deliberately when an entry is added, so a silent deletion fails
     the build. -/
-theorem ledger_coverage : ledger.length = 87 := rfl
+theorem ledger_coverage : ledger.length = 88 := rfl
 
-/-- **The honesty gate.** Twelve of these forty-one entries are *not* in the
+/-- **The honesty gate.** Twelve of these forty-two entries are *not* in the
     `proved` register, and the type system has already forced each to
     discharge its own obligation — in particular the three `analogue`
     entries each exhibit, in the kernel, what the encoded claim is
@@ -2692,10 +2821,11 @@ theorem ledger_registers :
     entry_priority_discharge_vacuity.register = .proved ∧
     entry_wave56_cascade_collapse.register = .proved ∧
     entry_alpha_identity_family_status.register = .proved ∧
-    entry_rigidity_family_status.register = .proved :=
+    entry_rigidity_family_status.register = .proved ∧
+    entry_pnp_spectral_variational_input.register = .proved :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
    rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
-   rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+   rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- **★ The carriers, by `rfl`.**
 
