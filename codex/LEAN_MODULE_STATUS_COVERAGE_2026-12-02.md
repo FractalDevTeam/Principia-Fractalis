@@ -333,3 +333,86 @@ named-gap list reads as two gaps when it is one.
 `AlphaRealizationNoGo` already makes `alpha_of_class` opaque, and
 `VAlphaExplicit`'s own header says only a proof of P ≠ NP could discharge the
 conjecture.
+
+
+---
+
+## The last two, read 2026-12-02 — r302/r303 need nothing; the absolute capstone needed a scope block
+
+`PF/Referee/AbsoluteCapstoneInheritedScope_2026_12_02.lean` — 8 theorems, rc=0,
+ledger entry **89**. This closes the 13, and therefore the second list of 33.
+
+### r302 and r303: nothing owed, and that is the verdict
+
+`PrincipiaFractalisMillenniumPositionAtHEAD_r302` is a **repackaging** module.
+Both theorems take one `ClayClosureBundleUniversal`, destructure
+`principia_fractalis_millennium_supreme_capstone_universal_at_HEAD h`, and
+assemble eleven projections into a named structure. No new mathematics is
+claimed and none is asserted; the header says as much.
+
+Its "two alternative routes converge on the SAME output structure" is explained
+by **r303**, which proves the structure is a `Subsingleton` and says why in its
+own header: all 11 fields are `Prop`-typed, so by Lean's definitional **proof
+irrelevance** any two inhabitants agree. The convergence is automatic — and
+r303 states that, which is the disclosure. Both are also **O-CIRC clean**: 4
+theorems, 0 findings, 11 premises (`OCIRC_MECHANICAL_2026-11-28.md`).
+
+### The absolute capstone: every dependency declares itself; the composition did not
+
+`PF_framework_absolute_capstone` is imported directly by `PF.lean` and carried
+**zero scope language** — measured, no matches for any of the corpus's scope
+vocabulary. Its header says "the framework's COMPLETE machine-checked content",
+"the substrate-as-TOE thesis made explicit", and:
+
+> "A referee can verify this via one `#print axioms` command."
+
+**A clean axiom bar does not distinguish *proved* from *true by how the encoding
+was defined*.** Meanwhile all four caveats were already stated upstream:
+
+| caveat | where it was already declared |
+|---|---|
+| the anchor hypothesis is **doubly empty** (unused *and* inert) | `H4 FINDING, 2026-12-01` in `PerelmanAnchoredSimultaneousClosure.lean` §4 |
+| NS, YM, BSD, Hodge **consume no bundle hypothesis**; not a Clay discharge at the literal mathlib tier | the `HONEST SCOPE` paragraph of `perelman_anchor_yields_simultaneous_clay_closure` |
+| `algebraicRankV4 = analyticRankV4` **by `rfl`** | `BSDCapstoneTypedBridgeV4.lean` (its own note, plus an H4 finding) |
+| the P-vs-NP conjunct **is** `ClassP ≠ ClassNP` | `Clay_PvsNP_Standard_at_canonical_iff_classes_distinct`, stated as an equivalence — faithful, not defective |
+
+**Repaired at the cause** rather than disclosed elsewhere: an `HONEST SCOPE`
+block now sits in `PFFrameworkAbsoluteCapstone.lean` itself, carrying all four,
+with the original wording and the original claims preserved and nothing deleted.
+
+### What the companion module proves
+
+* **Four of the six Clay-Standards hold with no bundle hypothesis at all** —
+  the upstream sentence, in the kernel (`four_of_six_need_no_bundle`).
+* **Therefore three of the bundle's seven fields suffice**
+  (`simultaneous_closure_from_three_fields`). Two of the unused four are `True`
+  by construction. The other two carry real mathematics the headline never
+  consumes, and they are named: **`ns_bootstrap`** (Leray–Hopf local-to-global —
+  it appears nowhere in the corpus outside its own declaration) and
+  **`bsd_universal_bridge`** (honest mathlib `MordellWeilRank` =
+  `algebraicRankV4`, used only in the §5/§6 variants).
+* **Why the BSD conjunct is unconditional**, as a general law plus its
+  instantiation: any encoding whose two rank projections are the *same function*
+  satisfies `Clay_BSD_Standard` by substitution, and `PF_BSDEncodingV4` sets both
+  to `manuscriptRankV4`. So it is evidence about that encoding, not about
+  elliptic curves — which is exactly why the **unused** `bsd_universal_bridge` is
+  the field that would give it content.
+* The P-vs-NP conjunct **is** `ClassP ≠ ClassNP`, and the anchor hypothesis is
+  inert — both re-exported so the dependencies are real.
+
+### Not said
+
+Nothing in (P1)–(P7) or (C1) is withdrawn, and four of the six Clay-Standards
+are **proved outright** here. The composition is correct. What is withdrawn is
+the *reading* that one `#print axioms` on that theorem certifies six Clay
+discharges at the literal mathlib tier. It does not — and no dependency ever
+claimed it did. The capstone claimed it only by omission.
+
+### Where this axis now stands
+
+Both lists of 33 are closed. Of the second list: 20 were the rigidity family, 2
+were α-identity modules the subject test missed (so **74 is a floor**), 1 was
+already honest in vocabulary the test lacks (`PerelmanCascadeComplete_r127`), 3
+were λ₀ mathematics, 4 were self-declaring, 2 are r302/r303 above, and 1 was the
+P-vs-NP variational finding. **Four module-level findings came out of reading
+them; three of the four were corrections to my own instrument.**

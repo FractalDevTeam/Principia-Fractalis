@@ -150,6 +150,7 @@ import PF.Referee.Wave56CascadeCollapse_2026_12_02
 import PF.Referee.AlphaIdentityFamilyStatus_2026_12_02
 import PF.Referee.MinimalRigidityFamilyStatus_2026_12_02
 import PF.Referee.PNPSpectralVariationalInputVacuity_2026_12_02
+import PF.Referee.AbsoluteCapstoneInheritedScope_2026_12_02
 
 namespace PF.Referee.BookClaimLedger
 
@@ -2702,6 +2703,85 @@ def entry_pnp_spectral_variational_input : ClaimEntry where
   obligation := PLift.up
     @PF.Referee.PNPSpectralVariationalInput.pnp_spectral_variational_input_status
 
+/-- The absolute capstone's inherited scope: four of the six Clay-Standards
+    need no bundle hypothesis, and the BSD one is substitution. -/
+def entry_absolute_capstone_scope : ClaimEntry where
+  id := "absolute-capstone-inherited-scope"
+  source := "Lean per-module status coverage / 2026-12-02"
+  register := .proved
+  inventoryStatus := "KERNEL-VERIFIED (inherited scope made citable)"
+  leanName :=
+    "PF.Referee.AbsoluteCapstoneInheritedScope.absolute_capstone_inherited_scope"
+  statement := type_of%
+    @PF.Referee.AbsoluteCapstoneInheritedScope.absolute_capstone_inherited_scope
+  note := "THE ABSOLUTE CAPSTONE INHERITED FOUR CAVEATS AND REPEATED NONE OF THEM. \
+    Last of the thirteen undeclared claim-makers, and the finding is not \
+    that anything downstream is wrong -- it is that the COMPOSITION DROPPED \
+    THE SCOPE ITS PARTS CARRY. Every dependency of \
+    PF_framework_absolute_capstone declares itself: \
+    perelman_anchor_yields_simultaneous_clay_closure carries an HONEST SCOPE \
+    paragraph ('the NS, YM, BSD, Hodge halves are independent of any bundle \
+    hypothesis ... NOT a Clay discharge of RH or P != NP at the literal \
+    mathlib tier') and an H4 FINDING 2026-12-01 on its own anchor ('doubly \
+    empty' -- unused AND inert); BSDCapstoneTypedBridgeV4 states that \
+    'algebraicRankV4 = analyticRankV4 is provable by rfl'; and \
+    Clay_PvsNP_Standard_at_canonical_iff_classes_distinct is stated as an \
+    EQUIVALENCE, which is the corpus being faithful, not defective. THE \
+    CAPSTONE ITSELF CARRIED NO SCOPE LANGUAGE OF ANY KIND -- measured, zero \
+    matches -- while its header said 'the framework's COMPLETE \
+    machine-checked content', 'the substrate-as-TOE thesis made explicit', \
+    and the sentence that matters: 'A referee can verify this via one #print \
+    axioms command.' A CLEAN AXIOM BAR DOES NOT DISTINGUISH PROVED FROM TRUE \
+    BY HOW THE ENCODING WAS DEFINED. REPAIRED AT THE CAUSE, not disclosed \
+    elsewhere: an HONEST SCOPE block now sits in \
+    PFFrameworkAbsoluteCapstone.lean itself carrying all four inherited \
+    caveats, with the original wording and the original claims preserved and \
+    nothing deleted. PROVED HERE so the caveats are citable at the \
+    capstone's own level: (1) FOUR OF THE SIX Clay-Standards hold with NO \
+    bundle hypothesis at all -- the upstream HONEST SCOPE sentence, in the \
+    kernel; (2) therefore the headline needs THREE of the bundle's SEVEN \
+    fields (simultaneous_closure_from_three_fields), and the two unused \
+    content-bearing fields are NAMED: ns_bootstrap, the Leray-Hopf \
+    local-to-global bootstrap, which appears nowhere in the corpus outside \
+    its own declaration, and bsd_universal_bridge, the honest mathlib \
+    MordellWeilRank = algebraicRankV4 bridge, used only in the section 5/6 \
+    variants -- the remaining two fields are True by construction; (3) WHY \
+    the BSD conjunct is unconditional, as a GENERAL LAW about encodings plus \
+    its instantiation -- any encoding whose two rank projections are the \
+    same function satisfies Clay_BSD_Standard by substitution, and \
+    PF_BSDEncodingV4 sets both to manuscriptRankV4, so it is evidence about \
+    that encoding and not about elliptic curves, which is exactly why the \
+    UNUSED bsd_universal_bridge is the field that would give it content; (4) \
+    the P-vs-NP conjunct IS ClassP != ClassNP, re-exported so the dependency \
+    is real; (5) the anchor hypothesis is inert, the H4 theorem re-exported \
+    at this level. ALSO CLOSED, AND THE HONEST VERDICT IS THAT THEY NEED \
+    NOTHING: r302 and r303. r302 is a REPACKAGING module -- both theorems \
+    take one ClayClosureBundleUniversal, destructure the \
+    supreme-capstone-universal theorem, and assemble eleven projections into \
+    a named structure; no new mathematics is claimed or asserted, and its \
+    header says so. Its 'two alternative routes converge on the SAME output \
+    structure' is explained by r303, which proves the structure is a \
+    Subsingleton and states why in its own header: all 11 fields are \
+    Prop-typed, so by Lean's definitional PROOF IRRELEVANCE any two \
+    inhabitants agree. The convergence is automatic and r303 says so. Both \
+    are also O-CIRC CLEAN per codex/OCIRC_MECHANICAL_2026-11-28.md -- 4 \
+    theorems, 0 findings, 11 premises. WHAT THIS IS NOT: nothing in \
+    (P1)-(P7) or (C1) is withdrawn, and four of the six Clay-Standards are \
+    PROVED OUTRIGHT here. The composition is correct. What is withdrawn is \
+    the READING that one #print axioms on that theorem certifies six Clay \
+    discharges at the literal mathlib tier -- it does not, and no dependency \
+    ever claimed it did; the capstone claimed it only by omission. Not a \
+    claim that the V4/canonical encodings are worthless. ON THE AXIOM BARS: \
+    clay_BSD_holds_when_rank_projections_coincide prints an EMPTY bar \
+    because it is a substitution law over an arbitrary encoding with \
+    natural-number rank projections, so no real number enters its statement \
+    -- correct, and NOT the Prop := True signal, which is an empty bar on a \
+    statement mentioning the reals. pnp_conjunct_is_equivalent_to_P_ne_NP \
+    carries [propext, Quot.sound] without Classical.choice, inherited from \
+    the equivalence it re-exports."
+  obligation := PLift.up
+    @PF.Referee.AbsoluteCapstoneInheritedScope.absolute_capstone_inherited_scope
+
 /-- The ledger. -/
 def ledger : List ClaimEntry :=
   [ -- substrate layer
@@ -2759,7 +2839,8 @@ def ledger : List ClaimEntry :=
     entry_grothendieck_ch2_gate,
     entry_rh_external_bridge,
     entry_rigidity_family_status,
-    entry_pnp_spectral_variational_input ]
+    entry_pnp_spectral_variational_input,
+    entry_absolute_capstone_scope ]
 
 /-! ## §4 — The gates
 
@@ -2769,9 +2850,9 @@ asserted. They are deliberately cheap, so they can run in CI. -/
 /-- Coverage gate: the ledger has the expected number of entries. Bump
     this deliberately when an entry is added, so a silent deletion fails
     the build. -/
-theorem ledger_coverage : ledger.length = 88 := rfl
+theorem ledger_coverage : ledger.length = 89 := rfl
 
-/-- **The honesty gate.** Twelve of these forty-two entries are *not* in the
+/-- **The honesty gate.** Twelve of these forty-three entries are *not* in the
     `proved` register, and the type system has already forced each to
     discharge its own obligation — in particular the three `analogue`
     entries each exhibit, in the kernel, what the encoded claim is
@@ -2822,10 +2903,11 @@ theorem ledger_registers :
     entry_wave56_cascade_collapse.register = .proved ∧
     entry_alpha_identity_family_status.register = .proved ∧
     entry_rigidity_family_status.register = .proved ∧
-    entry_pnp_spectral_variational_input.register = .proved :=
+    entry_pnp_spectral_variational_input.register = .proved ∧
+    entry_absolute_capstone_scope.register = .proved :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
    rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
-   rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+   rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- **★ The carriers, by `rfl`.**
 

@@ -62,6 +62,63 @@ Quot.sound]`.
 ZERO project axioms. ZERO sorries. The single citation point for
 the framework's total machine-checked content.
 
+## HONEST SCOPE (added 2026-12-02) — what a referee must read with (C1)
+
+The sentence above, "A referee can verify this via one `#print axioms`
+command", is true and is not enough. **A clean axiom bar does not distinguish
+*proved* from *true by how the encoding was defined.*** Every dependency of
+this theorem declares its own scope; until this block, the composition
+declared none of it. The four inherited caveats, each already stated and
+proved where it belongs:
+
+1. **The anchor hypothesis is inert.** `substrate_rigidity_supplies_perelman_anchor`
+   is discharged by `perelmanAnchorInput_holds`, which takes no hypotheses:
+   `PerelmanAnchorInput` is `(framework_alpha).a_Poincare = 1` while
+   `α_Poincare` is *defined* to be `1`. See the `H4 FINDING, 2026-12-01` in
+   `PerelmanAnchoredSimultaneousClosure.lean` §4 and
+   `H4CapstoneHypothesisSweep_2026_12_01.perelman_anchor_input_is_inert`.
+   **This says nothing against Perelman's theorem**, which is real,
+   Clay-awarded, and this corpus's one settled external anchor; what is empty
+   is this *encoding* of it.
+
+2. **Four of the six Clay-Standards in (C1) consume no bundle hypothesis.**
+   NS, YM, BSD and Hodge hold on their canonical/V4 encodings with nothing
+   assumed — the `HONEST SCOPE` paragraph of
+   `perelman_anchor_yields_simultaneous_clay_closure` says so, and
+   `AbsoluteCapstoneInheritedScope_2026_12_02.four_of_six_need_no_bundle`
+   proves it. Consequently the 7-field `SimultaneousClayClosureBundle`
+   hypothesis is **stronger than this theorem needs**: three fields suffice
+   (`simultaneous_closure_from_three_fields`). Two of the unused four are
+   `True` by construction; the other two carry real mathematics the headline
+   never consumes — `ns_bootstrap` (Leray–Hopf local-to-global) and
+   `bsd_universal_bridge` (honest mathlib `MordellWeilRank` =
+   `algebraicRankV4`).
+
+3. **The BSD conjunct is substitution.** `PF_BSDEncodingV4` sets both
+   `algebraicRank` and `analyticRank` to the same `manuscriptRankV4`, so
+   `Clay_BSD_Standard PF_BSDEncodingV4` holds by rewriting — see
+   `BSDCapstoneTypedBridgeV4`'s own "provable by `rfl`" note, and
+   `clay_BSD_holds_when_rank_projections_coincide` for the general law. It is
+   therefore evidence about that encoding, not about elliptic curves. The
+   bundle's unused `bsd_universal_bridge` field is exactly what would give it
+   content.
+
+4. **The P-vs-NP conjunct is `ClassP ≠ ClassNP`.**
+   `Clay_PvsNP_Standard_at_canonical_iff_classes_distinct` is an
+   **equivalence** — a faithful encoding, not a defect, but it means (C1)'s
+   P-vs-NP half is assumed via `pnp_classes_distinct` rather than derived.
+   Likewise RH is conditional on two named residuals, one of which
+   (`HilbertPolyaProgramConjecture`) is documented at its definition site as
+   "PUBLISHED CONJECTURE; not a theorem".
+
+**Nothing in (P1)-(P7) or (C1) is withdrawn**, and four of the six
+Clay-Standards are *proved outright* by the companion module. What this block
+withdraws is the reading that one `#print axioms` on this theorem certifies six
+Clay discharges at the literal mathlib tier. It does not, and the corpus never
+claimed it did anywhere except by omission here.
+
+Companion: `PF/Referee/AbsoluteCapstoneInheritedScope_2026_12_02.lean`.
+
 Author: Pablo Cohen + Claude Opus 4.7. 2026-06-11.
 -/
 
