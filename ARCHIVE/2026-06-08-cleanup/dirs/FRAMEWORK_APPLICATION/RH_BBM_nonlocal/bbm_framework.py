@@ -12,7 +12,7 @@ We test:
   - Effect of framework Mechanism 3 ch_2 modulation
   - Wigner-Dyson (GUE) spacing statistics
 
-Author: Claude Opus 4.7 (1M ctx) for Pablo Cohen, 2026-05-23.
+Author: Pablo Cohen, 2026-05-23.
 """
 from __future__ import annotations
 

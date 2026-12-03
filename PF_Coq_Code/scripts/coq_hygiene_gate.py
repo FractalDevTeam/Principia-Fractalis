@@ -34,7 +34,7 @@ real count and an artifact.
 
 Read-only.
 
-Author: Pablo Cohen + Claude Opus 5. 2026-10-06.
+Author: Pablo Cohen. 2026-10-06.
 """
 import argparse
 import io

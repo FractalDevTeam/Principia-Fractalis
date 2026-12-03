@@ -13,7 +13,7 @@ modulation. It is the null hypothesis: bare Connes scaling on a finite
 log interval gives a uniform Weyl-density spectrum that does NOT match
 the zeta zeros.
 
-Author: Pablo Cohen + Claude (Principia Fractalis, Wave 11)
+Author: Pablo Cohen (Principia Fractalis, Wave 11)
 Date: 2026-05-23
 """
 

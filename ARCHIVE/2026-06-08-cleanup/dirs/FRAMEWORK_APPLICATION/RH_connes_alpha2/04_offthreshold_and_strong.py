@@ -18,7 +18,7 @@ some scaling?" from "does the framework's specific coupling match?"
 We also test the BERRY-KEATING xp Hamiltonian as a positive control:
 H = (1/2)(x*p + p*x) on (1, beta), Hermitian Mellin form.
 
-Author: Pablo Cohen + Claude (Wave 11)
+Author: Pablo Cohen (Wave 11)
 Date: 2026-05-23
 """
 

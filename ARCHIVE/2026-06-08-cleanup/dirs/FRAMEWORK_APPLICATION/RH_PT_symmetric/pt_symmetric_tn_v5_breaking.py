@@ -38,7 +38,7 @@ For this script, we use the palindromized D_BK (sacrificing the
 14.135 anchor) to GET the PT-breaking transition, and document the
 trade-off explicitly.
 
-Author: Claude Opus 4.7 (1M)
+Author: Pablo Cohen.
 Date  : 2026-05-23
 """
 

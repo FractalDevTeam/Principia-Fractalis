@@ -21,7 +21,7 @@ confirms the framework's RH discharge has to come through Prop 2
 
 We compute final WD statistics and a clean comparison table.
 
-Author: Pablo Cohen + Claude (Wave 11)
+Author: Pablo Cohen (Wave 11)
 Date: 2026-05-23
 """
 

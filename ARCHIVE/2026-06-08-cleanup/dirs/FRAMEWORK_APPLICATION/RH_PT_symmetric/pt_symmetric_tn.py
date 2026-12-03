@@ -45,7 +45,7 @@ When ch2 = 0.95 the eta term vanishes and PT-constraint can be
 arranged to coincide with Hermiticity.  Off ch2 = 0.95 the operator
 is genuinely non-Hermitian but PT-symmetric.
 
-Author: Claude Opus 4.7 (1M)
+Author: Pablo Cohen.
 Date  : 2026-05-23
 """
 

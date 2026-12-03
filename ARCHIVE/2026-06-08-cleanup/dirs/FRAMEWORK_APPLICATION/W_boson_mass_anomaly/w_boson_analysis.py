@@ -13,7 +13,7 @@ Framework machinery used (per APPLICATION MODE):
   - Mechanism 3: spectral coupling at electroweak scale
   - R_f(2,1) regularized via R_f(2,s)=zeta(s) anchor
 
-Author: Claude (Opus 4.7) for Pablo Cohen / Principia Fractalis, 2026-05-23.
+Author: Pablo Cohen / Principia Fractalis, 2026-05-23.
 """
 import math
 import numpy as np

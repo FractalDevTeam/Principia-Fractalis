@@ -15,7 +15,7 @@ Companion to discharge_YM.py.  Two pieces:
     IR boundary value of α_s(μ) at μ = Δ_fYM, then exhibits
     perturbative running to μ ≫ Λ_QCD.
 
-Author: Claude, dispatched by Pabs (Principia Fractalis, 2026-05-23).
+Author: Pablo Cohen (Principia Fractalis, 2026-05-23).
 """
 
 from __future__ import annotations

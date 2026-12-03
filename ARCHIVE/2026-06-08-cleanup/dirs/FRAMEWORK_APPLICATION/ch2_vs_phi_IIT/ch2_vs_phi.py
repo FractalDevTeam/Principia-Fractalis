@@ -35,7 +35,7 @@ and Phi = min over bipartitions of integrated information lost by
 removing across-cut connections (Barrett-Seth 2011, Oizumi 2016 IIT 3.0
 PyPhi default for continuous Gaussian systems).
 
-Author: Claude (Opus 4.7) with Pablo Cohen, 2026-05-23
+Author: Pablo Cohen, 2026-05-23
 """
 
 from __future__ import annotations

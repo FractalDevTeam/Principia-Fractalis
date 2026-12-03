@@ -22,7 +22,7 @@ This tests whether the framework's R_f(2,.) = zeta anchor, COMBINED WITH
 Mechanism 3 modulation at ch_2 = 0.95, yields a spectrum matching
 zeta zeros.
 
-Author: Pablo Cohen + Claude (Wave 11)
+Author: Pablo Cohen (Wave 11)
 Date: 2026-05-23
 """
 

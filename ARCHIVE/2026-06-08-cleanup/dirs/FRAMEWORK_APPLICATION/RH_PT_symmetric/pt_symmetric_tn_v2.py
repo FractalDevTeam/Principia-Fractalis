@@ -34,7 +34,7 @@ phases as a controlled PT-perturbation.  Three constructions:
 The cleanest physical PT model is (B); the framework injection is (C);
 (A) is hybrid.  All three are run.
 
-Author: Claude Opus 4.7 (1M)
+Author: Pablo Cohen.
 Date  : 2026-05-23
 """
 

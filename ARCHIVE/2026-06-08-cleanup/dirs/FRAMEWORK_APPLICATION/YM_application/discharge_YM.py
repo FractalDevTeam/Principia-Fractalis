@@ -18,7 +18,7 @@ The Lean Prop `fractalYMMassGap` requires:
 So the constructive task reduces to: locate the first positive zero of
     ω ↦ Re[ζ(1/ω)].
 
-Author: Claude, dispatched by Pabs (Principia Fractalis project, 2026-05-23).
+Author: Pablo Cohen (Principia Fractalis project, 2026-05-23).
 """
 
 from __future__ import annotations

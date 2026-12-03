@@ -88,7 +88,7 @@
     homogeneous and unital.  No positivity is assumed anywhere -- and none is
     needed, exactly as in the Lean original.
 
-  Author: Pablo Cohen + Claude Opus 5.  2026-10-08.
+  Author: Pablo Cohen.  2026-10-08.
 *)
 From mathcomp Require Import all_ssreflect all_algebra.
 From PFReal Require Import Base3Tower MatrixTracialUnique.

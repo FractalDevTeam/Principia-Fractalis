@@ -11,7 +11,7 @@ Framework parameters:
   - Consciousness temperature scale: T_c = 1e9 K (BBN epoch)
   - Fractal-neutrino energy ladder: E_n = 1e18 eV * 3^n
 
-Author: Claude (Opus 4.7) for Pablo Cohen / Principia Fractalis, 2026-05-23.
+Author: Pablo Cohen / Principia Fractalis, 2026-05-23.
 """
 import math
 import numpy as np

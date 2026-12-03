@@ -12,7 +12,7 @@ the number-theoretic content of zeta zeros.
 If RMS plateaus or grows, the framework's coupling at alpha=2 does NOT
 operationally close Connes's scaling-spectrum identification.
 
-Author: Pablo Cohen + Claude (Wave 11)
+Author: Pablo Cohen (Wave 11)
 Date: 2026-05-23
 """
 

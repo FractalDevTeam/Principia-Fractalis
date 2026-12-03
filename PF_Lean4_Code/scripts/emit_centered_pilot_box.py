@@ -15,7 +15,7 @@ The emitted theorem is CONDITIONAL on the two certified-producer hypotheses
 engineering) is what will supply the two hypotheses — this emitter is the
 plumbing between the (future) certified numerics and the Lean capstone chain.
 
-Author: Pablo Cohen + Claude Opus 4.7 (1M context). 2026-10-13.
+Author: Pablo Cohen. 2026-10-13.
 """
 import argparse
 import os
@@ -38,7 +38,7 @@ Emitted by `scripts/emit_centered_pilot_box.py`.
 ### No sorry, native_decide, axiom, Prop := True. autoImplicit off. Additive.
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 4.7 (1M context). {date}.
+Author: Pablo Cohen. {date}.
 -/
 
 import PF.Analytic.CenteredFormBridge_2026_10_13

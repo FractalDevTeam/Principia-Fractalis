@@ -76,7 +76,7 @@ PRACTICAL APPROACH (this script):
   Choose P = identity * chirality (-1)^n so diag stays real; force
   the perturbation to satisfy PT-symmetry by construction.
 
-Author: Claude Opus 4.7 (1M)
+Author: Pablo Cohen.
 Date  : 2026-05-23
 """
 
