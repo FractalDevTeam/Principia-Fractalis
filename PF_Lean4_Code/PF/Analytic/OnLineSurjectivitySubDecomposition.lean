@@ -114,7 +114,7 @@ Depends on:
     + `filteredDensity_iff_onLineSurjectivity`.
   * `PF.RHSurjectivityTypedUpgrade` — for `OnLineSurjectivityClause`.
 
-Author: Claude Opus 4.7. 2026-06-02. Wave 58 follow-up.
+Author: Pablo Cohen. 2026-06-02. Wave 58 follow-up.
 -/
 
 import PF.RHSurjectivityConjecture

@@ -90,7 +90,7 @@ meaningful does.
 3. `alpha_NS_ne_alpha_BSD` — the transcendental sector has two distinct
    members, so the sector containing the new resolution is not a singleton.
 
-Author: Pablo Cohen + Claude Opus 5. 2026-10-05.
+Author: Pablo Cohen. 2026-10-05.
 -/
 import PF.CrossQuadraticFieldBridge
 import PF.AlphaFromSubstrateKTheory_r123

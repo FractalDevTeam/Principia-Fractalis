@@ -33,7 +33,7 @@ Three-axiom bar: every declaration kernel-clean
   rank-K Gram-PSD algebra; this is the first genuine YM theorem).
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 4.7 (1M context). 2026-10-17.
+Author: Pablo Cohen. 2026-10-17.
 -/
 import Mathlib.LinearAlgebra.UnitaryGroup
 import Mathlib.Topology.Algebra.Star.Unitary

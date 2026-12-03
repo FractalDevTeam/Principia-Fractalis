@@ -24,7 +24,7 @@ If `E43a1_rank_ge_one_via_universal` below type-checks, the lift is faithful on
 the one instance where a hand-written answer already exists to disagree with.
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 5 (1M context). 2026-10-21.
+Author: Pablo Cohen. 2026-10-21.
 -/
 
 import PF.NonTorsionFromOrbit_2026_10_21

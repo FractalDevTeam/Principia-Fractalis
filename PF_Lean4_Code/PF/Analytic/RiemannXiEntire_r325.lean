@@ -64,7 +64,7 @@ by 2), and agrees with `s(s-1) · Λ s / 2` off the poles.
 
 No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
 
-Author: Pablo Cohen + Claude Opus 4.7.  2026-08-25.
+Author: Pablo Cohen. 2026-08-25.
 -/
 
 import PF.Analytic.XiRealWitness

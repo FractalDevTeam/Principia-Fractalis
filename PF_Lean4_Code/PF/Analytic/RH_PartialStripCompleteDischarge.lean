@@ -145,7 +145,7 @@ Depends on:
     `StripCompletePositiveOracleExists`,
     `Clay_RiemannHypothesis_Standard_via_SCPO`.
 
-Author: Claude Opus 4.7. 2026-06-02. Wave 58 follow-up #6.
+Author: Pablo Cohen. 2026-06-02. Wave 58 follow-up #6.
 -/
 
 import PF.RHSurjectivityConjecture

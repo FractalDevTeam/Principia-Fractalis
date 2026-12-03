@@ -46,7 +46,7 @@ candidate-curve set (now 13 verified) remains the named open gap.
 
 ZERO project axioms. Kernel-only `[propext, Classical.choice, Quot.sound]`.
 
-Author: Pablo Cohen + Claude Opus 4.7. 2026-06-16.
+Author: Pablo Cohen. 2026-06-16.
 -/
 
 import PF.BSD_HeegnerRank1Proof

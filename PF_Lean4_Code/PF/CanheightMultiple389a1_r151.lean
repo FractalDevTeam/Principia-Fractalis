@@ -30,7 +30,7 @@ HONEST SCOPE.  The one-dimensional law only.  Bi-additivity of the pairing
 Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no `sorry`,
 no project axioms, no `native_decide`.
 
-Author: Pablo Cohen + Claude. 2026-07-28.
+Author: Pablo Cohen. 2026-07-28.
 -/
 import PF.CanheightParallelogram389a1_r150
 

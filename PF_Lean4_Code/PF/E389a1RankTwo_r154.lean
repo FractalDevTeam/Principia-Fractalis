@@ -57,7 +57,7 @@ with the interval above.
 Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no `sorry`,
 no project axioms, no `native_decide`.
 
-Author: Pablo Cohen + Claude. 2026-07-30.
+Author: Pablo Cohen. 2026-07-30.
 -/
 import PF.RegulatorPositive389a1_r153
 

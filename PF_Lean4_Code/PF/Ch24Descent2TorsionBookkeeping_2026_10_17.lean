@@ -53,7 +53,7 @@ yields is both halves with a named gap between them.
 Three-axiom bar: `[propext, Classical.choice, Quot.sound]`. No `sorry`,
 no `axiom`, no `native_decide`.
 
-Author: Pablo Cohen + Claude Opus 5. 2026-10-17.
+Author: Pablo Cohen. 2026-10-17.
 -/
 import PF.Ch24Descent2TorsionCore_2026_10_17
 import Mathlib.LinearAlgebra.Dimension.Torsion.Finite

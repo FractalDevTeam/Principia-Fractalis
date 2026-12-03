@@ -62,7 +62,7 @@ provides what Wave 51B explicitly named as missing: a non-trivial
 PDEVelocityField type carrying the Fourier interpretation and the
 strong-form divergence-free constraint by construction.
 
-Author: Pablo Cohen + Claude Opus 4.7. 2026-06-12.
+Author: Pablo Cohen. 2026-06-12.
 -/
 
 import PF.DivFreeFourierDensityOnTorus3Attempt

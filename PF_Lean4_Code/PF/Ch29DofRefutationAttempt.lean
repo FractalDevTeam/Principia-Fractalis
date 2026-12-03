@@ -73,7 +73,7 @@ they inherit, and will need recomputing once the dof are fixed.
 Arithmetic and accounting only. No rigor-ledger label moves; ch29's fits are
 already filed as EMPIRICAL HYPOTHESIS — untested.
 
-Author: Pablo Cohen + Claude Opus 5. 2026-10-05.
+Author: Pablo Cohen. 2026-10-05.
 -/
 import Mathlib.Tactic
 

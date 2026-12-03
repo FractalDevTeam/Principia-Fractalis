@@ -204,7 +204,7 @@ of `ch08:79–81` the worry does not arise. It is recorded as a serious
 unformalized concern with at least three candidate repairs, not as an
 impossibility.
 
-Author: Pablo Cohen + Claude Opus 5. 2026-10-05, rev 2.
+Author: Pablo Cohen. 2026-10-05, rev 2.
 -/
 import PF.Cosmology.VortexCavitationBridgeChecks
 import Mathlib.Tactic

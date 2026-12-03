@@ -115,7 +115,7 @@ values.
 established is that it is the right repair and that the object it requires is
 uniquely determined.
 
-Author: Pablo Cohen + Claude Opus 5. 2026-10-06.
+Author: Pablo Cohen. 2026-10-06.
 -/
 import PF.Ch22EmergencePointSpectrum
 import Mathlib.Analysis.Real.Pi.Bounds

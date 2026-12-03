@@ -85,7 +85,7 @@ this file imports and uses rather than restates.
 Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
 no project axioms, no `native_decide`.
 
-Author: Pablo Cohen + Claude. 2026-08-10.
+Author: Pablo Cohen. 2026-08-10.
 -/
 import PF.ModifiedFriedmann_r187
 import Mathlib.Topology.Order.IntermediateValue

@@ -39,7 +39,7 @@ flag is r154.  Nothing here asserts a value for the regulator.
 Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no `sorry`,
 no project axioms, no `native_decide`.
 
-Author: Pablo Cohen + Claude. 2026-07-28.
+Author: Pablo Cohen. 2026-07-28.
 -/
 import PF.CanheightMultiple389a1_r151
 

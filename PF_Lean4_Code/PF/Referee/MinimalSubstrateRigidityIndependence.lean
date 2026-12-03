@@ -50,7 +50,7 @@ breaks only the targeted one.
 
 ZERO project axioms. ZERO sorries. Pure numerical algebra.
 
-Author: Pablo Cohen + Claude Opus 4.7. 2026-06-11.
+Author: Pablo Cohen. 2026-06-11.
 -/
 
 import PF.Referee.MinimalSubstrateRigidityUnified

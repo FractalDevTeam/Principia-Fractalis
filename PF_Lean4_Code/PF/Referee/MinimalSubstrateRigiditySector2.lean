@@ -56,7 +56,7 @@ sharper than the manuscript indicates. The algebraic skeleton on
 
 ZERO project axioms. ZERO sorries. Pure algebra over reals.
 
-Author: Pablo Cohen + Claude Opus 4.7. 2026-06-11.
+Author: Pablo Cohen. 2026-06-11.
 -/
 
 import Mathlib.Analysis.SpecialFunctions.Pow.Real

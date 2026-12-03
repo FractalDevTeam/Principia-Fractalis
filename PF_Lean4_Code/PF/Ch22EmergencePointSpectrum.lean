@@ -132,7 +132,7 @@ invariant identities, and the incompatibility — is formalized.
 Nothing here bears on Navier–Stokes regularity, and no rigor-ledger label
 outside ch22's emergence-point material moves.
 
-Author: Pablo Cohen + Claude Opus 5. 2026-10-05.
+Author: Pablo Cohen. 2026-10-05.
 -/
 import PF.Cosmology.VortexCavitationBridgeChecks
 import Mathlib.Tactic

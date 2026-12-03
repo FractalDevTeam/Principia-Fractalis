@@ -88,7 +88,7 @@ That bears on whether there is an anomaly to resolve at all. It is flagged, not
 asserted, and requires the author to check the current value against the
 literature — nothing in this file depends on it.
 
-Author: Pablo Cohen + Claude Opus 5. 2026-10-05.
+Author: Pablo Cohen. 2026-10-05.
 -/
 import Mathlib.Data.Real.Basic
 import Mathlib.Analysis.Real.Pi.Bounds

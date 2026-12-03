@@ -125,7 +125,7 @@ Operator-theoretic consistency of `thm:spectral-properties` and
 `thm:variational` only. No rigor-ledger label elsewhere moves. No claim here
 bears on whether P = NP.
 
-Author: Pablo Cohen + Claude Opus 5. 2026-10-05.
+Author: Pablo Cohen. 2026-10-05.
 -/
 import Mathlib.Topology.Order.MonotoneConvergence
 import Mathlib.Tactic

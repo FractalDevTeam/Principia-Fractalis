@@ -57,7 +57,7 @@ discards via |cos| <= 1 / |sin| <= 1, so all three add-on constants are
 c-independent and the bounds proved here are identical to the c = 13/2 ones.
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 5 (1M context). 2026-10-18.
+Author: Pablo Cohen. 2026-10-18.
 -/
 import PF.Analytic.FourierPanels.ResidueBound_c27_4_three_halves_to_5_2026_10_19
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic

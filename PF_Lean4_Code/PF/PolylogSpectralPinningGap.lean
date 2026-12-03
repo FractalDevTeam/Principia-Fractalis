@@ -140,7 +140,7 @@ candidate.
 Found by a dispatched review session on the Legion mirror, verified line by line
 against HEAD before any of it was acted on.
 
-Author: Pablo Cohen + Claude Opus 5. 2026-10-05.
+Author: Pablo Cohen. 2026-10-05.
 -/
 import PF.PolylogEigenvalueDischargeAttempt
 

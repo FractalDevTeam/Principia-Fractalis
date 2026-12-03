@@ -70,7 +70,7 @@ The `mem` case closes by `rfl`, because `d₀ y` is *defined* as
    This route does not touch its content.
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 5 (1M context). 2026-10-25.
+Author: Pablo Cohen. 2026-10-25.
 -/
 
 import Mathlib.RingTheory.Kaehler.Basic

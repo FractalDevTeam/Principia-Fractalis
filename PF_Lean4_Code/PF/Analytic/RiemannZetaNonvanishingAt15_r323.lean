@@ -77,7 +77,7 @@ Specialising at `t = 15` with `Xi_15_pos → ne_of_gt` gives r323's headline.
 
 No new axioms.  Kernel-only.
 
-Author: Pablo Cohen + Claude Opus 4.7.  2026-08-24.
+Author: Pablo Cohen. 2026-08-24.
 -/
 
 import PF.Analytic.XiRealWitness

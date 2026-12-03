@@ -30,7 +30,7 @@ on the framework substrate, composing:
 This file bundles (1)-(5) into a single citable bulletproof closure.
 ZERO project axioms; kernel-only `[propext, Classical.choice, Quot.sound]`.
 
-Author: Pablo Cohen + Claude Opus 4.7. 2026-06-13.
+Author: Pablo Cohen. 2026-06-13.
 -/
 
 import PF.T3SymSurrogateSurjectivityAttempt

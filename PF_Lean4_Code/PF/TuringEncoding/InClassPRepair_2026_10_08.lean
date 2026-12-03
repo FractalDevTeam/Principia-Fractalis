@@ -96,7 +96,7 @@ Time is the actual number of applications of `step`, not a free field.
 
 No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`.
 
-Author: Pablo Cohen + Claude Opus 5. 2026-10-08.
+Author: Pablo Cohen. 2026-10-08.
 -/
 
 import PF.TuringEncoding.Complexity

@@ -97,7 +97,7 @@ underlying measurements are sound — those remain **EMPIRICAL HYPOTHESIS —
 UNTESTED** per the chapters' own 2026-07-23 ledgers, and the provenance gaps are
 an author-only item. Nothing here is patient-identifying.
 
-Author: Pablo Cohen + Claude Opus 5. 2026-10-05.
+Author: Pablo Cohen. 2026-10-05.
 -/
 import Mathlib.Tactic
 

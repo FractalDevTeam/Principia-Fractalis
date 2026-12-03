@@ -35,7 +35,7 @@ point as non-torsion, and does not touch `Module.rank` (r129).
 Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
 no project axioms, no `native_decide`.
 
-Author: Pablo Cohen + Claude. 2026-07-27.
+Author: Pablo Cohen. 2026-07-27.
 -/
 import PF.NaiveHeightQ_r130
 import PF.DuplicationBezout37a1_r131

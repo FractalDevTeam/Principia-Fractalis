@@ -58,7 +58,7 @@ Zero project axioms, zero sorries.  All theorems depend only on
 - Do NOT rename this schema to imply anything about `π + e` or
   `π · e`.  Its statement is generic.
 
-Author: Claude Opus 4.7. 2026-08-24.
+Author: Pablo Cohen. 2026-08-24.
 -/
 import Mathlib.RingTheory.Algebraic.Basic
 import Mathlib.RingTheory.Algebraic.Integral

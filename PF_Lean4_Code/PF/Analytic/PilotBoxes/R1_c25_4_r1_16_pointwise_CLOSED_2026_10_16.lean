@@ -18,7 +18,7 @@ UNCONDITIONAL `R1_box [99/16, 101/16]` using:
 `[propext, Classical.choice, Quot.sound]`.
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 4.7 (1M context). 2026-10-16.
+Author: Pablo Cohen. 2026-10-16.
 -/
 
 import PF.Analytic.PilotBoxes.R1_c25_4_r_pointwise_SCAFFOLD_2026_10_16

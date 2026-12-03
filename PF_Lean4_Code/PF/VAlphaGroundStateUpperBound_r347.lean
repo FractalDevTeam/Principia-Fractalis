@@ -90,7 +90,7 @@ the claimed formula fails anyway. Nothing here constructs the operator as an
 unbounded self-adjoint operator, and nothing here is about P vs NP.
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 5 (1M context). 2026-10-24.
+Author: Pablo Cohen. 2026-10-24.
 -/
 
 import Mathlib.Tactic

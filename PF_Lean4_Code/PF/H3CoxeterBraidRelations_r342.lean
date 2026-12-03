@@ -93,7 +93,7 @@ icosahedral `10` is a fact about H₃, not only about a matrix triple.
    that identification; it does not touch the operator side.
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 5 (1M context). 2026-10-24.
+Author: Pablo Cohen. 2026-10-24.
 -/
 
 import Mathlib.GroupTheory.Coxeter.Basic

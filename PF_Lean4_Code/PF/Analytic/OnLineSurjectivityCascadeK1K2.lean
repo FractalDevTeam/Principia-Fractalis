@@ -79,7 +79,7 @@ Depends on:
     `α_unit`, `eigenvalueToT_inverse_at_positive_target`,
     `α_unit_value`, `t1_Hardy_pos`.
 
-Author: Claude Opus 4.7. 2026-06-02. Wave 58 follow-up #3.
+Author: Pablo Cohen. 2026-06-02. Wave 58 follow-up #3.
 -/
 
 import PF.RHSurjectivityConjecture

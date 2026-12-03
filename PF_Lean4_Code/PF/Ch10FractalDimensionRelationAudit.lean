@@ -105,7 +105,7 @@ this file.
 The `ζ₂ ↦ d_f` relation only. No Lean module outside this one changes, and no
 claim here bears on Navier–Stokes regularity.
 
-Author: Pablo Cohen + Claude Opus 5. 2026-10-05.
+Author: Pablo Cohen. 2026-10-05.
 -/
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Tactic

@@ -39,7 +39,7 @@ merely unproved but false.
 
 ZERO project axioms. Kernel-only `[propext, Classical.choice, Quot.sound]`.
 
-Author: Pablo Cohen + Claude Opus 4.7. 2026-06-16.
+Author: Pablo Cohen. 2026-06-16.
 Restated: Pablo Cohen + Claude Opus 5. 2026-11-04.
 -/
 

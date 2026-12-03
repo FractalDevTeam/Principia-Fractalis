@@ -47,7 +47,7 @@ inequality, NO secant bridge, NO parallelogram law, NO rank-3 statement.
 Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no `sorry`,
 no project axioms, no `native_decide`.
 
-Author: Pablo Cohen + Claude. 2026-07-30.
+Author: Pablo Cohen. 2026-07-30.
 -/
 import PF.QuasiParallelogramCerts5077a1_r157
 import PF.E5077a1RankOne_r144

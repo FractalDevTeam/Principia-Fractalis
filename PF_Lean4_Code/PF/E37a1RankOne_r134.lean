@@ -42,7 +42,7 @@ absent from mathlib v4.24), says nothing about any other curve of the
 Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
 no project axioms, no `native_decide`.
 
-Author: Pablo Cohen + Claude. 2026-07-27.
+Author: Pablo Cohen. 2026-07-27.
 -/
 import PF.NaiveHeightQ_r130
 import PF.DuplicationFormula37a1_r132

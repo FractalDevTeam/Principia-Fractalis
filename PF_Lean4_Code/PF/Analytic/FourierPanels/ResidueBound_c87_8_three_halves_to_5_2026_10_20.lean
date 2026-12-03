@@ -33,7 +33,7 @@ majorant discards it via |cos|,|sin| <= 1, so the three add-on constants are
 c-independent: residue 7/10^7, analytic tail 12/10^8, omega-gap 1/10^21.
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 4.7 (1M context). 2026-10-16.
+Author: Pablo Cohen. 2026-10-16.
 -/
 import PF.Analytic.FourierPanels.CoreDefs_c87_8_2026_10_16
 import PF.Analytic.FourierPanels.Seg01Range_c87_8_2026_10_16

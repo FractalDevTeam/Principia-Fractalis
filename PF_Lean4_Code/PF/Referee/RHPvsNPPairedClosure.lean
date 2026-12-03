@@ -103,7 +103,7 @@ content + the current mathlib pin. The reasons are PRECISE and named:
 ZERO project axioms; ZERO `sorry`; ZERO `admit`. Kernel-only
 `[propext, Classical.choice, Quot.sound]`.
 
-Author: Pablo Cohen + Claude Opus 4.7. 2026-06-04.
+Author: Pablo Cohen. 2026-06-04.
 -/
 
 -- RH residual content.

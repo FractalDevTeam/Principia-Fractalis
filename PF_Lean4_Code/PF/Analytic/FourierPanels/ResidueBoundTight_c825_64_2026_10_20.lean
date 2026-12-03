@@ -57,7 +57,7 @@ majorant discards it via |cos|,|sin| <= 1, so the three add-on constants are
 c-independent: residue 7/10^7, analytic tail 12/10^8, omega-gap 1/10^21.
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 5 (1M context). 2026-10-18.
+Author: Pablo Cohen. 2026-10-18.
 -/
 import PF.Analytic.FourierPanels.ResidueBound_c825_64_three_halves_to_5_2026_10_20
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic

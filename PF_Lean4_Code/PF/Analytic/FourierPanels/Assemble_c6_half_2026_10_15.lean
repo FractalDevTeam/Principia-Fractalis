@@ -33,7 +33,7 @@ Three-axiom bar: every top-level declaration prints
 no `interval` tactic, no project axioms.
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 4.7 (1M context). 2026-10-15.
+Author: Pablo Cohen. 2026-10-15.
 -/
 import PF.Analytic.FourierPanels.Seg01Range_c6_2026_10_15
 import PF.Analytic.FourierPanels.Seg02Range_c6_2026_10_15

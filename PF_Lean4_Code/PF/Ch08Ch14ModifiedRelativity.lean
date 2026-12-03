@@ -127,7 +127,7 @@ observational values rather than derived ones.
 defects. Finding 2 is a commitment, and Finding 4 is the obligation that
 commitment creates.
 
-Author: Pablo Cohen + Claude Opus 5. 2026-10-06.
+Author: Pablo Cohen. 2026-10-06.
 -/
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Tactic

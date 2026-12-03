@@ -68,7 +68,7 @@ conjecture itself.** It is a first real Hodge object, not progress on the
 conjecture, and it must not be cited as the latter.
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 5 (1M context). 2026-10-23.
+Author: Pablo Cohen. 2026-10-23.
 -/
 
 import Mathlib.Data.Rat.Defs

@@ -63,7 +63,7 @@ results.
 ZERO project axioms. ZERO sorries. Composes existing axiom-free
 content by exact name.
 
-Author: Pablo Cohen + Claude Opus 4.7. 2026-06-05.
+Author: Pablo Cohen. 2026-06-05.
 -/
 
 import PF.Referee.ClayMasterTheorem

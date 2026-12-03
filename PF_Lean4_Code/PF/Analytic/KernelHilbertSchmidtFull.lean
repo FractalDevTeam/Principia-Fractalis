@@ -29,7 +29,7 @@ the FULL double-integral bound `‖V_P‖_{L²([0,1]²)} ≤ a/(a − 1)`.
 All theorems kernel-only `[propext, Classical.choice, Quot.sound]`;
 zero project axioms.
 
-Author: Pablo Cohen + Claude Opus 4.7. 2026-06-12.
+Author: Pablo Cohen. 2026-06-12.
 -/
 
 import PF.Analytic.KernelSelfSimilarityUniform

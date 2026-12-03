@@ -76,7 +76,7 @@ derivation gives a `d₀ : S → Ω¹` satisfying `d₀(ab) = a·d₀b + b·d₀
    This file must not be cited as progress on it.
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 5 (1M context). 2026-10-24.
+Author: Pablo Cohen. 2026-10-24.
 -/
 
 import Mathlib.RingTheory.Kaehler.Basic

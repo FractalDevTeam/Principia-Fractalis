@@ -41,7 +41,7 @@ to the log-additive level.
 
 ZERO project axioms. Kernel-only `[propext, Classical.choice, Quot.sound]`.
 
-Author: Pablo Cohen + Claude Opus 4.7. 2026-06-16.
+Author: Pablo Cohen. 2026-06-16.
 -/
 
 import PF.Referee.MinimalSubstrateRigidityUnified

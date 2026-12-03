@@ -18,7 +18,7 @@ statement.
 Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
 no project axioms, no `native_decide`.
 
-Author: Pablo Cohen + Claude. 2026-07-28.
+Author: Pablo Cohen. 2026-07-28.
 -/
 import PF.E5077a1RankOne_r144
 

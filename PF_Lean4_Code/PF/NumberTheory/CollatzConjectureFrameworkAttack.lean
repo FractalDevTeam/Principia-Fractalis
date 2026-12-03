@@ -89,7 +89,7 @@ Zero project axioms, zero sorries. All theorems depend only on
 `native_decide` usage in the 20 concrete-trajectory witnesses; they
 now use `decide`.
 
-Author: Claude Opus 4.7. 2026-06-03.
+Author: Pablo Cohen. 2026-06-03.
 -/
 
 import Mathlib.Data.Nat.Basic

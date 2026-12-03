@@ -51,7 +51,7 @@ At `e = 0`, `IsCoprime m 0` forces `IsUnit m`, and `m = 1`, `n = 1` satisfies
 Three-axiom bar: `[propext, Classical.choice, Quot.sound]`. No `sorry`,
 no `axiom`, no `native_decide`.
 
-Author: Pablo Cohen + Claude Opus 5. 2026-10-17.
+Author: Pablo Cohen. 2026-10-17.
 -/
 import Mathlib.NumberTheory.FLT.Four
 import Mathlib.RingTheory.Int.Basic

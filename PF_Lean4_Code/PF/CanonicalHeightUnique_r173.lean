@@ -30,7 +30,7 @@ r171 is left untouched; this file is additive.
 Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
 no project axioms, no `native_decide`.
 
-Author: Pablo Cohen + Claude. 2026-07-31.
+Author: Pablo Cohen. 2026-07-31.
 -/
 import TateLimit
 import PF.CanonicalHeightGeneric_r171

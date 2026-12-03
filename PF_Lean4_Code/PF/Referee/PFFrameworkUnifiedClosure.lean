@@ -54,7 +54,7 @@ ONE Prop.
 ZERO project axioms; kernel-only `[propext, Classical.choice,
 Quot.sound]`.
 
-Author: Pablo Cohen + Claude Opus 4.7. 2026-06-04.
+Author: Pablo Cohen. 2026-06-04.
 -/
 
 -- (L1) Substrate existence.

@@ -34,7 +34,7 @@ Three-axiom bar: every declaration below prints exactly
 `interval` tactic, no project axioms.
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 4.7 (1M context). 2026-10-16.
+Author: Pablo Cohen. 2026-10-16.
 -/
 
 import PF.Analytic.OmegaDerivative_2026_10_14

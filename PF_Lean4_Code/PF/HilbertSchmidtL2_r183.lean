@@ -25,7 +25,7 @@ the transfer-operator entry bounds instantiating this are r185.
 Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
 no project axioms, no `native_decide`.
 
-Author: Pablo Cohen + Claude. 2026-08-03.
+Author: Pablo Cohen. 2026-08-03.
 -/
 import Mathlib.Analysis.InnerProductSpace.l2Space
 import Mathlib.Topology.Algebra.InfiniteSum.Real

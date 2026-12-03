@@ -26,7 +26,7 @@ unchanged; only the panel enclosure differs, and it is the hybrid one.
 Emitted by codex/gen_box.py --c 379/32 --r 1/32 (2026-10-20).
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 4.7 (1M context). 2026-10-16.
+Author: Pablo Cohen. 2026-10-16.
 -/
 
 import PF.Analytic.PilotBoxes.R1_c379_32_r1_32_HYBRID_2026_10_20

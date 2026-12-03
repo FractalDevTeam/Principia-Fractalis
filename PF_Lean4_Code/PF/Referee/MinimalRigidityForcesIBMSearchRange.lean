@@ -33,7 +33,7 @@ hardware can in principle measure 8 of the 9 substrate-forced α-values.
 
 ZERO project axioms. ZERO sorries.
 
-Author: Pablo Cohen + Claude Opus 4.7. 2026-06-11.
+Author: Pablo Cohen. 2026-06-11.
 -/
 
 import PF.Referee.MinimalSubstrateRigidityUnified

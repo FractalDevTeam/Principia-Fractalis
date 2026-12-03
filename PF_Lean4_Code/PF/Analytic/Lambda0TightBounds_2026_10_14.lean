@@ -13,7 +13,7 @@ The tighter bound unlocks a 4× wider pilot box: `r = 1/5` on R1 (box
 No sorry, native_decide, axiom, Prop := True. autoImplicit off. Additive.
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 4.7 (1M context). 2026-10-14.
+Author: Pablo Cohen. 2026-10-14.
 -/
 
 import PF.Analytic.Lambda0UniformBound_2026_10_14

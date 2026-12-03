@@ -42,7 +42,7 @@ infinite-branch traces nor complex powers are formalized here.
 Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
 no project axioms, no `native_decide`.
 
-Author: Pablo Cohen + Claude. 2026-08-03.
+Author: Pablo Cohen. 2026-08-03.
 -/
 import PF.TransferResidue_r188c
 

@@ -42,7 +42,7 @@ UNCONDITIONAL `R1_box [95/16, 97/16]` using:
 no `interval` tactic, no project axioms.
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 4.7 (1M context). 2026-10-15.
+Author: Pablo Cohen. 2026-10-15.
 -/
 
 import PF.Analytic.PilotBoxes.R1_c6_r_pointwise_SCAFFOLD_2026_10_15

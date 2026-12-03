@@ -98,7 +98,7 @@ Depends on:
     `t2_Odlyzko`, `t3_Odlyzko`, `t2_Odlyzko_pos`, `t3_Odlyzko_pos`,
     `eigenvalues_anchoredAt_finite`, `kth_cascade_to_finite`.
 
-Author: Claude Opus 4.7. 2026-06-02. Wave 58 follow-up #4.
+Author: Pablo Cohen. 2026-06-02. Wave 58 follow-up #4.
 -/
 
 import PF.RHSurjectivityConjecture

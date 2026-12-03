@@ -21,7 +21,7 @@ HONEST SCOPE.  Divisibility control only; no height inequality yet.
 Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no `sorry`,
 no project axioms, no `native_decide`.
 
-Author: Pablo Cohen + Claude. 2026-07-28.
+Author: Pablo Cohen. 2026-07-28.
 -/
 import PF.QuasiParallelogramCerts389a1_r148a
 import PF.E389a1RankOne_r143

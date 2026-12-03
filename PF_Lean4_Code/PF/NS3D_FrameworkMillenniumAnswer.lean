@@ -43,7 +43,7 @@ at α=1 solved by Perelman) under one substrate-rigidity closure.
 
 ZERO project axioms; kernel-only `[propext, Classical.choice, Quot.sound]`.
 
-Author: Pablo Cohen + Claude Opus 4.7. 2026-06-13.
+Author: Pablo Cohen. 2026-06-13.
 -/
 
 import PF.NS3D_FullSubstrateNSCapstone

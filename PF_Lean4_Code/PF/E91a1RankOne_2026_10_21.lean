@@ -20,7 +20,7 @@ curve equation forces `4x³ + 4x + 1 = 0`, which has no rational solution by a
 two-line parity argument on `x.num` / `x.den`.
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 5 (1M context). 2026-10-21.
+Author: Pablo Cohen. 2026-10-21.
 -/
 
 import PF.BSD_HeegnerRank1ProofE91a1

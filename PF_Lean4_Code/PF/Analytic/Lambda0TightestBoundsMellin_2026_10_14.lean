@@ -23,7 +23,7 @@ This unlocks pilot boxes centered at `c = 2, 5/2, 3, 7/2` and beyond.
 No sorry, native_decide, axiom, Prop := True. autoImplicit off. Additive.
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 4.7 (1M context). 2026-10-14.
+Author: Pablo Cohen. 2026-10-14.
 -/
 
 import PF.Analytic.Lambda0UniformBound_2026_10_14

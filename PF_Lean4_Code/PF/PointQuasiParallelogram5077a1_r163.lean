@@ -36,7 +36,7 @@ independence step remains open and untouched.
 Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no `sorry`,
 no project axioms, no `native_decide`.
 
-Author: Pablo Cohen + Claude. 2026-07-30.
+Author: Pablo Cohen. 2026-07-30.
 -/
 import PF.QuasiParallelogramLower5077a1_r162
 import PF.CanonicalHeight5077a1_r156

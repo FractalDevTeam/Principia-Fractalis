@@ -29,7 +29,7 @@ This is the equivalence under which any mathlib theorem about
 
 ZERO project axioms; kernel-only `[propext, Classical.choice, Quot.sound]`.
 
-Author: Pablo Cohen + Claude Opus 4.7. 2026-06-12.
+Author: Pablo Cohen. 2026-06-12.
 -/
 
 import PF.NS3D_DivFreeSubmodule

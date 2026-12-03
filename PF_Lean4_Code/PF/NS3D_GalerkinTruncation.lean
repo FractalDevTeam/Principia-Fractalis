@@ -28,7 +28,7 @@ mode-truncation, the first step in any finite-dimensional approximation.
 
 ZERO project axioms; kernel-only `[propext, Classical.choice, Quot.sound]`.
 
-Author: Pablo Cohen + Claude Opus 4.7. 2026-06-13.
+Author: Pablo Cohen. 2026-06-13.
 -/
 
 import PF.NS3D_HeatExpFormula

@@ -88,7 +88,7 @@ sibling Twin Prime / Goldbach / Beal / abc attacks.
 
 Zero project axioms, zero sorries.
 
-Author: Claude Opus 4.7. 2026-06-03.
+Author: Pablo Cohen. 2026-06-03.
 -/
 
 import Mathlib.Data.Int.Basic

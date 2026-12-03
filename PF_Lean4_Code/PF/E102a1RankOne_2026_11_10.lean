@@ -36,7 +36,7 @@ chain assembles from `MordellWeilRankLowerBound_r129` +
 `NonTorsionFromOrbit_2026_10_21` once the orbit-infinity theorem is supplied.
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 4.7 (1M context). 2026-11-10.
+Author: Pablo Cohen. 2026-11-10.
 -/
 
 import PF.BSD_HeegnerRank1ProofE102a1

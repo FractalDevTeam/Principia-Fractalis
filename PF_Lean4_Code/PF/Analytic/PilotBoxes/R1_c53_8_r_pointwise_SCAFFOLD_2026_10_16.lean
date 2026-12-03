@@ -20,7 +20,7 @@ for the adjacent-box pilot. Box `[105/16, 107/16] = [6.5625, 6.6875]`.
 ### No sorry, native_decide, axiom, Prop := True. autoImplicit off.
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 4.7 (1M context). 2026-10-16.
+Author: Pablo Cohen. 2026-10-16.
 -/
 
 import PF.Analytic.CenteredFormBridge_2026_10_13

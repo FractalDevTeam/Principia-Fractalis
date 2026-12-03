@@ -25,7 +25,7 @@ Pilot discharge: `re_xi_at_s` at σ=1, t=1/2 + `Complex.abs_re_le_abs`.
 No sorry, native_decide, axiom, Prop := True. autoImplicit off. Additive.
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 4.7 (1M context). 2026-10-14.
+Author: Pablo Cohen. 2026-10-14.
 -/
 
 import PF.Analytic.XiThetaIntegral

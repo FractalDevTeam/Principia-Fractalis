@@ -42,7 +42,7 @@ norm bound — three independent rigorous constraints, all kernel-only.
 All theorems kernel-only `[propext, Classical.choice, Quot.sound]`;
 zero project axioms.
 
-Author: Pablo Cohen + Claude Opus 4.7. 2026-06-12.
+Author: Pablo Cohen. 2026-06-12.
 -/
 
 import PF.Analytic.TruncatedOperatorPSD

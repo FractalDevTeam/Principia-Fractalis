@@ -88,7 +88,7 @@ Same veracity standard as the Twin Prime attack
 Zero project axioms, zero sorries. All theorems below depend only
 on `[propext, Classical.choice, Quot.sound]`.
 
-Author: Claude Opus 4.7. 2026-06-03.
+Author: Pablo Cohen. 2026-06-03.
 -/
 
 import Mathlib.Data.Nat.Prime.Basic

@@ -146,7 +146,7 @@ Depends on:
     `per_zero_cascade_implies_C3`, `bijective_enumeration_implies_C3`,
     `OnLineSurjectivityClause`.
 
-Author: Claude Opus 4.7. 2026-06-02. Wave 58 follow-up #2.
+Author: Pablo Cohen. 2026-06-02. Wave 58 follow-up #2.
 -/
 
 import PF.RHSurjectivityConjecture

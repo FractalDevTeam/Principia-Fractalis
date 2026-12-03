@@ -94,7 +94,7 @@ concrete dimension counts print `does not depend on any axioms`, since
 No sorry, no native_decide, no project axioms.
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 5 (1M context). 2026-10-30.
+Author: Pablo Cohen. 2026-10-30.
 -/
 -- The Legion verify tree's mathlib is a junction and
 -- `Mathlib.Combinatorics.Choose.Basic` is not built in it, so `Nat.choose` is

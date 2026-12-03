@@ -39,7 +39,7 @@ any existing lemma.
   `isOpen_Iio`, `Complex.continuous_im`.
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 4.7 (1M context). 2026-10-13.
+Author: Pablo Cohen. 2026-10-13.
 -/
 
 import PF.Analytic.R1Neighborhood_2026_10_09

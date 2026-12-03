@@ -105,7 +105,7 @@ and the inverse-limit collapse. Nothing bears on the Hodge conjecture or on
 whether `T_∞` is the right physical object — only on whether the chapter's stated
 construction produces it.
 
-Author: Pablo Cohen + Claude Opus 5. 2026-10-05.
+Author: Pablo Cohen. 2026-10-05.
 -/
 import Mathlib.Data.Nat.Digits.Lemmas
 import Mathlib.LinearAlgebra.FiniteDimensional.Defs

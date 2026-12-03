@@ -43,7 +43,7 @@ That obstruction is unchanged by this file.
 Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no `sorry`,
 no project axioms, no `native_decide`.
 
-Author: Pablo Cohen + Claude. 2026-07-30.
+Author: Pablo Cohen. 2026-07-30.
 -/
 import PF.PointQuasiParallelogram5077a1_r163
 

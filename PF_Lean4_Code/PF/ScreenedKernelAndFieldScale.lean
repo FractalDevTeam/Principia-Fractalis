@@ -111,7 +111,7 @@ the one load-bearing ratio re-checked in the kernel.
 couplings are determined, or that `Λ₀` comes out right. The constraint derived
 here is necessary, not sufficient.
 
-Author: Pablo Cohen + Claude Opus 5. 2026-10-06.
+Author: Pablo Cohen. 2026-10-06.
 -/
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Tactic

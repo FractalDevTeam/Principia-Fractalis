@@ -29,7 +29,7 @@ divide by `4ⁿ`, let `n → ∞`.  No rank claim here.
 Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no `sorry`,
 no project axioms, no `native_decide`.
 
-Author: Pablo Cohen + Claude. 2026-07-28.
+Author: Pablo Cohen. 2026-07-28.
 -/
 import PF.QuasiParallelogramLower389a1_r148g
 import PF.CanonicalHeight389a1_r147

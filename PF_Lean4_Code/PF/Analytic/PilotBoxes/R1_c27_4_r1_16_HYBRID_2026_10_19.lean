@@ -42,7 +42,7 @@ See the assemble module for the structural reason the crossover exists.
 No sorry, native_decide, axiom, Prop := True. autoImplicit off. Additive.
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 5 (1M context). 2026-10-19.
+Author: Pablo Cohen. 2026-10-19.
 -/
 
 import PF.Analytic.CenteredFormBridge_2026_10_13

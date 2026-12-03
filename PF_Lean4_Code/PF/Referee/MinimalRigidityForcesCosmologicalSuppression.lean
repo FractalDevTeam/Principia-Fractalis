@@ -51,7 +51,7 @@ cosmology.
 
 ZERO project axioms. ZERO sorries.
 
-Author: Pablo Cohen + Claude Opus 4.7. 2026-06-11.
+Author: Pablo Cohen. 2026-06-11.
 -/
 
 import PF.Referee.MinimalRigidityForcesIBMGaloisPair

@@ -46,7 +46,7 @@ log κ`.  That is a direct consequence of the two bounds here with
 Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
 no project axioms, no `native_decide`.
 
-Author: Pablo Cohen + Claude. 2026-08-01.
+Author: Pablo Cohen. 2026-08-01.
 -/
 import PF.DuplicationSizeUniversal_r175
 import PF.TorsionTrivial5077a1_r166b

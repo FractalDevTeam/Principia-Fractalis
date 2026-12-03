@@ -89,7 +89,7 @@ why — an unconditional `↔ RH` transfers no difficulty. Nothing here constrai
 the location of any ζ-zero beyond the single on-line zero r324/r120 already
 exhibit, and the off-line exclusion remains open.
 
-Author: Pablo Cohen + Claude Opus 5. 2026-10-06.
+Author: Pablo Cohen. 2026-10-06.
 -/
 import PF.Analytic.HPPositiveViaHardyAndCountability_r281
 import PF.Analytic.UnifiedClayClosureViaHardyAndRH_r284

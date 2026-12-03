@@ -44,7 +44,7 @@ That is, multiply mode `k` by `‖k‖²_ℤ = Σ_j (k j)²`.
 
 ZERO project axioms; kernel-only `[propext, Classical.choice, Quot.sound]`.
 
-Author: Pablo Cohen + Claude Opus 4.7. 2026-06-12.
+Author: Pablo Cohen. 2026-06-12.
 -/
 
 import PF.NS3D_DivFreeLinearEquiv

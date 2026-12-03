@@ -25,7 +25,7 @@ margin of 18× at the centres in question. Tightness is not what was missing; a
 rational bound of any kind was.
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 5 (1M context). 2026-10-20.
+Author: Pablo Cohen. 2026-10-20.
 -/
 
 import PF.Analytic.R1BoxLocalL_2026_10_20

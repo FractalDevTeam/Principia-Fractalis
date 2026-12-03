@@ -102,7 +102,7 @@ Depends on:
   * `PF.Analytic.OnLineSurjectivityCascadeK3ToK9` —
     `t4_Odlyzko..t10_Odlyzko`, `t4_Odlyzko_pos..t10_Odlyzko_pos`.
 
-Author: Claude Opus 4.7. 2026-06-02. Wave 58 follow-up #5.
+Author: Pablo Cohen. 2026-06-02. Wave 58 follow-up #5.
 -/
 
 import PF.RHSurjectivityConjecture

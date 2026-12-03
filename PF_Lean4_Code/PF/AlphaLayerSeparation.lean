@@ -80,7 +80,7 @@ Ingredients, all pre-existing and kernel-verified:
   `PF/AlphaStructuralLawAudit_r334.lean`     the five-law closure
   `PF/TuringEncoding/WeightedDigitalSumGeneratingFunction.lean`  bare route
 
-Author: Pablo Cohen + Claude Opus 5. 2026-10-05.
+Author: Pablo Cohen. 2026-10-05.
 -/
 import PF.AlphaFromSubstrateKTheory_r123
 import PF.RigidGaloisDiscriminantAxis

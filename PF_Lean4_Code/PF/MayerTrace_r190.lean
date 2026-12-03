@@ -45,7 +45,7 @@ Selberg/RH connections: none claimed.
 Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
 no project axioms, no `native_decide`.
 
-Author: Pablo Cohen + Claude. 2026-08-04.
+Author: Pablo Cohen. 2026-08-04.
 -/
 import PF.GaussTrace_r189
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv

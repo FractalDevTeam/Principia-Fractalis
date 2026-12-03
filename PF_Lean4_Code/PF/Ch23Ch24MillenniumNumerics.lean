@@ -120,7 +120,7 @@ congruent-number result, and `ζ(s) → 1` are standard inputs used as stated
 hypotheses and are not formalized here. Nothing in this file bears on Yang–Mills
 existence or on BSD.
 
-Author: Pablo Cohen + Claude Opus 5. 2026-10-05.
+Author: Pablo Cohen. 2026-10-05.
 -/
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.Complex.ExponentialBounds

@@ -52,7 +52,7 @@ internally but does not export.  See `codex/R166_RESOURCE_WALL_2026-07-31.md`.
 Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
 no project axioms, no `native_decide`.
 
-Author: Pablo Cohen + Claude. 2026-07-31.
+Author: Pablo Cohen. 2026-07-31.
 -/
 import PF.NaiveHeightQ_r130
 import Mathlib.Tactic.Ring

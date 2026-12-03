@@ -36,7 +36,7 @@ abstraction is faithful rather than merely type-correct.
 Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
 no project axioms, no `native_decide`.
 
-Author: Pablo Cohen + Claude. 2026-08-01.
+Author: Pablo Cohen. 2026-08-01.
 -/
 import PF.DuplicationLogWindowFixed_r179
 import PF.DuplicationFormula_r178

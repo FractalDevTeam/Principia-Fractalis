@@ -26,7 +26,7 @@ conceptual groups (G1-G10), extending the 8 groups of the
 
 ZERO project axioms; kernel-only `[propext, Classical.choice, Quot.sound]`.
 
-Author: Pablo Cohen + Claude Opus 4.7. 2026-06-12.
+Author: Pablo Cohen. 2026-06-12.
 -/
 
 import PF.NS3D_Wave51BResidualClosed

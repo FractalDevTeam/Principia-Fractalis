@@ -16,7 +16,7 @@ certificates) and the root bookkeeping complete r148.
 Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no `sorry`,
 no project axioms, no `native_decide`.
 
-Author: Pablo Cohen + Claude. 2026-07-28.
+Author: Pablo Cohen. 2026-07-28.
 -/
 import PF.QuasiParallelogramCerts389a1_r148a
 import Mathlib.Tactic.Linarith

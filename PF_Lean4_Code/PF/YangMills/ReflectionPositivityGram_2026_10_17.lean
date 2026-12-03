@@ -59,7 +59,7 @@ Every declaration kernel-clean `[propext, Classical.choice, Quot.sound]`.
 No sorry.
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 4.7 (1M context). 2026-10-17.
+Author: Pablo Cohen. 2026-10-17.
 -/
 import PF.YangMills.WilsonMeasure_2026_10_17
 import Mathlib.MeasureTheory.Integral.Bochner.Basic

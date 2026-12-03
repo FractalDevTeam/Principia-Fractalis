@@ -73,7 +73,7 @@ Currency note kept honest: the olean on the Acer tree dates from 2026-09-11 and 
 source mtime from 2026-09-27, so lake's content hash — not this header — is the
 authority on whether a rebuild is pending.
 
-Author: Pablo Cohen + Claude Opus 4.7. 2026-09-10.
+Author: Pablo Cohen. 2026-09-10.
 -/
 
 import Mathlib.Analysis.CStarAlgebra.Classes

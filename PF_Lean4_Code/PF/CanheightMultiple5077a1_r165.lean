@@ -34,7 +34,7 @@ is untouched by this stone.  What r165 does deliver is that every ingredient
 Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no `sorry`,
 no project axioms, no `native_decide`.
 
-Author: Pablo Cohen + Claude. 2026-07-31.
+Author: Pablo Cohen. 2026-07-31.
 -/
 import PF.CanheightParallelogram5077a1_r164
 

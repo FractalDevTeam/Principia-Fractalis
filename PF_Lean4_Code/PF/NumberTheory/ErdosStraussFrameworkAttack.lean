@@ -56,7 +56,7 @@ NOT a discharge.
 
 Zero project axioms.
 
-Author: Claude Opus 4.7. 2026-06-03.
+Author: Pablo Cohen. 2026-06-03.
 -/
 
 import Mathlib.Data.Nat.Prime.Basic

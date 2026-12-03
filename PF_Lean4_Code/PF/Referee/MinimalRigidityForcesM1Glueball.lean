@@ -56,7 +56,7 @@ hypotheses load-bearing — for an assignment with any other YM axis the
 statements are false, not merely unproved. Same device as
 `MinimalRigidityForcesCrossDomainExperimentalWins.lean` §2.
 
-Author: Pablo Cohen + Claude Opus 4.7. 2026-06-16.
+Author: Pablo Cohen. 2026-06-16.
 Restated: Pablo Cohen + Claude Opus 5. 2026-11-04.
 -/
 

@@ -17,7 +17,7 @@ only.  No height inequality, no parallelogram law, no rank statement.
 Kernel axioms `[propext, Classical.choice, Quot.sound]` (identities are
 axiom-lighter); no `sorry`, no project axioms, no `native_decide`.
 
-Author: Pablo Cohen + Claude. 2026-07-28.
+Author: Pablo Cohen. 2026-07-28.
 -/
 import Mathlib.RingTheory.Coprime.Lemmas
 import Mathlib.Data.Int.GCD

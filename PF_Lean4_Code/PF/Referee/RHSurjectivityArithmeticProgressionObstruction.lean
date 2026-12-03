@@ -60,7 +60,7 @@ problem in its own right.
 
 ZERO project axioms. Kernel-only `[propext, Classical.choice, Quot.sound]`.
 
-Author: Pablo Cohen + Claude Opus 4.7. 2026-06-17.
+Author: Pablo Cohen. 2026-06-17.
 -/
 
 import Mathlib.Data.Real.Basic

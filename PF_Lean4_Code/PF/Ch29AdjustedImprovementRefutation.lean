@@ -111,7 +111,7 @@ What this file adds is that the headline figure is not merely unverified but
 
 Two numbers and one restatement. No Lean module outside this one changes.
 
-Author: Pablo Cohen + Claude Opus 5. 2026-10-05.
+Author: Pablo Cohen. 2026-10-05.
 -/
 import Mathlib.Tactic
 

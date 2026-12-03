@@ -38,7 +38,7 @@ law rather than by hand.  Nothing in the chain is curve-specific any more.
 Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
 no project axioms, no `native_decide`.
 
-Author: Pablo Cohen + Claude. 2026-08-01.
+Author: Pablo Cohen. 2026-08-01.
 -/
 import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Formula
 import Mathlib.Tactic.LinearCombination

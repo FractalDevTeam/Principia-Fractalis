@@ -32,7 +32,7 @@ Kernel axioms `[propext, Classical.choice, Quot.sound]` (the `ring`
 identities are axiom-light); no `sorry`, no project axioms, no
 `native_decide`.
 
-Author: Pablo Cohen + Claude. 2026-07-27.
+Author: Pablo Cohen. 2026-07-27.
 -/
 import Mathlib.Data.Int.GCD
 import Mathlib.RingTheory.Coprime.Lemmas

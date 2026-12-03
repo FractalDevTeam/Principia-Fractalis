@@ -36,7 +36,7 @@ proved here, not new certificates.
 Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
 no project axioms, no `native_decide`.
 
-Author: Pablo Cohen + Claude. 2026-08-04.
+Author: Pablo Cohen. 2026-08-04.
 -/
 import PF.SecantSizeUniversal_r193
 import PF.DuplicationBezoutUniversal_r174

@@ -91,7 +91,7 @@ Every top-level declaration prints `[propext, Classical.choice, Quot.sound]`.
 No sorry, no native_decide, no project axioms.
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 5 (1M context). 2026-10-29.
+Author: Pablo Cohen. 2026-10-29.
 -/
 import PF.YangMills.WilsonFubiniWSide_r382
 import PF.YangMills.WilsonBoltzmannPlusRGlue_2026_10_23

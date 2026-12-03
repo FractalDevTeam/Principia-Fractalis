@@ -46,7 +46,7 @@ genuine open content per the existing Wave 57 sharpness certificate.
 The canonical encoding is the literal mathlib-canonical form, not the
 ad-hoc carrier of the prior bridges.
 
-Author: Pablo Cohen + Claude Opus 4.7. 2026-06-06.
+Author: Pablo Cohen. 2026-06-06.
 -/
 
 import PF.TuringEncoding.Complexity

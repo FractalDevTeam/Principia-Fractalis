@@ -67,7 +67,7 @@ correction to be available, and records the triage above.
 Three-axiom bar: `[propext, Classical.choice, Quot.sound]`. No `sorry`,
 no `axiom`, no `native_decide`.
 
-Author: Pablo Cohen + Claude Opus 5. 2026-10-17.
+Author: Pablo Cohen. 2026-10-17.
 -/
 import PF.TuringEncoding.InClassPRepair_2026_10_08
 import PF.EmpiricalPostulateDischarge

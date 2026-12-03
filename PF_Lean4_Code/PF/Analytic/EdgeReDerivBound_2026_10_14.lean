@@ -20,7 +20,7 @@ bounds (see codex strategy note for the full chain to `L = 1/10`).
 No sorry, native_decide, axiom, Prop := True. autoImplicit off. Additive.
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 4.7 (1M context). 2026-10-14.
+Author: Pablo Cohen. 2026-10-14.
 -/
 
 import PF.Analytic.Lambda0UniformBound_2026_10_14

@@ -76,7 +76,7 @@ minimiser is unique.
    from the digit recursion plus `ν₃(n) = 0`, without that characterisation.
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 5 (1M context). 2026-10-24.
+Author: Pablo Cohen. 2026-10-24.
 -/
 
 import Mathlib.NumberTheory.Padics.PadicVal.Basic

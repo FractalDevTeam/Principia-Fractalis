@@ -132,7 +132,7 @@ content is carried instead by `slow_roll_relative_error`, which bounds the error
 rather than asserting the limit. This is the seventh and eighth such removal in
 three days; the pattern is recorded in `Ch08Ch14ModifiedRelativity`.
 
-Author: Pablo Cohen + Claude Opus 5. 2026-10-06.
+Author: Pablo Cohen. 2026-10-06.
 -/
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Tactic

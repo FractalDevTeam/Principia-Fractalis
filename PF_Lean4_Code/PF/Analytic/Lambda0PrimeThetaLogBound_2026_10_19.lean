@@ -58,7 +58,7 @@ see the note for the `Λ₀`-side follow-on that covers it.)
 No sorry, native_decide, axiom, Prop := True. autoImplicit off. Additive.
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 5 (1M context). 2026-10-19.
+Author: Pablo Cohen. 2026-10-19.
 -/
 
 import PF.Analytic.Lambda0UltraTightBoundsMellin_2026_10_14

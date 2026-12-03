@@ -79,7 +79,7 @@ positive variants; and the unconditional truth of the partial Berry–Keating fo
 nor disproves the Riemann Hypothesis, and this module makes no progress on it.
 The ordinate is not computed, only bracketed by the imported r324.
 
-Author: Pablo Cohen + Claude Opus 5. 2026-10-06.
+Author: Pablo Cohen. 2026-10-06.
 -/
 import PF.Analytic.RH_DirectDischargeAttempt
 import PF.Analytic.RiemannZetaZeroBelow15_r324

@@ -38,7 +38,7 @@ Foundations consumed, all landed: `OmegaDerivativeBounds_2026_10_15`
 No sorry, native_decide, axiom, Prop := True. autoImplicit off. Additive.
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 5 (1M context). 2026-10-15.
+Author: Pablo Cohen. 2026-10-15.
 -/
 
 import PF.Analytic.OmegaDerivativeBounds_2026_10_15

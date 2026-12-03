@@ -38,7 +38,7 @@ at 3×3 instead of 2×2.
 Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
 no project axioms, no `native_decide`.
 
-Author: Pablo Cohen + Claude. 2026-07-31.
+Author: Pablo Cohen. 2026-07-31.
 -/
 import PF.TorsionTrivial5077a1_r166b
 

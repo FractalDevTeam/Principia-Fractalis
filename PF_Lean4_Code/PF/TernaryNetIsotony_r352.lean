@@ -73,7 +73,7 @@ and region locality under pointwise disjointness.
    lookup.
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 5 (1M context). 2026-10-25.
+Author: Pablo Cohen. 2026-10-25.
 -/
 
 import Mathlib.RingTheory.PiTensorProduct

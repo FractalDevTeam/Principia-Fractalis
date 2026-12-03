@@ -90,7 +90,7 @@ This is a NEGATIVE result about one experimental-signature estimate. It touches
 no rigor-ledger label elsewhere, and in particular says nothing about the
 P-vs-NP material, which ch09 already files as CONDITIONAL REDUCTION.
 
-Author: Pablo Cohen + Claude Opus 5. 2026-10-05.
+Author: Pablo Cohen. 2026-10-05.
 -/
 import Mathlib.Data.Real.Basic
 import Mathlib.Analysis.Real.Pi.Bounds

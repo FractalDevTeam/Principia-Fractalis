@@ -127,7 +127,7 @@ not proved; they are not formalized in this file. No rigor-ledger label outside
 the cited sites moves, and nothing here bears on the Riemann Hypothesis or the
 Hodge Conjecture.
 
-Author: Pablo Cohen + Claude Opus 5. 2026-10-05.
+Author: Pablo Cohen. 2026-10-05.
 -/
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Tactic

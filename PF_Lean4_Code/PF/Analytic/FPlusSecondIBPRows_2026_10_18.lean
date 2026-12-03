@@ -45,7 +45,7 @@ Three-axiom bar: every top-level declaration prints
 no `interval` tactic, no project axioms.
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 5 (1M context). 2026-10-18.
+Author: Pablo Cohen. 2026-10-18.
 -/
 import PF.Analytic.FPlusSecondDerivative_2026_10_18
 import PF.Analytic.OmegaDerivativeBounds_2026_10_15

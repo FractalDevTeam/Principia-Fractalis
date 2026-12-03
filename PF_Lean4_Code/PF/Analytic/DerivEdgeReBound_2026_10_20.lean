@@ -53,7 +53,7 @@ worst point `n = 1`, `x = 1` it is `π ≥ k`, and `π > 2`. One lemma covers bo
 No sorry, native_decide, axiom, Prop := True. autoImplicit off. Additive.
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 5 (1M context). 2026-10-20.
+Author: Pablo Cohen. 2026-10-20.
 -/
 
 import PF.Analytic.ThetaBoundaryConstant_2026_10_19

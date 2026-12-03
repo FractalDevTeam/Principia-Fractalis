@@ -50,7 +50,7 @@ This is the author's own repair pattern, adjudicated 2026-10-01 at
 
 ZERO project axioms. Kernel-only `[propext, Classical.choice, Quot.sound]`.
 
-Author: Pablo Cohen + Claude Opus 5. 2026-11-04.
+Author: Pablo Cohen. 2026-11-04.
 -/
 
 import PF.Referee.MinimalSubstrateRigidityUnified

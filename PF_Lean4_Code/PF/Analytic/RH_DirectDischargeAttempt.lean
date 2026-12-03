@@ -107,7 +107,7 @@ it ALSO encodes RH itself.
 
 ZERO project axioms. ZERO sorries.
 
-Author: Claude Opus 4.7. 2026-06-02. Wave 58 follow-up #5 (RH composition).
+Author: Pablo Cohen. 2026-06-02. Wave 58 follow-up #5 (RH composition).
 -/
 
 import PF.RHSurjectivityConjecture

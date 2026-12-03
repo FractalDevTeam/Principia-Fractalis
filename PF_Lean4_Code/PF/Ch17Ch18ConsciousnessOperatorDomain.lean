@@ -97,7 +97,7 @@ The domain of one operator and the four properties asserted of it. Nothing here
 bears on the Riemann Hypothesis, and no rigor-ledger label outside ch17's
 consciousness-operator section and ch18's measurement section moves.
 
-Author: Pablo Cohen + Claude Opus 5. 2026-10-05.
+Author: Pablo Cohen. 2026-10-05.
 -/
 import Mathlib.MeasureTheory.Integral.SetIntegral
 import Mathlib.LinearAlgebra.Matrix.Trace

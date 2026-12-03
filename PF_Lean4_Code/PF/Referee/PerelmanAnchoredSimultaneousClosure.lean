@@ -59,7 +59,7 @@ HONEST SCOPE (foregrounded):
 Composes existing axiom-free content by exact name. ZERO project
 axioms. ZERO sorries. No `:= True` placeholders.
 
-Author: Pablo Cohen + Claude Opus 4.7. 2026-06-04.
+Author: Pablo Cohen. 2026-06-04.
 -/
 
 import PF.Referee.ClayMasterTheorem

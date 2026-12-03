@@ -28,7 +28,7 @@ This is the SINGLE theorem to cite when describing Principia
 Fractalis as a unified mathematical work, not as a per-axis
 collection.
 
-Author: Pablo Cohen + Claude Opus 4.7. 2026-06-08.
+Author: Pablo Cohen. 2026-06-08.
 -/
 
 import PF.Referee.ClayMasterTheorem

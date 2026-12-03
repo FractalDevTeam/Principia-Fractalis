@@ -40,7 +40,7 @@ Every declaration kernel-clean `[propext, Classical.choice, Quot.sound]`.
 No sorry, no native_decide, no project axioms.
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 4.7 (1M context). 2026-10-18.
+Author: Pablo Cohen. 2026-10-18.
 -/
 import PF.YangMills.ReflectionPositivityGram_2026_10_17
 

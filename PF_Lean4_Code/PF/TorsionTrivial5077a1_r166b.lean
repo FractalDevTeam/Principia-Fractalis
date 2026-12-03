@@ -25,7 +25,7 @@ second duplication step expressible on `(F/d, D/d)` directly.
 Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
 no project axioms, no `native_decide`.
 
-Author: Pablo Cohen + Claude. 2026-07-31.
+Author: Pablo Cohen. 2026-07-31.
 -/
 import PF.TorsionCheck5077a1_r166a
 import PF.CanheightMultiple5077a1_r165

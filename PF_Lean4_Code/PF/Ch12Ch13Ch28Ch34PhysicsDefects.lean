@@ -113,7 +113,7 @@ bears on whether a consciousness field exists, on inflation, or on P versus NP.
 `b₀ > 0` and the reduced-Planck convention are taken from the chapters' own
 text.
 
-Author: Pablo Cohen + Claude Opus 5. 2026-10-05.
+Author: Pablo Cohen. 2026-10-05.
 -/
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.Real.Pi.Bounds

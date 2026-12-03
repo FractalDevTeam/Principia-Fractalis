@@ -41,7 +41,7 @@ EXACT saturation point of the IIT bridge function.
 
 ZERO project axioms. ZERO sorries.
 
-Author: Pablo Cohen + Claude Opus 4.7. 2026-06-16.
+Author: Pablo Cohen. 2026-06-16.
 -/
 
 import PF.FrameworkCrossDomainAnchors

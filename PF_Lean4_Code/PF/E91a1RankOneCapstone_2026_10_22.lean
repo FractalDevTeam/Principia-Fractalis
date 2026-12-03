@@ -48,7 +48,7 @@ HONEST SCOPE. A LOWER bound on the rank of one curve. It does not compute the
 exact rank, says nothing about `L(E, s)`, and proves no part of BSD.
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 5 (1M context). 2026-10-22.
+Author: Pablo Cohen. 2026-10-22.
 -/
 
 import PF.E91a1RankOne_2026_10_21

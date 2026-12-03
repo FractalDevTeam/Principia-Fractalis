@@ -23,7 +23,7 @@ box) closes the rest of R1 ∪ R2 via a batched campaign.
 No sorry, native_decide, axiom, Prop := True. autoImplicit off. Additive.
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 4.7 (1M context). 2026-10-14.
+Author: Pablo Cohen. 2026-10-14.
 -/
 
 import PF.Analytic.CenteredFormBridge_2026_10_13

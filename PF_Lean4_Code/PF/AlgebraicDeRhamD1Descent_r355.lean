@@ -75,7 +75,7 @@ in the *descent*, not in `d ∘ d = 0`.
    every reason the blocking note gave.
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 5 (1M context). 2026-10-25.
+Author: Pablo Cohen. 2026-10-25.
 -/
 
 import Mathlib.RingTheory.Kaehler.Basic

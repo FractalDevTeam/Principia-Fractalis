@@ -53,7 +53,7 @@ Three-axiom bar: every bridge theorem kernel-clean
 `[propext, Classical.choice, Quot.sound]`. No sorry.
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 4.7 (1M context). 2026-10-17.
+Author: Pablo Cohen. 2026-10-17.
 -/
 import PF.E43a1RankOne_r135
 import PF.E53a1RankOne_r136

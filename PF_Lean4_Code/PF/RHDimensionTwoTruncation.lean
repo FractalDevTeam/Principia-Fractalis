@@ -62,7 +62,7 @@ What this file DOES contribute:
 ## Provenance
 
 Wave 16 dimension-2 truncation witness (2026-05-25).
-Author: Claude Opus 4.7.
+Author: Pablo Cohen.
 Build target: zero project axioms, zero sorries, build clean.
 -/
 

@@ -48,7 +48,7 @@ Every coefficient produced and re-verified by `codex/gen_r175.py`.
 Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
 no project axioms, no `native_decide`.
 
-Author: Pablo Cohen + Claude. 2026-07-31.
+Author: Pablo Cohen. 2026-07-31.
 -/
 import PF.DuplicationBezoutUniversal_r174
 import Mathlib.Algebra.Order.Ring.Abs

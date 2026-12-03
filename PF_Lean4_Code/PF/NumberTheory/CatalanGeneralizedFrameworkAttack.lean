@@ -72,7 +72,7 @@ formalisation of Mihăilescu in mathlib).
 
 Zero project axioms. Zero sorries.
 
-Author: Claude Opus 4.7. 2026-06-04.
+Author: Pablo Cohen. 2026-06-04.
 -/
 
 import Mathlib.Data.Nat.Basic

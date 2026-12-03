@@ -54,7 +54,7 @@ that is more useful than quietly having four of five.
    ch04:461, not expressible at this mathlib pin (`UHF` = 0 files).
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 5 (1M context). 2026-10-25.
+Author: Pablo Cohen. 2026-10-25.
 -/
 
 import Mathlib.RingTheory.PiTensorProduct

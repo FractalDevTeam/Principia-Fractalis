@@ -69,7 +69,7 @@ Jordan–von Neumann step and the 3×3 determinant argument are still to be buil
 Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
 no project axioms, no `native_decide`.
 
-Author: Pablo Cohen + Claude. 2026-07-31.
+Author: Pablo Cohen. 2026-07-31.
 -/
 import PF.CanheightMultiple5077a1_r165
 

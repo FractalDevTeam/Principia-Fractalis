@@ -31,7 +31,7 @@ enclosures support. So a per-box emission is: two bounds, one `norm_num`.
 No sorry, native_decide, axiom, Prop := True. autoImplicit off. Additive.
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 5 (1M context). 2026-10-20.
+Author: Pablo Cohen. 2026-10-20.
 -/
 
 import PF.Analytic.DerivEdgeReLocalL_2026_10_20

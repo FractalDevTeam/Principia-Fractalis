@@ -62,7 +62,7 @@ BSD as it already covered NS.
    records for Perelman.
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 5 (1M context). 2026-10-24.
+Author: Pablo Cohen. 2026-10-24.
 -/
 
 import Mathlib.Tactic

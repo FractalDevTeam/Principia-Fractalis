@@ -27,7 +27,7 @@ files actually use (`E43a1` fires at `fun n => (2 : ℤ) ^ (n + 4)`, because its
 height threshold only bites from `16 • P` on).
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 5 (1M context). 2026-10-21.
+Author: Pablo Cohen. 2026-10-21.
 -/
 
 import PF.MordellWeilRankLowerBound_r129

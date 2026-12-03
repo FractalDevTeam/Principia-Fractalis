@@ -29,7 +29,7 @@ concrete branch bounds is the H²-dictionary arc; nothing here depends on it.
 Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
 no project axioms, no `native_decide`.
 
-Author: Pablo Cohen + Claude. 2026-08-03.
+Author: Pablo Cohen. 2026-08-03.
 -/
 import PF.HilbertSchmidtGeometric_r185
 import Mathlib.MeasureTheory.Integral.CircleIntegral

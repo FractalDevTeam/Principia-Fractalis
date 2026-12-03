@@ -93,7 +93,7 @@ carrying what it removes.)
 
 Additive: `PF/GeneralRelativity.lean` is not modified.
 
-Author: Pablo Cohen + Claude Opus 5. 2026-10-08.
+Author: Pablo Cohen. 2026-10-08.
 -/
 import Mathlib.Data.Matrix.Basic
 import PF.ModifiedFriedmann_r187

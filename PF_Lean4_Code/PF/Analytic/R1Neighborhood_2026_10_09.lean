@@ -47,7 +47,7 @@ same proposition as that file's `R1_at_zero`.
   `Continuous.isOpen_preimage`, `Metric.isOpen_iff`.
 
 SPDX-License-Identifier: Apache-2.0
-Author: Pablo Cohen + Claude Opus 4.8.  2026-10-09.
+Author: Pablo Cohen. 2026-10-09.
 -/
 
 import PF.Analytic.RiemannXiEntire_r325

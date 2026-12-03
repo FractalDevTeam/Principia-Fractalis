@@ -64,7 +64,7 @@ Equivalently: the candidate `d₁` is well defined on `Ω¹`.
    needs Chow groups and the cycle class map, both absent.
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 5 (1M context). 2026-10-24.
+Author: Pablo Cohen. 2026-10-24.
 -/
 
 import Mathlib.RingTheory.Kaehler.Basic

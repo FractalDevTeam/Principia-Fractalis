@@ -43,7 +43,7 @@ window, uniqueness — is now curve-independent.
 Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
 no project axioms, no `native_decide`.
 
-Author: Pablo Cohen + Claude. 2026-08-01.
+Author: Pablo Cohen. 2026-08-01.
 -/
 import PF.DuplicationHeightUniversal_r176
 import PF.CanonicalHeightGeneric_r171

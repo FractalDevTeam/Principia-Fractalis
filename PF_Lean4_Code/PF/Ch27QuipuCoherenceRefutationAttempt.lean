@@ -69,7 +69,7 @@ qualitative programme — a Φ-coupled coherence scale of order the observed Qui
 extent — is untouched; what fails is one equation's agreement with one number,
 and the repair is to decide which of the two the chapter means.
 
-Author: Pablo Cohen + Claude Opus 5. 2026-10-05.
+Author: Pablo Cohen. 2026-10-05.
 -/
 import Mathlib.Data.Real.Basic
 import Mathlib.Analysis.Real.Pi.Bounds

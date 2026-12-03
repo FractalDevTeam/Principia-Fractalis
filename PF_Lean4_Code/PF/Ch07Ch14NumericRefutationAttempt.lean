@@ -68,7 +68,7 @@ Both defects are arithmetic. No rigor-ledger label elsewhere moves. ch14's
 see-saw formula and ch07's radix-economy programme are untouched; what is
 corrected is one substituted scale and one inconsistent percentage.
 
-Author: Pablo Cohen + Claude Opus 5. 2026-10-05.
+Author: Pablo Cohen. 2026-10-05.
 -/
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic

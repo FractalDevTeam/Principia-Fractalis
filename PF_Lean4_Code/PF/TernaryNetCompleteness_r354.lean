@@ -124,7 +124,7 @@ and was not read. Measuring is necessary and not sufficient; the output has to
 be read. Cost: one 5-second build.
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 5 (1M context). 2026-10-25.
+Author: Pablo Cohen. 2026-10-25.
 -/
 
 import Mathlib.RingTheory.PiTensorProduct

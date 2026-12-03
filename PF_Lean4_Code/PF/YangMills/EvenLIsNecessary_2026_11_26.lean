@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Pablo Cohen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Pablo Cohen + Claude Opus 5 (1M context)
+Author: Pablo Cohen.
 -/
 import PF.YangMills.WilsonSectorDecomposition_2026_10_19
 

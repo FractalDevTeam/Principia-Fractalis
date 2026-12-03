@@ -28,7 +28,7 @@ discards via |cos| <= 1 / |sin| <= 1, so all three add-on constants are
 c-independent and the bounds proved here are identical to the c = 13/2 ones.
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 4.7 (1M context). 2026-10-16.
+Author: Pablo Cohen. 2026-10-16.
 -/
 import PF.Analytic.FourierPanels.CoreDefs_c27_4_2026_10_16
 import PF.Analytic.OmegaDerivativeBounds_2026_10_15

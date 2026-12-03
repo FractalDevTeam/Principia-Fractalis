@@ -75,7 +75,7 @@ Zero project axioms, zero sorries. Each clause re-exports an existing
 axiom-free theorem from `PF.CrossMillenniumSharedInvariants` or
 `PF.CrossMillenniumMoreInvariants`.
 
-Author: Pabs + Claude Opus 4.7 (1M context). 2026-06-19.
+Author: Pablo Cohen. 2026-06-19.
 -/
 
 import PF.CrossMillenniumSharedInvariants

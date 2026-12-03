@@ -119,7 +119,7 @@ claimed it did anywhere except by omission here.
 
 Companion: `PF/Referee/AbsoluteCapstoneInheritedScope_2026_12_02.lean`.
 
-Author: Pablo Cohen + Claude Opus 4.7. 2026-06-11.
+Author: Pablo Cohen. 2026-06-11.
 -/
 
 import PF.Referee.SubstrateRigidityMasterCapstone

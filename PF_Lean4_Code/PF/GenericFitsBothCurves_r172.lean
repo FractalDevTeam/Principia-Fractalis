@@ -26,7 +26,7 @@ r147/r156's.  What it establishes is that a third curve needs only its
 Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
 no project axioms, no `native_decide`.
 
-Author: Pablo Cohen + Claude. 2026-07-31.
+Author: Pablo Cohen. 2026-07-31.
 -/
 import PF.CanonicalHeightGeneric_r171
 import PF.CanonicalHeight389a1_r147

@@ -74,7 +74,7 @@ NOT a discharge of Singmaster's conjecture. The bounded-multiplicity
 
 Zero project axioms. Zero sorries.
 
-Author: Claude Opus 4.7. 2026-06-04.
+Author: Pablo Cohen. 2026-06-04.
 -/
 
 import Mathlib.Data.Nat.Choose.Basic

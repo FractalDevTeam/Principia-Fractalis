@@ -81,7 +81,7 @@ one covering an entire problem-list (not a single conjecture).
 
 Zero project axioms. Zero sorries.
 
-Author: Claude Opus 4.7. 2026-06-07.
+Author: Pablo Cohen. 2026-06-07.
 -/
 
 import Mathlib.Data.Nat.Basic

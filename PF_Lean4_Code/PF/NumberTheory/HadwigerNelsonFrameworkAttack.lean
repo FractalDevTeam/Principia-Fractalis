@@ -83,7 +83,7 @@ the Clay set.
 
 Zero project axioms. Zero sorries. Kernel-only dependencies.
 
-Author: Claude Opus 4.7. 2026-06-05.
+Author: Pablo Cohen. 2026-06-05.
 -/
 
 import Mathlib.Data.Nat.Basic

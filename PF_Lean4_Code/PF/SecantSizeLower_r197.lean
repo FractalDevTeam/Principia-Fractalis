@@ -34,7 +34,7 @@ stones of the coefficient-only rank pipeline.
 Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no `sorry`,
 no project axioms, no `native_decide`.
 
-Author: Pablo Cohen + Claude. 2026-08-05.
+Author: Pablo Cohen. 2026-08-05.
 -/
 import PF.SecantContentUniversal_r196
 import PF.DuplicationSizeUniversal_r175

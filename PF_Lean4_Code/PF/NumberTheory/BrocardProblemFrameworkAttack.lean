@@ -89,7 +89,7 @@ Same veracity standard as the framework's other structural attacks.
 Zero project axioms, zero sorries. All theorems depend only on
 `[propext, Classical.choice, Quot.sound]`.
 
-Author: Claude Opus 4.7. 2026-06-05.
+Author: Pablo Cohen. 2026-06-05.
 -/
 
 import Mathlib.Data.Nat.Factorial.Basic

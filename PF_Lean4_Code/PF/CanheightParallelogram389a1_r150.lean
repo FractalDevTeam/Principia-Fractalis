@@ -31,7 +31,7 @@ is r151; the regulator computation is r152; the rank bound is r153.
 Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no `sorry`,
 no project axioms, no `native_decide`.
 
-Author: Pablo Cohen + Claude. 2026-07-28.
+Author: Pablo Cohen. 2026-07-28.
 -/
 import PF.PointQuasiParallelogram389a1_r149
 

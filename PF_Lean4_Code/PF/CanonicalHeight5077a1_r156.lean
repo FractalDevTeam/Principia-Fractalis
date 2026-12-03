@@ -49,7 +49,7 @@ statement.  Nothing here asserts a value for any canonical height.
 Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
 no project axioms, no `native_decide`.
 
-Author: Pablo Cohen + Claude. 2026-07-30.
+Author: Pablo Cohen. 2026-07-30.
 -/
 import PF.DuplicationHeightUpper5077a1_r146
 import Mathlib.Analysis.SpecificLimits.Basic

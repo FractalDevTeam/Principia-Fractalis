@@ -88,7 +88,7 @@ vanishes.
    sequences all count ZERO files in mathlib at this pin.
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 5 (1M context). 2026-10-24.
+Author: Pablo Cohen. 2026-10-24.
 -/
 
 import Mathlib.LinearAlgebra.ExteriorAlgebra.Grading

@@ -123,7 +123,7 @@ content explicitly factored as a named bridge residual.
 ZERO project axioms. ZERO `sorry`. ZERO `admit`.
 Kernel-only `[propext, Classical.choice, Quot.sound]`.
 
-Author: Pablo Cohen + Claude Opus 4.7. 2026-06-06.
+Author: Pablo Cohen. 2026-06-06.
 -/
 
 import PF.Analytic.HilbertPolyaIdentificationPrecise

@@ -75,7 +75,7 @@ and within one site they need not, so the statement has content.
    done here.
 
 SPDX-License-Identifier: Apache-2.0
-Authors: Pablo Cohen + Claude Opus 5 (1M context). 2026-10-25.
+Author: Pablo Cohen. 2026-10-25.
 -/
 
 import Mathlib.RingTheory.TensorProduct.Basic

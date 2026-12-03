@@ -55,7 +55,7 @@ distance to BSD is not hidden by calling it a "chain".
 Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
 no project axioms, no `native_decide`.
 
-Author: Pablo Cohen + Claude. 2026-08-01.
+Author: Pablo Cohen. 2026-08-01.
 -/
 import PF.E389a1RankTwo_r154
 import PF.E5077a1RankThree_r169

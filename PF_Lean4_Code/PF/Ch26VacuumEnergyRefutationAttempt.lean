@@ -78,7 +78,7 @@ and no rigor-ledger label elsewhere moves. Defect A leaves the boxed result
 standing and removes a broken proof of it; defect B replaces a wrong number
 with the one the chapter's own figures imply.
 
-Author: Pablo Cohen + Claude Opus 5. 2026-10-05.
+Author: Pablo Cohen. 2026-10-05.
 -/
 import Mathlib.Data.Real.Basic
 import Mathlib.Analysis.Real.Pi.Bounds
