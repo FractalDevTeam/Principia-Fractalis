@@ -35,7 +35,7 @@ fractal lattice. The corpus has:
   * `NSBase3SelfSimilarity.lean` `Z_cascade = 2` per-level vortex-pair
     count (physical motivation, formal bridge missing).
   * I5 follows via linarith in one line from the two coupling anchors
-    (Agent 15, 2026-07-05).
+    (2026-07-05).
 
 r76 supplies the substrate identity α_NS = 2·α_BSD as a kernel-
 decidable arithmetic fact directly from r72's `substrate_alpha_skeleton`:

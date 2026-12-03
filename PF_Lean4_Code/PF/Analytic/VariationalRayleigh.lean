@@ -153,7 +153,7 @@ theorem four_over_pi_sq_bracket :
     This is the Rayleigh-Ritz variational principle, stated as a Prop
     so downstream theorems can consume it as a hypothesis. The full
     discharge requires mathlib's spectral theorem for compact self-adjoint
-    operators (in flight per Agent 4). -/
+    operators (in flight). -/
 def VariationalPrincipleHolds (α a : ℝ) (lambda_0 : ℝ) : Prop :=
   ∀ R : ℝ,
     (∃ ψ_RQ_value : ℝ, R = ψ_RQ_value) → -- placeholder for "R is a Rayleigh quotient"

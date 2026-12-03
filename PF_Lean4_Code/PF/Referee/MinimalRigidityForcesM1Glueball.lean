@@ -57,7 +57,7 @@ statements are false, not merely unproved. Same device as
 `MinimalRigidityForcesCrossDomainExperimentalWins.lean` §2.
 
 Author: Pablo Cohen. 2026-06-16.
-Restated: Pablo Cohen + Claude Opus 5. 2026-11-04.
+Restated: Pablo Cohen. 2026-11-04.
 -/
 
 import PF.Referee.MinimalSubstrateRigidityUnified

@@ -3,11 +3,11 @@
 
 ★★★★★★★★ 2026-06-17 — THE FUN PATTERNS META-CAPSTONE ★★★★★★★★
 
-Single citable bundle of the beautiful substrate-rigidity patterns
+Single citable bundle of the substrate-rigidity patterns
 discovered today, exhibiting how the framework's α-axes anchor
 classical mathematical constants and structures.
 
-## Beautiful patterns the α-axes anchor
+## Patterns the α-axes anchor
 
   (1) LUCAS/FIBONACCI HYPERBOLIC LADDER (ranks 1-9 over log α_Hodge):
         cosh(2·log α_Hodge) = α_RH    = L_2/2
@@ -72,7 +72,7 @@ open PrincipiaTractalis.CrossMillenniumSharedInvariants
 /-! ## §1 — The fun-patterns meta-capstone -/
 
 /-- **★★★★★★★★ THE FUN-PATTERNS META-CAPSTONE ★★★★★★★★** —
-    single citable bundle of beautiful substrate-rigidity patterns
+    single citable bundle of substrate-rigidity patterns
     the framework's α-axes anchor:
 
     (1) Lucas/Fibonacci hyperbolic ladder at α_RH and α_YM
@@ -135,7 +135,7 @@ theorem α_fun_patterns_meta_capstone :
 /-! ## §2 — Honest-scope marker -/
 
 /-- **Honest-scope marker** — this file is a pure consolidation point
-    for the beautiful pattern discoveries of 2026-06-17. The framework's
+    for the pattern discoveries of 2026-06-17. The framework's
     substrate-rigidity is exhibited through nine independent classical
     structures: Lucas/Fibonacci ladder, Pythagorean triples, half-integer
     Γ, Euler's identity, Beraha numbers, silver ratio, Vieta/Galois

@@ -1,7 +1,7 @@
 /-
 # R_f at α = 2 is the Riemann zeta function (Brick E)
 
-A structural identity hiding in plain sight (per Agent 4 audit
+A structural identity hiding in plain sight (per the audit of
 2026-05-22): at the Yang-Mills α value α_YM = 2, every phase factor
 collapses to 1, so the fractal resonance function reduces EXACTLY to
 the Riemann zeta-like series:

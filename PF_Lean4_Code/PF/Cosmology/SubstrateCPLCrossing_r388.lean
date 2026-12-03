@@ -44,7 +44,7 @@ two fits to substantially the same data.
 
 **Scope, stated plainly.** 1.57σ is agreement at the level of "not excluded, not
 confirmed". It is not a detection and this file claims none. And the ratios
-themselves are an **ansatz** (`Priority4SubstrateDischarge`, Agent 10
+themselves are an **ansatz** (`Priority4SubstrateDischarge`,
 2026-07-04), not a derivation from the substrate — so what is established is
 *conditional*: **given** the golden-ratio pair, the crossing redshift is forced
 to `1/√5`. Deriving the pair itself from the substrate remains open and is the

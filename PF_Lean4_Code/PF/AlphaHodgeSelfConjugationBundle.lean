@@ -2,7 +2,7 @@
 # PF.AlphaHodgeSelfConjugationBundle
 
 ★★★ 2026-06-17 — FUN: golden self-conjugation identities under
-x ↔ 1/x. Beautiful clean closed forms.
+x ↔ 1/x. Clean closed forms.
 
 ## Identities
 
@@ -79,7 +79,7 @@ theorem α_Hodge_sq_add_inv_α_Hodge_sq_eq_three :
   nlinarith [h_sq, h_pos]
 
 /-- **`α_Hodge² − 1/α_Hodge² = √5`** — the SAME √5 as
-    α_Hodge + 1/α_Hodge. Beautiful self-conjugation symmetry. -/
+    α_Hodge + 1/α_Hodge. Self-conjugation symmetry. -/
 theorem α_Hodge_sq_sub_inv_α_Hodge_sq_eq_sqrt_five :
     α_Hodge ^ 2 - 1 / α_Hodge ^ 2 = Real.sqrt 5 := by
   have h_pos : 0 < α_Hodge := α_Hodge_pos

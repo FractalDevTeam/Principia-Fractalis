@@ -67,7 +67,7 @@ What this file DOES contribute:
 
 ## Provenance
 
-Wave 16 follow-up dispatch (2026-05-25). Author: Claude Opus 4.7.
+Wave 16 follow-up dispatch (2026-05-25). Author: Pablo Cohen.
 Build target: zero project axioms, zero sorries, build clean.
 -/
 

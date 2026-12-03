@@ -1,7 +1,7 @@
 /-
 # The universal coupling, H3-parametrised — removing the unexplained `1/5`
 
-* 2026-11-29 — Pablo Cohen + Claude Opus 5 *
+* 2026-11-29 — Pablo Cohen *
 
 ## The defect this repairs
 

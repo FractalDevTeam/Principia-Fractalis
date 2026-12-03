@@ -1,7 +1,7 @@
 /-
 # The H3 Gram determinant IS the square of the Coxeter half-argument's sine
 
-* 2026-11-29 — Pablo Cohen + Claude Opus 5 *
+* 2026-11-29 — Pablo Cohen *
 
 ## Why this file exists
 

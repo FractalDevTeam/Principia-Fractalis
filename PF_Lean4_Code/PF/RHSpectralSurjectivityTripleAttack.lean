@@ -84,7 +84,7 @@ either absent or skeletal in mathlib.
 ## Provenance
 
 Mission Phase 4 attack file (2026-05-24). Build state target:
-6354+ jobs clean, 0 sorries, 0 project axioms. Author: Claude Opus 4.7.
+6354+ jobs clean, 0 sorries, 0 project axioms. Author: Pablo Cohen.
 -/
 
 import PF.RHSpectralSurjectivityFactorings

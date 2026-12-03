@@ -8,7 +8,7 @@
   ∑_{n=0}^∞ (1/α_YM)^n = α_YM
 
 The sum of reciprocal powers of the Yang-Mills axis equals α_YM itself.
-A beautiful self-referential identity: the YM axis IS the sum of its
+A self-referential identity: the YM axis IS the sum of its
 own negative powers.
 
 ## Equivalent forms

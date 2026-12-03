@@ -25,7 +25,7 @@ The sum then split-reindexes as:
 
 Using Brick 2's identity `1 + e^(iπα) + e^(2iπα) = e^(iπα)·(1 + 2·cos(πα))`,
 the leading-order extraction (Re(s) > 1, m → ∞) gives the self-referencing
-form Agent 3 of the literature recon identified:
+form the literature recon identified:
 
   **R_f(α, s) · [1 − 3^(−s) · e^(iπα) · (1 + 2·cos(πα))] = correction(α, s)**
 

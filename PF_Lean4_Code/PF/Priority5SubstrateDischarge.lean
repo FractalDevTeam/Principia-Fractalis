@@ -21,14 +21,14 @@ contains two honest-scope clarification items, distinct in character
 from Priorities 1--4:
 
   * Problem 5a — Anchor (v) charged-lepton formula honest-scope
-    (Agent 13 finding, 2026-07-05). The framework's substrate formula
+    (finding of 2026-07-05). The framework's substrate formula
     m_n² = M_Planck² · exp(−2π/|ζ′(ρ_n)|) matches PDG charged-lepton
     masses at: electron 2.2% off, muon 0.6% off, tau 1.3% off. The
     paper's abstract-level "≲1.3% per generation" claim under-scopes
     the electron miss.
 
   * Problem 5b — Lean4Lean mathlib-independence honest-scope
-    (Agent 12 finding, 2026-07-05). PF_Lean4Lean is a genuinely
+    (finding of 2026-07-05). PF_Lean4Lean is a genuinely
     separate lake package (distinct lakefile.toml, distinct package
     hash), but shares the mathlib rev of the canonical PF_Lean4_Code
     layer. Re-elaboration is through an independent lake package
@@ -87,7 +87,7 @@ open Priority4SubstrateDischarge
 /-- **Substrate electron per-generation offset**.
 
     The framework's formula m_e² = M_Planck² · exp(−2π/|ζ′(ρ_1)|)
-    matches PDG electron mass at 2.2% off (Agent 13, 2026-07-05).
+    matches PDG electron mass at 2.2% off (2026-07-05).
     Substrate-side honest-scope value. -/
 noncomputable def substrate_electron_offset : ℝ := 0.022
 

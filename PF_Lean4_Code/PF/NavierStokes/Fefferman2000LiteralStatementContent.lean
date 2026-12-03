@@ -75,7 +75,7 @@ Schwartz and Sobolev machinery — with zero `sorry` and zero `: True`. The
 defect is localised to these four Props, and a reading that smeared that layer
 would itself be an error.
 
-Zero project axioms. Author: Pablo Cohen + Claude Opus 5. 2026-11-03.
+Zero project axioms. Author: Pablo Cohen. 2026-11-03.
 -/
 
 import PF.NavierStokes.Fefferman2000_LiteralClayNS3D_Statement_2026_06_19

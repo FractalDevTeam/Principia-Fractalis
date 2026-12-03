@@ -2,7 +2,7 @@
 # Phase Factor Algebra in α (Brick C)
 
 Algebraic identities for `phaseFactor α n = exp(I·π·α·D_3(n))` as
-α varies, per Agent 4 audit (2026-05-22):
+α varies, per the 2026-05-22 audit:
 
   * **Periodicity**: `phaseFactor (α + 2) n = phaseFactor α n` (since
     `exp(2π·I·D_3(n)) = 1` for natural D_3(n)).

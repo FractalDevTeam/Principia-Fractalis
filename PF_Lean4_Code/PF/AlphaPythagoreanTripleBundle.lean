@@ -97,7 +97,7 @@ theorem pythagorean_log_α_RH :
       α_YM = 2/1  ↔ (3, 4, 5)   via cosh = 5/4, sinh = 3/4
       α_RH = 3/2  ↔ (5, 12, 13) via cosh = 13/12, sinh = 5/12
 
-    Beautiful substrate-rigidity witness: α_YM and α_RH are NOT
+    Substrate-rigidity witness: α_YM and α_RH are NOT
     arbitrary numerical values — they sit at the loci where cosh/sinh
     of their logs generate the canonical primitive Pythagorean
     triples (3,4,5) and (5,12,13). -/

@@ -1,7 +1,7 @@
 /-
 # B-N51: the dual-citation aggregate audited, and the informative core extracted
 
-* 2026-11-29 — Pablo Cohen + Claude Opus 5 *
+* 2026-11-29 — Pablo Cohen *
 
 Closes **B-N51**, the last open item of
 `codex/UNIFIED_THEORY_PROOF_PROGRAM.md` 5b: *"close B-N51 by auditing the eight

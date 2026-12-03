@@ -18,7 +18,7 @@ polynomials of planar graphs and Temperley–Lieb algebras.
       = α_Hodge + 1
       = α_Hodge²                  [via α_Hodge² = α_Hodge + 1]
 
-So the 5th Beraha number IS α_Hodge². Beautiful: the framework's
+So the 5th Beraha number IS α_Hodge². The framework's
 golden axis squared is the 5th Beraha number, anchoring chromatic-
 polynomial / Temperley–Lieb content.
 

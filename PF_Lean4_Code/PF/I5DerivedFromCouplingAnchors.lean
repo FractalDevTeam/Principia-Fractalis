@@ -2,7 +2,7 @@
 # I5 (vortex-doubling α_NS = 2·α_BSD) as a Derived Theorem, Not a Declaration
 
 ★ 2026-07-05 (r21 follow-up) — closing the invariant-vs-derivation gap
-external reviewer identified in Agent 15's report ★
+external reviewer identified in the 2026-07-05 report ★
 
 ## Why this file exists
 
@@ -12,7 +12,7 @@ any α-assignment satisfying the minimal-invariants structure).  For the
 substrate's canonical `framework_alpha`, this invariant is proved by ring
 on the definitional values α_NS = 3π/2 and α_BSD = 3π/4.
 
-BUT — those definitional values are themselves declared.  Agent 15's
+BUT — those definitional values are themselves declared.  The
 external-reviewer-refinement finding: the corpus already has two coupling
 anchors (kernel-only) in `AlphaBasisGenerators.lean` that make I5 fall out
 in one line WITHOUT needing MinimalSubstrateRigidity's declaration:
@@ -47,7 +47,7 @@ term `ω·∇u` on the base-3 fractal lattice remains open (see OPEN_PROBLEMS.md
 Priority 2).  This file addresses the algebraic-side layer only.
 
 Stage 2026-07-05 r21 follow-up — closes the invariant-vs-derivation gap
-Agent 15 identified.
+the external reviewer identified.
 -/
 
 import PF.AlphaBasisGenerators

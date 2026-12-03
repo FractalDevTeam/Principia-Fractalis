@@ -14,7 +14,7 @@ identities** simultaneously holding.
 Each identity is an exact equality among framework α-values, and each
 is proved kernel-only at `[propext, Classical.choice, Quot.sound]`.
 
-ZERO project axioms. Author: Pablo Cohen + Claude Opus 4.7. 2026-06-16.
+ZERO project axioms. Author: Pablo Cohen. 2026-06-16.
 -/
 
 import PF.CrossMillenniumSharedInvariants

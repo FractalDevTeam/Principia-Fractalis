@@ -106,7 +106,7 @@ theorem newton_iteration_α_axes_ordered :
       α_RH       → first iterate (x_1 = 3/2)
       α_P        → fixed point (x_∞ = √2)
 
-    Beautiful substrate-rigidity: the framework's THREE smallest rational/
+    Substrate-rigidity: the framework's THREE smallest rational/
     algebraic α-axes are exactly the three canonical "milestones" of
     Newton's iteration for √2. -/
 theorem α_P_newton_iteration_α_axes_capstone :

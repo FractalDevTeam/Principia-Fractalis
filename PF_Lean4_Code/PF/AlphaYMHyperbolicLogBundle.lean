@@ -14,7 +14,7 @@ have clean closed forms anchored to the framework's α-axes.
   csch(log α_YM) = 4/3
 
 The framework's α_BSD/π (= 3/4) appears as `sinh(log α_YM)`. And
-`cosh(log α_YM) = 5/4 = (α_Hodge − 1/2)²` — a beautiful golden-axis
+`cosh(log α_YM) = 5/4 = (α_Hodge − 1/2)²` — a golden-axis
 expression for the canonical 5/4.
 
 ZERO project axioms. Kernel-only `[propext, Classical.choice, Quot.sound]`.

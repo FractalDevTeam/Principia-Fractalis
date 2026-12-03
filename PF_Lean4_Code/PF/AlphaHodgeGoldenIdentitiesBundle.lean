@@ -1,7 +1,7 @@
 /-
 # PF.AlphaHodgeGoldenIdentitiesBundle
 
-★★★ 2026-06-17 — FUN: beautiful golden-ratio identities at α_Hodge,
+★★★ 2026-06-17 — Golden-ratio identities at α_Hodge,
 including the nested-radical and inverse-product witnesses.
 
 ## Identities
@@ -79,7 +79,7 @@ theorem α_Hodge_add_α_Hodge_sq_eq_α_Hodge_cubed :
 
 /-! ## §5 — Golden identities bundle capstone -/
 
-/-- **★★★★ THE GOLDEN IDENTITIES CAPSTONE ★★★★** — four beautiful
+/-- **★★★★ THE GOLDEN IDENTITIES CAPSTONE ★★★★** — four
     α_Hodge identities exhibiting the golden ratio's defining
     self-similarities:
 

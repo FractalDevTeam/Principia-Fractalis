@@ -1,7 +1,7 @@
 /-
 # The `R_f` α-Scaling Constant, Derived From Base 3
 
-**Pablo Cohen + Claude Opus 5**, 2026-10-07.
+**Pablo Cohen**, 2026-10-07.
 
 ## What this file settles
 

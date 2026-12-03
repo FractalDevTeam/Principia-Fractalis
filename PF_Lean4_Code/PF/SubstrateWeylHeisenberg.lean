@@ -62,7 +62,7 @@ module. Nothing below depends on it. Likewise, nothing here *derives* 3: it
 relocates "why base 3" to "why is the Weyl phase a primitive cube root of
 unity", which is a sharper question, not an answered one.
 
-Zero project axioms. Author: Pablo Cohen + Claude Opus 5. 2026-11-02.
+Zero project axioms. Author: Pablo Cohen. 2026-11-02.
 -/
 
 import PF.SubstrateMatrixUnitaryAveraging

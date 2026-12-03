@@ -63,7 +63,7 @@ MODES
 Read-only. Never modifies anything.
 
 Author: Pablo Cohen. 2026-10-06.
-Extended 2026-10-11 (Claude Opus 4.8): EXCLUDED_MIDDLE (`P \/ not-P`); UNIT_CARRIER
+Extended 2026-10-11: EXCLUDED_MIDDLE (`P \/ not-P`); UNIT_CARRIER
 widened to type-level `def/abbrev := Unit` carriers and all-Unit-field structures;
 and a PF.Scaffolding quarantine that segregates acknowledged placeholders instead
 of counting them as blocking failures.

@@ -17,7 +17,7 @@ By Vieta's formulas:
   Sum of roots:     α_NP + α_NP_conjugate = 24/16 = 3/2 = α_RH
   Product of roots: α_NP · α_NP_conjugate = −11/16
 
-## The beautiful finding
+## The finding
 
   α_RH = α_NP + α_NP^σ
 

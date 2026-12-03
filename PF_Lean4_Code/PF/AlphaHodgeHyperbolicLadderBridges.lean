@@ -1,7 +1,7 @@
 /-
 # PF.AlphaHodgeHyperbolicLadderBridges
 
-★★★ 2026-06-17 — Beautiful hyperbolic-ladder bridges connecting α_Hodge
+★★★ 2026-06-17 — Hyperbolic-ladder bridges connecting α_Hodge
 to the rational Clay axes α_RH and α_YM through cosh and sinh at
 integer multiples of `log α_Hodge`.
 
@@ -72,7 +72,7 @@ private lemma inv_α_Hodge_sq : 1 / α_Hodge ^ 2 = 2 - α_Hodge := by
 
 /-! ## §2 — Rank-2 hyperbolic bridges to α_RH -/
 
-/-- **★★★ `cosh(2·log α_Hodge) = α_RH = 3/2` ★★★** — beautiful
+/-- **★★★ `cosh(2·log α_Hodge) = α_RH = 3/2` ★★★** — the
     hyperbolic-ladder bridge between α_Hodge and α_RH. -/
 theorem cosh_two_log_α_Hodge_eq_α_RH :
     Real.cosh (2 * Real.log α_Hodge) = α_RH := by
@@ -116,7 +116,7 @@ private lemma inv_α_Hodge_cubed : 1 / α_Hodge ^ 3 = 2 * α_Hodge - 3 := by
   field_simp
   nlinarith [h_sq, h_pos]
 
-/-- **★★★ `sinh(3·log α_Hodge) = α_YM = 2` ★★★** — beautiful
+/-- **★★★ `sinh(3·log α_Hodge) = α_YM = 2` ★★★** — the
     hyperbolic-ladder bridge between α_Hodge and α_YM. -/
 theorem sinh_three_log_α_Hodge_eq_α_YM :
     Real.sinh (3 * Real.log α_Hodge) = α_YM := by
@@ -147,7 +147,7 @@ theorem cosh_three_log_α_Hodge_eq_sqrt_five :
 
 /-! ## §4 — Hyperbolic ladder bundle capstone -/
 
-/-- **★★★★ HYPERBOLIC LADDER BUNDLE CAPSTONE ★★★★** — beautiful
+/-- **★★★★ HYPERBOLIC LADDER BUNDLE CAPSTONE ★★★★** — the
     substrate-rigidity bridges connecting α_Hodge to the rational
     Clay axes α_RH and α_YM through the hyperbolic ladder:
 

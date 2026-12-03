@@ -4125,7 +4125,7 @@ Since `√5 = 2φ - 1`, the algebraic integer `τ = 2√2 + √5` rewrites as:
 
   `τ = 2√2 + (2φ - 1) = 2(√2 + φ) - 1 = 2(α_P + α_Hodge) - 1`
 
-This is structurally beautiful: τ is **exactly twice the sum of the
+Structurally, τ is **exactly twice the sum of the
 P-class and Hodge canonical α values, minus 1**. The "minus 1" is the
 standard "subtract identity" pattern common in spectral theory.
 
@@ -5135,7 +5135,7 @@ theorem lambda_0_BSD_gt_NS :
     Solved (top of hierarchy): Poincaré conjecture (Perelman 2003).
     Unsolved (the 6 remaining): P/NP, RH, NS, YM, BSD, Hodge.
 
-    The ordering reveals a beautiful structural fact: the SOLVED
+    The ordering reveals a structural fact: the SOLVED
     problem (Poincaré) has the HIGHEST ground state, and the
     UNSOLVED problems descend in energy according to the geometric
     complexity of their canonical α-values. -/

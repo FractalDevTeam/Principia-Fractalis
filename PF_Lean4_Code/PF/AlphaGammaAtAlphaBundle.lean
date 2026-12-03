@@ -86,7 +86,7 @@ theorem Γ_α_RH_add_α_Poincare_eq :
       Γ(α_RH)              = α_QG / (2·α_P)        (= √π/2)
       Γ(α_RH + α_Poincaré) = 3·α_QG / (4·α_P)      (= 3√π/4)
 
-    Beautiful substrate-rigidity: the framework's RH axis gives a
+    Substrate-rigidity: the framework's RH axis gives a
     half-integer Γ value expressible through the gravitational ratio
     α_QG/α_P; the rational integer-valued axes α_Poincaré and α_YM
     give Γ = 1 (factorial base case). -/

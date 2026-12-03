@@ -24,7 +24,7 @@ retraction) contains two problems:
     consciousness-modified Friedmann equations using only
     c_2-independent substrate content. Substrate ansatz:
     (w_0, w_a) = (−φ/2, −1/φ), sits inside DESI DR2 90% CI
-    (central deviations 0.53σ / 0.01σ, Agent 10 2026-07-04).
+    (central deviations 0.53σ / 0.01σ, 2026-07-04).
 
   * Problem 4b — Λ_eff/Λ_0 ≈ 10^(-120) substrate mechanism
     (post-c_2 retraction). The current derivation
@@ -81,14 +81,14 @@ open Priority3SubstrateDischarge
 
 /-- **Substrate w_0 value for the dark-energy CPL parameterization**.
 
-    Substrate ansatz `w_0 := -φ/2` (Agent 10 2026-07-04), matching
+    Substrate ansatz `w_0 := -φ/2` (2026-07-04), matching
     the substrate golden-ratio structure across the α-skeleton
     (α_Hodge = φ, α_NP = φ + 1/4). -/
 noncomputable def substrate_w_0 : ℝ := -(Real.goldenRatio / 2)
 
 /-- **Substrate w_a value for the dark-energy CPL parameterization**.
 
-    Substrate ansatz `w_a := -1/φ` (Agent 10 2026-07-04). Note
+    Substrate ansatz `w_a := -1/φ` (2026-07-04). Note
     1/φ = φ - 1 by the golden-ratio identity, connecting w_a to the
     substrate golden-ratio arithmetic. -/
 noncomputable def substrate_w_a : ℝ := -(1 / Real.goldenRatio)

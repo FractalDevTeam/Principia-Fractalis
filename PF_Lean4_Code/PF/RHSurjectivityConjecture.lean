@@ -33,7 +33,7 @@ The named Prop is structurally IDENTICAL to the existing inline
 hypothesis; this is a packaging change, not a mathematical change.
 Mathematical status unchanged: surjectivity remains OPEN.
 
-## Per Agent 2 audit (2026-05-23): the most valuable structural cleanup
+## Per the 2026-05-23 audit: the most valuable structural cleanup
 
 Per the RH-attack audit agent (2026-05-23 session, commit ff85aeb), this
 extraction is the SINGLE MOST VALUABLE STRUCTURAL CLEANUP for the RH

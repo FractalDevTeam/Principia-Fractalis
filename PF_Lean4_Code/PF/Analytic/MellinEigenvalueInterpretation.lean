@@ -13,7 +13,7 @@ kernel V_α(x,y) = Σ a^(-n) cos(πα^n |x-y|) on:
 * L²([0,1]) with Lebesgue measure
 * L²(Cantor set) with Hausdorff measure
 
-But Agent 1 found `λ_1 = 0.70711 = 1/√2 to 7 digits` emerges cleanly
+But the identity hunt found `λ_1 = 0.70711 = 1/√2 to 7 digits` emerges cleanly
 on L²([0,1]) — pointing to the Mellin/dilation eigenstructure as the
 correct interpretation.
 

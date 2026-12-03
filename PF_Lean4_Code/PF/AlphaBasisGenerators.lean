@@ -1,7 +1,7 @@
 /-
 # The Four-Element α-Basis — All 9 α-Instances from {1, π, φ, √2}
 
-★ BREAKTHROUGH FINDING (Agent 6, 2026-05-23, PSLQ at 80-digit precision) ★
+★ FINDING (2026-05-23, PSLQ at 80-digit precision) ★
 
 All 9 α-instances of the Principia Fractalis framework are EXACTLY
 generated from a 4-element basis:
@@ -69,7 +69,7 @@ simple algebraic relations.
 This file encodes the 4-basis decomposition as Lean theorems. Most
 identities are already proved axiom-free in `MillenniumSixReductions.lean`;
 this file collects them under one unified "basis" view and adds the
-missing α_BSD pinning identity that Agent 1's overconstraint analysis
+missing α_BSD pinning identity that the overconstraint analysis
 identified as the last free parameter.
 
 Stage L9 — the 4-basis structural completion.
@@ -160,14 +160,14 @@ theorem alpha_QG_from_basis :
   rw [show (2 * Real.pi : ℝ) = 2 * Real.pi from rfl]
   exact Real.sqrt_mul (by norm_num : (0:ℝ) ≤ 2) Real.pi
 
-/-! ## The α_BSD pinning identity (Agent 1's missing equation, found by Agent 6) -/
+/-! ## The α_BSD pinning identity (the equation the overconstraint analysis lacked) -/
 
 /-- **★ α_BSD as (π/2) · α_RH — the missing pinning identity ★**
 
-    Agent 1 (cross-class identity hunt) identified α_BSD = 3π/4 as the
+    The cross-class identity hunt identified α_BSD = 3π/4 as the
     ONLY remaining free parameter in the framework's 9 α-instances.
 
-    Agent 6 (infer-backward) identified the pinning equation:
+    The infer-backward search identified the pinning equation:
         α_BSD = (π/2) · α_RH
 
     Substituting α_RH = 3/2 gives α_BSD = (π/2)·(3/2) = 3π/4. ✓

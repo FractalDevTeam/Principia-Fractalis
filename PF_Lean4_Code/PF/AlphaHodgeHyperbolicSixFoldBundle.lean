@@ -14,7 +14,7 @@ have clean closed forms. The framework's α_YM appears as csch.
   csch(log α_Hodge) = 2 = α_YM                     (NEW — substrate-rigidity!)
 
 The framework's α_YM (= 2) appears as the cosecant-hyperbolic at the
-golden ratio log. Beautiful: the framework's RATIONAL Clay axis α_YM
+golden ratio log. The framework's RATIONAL Clay axis α_YM
 is the reciprocal of the canonical sinh value 1/2 at log α_Hodge.
 
 ZERO project axioms. Kernel-only `[propext, Classical.choice, Quot.sound]`.

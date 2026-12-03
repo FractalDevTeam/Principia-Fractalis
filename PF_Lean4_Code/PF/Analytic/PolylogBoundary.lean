@@ -968,7 +968,7 @@ theorem even_subseries_sqrt2_one {a : ℝ} (ha : 1 < a) :
 
     **At α = 2 (YM-class), a = 2: V_P = 0 EXACTLY**.
 
-    This is a remarkable structural result: at the YM-class parameter
+    Structural result: at the YM-class parameter
     `(α, a) = (2, 2)`, the polylog kernel vanishes at the unit-interval
     boundary distance. -/
 theorem fractalKernelReal_at_alpha_two_d_one {a : ℝ} (ha : 1 < a) :
@@ -1056,7 +1056,7 @@ theorem fractalKernelReal_at_alpha_two_d_one {a : ℝ} (ha : 1 < a) :
 /-- **★★★ V_P at α = 2, a = 2, d = 1: EXACTLY ZERO ★★★** (axiom-free).
 
     Direct consequence of `fractalKernelReal_at_alpha_two_d_one`:
-    `-(a-2)/(a-1) = -0/1 = 0` at `a = 2`. A remarkable closed-form
+    `-(a-2)/(a-1) = -0/1 = 0` at `a = 2`. A closed-form
     result: at the Yang-Mills class parameter point (α, a) = (2, 2),
     the polylog kernel vanishes exactly at the unit-interval distance. -/
 theorem fractalKernelReal_at_alpha_two_d_one_at_a_two :

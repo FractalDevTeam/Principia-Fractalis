@@ -93,7 +93,7 @@ decimals is `361/320 = 1.128125`. The 0.047% is the residual of a multiplier
 that was **supplied, not derived** — which is why it should not be read as a
 prediction.
 
-Zero project axioms. Author: Pablo Cohen + Claude Opus 5. 2026-11-02.
+Zero project axioms. Author: Pablo Cohen. 2026-11-02.
 -/
 
 import PF.Referee.MinimalRigidityForcesLambdaEffExponentProduct

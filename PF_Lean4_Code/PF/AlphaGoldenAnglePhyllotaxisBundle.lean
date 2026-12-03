@@ -24,7 +24,7 @@ gravitational axis squared (= 2π) to the golden axis squared (= φ²
 
   2 − α_Hodge = 1 / α_Hodge²
 
-Beautiful: `2 − α_Hodge` (the difference between the silver-ratio
+`2 − α_Hodge` (the difference between the silver-ratio
 seed α_YM = 2 and the golden axis) equals `1/α_Hodge²`. This gives
 the alternative golden-angle form:
 
