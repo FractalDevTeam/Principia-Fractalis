@@ -140,7 +140,18 @@ theorem rh_axis_needs_only_the_rh_field
     is returned from the premises.
 
     This is the statement a referee should be shown: it is what r299 proves
-    that r299's premises do not already contain. -/
+    that r299's premises do not already contain.
+
+    **Correction (2026-12-03).** r299 no longer carries an RH conjunct at all:
+    its conclusion is exactly these five axes. So this theorem now restates
+    r299's full conclusion rather than projecting five axes out of a six-axis
+    form, and the separation described above has moved upstream into r299
+    itself. The proof is correspondingly the aggregate theorem applied
+    directly. It had been five conjunction projections that each skipped a
+    leading RH conjunct; when that conjunct went away upstream the projections
+    went off by one, the last two ran past the end of the chain, and the
+    resulting elaboration errors carried `sorryAx` into this theorem and into
+    `bn51_audit_capstone`, failing the closure build. -/
 theorem five_axes_without_rh
     (h : ClayClosureBundleDualCitationAggregate) :
     PF.Referee.StandardClayStatements.Clay_PvsNP_Standard
@@ -152,9 +163,8 @@ theorem five_axes_without_rh
     PF.Referee.StandardClayStatements.Clay_BSD_Standard
       PF.Referee.BSDCapstoneTypedBridgeV5.PF_BSDEncodingV5 ∧
     PF.Referee.StandardClayStatements.Clay_Hodge_Standard
-      PF.Referee.HodgeCapstoneTypedBridge.PF_HodgeEncoding := by
-  have H := unified_clay_closure_via_dual_citation_aggregate_r299 h
-  exact ⟨H.2.1, H.2.2.1, H.2.2.2.1, H.2.2.2.2.1, H.2.2.2.2.2⟩
+      PF.Referee.HodgeCapstoneTypedBridge.PF_HodgeEncoding :=
+  unified_clay_closure_via_dual_citation_aggregate_r299 h
 
 /-! ## 4 — the audit capstone -/
 
