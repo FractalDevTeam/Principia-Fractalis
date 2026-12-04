@@ -3,7 +3,8 @@
 
 % Version-history entries contain many long \texttt{} identifiers (file paths,
 % Lean theorem names) that would otherwise cause Overfull \hbox warnings;
-% relax line-breaking tolerance for this front-matter chapter only.
+% relax line-breaking tolerance for this chapter only. (This chapter moved
+% from the front matter to the back matter on 2026-12-04.)
 \begingroup
 \sloppy
 
@@ -1340,10 +1341,12 @@ revision~2 it is defined nowhere and used nowhere in the manuscript.
 landed. The framework's flagship single-citation claim is now stated
 as one machine-checked Lean~4 theorem:
 \[
-\texttt{PrincipiaFractalisSubstrateTheorem} :
-\texttt{PFSubstrateAntecedents}
+\begin{aligned}
+&\texttt{PrincipiaFractalisSubstrateTheorem} : \\
+&\qquad \texttt{PFSubstrateAntecedents}
 \;\longrightarrow\;
 \texttt{PFSubstrateConsequences}
+\end{aligned}
 \]
 with an unconditional companion
 (\texttt{PrincipiaFractalisSubstrateConsequences\_holds\_unconditionally})

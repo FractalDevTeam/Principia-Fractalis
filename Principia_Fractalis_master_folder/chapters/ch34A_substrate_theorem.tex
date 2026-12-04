@@ -727,10 +727,12 @@ expresses the framework's current verification level.
 \index{substrate theorem!Principia Fractalis}
 The implication
 \[
-\texttt{Principia\allowbreak{}Fractalis\allowbreak{}Substrate\allowbreak{}Theorem} :
-\texttt{PFSubstrateAntecedents}
+\begin{aligned}
+&\texttt{Principia\allowbreak{}Fractalis\allowbreak{}Substrate\allowbreak{}Theorem} : \\
+&\qquad \texttt{PFSubstrateAntecedents}
 \;\longrightarrow\;
 \texttt{PFSubstrateConsequences}
+\end{aligned}
 \]
 holds. Equivalently: the substrate antecedents (A1)--(A5) of
 Definition~\ref{def:pf-substrate-antecedents} determine the
@@ -766,8 +768,10 @@ verification level.
 \index{Principia Fractalis Substrate Theorem!unconditional companion}
 The proposition
 \[
-\texttt{Principia\allowbreak{}Fractalis\allowbreak{}Substrate\allowbreak{}Consequences\_\allowbreak{}holds\_\allowbreak{}unconditionally} :
-\texttt{PFSubstrateConsequences}
+\begin{aligned}
+&\texttt{Principia\allowbreak{}Fractalis\allowbreak{}Substrate\allowbreak{}Consequences\_\allowbreak{}holds\_\allowbreak{}unconditionally} : \\
+&\qquad \texttt{PFSubstrateConsequences}
+\end{aligned}
 \]
 holds. Equivalently: every consequence (C1)--(C25) of
 \S\ref{sec:substrate-consequences} is machine-verified,
@@ -848,10 +852,12 @@ trivial fifth conjunct of the V1 hypothesis bundle
 ($\texttt{u0.isDivFree} \to \texttt{True}$) with the literal
 Beale-Kato-Majda criterion of~\cite{beale1984}:
 \[
-\texttt{u0.isDivFree}\;\to\;
-\forall u, \texttt{initialDataMatch}\,u\,u_0 \to
-\texttt{BKM\_Criterion}\,u\,0 \;\wedge\;
+\begin{aligned}
+&\texttt{u0.isDivFree}\;\to\;
+\forall u, \texttt{initialDataMatch}\,u\,u_0 \to \\
+&\qquad \texttt{BKM\_Criterion}\,u\,0 \;\wedge\;
 \texttt{FiniteVorticityIntegral}\,u\,0.
+\end{aligned}
 \]
 Both sub-clauses are axiom-free:
 \texttt{bkm\_criterion\_axiom\_free} encodes the 1984 bidirectional
@@ -2146,7 +2152,8 @@ identities, the remaining seven $\alpha$-values in the substrate
 are \emph{uniquely forced}:
 \begin{align*}
 \alpha_{\text{Poincar\'e}} &= 1 &&\text{(anchored: Perelman 2003)} \\
-\alpha_{\text{NS}} &= 3\pi/2 &&\text{(\emph{asserted}, not anchored; external chain cited as context --- Clay NS open)} \\
+\alpha_{\text{NS}} &= 3\pi/2 &&\text{(\emph{asserted}, not anchored;} \\
+  & &&\text{external chain cited as context --- Clay NS open)} \\
 \alpha_{\text{YM}} &= 2 &&\text{(forced by I7)} \\
 \alpha_{\text{RH}} &= 3/2 &&\text{(forced by I9 with $\alpha_{\text{YM}}=2$)} \\
 \alpha_{\text{BSD}} &= 3\pi/4 &&\text{(forced by I6)} \\

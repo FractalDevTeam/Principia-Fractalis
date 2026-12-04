@@ -10,10 +10,6 @@
 % Title and Copyright
 \input{frontmatter/title}
 \input{frontmatter/copyright}
-\input{frontmatter/version_history}
-
-\cleardoublepage
-\input{frontmatter/revision2_changes}
 
 % Prologue and Preface
 \chapter*{Prologue: The Ocean and the Snowflake}
@@ -138,6 +134,17 @@
 
 % Index
 \printindex
+
+% Version History and Revision 2 changes.
+% Moved here from the front matter 2026-12-04 on the author's instruction:
+% nearly 2,000 lines of changelog sat between the copyright page and the
+% prologue. They belong with the reference apparatus, after the index, so the
+% book opens on its content and closes on the Epilogue.
+\cleardoublepage
+\input{frontmatter/version_history}
+
+\cleardoublepage
+\input{frontmatter/revision2_changes}
 
 % About the Author
 \chapter*{About the Author}
