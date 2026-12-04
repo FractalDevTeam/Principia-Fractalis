@@ -1,0 +1,1812 @@
+module	verdict	failed_criteria	seconds
+PF	SKIPPED-GLOB	lake build PF resolves to the globbing library target (globs added 2026-11-22, after the baseline); it would rebuild 8561 out-of-closure modules and OOMs the box. Not gateable by this instrument.	0.0
+PF.AlgebraicDeRhamAffineForms_r343	PRISTINE		21.9
+PF.AlgebraicDeRhamD1Descent_r355	PRISTINE		9.6
+PF.AlgebraicDeRhamD1Leibniz_r356	PRISTINE		9.6
+PF.AlgebraicDeRhamD1_r345	PRISTINE		17.0
+PF.AlgebraicDeRhamWedge_r344	PRISTINE		14.2
+PF.AlgebraicGeometry.Bridge4_Hodge_SubstrateDischarge	FAILED	(d2)|DEAD:PrincipiaTractalis.AlgebraicGeometry.Voisin2007GeneralQuinticPrecision.GeneralSmoothQuintic.coefficientList;DEAD:PrincipiaTractalis.AlgebraicGeometry.Voisin2007GeneralQuinticPrecision.GeneralSmoothQuintic.equationLabel;DEAD:PrincipiaTractalis.AlgebraicGeometry.Voisin2007GeneralQuinticPrecision.GeneralSmoothQuintic.moduliTag	10.6
+PF.AlgebraicGeometry.Cohen2025_HodgeConjecture_NamedAnchors_2026_06_19	PRISTINE		0.9
+PF.AlgebraicGeometry.ComplexTorusHodgeLattice_2026_10_23	FAILED	(e)|	7.3
+PF.AlgebraicGeometry.CycleClassMapAtCodim2Attempt	FAILED	(d2),(f),(f),(f)|DEAD:PrincipiaTractalis.HodgeCalabiYau3FoldDim22.HodgeCY3Dim22Substrate.curveClass;DEAD:PrincipiaTractalis.HodgeCalabiYau3FoldDim22.HodgeCY3Dim22Substrate.h_two_two_le_twenty;DEAD:PrincipiaTractalis.HodgeCalabiYau3FoldDim22.HodgeCY3Dim22Substrate.h_two_two_pos;DEAD:PrincipiaTractalis.HodgeCalabiYau3FoldDim22.HodgeCY3Dim22Substrate.intersectionPair	11.5
+PF.AlgebraicGeometry.CycleClassMapOnCurve	FAILED	(d2)|DEAD:PrincipiaTractalis.HodgeCurveDim1.HodgeCurveSubstrate.decEq;DEAD:PrincipiaTractalis.HodgeCurveDim1.HodgeCurveSubstrate.fintype;DEAD:PrincipiaTractalis.HodgeCurveDim1.HodgeCurveSubstrate.genus;DEAD:PrincipiaTractalis.HodgeCurveDim1.HodgeCurveSubstrate.multiplicity	9.8
+PF.AlgebraicGeometry.HodgeAlgebraicRepresentationV2	FAILED	(d2),(e),(f),(f),(f),(f)|CONTAINED:PrincipiaTractalis.AlgebraicGeometry.HodgeAlgRepV2.HodgeAlgebraicRepresentationV2.left.left;CONTAINED:PrincipiaTractalis.AlgebraicGeometry.HodgeAlgRepV2.HodgeAlgebraicRepresentationV2.left.right.left;CONTAINED:PrincipiaTractalis.AlgebraicGeometry.HodgeAlgRepV2.HodgeAlgebraicRepresentationV2.left.right.right;DEAD:PrincipiaTractalis.MillenniumSix.HodgeAmbient.betti;DEAD:PrincipiaTractalis.MillenniumSix.HodgeAmbient.betti_pos;DEAD:PrincipiaTractalis.MillenniumSix.HodgeAmbient.p_le_dim	11.0
+PF.AlgebraicGeometry.HodgeAlgebraicRepresentationV3	FAILED	(d2),(e),(f),(f),(f)|CONTAINED:PrincipiaTractalis.AlgebraicGeometry.HodgeAlgRepV3.HodgeAlgebraicRepresentationV3.left.left.left;DEAD:PrincipiaTractalis.MillenniumSix.HodgeAmbient.betti;DEAD:PrincipiaTractalis.MillenniumSix.HodgeAmbient.betti_pos;DEAD:PrincipiaTractalis.MillenniumSix.HodgeAmbient.p_le_dim	15.5
+PF.AlgebraicGeometry.HodgeAlgebraicRepresentationV4	FAILED	(d2),(e),(f),(f)|DEAD:PrincipiaTractalis.MillenniumSix.HodgeAmbient.betti;DEAD:PrincipiaTractalis.MillenniumSix.HodgeAmbient.betti_pos;DEAD:PrincipiaTractalis.MillenniumSix.HodgeAmbient.p_le_dim	17.4
+PF.AlgebraicGeometry.HodgeMathlibBridges	PRISTINE		16.0
+PF.AlgebraicGeometry.Hodge_ClayDischargeAttempt	FAILED	(d2)|DEAD:PrincipiaTractalis.HodgeCalabiYau3FoldDim22.HodgeCY3Dim22Substrate.intersectionPair;DEAD:PrincipiaTractalis.HodgeDim4CY4.HodgeCY4Substrate.h_three_three;DEAD:PrincipiaTractalis.HodgeDim4CY4.HodgeCY4Substrate.h_three_three_le_twenty;DEAD:PrincipiaTractalis.HodgeDim4CY4.HodgeCY4Substrate.h_three_three_pos;DEAD:PrincipiaTractalis.HodgeDim4CY4.HodgeCY4Substrate.h_two_two;DEAD:PrincipiaTractalis.HodgeDim4CY4.HodgeCY4Substrate.h_two_two_pos	10.4
+PF.AlgebraicGeometry.Hodge_ClayLiteralClosureAttempt	FAILED	(d2)|DEAD:PrincipiaTractalis.AlgebraicGeometry.Voisin2007GeneralQuinticPrecision.GeneralSmoothQuintic.coefficientList;DEAD:PrincipiaTractalis.AlgebraicGeometry.Voisin2007GeneralQuinticPrecision.GeneralSmoothQuintic.equationLabel;DEAD:PrincipiaTractalis.AlgebraicGeometry.Voisin2007GeneralQuinticPrecision.GeneralSmoothQuintic.moduliTag	10.2
+PF.AlgebraicGeometry.Hodge_Substrate_NamedAnchors_2026_06_19	FAILED	(e),(f),(f),(f),(f),(f),(f)|	0.8
+PF.AlgebraicGeometry.MathlibAbelian3FoldHodgeBridge	PRISTINE		14.7
+PF.AlgebraicGeometry.MathlibSurfaceHodgeBridge	PRISTINE		13.6
+PF.AlgebraicGeometry.MinimalChowGroup	FAILED	(d2),(e)|DEAD:PrincipiaTractalis.AlgebraicGeometry.CohomologyClass.addCommGroup;DEAD:PrincipiaTractalis.AlgebraicGeometry.CycleClassMap.cycleClass_zero	7.6
+PF.AlgebraicGeometry.MordellWeilGroup	FAILED	(d2),(e)|CONTAINED:PF.AlgebraicGeometry.MordellWeilGroup.UniversalBridge_MordellWeilRank_eq_algebraicRankV4;CONTAINED:hypothesis	11.8
+PF.AlgebraicGeometry.MordellWeilRankAgreement17	FAILED	(e)|	18.1
+PF.AlgebraicGeometry.MordellWeilRankAgreement17_NamedAnchors	PRISTINE		7.0
+PF.AlgebraicGeometry.MordellWeilRankAgreement17_V4Readings	PRISTINE		11.3
+PF.AlgebraicGeometry.Voisin2007GeneralQuinticPrecision	FAILED	(d2),(e),(f),(f)|DEAD:PrincipiaTractalis.AlgebraicGeometry.Voisin2007GeneralQuinticPrecision.GeneralSmoothQuintic.coefficientList;DEAD:PrincipiaTractalis.AlgebraicGeometry.Voisin2007GeneralQuinticPrecision.GeneralSmoothQuintic.equationLabel;DEAD:PrincipiaTractalis.HodgeCalabiYau3FoldDim22.HodgeCY3Dim22Substrate.curveClass;DEAD:PrincipiaTractalis.HodgeCalabiYau3FoldDim22.HodgeCY3Dim22Substrate.h_two_two;DEAD:PrincipiaTractalis.HodgeCalabiYau3FoldDim22.HodgeCY3Dim22Substrate.h_two_two_le_twenty;DEAD:PrincipiaTractalis.HodgeCalabiYau3FoldDim22.HodgeCY3Dim22Substrate.h_two_two_pos	9.4
+PF.AlgebraicGeometry.Voisin2007PartialFormalization	FAILED	(e)|	8.0
+PF.AlgebraicGeometry.VoisinCodimTwoConcreteInstance	FAILED	(d2)|DEAD:PrincipiaTractalis.AlgebraicGeometry.VoisinObstructionTypedUpgrade.RationalHodgeClassAtCodim.codim_ge_two;DEAD:PrincipiaTractalis.AlgebraicGeometry.VoisinObstructionTypedUpgrade.RationalHodgeClassAtCodim.codim_le_dim;DEAD:PrincipiaTractalis.AlgebraicGeometry.VoisinObstructionTypedUpgrade.SmoothProjectiveVarietyDimGeqThree.complexDim;DEAD:PrincipiaTractalis.AlgebraicGeometry.VoisinObstructionTypedUpgrade.SmoothProjectiveVarietyDimGeqThree.dim_ge_three;DEAD:PrincipiaTractalis.AlgebraicGeometry.VoisinObstructionTypedUpgrade.SmoothProjectiveVarietyDimGeqThree.varietyLabel	9.9
+PF.AlgebraicGeometry.VoisinCodimTwoMoreInstances	PRISTINE		10.7
+PF.AlgebraicGeometry.VoisinObstructionTypedUpgrade	FAILED	(d2)|DEAD:PrincipiaTractalis.Hodge_QuinticCYCodim2Scaffold.FermatQuinticConcrete.ambientDim;DEAD:PrincipiaTractalis.Hodge_QuinticCYCodim2Scaffold.FermatQuinticConcrete.degree;DEAD:PrincipiaTractalis.Hodge_QuinticCYCodim2Scaffold.FermatQuinticConcrete.dworkParameter;DEAD:PrincipiaTractalis.Hodge_QuinticCYCodim2Scaffold.FermatQuinticConcrete.equationLabel;DEAD:PrincipiaTractalis.Hodge_QuinticCYCodim2Scaffold.FermatQuinticConcrete.numberOfVariables	6.9
+PF.AlgebraicGeometry.WeierstrassHodgeBridgeRetry	PRISTINE		11.9
+PF.AllNineAlphaNumericalBrackets_2026_06_24	PRISTINE		10.3
+PF.AllNineAlphaStrictOrdering_2026_06_24	PRISTINE		11.6
+PF.AllNineAxisUniquenessBundle	PRISTINE		6.1
+PF.AllNineLambda0NumericalBrackets_2026_06_24	PRISTINE		10.7
+PF.AllNineLambda0StrictOrdering_2026_06_24	PRISTINE		9.8
+PF.AlphaArchitecturalIdentities	PRISTINE		8.1
+PF.AlphaArctanStrassnitzkyBundle	PRISTINE		5.7
+PF.AlphaArctanSumPiBundle	PRISTINE		6.9
+PF.AlphaBSDIntegralBundle	PRISTINE		11.0
+PF.AlphaBSDSigmaPositive_r228	PRISTINE		9.7
+PF.AlphaBSDUpperBracketCantor_r245	PRISTINE		10.1
+PF.AlphaBalanceUnderTwoAnchors	PRISTINE		6.4
+PF.AlphaBaselAndWallisUnderTwoAnchors	PRISTINE		5.7
+PF.AlphaBaselSumBundle	PRISTINE		8.5
+PF.AlphaBasisGenerators	PRISTINE		12.0
+PF.AlphaBerahaNumberBundle	PRISTINE		6.7
+PF.AlphaBernoulliFrameworkBundle	PRISTINE		6.0
+PF.AlphaCascadeFromTwoAnchors_r339	PRISTINE		10.4
+PF.AlphaComplexUnitAlgebraBundle	PRISTINE		6.4
+PF.AlphaDifferenceOfSquaresBundle	PRISTINE		4.3
+PF.AlphaEulerIdentityComplexBundle	PRISTINE		7.0
+PF.AlphaExpDirectBundle	PRISTINE		7.2
+PF.AlphaExponentialDecayIntegralBundle	PRISTINE		8.4
+PF.AlphaFiveFourthsUnifiedBundle	PRISTINE		4.0
+PF.AlphaFourAxisLinearIdentitiesBundle	PRISTINE		4.0
+PF.AlphaFromSubstrateKTheory_r123	FAILED	(e)|	28.5
+PF.AlphaFunPatternsMetaCapstone_2026_06_17	PRISTINE		5.2
+PF.AlphaGaloisStructure_r125	PRISTINE		9.8
+PF.AlphaGammaAtAlphaBundle	PRISTINE		7.9
+PF.AlphaGammaFunctionAxisAnchorBundle	PRISTINE		9.2
+PF.AlphaGaussianIntegralBundle	PRISTINE		8.7
+PF.AlphaGelfondSchneiderBundle	PRISTINE		4.3
+PF.AlphaGeometricSeriesBundle	PRISTINE		6.2
+PF.AlphaGoldenAnglePhyllotaxisBundle	PRISTINE		5.9
+PF.AlphaGoldenTrigIdentitiesBundle	PRISTINE		6.9
+PF.AlphaHNPillar_r232	PRISTINE		6.1
+PF.AlphaHarmonicTwoBundle	PRISTINE		6.1
+PF.AlphaHodgeFibonacciLadderExtension	PRISTINE		4.3
+PF.AlphaHodgeGoldenIdentitiesBundle	PRISTINE		4.1
+PF.AlphaHodgeHyperbolicFibonacciLadderExtension	PRISTINE		6.3
+PF.AlphaHodgeHyperbolicLadderBridges	PRISTINE		7.3
+PF.AlphaHodgeHyperbolicLadderRanks6And7	PRISTINE		7.4
+PF.AlphaHodgeHyperbolicLadderRanks8And9	PRISTINE		7.4
+PF.AlphaHodgeHyperbolicLadderUnifiedCapstone	PRISTINE		3.7
+PF.AlphaHodgeHyperbolicLucasLadderExtension	PRISTINE		17.0
+PF.AlphaHodgeHyperbolicSixFoldBundle	PRISTINE		7.5
+PF.AlphaHodgePowerFibonacciRecursionBundle	PRISTINE		4.2
+PF.AlphaHodgeSelfConjugationBundle	PRISTINE		4.5
+PF.AlphaHodgeSigmaPositive_r226	PRISTINE		12.0
+PF.AlphaHodgeSqrtFiveBundle	PRISTINE		5.9
+PF.AlphaHodgeTighterHalfBracket_r248	PRISTINE		12.1
+PF.AlphaHodgeUpperBracketCantor_r243	PRISTINE		9.7
+PF.AlphaInverseTrigAxisAnchorBundle	PRISTINE		7.5
+PF.AlphaL5PiScalingObstruction_r332	FAILED	(d)|	11.9
+PF.AlphaLayerSeparation	PRISTINE		9.6
+PF.AlphaLeibnizIntegralBundle	PRISTINE		7.8
+PF.AlphaLeibnizSeriesBundle	PRISTINE		7.6
+PF.AlphaMachinFormulaBundle	PRISTINE		5.8
+PF.AlphaMachinLikePiFormulasBundle	PRISTINE		7.5
+PF.AlphaMediantFareyBundle	FAILED	(d2)|CONTAINED:USize.toBitVec.toFin.isLt;CONTAINED:modus	7.7
+PF.AlphaNPDerivationAttempt_r122	FAILED	(e)|	15.5
+PF.AlphaNPHigherPowers_2026_06_25	PRISTINE		3.9
+PF.AlphaNPHodgeCrossPowerProducts	PRISTINE		4.1
+PF.AlphaNPLowerBracketPentagon_r247	PRISTINE		11.0
+PF.AlphaNPPowersSevenEight	PRISTINE		4.1
+PF.AlphaNPSigmaPositive_r227	PRISTINE		9.1
+PF.AlphaNPSubstrateOverdeterminationBundle	PRISTINE		6.1
+PF.AlphaNPUniquenessCompletion	PRISTINE		5.6
+PF.AlphaNPVietaGaloisConnectionBundle	PRISTINE		4.1
+PF.AlphaNSBSDHigherPowersBundle	PRISTINE		5.5
+PF.AlphaNSBSDLinearCombinations	FAILED	(d2)|CONTAINED:USize.toBitVec.toFin.isLt;CONTAINED:modus	8.1
+PF.AlphaNSBSDPowersRank7To9	PRISTINE		5.6
+PF.AlphaNSBSDQGRatioBundle	PRISTINE		4.2
+PF.AlphaNSSigmaNegative_r229	PRISTINE		14.9
+PF.AlphaNSUpperBracketNegCantor_r246	PRISTINE		12.9
+PF.AlphaOfClassNoGoSingleCitation	PRISTINE		8.5
+PF.AlphaPNewtonIterationBundle	PRISTINE		6.3
+PF.AlphaPParityLadderExtension	PRISTINE		3.9
+PF.AlphaPSigmaNegative_r225	PRISTINE		11.3
+PF.AlphaPUpperBracketNegCantor_r244	PRISTINE		11.5
+PF.AlphaParityComplexExponentialBundle	PRISTINE		6.3
+PF.AlphaPentagonalCosBundle	PRISTINE		6.4
+PF.AlphaPentagonalSinBundle	PRISTINE		6.1
+PF.AlphaPiAxesRatioBundle	PRISTINE		4.4
+PF.AlphaPythagoreanTripleBundle	PRISTINE		7.4
+PF.AlphaQGEvenZetaHierarchyCapstone	PRISTINE		3.9
+PF.AlphaQGFundamentalPeriodAnchorBundle	PRISTINE		8.2
+PF.AlphaQGGammaHalfIntegerLadder	PRISTINE		10.4
+PF.AlphaQGParityLadderExtension	PRISTINE		4.4
+PF.AlphaQGRank13To16ZetaEight	PRISTINE		4.9
+PF.AlphaQGRationalAxesProductBundle	PRISTINE		4.6
+PF.AlphaQGSharpBracket_r250	PRISTINE		10.6
+PF.AlphaQGSigmaNegative_r230	PRISTINE		15.4
+PF.AlphaQGTwelfthZetaSixBridge	PRISTINE		4.0
+PF.AlphaQGTwoSidedBracket_r254	PRISTINE		8.7
+PF.AlphaRHYMHigherPowersBundle	PRISTINE		4.2
+PF.AlphaRationalAlgebraicRatiosBundle	PRISTINE		4.4
+PF.AlphaRationalDecompositionBundle	PRISTINE		4.1
+PF.AlphaSelfInvolutionBundle	FAILED	(d2)|CONTAINED:Membership.mem;CONTAINED:Membership.mem.right;CONTAINED:Units.inv_val;CONTAINED:hypothesis	12.6
+PF.AlphaSilverRatioBundle	PRISTINE		4.0
+PF.AlphaSkeletonAlgebraicLocusBundle	PRISTINE		5.5
+PF.AlphaSkeletonExtendedLocusBundle	PRISTINE		6.2
+PF.AlphaSkeletonSupremeReceipt_2026_06_24	PRISTINE		3.9
+PF.AlphaSkeletonUniqueness_r128	FAILED	(d2)|DEAD:PrincipiaTractalis.AlphaSkeletonUniqueness.IsPositive.pos_BSD;DEAD:PrincipiaTractalis.AlphaSkeletonUniqueness.IsPositive.pos_NP;DEAD:PrincipiaTractalis.AlphaSkeletonUniqueness.IsPositive.pos_NS;DEAD:PrincipiaTractalis.AlphaSkeletonUniqueness.IsPositive.pos_Poincare;DEAD:PrincipiaTractalis.AlphaSkeletonUniqueness.IsPositive.pos_RH	14.4
+PF.AlphaSqrtPiViaQGDividedByPBundle	PRISTINE		8.1
+PF.AlphaStirlingFormulaBundle	PRISTINE		6.8
+PF.AlphaStructuralLawAuditI7_r335	FAILED	(d)|	9.1
+PF.AlphaStructuralLawAudit_r334	PRISTINE		14.1
+PF.AlphaThreePiTripleIdentity	PRISTINE		6.4
+PF.AlphaTrigDirectBundle	PRISTINE		8.4
+PF.AlphaTrigIntegralAxisAnchorBundle	PRISTINE		10.4
+PF.AlphaTrigPiAlphaBundle	PRISTINE		7.1
+PF.AlphaTrigTangentExtension	PRISTINE		7.9
+PF.AlphaTripleProductBundle	PRISTINE		4.4
+PF.AlphaWallisProductBundle	PRISTINE		7.5
+PF.AlphaWebDegreesOfFreedom_r124	FAILED	(d2)|CONTAINED:PrincipiaTractalis.AlphaWebDegreesOfFreedom.AlphaWeb.toAlphaWebSansI10.I5	13.6
+PF.AlphaYMCorpusMaximum_r242	PRISTINE		13.8
+PF.AlphaYMHyperbolicLogBundle	PRISTINE		7.2
+PF.AlphaZetaFourSumBundle	PRISTINE		8.5
+PF.Analytic.AxiomRetirementWrapper	FAILED	(d2)|CONTAINED:LT.lt;CONTAINED:hypothesis	10.6
+PF.Analytic.BCleanPhaseIdentity	PRISTINE		8.7
+PF.Analytic.BernoulliCauchyCoefficientsEqualBernoulliDischarge	FAILED	(d),(e)|	10.7
+PF.Analytic.BernoulliExpHasSumAtNegLogNhdsHalfDischarge	FAILED	(e)|	11.8
+PF.Analytic.BernoulliExpHasSumOnBallTwoPiDischarge	FAILED	(e)|	17.0
+PF.Analytic.BernoulliFnHasSumOnSomeBallDischarge	PRISTINE		25.2
+PF.Analytic.BernoulliGrowthBound	PRISTINE		17.0
+PF.Analytic.BookEval019Discharge	FAILED	(d2)|CONTAINED:PrincipiaTractalis.TuringEncoding.PolylogEigenvalueConjecture.left.right;CONTAINED:PrincipiaTractalis.TuringEncoding.PolylogEigenvalueConjecture.right.right	16.1
+PF.Analytic.BookEvalBound018	PRISTINE		10.5
+PF.Analytic.BookEvalBound019	PRISTINE		9.9
+PF.Analytic.BookEvalNumericalBounds	FAILED	(e)|	10.3
+PF.Analytic.BookEvaluationContinuity	PRISTINE		10.1
+PF.Analytic.BookEvaluationManuscript	FAILED	(e)|	13.4
+PF.Analytic.Bridge1_RH_SubstrateDischarge	FAILED	(d2),(e),(f),(f)|CONTAINED:PrincipiaTractalis.Bridge1_RH_SubstrateDischarge.PF_HPEncoding.ZeroOrdinate;CONTAINED:hypothesis	13.8
+PF.Analytic.CellMidpoint	PRISTINE		12.6
+PF.Analytic.ChiPositive15RgeqTwoGeometricBound_r314c	PRISTINE		12.2
+PF.Analytic.ChiPositive15RgeqTwoIntegralForm_r314	PRISTINE		16.3
+PF.Analytic.ChiPositive15RgeqTwoPointwiseBound_r314b	PRISTINE		10.9
+PF.Analytic.ChiPositive15RgeqTwoRationalBound_r314e	PRISTINE		10.7
+PF.Analytic.ChiPositive15RgeqTwoSymbolicBound_r314d	PRISTINE		14.0
+PF.Analytic.ChiPositive15ThetaTruncation_r313	PRISTINE		11.8
+PF.Analytic.CleanLambdaClosedForms	PRISTINE		9.3
+PF.Analytic.Cohen2025_TransferOperator_RH_NamedAnchors_2026_06_19	PRISTINE		0.9
+PF.Analytic.CompactSelfAdjointDiscreteEnumerationDischarge	PRISTINE		11.5
+PF.Analytic.CompactSelfAdjointNatEigenvalueWeylDecayDischarge	PRISTINE		10.2
+PF.Analytic.CompletedZeta0MellinFoldedCosineIntegralExplicit_r312	PRISTINE		18.2
+PF.Analytic.CompletedZeta0MellinFoldedCosineIntegral_r311	PRISTINE		23.1
+PF.Analytic.CompletedZeta0MellinRealAtCritical15_r310	PRISTINE		15.0
+PF.Analytic.CompletedZeta0MellinReduction_r309	PRISTINE		13.3
+PF.Analytic.CosineDifferenceDoubleIntegral	PRISTINE		8.9
+PF.Analytic.CosineKernelPositiveDefinite	PRISTINE		8.7
+PF.Analytic.CosineModeInnerProducts	PRISTINE		11.3
+PF.Analytic.Dilation	FAILED	(d)|	16.5
+PF.Analytic.DualCitationAggregateRouteBFullService_r300	FAILED	(d2)|DEAD:PrincipiaTractalis.UnifiedClayClosureDualCitationAggregate.ClayClosureBundleDualCitationAggregate.bombieri2000_clay_official;DEAD:PrincipiaTractalis.UnifiedClayClosureDualCitationAggregate.ClayClosureBundleDualCitationAggregate.cohen2025_ch21_s4_manuscript;DEAD:PrincipiaTractalis.UnifiedClayClosureDualCitationAggregate.ClayClosureBundleDualCitationAggregate.odlyzko1987_foundational;DEAD:PrincipiaTractalis.UnifiedClayClosureDualCitationAggregate.ClayClosureBundleDualCitationAggregate.platt2011_rigorous_verified;DEAD:PrincipiaTractalis.UnifiedClayClosureDualCitationAggregate.ClayClosureBundleDualCitationAggregate.riemann1859_original_conjecture;DEAD:PrincipiaTractalis.UnifiedClayClosureDualCitationAggregate.ClayClosureBundleDualCitationAggregate.titchmarsh1951_s21_modern_classical	12.8
+PF.Analytic.EigenvalueIdentity	FAILED	(d2),(e)|CONTAINED:PrincipiaTractalis.Analytic.BookEigenvalueIdentity;CONTAINED:hypothesis	6.5
+PF.Analytic.EigenvalueIdentityNP	FAILED	(d2),(e)|CONTAINED:LT.lt;CONTAINED:hypothesis	27.4
+PF.Analytic.ExternalRHBridge_2026_11_30	FAILED	(e)|	17.6
+PF.Analytic.FourierCosineDecomposition	PRISTINE		7.1
+PF.Analytic.FractalDomain	FAILED	(e)|	13.1
+PF.Analytic.FractalResonanceIntegralIdentity	FAILED	(d2),(e),(f),(f)|CONTAINED:PrincipiaTractalis.Consciousness.UniversalPi10IntegralIdentity;CONTAINED:hypothesis	6.8
+PF.Analytic.GammaHankel	PRISTINE		5.9
+PF.Analytic.GammaIntervalBounds	FAILED	(e)|	35.0
+PF.Analytic.GammaRAtCritical15_r305	PRISTINE		7.9
+PF.Analytic.GermAtHalfDischarge	FAILED	(e)|	13.7
+PF.Analytic.HNPOperatorConstruction	FAILED	(d2),(e)|CONTAINED:PrincipiaTractalis.Analytic.GroundStateEigenvalueTargetNP;CONTAINED:hypothesis	15.2
+PF.Analytic.HPGeneralOperator	FAILED	(d2)|CONTAINED:PrincipiaTractalis.Analytic.HPSpectralFormula;CONTAINED:hypothesis	7.5
+PF.Analytic.HPOperatorConstruction	FAILED	(d2),(e)|CONTAINED:PrincipiaTractalis.Analytic.GroundStateEigenvalueTarget;CONTAINED:hypothesis	13.1
+PF.Analytic.HPPositiveUnconditional	PRISTINE		15.1
+PF.Analytic.HPPositiveViaHardyAndCountability_r281	FAILED	(e)|	10.4
+PF.Analytic.HPSpectralBridge	PRISTINE		12.7
+PF.Analytic.HankelCauchyCapstone	PRISTINE		8.4
+PF.Analytic.HankelContour	PRISTINE		6.1
+PF.Analytic.HankelDeformation	PRISTINE		6.5
+PF.Analytic.HankelEdgeIntegrals	PRISTINE		8.6
+PF.Analytic.HankelFubini	PRISTINE		11.0
+PF.Analytic.HankelFubiniAxiomCheck	PRISTINE		1.6
+PF.Analytic.HankelIntegrability	PRISTINE		10.6
+PF.Analytic.HankelLowerEdgeBound	PRISTINE		9.5
+PF.Analytic.HankelLowerEdgeDCT	PRISTINE		6.4
+PF.Analytic.HankelLowerEdgeDCTProof	PRISTINE		9.3
+PF.Analytic.HankelLowerEdgeDCTUnified	PRISTINE		12.8
+PF.Analytic.HankelSmallLoop	PRISTINE		6.8
+PF.Analytic.HankelSmallLoopBoundProof	PRISTINE		8.0
+PF.Analytic.HankelTermwiseInterchange	PRISTINE		15.3
+PF.Analytic.HankelUpperEdgeBound	PRISTINE		9.1
+PF.Analytic.HankelUpperEdgeDCT	PRISTINE		6.5
+PF.Analytic.HankelUpperEdgeDCTProof	PRISTINE		7.3
+PF.Analytic.HankelUpperEdgeDCTProofReGeOne	PRISTINE		10.4
+PF.Analytic.HankelUpperEdgeDCTUnified	PRISTINE		8.6
+PF.Analytic.HankelUpperEdgeIntegralLimit	PRISTINE		7.0
+PF.Analytic.Hardy1914_Faithful_2026_11_21	FAILED	(e),(f),(f)|	18.3
+PF.Analytic.Hardy1914_NonemptyZetaOnLineZeros_Anchor	FAILED	(d2),(f),(f),(f),(f),(f),(f)|CONTAINED:PrincipiaTractalis.Hardy1914_NonemptyZetaOnLineZeros_Anchor.Hardy1914_OnLineZetaZerosInfinite_Anchor;CONTAINED:PrincipiaTractalis.Hardy1914_NonemptyZetaOnLineZeros_Anchor.Riemann_FirstZero_Verified_Anchor;CONTAINED:hypothesis;VACUOUS:hypothesis	8.0
+PF.Analytic.HilbertPolyaIdentificationBulletproof	FAILED	(d2),(e)|CONTAINED:modus	9.4
+PF.Analytic.HilbertPolyaIdentificationPrecise	FAILED	(d2),(e)|CONTAINED:modus	16.5
+PF.Analytic.HilbertPolyaPositiveImageRigidity	PRISTINE		12.6
+PF.Analytic.HilbertPolyaPositiveReductionToCountability	FAILED	(e)|	8.4
+PF.Analytic.HilbertPolyaProgram_Substrate_Anchors	FAILED	(d2),(e),(f),(f),(f)|CONTAINED:PrincipiaTractalis.HilbertPolyaProgram_Substrate_Anchors.Mayer1991_HilbertPolyaProgram_Anchor;CONTAINED:hypothesis;CONTAINED:modus	36.7
+PF.Analytic.Hutchinson	FAILED	(e)|	30.0
+PF.Analytic.Jonquieres	PRISTINE		10.7
+PF.Analytic.JonquieresAgreementResidual0Discharge	FAILED	(e)|	15.6
+PF.Analytic.JonquieresAnalyticity	FAILED	(e)|	17.4
+PF.Analytic.JonquieresAtNegFourDischarge	FAILED	(e)|	13.1
+PF.Analytic.JonquieresAtNegOneDischarge	FAILED	(e)|	12.6
+PF.Analytic.JonquieresAtNegThreeDischarge	FAILED	(e)|	12.9
+PF.Analytic.JonquieresAtNegTwoDischarge	FAILED	(e)|	12.6
+PF.Analytic.JonquieresAtOneDischarge	FAILED	(e)|	11.9
+PF.Analytic.JonquieresAtZeroDischarge	FAILED	(e)|	11.8
+PF.Analytic.JonquieresAtZeroFinalDischarge	PRISTINE		10.9
+PF.Analytic.JonquieresExpansionAnalyticOnPuncturedBall0Discharge	FAILED	(e)|	18.6
+PF.Analytic.JonquieresExpansionAnalyticOnPuncturedBallDischarge	FAILED	(e)|	21.5
+PF.Analytic.JonquieresExpansionEqualsGeomGermAtHalfClosure	FAILED	(e)|	9.8
+PF.Analytic.JonquieresExpansionEqualsGeomTendstoPartialAtHalfDischarge	FAILED	(e)|	10.3
+PF.Analytic.JonquieresGermAtHalfZeroSinglePoint	FAILED	(e)|	15.5
+PF.Analytic.JonquieresGermAtNegOneDischarge	PRISTINE		14.3
+PF.Analytic.JonquieresGermAtNegOneFullDischarge	FAILED	(e)|	18.7
+PF.Analytic.JonquieresGermAtNegTwoDischarge	PRISTINE		14.0
+PF.Analytic.JonquieresGermAtOneDischarge	PRISTINE		17.3
+PF.Analytic.JonquieresGlobalIdentityDischarge	FAILED	(d2),(e)|DEAD:PrincipiaTractalis.Analytic.Sheaf.JonquieresLocalPatchesOnDomain.g_agree_disc	18.5
+PF.Analytic.JonquieresIdentity	FAILED	(d2),(e),(f),(f)|CONTAINED:PrincipiaTractalis.Analytic.JonquieresIdentityHypothesis;CONTAINED:hypothesis	18.1
+PF.Analytic.JonquieresIdentityDischarge	FAILED	(d2),(e)|CONTAINED:PrincipiaTractalis.Analytic.Sheaf.JonquieresIdentitySharperHypothesis.right	15.0
+PF.Analytic.JonquieresLocalWitness	FAILED	(d2),(e)|CONTAINED:PrincipiaTractalis.Analytic.Sheaf.JonquieresExpansionAnalyticOnPuncturedBall;CONTAINED:hypothesis	12.5
+PF.Analytic.JonquieresZetaAnalyticity	FAILED	(e)|	16.3
+PF.Analytic.JonquieresZetaSeriesSummable	FAILED	(e)|	19.3
+PF.Analytic.KernelHilbertSchmidtFull	PRISTINE		7.1
+PF.Analytic.KernelSelfSimilarity	PRISTINE		13.8
+PF.Analytic.KernelSelfSimilarityComplex	PRISTINE		7.3
+PF.Analytic.KernelSelfSimilarityHilbertSchmidt	PRISTINE		7.6
+PF.Analytic.KernelSelfSimilarityLimit	PRISTINE		7.1
+PF.Analytic.KernelSelfSimilarityUniform	PRISTINE		6.3
+PF.Analytic.LambdaZeroHPBookBounds	PRISTINE		9.6
+PF.Analytic.Lipschitz	PRISTINE		8.4
+PF.Analytic.LogCoord	PRISTINE		11.2
+PF.Analytic.LogWeightedL2InnerBridgeDischarge	PRISTINE		6.8
+PF.Analytic.LogWeightedL2Nontrivial	PRISTINE		6.1
+PF.Analytic.LogZBookNeZero	PRISTINE		5.9
+PF.Analytic.MaassCuspSimplicityFactorings	FAILED	(d2),(e)|CONTAINED:_;CONTAINED:hypothesis;DEAD:PrincipiaTractalis.MaassSimplicityResidual.sarnak_witness	7.3
+PF.Analytic.MatrixEntry	PRISTINE		75.0
+PF.Analytic.Mayer1991NonDegeneracyDischarge	FAILED	(d2),(e),(f),(f)|CONTAINED:PrincipiaTractalis.MayerNonDegeneracyConjecture.left;CONTAINED:PrincipiaTractalis.MayerNonDegeneracyConjecture.right;CONTAINED:PrincipiaTractalis.MayerNonDegeneracySharpened.all_nonzero;DEAD:PrincipiaTractalis.Mayer1991RHIngredients.contractivity	13.9
+PF.Analytic.Mayer1991TransferOperatorFormalization	FAILED	(d2),(e)|CONTAINED:PrincipiaTractalis.Mayer1991TransferOperatorFormalization.Mayer1991_SymmetricQuotientHasZetaSpectrum;CONTAINED:hypothesis;CONTAINED:modus	17.0
+PF.Analytic.MellinEigenvalueInterpretation	FAILED	(e)|	10.3
+PF.Analytic.MellinMode	PRISTINE		9.0
+PF.Analytic.MercerExpansionSummable	FAILED	(d)|	10.4
+PF.Analytic.Monodromy	PRISTINE		21.0
+PF.Analytic.MonodromyFromJonquieres	FAILED	(d2),(e),(f),(f),(f)|CONTAINED:AnalyticOnNhd;CONTAINED:PrincipiaTractalis.Analytic.Sheaf.PolyLogMonodromyHypothesis;CONTAINED:_;CONTAINED:hypothesis	17.3
+PF.Analytic.MonodromyTheorem	PRISTINE		8.1
+PF.Analytic.OffDiscPatchDataConstruction	PRISTINE		7.0
+PF.Analytic.OnLineSurjectivityBaseCaseDischarge	FAILED	(d2)|DEAD:PrincipiaTractalis.ScalingParameter.pos	16.7
+PF.Analytic.OnLineSurjectivityCascadeK10ToK19	PRISTINE		20.1
+PF.Analytic.OnLineSurjectivityCascadeK1K2	PRISTINE		15.0
+PF.Analytic.OnLineSurjectivityCascadeK20ToK29	PRISTINE		20.3
+PF.Analytic.OnLineSurjectivityCascadeK30ToK49	PRISTINE		34.3
+PF.Analytic.OnLineSurjectivityCascadeK3ToK9	PRISTINE		17.4
+PF.Analytic.OnLineSurjectivitySubDecomposition	FAILED	(d2),(e)|DEAD:PrincipiaTractalis.ScalingParameter.pos	23.2
+PF.Analytic.PNQ_Discharge	PRISTINE		7.8
+PF.Analytic.PNT.Rectangle_r327	FAILED	(d2)|CONTAINED:LE.le;CONTAINED:LE.le.left;CONTAINED:LT.lt;CONTAINED:Subtype.property;CONTAINED:hypothesis	42.0
+PF.Analytic.PNT.ResidueCalcOnRectangles_r327	FAILED	(d2),(e),(f)|CONTAINED:LE.le;CONTAINED:LE.le.left;CONTAINED:LT.lt;CONTAINED:Subtype.property;CONTAINED:hypothesis	53.4
+PF.Analytic.PhiPSLQRelations	FAILED	(e)|	12.2
+PF.Analytic.PiCpowPolarAt15_r306	PRISTINE		8.9
+PF.Analytic.PoincareS3Anchors	PRISTINE		8.9
+PF.Analytic.PolyLogAnalyticAtHalfNegInt	PRISTINE		14.0
+PF.Analytic.PolyLogAnalyticExtension	PRISTINE		28.0
+PF.Analytic.PolyLogAnalyticOnBallNegInt	PRISTINE		24.4
+PF.Analytic.PolyLogAtPosIntDischarge	PRISTINE		12.2
+PF.Analytic.PolyLogContinuation	FAILED	(e)|	17.5
+PF.Analytic.PolyLogContinuity	PRISTINE		6.7
+PF.Analytic.PolyLogContinuityAtZBook	PRISTINE		10.0
+PF.Analytic.PolyLogContinuityInDisc	PRISTINE		6.8
+PF.Analytic.PolyLogHankelIdentity	PRISTINE		8.5
+PF.Analytic.PolyLogHankelRealization	FAILED	(e)|	14.9
+PF.Analytic.PolyLogLocalPatches	FAILED	(e)|	8.0
+PF.Analytic.PolyLogMonodromyExtension	FAILED	(d2),(e)|DEAD:PrincipiaTractalis.Analytic.Sheaf.PolyLogMonodromyHypothesisLocal.V_subset;DEAD:PrincipiaTractalis.Analytic.Sheaf.PolyLogMonodromyHypothesisLocal.g_analytic;DEAD:PrincipiaTractalis.Analytic.Sheaf.PolyLogMonodromyHypothesisLocal.open_V;DEAD:PrincipiaTractalis.Analytic.Sheaf.PolyLogMonodromyHypothesisLocal.patch_coherent	8.7
+PF.Analytic.PolyLogSheaf	FAILED	(e)|	7.3
+PF.Analytic.Polylog	PRISTINE		17.8
+PF.Analytic.PolylogBoundary	PRISTINE		61.6
+PF.Analytic.PolylogContInputDischarge	PRISTINE		7.0
+PF.Analytic.PolylogSpectrum	FAILED	(d),(e)|	51.3
+PF.Analytic.PositiveCompleteOracleRefutation	PRISTINE		48.5
+PF.Analytic.PositiveOnLineZetaOrdinatesCountableDischarge	FAILED	(d)|	25.5
+PF.Analytic.PositiveOnLineZetaZeroOrdinatesCountable_r280	PRISTINE		12.8
+PF.Analytic.RHBundleADischargeAttempt	PRISTINE		8.5
+PF.Analytic.RHConditionalChainClosure_2026_11_30	FAILED	(d2)|DEAD:PrincipiaTractalis.ScalingParameter.pos	26.9
+PF.Analytic.RHMaxDischarged	PRISTINE		6.3
+PF.Analytic.RHProofAttemptMayerT3SymExplicit	FAILED	(d2),(e)|DEAD:PrincipiaTractalis.RHProofAttemptMayerT3SymExplicit.SpectralMatchAtN.ordinates_pos	22.4
+PF.Analytic.RHSpectralWitness	FAILED	(e)|	6.6
+PF.Analytic.RHSurjectivityViaHilbertPolya	FAILED	(d2)|CONTAINED:modus	15.9
+PF.Analytic.RH_ClayLiteralClosureAttempt	FAILED	(d2),(e),(f),(f),(f)|CONTAINED:PrincipiaTractalis.HilbertPolyaIdentificationPrecise.PF_T3SymIsHilbertPolyaOperator;CONTAINED:hypothesis;CONTAINED:modus	24.7
+PF.Analytic.RH_DirectDischargeAttempt	FAILED	(e)|	22.7
+PF.Analytic.RH_FrameworkStandardDischarge_NamedAnchors_2026_06_19	FAILED	(e)|	9.9
+PF.Analytic.RH_PartialStripCompleteDischarge	FAILED	(e)|	11.8
+PF.Analytic.RH_Substrate_NamedAnchors_2026_06_19	FAILED	(e),(f),(f),(f),(f),(f),(f)|	1.0
+PF.Analytic.RayleighRitzUpperBound	PRISTINE		9.5
+PF.Analytic.RectangleArgumentPrinciple_r327	PRISTINE		10.7
+PF.Analytic.RectangleLogBranch_r331g	PRISTINE		37.9
+PF.Analytic.RfBaseThreeRecursion	FAILED	(e),(f),(f)|	7.4
+PF.Analytic.RfNumericalRefutation	FAILED	(e)|	5.9
+PF.Analytic.RfShiftSeries	PRISTINE		8.2
+PF.Analytic.RiemannXiBottomEdgeUnconditional_r329b	FAILED	(d)|	27.3
+PF.Analytic.RiemannXiBottomEdge_r329	PRISTINE		14.4
+PF.Analytic.RiemannXiBoundaryT15_r328	FAILED	(e)|	29.7
+PF.Analytic.RiemannXiEntire_r325	PRISTINE		12.0
+PF.Analytic.RiemannXiRectangleCount_r327	FAILED	(d)|	11.1
+PF.Analytic.RiemannXiSymmetries_r326	PRISTINE		23.2
+PF.Analytic.RiemannXiThetaBoxEnclosure_r331a	PRISTINE		20.3
+PF.Analytic.RiemannXiTopEdgeScaffolding_r330	PRISTINE		21.4
+PF.Analytic.RiemannZetaNonvanishingAt15_r323	PRISTINE		8.9
+PF.Analytic.RiemannZetaZeroBelow15_r324	PRISTINE		10.0
+PF.Analytic.RpowBookBracket	PRISTINE		12.0
+PF.Analytic.SStarBridge	PRISTINE		7.4
+PF.Analytic.SlitDiscPreconnected	PRISTINE		6.3
+PF.Analytic.SpectralAnalysisFramework	FAILED	(d2),(e)|CONTAINED:LT.lt;CONTAINED:hypothesis	6.9
+PF.Analytic.SpectralParameterBridge	FAILED	(d2)|CONTAINED:LT.lt;CONTAINED:hypothesis	8.8
+PF.Analytic.SpectralResonanceBridge	FAILED	(d),(e)|	6.4
+PF.Analytic.SpectrumSqrt2	FAILED	(e)|	18.3
+PF.Analytic.T3AdjointDischarge	PRISTINE		10.8
+PF.Analytic.T3LinearStructureDischarge	PRISTINE		9.8
+PF.Analytic.T3NormBoundDischarge	PRISTINE		12.7
+PF.Analytic.T3NormSquaredBoundDischarge	PRISTINE		7.8
+PF.Analytic.T3SymCLMConstruction	FAILED	(e)|	9.7
+PF.Analytic.T3SymCompactApproxDischarge	FAILED	(e)|	16.8
+PF.Analytic.T3SymCompactWitness	FAILED	(e),(f),(f)|	7.3
+PF.Analytic.T3SymCompactnessAttempt	FAILED	(d2)|CONTAINED:PrincipiaTractalis.T3SymFiniteRankTower;CONTAINED:PrincipiaTractalis.T3SymHilbertSchmidtNuclearWitness;CONTAINED:hypothesis	10.9
+PF.Analytic.T3SymEigenvalueExtractionDischarge	PRISTINE		8.4
+PF.Analytic.T3SymFiniteRankTowerDischarge	FAILED	(d2),(f),(f),(f)|CONTAINED:PrincipiaTractalis.T3SymCompactSelfAdjointApproximation;CONTAINED:PrincipiaTractalis.T3SymFiniteRankTower;CONTAINED:hypothesis	13.5
+PF.Analytic.T3SymLinearStructureDischarge	FAILED	(d2)|DEAD:PrincipiaTractalis.T3AdjointLinearStructure.norm_le;DEAD:PrincipiaTractalis.T3AdjointLinearStructure.smul;DEAD:PrincipiaTractalis.T3LinearStructure.add;DEAD:PrincipiaTractalis.T3LinearStructure.norm_le;DEAD:PrincipiaTractalis.T3LinearStructure.smul	10.5
+PF.Analytic.T3SymMercerTailDischarge	FAILED	(e)|	31.4
+PF.Analytic.T3SymMercerTailT3SymDischarge	PRISTINE		9.6
+PF.Analytic.TraceLimit	PRISTINE		10.1
+PF.Analytic.TridiagonalGaugeInvariance	PRISTINE		5.5
+PF.Analytic.TrigBookBrackets	PRISTINE		11.8
+PF.Analytic.TruncatedOperatorPSD	PRISTINE		8.0
+PF.Analytic.TsumHankelAgreement	FAILED	(d2),(f),(f)|CONTAINED:Eq;CONTAINED:hypothesis	11.1
+PF.Analytic.USlitSimplyConnected	PRISTINE		9.1
+PF.Analytic.UnifiedClayClosureDualCitationAggregate_r299	FAILED	(d2)|DEAD:PrincipiaTractalis.UnifiedClayClosureDualCitationAggregate.ClayClosureBundleDualCitationAggregate.cohen2025_ch21_s4_manuscript;DEAD:PrincipiaTractalis.UnifiedClayClosureDualCitationAggregate.ClayClosureBundleDualCitationAggregate.dirichlet1858_original_lectures;DEAD:PrincipiaTractalis.UnifiedClayClosureDualCitationAggregate.ClayClosureBundleDualCitationAggregate.odlyzko1987_foundational;DEAD:PrincipiaTractalis.UnifiedClayClosureDualCitationAggregate.ClayClosureBundleDualCitationAggregate.platt2011_rigorous_verified;DEAD:PrincipiaTractalis.UnifiedClayClosureDualCitationAggregate.ClayClosureBundleDualCitationAggregate.riemann1859_original_conjecture;DEAD:PrincipiaTractalis.UnifiedClayClosureDualCitationAggregate.ClayClosureBundleDualCitationAggregate.titchmarsh1951_s21_modern_classical	21.6
+PF.Analytic.UnifiedClayClosureViaBombieri2000ClayOfficialRH_r294	FAILED	(e)|	14.0
+PF.Analytic.UnifiedClayClosureViaCohen2025Ch21CanonicalPair_r292	FAILED	(d2),(e)|CONTAINED:PrincipiaTractalis.UnifiedClayClosureViaCohen2025Ch21CanonicalPair.Cohen2025_Ch21_S4_CanonicalAlphaPair.left;CONTAINED:PrincipiaTractalis.UnifiedClayClosureViaCohen2025Ch21CanonicalPair.Cohen2025_Ch21_S4_CanonicalAlphaPair.right	10.2
+PF.Analytic.UnifiedClayClosureViaDirichlet1858OriginalLectures_r298	FAILED	(e)|	13.2
+PF.Analytic.UnifiedClayClosureViaFullyAtomicResiduals_r283	FAILED	(d2),(e)|CONTAINED:PrincipiaTractalis.TuringEncoding.PolylogEigenvalueConjecture.left.left;CONTAINED:PrincipiaTractalis.TuringEncoding.PolylogEigenvalueConjecture.left.right;CONTAINED:PrincipiaTractalis.TuringEncoding.PolylogEigenvalueConjecture.right.left;CONTAINED:PrincipiaTractalis.TuringEncoding.PolylogEigenvalueConjecture.right.right;CONTAINED:PrincipiaTractalis.UnifiedClayClosureViaFullyAtomicResiduals.PolylogAtomic_HeurBranchSelection.left;CONTAINED:PrincipiaTractalis.UnifiedClayClosureViaFullyAtomicResiduals.PolylogAtomic_HeurBranchSelection.right	10.8
+PF.Analytic.UnifiedClayClosureViaHardyAndRH_r284	PRISTINE		10.6
+PF.Analytic.UnifiedClayClosureViaHardyAtomic_r282	PRISTINE		9.9
+PF.Analytic.UnifiedClayClosureViaIBMQuantumEmpiricalCanonicalPair_r296	FAILED	(e)|	10.1
+PF.Analytic.UnifiedClayClosureViaOdlyzkoNamedXi_r293	FAILED	(e)|	10.9
+PF.Analytic.UnifiedClayClosureViaPlatt2011RigorousXi_r297	FAILED	(e)|	13.3
+PF.Analytic.UnifiedClayClosureViaRefinedDirichlet1858AndCanonicalPair_r291	FAILED	(d2),(e)|DEAD:PrincipiaTractalis.UnifiedClayClosureViaRefinedDirichlet1858AndCanonicalPair.ClayClosureBundleViaRefinedDirichlet1858AndCanonicalPair.dirichlet1858_powerseries_limit;DEAD:PrincipiaTractalis.UnifiedClayClosureViaRefinedDirichlet1858AndCanonicalPair.ClayClosureBundleViaRefinedDirichlet1858AndCanonicalPair.riemann1859_hypothesis;DEAD:PrincipiaTractalis.UnifiedClayClosureViaRefinedDirichlet1858AndCanonicalPair.ClayClosureBundleViaRefinedDirichlet1858AndCanonicalPair.xi_positive_at_15	11.1
+PF.Analytic.UnifiedClayClosureViaRouteBAndFullPinning_r287	FAILED	(e)|	10.4
+PF.Analytic.UnifiedClayClosureViaRouteBAndPPinning_r286	FAILED	(e)|	11.4
+PF.Analytic.UnifiedClayClosureViaRouteBAndRH_r285	PRISTINE		10.5
+PF.Analytic.UnifiedClayClosureViaRouteBRefinedDirichlet1858AndFullPinning_r290	PRISTINE		9.1
+PF.Analytic.UnifiedClayClosureViaRouteBSpecificXiAndFullPinning_r288	FAILED	(e)|	11.6
+PF.Analytic.UnifiedClayClosureViaRouteBSpecificXiAndRiemann1859AndFullPinning_r289	FAILED	(e)|	9.8
+PF.Analytic.UnifiedClayClosureViaTitchmarsh1951DirichletBoundary_r295	FAILED	(e)|	12.1
+PF.Analytic.VariationalRayleigh	FAILED	(d),(e)|	7.6
+PF.Analytic.Xi15CompletedZeta0Reduction_r308	PRISTINE		12.7
+PF.Analytic.XiExplicitFactorization_r304	PRISTINE		13.4
+PF.Analytic.XiOnLineZero	PRISTINE		20.0
+PF.Analytic.XiOnLineZeroConstants	PRISTINE		21.8
+PF.Analytic.XiOnLineZeroCore	PRISTINE		9.6
+PF.Analytic.XiOnLineZeroCoreT15	PRISTINE		8.8
+PF.Analytic.XiOnLineZeroT15	PRISTINE		19.1
+PF.Analytic.XiPanels.Seg01	PRISTINE		5.3
+PF.Analytic.XiPanels.Seg01P1	PRISTINE		8.4
+PF.Analytic.XiPanels.Seg01P2	PRISTINE		8.5
+PF.Analytic.XiPanels.Seg01P3	PRISTINE		6.7
+PF.Analytic.XiPanels.Seg02	PRISTINE		5.5
+PF.Analytic.XiPanels.Seg02P1	PRISTINE		8.3
+PF.Analytic.XiPanels.Seg02P2	PRISTINE		8.4
+PF.Analytic.XiPanels.Seg02P3	PRISTINE		6.6
+PF.Analytic.XiPanels.Seg03	PRISTINE		5.7
+PF.Analytic.XiPanels.Seg03P1	PRISTINE		8.2
+PF.Analytic.XiPanels.Seg03P2	PRISTINE		8.4
+PF.Analytic.XiPanels.Seg03P3	PRISTINE		5.6
+PF.Analytic.XiPanels.Seg04	PRISTINE		6.8
+PF.Analytic.XiPanels.Seg04P1	PRISTINE		8.4
+PF.Analytic.XiPanels.Seg04P2	PRISTINE		7.3
+PF.Analytic.XiPanels.Seg05	PRISTINE		5.7
+PF.Analytic.XiPanels.Seg05P1	PRISTINE		8.5
+PF.Analytic.XiPanels.Seg05P2	PRISTINE		9.7
+PF.Analytic.XiPanels.Seg05P3	PRISTINE		8.4
+PF.Analytic.XiPanels.Seg05P4	PRISTINE		6.5
+PF.Analytic.XiPanels.Seg06	PRISTINE		5.6
+PF.Analytic.XiPanels.Seg06P1	PRISTINE		9.5
+PF.Analytic.XiPanels.Seg06P2	PRISTINE		8.2
+PF.Analytic.XiPanels.Seg06P3	PRISTINE		8.6
+PF.Analytic.XiPanels.Seg06P4	PRISTINE		6.6
+PF.Analytic.XiPanels.Seg07	PRISTINE		6.7
+PF.Analytic.XiPanels.Seg07P1	PRISTINE		8.4
+PF.Analytic.XiPanels.Seg07P2	PRISTINE		8.2
+PF.Analytic.XiPanels.Seg07P3	PRISTINE		7.5
+PF.Analytic.XiPanels.Seg08	PRISTINE		5.5
+PF.Analytic.XiPanels.Seg08P1	PRISTINE		9.5
+PF.Analytic.XiPanels.Seg08P2	PRISTINE		8.2
+PF.Analytic.XiPanels.Seg08P3	PRISTINE		5.6
+PF.Analytic.XiPanels.Seg09	PRISTINE		5.7
+PF.Analytic.XiPanels.Seg09P1	PRISTINE		10.0
+PF.Analytic.XiPanels.Seg09P2	PRISTINE		8.4
+PF.Analytic.XiPanels.Seg09P3	PRISTINE		8.2
+PF.Analytic.XiPanels.Seg09P4	PRISTINE		8.5
+PF.Analytic.XiPanels.Seg09P5	PRISTINE		6.8
+PF.Analytic.XiPanels.Seg10	PRISTINE		5.4
+PF.Analytic.XiPanels.Seg10P1	PRISTINE		8.4
+PF.Analytic.XiPanels.Seg10P2	PRISTINE		8.5
+PF.Analytic.XiPanels.Seg10P3	PRISTINE		9.7
+PF.Analytic.XiPanels.Seg10P4	PRISTINE		6.4
+PF.Analytic.XiPanels.Seg11	PRISTINE		5.4
+PF.Analytic.XiPanels.Seg11P1	PRISTINE		8.4
+PF.Analytic.XiPanels.Seg11P2	PRISTINE		8.6
+PF.Analytic.XiPanels.Seg11P3	PRISTINE		8.6
+PF.Analytic.XiPanels.Seg12	PRISTINE		5.1
+PF.Analytic.XiPanels.Seg12P1	PRISTINE		8.3
+PF.Analytic.XiPanels.Seg12P2	PRISTINE		8.5
+PF.Analytic.XiPanels.Seg12P3	PRISTINE		9.4
+PF.Analytic.XiPanels.Seg12P4	PRISTINE		7.9
+PF.Analytic.XiPanels.Seg12P5	PRISTINE		5.6
+PF.Analytic.XiPanels.Seg13	PRISTINE		5.9
+PF.Analytic.XiPanels.Seg13P1	PRISTINE		8.7
+PF.Analytic.XiPanels.Seg13P2	PRISTINE		9.1
+PF.Analytic.XiPanels.Seg13P3	PRISTINE		8.4
+PF.Analytic.XiPanels.Seg13P4	PRISTINE		8.7
+PF.Analytic.XiPanels.Seg13P5	PRISTINE		5.7
+PF.Analytic.XiPanels.Seg14	PRISTINE		6.4
+PF.Analytic.XiPanels.Seg14P1	PRISTINE		8.5
+PF.Analytic.XiPanels.Seg14P2	PRISTINE		7.6
+PF.Analytic.XiPanelsT15.Seg01	PRISTINE		5.6
+PF.Analytic.XiPanelsT15.Seg01P1	PRISTINE		9.2
+PF.Analytic.XiPanelsT15.Seg01P2	PRISTINE		8.4
+PF.Analytic.XiPanelsT15.Seg01P3	PRISTINE		5.5
+PF.Analytic.XiPanelsT15.Seg02	PRISTINE		5.8
+PF.Analytic.XiPanelsT15.Seg02P1	PRISTINE		8.5
+PF.Analytic.XiPanelsT15.Seg02P2	PRISTINE		9.5
+PF.Analytic.XiPanelsT15.Seg02P3	PRISTINE		5.6
+PF.Analytic.XiPanelsT15.Seg03	PRISTINE		5.7
+PF.Analytic.XiPanelsT15.Seg03P1	PRISTINE		8.5
+PF.Analytic.XiPanelsT15.Seg03P2	PRISTINE		9.3
+PF.Analytic.XiPanelsT15.Seg03P3	PRISTINE		5.8
+PF.Analytic.XiPanelsT15.Seg04	PRISTINE		5.5
+PF.Analytic.XiPanelsT15.Seg04P1	PRISTINE		8.4
+PF.Analytic.XiPanelsT15.Seg04P2	PRISTINE		7.5
+PF.Analytic.XiPanelsT15.Seg05	PRISTINE		6.4
+PF.Analytic.XiPanelsT15.Seg05P1	PRISTINE		8.6
+PF.Analytic.XiPanelsT15.Seg05P2	PRISTINE		8.3
+PF.Analytic.XiPanelsT15.Seg05P3	PRISTINE		8.5
+PF.Analytic.XiPanelsT15.Seg05P4	PRISTINE		7.5
+PF.Analytic.XiPanelsT15.Seg06	PRISTINE		5.5
+PF.Analytic.XiPanelsT15.Seg06P1	PRISTINE		8.5
+PF.Analytic.XiPanelsT15.Seg06P2	PRISTINE		8.2
+PF.Analytic.XiPanelsT15.Seg06P3	PRISTINE		9.1
+PF.Analytic.XiPanelsT15.Seg06P4	PRISTINE		6.6
+PF.Analytic.XiPanelsT15.Seg07	PRISTINE		5.5
+PF.Analytic.XiPanelsT15.Seg07P1	PRISTINE		8.4
+PF.Analytic.XiPanelsT15.Seg07P2	PRISTINE		8.4
+PF.Analytic.XiPanelsT15.Seg07P3	PRISTINE		8.4
+PF.Analytic.XiPanelsT15.Seg08	PRISTINE		5.6
+PF.Analytic.XiPanelsT15.Seg08P1	PRISTINE		8.4
+PF.Analytic.XiPanelsT15.Seg08P2	PRISTINE		8.5
+PF.Analytic.XiPanelsT15.Seg08P3	PRISTINE		6.6
+PF.Analytic.XiPanelsT15.Seg09	PRISTINE		5.6
+PF.Analytic.XiPanelsT15.Seg09P1	PRISTINE		8.5
+PF.Analytic.XiPanelsT15.Seg09P2	PRISTINE		8.2
+PF.Analytic.XiPanelsT15.Seg09P3	PRISTINE		8.5
+PF.Analytic.XiPanelsT15.Seg09P4	PRISTINE		9.4
+PF.Analytic.XiPanelsT15.Seg09P5	PRISTINE		5.5
+PF.Analytic.XiPanelsT15.Seg10	PRISTINE		5.4
+PF.Analytic.XiPanelsT15.Seg10P1	PRISTINE		8.3
+PF.Analytic.XiPanelsT15.Seg10P2	PRISTINE		9.5
+PF.Analytic.XiPanelsT15.Seg10P3	PRISTINE		8.6
+PF.Analytic.XiPanelsT15.Seg10P4	PRISTINE		6.3
+PF.Analytic.XiPanelsT15.Seg11	PRISTINE		5.7
+PF.Analytic.XiPanelsT15.Seg11P1	PRISTINE		8.4
+PF.Analytic.XiPanelsT15.Seg11P2	PRISTINE		9.3
+PF.Analytic.XiPanelsT15.Seg11P3	PRISTINE		7.5
+PF.Analytic.XiPanelsT15.Seg12	PRISTINE		5.5
+PF.Analytic.XiPanelsT15.Seg12P1	PRISTINE		8.5
+PF.Analytic.XiPanelsT15.Seg12P2	PRISTINE		9.8
+PF.Analytic.XiPanelsT15.Seg12P3	PRISTINE		8.4
+PF.Analytic.XiPanelsT15.Seg12P4	PRISTINE		8.5
+PF.Analytic.XiPanelsT15.Seg12P5	PRISTINE		5.5
+PF.Analytic.XiPanelsT15.Seg13	PRISTINE		6.5
+PF.Analytic.XiPanelsT15.Seg13P1	PRISTINE		8.5
+PF.Analytic.XiPanelsT15.Seg13P2	PRISTINE		8.4
+PF.Analytic.XiPanelsT15.Seg13P3	PRISTINE		8.5
+PF.Analytic.XiPanelsT15.Seg13P4	PRISTINE		9.4
+PF.Analytic.XiPanelsT15.Seg13P5	PRISTINE		5.6
+PF.Analytic.XiPanelsT15.Seg14	PRISTINE		5.7
+PF.Analytic.XiPanelsT15.Seg14P1	PRISTINE		8.3
+PF.Analytic.XiPanelsT15.Seg14P2	PRISTINE		7.6
+PF.Analytic.XiPositiveAt15Reduction_r307	PRISTINE		10.9
+PF.Analytic.XiQuadrature	PRISTINE		22.6
+PF.Analytic.XiRealWitness	PRISTINE		26.4
+PF.Analytic.XiThetaIntegral	PRISTINE		39.4
+PF.Analytic.YoungConvolutionL1L2_2026_11_15	PRISTINE		5.5
+PF.Analytic.ZBookNeOne	PRISTINE		8.4
+PF.Analytic.ZetaBridgeDischarge	FAILED	(e)|	11.1
+PF.Analytic.ZetaShiftBoundDischarge	PRISTINE		17.8
+PF.Analytic.ZetaShiftBoundNegNat	PRISTINE		12.4
+PF.Analytic.ZetaShiftBoundPosNat	PRISTINE		23.7
+PF.AppA_R_f_ResonanceCoefficientsRefutationAttempt	FAILED	(e),(f),(f),(f)|	12.3
+PF.AxiomCheck_2026_06_23	PRISTINE		2.3
+PF.AxiomCheck_All_2026_06_25	PRISTINE		1.7
+PF.AxiomCheck_Lambda_2026_06_24	PRISTINE		1.7
+PF.AxiomElimination_Definitions	FAILED	(d2)|DEAD:PrincipiaTractalis.AxiomElimination.TMConfig.head;DEAD:PrincipiaTractalis.AxiomElimination.TMConfig.state	15.5
+PF.AxiomElimination_Numerical	PRISTINE		10.2
+PF.BSDAnchorFromH3ExponentDatum_r341	FAILED	(d2)|CONTAINED:PrincipiaTractalis.NSAlphaFromH3ExponentSum.RealisesNS_forced.left	7.5
+PF.BSDCoatesWilesRankZeroAttempt	FAILED	(e),(f),(f),(f)|	9.7
+PF.BSDConductorAttempt	PRISTINE		12.9
+PF.BSDFrobeniusTraceAttempt	FAILED	(e)|	10.8
+PF.BSDFrobeniusTraceExtended	FAILED	(e)|	28.4
+PF.BSDGaloisPairConcordance	PRISTINE		11.5
+PF.BSDLFunctionBridgeRank0	PRISTINE		11.5
+PF.BSDLFunctionEvaluationAttempt	FAILED	(d),(d2),(e)|CONTAINED:PrincipiaTractalis.BSDLFunctionEvaluationAttempt.LSeriesMatchesLMFDBAnchor.right	9.1
+PF.BSDLPartialEvaluationAttempt	PRISTINE		19.7
+PF.BSDLPartialEvaluationExtendedAttempt	PRISTINE		41.0
+PF.BSDLPartialOscillationAnalysisAttempt	PRISTINE		16.7
+PF.BSDModularFormAnAgreementAttempt	FAILED	(e)|	21.3
+PF.BSDMordellWeilRankZeroTyped	FAILED	(d2),(f),(f),(f)|CONTAINED:PrincipiaTractalis.BSDCoatesWilesRankZeroAttempt.MordellWeilRankZeroOf;CONTAINED:PrincipiaTractalis.BSDMordellWeilRankZeroTyped.MordellWeilRankZeroTyped.right.right.right;CONTAINED:hypothesis;VACUOUS:hypothesis	12.1
+PF.BSDMordellWeilRankZeroTypedEmpiricalAnchor	FAILED	(d),(d2),(f),(f),(f),(f),(f),(f)|CONTAINED:PrincipiaTractalis.BSDMordellWeilRankZeroTyped.MordellWeilRankZeroTyped.left.left;CONTAINED:PrincipiaTractalis.BSDMordellWeilRankZeroTyped.MordellWeilRankZeroTyped.left.right.left;CONTAINED:PrincipiaTractalis.BSDMordellWeilRankZeroTyped.MordellWeilRankZeroTyped.right.left;CONTAINED:PrincipiaTractalis.BSDMordellWeilRankZeroTyped.MordellWeilRankZeroTyped.right.right.left;CONTAINED:PrincipiaTractalis.BSDMordellWeilRankZeroTyped.MordellWeilRankZeroTyped.right.right.right;CONTAINED:PrincipiaTractalis.BSDMordellWeilRankZeroTypedEmpiricalAnchor.IBMHardwareAlphaBSDEmpiricalAnchor.left	16.3
+PF.BSDNSCrossMillenniumBridge	PRISTINE		15.5
+PF.BSDRankBlindUniversalConcordance	FAILED	(d2)|CONTAINED:PrincipiaTractalis.BSDRankBlindUniversalConcordance.BSDFrameworkInstance.eigenvalue_anchor_lb;CONTAINED:PrincipiaTractalis.BSDRankBlindUniversalConcordance.BSDFrameworkInstance.eigenvalue_anchor_ub;DEAD:PrincipiaTractalis.BSDRankBlindUniversalConcordance.BSDFrameworkInstance.galois_NP_separation;DEAD:PrincipiaTractalis.BSDRankBlindUniversalConcordance.BSDFrameworkInstance.galois_RH_separation;DEAD:PrincipiaTractalis.BSDRankBlindUniversalConcordance.BSDFrameworkInstance.rank_is_manuscript_label	8.4
+PF.BSDRankChainReal_r182	PRISTINE		7.5
+PF.BSDRankDistinctionAttempt	PRISTINE		11.7
+PF.BSDRankFourFiveFrameworks	PRISTINE		11.9
+PF.BSDRankOneFromGenerator_2026_12_01	FAILED	(e)|	12.1
+PF.BSDRankSignBridge	FAILED	(d),(e),(f),(f)|	5.1
+PF.BSDRankSignBridgeObstruction_2026_10_15	PRISTINE		9.8
+PF.BSDRankThreeCurveFramework	PRISTINE		9.8
+PF.BSDRankTwoCurveFramework	PRISTINE		8.3
+PF.BSDRankUpperBound_2026_12_01	FAILED	(e)|	15.0
+PF.BSDRankZeroFullArgumentAttempt	PRISTINE		14.2
+PF.BSDSubstratePositionExtendedPartialDischarge_2026_11_15	PRISTINE		11.1
+PF.BSDSubstratePositionFullRankOneBundle_2026_11_16	PRISTINE		6.4
+PF.BSDSubstratePositionPartialDischarge_2026_11_15	PRISTINE		7.5
+PF.BSDSubstratePositionStrengthening_2026_11_15	FAILED	(e),(f),(f)|	6.3
+PF.BSDSubstratePosition_2026_11_15	FAILED	(e)|	5.3
+PF.BSDWilesModularityAttempt	FAILED	(e),(f),(f),(f)|	10.9
+PF.BSD_BoundedEncodingHonest	FAILED	(d2)|DEAD:PrincipiaTractalis.BSD.BoundedEncoding.RankLowerBoundWitness.alg_evidence;DEAD:PrincipiaTractalis.BSD.BoundedEncoding.RankLowerBoundWitness.r_alg_lb	10.5
+PF.BSD_ClayLiteralClosureAttempt	FAILED	(e),(f),(f),(f),(f)|	19.2
+PF.BSD_DirectDischargeAttempt	FAILED	(e)|	8.5
+PF.BSD_E32a3_RankZero_Discharge	FAILED	(d2)|CONTAINED:PrincipiaTractalis.BSDCoatesWilesRankZeroAttempt.hasCM.left;CONTAINED:PrincipiaTractalis.BSDCoatesWilesRankZeroAttempt.hasCM.right.left;CONTAINED:PrincipiaTractalis.BSDCoatesWilesRankZeroAttempt.hasCM.right.right.left;CONTAINED:PrincipiaTractalis.BSDMordellWeilRankZeroTyped.TorsionSubgroupHasOrderFour;CONTAINED:hypothesis	7.8
+PF.BSD_FrameworkMillenniumAnswer	PRISTINE		5.6
+PF.BSD_GrossZagier1986Formalization	FAILED	(d2),(f),(f),(f)|DEAD:PrincipiaTractalis.BSD_GrossZagier1986Formalization.ImaginaryQuadraticData.d_K;DEAD:PrincipiaTractalis.BSD_GrossZagier1986Formalization.ImaginaryQuadraticData.d_K_neg	11.5
+PF.BSD_HeegnerHypothesis_Faithful_2026_11_21	FAILED	(d2),(e)|DEAD:PrincipiaTractalis.BSD_GrossZagier1986Formalization.ImaginaryQuadraticData.d_K_neg	16.6
+PF.BSD_HeegnerMirrorRedundancyBridges_2026_10_17	PRISTINE		11.6
+PF.BSD_HeegnerMirrorRetirement_2026_11_11	PRISTINE		11.6
+PF.BSD_HeegnerRank1Proof	FAILED	(d2),(e),(f),(f),(f),(f)|VACUOUS:hypothesis	13.0
+PF.BSD_HeegnerRank1ProofE101a1	FAILED	(d2)|VACUOUS:hypothesis	11.2
+PF.BSD_HeegnerRank1ProofE102a1	FAILED	(d2)|VACUOUS:hypothesis	11.5
+PF.BSD_HeegnerRank1ProofE106a1	FAILED	(d2)|VACUOUS:hypothesis	12.3
+PF.BSD_HeegnerRank1ProofE131a1	FAILED	(d2)|VACUOUS:hypothesis	11.4
+PF.BSD_HeegnerRank1ProofE141a1	FAILED	(d2)|VACUOUS:hypothesis	12.5
+PF.BSD_HeegnerRank1ProofE43a1	FAILED	(d2)|VACUOUS:hypothesis	11.9
+PF.BSD_HeegnerRank1ProofE53a1	FAILED	(d2)|VACUOUS:hypothesis	11.4
+PF.BSD_HeegnerRank1ProofE61a1	FAILED	(d2)|VACUOUS:hypothesis	12.6
+PF.BSD_HeegnerRank1ProofE79a1	FAILED	(d2)|VACUOUS:hypothesis	11.5
+PF.BSD_HeegnerRank1ProofE83a1	FAILED	(d2)|VACUOUS:hypothesis	11.6
+PF.BSD_HeegnerRank1ProofE89a1	FAILED	(d2)|VACUOUS:hypothesis	12.4
+PF.BSD_HeegnerRank1ProofE91a1	FAILED	(d2)|VACUOUS:hypothesis	11.4
+PF.BSD_HeegnerThirteenCurvesBundle	PRISTINE		5.9
+PF.BSD_Kolyvagin1990Formalization	FAILED	(d2),(e),(f),(f)|CONTAINED:PrincipiaTractalis.BSD_Kolyvagin1990Formalization.HeegnerPointInfiniteOrder;CONTAINED:hypothesis;VACUOUS:hypothesis	10.9
+PF.BSD_LSeriesAbsConvergenceDischarge	FAILED	(e)|	10.2
+PF.BSD_LSeriesConvergenceScaffold	FAILED	(d2),(e)|CONTAINED:PrincipiaTractalis.BSDMordellWeilRankZeroTyped.TorsionSubgroupHasOrderFour;CONTAINED:hypothesis;CONTAINED:modus	11.6
+PF.BSD_MathlibWeierstrassCurveRankExists_Discharge	PRISTINE		8.5
+PF.BSD_MultiCMRankZeroBatch	FAILED	(d2),(e)|CONTAINED:PrincipiaTractalis.BSDCoatesWilesRankZeroAttempt.hasCM.left;CONTAINED:PrincipiaTractalis.BSDCoatesWilesRankZeroAttempt.hasCM.right.left;CONTAINED:PrincipiaTractalis.BSDCoatesWilesRankZeroAttempt.hasCM.right.right.left	17.0
+PF.BSD_Rank2AttemptE389a1	FAILED	(d2),(f),(f)|VACUOUS:hypothesis	12.6
+PF.BSD_RankWitnessTypedUpgrade	FAILED	(d2),(e),(f),(f)|CONTAINED:PrincipiaTractalis.BSD_RankWitnessTypedUpgrade.RankCertificateTyped.rankWitness;CONTAINED:PrincipiaTractalis.BSD_RankWitnessTypedUpgrade.RankCertificateTyped.selmerWitness;CONTAINED:PrincipiaTractalis.BSD_RankWitnessTypedUpgrade.RankWitnessTyped;CONTAINED:hypothesis;DEAD:PrincipiaTractalis.BSD_RankWitnessTypedUpgrade.RankCertificateTyped.lValueWitness;DEAD:PrincipiaTractalis.BSD_RankWitnessTypedUpgrade.RankCertificateTyped.selmerWitness	11.1
+PF.BSD_SubstrateBulletproofClosure	PRISTINE		5.7
+PF.BSD_Wave56RankZeroActualDischargeAttempt	FAILED	(d2)|CONTAINED:PrincipiaTractalis.BSD_Wave56RankZeroActualDischargeAttempt.BSD_RankZero_E32a3_Statement.left;CONTAINED:PrincipiaTractalis.BSD_Wave56RankZeroActualDischargeAttempt.BSD_RankZero_E32a3_Statement.right.left;CONTAINED:PrincipiaTractalis.BSD_Wave56RankZeroActualDischargeAttempt.BSD_RankZero_E32a3_Statement.right.right.right	13.6
+PF.BSD_WilesModularityAnalyticContinuationDischarge	FAILED	(d2),(e),(f),(f)|CONTAINED:PrincipiaTractalis.BSD_WilesModularityAnalyticContinuationDischarge.ModularFormYieldsAnalyticContinuation;CONTAINED:hypothesis;VACUOUS:hypothesis	13.0
+PF.Basic	PRISTINE		0.9
+PF.BiAdditive5077a1_r167	FAILED	(d2)|CONTAINED:Eq;CONTAINED:LE.le;CONTAINED:hypothesis	32.5
+PF.BiAdditiveUniversal_r201	FAILED	(d2)|CONTAINED:Eq;CONTAINED:LE.le;CONTAINED:hypothesis	352.4
+PF.BochnerMinlos	FAILED	(d2)|DEAD:PrincipiaTractalis.GaussianCharacteristic.continuous;DEAD:PrincipiaTractalis.GaussianCharacteristic.positive;DEAD:PrincipiaTractalis.GaussianCharacteristic.symmetric	5.4
+PF.Bulletproof_FrameworkClosure	PRISTINE		1.9
+PF.CanheightMultiple389a1_r151	PRISTINE		20.9
+PF.CanheightMultiple5077a1_r165	PRISTINE		20.8
+PF.CanheightParallelogram389a1_r150	PRISTINE		14.1
+PF.CanheightParallelogram5077a1_r164	PRISTINE		15.2
+PF.CanheightParallelogramUniversal_r200	PRISTINE		148.1
+PF.CanonicalHeight389a1_r147	PRISTINE		28.6
+PF.CanonicalHeight5077a1_r156	PRISTINE		30.4
+PF.CanonicalHeightGeneric_r171	FAILED	(d2)|DEAD:PrincipiaTractalis.CanonicalHeightGeneric.HeightWindow.nonneg;DEAD:PrincipiaTractalis.CanonicalHeightGeneric.HeightWindow.one_le	11.3
+PF.CanonicalHeightUnique_r173	FAILED	(d2)|DEAD:PrincipiaTractalis.CanonicalHeightGeneric.HeightWindow.nonneg;DEAD:PrincipiaTractalis.CanonicalHeightGeneric.HeightWindow.one_le	7.7
+PF.CantorDimension_r206	PRISTINE		13.6
+PF.CantorFunction_r207	PRISTINE		32.9
+PF.Ch01Ch03Ch04Ch06FoundationDefects	PRISTINE		13.9
+PF.Ch07Ch14NumericRefutationAttempt	PRISTINE		8.9
+PF.Ch08Ch14ModifiedRelativity	PRISTINE		10.9
+PF.Ch09QuantumEnhancementRefutationAttempt	PRISTINE		9.2
+PF.Ch10FractalDimensionRelationAudit	PRISTINE		10.6
+PF.Ch11AnomalyCancellationRefutationAttempt	PRISTINE		8.7
+PF.Ch11MuonG2RefutationAttempt	PRISTINE		9.1
+PF.Ch11PredictionsFormalized_r349	PRISTINE		10.7
+PF.Ch12Ch13Ch28Ch34PhysicsDefects	PRISTINE		14.5
+PF.Ch17Ch18ConsciousnessOperatorDomain	PRISTINE		10.3
+PF.Ch19MassFormulaRefutationAttempt	PRISTINE		7.3
+PF.Ch20Ch25NumericObstructions	PRISTINE		12.5
+PF.Ch21CompactnessGapObstruction	PRISTINE		9.7
+PF.Ch22EmergencePointSpectrum	PRISTINE		12.3
+PF.Ch23Ch24MillenniumNumerics	PRISTINE		14.0
+PF.Ch24CurveANonTorsion_2026_10_15	PRISTINE		18.5
+PF.Ch24CurveARankGeOne_2026_10_15	PRISTINE		13.6
+PF.Ch24Descent2TorsionBookkeeping_2026_10_17	PRISTINE		5.7
+PF.Ch24Descent2TorsionCore_2026_10_17	PRISTINE		5.2
+PF.Ch24Descent2TorsionRatBridge_2026_10_17	PRISTINE		7.3
+PF.Ch24DescentSub2TorsionBookkeeping_2026_11_14	PRISTINE		7.0
+PF.Ch24DescentSub2TorsionCore_2026_11_14	PRISTINE		10.4
+PF.Ch24DescentSub2TorsionRatBridge_2026_11_14	PRISTINE		9.3
+PF.Ch24EcurveFintype_2026_11_11	PRISTINE		6.5
+PF.Ch24RankRegistry_2026_12_01	PRISTINE		9.4
+PF.Ch26VacuumEnergyRefutationAttempt	PRISTINE		10.5
+PF.Ch27QuipuCoherenceRefutationAttempt	PRISTINE		8.1
+PF.Ch29AdjustedImprovementRefutation	PRISTINE		10.1
+PF.Ch29DofRefutationAttempt	PRISTINE		9.6
+PF.Ch2FormsAgreeOnDensityShape_2026_11_26	PRISTINE		15.9
+PF.Ch2ThresholdSelection	PRISTINE		11.8
+PF.Ch2ThresholdZ13Exclusion	FAILED	(d2)|CONTAINED:modus	14.6
+PF.Ch30Ch31Ch32ClinicalStatistics	PRISTINE		12.3
+PF.Chaos.RotationPlanesDimensionThree_r394	PRISTINE		6.8
+PF.ChernWeil	FAILED	(d2),(e),(f),(f)|CONTAINED:GE.ge;CONTAINED:hypothesis;DEAD:PrincipiaTractalis.ConsciousnessState.coherent;DEAD:PrincipiaTractalis.SecondChernCharacter.bounded	9.6
+PF.ChernWeilDegree4SignIndefinite_2026_11_26	PRISTINE		13.3
+PF.ChernWeilDensityInvariantUnbounded_2026_11_26	PRISTINE		11.3
+PF.ChiNormLevelThree_r224	PRISTINE		17.0
+PF.ChiNormUnity_r221	PRISTINE		10.1
+PF.ClassicalAnchoringMetaCapstone_2026_06_17	PRISTINE		5.3
+PF.Collapse.RateModulation	PRISTINE		11.7
+PF.ConjunctionOfEvidence	PRISTINE		7.4
+PF.Consciousness.BCleanPhaseConsciousnessCommutatorBridge	PRISTINE		14.4
+PF.Consciousness.Ch12MassIITBridge	PRISTINE		14.6
+PF.Consciousness.Ch12QFTLagrangian	FAILED	(d2),(e)|CONTAINED:hypothesis;DEAD:PrincipiaTractalis.Consciousness.Ch12QFT.ConsciousnessCouplings.g_psiC;DEAD:PrincipiaTractalis.Consciousness.Ch12QFT.ConsciousnessCouplings.kappa;DEAD:PrincipiaTractalis.Consciousness.Ch12QFT.ConsciousnessCouplings.lambda	13.8
+PF.Consciousness.Ch2PhiBridge	FAILED	(e)|	7.4
+PF.Consciousness.Ch2PhiBridgeDischarge	FAILED	(e)|	11.0
+PF.Consciousness.Ch32AlphaNPSpecificity	PRISTINE		10.3
+PF.Consciousness.ChernCharacter	PRISTINE		20.0
+PF.Consciousness.ChurnKineticDensity_2026_10_08	PRISTINE		9.8
+PF.Consciousness.ChurnStressTensorNoUniqueness	FAILED	(d2)|CONTAINED:modus	9.7
+PF.Consciousness.ChurnUHFScaling_2026_11_26	PRISTINE		11.3
+PF.Consciousness.ClinicalCh2Calibration	PRISTINE		7.1
+PF.Consciousness.ConsciousnessLpNatSubstrate	FAILED	(e)|	8.7
+PF.Consciousness.ConsciousnessNonMultiplicativeC	FAILED	(e)|	9.1
+PF.Consciousness.ConsciousnessOdlyzko100Substrate	FAILED	(e),(f),(f),(f)|	8.3
+PF.Consciousness.ConsciousnessOdlyzko10Substrate	FAILED	(e),(f),(f),(f)|	7.8
+PF.Consciousness.ConsciousnessOperatorC	FAILED	(e)|	5.2
+PF.Consciousness.ConsciousnessOperatorCNonTrivial	PRISTINE		8.4
+PF.Consciousness.ConsciousnessP6InfiniteDimSubstrate	FAILED	(e)|	13.7
+PF.Consciousness.ConsciousnessRHBridge	FAILED	(e)|	7.8
+PF.Consciousness.ConsciousnessRHBridgeWave35Witnesses	FAILED	(e)|	10.5
+PF.Consciousness.ConsciousnessRHBridgeWave36InfiniteSubstrate	FAILED	(e)|	16.1
+PF.Consciousness.ConsciousnessRHBridgeWave38InfiniteZeroSet	FAILED	(e)|	16.1
+PF.Consciousness.ConsciousnessRHBridgeWitnesses	FAILED	(d),(d2),(e)|DEAD:PrincipiaTractalis.ConsciousnessRHSubstrate.zeroSet;DEAD:PrincipiaTractalis.ConsciousnessRHSubstrate.zero_set_on_critical_line	14.5
+PF.Consciousness.FractalResonance	FAILED	(e)|	23.5
+PF.Consciousness.FrobeniusChurn	PRISTINE		10.6
+PF.Consciousness.H3IcosahedralConsciousnessOperatorBridge	PRISTINE		12.5
+PF.Consciousness.Mechanism3HermitianSweetSpot	FAILED	(e)|	5.7
+PF.Consciousness.MicroMacroScaleBridge	FAILED	(e)|	14.4
+PF.Consciousness.MillenniumConnection	FAILED	(e)|	9.4
+PF.Consciousness.MuonG2Prediction	PRISTINE		8.6
+PF.Consciousness.NeutrinoHierarchyRatio	PRISTINE		8.7
+PF.Consciousness.PhaseFactorAlgebra	PRISTINE		8.9
+PF.Consciousness.PhaseFactorFirstOrder	PRISTINE		6.0
+PF.Consciousness.PhiCorrectionAtOne	PRISTINE		6.6
+PF.Consciousness.QuantumClassicalDecoherenceThreshold	FAILED	(e)|	20.2
+PF.Consciousness.QuantumComputerMaxSpeedup	PRISTINE		11.0
+PF.Consciousness.QuantumGravityEntanglementResonance	FAILED	(d2),(e)|CONTAINED:modus	9.1
+PF.Consciousness.RfAlphaScalingConstantBase3	PRISTINE		10.8
+PF.Consciousness.RfAtAlphaOneIsNegEta	FAILED	(e)|	8.7
+PF.Consciousness.RfAtAlphaOneToZetaUniversal_2026_11_16	PRISTINE		8.0
+PF.Consciousness.RfAtAlphaTwoIsZeta	PRISTINE		6.9
+PF.Consciousness.SpacetimeEmergenceUpgrade_2026_11_24	PRISTINE		8.3
+PF.Consciousness.TimelessField	FAILED	(d2),(e),(f),(f),(f)|DEAD:PrincipiaTractalis.SecondChernCharacter.bounded	9.2
+PF.Consciousness.TimelessFieldConcreteMorphism	PRISTINE		7.7
+PF.Consciousness.TimelessFieldKTheoryUpgrade	FAILED	(d2)|CONTAINED:Nonempty;CONTAINED:PrincipiaTractalis.TimelessField.KTheoryOfTimelessFieldStructured.right;CONTAINED:hypothesis	9.3
+PF.Consciousness.TimelessFieldPartialTraceMorphism	PRISTINE		9.4
+PF.Consciousness.WBosonMassAnomaly	PRISTINE		10.2
+PF.Consciousness.WeinsteinGUResonantRescue	FAILED	(d2),(f),(f)|DEAD:PrincipiaTractalis.WeinsteinGUResonantRescue.ResonantQuantumGeometryCorrection.Psi_RQG_amp_squared;DEAD:PrincipiaTractalis.WeinsteinGUResonantRescue.ResonantQuantumGeometryCorrection.amp_squared_eq_ch2	14.2
+PF.Consciousness.XENONExactMatch	PRISTINE		8.8
+PF.ConsciousnessNSBKMBridge	FAILED	(d),(d2),(f),(f)|DEAD:PrincipiaTractalis.ConsciousnessOperatorC.ConsciousnessSubstrate.rho	10.9
+PF.ConsciousnessRelativityAsymmetry_2026_11_26	PRISTINE		13.7
+PF.Corpus10PillarDichotomy_r235	PRISTINE		11.1
+PF.CorpusSharpBracketCapstone_r249	PRISTINE		7.7
+PF.CorpusSharpBracketComplete_r251	PRISTINE		5.8
+PF.CorpusSigmaSignDichotomy_r231	PRISTINE		15.9
+PF.Cosmology.CounterRotatingVorticesZeroPointFreeEnergy	FAILED	(d2),(e),(f),(f)|CONTAINED:PrincipiaTractalis.Cosmology.CounterRotatingVortexPair.counter_rotating;DEAD:PrincipiaTractalis.Cosmology.CounterRotatingVortexPair.counter_rotating	15.5
+PF.Cosmology.DarkEnergyAlphaRow_r390	PRISTINE		14.3
+PF.Cosmology.DarkEnergyQGClass_r391	PRISTINE		11.6
+PF.Cosmology.E6ChernIndex78pi	FAILED	(d),(f),(f)|	9.0
+PF.Cosmology.E6ChernWeil78piFirstPrinciplesAttempt	FAILED	(e),(f),(f)|	11.6
+PF.Cosmology.E6CrossDomainAnchor	PRISTINE		8.7
+PF.Cosmology.LambdaCDMRebuttalEnergyConservation	PRISTINE		13.8
+PF.Cosmology.LambdaEffCalibration	PRISTINE		8.2
+PF.Cosmology.LambdaEffParameterFreeCapstone	PRISTINE		11.8
+PF.Cosmology.LambdaEffSuppression	FAILED	(e)|	8.6
+PF.Cosmology.LambdaEffTypedUpgrade	FAILED	(d2)|CONTAINED:PrincipiaTractalis.Cosmology.ModifiedFriedmannBridge.friedmann;DEAD:PrincipiaTractalis.Cosmology.ModifiedFriedmannBridge.Lambda_0_pos;DEAD:PrincipiaTractalis.Cosmology.ModifiedFriedmannBridge.N_pos;DEAD:PrincipiaTractalis.Cosmology.ModifiedFriedmannBridge.rho_pos;DEAD:PrincipiaTractalis.Cosmology.ModifiedFriedmannBridge.theta_pos	11.9
+PF.Cosmology.LateTimeConsciousness	PRISTINE		8.9
+PF.Cosmology.SubstrateCPLCrossing_r388	PRISTINE		8.6
+PF.Cosmology.SubstrateCPLExcluded_r389	PRISTINE		7.2
+PF.Cosmology.SubstrateCPLPhantomCheck_r387	PRISTINE		7.5
+PF.Cosmology.VortexCavitationBridgeChecks	PRISTINE		14.1
+PF.Cosmology.VortexHelicityParityOdd_2026_11_23	PRISTINE		7.8
+PF.CrossAxisProductGapFills	PRISTINE		6.2
+PF.CrossConnectionCapstone	PRISTINE		6.8
+PF.CrossMillennium.AlphaValuesFirstPrinciples	FAILED	(d2)|CONTAINED:And.right	15.6
+PF.CrossMillenniumAlgebraicAxisCrossBridges	PRISTINE		4.0
+PF.CrossMillenniumDerivedConsequences	FAILED	(d2)|DEAD:PF.CrossMillenniumDerivedConsequences.AbstractAlphaSystem.αBSD;DEAD:PF.CrossMillenniumDerivedConsequences.AbstractAlphaSystem.αNS;DEAD:PF.CrossMillenniumDerivedConsequences.AbstractAlphaSystem.αP	9.4
+PF.CrossMillenniumHodgeNPRatios	PRISTINE		3.9
+PF.CrossMillenniumImplicationChains	FAILED	(d2),(e)|CONTAINED:PrincipiaTractalis.CrossMillenniumImplicationChains.RealisesP.right	11.9
+PF.CrossMillenniumMoreInvariants	FAILED	(d2)|CONTAINED:Membership.mem;CONTAINED:Membership.mem.right;CONTAINED:Units.inv_val;CONTAINED:hypothesis	116.5
+PF.CrossMillenniumOpenFrontierInventory	FAILED	(e),(f),(f),(f),(f),(f),(f)|	15.0
+PF.CrossMillenniumReverseChains	PRISTINE		11.6
+PF.CrossMillenniumSharedInvariants	PRISTINE		8.9
+PF.CrossProblemEquivalenceAttack	FAILED	(d),(d2),(e),(f)|DEAD:PrincipiaTractalis.HAlphaUniversal.alpha;DEAD:PrincipiaTractalis.HAlphaUniversal.alpha_pos;DEAD:PrincipiaTractalis.HAlphaUniversal.kernel	14.2
+PF.CrossQuadraticFieldBridge	FAILED	(e)|	33.0
+PF.CrossSubstrateConstants	FAILED	(d2)|CONTAINED:PrincipiaTractalis.CrossSubstrate.ThresholdClassifier.UsesCrossSubstrateThreshold;CONTAINED:hypothesis	11.4
+PF.CylindricalMeasures	FAILED	(d2),(e)|DEAD:PrincipiaTractalis.CharacteristicFunctional.continuous_at_zero;DEAD:PrincipiaTractalis.CharacteristicFunctional.normalized;DEAD:PrincipiaTractalis.CharacteristicFunctional.positive_definite;DEAD:PrincipiaTractalis.FiniteDimProjection.testFunctions	13.2
+PF.DigitWordSystem_r218	PRISTINE		23.8
+PF.Dirichlet1858AbelBridge_r275	FAILED	(e)|	6.9
+PF.DirichletEtaComplex_r267	PRISTINE		6.4
+PF.DirichletEtaConditionalConvergenceComplex_r277	PRISTINE		14.0
+PF.DirichletEtaConditionalConvergenceReal_r276	FAILED	(e)|	9.1
+PF.DirichletEtaExtAtNegOne_2026_11_18	PRISTINE		8.0
+PF.DirichletEtaExtAtTwo_2026_11_18	PRISTINE		7.4
+PF.DirichletEtaExtClosedFormsSpecific_2026_11_18	PRISTINE		7.8
+PF.DirichletEtaExtDifferentiableAtOneDisclosure_2026_11_16	PRISTINE		12.2
+PF.DirichletEtaExtDifferentiableAtOne_2026_11_17	PRISTINE		12.4
+PF.DirichletEtaExtDifferentiable_r278	FAILED	(e)|	12.8
+PF.DirichletEtaExtExtraFamilyDisjointFromZetaZeros_2026_11_18	PRISTINE		8.5
+PF.DirichletEtaExtExtraZeros_2026_11_18	PRISTINE		7.9
+PF.DirichletEtaExtFilledAnalytic_2026_11_18	PRISTINE		9.2
+PF.DirichletEtaExtFilledDifferentiable_2026_11_18	PRISTINE		7.7
+PF.DirichletEtaExtFilledNeZeroNearOne_2026_11_18	PRISTINE		8.5
+PF.DirichletEtaExtHalf_r270	PRISTINE		6.8
+PF.DirichletEtaExtNeZeroRightHalfPlane_2026_11_18	PRISTINE		8.2
+PF.DirichletEtaExtOneLeReZeroIsExtraFamily_2026_11_18	PRISTINE		8.8
+PF.DirichletEtaExtUniversalIdentity_2026_11_16	PRISTINE		6.2
+PF.DirichletEtaExtZerosCharacterization_2026_11_18	PRISTINE		6.4
+PF.DirichletEtaExtZetaZeroIff_2026_11_18	PRISTINE		7.3
+PF.DirichletEtaExtension_r269	PRISTINE		8.0
+PF.DirichletEtaExtraFamilyExhaustive_2026_11_18	PRISTINE		6.2
+PF.DirichletEtaExtraFamilyOnCriticalLine_2026_11_18	PRISTINE		5.2
+PF.DirichletEtaExtraFamilyStructure_2026_11_18	PRISTINE		5.2
+PF.DirichletEtaHalfBridge_r271	FAILED	(e)|	6.4
+PF.DirichletEtaHalfPositive_r264	PRISTINE		7.8
+PF.DirichletEtaHalfValue_r265	PRISTINE		5.7
+PF.DirichletEtaIdentityTheorem_r279	FAILED	(e)|	11.4
+PF.DirichletEtaZetaConditionalBridge_r266	PRISTINE		8.4
+PF.DirichletEtaZetaIdentity_r268	PRISTINE		14.2
+PF.DivFreeFourierDensityOnTorus3Attempt	PRISTINE		12.7
+PF.DuplicationBezout37a1_r131	PRISTINE		7.9
+PF.DuplicationBezoutUniversal_r174	PRISTINE		69.7
+PF.DuplicationFormula37a1_r132	PRISTINE		9.2
+PF.DuplicationFormula_r178	PRISTINE		9.8
+PF.DuplicationHeightBound37a1_r133	PRISTINE		6.4
+PF.DuplicationHeightUniversal_r176	FAILED	(d2)|CONTAINED:modus	62.2
+PF.DuplicationHeightUpper389a1_r145	PRISTINE		9.8
+PF.DuplicationHeightUpper5077a1_r146	PRISTINE		8.4
+PF.DuplicationLogWindowFixed_r179	FAILED	(d2)|DEAD:PrincipiaTractalis.CanonicalHeightGeneric.HeightWindow.nonneg;DEAD:PrincipiaTractalis.CanonicalHeightGeneric.HeightWindow.window	61.4
+PF.DuplicationLogWindow_r177	PRISTINE		63.2
+PF.DuplicationSizeUniversal_r175	FAILED	(d)|	26.9
+PF.DynamicalDeterminant_r204	FAILED	(d)|	11.4
+PF.E101a1RankOne_r141	PRISTINE		31.0
+PF.E102a1RankOneCapstone_2026_11_11	PRISTINE		44.1
+PF.E102a1RankOne_2026_11_10	FAILED	(d),(d2)|CONTAINED:And.right;CONTAINED:LT.lt;CONTAINED:Membership.mem;CONTAINED:Subtype.property;CONTAINED:hypothesis	28.9
+PF.E106a1RankOne_r142	PRISTINE		30.5
+PF.E131a1RankOneCapstone_2026_11_11	PRISTINE		37.6
+PF.E131a1RankOne_2026_11_11	FAILED	(d2)|CONTAINED:And.right;CONTAINED:LT.lt;CONTAINED:Membership.mem;CONTAINED:Subtype.property;CONTAINED:hypothesis	30.6
+PF.E141a1RankOneCapstone_2026_11_11	PRISTINE		39.0
+PF.E141a1RankOne_2026_11_11	FAILED	(d2)|CONTAINED:And.right;CONTAINED:LT.lt;CONTAINED:Membership.mem;CONTAINED:Subtype.property;CONTAINED:hypothesis	31.1
+PF.E37a1RankOne_r134	PRISTINE		17.8
+PF.E37a1Selmer_NoRationalRoot3Div_2026_11_18	PRISTINE		5.3
+PF.E37a1Selmer_NoRationalRoot_2026_11_18	PRISTINE		5.6
+PF.E37a1Selmer_TrivialTwoTorsion_2026_11_18	PRISTINE		5.7
+PF.E37a1Selmer_TwoFactorTorsion_2026_11_18	PRISTINE		8.0
+PF.E37a1Selmer_TwoPowFactorTorsion_2026_11_18	PRISTINE		7.4
+PF.E37a1Selmer_TwoPowSmulInjective_2026_11_18	PRISTINE		5.8
+PF.E37a1Selmer_TwoPowTorsionTrivial_2026_11_18	PRISTINE		7.3
+PF.E37a1Selmer_TwoSmulInjective_2026_11_18	PRISTINE		5.8
+PF.E389a1RankOne_r143	PRISTINE		30.4
+PF.E389a1RankTwo_r154	PRISTINE		24.3
+PF.E43a1RankOne_r135	PRISTINE		30.3
+PF.E43a1Selmer_GenericConsequences_2026_11_18	PRISTINE		7.6
+PF.E43a1Selmer_NoRationalRoot3Div_2026_11_18	PRISTINE		5.4
+PF.E43a1Selmer_NoRationalRoot_2026_11_18	PRISTINE		6.4
+PF.E43a1Selmer_TrivialTwoTorsion_2026_11_18	PRISTINE		5.9
+PF.E43a1Selmer_TwoPowTorsionAndInjective_2026_11_18	PRISTINE		6.5
+PF.E5077a1RankOne_r144	PRISTINE		30.4
+PF.E5077a1RankThree_r169	FAILED	(d2)|CONTAINED:And.left;CONTAINED:And.right;CONTAINED:Function.Surjective;CONTAINED:hypothesis	32.0
+PF.E53a1RankOne_r136	PRISTINE		30.0
+PF.E61a1RankOne_r137	PRISTINE		29.3
+PF.E79a1RankOne_r138	PRISTINE		28.5
+PF.E80b_RankOneCapstonePartial_2026_11_11	PRISTINE		148.5
+PF.E80b_RankOne_2026_11_11	FAILED	(d2)|CONTAINED:And.right;CONTAINED:LT.lt;CONTAINED:Membership.mem;CONTAINED:Subtype.property;CONTAINED:hypothesis	29.5
+PF.E83a1RankOne_r139	PRISTINE		29.9
+PF.E89a1RankOne_r140	PRISTINE		30.4
+PF.E91a1RankOneCapstone_2026_10_22	PRISTINE		37.2
+PF.E91a1RankOne_2026_10_21	FAILED	(d2)|CONTAINED:And.right;CONTAINED:LT.lt;CONTAINED:Membership.mem;CONTAINED:Subtype.property;CONTAINED:hypothesis	30.7
+PF.EllipticTrace_r194	PRISTINE		8.6
+PF.EmergentLocalityNet_r350	PRISTINE		8.2
+PF.Empirical.AnchorInformativeness_r395	PRISTINE		6.9
+PF.Empirical.AxiomCheck	PRISTINE		1.4
+PF.Empirical.Cohen2025_CorroboratingEvidence_NamedAnchors_2026_06_19	PRISTINE		0.9
+PF.Empirical.EmpiricalAlphaIdent_Substrate_Anchors	FAILED	(d2)|CONTAINED:And.left	10.3
+PF.Empirical.EmpiricalAnchors_NamedSources_2026_06_19	FAILED	(e),(f),(f),(f),(f),(f),(f)|	0.9
+PF.Empirical.GIForwardPredictionProtocol_2026_06_24	FAILED	(e),(f),(f)|	5.3
+PF.Empirical.Hundred44ProblemPrediction	FAILED	(d2),(e)|CONTAINED:Eq;CONTAINED:hypothesis	13.0
+PF.Empirical.HundredFortyThreeProblems	FAILED	(d2),(e)|DEAD:PrincipiaTractalis.Empirical.TestProblem.alphaMeasured;DEAD:PrincipiaTractalis.Empirical.TestProblem.lambdaMeasured;DEAD:PrincipiaTractalis.Empirical.TestProblem.name	10.9
+PF.Empirical.ProblemClassTriClass_2026_06_22	FAILED	(d2),(e),(f),(f),(f)|VACUOUS:hypothesis	5.0
+PF.Empirical.SubstrateNaturalPrior_NeutrinoAnchor_2026_06_24	FAILED	(e),(f),(f),(f),(f)|	6.3
+PF.EmpiricalClassification	FAILED	(e)|	7.9
+PF.EmpiricalPostulateDischarge	FAILED	(e)|	8.2
+PF.Empirical_FrameworkMillenniumEvidence	PRISTINE		6.7
+PF.EquationOfStateBridge_r219	FAILED	(e)|	13.6
+PF.EulerFactorThree_r214	PRISTINE		26.9
+PF.ExactSigmaTableCapstone_r239	PRISTINE		7.0
+PF.ExtremalTraceOrbits	PRISTINE		9.9
+PF.ExtremalTraceUniquenessProofPlan	PRISTINE		23.1
+PF.Fermat42DoubleImpossible_2026_11_13	FAILED	(d),(e)|	8.6
+PF.Fermat42SubAssembly_2026_11_14	FAILED	(d2)|CONTAINED:modus	7.0
+PF.Fermat42SubCaseAReduction_2026_11_13	FAILED	(e)|	4.2
+PF.Fermat42SubCaseBClosure_2026_11_13	FAILED	(e)|	4.1
+PF.Fermat42SubFoundations_2026_11_13	FAILED	(d2)|CONTAINED:Fin.isLt;CONTAINED:LE.le;CONTAINED:Std.Tactic.BVDecide.LRAT.Internal.PosFin.property.right;CONTAINED:Subtype.property.left;CONTAINED:hypothesis	11.7
+PF.Fermat42SubSplitLemmas_2026_11_13	PRISTINE		5.0
+PF.FiltrationTheorem	PRISTINE		9.7
+PF.FiveWayFalsifiability	PRISTINE		6.0
+PF.ForMathlib.CfcMemTwoSidedIdeal	PRISTINE		13.9
+PF.ForMathlib.ClopenSpectralProjection	PRISTINE		15.5
+PF.ForMathlib.TwoSidedIdealClosure	PRISTINE		7.5
+PF.FrameworkApplicationCapstone	PRISTINE		12.1
+PF.FrameworkCrossDomainAnchors	PRISTINE		18.3
+PF.FrameworkExperimentalWinsCapstone	PRISTINE		13.2
+PF.FrameworkHeadlineTheorem	PRISTINE		1.8
+PF.FrameworkHeadlineWave29To39Update	FAILED	(e),(f),(f),(f),(f),(f),(f)|	26.9
+PF.FrameworkMetaArchitectureWave29To43	PRISTINE		29.1
+PF.FrameworkMillenniumAnswerMaster	PRISTINE		5.9
+PF.FrameworkResidualLedgerCapstone	PRISTINE		4.4
+PF.FrameworkResourceSynthesisWave47	FAILED	(e),(f),(f),(f),(f),(f),(f)|	9.9
+PF.FrameworkRigidityPlusAnswer	PRISTINE		2.2
+PF.GalerkinPDEBilinearBridgeAttempt	PRISTINE		10.0
+PF.GalerkinPDEConcreteInstanceAttempt	PRISTINE		8.8
+PF.GaloisOrbitMillenniumDiscriminator	FAILED	(e)|	12.0
+PF.GaloisRigidConditionalDischarge	FAILED	(e)|	11.0
+PF.GaussDimension_r208	PRISTINE		19.8
+PF.GaussLevelThree_r211	PRISTINE		404.0
+PF.GaussLevelTwo_r210	FAILED	(d2)|DEAD:PrincipiaTractalis.GaussLevelTwo.AddrIFS.a;DEAD:PrincipiaTractalis.GaussLevelTwo.AddrIFS.flip;DEAD:PrincipiaTractalis.GaussLevelTwo.AddrIFS.hi;DEAD:PrincipiaTractalis.GaussLevelTwo.AddrIFS.lo;DEAD:PrincipiaTractalis.GaussLevelTwo.AddrIFS.χ;DEAD:PrincipiaTractalis.GaussLevelTwo.AddrIFS.ψ	69.7
+PF.GaussLowerBound_r209	FAILED	(d2),(f)|CONTAINED:modus;DEAD:PrincipiaTractalis.GaussLowerBound.GaussWeights.c;DEAD:PrincipiaTractalis.GaussLowerBound.GaussWeights.c_lt_one;DEAD:PrincipiaTractalis.GaussLowerBound.GaussWeights.w_le;DEAD:PrincipiaTractalis.GaussLowerBound.GaussWeights.w_pos;DEAD:PrincipiaTractalis.GaussLowerBound.GaussWeights.w_sum	55.1
+PF.GaussTrace_r189	PRISTINE		14.3
+PF.GaussianModel	PRISTINE		5.2
+PF.GeneralRelativity	PRISTINE		13.3
+PF.GeneralRelativityContentful_2026_10_08	PRISTINE		17.8
+PF.GenericFitsBothCurves_r172	PRISTINE		10.4
+PF.GramRankGeneral_r170	FAILED	(d2)|DEAD:PrincipiaTractalis.GramRankGeneral.BiAdditive.symm	8.6
+PF.GravitomagneticRescue	PRISTINE		9.6
+PF.Grothendieck.FractalCh2Gate_2026_11_30	PRISTINE		9.0
+PF.Grothendieck.FractalChurnGluing_2026_11_30	FAILED	(e)|	13.6
+PF.Grothendieck.FractalJIdentification_2026_11_30	FAILED	(d2),(e)|DEAD:PrincipiaTractalis.FractalSite.TWord.CoherentCover.coherent;DEAD:PrincipiaTractalis.FractalSite.TWord.CoherentCover.le_base;DEAD:PrincipiaTractalis.FractalSite.TWord.CoherentCover.nonRefining	11.7
+PF.Grothendieck.FractalJSheaf_2026_11_30	PRISTINE		6.4
+PF.Grothendieck.FractalJ_2026_11_30	FAILED	(e)|	7.1
+PF.Grothendieck.FractalKraft_2026_11_30	FAILED	(e)|	8.8
+PF.Grothendieck.FractalLevelAlgebra_2026_11_30	FAILED	(d2)|CONTAINED:LE.le;CONTAINED:hypothesis	10.4
+PF.Grothendieck.FractalLevelSheaf_2026_11_29	PRISTINE		8.5
+PF.Grothendieck.FractalLevel_2026_11_29	PRISTINE		5.7
+PF.Grothendieck.FractalLimitObstruction_2026_11_30	PRISTINE		12.2
+PF.Grothendieck.FractalPairChurn_2026_11_30	PRISTINE		8.9
+PF.Grothendieck.FractalSheafCondition_2026_11_29	FAILED	(d2)|DEAD:PrincipiaTractalis.FractalSite.TWord.Coh.additive	9.5
+PF.Grothendieck.TernaryFractalSite_2026_11_29	FAILED	(e)|	12.3
+PF.GroundStateIsPotentialMinimum_r346	PRISTINE		8.9
+PF.H3CoxeterBraidRelations_r342	PRISTINE		16.9
+PF.H3CoxeterDiagramDerivation	PRISTINE		33.8
+PF.H3CoxeterOrigin	PRISTINE		21.0
+PF.H3ExponentUnification	PRISTINE		11.3
+PF.H3UnifiedMillenniumStructure	PRISTINE		15.4
+PF.H3UnifiedMillenniumStructureTranscendental	PRISTINE		21.9
+PF.HPProgramResidualEquivalenceToRH_r274	PRISTINE		7.8
+PF.HardyRouteBAlgebraicLayerCapstone_r262	PRISTINE		6.1
+PF.HardyRouteGammaRHalfReal_r259	PRISTINE		7.4
+PF.HardyRouteXiAtomCharacterization_r263	PRISTINE		11.7
+PF.HardyRouteXiEvenness_r257	PRISTINE		10.7
+PF.HardyRouteXiZeroFactored_r258	PRISTINE		9.0
+PF.HardyRouteXiZeroSignReduction_r260	PRISTINE		10.8
+PF.HardyRouteZetaHalfReal_r261	PRISTINE		8.8
+PF.HausdorffIFS_r205	PRISTINE		17.5
+PF.HiggsSectorSubstrate78Phi	PRISTINE		7.2
+PF.HilbertSchmidtCompact_r184	FAILED	(d)|	13.1
+PF.HilbertSchmidtGeometric_r185	FAILED	(d),(e)|	7.0
+PF.HilbertSchmidtL2_r183	FAILED	(d2),(e)|CONTAINED:AddSubgroup.toAddSubmonoid.zero_mem';CONTAINED:HasSubset.Subset;CONTAINED:Membership.mem;CONTAINED:Subfield.toSubring.toSubsemiring.zero_mem';CONTAINED:hypothesis	16.8
+PF.HodgeAbelianSurfaceDim2Substrate	FAILED	(d2)|DEAD:PrincipiaTractalis.HodgeAbelianSurfaceDim2.HodgeAbelianSurfaceSubstrate.decEq;DEAD:PrincipiaTractalis.HodgeAbelianSurfaceDim2.HodgeAbelianSurfaceSubstrate.endomorphism_coefficient;DEAD:PrincipiaTractalis.HodgeAbelianSurfaceDim2.HodgeAbelianSurfaceSubstrate.fintype;DEAD:PrincipiaTractalis.HodgeAbelianSurfaceDim2.HodgeAbelianSurfaceSubstrate.intersection_form;DEAD:PrincipiaTractalis.HodgeAbelianSurfaceDim2.HodgeAbelianSurfaceSubstrate.torus_endomorphisms	9.1
+PF.HodgeAbelianVarietyP1Attempt	FAILED	(d2),(f),(f)|DEAD:PrincipiaTractalis.HodgeAbelianVarietyP1Attempt.AbelianVariety.dim	11.2
+PF.HodgeCalabiYau3FoldDim22Substrate	FAILED	(d2),(f),(f),(f),(f)|DEAD:PrincipiaTractalis.HodgeCalabiYau3FoldDim22.HodgeCY3Dim22Substrate.curveClass;DEAD:PrincipiaTractalis.HodgeCalabiYau3FoldDim22.HodgeCY3Dim22Substrate.h_two_two_le_twenty;DEAD:PrincipiaTractalis.HodgeCalabiYau3FoldDim22.HodgeCY3Dim22Substrate.h_two_two_pos;DEAD:PrincipiaTractalis.HodgeCalabiYau3FoldDim22.HodgeCY3Dim22Substrate.intersectionPair	12.4
+PF.HodgeCalabiYau3FoldSubstrate	FAILED	(d2),(f),(f),(f),(f)|DEAD:PrincipiaTractalis.HodgeCalabiYau3Fold.HodgeCalabiYau3FoldSubstrate.h_one_one;DEAD:PrincipiaTractalis.HodgeCalabiYau3Fold.HodgeCalabiYau3FoldSubstrate.h_one_one_le_twenty;DEAD:PrincipiaTractalis.HodgeCalabiYau3Fold.HodgeCalabiYau3FoldSubstrate.h_one_one_pos;DEAD:PrincipiaTractalis.HodgeCalabiYau3Fold.HodgeCalabiYau3FoldSubstrate.h_two_one;DEAD:PrincipiaTractalis.HodgeCalabiYau3Fold.HodgeCalabiYau3FoldSubstrate.picClass	10.9
+PF.HodgeCodim2AbelianThreefoldEscapeAttempt	FAILED	(d2),(f),(f),(f),(f),(f),(f)|DEAD:PrincipiaTractalis.HodgeCalabiYau3FoldDim22.HodgeCY3Dim22Substrate.curveClass;DEAD:PrincipiaTractalis.HodgeCalabiYau3FoldDim22.HodgeCY3Dim22Substrate.h_two_two;DEAD:PrincipiaTractalis.HodgeCalabiYau3FoldDim22.HodgeCY3Dim22Substrate.h_two_two_le_twenty;DEAD:PrincipiaTractalis.HodgeCalabiYau3FoldDim22.HodgeCY3Dim22Substrate.h_two_two_pos;DEAD:PrincipiaTractalis.HodgeCalabiYau3FoldDim22.HodgeCY3Dim22Substrate.intersectionPair;DEAD:PrincipiaTractalis.HodgeCodim2AbelianThreefoldEscape.Abelian3FoldDim22Substrate.pontryagin_rank_marker	14.2
+PF.HodgeCodim2CMCubeFirstPrinciplesAttempt	PRISTINE		14.3
+PF.HodgeCodim2CmAbelian4FoldAttempt	FAILED	(d2),(f),(f),(f),(f),(f),(f)|DEAD:PrincipiaTractalis.HodgeDim4CY4.HodgeCY4Substrate.h_one_one;DEAD:PrincipiaTractalis.HodgeDim4CY4.HodgeCY4Substrate.h_one_one_le_twenty;DEAD:PrincipiaTractalis.HodgeDim4CY4.HodgeCY4Substrate.h_one_one_pos;DEAD:PrincipiaTractalis.HodgeDim4CY4.HodgeCY4Substrate.h_three_three;DEAD:PrincipiaTractalis.HodgeDim4CY4.HodgeCY4Substrate.h_two_two;DEAD:PrincipiaTractalis.HodgeDim4CY4.HodgeCY4Substrate.h_two_two_pos	17.3
+PF.HodgeCodim2CmAbelian5FoldAttempt	FAILED	(d2),(f),(f),(f),(f),(f),(f)|DEAD:PrincipiaTractalis.HodgeCodim2CmAbelian5FoldAttempt.CmAbelian5FoldCodim2Substrate.h_one_one;DEAD:PrincipiaTractalis.HodgeCodim2CmAbelian5FoldAttempt.CmAbelian5FoldCodim2Substrate.h_one_one_le_twenty;DEAD:PrincipiaTractalis.HodgeCodim2CmAbelian5FoldAttempt.CmAbelian5FoldCodim2Substrate.h_one_one_pos;DEAD:PrincipiaTractalis.HodgeCodim2CmAbelian5FoldAttempt.CmAbelian5FoldCodim2Substrate.h_three_three;DEAD:PrincipiaTractalis.HodgeCodim2CmAbelian5FoldAttempt.CmAbelian5FoldCodim2Substrate.h_three_three_pos;DEAD:PrincipiaTractalis.HodgeCodim2CmAbelian5FoldAttempt.CmAbelian5FoldCodim2Substrate.h_two_two_pos	20.8
+PF.HodgeCodim2CmAbelian6FoldAttempt	FAILED	(d2),(f),(f),(f),(f),(f),(f)|DEAD:PrincipiaTractalis.HodgeCodim2CmAbelian6FoldAttempt.CmAbelian6FoldCodim2Substrate.h_one_one;DEAD:PrincipiaTractalis.HodgeCodim2CmAbelian6FoldAttempt.CmAbelian6FoldCodim2Substrate.h_one_one_le_twenty;DEAD:PrincipiaTractalis.HodgeCodim2CmAbelian6FoldAttempt.CmAbelian6FoldCodim2Substrate.h_one_one_pos;DEAD:PrincipiaTractalis.HodgeCodim2CmAbelian6FoldAttempt.CmAbelian6FoldCodim2Substrate.h_three_three;DEAD:PrincipiaTractalis.HodgeCodim2CmAbelian6FoldAttempt.CmAbelian6FoldCodim2Substrate.h_three_three_pos;DEAD:PrincipiaTractalis.HodgeCodim2CmAbelian6FoldAttempt.CmAbelian6FoldCodim2Substrate.h_two_two_pos	22.8
+PF.HodgeCodim2MixedCmRankOneAttempt	PRISTINE		15.4
+PF.HodgeCodim2UniruledThreefoldVoisin2018Attempt	FAILED	(d2),(f),(f),(f),(f),(f),(f)|DEAD:PrincipiaTractalis.HodgeCodim2UniruledThreefoldVoisin2018Attempt.UniruledThreefoldCodim2Substrate.h_one_one;DEAD:PrincipiaTractalis.HodgeCodim2UniruledThreefoldVoisin2018Attempt.UniruledThreefoldCodim2Substrate.h_one_one_le_twenty;DEAD:PrincipiaTractalis.HodgeCodim2UniruledThreefoldVoisin2018Attempt.UniruledThreefoldCodim2Substrate.h_one_one_pos;DEAD:PrincipiaTractalis.HodgeCodim2UniruledThreefoldVoisin2018Attempt.UniruledThreefoldCodim2Substrate.h_two_two;DEAD:PrincipiaTractalis.HodgeCodim2UniruledThreefoldVoisin2018Attempt.UniruledThreefoldCodim2Substrate.h_two_two_le_twenty;DEAD:PrincipiaTractalis.HodgeCodim2UniruledThreefoldVoisin2018Attempt.UniruledThreefoldCodim2Substrate.h_two_two_pos	17.4
+PF.HodgeCrystallizationH3Discharge	PRISTINE		8.4
+PF.HodgeCurveDim1Substrate	FAILED	(d2)|DEAD:PrincipiaTractalis.HodgeCurveDim1.HodgeCurveSubstrate.Points;DEAD:PrincipiaTractalis.HodgeCurveDim1.HodgeCurveSubstrate.decEq;DEAD:PrincipiaTractalis.HodgeCurveDim1.HodgeCurveSubstrate.fintype;DEAD:PrincipiaTractalis.HodgeCurveDim1.HodgeCurveSubstrate.genus;DEAD:PrincipiaTractalis.HodgeCurveDim1.HodgeCurveSubstrate.multiplicity	8.8
+PF.HodgeDim4CY4Substrate	FAILED	(d2),(f),(f),(f),(f),(f)|DEAD:PrincipiaTractalis.HodgeDim4CY4.HodgeCY4Substrate.h_one_one_le_twenty;DEAD:PrincipiaTractalis.HodgeDim4CY4.HodgeCY4Substrate.h_three_three;DEAD:PrincipiaTractalis.HodgeDim4CY4.HodgeCY4Substrate.h_three_three_le_twenty;DEAD:PrincipiaTractalis.HodgeDim4CY4.HodgeCY4Substrate.h_three_three_pos;DEAD:PrincipiaTractalis.HodgeDim4CY4.HodgeCY4Substrate.h_two_two;DEAD:PrincipiaTractalis.HodgeDim4CY4.HodgeCY4Substrate.h_two_two_pos	16.9
+PF.HodgeGeneralSurfaceDim2Substrate	FAILED	(d2)|DEAD:PrincipiaTractalis.HodgeGeneralSurfaceDim2.HodgeGeneralSurfaceSubstrate.intersection;DEAD:PrincipiaTractalis.HodgeGeneralSurfaceDim2.HodgeGeneralSurfaceSubstrate.nsClass	12.4
+PF.HodgeK3Dim2Substrate	FAILED	(d2),(f),(f)|DEAD:PrincipiaTractalis.HodgeK3Dim2.HodgeK3Substrate.nsClass;DEAD:PrincipiaTractalis.HodgeK3Dim2.HodgeK3Substrate.picard_le_twenty;DEAD:PrincipiaTractalis.HodgeK3Dim2.HodgeK3Substrate.picard_number;DEAD:PrincipiaTractalis.HodgeK3Dim2.HodgeK3Substrate.picard_pos	10.7
+PF.HodgeMumfordAbelianFirstPrinciplesInventory	FAILED	(d2),(e),(f),(f),(f),(f),(f),(f)|VACUOUS:field	17.0
+PF.HodgeQuadraticFromTwoAnchors	PRISTINE		4.5
+PF.HodgeSubstratePositionExtendedPartialDischarge_2026_11_16	PRISTINE		7.5
+PF.HodgeSubstratePositionPartialDischarge_2026_11_15	PRISTINE		6.4
+PF.HodgeSubstratePositionStrengthening_2026_11_15	FAILED	(e),(f),(f)|	7.7
+PF.HodgeSubstratePosition_2026_11_15	FAILED	(e)|	5.3
+PF.Hodge_FrameworkMillenniumAnswer	PRISTINE		5.4
+PF.Hodge_QuinticCYCodim2Scaffold	FAILED	(d2),(f),(f),(f)|DEAD:PrincipiaTractalis.Hodge_QuinticCYCodim2Scaffold.FermatQuinticConcrete.ambientDim;DEAD:PrincipiaTractalis.Hodge_QuinticCYCodim2Scaffold.FermatQuinticConcrete.degree;DEAD:PrincipiaTractalis.Hodge_QuinticCYCodim2Scaffold.FermatQuinticConcrete.dworkParameter;DEAD:PrincipiaTractalis.Hodge_QuinticCYCodim2Scaffold.FermatQuinticConcrete.equationLabel;DEAD:PrincipiaTractalis.Hodge_QuinticCYCodim2Scaffold.FermatQuinticConcrete.numberOfVariables	10.1
+PF.Hodge_SixSubstrateClassesBundle	PRISTINE		6.0
+PF.Hodge_SubstrateBulletproofClosure	PRISTINE		6.2
+PF.Hodge_Wave56CYThreefoldAttempt	FAILED	(d2),(f),(f),(f),(f),(f),(f)|DEAD:PrincipiaTractalis.Hodge_Wave56CYThreefoldAttempt.QuinticCYThreefoldCodim2Substrate.h_one_one;DEAD:PrincipiaTractalis.Hodge_Wave56CYThreefoldAttempt.QuinticCYThreefoldCodim2Substrate.h_one_one_eq_one;DEAD:PrincipiaTractalis.Hodge_Wave56CYThreefoldAttempt.QuinticCYThreefoldCodim2Substrate.h_two_one;DEAD:PrincipiaTractalis.Hodge_Wave56CYThreefoldAttempt.QuinticCYThreefoldCodim2Substrate.h_two_one_eq_101;DEAD:PrincipiaTractalis.Hodge_Wave56CYThreefoldAttempt.QuinticCYThreefoldCodim2Substrate.h_two_two_eq_h_one_one;DEAD:PrincipiaTractalis.Hodge_Wave56CYThreefoldAttempt.QuinticCYThreefoldCodim2Substrate.h_two_two_eq_one	17.7
+PF.I5DerivedFromCouplingAnchors	PRISTINE		6.0
+PF.I5VortexDoublingSubstrateDischarge	PRISTINE		10.3
+PF.IBMEmpiricalAlphaTableBridge	PRISTINE		16.9
+PF.IBMHardware9WayEvidence	PRISTINE		10.6
+PF.IBMHardwareStatisticalEvidence	PRISTINE		11.0
+PF.IBMPeaksGaloisPair	FAILED	(e)|	20.9
+PF.IntegralKernel.Basic	FAILED	(e)|	6.9
+PF.IntegralKernel.Bridge	PRISTINE		8.2
+PF.IntegralKernel.FractalKernel	PRISTINE		13.7
+PF.IntegralKernel.FractalKernelSelfSimilarity	PRISTINE		9.2
+PF.IntegralKernel.HilbertSchmidt	FAILED	(d2)|CONTAINED:MeasureTheory.AEStronglyMeasurable;CONTAINED:Subtype.property;CONTAINED:hypothesis	19.5
+PF.IntegralKernel.SelfAdjoint	PRISTINE		8.1
+PF.IntervalArithmetic	PRISTINE		40.7
+PF.KMS.DynamicsCovariance_r376	PRISTINE		15.3
+PF.KMS.GibbsStateFiniteLevel_r364	PRISTINE		12.0
+PF.KMS.GibbsWeightExp_r365	PRISTINE		9.6
+PF.KMS.ImaginaryTimeFlow_r366	PRISTINE		15.1
+PF.KMS.LevelCellsVanishingFraction_r393	PRISTINE		9.0
+PF.KMS.LevelMapInjective_r386	FAILED	(d2)|CONTAINED:Ne;CONTAINED:hypothesis	10.2
+PF.KMS.LimitKMSIdentity_r379	FAILED	(d)|	8.7
+PF.KMS.LimitStateConstruction_r378	FAILED	(d)|	11.6
+PF.KMS.LimitStateNonTracial_r377	FAILED	(d)|	12.2
+PF.KMS.LocalAtInjective_2026_11_25	PRISTINE		10.7
+PF.KMS.ModularAutomorphismFiniteLevel_r363	PRISTINE		6.7
+PF.KMS.ModularFlowSeparatesRegions_2026_11_24	FAILED	(d2)|CONTAINED:Membership.mem;CONTAINED:hypothesis	12.7
+PF.KMS.ModularLocalisation_r374	PRISTINE		9.6
+PF.KMS.NetCovariance_r375	PRISTINE		8.5
+PF.KMS.NetModularAutomorphism_r373	PRISTINE		9.7
+PF.KMS.ProductTypeDescent_r372	FAILED	(d),(d2),(e)|CONTAINED:Ne;CONTAINED:hypothesis	8.6
+PF.KMS.ProductTypeFamily_r370	FAILED	(d),(e)|	13.2
+PF.KMS.ProductWeightPositive_r371	FAILED	(d)|	15.0
+PF.KMS.SubstrateModularAutomorphism_r368	PRISTINE		10.6
+PF.KMS.TowerCompatibleDynamics_r367	FAILED	(e)|	9.7
+PF.KMS.TowerCompatibleIsScalar_r369	PRISTINE		8.7
+PF.KMS.TowerNeverStabilizes_r392	PRISTINE		7.7
+PF.KatoBilinearEstimateAttempt	FAILED	(e)|	12.3
+PF.Lambda0CrossClassStructure_2026_06_25	PRISTINE		10.3
+PF.Lambda0SquaredClosedForms_2026_06_25	PRISTINE		13.8
+PF.LambdaEffFromAction	PRISTINE		11.6
+PF.LogCosineNextZero_r222	PRISTINE		14.3
+PF.LogPeriodicity_r220	PRISTINE		35.7
+PF.LogWeightedIntegral	FAILED	(d),(d2)|CONTAINED:IntervalIntegrable.left.left;CONTAINED:MeasurableEquiv.toEquiv.right_inv;CONTAINED:MeasurableSpace.measurableSet_empty;CONTAINED:hypothesis	68.9
+PF.MasterCrossMillenniumUnification	PRISTINE		9.2
+PF.MayerTrace_r190	PRISTINE		14.9
+PF.MetaEvidenceCapstone	PRISTINE		7.6
+PF.Millennium	PRISTINE		7.2
+PF.MillenniumRHSubstratePositionCapstone_r255	FAILED	(d)|	7.2
+PF.MillenniumReductionSoundness	FAILED	(d2),(e)|CONTAINED:PrincipiaTractalis.PFInternalCapstone;CONTAINED:hypothesis;VACUOUS:hypothesis	6.7
+PF.MillenniumSectorResolutionData	FAILED	(e)|	13.4
+PF.MillenniumSixReductions	FAILED	(d),(d2),(e),(f),(f),(f),(f),(f),(f)|DEAD:PrincipiaTractalis.MillenniumSix.HodgeAmbient.betti;DEAD:PrincipiaTractalis.MillenniumSix.HodgeAmbient.betti_pos;DEAD:PrincipiaTractalis.MillenniumSix.HodgeAmbient.dim;DEAD:PrincipiaTractalis.MillenniumSix.HodgeAmbient.p;DEAD:PrincipiaTractalis.MillenniumSix.HodgeAmbient.p_le_dim	187.0
+PF.ModifiedFriedmann_r187	FAILED	(d),(e)|	10.5
+PF.MordellWeilRankLowerBound_r129	FAILED	(e)|	8.9
+PF.NS2DEnstrophyReal_2026_11_20	FAILED	(d2)|DEAD:PrincipiaTractalis.NS2DGlobalRegularity.Vorticity2DSystem.L_psd;DEAD:PrincipiaTractalis.NS2DGlobalRegularity.Vorticity2DSystem.ν_nonneg	9.1
+PF.NS2DGlobalRegularity	FAILED	(d2)|DEAD:PrincipiaTractalis.NS2DGlobalRegularity.Vorticity2DSystem.L_psd;DEAD:PrincipiaTractalis.NS2DGlobalRegularity.Vorticity2DSystem.ν_nonneg	14.5
+PF.NS3DGalerkinDensityAttempt	PRISTINE		14.2
+PF.NS3DGenuineConvolutionBilinearAttempt	PRISTINE		22.4
+PF.NS3DGenuineConvolutionBilinearEmpiricalAnchor	FAILED	(d2)|CONTAINED:PrincipiaTractalis.NS3DGenuineConvolutionBilinearEmpiricalAnchor.IBMAlphaPEmpiricalAnchor.left;CONTAINED:PrincipiaTractalis.NS3DGenuineConvolutionBilinearEmpiricalAnchor.IBMAlphaPEmpiricalAnchor.right.left;CONTAINED:PrincipiaTractalis.NS3DGenuineConvolutionBilinearEmpiricalAnchor.IBMAlphaPEmpiricalAnchor.right.right;CONTAINED:PrincipiaTractalis.NS3DGenuineConvolutionBilinearEmpiricalAnchor.Wave55AGenuineBilinearInAlphaPRegime.left;CONTAINED:PrincipiaTractalis.NS3DGenuineConvolutionBilinearEmpiricalAnchor.Wave55AGenuineBilinearInAlphaPRegime.right.left;CONTAINED:PrincipiaTractalis.NS3DGenuineConvolutionBilinearEmpiricalAnchor.Wave55AGenuineBilinearInAlphaPRegime.right.right	13.9
+PF.NS3DGlobalKTAttempt	FAILED	(d),(e)|	22.9
+PF.NS3DLayer2LiftAttempt	FAILED	(d2),(f),(f)|CONTAINED:PrincipiaTractalis.NS3DLayer2LiftAttempt.VortexStretchingPDEBilinearBounded;CONTAINED:hypothesis	10.6
+PF.NS3DLayer2bSobolevTorusSkeleton	FAILED	(d2)|DEAD:PrincipiaTractalis.NS3DLayer2bSobolevTorusSkeleton.MathlibContentNeededForTorusSobolev.bilinear_vortex_stretching_bounded_Hs;DEAD:PrincipiaTractalis.NS3DLayer2bSobolevTorusSkeleton.MathlibContentNeededForTorusSobolev.div_free_subspace_Hs_T3;DEAD:PrincipiaTractalis.NS3DLayer2bSobolevTorusSkeleton.MathlibContentNeededForTorusSobolev.helmholtz_decomposition_L2_T3;DEAD:PrincipiaTractalis.NS3DLayer2bSobolevTorusSkeleton.MathlibContentNeededForTorusSobolev.sobolev_Hs_on_T3	9.6
+PF.NS3DLocalRegularityAtNEqFourFive	PRISTINE		11.3
+PF.NS3DLocalRegularityAtNEqThree	PRISTINE		6.9
+PF.NS3DLocalRegularityAtNGeqOneRetry	PRISTINE		8.8
+PF.NS3DLocalRegularityViaBKM	FAILED	(d),(e)|	8.8
+PF.NS3DMathlibSobolevDivFreeAttempt	FAILED	(d2),(e),(f),(f)|CONTAINED:PrincipiaTractalis.NS3DMathlibSobolevDivFreeAttempt.MathlibPDESobolevDivFreeAtTorus;CONTAINED:hypothesis	13.0
+PF.NS3DMathlibSobolevDivFreeAttemptWave51	FAILED	(d2),(f),(f),(f)|DEAD:PrincipiaTractalis.NS3DMathlibSobolevDivFreeAttemptWave51.SobolevDivFreeAnchorBundle.div_free_amplitude;DEAD:PrincipiaTractalis.NS3DMathlibSobolevDivFreeAttemptWave51.SobolevDivFreeAnchorBundle.finite_rank;DEAD:PrincipiaTractalis.NS3DMathlibSobolevDivFreeAttemptWave51.SobolevDivFreeAnchorBundle.fourier_density_3D;DEAD:PrincipiaTractalis.NS3DMathlibSobolevDivFreeAttemptWave51.SobolevDivFreeAnchorBundle.hs_scale_mono;DEAD:PrincipiaTractalis.NS3DMathlibSobolevDivFreeAttemptWave51.SobolevDivFreeAnchorBundle.leray_projection_bound	13.8
+PF.NS3DMultiDimFourierDensityAttempt	PRISTINE		17.1
+PF.NS3DOffDiagonalAtNFourFive	PRISTINE		13.1
+PF.NS3DOffDiagonalAtNTwoThree	PRISTINE		11.0
+PF.NS3DOffDiagonalVortexStretching	FAILED	(d),(e)|	10.6
+PF.NS3DUniformHadamardDischargeAttempt	PRISTINE		9.6
+PF.NS3DVortexStretchingBilinearAttempt	PRISTINE		9.9
+PF.NS3DVortexStretchingBoundedDischarge	PRISTINE		6.7
+PF.NS3DVortexStretchingObstruction	FAILED	(e),(f),(f)|	13.3
+PF.NS3DVortexStretchingUniformGalerkinAttempt	PRISTINE		16.4
+PF.NS3D_ConcreteDivFreeHsInner	FAILED	(d2)|DEAD:PrincipiaTractalis.NS3D_ConcreteDivFreeVelocityField.ConcreteDivFreeVelocityField.div_free	17.1
+PF.NS3D_ConcreteDivFreeHsNorm	FAILED	(d2)|DEAD:PrincipiaTractalis.NS3D_ConcreteDivFreeVelocityField.ConcreteDivFreeVelocityField.div_free	12.2
+PF.NS3D_ConcreteDivFreeVectorSpace	FAILED	(d2)|CONTAINED:Eq;CONTAINED:hypothesis;DEAD:PrincipiaTractalis.NS3D_ConcreteDivFreeVelocityField.ConcreteDivFreeVelocityField.div_free;VACUOUS:hypothesis	20.2
+PF.NS3D_ConcreteDivFreeVelocityField	PRISTINE		7.5
+PF.NS3D_DivFreeLinearEquiv	PRISTINE		10.1
+PF.NS3D_DivFreeSubmodule	PRISTINE		9.5
+PF.NS3D_EvolutionRHS	PRISTINE		8.8
+PF.NS3D_FrameworkMillenniumAnswer	PRISTINE		5.4
+PF.NS3D_FullSubstrateNSCapstone	FAILED	(d)|	5.4
+PF.NS3D_GalerkinTruncation	PRISTINE		9.8
+PF.NS3D_HeatEnergyDecay	PRISTINE		6.4
+PF.NS3D_HeatEnergyMonotone	FAILED	(d)|	8.1
+PF.NS3D_HeatEquationPerMode	PRISTINE		6.9
+PF.NS3D_HeatExpFormula	PRISTINE		7.2
+PF.NS3D_HeatGlobalEnergyDecay	PRISTINE		6.6
+PF.NS3D_HeatLerayCommutation	PRISTINE		7.6
+PF.NS3D_HeatSemigroup	FAILED	(d)|	11.4
+PF.NS3D_HeatSemigroupHsContraction	FAILED	(d)|	7.2
+PF.NS3D_HeatSemigroupProperty	PRISTINE		6.9
+PF.NS3D_HsSigmaScaffold	FAILED	(d2),(e),(f),(f)|CONTAINED:PrincipiaTractalis.NS3D_HsSigmaScaffold.HsSigmaInnerProductScaffold.left;CONTAINED:PrincipiaTractalis.NS3D_HsSigmaScaffold.LerayProjectionScaffold;CONTAINED:hypothesis;DEAD:PrincipiaTractalis.NS3D_HsSigmaScaffold.HsSigmaSubstrate.div_free	10.6
+PF.NS3D_LerayProjector	PRISTINE		11.6
+PF.NS3D_LerayProjectorLinear	PRISTINE		8.6
+PF.NS3D_MeanZeroDivFree	FAILED	(d2)|CONTAINED:Eq;CONTAINED:hypothesis	10.6
+PF.NS3D_NonlinearBilinear	PRISTINE		12.0
+PF.NS3D_NonlinearScaling	PRISTINE		7.7
+PF.NS3D_NonlinearZeroMode	PRISTINE		8.4
+PF.NS3D_StokesOperator	PRISTINE		10.8
+PF.NS3D_StokesPositivity	PRISTINE		9.7
+PF.NS3D_StokesSymmetric	PRISTINE		6.8
+PF.NS3D_SupportedSubmodule	PRISTINE		8.8
+PF.NS3D_Wave51BFullClosure	FAILED	(d)|	5.4
+PF.NS3D_Wave51BResidualClosed	FAILED	(d)|	5.2
+PF.NSAlphaFromH3ExponentSum_r340	PRISTINE		10.1
+PF.NSBase3SelfSimilarity	PRISTINE		12.5
+PF.NSCascadeCrowBound	PRISTINE		23.5
+PF.NSYMBSDTranscendentalRatioBridge	PRISTINE		13.7
+PF.NS_SubstrateBulletproofClosure	PRISTINE		5.6
+PF.NS_Wave56UniformBilinearBoundAttempt	PRISTINE		16.6
+PF.NaiveHeightQ_r130	PRISTINE		9.0
+PF.NavierStokes.BealeKatoMajda1984Formalization	PRISTINE		20.7
+PF.NavierStokes.ConvectiveDerivativeConnection_2026_10_08	FAILED	(d2),(e)|CONTAINED:PF.NavierStokes.FujitaKato1964.SobolevSeminormFourier.VectorSchwartz3C.smooth';DEAD:PF.NavierStokes.FujitaKato1964.BilinearScaffold.BilinearMildOperator.zero_left;DEAD:PF.NavierStokes.FujitaKato1964.BilinearScaffold.BilinearMildOperator.zero_right	33.5
+PF.NavierStokes.Fefferman2000LiteralStatementContent	FAILED	(d2),(f),(f)|CONTAINED:PF.NavierStokes.Fefferman2000_LiteralClayNS3D_Statement_2026_06_19.MatchesInitialDatum;CONTAINED:hypothesis	14.4
+PF.NavierStokes.Fefferman2000_Faithful_BreakdownWithForce_2026_11_21	FAILED	(e)|	6.9
+PF.NavierStokes.Fefferman2000_Faithful_Bridge_2026_10_12	PRISTINE		6.9
+PF.NavierStokes.Fefferman2000_Faithful_ConvectiveIdentity_2026_11_21	PRISTINE		16.0
+PF.NavierStokes.Fefferman2000_Faithful_Exchange_2026_11_21	PRISTINE		10.3
+PF.NavierStokes.Fefferman2000_Faithful_ForcingAdmissible_2026_11_21	PRISTINE		6.4
+PF.NavierStokes.Fefferman2000_Faithful_GeometricDepletion_2026_11_21	FAILED	(e)|	14.5
+PF.NavierStokes.Fefferman2000_Faithful_Slots_2026_11_21	FAILED	(e)|	15.7
+PF.NavierStokes.Fefferman2000_Faithful_Statement_2026_10_12	FAILED	(e)|	2.6
+PF.NavierStokes.Fefferman2000_Faithful_SteadyTransport_2026_11_21	FAILED	(e)|	31.4
+PF.NavierStokes.Fefferman2000_Faithful_TransportDerivation_2026_11_21	PRISTINE		24.1
+PF.NavierStokes.Fefferman2000_Faithful_VorticityTransport_2026_11_21	FAILED	(e)|	11.5
+PF.NavierStokes.Fefferman2000_Faithful_ZeroDatum_2026_11_20	PRISTINE		8.3
+PF.NavierStokes.Fefferman2000_LiteralClayNS3D_Statement_2026_06_19	FAILED	(d),(d2),(e),(f),(f),(f),(f),(f)|CONTAINED:_;CONTAINED:hypothesis	5.8
+PF.NavierStokes.FujitaKato1964.BanachBilinear	PRISTINE		7.5
+PF.NavierStokes.FujitaKato1964.BanachBilinearCapstone	PRISTINE		7.1
+PF.NavierStokes.FujitaKato1964.BanachCarrier	PRISTINE		6.5
+PF.NavierStokes.FujitaKato1964.BanachOperatorShell	PRISTINE		6.8
+PF.NavierStokes.FujitaKato1964.BilinearEstimate	FAILED	(d)|	10.1
+PF.NavierStokes.FujitaKato1964.BilinearScaffold	FAILED	(e)|	8.8
+PF.NavierStokes.FujitaKato1964.ConvectiveDerivative	PRISTINE		15.7
+PF.NavierStokes.FujitaKato1964.FourierDivFree	FAILED	(e)|	7.5
+PF.NavierStokes.FujitaKato1964.GaussianDeriv1Discharge	PRISTINE		10.4
+PF.NavierStokes.FujitaKato1964.GaussianDerivBounds	FAILED	(d2),(e),(f),(f),(f),(f),(f)|CONTAINED:PF.NavierStokes.FujitaKato1964.GaussianDerivBounds.GaussianIteratedFDerivBoundedAt;CONTAINED:_;CONTAINED:hypothesis	12.1
+PF.NavierStokes.FujitaKato1964.HeatContractsSobolev	PRISTINE		17.4
+PF.NavierStokes.FujitaKato1964.HeatEvolveLinear	PRISTINE		12.6
+PF.NavierStokes.FujitaKato1964.HeatLerayCompose	PRISTINE		11.5
+PF.NavierStokes.FujitaKato1964.HeatLerayContractsSobolev	PRISTINE		18.3
+PF.NavierStokes.FujitaKato1964.HeatMultiplierTemperateGrowth	FAILED	(d2),(e)|CONTAINED:PF.NavierStokes.FujitaKato1964.HeatMultiplierTemperateGrowth.IteratedFDerivHeatMultiplierPolynomialBounded;CONTAINED:hypothesis	9.4
+PF.NavierStokes.FujitaKato1964.HeatPreservesDivFree	PRISTINE		10.4
+PF.NavierStokes.FujitaKato1964.HeatSemigroupFourier	PRISTINE		7.6
+PF.NavierStokes.FujitaKato1964.HeatSemigroupOperator	PRISTINE		14.0
+PF.NavierStokes.FujitaKato1964.HeatSemigroupPhysical	FAILED	(e)|	16.4
+PF.NavierStokes.FujitaKato1964.HeatSemigroupPhysicalOperator	FAILED	(e)|	15.2
+PF.NavierStokes.FujitaKato1964.HeatSemigroupVector	PRISTINE		13.2
+PF.NavierStokes.FujitaKato1964.LerayContractsSobolev	PRISTINE		18.8
+PF.NavierStokes.FujitaKato1964.LerayImageIsDivFree	PRISTINE		10.6
+PF.NavierStokes.FujitaKato1964.LerayLinear	PRISTINE		6.6
+PF.NavierStokes.FujitaKato1964.LerayProjectorFourier	PRISTINE		9.6
+PF.NavierStokes.FujitaKato1964.LerayProjectorOperator	PRISTINE		10.5
+PF.NavierStokes.FujitaKato1964.PicardContraction	PRISTINE		9.0
+PF.NavierStokes.FujitaKato1964.SchwartzMultiplication	FAILED	(d2)|CONTAINED:PF.NavierStokes.FujitaKato1964.SobolevSeminormFourier.ScalarSchwartz3C.smooth'	13.8
+PF.NavierStokes.FujitaKato1964.SmallDataInH12	FAILED	(d2),(e)|CONTAINED:LT.lt;CONTAINED:PF.NavierStokes.FujitaKato1964.SobolevSeminormFourier.SmallDataInH12Sq.left;CONTAINED:hypothesis	10.3
+PF.NavierStokes.FujitaKato1964.SobolevIntegrandIntegrable	PRISTINE		11.6
+PF.NavierStokes.FujitaKato1964.SobolevSeminormFiniteness	PRISTINE		21.2
+PF.NavierStokes.FujitaKato1964.SobolevSeminormFourier	PRISTINE		11.5
+PF.NavierStokes.FujitaKato1964.SobolevSeminormScaling	PRISTINE		8.9
+PF.NavierStokes.FujitaKato1964.SobolevSeminormVector	PRISTINE		15.7
+PF.NavierStokes.FujitaKato1964.VectorHeatContractsSobolev	PRISTINE		17.4
+PF.NavierStokes.FujitaKato1964.VectorPartialDeriv	PRISTINE		11.1
+PF.NavierStokes.FujitaKato1964.VectorSobolevIntegrandIntegrable	PRISTINE		11.8
+PF.NavierStokes.FujitaKato1964BilinearEstimate	FAILED	(d),(e)|	13.3
+PF.NavierStokes.FujitaKato1964HeatKernel	FAILED	(d),(e)|	12.3
+PF.NavierStokes.FujitaKato1964HomogeneousSobolev	FAILED	(d2),(e)|CONTAINED:LT.lt;CONTAINED:hypothesis	11.0
+PF.NavierStokes.FujitaKato1964Infrastructure	FAILED	(d),(d2),(e),(f),(f),(f)|CONTAINED:LT.lt;CONTAINED:PF.NavierStokes.FujitaKato1964Infrastructure.DivFreeVectorField.property;CONTAINED:hypothesis	17.7
+PF.NavierStokes.FujitaKato1964LerayProjection	FAILED	(e)|	12.8
+PF.NavierStokes.FujitaKato1964LocalExistenceDischarge	FAILED	(d2),(e)|VACUOUS:hypothesis	20.3
+PF.NavierStokes.FujitaKato1964PicardIteration	FAILED	(e),(f),(f)|	11.4
+PF.NavierStokes.FujitaKato1964SubstrateDischarge	FAILED	(d),(d2),(e)|DEAD:PF.NavierStokes.NSPDETypedUpgrade.NS3DSchwartzInitialData.divFree	19.1
+PF.NavierStokes.FujitaKato1964_Substrate_NamedAnchors_2026_06_19	FAILED	(e),(f),(f),(f),(f),(f),(f)|	0.9
+PF.NavierStokes.LerayHopfGlobalExistenceBootstrap	FAILED	(d2),(e),(f),(f),(f),(f),(f)|CONTAINED:PF.NavierStokes.LerayHopfGlobalExistenceBootstrap.Leray1934WeakSolution.right.left;CONTAINED:PF.NavierStokes.LerayHopfGlobalExistenceBootstrap.Leray1934WeakSolution.right.right.left;CONTAINED:PF.NavierStokes.LerayHopfGlobalExistenceBootstrap.Leray1934WeakSolution.right.right.right;DEAD:PF.NavierStokes.NSPDETypedUpgrade.NS3DSchwartzInitialData.divFree;DEAD:PF.NavierStokes.NSPDETypedUpgrade.NS3DSchwartzInitialData.velocity	14.9
+PF.NavierStokes.NS3DRegularitySolutionV2	FAILED	(d2),(e)|CONTAINED:PF.NavierStokes.NS3DRegularitySolutionV2.NS3DRegularitySolutionV2.left;CONTAINED:PF.NavierStokes.NS3DRegularitySolutionV2.NS3DRegularitySolutionV2.right.left	8.6
+PF.NavierStokes.NS3DRegularitySolutionV3	FAILED	(d2),(e)|CONTAINED:PF.NavierStokes.NS3DRegularitySolutionV3.NS3DRegularitySolutionV3.left;CONTAINED:PF.NavierStokes.NS3DRegularitySolutionV3.NS3DRegularitySolutionV3.right.left	10.8
+PF.NavierStokes.NS3DRegularitySolutionV4	FAILED	(d2),(e)|CONTAINED:PF.NavierStokes.NS3DRegularitySolutionV4.NS3DRegularitySolutionV4.left;CONTAINED:PF.NavierStokes.NS3DRegularitySolutionV4.NS3DRegularitySolutionV4.right.left	12.4
+PF.NavierStokes.NSEnergyInequalityGalerkin	FAILED	(d2),(e),(f),(f)|CONTAINED:PF.NavierStokes.Wave58TimeGlobalExistenceUpgrade.NS_Solution.left;CONTAINED:PF.NavierStokes.Wave58TimeGlobalExistenceUpgrade.NS_Solution.right.left;CONTAINED:PF.NavierStokes.Wave58TimeGlobalExistenceUpgrade.NS_Solution.right.right.left;CONTAINED:PF.NavierStokes.Wave58TimeGlobalExistenceUpgrade.NS_Solution.right.right.right;DEAD:PF.NavierStokes.NSPDETypedUpgrade.NS3DSchwartzInitialData.velocity	19.2
+PF.NavierStokes.NSPDETypedUpgrade	FAILED	(d2),(e)|DEAD:PF.NavierStokes.NSPDETypedUpgrade.NS3DSchwartzInitialData.velocity;DEAD:PrincipiaTractalis.MillenniumSix.NavierStokesAmbient.dim;DEAD:PrincipiaTractalis.MillenniumSix.NavierStokesAmbient.initial_energy_bound;DEAD:PrincipiaTractalis.MillenniumSix.NavierStokesAmbient.initial_energy_pos;DEAD:PrincipiaTractalis.MillenniumSix.NavierStokesAmbient.viscosity;DEAD:PrincipiaTractalis.MillenniumSix.NavierStokesAmbient.viscosity_pos	14.1
+PF.NavierStokes.NSPDETypedUpgradeV2	FAILED	(e)|	6.4
+PF.NavierStokes.NSSmoothnessProofAttemptViaAlphaRigidity	FAILED	(d2),(e)|CONTAINED:PF.NavierStokes.FujitaKato1964LocalExistenceDischarge.FujitaKato1964Theorem;CONTAINED:PF.NavierStokes.LerayHopfGlobalExistenceBootstrap.LerayHopfSmoothnessConjecture;CONTAINED:hypothesis	25.3
+PF.NavierStokes.NS_ClayDischargeAttempt	FAILED	(d2),(e)|CONTAINED:PF.NavierStokes.NS_ClayDischargeAttempt.PF_NS3DFullGlobalSmoothSolution.left;CONTAINED:PF.NavierStokes.NS_ClayDischargeAttempt.PF_NS3DFullGlobalSmoothSolution.right.left;DEAD:PF.NavierStokes.NSPDETypedUpgrade.NS3DSchwartzInitialData.velocity	11.2
+PF.NavierStokes.NS_ClayLiteralClosureAttempt	FAILED	(d),(d2),(e)|CONTAINED:PF.NavierStokes.FujitaKato1964LocalExistenceDischarge.FujitaKato1964Theorem;CONTAINED:PF.NavierStokes.LerayHopfGlobalExistenceBootstrap.NS_LocalToGlobalBootstrap;CONTAINED:hypothesis	23.8
+PF.NavierStokes.RouteA_Young_L1L1_2026_11_18	PRISTINE		5.2
+PF.NavierStokes.Wave58TimeGlobalExistenceUpgrade	FAILED	(d2),(e),(f),(f)|CONTAINED:PF.NavierStokes.Wave58TimeGlobalExistenceUpgrade.FujitaKatoLocalExistenceHypothesis;CONTAINED:hypothesis	8.5
+PF.NavierStokesTypedContent_r215	FAILED	(d2)|DEAD:PF.NavierStokes.FujitaKato1964.BilinearScaffold.BilinearMildOperator.zero_left;DEAD:PF.NavierStokes.FujitaKato1964.BilinearScaffold.BilinearMildOperator.zero_right;DEAD:PF.NavierStokes.NSPDETypedUpgrade.NS3DSchwartzInitialData.divFree;DEAD:PF.NavierStokes.NSPDETypedUpgrade.NS3DSchwartzInitialData.velocity	22.7
+PF.NonTorsionFromOrbitCheck_2026_10_21	PRISTINE		8.5
+PF.NonTorsionFromOrbit_2026_10_21	PRISTINE		10.2
+PF.NuclearSpaces	PRISTINE		1.5
+PF.NumberTheory.AndrewsCurtisFaithfulCarrier_2026_11_25	FAILED	(e)|	7.3
+PF.NumberTheory.AndrewsCurtisFrameworkAttack	FAILED	(e),(f),(f),(f),(f),(f)|	10.5
+PF.NumberTheory.AndrewsCurtisMoveRelation_2026_11_25	FAILED	(e)|	11.7
+PF.NumberTheory.BealConjectureFrameworkAttack	FAILED	(e)|	11.0
+PF.NumberTheory.BrocardProblemFrameworkAttack	FAILED	(e)|	10.8
+PF.NumberTheory.Brun.TwinPrimeCountUpperBound	PRISTINE		7.2
+PF.NumberTheory.Brun.TwinPrimeSieveInstance	PRISTINE		6.3
+PF.NumberTheory.CatalanGeneralizedFrameworkAttack	FAILED	(e)|	9.5
+PF.NumberTheory.CollatzConjectureFrameworkAttack	FAILED	(e)|	22.8
+PF.NumberTheory.ErdosDiscrepancyFrameworkAttack	FAILED	(d2),(e)|CONTAINED:PF.NumberTheory.ErdosDiscrepancyFrameworkAttack.EDPViaFrameworkSpectralCascade.right	12.0
+PF.NumberTheory.ErdosStraussFrameworkAttack	FAILED	(e)|	14.5
+PF.NumberTheory.GoldbachConjectureFrameworkAttack	FAILED	(e)|	15.4
+PF.NumberTheory.HadwigerNelsonFrameworkAttack	PRISTINE		11.0
+PF.NumberTheory.InverseGaloisProblemFrameworkAttack	FAILED	(d),(d2),(e),(f),(f)|CONTAINED:PF.NumberTheory.InverseGaloisProblemFrameworkAttack.IGP_M11_through_M24;CONTAINED:PF.NumberTheory.InverseGaloisProblemFrameworkAttack.IGP_remaining_simple_groups;CONTAINED:hypothesis	14.4
+PF.NumberTheory.LonelyRunnerFrameworkAttack	FAILED	(d),(e)|	11.7
+PF.NumberTheory.Mertens.AbelSummation	PRISTINE		4.0
+PF.NumberTheory.Mertens.ChebyshevLowerBertrand	PRISTINE		6.3
+PF.NumberTheory.Mertens.ChebyshevLowerCentralBinom	PRISTINE		6.7
+PF.NumberTheory.Mertens.ChebyshevUpper	PRISTINE		4.7
+PF.NumberTheory.Mertens.SumLogPOverPAbel	PRISTINE		6.3
+PF.NumberTheory.Mertens.SumLogPOverPBound	PRISTINE		8.6
+PF.NumberTheory.Mertens.SumOneOverPCrudeBound	PRISTINE		5.6
+PF.NumberTheory.OddPerfectNumberFrameworkAttack	FAILED	(e)|	11.3
+PF.NumberTheory.PolignacConjectureFrameworkAttack	FAILED	(d),(e)|	13.2
+PF.NumberTheory.SingmastersConjectureFrameworkAttack	FAILED	(e)|	8.6
+PF.NumberTheory.SmaleProblemsFrameworkAttack	FAILED	(e)|	22.1
+PF.NumberTheory.TranscendentalSumOrProduct	PRISTINE		4.9
+PF.NumberTheory.TwinPrimeConjectureFrameworkAttack	FAILED	(e)|	17.7
+PF.NumberTheory.abcConjectureFrameworkAttack	FAILED	(e)|	17.0
+PF.Numerics.IntervalSmoke	PRISTINE		6.0
+PF.ObserverConsciousnessBridge	FAILED	(d),(d2)|DEAD:PrincipiaTractalis.HAlphaUniversal.alpha_pos;DEAD:PrincipiaTractalis.HAlphaUniversal.kernel;DEAD:PrincipiaTractalis.SecondChernCharacter.bounded	16.9
+PF.OmegaSymmetries_r322	PRISTINE		9.6
+PF.Operators.KatoRellichDischarge	PRISTINE		11.9
+PF.Operators.VAlphaExplicit	FAILED	(e)|	17.0
+PF.Operators.VAlphaExplicitFromArxiv	PRISTINE		10.2
+PF.Operators.VAlphaPMapDischarge	PRISTINE		11.9
+PF.Operators.VAlphaPMapShape	FAILED	(e),(f),(f),(f)|	11.7
+PF.Operators.VariationalDischarge	PRISTINE		7.9
+PF.PNPDischargeViaEmpiricalCH2	PRISTINE		11.3
+PF.PNPRHRigidByQuadraticBridge	PRISTINE		10.5
+PF.PNPUnconditionalDischargeAttempt	PRISTINE		9.5
+PF.PNP_FrameworkMillenniumAnswer	FAILED	(d)|	5.9
+PF.PNP_RepairPropagation_2026_10_17	FAILED	(e)|	10.2
+PF.PNP_SubstrateBulletproofClosure	FAILED	(d)|	5.6
+PF.PNP_Wave56CrossGaloisLockAttempt	FAILED	(e)|	12.7
+PF.PNP_WitnessExistenceScaffold	PRISTINE		11.5
+PF.PNeqNP_ClayLiteralClosureAttempt	PRISTINE		15.3
+PF.PNeqNP_SpectralGap_Consolidated	FAILED	(d2)|DEAD:PrincipiaTractalis.Empirical.TestProblem.alphaMeasured;DEAD:PrincipiaTractalis.Empirical.TestProblem.name	14.0
+PF.P_NP_Complete_Proof	FAILED	(e)|	9.8
+PF.P_NP_Equivalence	PRISTINE		11.6
+PF.P_NP_EquivalenceLemmas	PRISTINE		8.3
+PF.PerelmanAnchorCascade_r126	PRISTINE		9.6
+PF.PerelmanAnchoredAlphaCascade	PRISTINE		23.2
+PF.PerelmanBackwardUnifiedAttack	PRISTINE		14.8
+PF.PerelmanCascadeComplete_r127	PRISTINE		6.3
+PF.PerelmanSolvedCaseCrossValidation	FAILED	(d2),(e),(f),(f),(f),(f)|CONTAINED:PrincipiaTractalis.PerelmanSolvedCaseCrossValidation.FrameworkPredictionPoincare.left;CONTAINED:PrincipiaTractalis.PerelmanSolvedCaseCrossValidation.FrameworkPredictionPoincare.right.left;CONTAINED:PrincipiaTractalis.PerelmanSolvedCaseCrossValidation.FrameworkPredictionPoincare.right.right.left;CONTAINED:PrincipiaTractalis.PerelmanSolvedCaseCrossValidation.PerelmanSolvedStructuralIdentity.left;CONTAINED:PrincipiaTractalis.PerelmanSolvedCaseCrossValidation.PerelmanSolvedStructuralIdentity.right.right.left	9.7
+PF.PoincareAlphaDerivedFromH3	FAILED	(e)|	9.9
+PF.PoincareAlphaFromH3CoxeterHalfArg	PRISTINE		6.0
+PF.PoincareAnchorForced_r338	PRISTINE		8.6
+PF.Poincare_FrameworkMillenniumAnswer	PRISTINE		5.3
+PF.PointParallelogramUniversal_r199	PRISTINE		83.9
+PF.PointQuasiParallelogram389a1_r149	PRISTINE		15.0
+PF.PointQuasiParallelogram5077a1_r163	PRISTINE		16.1
+PF.PolylogConjectureAttemptWave47	FAILED	(e)|	10.6
+PF.PolylogConjectureAttemptWave48	FAILED	(e)|	7.5
+PF.PolylogConjecturePrimeDecoupledAttempt	FAILED	(d2),(e)|CONTAINED:PrincipiaTractalis.PolylogConjecturePrimeDecoupledAttempt.PolylogEigenvalueConjecturePrime.left.left;CONTAINED:PrincipiaTractalis.PolylogConjecturePrimeDecoupledAttempt.PolylogEigenvalueConjecturePrime.left.right;CONTAINED:PrincipiaTractalis.TuringEncoding.PolylogEigenvalueConjecture.left.left;CONTAINED:PrincipiaTractalis.TuringEncoding.PolylogEigenvalueConjecture.left.right;CONTAINED:PrincipiaTractalis.TuringEncoding.PolylogEigenvalueConjecture.right.left;CONTAINED:PrincipiaTractalis.TuringEncoding.PolylogEigenvalueConjecture.right.right	13.3
+PF.PolylogEigenvalueConjectureDecomposition_2026_06_24	FAILED	(e)|	7.2
+PF.PolylogEigenvalueDischargeAttempt	FAILED	(d)|	11.5
+PF.PolylogEigenvalueReformulated	FAILED	(d2),(e)|CONTAINED:PrincipiaTractalis.PolylogReformulated.PolylogAlgebraicContent.left.left;CONTAINED:PrincipiaTractalis.PolylogReformulated.PolylogAlgebraicContent.left.right;CONTAINED:PrincipiaTractalis.PolylogReformulated.PolylogAlgebraicContent.right.left;CONTAINED:PrincipiaTractalis.PolylogReformulated.PolylogAlgebraicContent.right.right	11.0
+PF.PolylogIBMEmpiricalGaloisCascade	FAILED	(e)|	10.2
+PF.PolylogIBMEmpiricalPinDischarge	FAILED	(d2),(e)|CONTAINED:Eq;CONTAINED:PrincipiaTractalis.PolylogConjectureAttemptWave47.polylog_half_P.left;CONTAINED:PrincipiaTractalis.PolylogConjectureAttemptWave47.polylog_half_P.right;CONTAINED:hypothesis	14.4
+PF.PolylogResonanceAtGaloisPair	PRISTINE		13.0
+PF.PolylogResonanceOrthogonalityCapstone	PRISTINE		6.2
+PF.PolylogSpectralPinningGap	PRISTINE		7.7
+PF.PolylogViaHilbertSchmidtCompactness	PRISTINE		17.5
+PF.PowerTowerExtensionWave_2026_06_17	PRISTINE		5.5
+PF.PrincipiaFractalisMillenniumPositionAtHEAD_r302	PRISTINE		9.7
+PF.PrincipiaFractalisMillenniumPositionUniqueness_r303	PRISTINE		7.2
+PF.PrincipiaFractalisMillenniumSupremeCapstoneExtendedV2_r299	FAILED	(d)|	7.0
+PF.PrincipiaFractalisMillenniumSupremeCapstoneExtended_r273	FAILED	(d)|	7.9
+PF.PrincipiaFractalisMillenniumSupremeCapstoneUniversal_r301	FAILED	(d2)|CONTAINED:PrincipiaTractalis.PrincipiaFractalisMillenniumSupremeCapstoneUniversal.ClayClosureBundleUniversal.aggregate.bombieri2000_clay_official;CONTAINED:PrincipiaTractalis.PrincipiaFractalisMillenniumSupremeCapstoneUniversal.ClayClosureBundleUniversal.aggregate.riemann1859_original_conjecture;CONTAINED:PrincipiaTractalis.PrincipiaFractalisMillenniumSupremeCapstoneUniversal.ClayClosureBundleUniversal.hardy1914;CONTAINED:modus	7.2
+PF.PrincipiaFractalisMillenniumSupremeCapstone_r256	FAILED	(d)|	6.9
+PF.PrincipiaFractalisSubstratePositionsV2_2026_11_22	PRISTINE		7.3
+PF.PrincipiaFractalisSubstratePositions_2026_11_15	PRISTINE		6.4
+PF.PrincipiaFractalisToEMetaCapstone_2026_11_16	PRISTINE		7.6
+PF.Priority3SubstrateDischarge	PRISTINE		9.9
+PF.Priority4SubstrateDischarge	PRISTINE		9.4
+PF.Priority5SubstrateDischarge	PRISTINE		9.9
+PF.PvsNPAnchorReduction	PRISTINE		5.6
+PF.QuadraticRootHeights_r148e	PRISTINE		7.8
+PF.QuantumGravity	PRISTINE		70.5
+PF.QuantumGravity_LambdaIdentity	PRISTINE		5.9
+PF.QuasiParallelogramCerts389a1_r148a	PRISTINE		6.7
+PF.QuasiParallelogramCerts5077a1_r157	PRISTINE		7.3
+PF.QuasiParallelogramContent389a1_r148b	PRISTINE		8.1
+PF.QuasiParallelogramContent5077a1_r158	PRISTINE		8.2
+PF.QuasiParallelogramLower389a1_r148g	PRISTINE		12.4
+PF.QuasiParallelogramLower5077a1_r162	PRISTINE		11.2
+PF.QuasiParallelogramSize389a1_r148c	PRISTINE		4.6
+PF.QuasiParallelogramSize5077a1_r159	PRISTINE		5.2
+PF.QuasiParallelogramUpper389a1_r148f	PRISTINE		12.9
+PF.QuasiParallelogramUpper5077a1_r161	PRISTINE		11.2
+PF.RHAnalyticPosBijectionAttempt	FAILED	(d2)|DEAD:PrincipiaTractalis.ScalingParameter.pos	28.5
+PF.RHAnalyticPosBijectionParityAttempt	PRISTINE		24.1
+PF.RHConditionalDischargeViaGaloisRigidity	FAILED	(d2),(e)|CONTAINED:PrincipiaTractalis.RHConditionalDischargeViaGaloisRigidity.AnalyticPosBijectionToZetaZeros;CONTAINED:hypothesis;DEAD:PrincipiaTractalis.ConsciousnessRHSubstrate.zeroSet;DEAD:PrincipiaTractalis.ConsciousnessRHSubstrate.zero_set_on_critical_line	18.0
+PF.RHDimensionTwoTruncation	FAILED	(e),(f),(f),(f)|	16.0
+PF.RHHodgeRigidTwistedGaloisBridge	PRISTINE		16.5
+PF.RHMayerEigenvalueCarrierAttempt	PRISTINE		19.0
+PF.RHMayerEigenvalueCarrierEmpiricalAnchor	FAILED	(d2)|CONTAINED:PrincipiaTractalis.RHMayerEigenvalueCarrierEmpiricalAnchor.IBMAlphaRHEmpiricalAnchor.left;CONTAINED:PrincipiaTractalis.RHMayerEigenvalueCarrierEmpiricalAnchor.IBMAlphaRHEmpiricalAnchor.right.left;CONTAINED:PrincipiaTractalis.RHMayerEigenvalueCarrierEmpiricalAnchor.IBMAlphaRHEmpiricalAnchor.right.right	9.2
+PF.RHSpectralDensityArgument	FAILED	(d2),(e)|CONTAINED:hypothesis;DEAD:PrincipiaTractalis.ScalingParameter.pos	12.2
+PF.RHSpectralSurjectivityAttempt	FAILED	(e)|	24.5
+PF.RHSpectralSurjectivityFactorings	FAILED	(d2),(f),(f)|CONTAINED:hypothesis;DEAD:PrincipiaTractalis.ScalingParameter.pos	17.7
+PF.RHSpectralSurjectivityTripleAttack	FAILED	(d2),(f),(f)|DEAD:PrincipiaTractalis.ScalingParameter.pos	20.0
+PF.RHSubstratePositionExtendedPartialDischarge_2026_11_15	PRISTINE		12.4
+PF.RHSubstratePositionFiveOfFive_2026_11_16	PRISTINE		7.6
+PF.RHSubstratePositionFourthIngredientDischarge_2026_11_16	PRISTINE		9.5
+PF.RHSubstratePositionPartialDischarge_2026_11_15	PRISTINE		8.5
+PF.RHSubstratePositionStrengthening_2026_11_15	FAILED	(e),(f),(f)|	9.6
+PF.RHSubstratePositionViaSigma_2026_11_15	FAILED	(e)|	5.3
+PF.RHSurjectivityConjecture	FAILED	(d2)|DEAD:PrincipiaTractalis.ScalingParameter.pos	7.5
+PF.RHSurjectivityTypedUpgrade	FAILED	(d2),(f),(f)|CONTAINED:PrincipiaTractalis.RHSurjectivityTypedUpgrade.FirstZetaZeroInEigenvalueImage;CONTAINED:PrincipiaTractalis.RHSurjectivityTypedUpgrade.OnLineSurjectivityClause;CONTAINED:hypothesis;DEAD:PrincipiaTractalis.ScalingParameter.pos	21.5
+PF.RHT3PerturbationLemmaAttempt	FAILED	(d2),(f),(f)|CONTAINED:PrincipiaTractalis.RHT3PerturbationLemmaAttempt.NumericallyAnchoredAnalyticPosBijection.right	18.3
+PF.RHViaBerryKeatingConcreteOperator	PRISTINE		21.0
+PF.RHViaH3PerelmanBridge	PRISTINE		8.0
+PF.RH_FrameworkMillenniumAnswer	PRISTINE		6.2
+PF.RH_HardyToFullStripScaffold	FAILED	(d2)|CONTAINED:Membership.mem.right.right.right;DEAD:PrincipiaTractalis.ScalingParameter.pos	18.3
+PF.RH_MayerNToInfinityScaffold	FAILED	(d2),(f),(f),(f),(f)|CONTAINED:PrincipiaTractalis.RH_MayerNToInfinityScaffold.MayerN20RationalShadow_extends_to_full;CONTAINED:hypothesis;DEAD:PrincipiaTractalis.ScalingParameter.pos;VACUOUS:hypothesis	17.2
+PF.RH_SubstrateBulletproofClosure	PRISTINE		7.0
+PF.RH_Wave56DirectDischargeAttempt	FAILED	(d2)|DEAD:PrincipiaTractalis.Empirical.TestProblem.classLabel;DEAD:PrincipiaTractalis.Empirical.TestProblem.name;DEAD:PrincipiaTractalis.ScalingParameter.pos	25.6
+PF.RadixEconomy	PRISTINE		9.6
+PF.RankPipelineUniversal_r202	PRISTINE		143.9
+PF.RankTransferWitnesses_r203	PRISTINE		19.0
+PF.Referee.AbsoluteCapstoneInheritedScope_2026_12_02	FAILED	(d2)|CONTAINED:modus	14.6
+PF.Referee.AggregatorBundleVacuity_2026_12_01	PRISTINE		33.7
+PF.Referee.AlphaIdentityFamilyStatus_2026_12_02	PRISTINE		8.9
+PF.Referee.AxiomEliminationDefinitionsRefutation_2026_11_22	PRISTINE		7.7
+PF.Referee.BN51DualCitationAggregateAudit_2026_11_29	FAILED	(d2),(f),(f),(f),(f)|DEAD:PrincipiaTractalis.UnifiedClayClosureDualCitationAggregate.ClayClosureBundleDualCitationAggregate.bombieri2000_clay_official;DEAD:PrincipiaTractalis.UnifiedClayClosureDualCitationAggregate.ClayClosureBundleDualCitationAggregate.dirichlet1858_original_lectures;DEAD:PrincipiaTractalis.UnifiedClayClosureDualCitationAggregate.ClayClosureBundleDualCitationAggregate.odlyzko1987_foundational;DEAD:PrincipiaTractalis.UnifiedClayClosureDualCitationAggregate.ClayClosureBundleDualCitationAggregate.platt2011_rigorous_verified;DEAD:PrincipiaTractalis.UnifiedClayClosureDualCitationAggregate.ClayClosureBundleDualCitationAggregate.riemann1859_original_conjecture;DEAD:PrincipiaTractalis.UnifiedClayClosureDualCitationAggregate.ClayClosureBundleDualCitationAggregate.titchmarsh1951_s21_modern_classical	20.7
+PF.Referee.BSDCapstoneTypedBridge	FAILED	(e)|	5.7
+PF.Referee.BSDCapstoneTypedBridgeSubstrate	FAILED	(e)|	5.3
+PF.Referee.BSDCapstoneTypedBridgeV2	PRISTINE		9.0
+PF.Referee.BSDCapstoneTypedBridgeV3	PRISTINE		9.9
+PF.Referee.BSDCapstoneTypedBridgeV4	FAILED	(d2),(e),(f),(f)|CONTAINED:PrincipiaTractalis.BSDCoatesWilesRankZeroAttempt.hasCM.left;CONTAINED:PrincipiaTractalis.BSDCoatesWilesRankZeroAttempt.hasCM.right.left;CONTAINED:PrincipiaTractalis.BSDCoatesWilesRankZeroAttempt.hasCM.right.right.left	13.6
+PF.Referee.BSDCapstoneTypedBridgeV5	FAILED	(e),(f),(f)|	13.2
+PF.Referee.BSDHodgePairedClosure	PRISTINE		9.2
+PF.Referee.BSDPlaceholderGravestoneAndV5Readings_2026_11_27	PRISTINE		14.6
+PF.Referee.BSDSubstrateScopeAccountability	PRISTINE		7.9
+PF.Referee.BookClaimLedger_2026_11_21	FAILED	(d2)|CONTAINED:And.right;CONTAINED:Std.Time.Day.Ordinal.OfYear.property.left;CONTAINED:Subtype.property;DEAD:PrincipiaTractalis.HodgeGeneralSurfaceDim2.HodgeGeneralSurfaceSubstrate.intersection;DEAD:PrincipiaTractalis.HodgeGeneralSurfaceDim2.HodgeGeneralSurfaceSubstrate.nsClass;DEAD:PrincipiaTractalis.ScalingParameter.pos	61.0
+PF.Referee.BulletproofingMetaCapstone_2026_06_17	FAILED	(d)|	7.9
+PF.Referee.CapstoneDependencyAudit	PRISTINE		5.9
+PF.Referee.CapstoneParityRepair_2026_11_23	PRISTINE		6.4
+PF.Referee.Ch2S1S2Disclosure_2026_11_26	FAILED	(d2),(f),(f)|CONTAINED:PrincipiaTractalis.SecondChernCharacter.bounded.left;DEAD:PrincipiaTractalis.SecondChernCharacter.bounded	10.2
+PF.Referee.ClayAxisSubstratePositionMarkerDisclosure_2026_11_27	PRISTINE		16.8
+PF.Referee.ClayMasterTheorem	FAILED	(d),(d2)|DEAD:PF.Referee.CrossMillenniumCascadeParameterized.SatisfiesInvariants.inv_NS_YM_BSD;DEAD:PF.Referee.CrossMillenniumCascadeParameterized.SatisfiesInvariants.inv_RH_YM_prod	9.6
+PF.Referee.ClayResidualFrontierMetaCapstone_2026_06_18	PRISTINE		8.5
+PF.Referee.ClayResidualFrontier_Wave59_2026_06_18	PRISTINE		11.3
+PF.Referee.ClayResidualFrontier_r121_2026_07_25	PRISTINE		13.5
+PF.Referee.Cohen2025_AlphaUniqueness_NamedAnchors_2026_06_19	PRISTINE		0.8
+PF.Referee.Cohen2025_AxiomElimination_NamedAnchors_2026_06_19	PRISTINE		0.8
+PF.Referee.Cohen2025_UnifiedClayChallenge_NamedAnchors_2026_06_19	PRISTINE		0.9
+PF.Referee.CrossMillenniumCascadeParameterized	FAILED	(d2),(f),(f)|DEAD:PF.Referee.CrossMillenniumCascadeParameterized.AlphaAssignment.a_NS;DEAD:PF.Referee.CrossMillenniumCascadeParameterized.AlphaAssignment.a_Poincare;DEAD:PF.Referee.CrossMillenniumCascadeParameterized.AlphaAssignment.a_PvNP;DEAD:PF.Referee.CrossMillenniumCascadeParameterized.AlphaAssignment.a_RH;DEAD:PF.Referee.CrossMillenniumCascadeParameterized.AlphaAssignment.a_YM;DEAD:PF.Referee.CrossMillenniumCascadeParameterized.SatisfiesInvariants.inv_RH_Poincare	12.1
+PF.Referee.CrossMillenniumInvariants_Extended_2026_06_19	PRISTINE		6.3
+PF.Referee.CrossMillenniumMetaClosure	FAILED	(d2),(e)|CONTAINED:Eq;CONTAINED:Fin.isLt;CONTAINED:LE.le;CONTAINED:hypothesis	18.6
+PF.Referee.DayUmbrella_2026_06_17	PRISTINE		7.1
+PF.Referee.EncodeConfigTapeInjective_2026_11_22	PRISTINE		8.0
+PF.Referee.FalsifiabilityRegistryV2	FAILED	(d2),(e)|DEAD:PF.Referee.FalsifiabilityRegistryV2.Measurement.source;DEAD:PF.Referee.FalsifiabilityRegistryV2.Measurement.tol_pos	16.0
+PF.Referee.FermatCapstoneTypedBridge	FAILED	(d)|	6.6
+PF.Referee.FractalEmergenceNoBlowupGravestone_2026_11_27	PRISTINE		9.4
+PF.Referee.FractalMathematicsCore	PRISTINE		9.2
+PF.Referee.FrameworkFalsifiabilityConditions	FAILED	(d2),(e),(f),(f),(f),(f),(f)|CONTAINED:Ne;CONTAINED:hypothesis;DEAD:PrincipiaTractalis.Empirical.TestProblem.classLabel;DEAD:PrincipiaTractalis.Empirical.TestProblem.lambdaMeasured;DEAD:PrincipiaTractalis.Empirical.TestProblem.name	21.6
+PF.Referee.FrameworkRealClaim_2026_06_17	PRISTINE		8.1
+PF.Referee.FrameworkUniversalReach	PRISTINE		7.2
+PF.Referee.FrontierLedger	PRISTINE		3.8
+PF.Referee.H1Resolution_2026_11_30	PRISTINE		10.9
+PF.Referee.H3Resolution_2026_12_01	PRISTINE		17.4
+PF.Referee.H4CapstoneHypothesisSweep_2026_12_01	PRISTINE		10.0
+PF.Referee.HodgeAmbientDependentBound_2026_11_27	FAILED	(d2),(e),(f),(f)|DEAD:PrincipiaTractalis.MillenniumSix.HodgeAmbient.betti;DEAD:PrincipiaTractalis.MillenniumSix.HodgeAmbient.betti_pos;DEAD:PrincipiaTractalis.MillenniumSix.HodgeAmbient.dim;DEAD:PrincipiaTractalis.MillenniumSix.HodgeAmbient.p;DEAD:PrincipiaTractalis.MillenniumSix.HodgeAmbient.p_le_dim	11.2
+PF.Referee.HodgeCapstoneTypedBridge	FAILED	(e)|	10.2
+PF.Referee.HodgeCapstoneTypedBridgeSubstrate	FAILED	(e)|	5.3
+PF.Referee.HodgeMarkerAndAnchorDisclosure_2026_11_23	FAILED	(d2)|DEAD:PrincipiaTractalis.HodgeCalabiYau3Fold.HodgeCalabiYau3FoldSubstrate.h_one_one;DEAD:PrincipiaTractalis.HodgeCalabiYau3Fold.HodgeCalabiYau3FoldSubstrate.h_one_one_le_twenty;DEAD:PrincipiaTractalis.HodgeCalabiYau3Fold.HodgeCalabiYau3FoldSubstrate.h_one_one_pos;DEAD:PrincipiaTractalis.HodgeCalabiYau3Fold.HodgeCalabiYau3FoldSubstrate.h_two_one;DEAD:PrincipiaTractalis.HodgeCalabiYau3Fold.HodgeCalabiYau3FoldSubstrate.picClass;DEAD:PrincipiaTractalis.HodgeCalabiYau3FoldDim22.HodgeCY3Dim22Substrate.h_two_two	10.9
+PF.Referee.HodgeSubstrateScopeAccountability	PRISTINE		6.7
+PF.Referee.J2AlphaSectorUnitChange_2026_12_02	PRISTINE		18.2
+PF.Referee.J3PNPCorrespondence_2026_12_03	FAILED	(d2)|CONTAINED:modus	12.8
+PF.Referee.LambdaEffExponentProvenance	FAILED	(d2)|DEAD:PF.Referee.MinimalSubstrateRigidityUnified.UnifiedMinimalInvariants.sector1_minimal;DEAD:PF.Referee.MinimalSubstrateRigidityUnified.UnifiedMinimalInvariants.sector2_minimal	15.2
+PF.Referee.MinimalRigidityFamilyStatus_2026_12_02	FAILED	(d2),(f),(f),(f),(f)|CONTAINED:PF.Referee.MinimalSubstrateRigidityUnified.UnifiedMinimalInvariants.sector2_minimal.inv_Hodge_quad;CONTAINED:PF.Referee.MinimalSubstrateRigidityUnified.UnifiedMinimalInvariants.sector2_minimal.inv_QG_sq_two_pi;DEAD:PF.Referee.MinimalSubstrateRigidityUnified.UnifiedAlphaAssignment.sector1;DEAD:PF.Referee.MinimalSubstrateRigidityUnified.UnifiedAlphaAssignment.sector2;DEAD:PF.Referee.MinimalSubstrateRigidityUnified.UnifiedMinimalInvariants.sector1_minimal	13.2
+PF.Referee.MinimalRigidityForces143ProblemCoherence	FAILED	(d2)|DEAD:PrincipiaTractalis.Empirical.TestProblem.classLabel;DEAD:PrincipiaTractalis.Empirical.TestProblem.lambdaMeasured;DEAD:PrincipiaTractalis.Empirical.TestProblem.name	6.8
+PF.Referee.MinimalRigidityForcesAlphaArchitecturalIdentities	PRISTINE		7.2
+PF.Referee.MinimalRigidityForcesAlphaBasisDecomposition	FAILED	(d2)|CONTAINED:Eq;CONTAINED:PF.Referee.MinimalSubstrateRigidityUnified.UnifiedMinimalInvariants.sector1_minimal.inv_BSD;CONTAINED:hypothesis	7.1
+PF.Referee.MinimalRigidityForcesAlphaPowerTowers	FAILED	(d2)|CONTAINED:PF.Referee.MinimalSubstrateRigidityUnified.UnifiedMinimalInvariants.sector2_minimal.inv_QG_sq_two_pi	8.3
+PF.Referee.MinimalRigidityForcesAlphaSkeletonBridge	PRISTINE		6.6
+PF.Referee.MinimalRigidityForcesAlphaSkeletonExtendedLocus	FAILED	(d2),(f),(f),(f)|DEAD:PF.Referee.MinimalSubstrateRigidityUnified.UnifiedMinimalInvariants.sector1_minimal;DEAD:PF.Referee.MinimalSubstrateRigidityUnified.UnifiedMinimalInvariants.sector2_minimal	8.1
+PF.Referee.MinimalRigidityForcesAlphaSkeletonLogLayer	PRISTINE		8.8
+PF.Referee.MinimalRigidityForcesAlphaSkeletonMasterCapstone	FAILED	(d2)|CONTAINED:PF.Referee.MinimalSubstrateRigidityUnified.UnifiedMinimalInvariants.sector2_minimal.inv_Hodge_quad;CONTAINED:PF.Referee.MinimalSubstrateRigidityUnified.UnifiedMinimalInvariants.sector2_minimal.inv_QG_sq_two_pi	8.2
+PF.Referee.MinimalRigidityForcesBSDConcordance	PRISTINE		5.9
+PF.Referee.MinimalRigidityForcesBSDDistinguishedEigenvalue	PRISTINE		6.4
+PF.Referee.MinimalRigidityForcesConsciousnessMassBridge	PRISTINE		6.5
+PF.Referee.MinimalRigidityForcesConsciousnessQuantification	PRISTINE		9.0
+PF.Referee.MinimalRigidityForcesCosmologicalSuppression	PRISTINE		7.3
+PF.Referee.MinimalRigidityForcesCrossDomainExperimentalWins	PRISTINE		7.1
+PF.Referee.MinimalRigidityForcesCrossMillenniumMoreInvariants	PRISTINE		5.9
+PF.Referee.MinimalRigidityForcesCrossMillenniumSharedInvariants	FAILED	(d2)|CONTAINED:PF.Referee.MinimalSubstrateRigidityUnified.UnifiedMinimalInvariants.sector1_minimal.inv_NS_BSD;CONTAINED:PF.Referee.MinimalSubstrateRigidityUnified.UnifiedMinimalInvariants.sector1_minimal.inv_YM_Poincare;CONTAINED:PF.Referee.MinimalSubstrateRigidityUnified.UnifiedMinimalInvariants.sector2_minimal.inv_Hodge_quad;CONTAINED:PF.Referee.MinimalSubstrateRigidityUnified.UnifiedMinimalInvariants.sector2_minimal.inv_NP_minus_Hodge;CONTAINED:PF.Referee.MinimalSubstrateRigidityUnified.UnifiedMinimalInvariants.sector2_minimal.inv_P_sq_YM;CONTAINED:PF.Referee.MinimalSubstrateRigidityUnified.UnifiedMinimalInvariants.sector2_minimal.inv_QG_sq_two_pi	6.0
+PF.Referee.MinimalRigidityForcesFrameworkExperimentalWins	PRISTINE		9.7
+PF.Referee.MinimalRigidityForcesGraphIsomorphismPrediction	PRISTINE		6.9
+PF.Referee.MinimalRigidityForcesH3CombinatorialStructure	PRISTINE		9.5
+PF.Referee.MinimalRigidityForcesH3CoxeterGeometry	FAILED	(d2)|CONTAINED:LT.lt;CONTAINED:hypothesis	7.1
+PF.Referee.MinimalRigidityForcesH3UnifiedAlgebraicStructure	FAILED	(d2)|CONTAINED:PF.Referee.MinimalSubstrateRigidityUnified.UnifiedMinimalInvariants.sector2_minimal.inv_NP_minus_Hodge;CONTAINED:PF.Referee.MinimalSubstrateRigidityUnified.UnifiedMinimalInvariants.sector2_minimal.inv_P_sq_YM	7.2
+PF.Referee.MinimalRigidityForcesHermitianRealization	PRISTINE		8.7
+PF.Referee.MinimalRigidityForcesHodgeGroundStateClean	PRISTINE		7.4
+PF.Referee.MinimalRigidityForcesIBMGaloisPair	PRISTINE		10.5
+PF.Referee.MinimalRigidityForcesIBMNineWayBound	FAILED	(d2),(f),(f)|DEAD:PF.Referee.MinimalSubstrateRigidityUnified.UnifiedMinimalInvariants.sector1_minimal;DEAD:PF.Referee.MinimalSubstrateRigidityUnified.UnifiedMinimalInvariants.sector2_minimal	8.1
+PF.Referee.MinimalRigidityForcesIBMSearchRange	PRISTINE		5.8
+PF.Referee.MinimalRigidityForcesIITPhiThreshold	PRISTINE		7.0
+PF.Referee.MinimalRigidityForcesIITSaturationIdentity	PRISTINE		8.3
+PF.Referee.MinimalRigidityForcesLambdaEffExponentProduct	FAILED	(d2),(f),(f),(f)|DEAD:PF.Referee.MinimalSubstrateRigidityUnified.UnifiedMinimalInvariants.sector1_minimal;DEAD:PF.Referee.MinimalSubstrateRigidityUnified.UnifiedMinimalInvariants.sector2_minimal	7.1
+PF.Referee.MinimalRigidityForcesM1Glueball	PRISTINE		8.3
+PF.Referee.MinimalRigidityForcesModularSphereBridge	PRISTINE		7.0
+PF.Referee.MinimalRigidityForcesNeutrinoRatio	PRISTINE		6.5
+PF.Referee.MinimalRigidityForcesNonClayAlphas	PRISTINE		7.7
+PF.Referee.MinimalRigidityForcesNonClayAlphasExtended	PRISTINE		12.1
+PF.Referee.MinimalRigidityForcesNonClayAlphasFinal	PRISTINE		7.7
+PF.Referee.MinimalRigidityForcesParticlePhysicsCapstone	PRISTINE		6.4
+PF.Referee.MinimalRigidityForcesPerelmanAnchoredCascade	FAILED	(d2)|CONTAINED:Eq;CONTAINED:hypothesis	5.9
+PF.Referee.MinimalRigidityForcesPerelmanWEntropyScaling	FAILED	(d),(d2)|DEAD:PF.Referee.MinimalSubstrateRigidityUnified.UnifiedMinimalInvariants.sector1_minimal;DEAD:PF.Referee.MinimalSubstrateRigidityUnified.UnifiedMinimalInvariants.sector2_minimal	8.4
+PF.Referee.MinimalRigidityForcesPiRationalSubstructure	PRISTINE		7.2
+PF.Referee.MinimalRigidityForcesPolylogResonanceAtGaloisPair	PRISTINE		5.9
+PF.Referee.MinimalRigidityForcesQCMaxSpeedup	PRISTINE		9.0
+PF.Referee.MinimalRigidityForcesScalarFingerprints	PRISTINE		6.0
+PF.Referee.MinimalRigidityForcesSharpBracketSaturation	PRISTINE		8.6
+PF.Referee.MinimalRigidityForcesSpectralGapContent	PRISTINE		9.8
+PF.Referee.MinimalRigidityForcesWBosonPrediction	PRISTINE		7.6
+PF.Referee.MinimalRigidityForcesXENONPrediction	PRISTINE		7.4
+PF.Referee.MinimalSubstrateRigidity	FAILED	(d2)|DEAD:PF.Referee.CrossMillenniumCascadeParameterized.AlphaAssignment.a_BSD;DEAD:PF.Referee.CrossMillenniumCascadeParameterized.AlphaAssignment.a_PvNP;DEAD:PF.Referee.CrossMillenniumCascadeParameterized.AlphaAssignment.a_RH;DEAD:PF.Referee.MinimalSubstrateRigidity.MinimalSatisfiesInvariants.inv_BSD;DEAD:PF.Referee.MinimalSubstrateRigidity.MinimalSatisfiesInvariants.inv_PvNP_Poincare;DEAD:PF.Referee.MinimalSubstrateRigidity.MinimalSatisfiesInvariants.inv_RH_Poincare	10.2
+PF.Referee.MinimalSubstrateRigidityAnchorNecessity	PRISTINE		12.7
+PF.Referee.MinimalSubstrateRigidityIndependence	PRISTINE		37.7
+PF.Referee.MinimalSubstrateRigidityPositivityNecessity	PRISTINE		13.7
+PF.Referee.MinimalSubstrateRigiditySector2	FAILED	(d2)|DEAD:PF.Referee.MinimalSubstrateRigiditySector2.MinimalSector2Invariants.inv_NP_minus_Hodge;DEAD:PF.Referee.MinimalSubstrateRigiditySector2.MinimalSector2Invariants.inv_P_sq_YM;DEAD:PF.Referee.MinimalSubstrateRigiditySector2.MinimalSector2Invariants.inv_QG_sq_two_pi;DEAD:PF.Referee.MinimalSubstrateRigiditySector2.Sector2Assignment.a_NP;DEAD:PF.Referee.MinimalSubstrateRigiditySector2.Sector2Assignment.a_P;DEAD:PF.Referee.MinimalSubstrateRigiditySector2.Sector2Assignment.a_QG	15.3
+PF.Referee.MinimalSubstrateRigidityUnified	FAILED	(d2)|CONTAINED:Eq;CONTAINED:PF.Referee.MinimalSubstrateRigidityUnified.UnifiedMinimalInvariants.sector1_minimal.inv_BSD;CONTAINED:hypothesis;DEAD:PF.Referee.MinimalSubstrateRigidityUnified.UnifiedAlphaAssignment.sector2;DEAD:PF.Referee.MinimalSubstrateRigidityUnified.UnifiedMinimalInvariants.sector2_minimal	8.8
+PF.Referee.ModifiedGRShadowDisclosure_2026_11_26	PRISTINE		10.3
+PF.Referee.NSCapstoneTypedBridge	FAILED	(e)|	5.8
+PF.Referee.NSSubstrateScopeAccountability	PRISTINE		7.9
+PF.Referee.NSYMPairedClosure	FAILED	(d2),(e),(f),(f),(f)|CONTAINED:PF.NavierStokes.Wave58TimeGlobalExistenceUpgrade.NS_Solution.left;CONTAINED:PF.NavierStokes.Wave58TimeGlobalExistenceUpgrade.NS_Solution.right.left	23.0
+PF.Referee.NavierStokesCapstoneDisclosure_2026_11_21	PRISTINE		7.0
+PF.Referee.NavierStokesCapstoneTypedBridgeSubstrate	PRISTINE		5.9
+PF.Referee.NoTrueOnClayPath	PRISTINE		3.9
+PF.Referee.ODetImpossibility_2026_11_29	FAILED	(e)|	12.8
+PF.Referee.PFCompleteFrameworkCapstone	PRISTINE		7.4
+PF.Referee.PFFrameworkAbsoluteCapstone	FAILED	(d2)|CONTAINED:Eq;CONTAINED:hypothesis;DEAD:PF.Referee.PerelmanAnchoredSimultaneousClosure.SimultaneousClayClosureBundle.bsd_universal_bridge;DEAD:PF.Referee.PerelmanAnchoredSimultaneousClosure.SimultaneousClayClosureBundle.hodge_unconditional_marker;DEAD:PF.Referee.PerelmanAnchoredSimultaneousClosure.SimultaneousClayClosureBundle.ns_bootstrap;DEAD:PF.Referee.PerelmanAnchoredSimultaneousClosure.SimultaneousClayClosureBundle.ym_unconditional_marker	10.1
+PF.Referee.PFFrameworkTotalReach	PRISTINE		8.1
+PF.Referee.PFFrameworkUnifiedClosure	PRISTINE		8.1
+PF.Referee.PFUnifiedSubstrate	PRISTINE		7.0
+PF.Referee.PNPCanonicalEncoding	PRISTINE		5.9
+PF.Referee.PNPCapstoneTypedBridge	FAILED	(e)|	5.5
+PF.Referee.PNPRouteScopeAccountability	PRISTINE		7.3
+PF.Referee.PNPSpectralVariationalInputVacuity_2026_12_02	PRISTINE		16.9
+PF.Referee.PerelmanAnchoredSimultaneousClosure	FAILED	(d2)|DEAD:PF.Referee.CrossMillenniumCascadeParameterized.SatisfiesInvariants.inv_NS_YM_BSD;DEAD:PF.Referee.CrossMillenniumCascadeParameterized.SatisfiesInvariants.inv_RH_YM_prod;DEAD:PF.Referee.PerelmanAnchoredSimultaneousClosure.SimultaneousClayClosureBundle.bsd_universal_bridge;DEAD:PF.Referee.PerelmanAnchoredSimultaneousClosure.SimultaneousClayClosureBundle.hodge_unconditional_marker;DEAD:PF.Referee.PerelmanAnchoredSimultaneousClosure.SimultaneousClayClosureBundle.ns_bootstrap;DEAD:PF.Referee.PerelmanAnchoredSimultaneousClosure.SimultaneousClayClosureBundle.ym_unconditional_marker	14.4
+PF.Referee.PoincareCapstoneTypedBridge	PRISTINE		5.9
+PF.Referee.PrincipiaFractalisSubstrateTheorem	FAILED	(d2)|DEAD:PF.Referee.PrincipiaFractalisSubstrateTheorem.PFSubstrateAntecedents.IBMEmpiricalAnchor;DEAD:PF.Referee.PrincipiaFractalisSubstrateTheorem.PFSubstrateAntecedents.alphaRigiditySkeleton;DEAD:PF.Referee.PrincipiaFractalisSubstrateTheorem.PFSubstrateAntecedents.hundred43ProblemCoherence;DEAD:PF.Referee.PrincipiaFractalisSubstrateTheorem.PFSubstrateAntecedents.perelmanAlphaPoincareEqOne;DEAD:PF.Referee.PrincipiaFractalisSubstrateTheorem.PFSubstrateAntecedents.timelessFieldSubstrate	19.4
+PF.Referee.PrincipiaFractalis_Complete_Substrate_Position_2026_06_19	PRISTINE		8.2
+PF.Referee.PrincipiaFractalis_Unified_Substrate_Position_2026_06_19	PRISTINE		8.1
+PF.Referee.PrioritySubstrateDischargeVacuity_2026_12_01	PRISTINE		14.9
+PF.Referee.PvsNPCapstoneTypedBridgeSubstrate	FAILED	(e)|	5.4
+PF.Referee.RHCapstoneTypedBridge	FAILED	(e)|	6.3
+PF.Referee.RHCapstoneTypedBridgeSubstrate	FAILED	(e)|	5.1
+PF.Referee.RHCapstoneTypedBridgeV2	FAILED	(d),(e)|	12.0
+PF.Referee.RHCapstoneTypedBridgeV3	FAILED	(d2),(e)|CONTAINED:modus	19.0
+PF.Referee.RHCapstoneTypedBridgeV4	FAILED	(d2),(e)|CONTAINED:modus	22.3
+PF.Referee.RHPvsNPPairedClosure	FAILED	(d),(d2),(e)|CONTAINED:PrincipiaTractalis.HilbertPolyaIdentificationPrecise.BerryKeatingHamiltonianHypothesis;CONTAINED:PrincipiaTractalis.HilbertPolyaIdentificationPrecise.BostConnesKMSPhaseTransition;CONTAINED:PrincipiaTractalis.HilbertPolyaIdentificationPrecise.ConnesTraceFormulaHypothesis;CONTAINED:hypothesis	15.2
+PF.Referee.RHRouteScopeAccountability	FAILED	(d),(d2)|CONTAINED:modus	13.9
+PF.Referee.RHSurjectivityArithmeticProgressionObstruction	PRISTINE		10.0
+PF.Referee.RefereeIndex	PRISTINE		6.1
+PF.Referee.SemanticBridgeAuditTrail_2026_06_19	FAILED	(d2)|CONTAINED:modus	18.1
+PF.Referee.SevenMillenniumUnification	PRISTINE		8.7
+PF.Referee.SixAxisPhase1NamedAnchors_MasterCapstone_2026_06_19	FAILED	(d2)|CONTAINED:PF.AlgebraicGeometry.MordellWeilRankAgreement17.AllSeventeenMordellWeilRanksKnown_namedAnchors.left;CONTAINED:PF.AlgebraicGeometry.MordellWeilRankAgreement17.AllSeventeenMordellWeilRanksKnown_namedAnchors.right.left;CONTAINED:PF.AlgebraicGeometry.MordellWeilRankAgreement17.AllSeventeenMordellWeilRanksKnown_namedAnchors.right.right.left	7.8
+PF.Referee.SixAxisScopeAccountabilitySuite	PRISTINE		6.9
+PF.Referee.SixAxisSingleCitationNarrowings	FAILED	(d2)|CONTAINED:modus	8.6
+PF.Referee.StandardBSDSubstrateStatement	FAILED	(e)|	3.2
+PF.Referee.StandardClayStatements	FAILED	(e)|	5.0
+PF.Referee.StandardFermatStatement	FAILED	(e)|	4.0
+PF.Referee.StandardHodgeSubstrateStatement	FAILED	(e)|	3.2
+PF.Referee.StandardNS3DSubstrateStatement	PRISTINE		4.8
+PF.Referee.StandardPoincareStatement	FAILED	(e)|	3.1
+PF.Referee.StandardPvsNPSubstrateStatement	PRISTINE		3.2
+PF.Referee.StandardRHSubstrateStatement	FAILED	(e)|	3.1
+PF.Referee.StandardYMSubstrateStatement	FAILED	(e)|	4.2
+PF.Referee.SubstrateOperatorAlgebraicStructure_2026_11_27	PRISTINE		10.0
+PF.Referee.SubstrateRigidityCrossDomainSuperCapstone	PRISTINE		6.0
+PF.Referee.SubstrateRigidityEndToEndMetaCapstone	FAILED	(d2)|CONTAINED:PF.Referee.MinimalSubstrateRigidityUnified.UnifiedMinimalInvariants.sector2_minimal.inv_Hodge_quad;CONTAINED:PF.Referee.MinimalSubstrateRigidityUnified.UnifiedMinimalInvariants.sector2_minimal.inv_QG_sq_two_pi	6.2
+PF.Referee.SubstrateRigidityForcesSpectralStructure	FAILED	(d),(e)|	14.1
+PF.Referee.SubstrateRigidityMasterCapstone	FAILED	(d2)|CONTAINED:Eq;CONTAINED:PF.Referee.MinimalSubstrateRigidityUnified.UnifiedMinimalInvariants.sector1_minimal.inv_BSD;CONTAINED:hypothesis	7.6
+PF.Referee.ThreeJoinsVerdict_2026_12_03	PRISTINE		14.7
+PF.Referee.TimelessFieldCarrierBridge_2026_11_27	FAILED	(e),(f),(f)|	10.7
+PF.Referee.TimelessFieldFaithfulTraceRepair_2026_11_27	PRISTINE		13.1
+PF.Referee.ToECapstoneVacuityDisclosure_2026_11_22	PRISTINE		9.5
+PF.Referee.TypedMillenniumReduction	FAILED	(e),(f),(f)|	9.1
+PF.Referee.TypedPropVacuityDisclosure_2026_11_25	FAILED	(d2)|DEAD:PF.NumberTheory.AndrewsCurtisFrameworkAttack.BalancedPresentation.rank;DEAD:PF.NumberTheory.AndrewsCurtisFrameworkAttack.BalancedPresentation.rank_pos	8.4
+PF.Referee.UnassailableClayClosure_2026_06_18	FAILED	(d)|	10.8
+PF.Referee.UnassailableClayClosure_With_BSD_NamedAnchors_2026_06_19	PRISTINE		8.8
+PF.Referee.UnifiedClayClosureLinkage	PRISTINE		9.4
+PF.Referee.UnifiedClayClosureLinkageBulletproof	FAILED	(d2)|CONTAINED:modus	7.0
+PF.Referee.UnifiedClayClosureLinkageV2DeprecationNotice	FAILED	(d),(d2)|CONTAINED:modus	10.2
+PF.Referee.UnifiedClayClosureLinkageV3	FAILED	(d2)|CONTAINED:modus	8.2
+PF.Referee.V3SubstrateForcedDischargeBulletproof	FAILED	(d2),(e)|CONTAINED:modus	18.4
+PF.Referee.Wave56CascadeCollapse_2026_12_02	PRISTINE		9.2
+PF.Referee.YMCapstoneTypedBridge	FAILED	(e)|	5.4
+PF.Referee.YMCapstoneTypedBridgeSubstrate	FAILED	(e)|	6.4
+PF.Referee.YMSubstrateScopeAccountability	PRISTINE		10.2
+PF.Referee.YangMillsPlaceholderGravestones_2026_11_27	PRISTINE		8.4
+PF.Regulator3Independence5077a1_r168	PRISTINE		20.9
+PF.RegulatorIndependence389a1_r152	PRISTINE		14.7
+PF.RegulatorPositive389a1_r153	PRISTINE		14.5
+PF.RfIntegerAlphaDichotomy	PRISTINE		12.0
+PF.RigidGaloisDiscriminantAxis	PRISTINE		10.9
+PF.RigidGaloisDiscriminantEmpiricalAnchor	PRISTINE		10.3
+PF.RigidGaloisNormAxis	PRISTINE		14.1
+PF.RouteBFactAViaNamedResiduals_r272	PRISTINE		9.5
+PF.ScreenedKernelAndFieldScale	PRISTINE		11.3
+PF.SecantBridge389a1_r148d	PRISTINE		11.1
+PF.SecantBridge5077a1_r160	PRISTINE		10.2
+PF.SecantContentBridge_r195	PRISTINE		11.0
+PF.SecantContentUniversal_r196	PRISTINE		23.5
+PF.SecantSizeLower_r197	FAILED	(d)|	31.4
+PF.SecantSizeUniversal_r193	PRISTINE		7.6
+PF.SecantUniversal_r181	PRISTINE		18.8
+PF.SecantUpperWindow_r198	PRISTINE		37.0
+PF.SetTheory.ContinuumHypothesisFrameworkAttack	FAILED	(e)|	9.8
+PF.SigmaAbscissa_r212	PRISTINE		26.6
+PF.SigmaDegenerateLocus_r253	PRISTINE		11.2
+PF.SigmaSymmetries_r240	PRISTINE		7.8
+PF.SigmaUpperBound_r241	PRISTINE		7.4
+PF.SobolevHSScaleOnTorus3Attempt	PRISTINE		16.6
+PF.SpectralBijection	FAILED	(d2),(e)|DEAD:PrincipiaTractalis.ScalingParameter.pos;DEAD:PrincipiaTractalis.SelbergZetaModel.surface;DEAD:PrincipiaTractalis.SpectralZeroBijection.indexMap;DEAD:PrincipiaTractalis.SpectralZeroBijection.injective;DEAD:PrincipiaTractalis.SpectralZeroBijection.surjective	21.7
+PF.SpectralEmbedding	FAILED	(d2),(f),(f)|DEAD:PrincipiaTractalis.CurvatureShell.alpha;DEAD:PrincipiaTractalis.CurvatureShell.positive_radius;DEAD:PrincipiaTractalis.TimelessFieldTorus.su2;DEAD:PrincipiaTractalis.TimelessFieldTorus.u1	9.4
+PF.SpectralGap	PRISTINE		13.2
+PF.SpectralGapClosedForm_2026_06_25	PRISTINE		7.5
+PF.SpectralGapFaithfulSeparator_2026_11_15	FAILED	(d2),(e),(f),(f)|CONTAINED:PF.SpectralGapFaithfulSeparator.SpectralSeparatorFaithfulness_V2;CONTAINED:hypothesis	6.5
+PF.SpectralGapFaithfulSeparator_V4Pivot_2026_11_15	FAILED	(e)|	7.9
+PF.SpectralIsolationSubstrateDischarge	PRISTINE		9.1
+PF.StieltjesHodgeAbelian3FoldSpectralBridge	FAILED	(d2)|DEAD:PrincipiaTractalis.HodgeCalabiYau3Fold.HodgeCalabiYau3FoldSubstrate.h_one_one_le_twenty;DEAD:PrincipiaTractalis.HodgeCalabiYau3Fold.HodgeCalabiYau3FoldSubstrate.h_one_one_pos;DEAD:PrincipiaTractalis.HodgeCalabiYau3Fold.HodgeCalabiYau3FoldSubstrate.h_two_one	24.2
+PF.StieltjesHodgeCodim2SpectralBridge	FAILED	(d2)|DEAD:PrincipiaTractalis.HodgeCalabiYau3FoldDim22.HodgeCY3Dim22Substrate.h_two_two_le_twenty;DEAD:PrincipiaTractalis.HodgeCalabiYau3FoldDim22.HodgeCY3Dim22Substrate.h_two_two_pos;DEAD:PrincipiaTractalis.HodgeCalabiYau3FoldDim22.HodgeCY3Dim22Substrate.intersectionPair	18.3
+PF.StrictMonotoneGaloisRigidIdentityBridge	FAILED	(d2)|CONTAINED:PrincipiaTractalis.GaloisOrbitMillenniumDiscriminator.IsGaloisRigid;CONTAINED:hypothesis	14.0
+PF.StrongFormDivFreeNonConstantWitness	PRISTINE		15.8
+PF.StrongFormDivFreeNonTrivialWitness	PRISTINE		12.4
+PF.StrongFormDivFreeSinModeWitness	PRISTINE		17.4
+PF.Substrate.UnbiasedObserverIsUnique_2026_11_24	FAILED	(d2)|DEAD:PrincipiaTractalis.SubstrateTraceUniqueness.IsTracialState.add;DEAD:PrincipiaTractalis.SubstrateTraceUniqueness.IsTracialState.continuous;DEAD:PrincipiaTractalis.SubstrateTraceUniqueness.IsTracialState.smul;DEAD:PrincipiaTractalis.SubstrateTraceUniqueness.IsTracialState.unital	13.6
+PF.Substrate.UnbiasedObserverLosesInformation_2026_11_24	FAILED	(d2)|DEAD:PrincipiaTractalis.SubstrateTraceUniqueness.IsTracialState.add;DEAD:PrincipiaTractalis.SubstrateTraceUniqueness.IsTracialState.continuous;DEAD:PrincipiaTractalis.SubstrateTraceUniqueness.IsTracialState.smul;DEAD:PrincipiaTractalis.SubstrateTraceUniqueness.IsTracialState.unital	10.3
+PF.Substrate.VedicCymaticBridge	PRISTINE		12.0
+PF.Substrate9DimCentralProjections	PRISTINE		7.8
+PF.SubstrateAutomorphismQuotientCollapse	PRISTINE		19.0
+PF.SubstrateBase3Embed	PRISTINE		8.4
+PF.SubstrateBase3Levels	PRISTINE		7.3
+PF.SubstrateBase3Norm	FAILED	(d)|	19.7
+PF.SubstrateBase3RingHom	PRISTINE		8.0
+PF.SubstrateCompletionFaithful	PRISTINE		54.3
+PF.SubstrateCompletionSimplicity	FAILED	(e)|	35.7
+PF.SubstrateCondExpContraction	FAILED	(e)|	8.7
+PF.SubstrateCondExpOpNorm	PRISTINE		12.9
+PF.SubstrateConditionalExpectation	FAILED	(e)|	24.8
+PF.SubstrateDirectLimit	PRISTINE		11.6
+PF.SubstrateDirectLimitSimplicity	PRISTINE		12.0
+PF.SubstrateGaugeSubgroupsCollapse	PRISTINE		14.8
+PF.SubstrateIdempotentTraceRigidity	PRISTINE		13.8
+PF.SubstrateInnerAutomorphismNontrivial	PRISTINE		13.6
+PF.SubstrateMachineGrandCapstone_r252	PRISTINE		6.0
+PF.SubstrateMatrixUnitaryAveraging	PRISTINE		18.0
+PF.SubstrateNotCommutative_r217	PRISTINE		25.0
+PF.SubstrateOscillator_r223	FAILED	(d2)|DEAD:PrincipiaTractalis.SubstrateOscillator.A;DEAD:PrincipiaTractalis.SubstrateOscillator.hA;DEAD:PrincipiaTractalis.SubstrateOscillator.φ₀	11.5
+PF.SubstrateRigidity	FAILED	(d2)|DEAD:PrincipiaTractalis.SubstrateRigidity.Substrate3Inf.tower_dense	29.3
+PF.SubstrateSpectralBump	PRISTINE		33.1
+PF.SubstrateTheoremContent_r216	FAILED	(d2),(f),(f),(f),(f)|DEAD:PF.Referee.PrincipiaFractalisSubstrateTheorem.PFSubstrateAntecedents.IBMEmpiricalAnchor;DEAD:PF.Referee.PrincipiaFractalisSubstrateTheorem.PFSubstrateAntecedents.alphaRigiditySkeleton;DEAD:PF.Referee.PrincipiaFractalisSubstrateTheorem.PFSubstrateAntecedents.perelmanAlphaPoincareEqOne;DEAD:PF.Referee.PrincipiaFractalisSubstrateTheorem.PFSubstrateAntecedents.timelessFieldSubstrate;DEAD:PrincipiaTractalis.Empirical.TestProblem.lambdaMeasured;DEAD:PrincipiaTractalis.Empirical.TestProblem.name	53.3
+PF.SubstrateTimelessFieldCompletion	PRISTINE		27.9
+PF.SubstrateTimelessFieldNorm	PRISTINE		23.9
+PF.SubstrateTraceDetectionAttempt	FAILED	(e)|	21.5
+PF.SubstrateTracePairing	PRISTINE		8.2
+PF.SubstrateTraceUniqueness	FAILED	(d2)|DEAD:PrincipiaTractalis.SubstrateTraceUniqueness.IsTracialState.continuous	10.6
+PF.SubstrateUHFBoundedTrace	PRISTINE		9.1
+PF.SubstrateUHFCanonicalTrace	PRISTINE		9.0
+PF.SubstrateUHFCompletionSimplicityDischarge	FAILED	(e)|	8.9
+PF.SubstrateUHFCompletionTrace	FAILED	(e)|	12.6
+PF.SubstrateUHFPreTraceDirectLimit	PRISTINE		18.1
+PF.SubstrateUHFTraceCauchySchwarz	PRISTINE		29.0
+PF.SubstrateUHFTraceIsFaithful	FAILED	(e)|	9.6
+PF.SubstrateUHFTraceIsPositive	PRISTINE		9.7
+PF.SubstrateUHFTraceIsStarPreserving	PRISTINE		11.4
+PF.SubstrateUHFTraceIsTracial	PRISTINE		8.4
+PF.SubstrateUHFTraceLipschitz	PRISTINE		14.3
+PF.SubstrateUHFTraceNullIdeal	PRISTINE		26.9
+PF.SubstrateUHFTraceOnLambdaMatrixClosedForm	PRISTINE		7.1
+PF.SubstrateUHFTraceOnMatrixProjections	PRISTINE		12.3
+PF.SubstrateUHFTraceOnSkeletonMatrices	PRISTINE		11.9
+PF.SubstrateWeylHeisenberg	FAILED	(d2)|CONTAINED:modus	13.9
+PF.SupremeFrameworkAnswer	PRISTINE		1.9
+PF.T3SymCanonicalAlphaCarrierAttempt	PRISTINE		17.1
+PF.T3SymConcentratedSpectralMeasureAttempt	PRISTINE		14.9
+PF.T3SymContinuousSpectralMeasureAttempt	FAILED	(d2)|CONTAINED:LT.lt;CONTAINED:hypothesis	14.6
+PF.T3SymSpectralWitnessAttempt	PRISTINE		12.7
+PF.T3SymSurrogateSurjectivityAttempt	PRISTINE		13.6
+PF.TernaryLocalNet_r351	PRISTINE		6.4
+PF.TernaryNetAdditivity_r353	PRISTINE		6.8
+PF.TernaryNetCompleteness_r354	PRISTINE		10.8
+PF.TernaryNetInfiniteCompleteness_r359	PRISTINE		8.2
+PF.TernaryNetIsotony_r352	PRISTINE		7.6
+PF.TernaryNetMatrixAlgBridge_r358	PRISTINE		11.8
+PF.TernaryNetMatrixBridge_r357	PRISTINE		8.0
+PF.TheoreticalPhysics_FrameworkBundle	PRISTINE		5.9
+PF.TorsionCheck5077a1_r166a	PRISTINE		4.7
+PF.TorsionTrivial389a1_r155	PRISTINE		11.3
+PF.TorsionTrivial5077a1_r166	PRISTINE		18.9
+PF.TorsionTrivial5077a1_r166b	PRISTINE		17.2
+PF.TransferCompose_r192	PRISTINE		15.0
+PF.TransferMatrixCauchy_r186	FAILED	(d)|	8.2
+PF.TransferOperator	FAILED	(d2),(e)|CONTAINED:PrincipiaTractalis.LogWeightedL2.property;DEAD:PrincipiaTractalis.TransferOperator.phases	107.2
+PF.TransferPower_r191	PRISTINE		15.5
+PF.TransferResidue_r188c	PRISTINE		8.4
+PF.TransferTrace_r188	FAILED	(d)|	10.4
+PF.TuringEncoding	FAILED	(d2),(e)|DEAD:PrincipiaTractalis.TMConfig.head;DEAD:PrincipiaTractalis.TMConfig.tape	28.1
+PF.TuringEncoding.AlphaBSDIdentities	PRISTINE		11.1
+PF.TuringEncoding.AlphaCanonical	PRISTINE		7.9
+PF.TuringEncoding.AlphaEnum	PRISTINE		17.6
+PF.TuringEncoding.AlphaHodgeIdentities	PRISTINE		8.0
+PF.TuringEncoding.AlphaNSIdentities	PRISTINE		8.1
+PF.TuringEncoding.AlphaOfClassSetLevelAttempt	PRISTINE		9.3
+PF.TuringEncoding.AlphaPvsNPIdentities	PRISTINE		8.9
+PF.TuringEncoding.AlphaRHIdentities	PRISTINE		7.7
+PF.TuringEncoding.AlphaRealizationNoGo	PRISTINE		6.3
+PF.TuringEncoding.AlphaSkeletonIBMEmpiricalUnified	PRISTINE		7.5
+PF.TuringEncoding.AlphaSkeletonMasterCapstone	PRISTINE		5.5
+PF.TuringEncoding.AlphaSkeletonNonCollapse	PRISTINE		9.9
+PF.TuringEncoding.AlphaSkeletonSubstrateIntegration	PRISTINE		9.3
+PF.TuringEncoding.AlphaSkeletonToIBMTableBridge	PRISTINE		9.9
+PF.TuringEncoding.AlphaYMIdentities	PRISTINE		7.5
+PF.TuringEncoding.Basic	PRISTINE		7.1
+PF.TuringEncoding.CH2SharperPiBounds	PRISTINE		10.2
+PF.TuringEncoding.Cohen2025_PNeqNP_Spectral_NamedAnchors_2026_06_19	PRISTINE		6.8
+PF.TuringEncoding.Complexity	FAILED	(e)|	4.3
+PF.TuringEncoding.ConsciousnessAlphaSkeletonBridge	PRISTINE		11.4
+PF.TuringEncoding.ConsciousnessThresholdIdentities	PRISTINE		7.3
+PF.TuringEncoding.CubeRootOfUnityAlphaCondition	PRISTINE		8.2
+PF.TuringEncoding.D3NonAlgebraic	PRISTINE		8.8
+PF.TuringEncoding.DigitalSum	PRISTINE		6.9
+PF.TuringEncoding.DigitalSumUnitCircle	PRISTINE		10.4
+PF.TuringEncoding.ExtendedUnifiedCapstone	PRISTINE		6.6
+PF.TuringEncoding.FiniteDimSpectralClosedForm	FAILED	(d)|	7.1
+PF.TuringEncoding.FiniteDimSpectralDeterminant	PRISTINE		6.6
+PF.TuringEncoding.FiniteDimSpectralFrameworkOperator	PRISTINE		9.3
+PF.TuringEncoding.FiniteDimSpectralGap	PRISTINE		6.1
+PF.TuringEncoding.FiniteDimSpectralOperatorBound	PRISTINE		6.4
+PF.TuringEncoding.FiniteDimSpectralRealSpectrum	PRISTINE		7.2
+PF.TuringEncoding.FrameworkAlphaValueIdentities	PRISTINE		9.5
+PF.TuringEncoding.G3FiniteCoefficientsLowOrder	FAILED	(d)|	9.9
+PF.TuringEncoding.G3FiniteComplexUnitCircle	PRISTINE		7.9
+PF.TuringEncoding.G3PolynomialFiniteTruncation	FAILED	(d)|	9.0
+PF.TuringEncoding.GeometricPartialSumClosedForm	PRISTINE		6.3
+PF.TuringEncoding.GeometricSeriesLimit	PRISTINE		5.7
+PF.TuringEncoding.HilbertSchmidtBound	PRISTINE		17.7
+PF.TuringEncoding.HodgeSpectralConcentrationSharper	PRISTINE		12.3
+PF.TuringEncoding.IFSDimensionExamples	PRISTINE		7.6
+PF.TuringEncoding.IFSHausdorffDimensionInfrastructure	FAILED	(e)|	9.7
+PF.TuringEncoding.InClassPRepair_2026_10_08	FAILED	(d2),(e)|DEAD:PrincipiaTractalis.TuringEncoding.Machine.steps;DEAD:PrincipiaTractalis.TuringEncoding.Repair20261008.TM.acc;DEAD:PrincipiaTractalis.TuringEncoding.Repair20261008.TM.halt;DEAD:PrincipiaTractalis.TuringEncoding.Repair20261008.TM.start	18.7
+PF.TuringEncoding.Operators	FAILED	(d2),(e),(f),(f),(f)|CONTAINED:PrincipiaTractalis.TuringEncoding.PolylogEigenvalueConjecture.left.right;CONTAINED:PrincipiaTractalis.TuringEncoding.PolylogEigenvalueConjecture.right.right	13.7
+PF.TuringEncoding.PNPClassSeparationCarrierV2	FAILED	(e)|	7.5
+PF.TuringEncoding.PNPClassSeparationCarrierV3	FAILED	(e)|	7.5
+PF.TuringEncoding.PNPClassSeparationCarrierV4	FAILED	(d2),(e)|DEAD:PrincipiaTractalis.PNPClassSeparationCarrierV4.DeterministicMachineV4.computability;DEAD:PrincipiaTractalis.PNPClassSeparationCarrierV4.DeterministicMachineV4.runtime;DEAD:PrincipiaTractalis.PNPClassSeparationPrecisionBridge.Input.size	7.5
+PF.TuringEncoding.PNPClassSeparationCarrierV5_2026_11_27	FAILED	(d2)|DEAD:PrincipiaTractalis.PNPClassSeparationCarrierV5.DeterministicMachineV5.acceptingStates;DEAD:PrincipiaTractalis.PNPClassSeparationCarrierV5.DeterministicMachineV5.decide;DEAD:PrincipiaTractalis.PNPClassSeparationCarrierV5.DeterministicMachineV5.decide_via_halt;DEAD:PrincipiaTractalis.PNPClassSeparationPrecisionBridge.Input.size	9.6
+PF.TuringEncoding.PNPClassSeparationPrecisionBridge	FAILED	(e),(f),(f)|	11.6
+PF.TuringEncoding.PNP_Substrate_NamedAnchors_2026_06_19	FAILED	(e),(f),(f),(f),(f),(f),(f)|	0.9
+PF.TuringEncoding.PNeqNPCollapsesToEnumBridge	PRISTINE		7.4
+PF.TuringEncoding.PhaseSum	PRISTINE		7.9
+PF.TuringEncoding.PiOverTenAlphaCouplingIdentities	PRISTINE		12.7
+PF.TuringEncoding.PiOverTenCouplingIdentities	PRISTINE		6.3
+PF.TuringEncoding.PolylogChain20260606Manifest	PRISTINE		9.9
+PF.TuringEncoding.PolylogChainSessionFinalCapstone	PRISTINE		7.0
+PF.TuringEncoding.PolylogEigenvalueClosureAttempt	FAILED	(d2)|DEAD:PF.Referee.CrossMillenniumCascadeParameterized.SatisfiesInvariants.inv_NS_YM_BSD;DEAD:PF.Referee.CrossMillenniumCascadeParameterized.SatisfiesInvariants.inv_RH_YM_prod	13.2
+PF.TuringEncoding.PolylogEigenvalueTypedUpgrade	FAILED	(d2),(e)|CONTAINED:PrincipiaTractalis.TuringEncoding.PolylogSubProp_alpha_P_pos;CONTAINED:PrincipiaTractalis.TuringEncoding.PolylogSubProp_alpha_P_sq_eq_two;CONTAINED:hypothesis	14.3
+PF.TuringEncoding.PolylogQuadraticDerivation	FAILED	(d),(d2),(e),(f),(f)|VACUOUS:hypothesis	13.4
+PF.TuringEncoding.PolylogSubstrateRouteCapstone	FAILED	(d)|	5.9
+PF.TuringEncoding.RazborovRudich_AaronsonWigderson_Formalization	PRISTINE		8.7
+PF.TuringEncoding.SpectralConcentrationHodgeAxis	FAILED	(e)|	5.0
+PF.TuringEncoding.SpectralExamplesConstant	PRISTINE		8.1
+PF.TuringEncoding.SpectralExamplesDiagonal	PRISTINE		6.8
+PF.TuringEncoding.SpectralExamplesRankOne	PRISTINE		7.2
+PF.TuringEncoding.SpectralFrameworkZeroDistance	PRISTINE		6.2
+PF.TuringEncoding.SpectralGapInconsistencyAnalysis	PRISTINE		12.9
+PF.TuringEncoding.TFWeightIBMCompositionBridge	PRISTINE		7.6
+PF.TuringEncoding.TMStepRelation_2026_11_27	FAILED	(e)|	6.5
+PF.TuringEncoding.ThetaSum	PRISTINE		7.3
+PF.TuringEncoding.TimelessFieldAxisAlgebraicAnchor	PRISTINE		11.4
+PF.TuringEncoding.UnifiedAlgebraicFrameworkCapstone	PRISTINE		6.5
+PF.TuringEncoding.WeightedDigitalSumGeneratingFunction	FAILED	(d),(e),(f),(f)|	7.4
+PF.TwoAnchorCascadeCapstone	PRISTINE		7.6
+PF.TwoStateTransfer_r213	FAILED	(d2)|CONTAINED:modus	16.5
+PF.UnifiedTheoryPremiseAudit_r333	FAILED	(d2),(f),(f),(f)|CONTAINED:PrincipiaTractalis.PrincipiaFractalisMillenniumSupremeCapstoneUniversal.ClayClosureBundleUniversal.aggregate.riemann1859_original_conjecture;CONTAINED:modus;DEAD:PF.Referee.UnifiedClayClosureLinkageBulletproof.ClayClosureBundleBulletproof.pvsnp_polylog;DEAD:PrincipiaTractalis.PrincipiaFractalisMillenniumSupremeCapstoneUniversal.ClayClosureBundleUniversal.aggregate;DEAD:PrincipiaTractalis.PrincipiaFractalisMillenniumSupremeCapstoneUniversal.ClayClosureBundleUniversal.hardy1914;DEAD:PrincipiaTractalis.PrincipiaFractalisMillenniumSupremeCapstoneUniversal.ClayClosureBundleUniversal.mayer1991_cohen2025	18.0
+PF.Universal389a1_r180	FAILED	(d2)|CONTAINED:And.right;CONTAINED:LT.lt;CONTAINED:Membership.mem;CONTAINED:Subtype.property;CONTAINED:hypothesis	50.4
+PF.UniversalAlphaOperatorFamily	FAILED	(d2)|DEAD:PrincipiaTractalis.HAlphaUniversal.kernel	13.8
+PF.Upstream.MathlibStarAlgebra	PRISTINE		10.8
+PF.Upstream.NoetherSkolemC2	PRISTINE		29.3
+PF.Upstream.NoetherSkolemMatrix	PRISTINE		35.8
+PF.VAlphaGroundStateUpperBound_r347	PRISTINE		11.3
+PF.VAlphaNotConfining_r348	PRISTINE		10.7
+PF.ValidationCantorHausdorff_r234	PRISTINE		7.8
+PF.ValidationSigmaOneThirdCantor_r236	PRISTINE		8.7
+PF.ValidationSigmaPentagonGolden_r237	PRISTINE		10.3
+PF.ValidationSigmaRationalTable_r238	PRISTINE		8.7
+PF.ValidationZetaAbscissa_r233	PRISTINE		8.7
+PF.Wave18MasterCapstone	PRISTINE		19.7
+PF.Wave21MasterCapstone	PRISTINE		23.0
+PF.Wave23MasterCapstone	PRISTINE		19.5
+PF.Wave24MasterCapstone	FAILED	(d),(f),(f)|	14.8
+PF.Wave26MasterCapstone	PRISTINE		16.3
+PF.Wave27MasterCapstone	PRISTINE		14.6
+PF.Wave28MasterCapstone	PRISTINE		15.9
+PF.Wave29MasterCapstone	PRISTINE		17.4
+PF.Wave30MasterCapstone	PRISTINE		13.8
+PF.Wave31MasterCapstone	PRISTINE		14.8
+PF.Wave32MasterCapstone	PRISTINE		13.5
+PF.Wave33MasterCapstone	PRISTINE		13.9
+PF.Wave34MasterCapstone	PRISTINE		15.3
+PF.Wave35MasterCapstone	PRISTINE		14.0
+PF.Wave36_37MasterCapstone	PRISTINE		16.4
+PF.Wave38MasterCapstone	PRISTINE		13.0
+PF.Wave39MasterCapstone	PRISTINE		16.2
+PF.Wave40MasterCapstone	PRISTINE		15.9
+PF.Wave41MasterCapstone	PRISTINE		15.0
+PF.Wave42MasterCapstone	PRISTINE		13.9
+PF.Wave43MasterCapstone	PRISTINE		13.8
+PF.Wave44MasterCapstone	PRISTINE		17.3
+PF.Wave45MasterCapstone	PRISTINE		15.8
+PF.Wave46MasterCapstone	PRISTINE		17.5
+PF.Wave47MasterCapstone	PRISTINE		20.5
+PF.Wave48MasterCapstone	PRISTINE		19.3
+PF.Wave49MasterCapstone	PRISTINE		19.8
+PF.Wave50MasterCapstone	FAILED	(d),(f),(f)|	17.3
+PF.Wave51MasterCapstone	FAILED	(d),(f),(f)|	19.0
+PF.Wave52MasterCapstone	PRISTINE		19.0
+PF.Wave53MasterCapstone	PRISTINE		20.1
+PF.Wave54MasterCapstone	PRISTINE		18.5
+PF.Wave55MasterCapstone	PRISTINE		25.0
+PF.Wave56CrossMillenniumMasterCascade	FAILED	(e),(f),(f),(f),(f),(f)|	15.7
+PF.Wave56MasterCapstone	PRISTINE		18.3
+PF.Wave57MasterCapstone	PRISTINE		20.8
+PF.Wave58.Ch02ComplexSchmidtFiniteDim	FAILED	(d2)|DEAD:PrincipiaTractalis.Wave58.Ch02.SchmidtFiniteDimDecomposition.nonneg	10.0
+PF.Wave58.Ch08FieldEquationsConcrete	PRISTINE		13.9
+PF.Wave58.Ch17OperatorTheoryConcrete	PRISTINE		13.4
+PF.Wave58.Ch18SpectralMeasureConcrete	PRISTINE		14.7
+PF.Wave58MasterCapstone	PRISTINE		12.0
+PF.WeierstrassSelmer_FactorStripOfTrivialTorsion_2026_11_18	PRISTINE		5.4
+PF.WeierstrassSelmer_TwoPowTorsionOfTwoTorsion_2026_11_18	PRISTINE		4.6
+PF.WeierstrassSelmer_TwoSmulInjectiveOfTrivialTorsion_2026_11_18	PRISTINE		5.4
+PF.YMConditionalDischargeViaGaloisRigidity	FAILED	(d2),(e)|CONTAINED:PrincipiaTractalis.YMConditionalDischargeViaGaloisRigidity.ContinuumLiftWithOSAxioms;CONTAINED:hypothesis	12.6
+PF.YMContinuumLiftAttempt	FAILED	(e)|	13.4
+PF.YMContinuumLiftAttemptWave47	FAILED	(d2),(e),(f),(f),(f),(f),(f),(f)|CONTAINED:PrincipiaTractalis.YMContinuumLiftAttemptWave47.OSAxiomBundle.sc;DEAD:PrincipiaTractalis.YMContinuumLiftAttemptWave47.OSAxiomBundle.ei;DEAD:PrincipiaTractalis.YMContinuumLiftAttemptWave47.OSAxiomBundle.rp;DEAD:PrincipiaTractalis.YMContinuumLiftAttemptWave47.OSAxiomBundle.uv;DEAD:PrincipiaTractalis.YMContinuumLiftAttemptWave47.OSAxiomBundle.Δ_target_pos;DEAD:PrincipiaTractalis.YMContinuumLiftAttemptWave47.OSAxiomBundle.Δ_witnessed_ge	14.7
+PF.YMInteractingHamiltonianAttempt	PRISTINE		12.4
+PF.YMInteractingHamiltonianEmpiricalAnchor	FAILED	(d2),(e)|CONTAINED:PrincipiaTractalis.YMInteractingHamiltonianEmpiricalAnchor.Wave55CStructuralInput.left;CONTAINED:PrincipiaTractalis.YMInteractingHamiltonianEmpiricalAnchor.Wave55CStructuralInput.right	11.5
+PF.YMMassGapPropagationToyAttempt	PRISTINE		13.7
+PF.YMReflectionPositivity2plus1DAttempt	PRISTINE		11.1
+PF.YMReflectionPositivity3plus1DAttempt	PRISTINE		11.4
+PF.YMReflectionPositivity3plus1DRank2Attempt	PRISTINE		12.8
+PF.YMReflectionPositivity3plus1DRankKAttempt	PRISTINE		16.1
+PF.YMReflectionPositivityToyAttempt	PRISTINE		12.4
+PF.YMWightmanVacuumToyAttempt	PRISTINE		14.7
+PF.YM_BochnerMinlosConcreteWitness	PRISTINE		15.2
+PF.YM_BochnerMinlosFinNWitness	FAILED	(e)|	18.4
+PF.YM_BochnerMinlosR4Witness	PRISTINE		15.4
+PF.YM_ClayDischargeAttempt	PRISTINE		13.7
+PF.YM_ClayLiteralClosureAttempt	FAILED	(e)|	28.7
+PF.YM_ContinuumMassGapInfDimWitness	PRISTINE		14.2
+PF.YM_ContinuumWightmanV2	PRISTINE		11.6
+PF.YM_ContinuumWightmanV3	PRISTINE		13.7
+PF.YM_ContinuumWightmanV4	PRISTINE		18.1
+PF.YM_FrameworkMillenniumAnswer	PRISTINE		6.4
+PF.YM_MassGapPropagationConcreteWitness	PRISTINE		11.4
+PF.YM_OSRPInteractionScaffold	FAILED	(d2),(f),(f),(f)|CONTAINED:PrincipiaTractalis.YM_OSRPInteractionScaffold.MathlibSpectralTheoremForBoundedSelfAdjointOpenProp;CONTAINED:hypothesis;VACUOUS:hypothesis	16.1
+PF.YM_SchwartzReflectionConcreteWitness	PRISTINE		15.4
+PF.YM_SubstrateBulletproofClosure	PRISTINE		6.5
+PF.YM_Wave56ContinuumLiftAttempt	FAILED	(e),(f),(f),(f),(f),(f),(f)|	17.2
+PF.YM_WightmanContinuumGapsTypedUpgrade	PRISTINE		19.2
+PF.YM_WightmanReconstructionConcreteWitness	PRISTINE		12.1
+PF.YM_WightmanReconstructionScaffold	FAILED	(d2),(f),(f),(f)|CONTAINED:PrincipiaTractalis.YM_WightmanReconstructionScaffold.BochnerMinlosStatement.left;CONTAINED:PrincipiaTractalis.YM_WightmanReconstructionScaffold.BochnerMinlosStatement.right;CONTAINED:PrincipiaTractalis.YM_WightmanReconstructionScaffold.MassGapPropagationStatement.left.left.left;CONTAINED:PrincipiaTractalis.YM_WightmanReconstructionScaffold.MassGapPropagationStatement.left.left.right;CONTAINED:PrincipiaTractalis.YM_WightmanReconstructionScaffold.WightmanReconstructionStatement.left.left;VACUOUS:hypothesis	16.0
+PF.YangMills.Bridge5_YM_SubstrateDischarge	FAILED	(d2),(f),(f),(f),(f),(f),(f)|CONTAINED:PrincipiaTractalis.YangMills.Bridge5_YM_SubstrateDischarge.SU2Type.property.left.left;CONTAINED:PrincipiaTractalis.YangMills.Bridge5_YM_SubstrateDischarge.SU2Type.property.left.right;CONTAINED:PrincipiaTractalis.YangMills.Bridge5_YM_SubstrateDischarge.SU2Type.property.right	20.8
+PF.YangMills.EvenLIsNecessary_2026_11_26	PRISTINE		8.5
+PF.YangMills.HaarSU2_2026_10_17	PRISTINE		5.1
+PF.YangMills.HaarSUN_2026_11_26	PRISTINE		8.7
+PF.YangMills.JensenNormSqIntegral_2026_11_12	PRISTINE		6.2
+PF.YangMills.MatrixPosSemidefLimit_2026_11_11	FAILED	(d2)|CONTAINED:Matrix.IsSymm;CONTAINED:Matrix.PosDef.left;CONTAINED:Subtype.property;CONTAINED:hypothesis	11.5
+PF.YangMills.ReflectionPositivityGram_2026_10_17	FAILED	(d2)|CONTAINED:Matrix.IsHermitian;CONTAINED:hypothesis	9.2
+PF.YangMills.SU2HaarUnimodular_2026_10_21	PRISTINE		5.3
+PF.YangMills.SpecialUnitaryGroupTopology_2026_10_17	PRISTINE		9.6
+PF.YangMills.SpectralInclusion_2026_10_08	PRISTINE		14.3
+PF.YangMills.UnitaryGroupTopologyGeneral_mathlib	PRISTINE		10.0
+PF.YangMills.WilsonActionContinuity_2026_10_20	PRISTINE		11.1
+PF.YangMills.WilsonActionReflectionInvariance_2026_10_18	PRISTINE		14.5
+PF.YangMills.WilsonActionSectorDecomp3Way_2026_10_22	PRISTINE		5.0
+PF.YangMills.WilsonActionTotalBounds_2026_11_12	PRISTINE		8.8
+PF.YangMills.WilsonAvgMinusContractionBase_2026_11_12	PRISTINE		6.4
+PF.YangMills.WilsonAvgMinusL2BoundCapstone_2026_11_12	PRISTINE		5.4
+PF.YangMills.WilsonAvgMinusL2Composition_2026_11_12	FAILED	(e)|	5.3
+PF.YangMills.WilsonAvgMinusLinearity_2026_11_12	PRISTINE		7.2
+PF.YangMills.WilsonAvgMinusPointwiseJensen_2026_11_12	PRISTINE		6.4
+PF.YangMills.WilsonBaseFubiniCollapse_2026_11_12	PRISTINE		6.5
+PF.YangMills.WilsonBaseMeasureSplit_r362	PRISTINE		7.6
+PF.YangMills.WilsonBoltzmannFactorize3Way_2026_10_22	PRISTINE		4.9
+PF.YangMills.WilsonBoltzmannPlusRGlue_2026_10_23	PRISTINE		6.1
+PF.YangMills.WilsonBoltzmannPlusR_2026_10_22	PRISTINE		5.6
+PF.YangMills.WilsonFubiniApply_2026_10_21	PRISTINE		8.6
+PF.YangMills.WilsonFubiniClosed_r385	PRISTINE		14.4
+PF.YangMills.WilsonFubiniFactorization_2026_10_20	PRISTINE		10.1
+PF.YangMills.WilsonFubiniLHSReduction_r383	PRISTINE		7.7
+PF.YangMills.WilsonFubiniPhi_2026_10_21	PRISTINE		5.8
+PF.YangMills.WilsonFubiniRegroup_2026_10_23	PRISTINE		5.3
+PF.YangMills.WilsonFubiniStep4_r381	PRISTINE		10.1
+PF.YangMills.WilsonFubiniWSide_r382	PRISTINE		9.6
+PF.YangMills.WilsonGibbs3WayFactorize_2026_10_23	PRISTINE		5.2
+PF.YangMills.WilsonGibbsMeasurePreserving_2026_11_11	PRISTINE		9.4
+PF.YangMills.WilsonL2DensityHypothesis_2026_11_12	FAILED	(e)|	7.1
+PF.YangMills.WilsonL2Density_2026_11_12	PRISTINE		5.3
+PF.YangMills.WilsonL2GramEntryTendsto_2026_11_12	PRISTINE		6.5
+PF.YangMills.WilsonMeasure_2026_10_17	PRISTINE		1.5
+PF.YangMills.WilsonMinusCondInv_2026_10_23	PRISTINE		6.7
+PF.YangMills.WilsonMinusLinkAveraging_2026_11_12	FAILED	(e)|	8.3
+PF.YangMills.WilsonMinusToPlusMeasurePreserving_2026_10_23	PRISTINE		5.5
+PF.YangMills.WilsonMuGibbsMuBaseBounds_2026_11_12	PRISTINE		6.1
+PF.YangMills.WilsonMuGibbsMuBaseELpNorm_2026_11_12	PRISTINE		9.0
+PF.YangMills.WilsonNonMinusProjection_2026_11_12	PRISTINE		6.2
+PF.YangMills.WilsonPhiThetaInvariant_r384	PRISTINE		9.5
+PF.YangMills.WilsonRPCorollaries_2026_11_11	PRISTINE		11.5
+PF.YangMills.WilsonRPFubiniApplyR_2026_10_23	PRISTINE		5.3
+PF.YangMills.WilsonRPFubiniApply_2026_10_21	PRISTINE		6.4
+PF.YangMills.WilsonRPGramBound_2026_11_11	PRISTINE		5.5
+PF.YangMills.WilsonRPL2ExtensionCapstone_2026_11_12	PRISTINE		5.7
+PF.YangMills.WilsonRPL2Extension_2026_11_12	FAILED	(e)|	5.8
+PF.YangMills.WilsonReducedPhiRIntegrable_r361	PRISTINE		13.0
+PF.YangMills.WilsonReducedPhiR_2026_10_23	PRISTINE		5.2
+PF.YangMills.WilsonReflectionMeasurePreservingApply_2026_10_21	PRISTINE		11.7
+PF.YangMills.WilsonReflectionMeasurePreserving_2026_10_21	PRISTINE		8.9
+PF.YangMills.WilsonReflectionPositivity_2026_10_20	FAILED	(e)|	6.3
+PF.YangMills.WilsonSectorActionBounded_r360	PRISTINE		14.4
+PF.YangMills.WilsonSectorAction_2026_10_19	PRISTINE		6.5
+PF.YangMills.WilsonSectorDecomposition_2026_10_19	FAILED	(d2)|CONTAINED:modus	11.4
+PF.YangMills.WilsonSectorGaugeDependence_2026_10_20	PRISTINE		7.9
+PF.YangMills.WilsonSectorGlueAction_2026_10_21	PRISTINE		6.5
+PF.YangMills.WilsonSectorGluePlus_2026_10_21	FAILED	(e)|	6.1
+PF.YangMills.WilsonSectorGlue_2026_10_21	PRISTINE		8.0
+PF.YangMills.WilsonSectorMeasureSplit_2026_10_20	FAILED	(e)|	6.3
+PF.YangMills.WilsonSectorPlaquetteSectorReflection_2026_10_21	PRISTINE		5.2
+PF.YangMills.WilsonSectorPlaquetteZeroActionReflection_2026_10_21	PRISTINE		4.8
+PF.YangMills.WilsonSectorPlaquetteZeroReflection_2026_10_21	PRISTINE		5.4
+PF.YangMills.WilsonSectorPlaquetteZero_2026_10_21	FAILED	(e)|	5.6
+PF.YangMills.WilsonSectorRefinedActionReflection_2026_10_21	PRISTINE		6.3
+PF.YangMills.WilsonSectorRefinedGaugeDependence_2026_10_22	PRISTINE		5.6
+PF.YangMills.WilsonSectorRefinedSumIdentity_2026_10_21	PRISTINE		7.1
+PF.YangMills.WilsonSectorSwapBijection_2026_10_22	PRISTINE		5.4
+PF.YangMills.WilsonSectorSwapMeasurePreserving_2026_10_23	PRISTINE		5.4
+PF.YangMills.WilsonThetaIsMinusToPlus_r380	PRISTINE		10.0
+PF.YangMills.YMContinuumResidualStrengthening_2026_11_15	FAILED	(e),(f),(f)|	5.9
+PF.YangMills.YMContinuumSubstantiveCorePivot_2026_11_16	FAILED	(e),(f),(f),(f)|	7.2
+PF.YangMills.YMContinuumViaH3Scaling_2026_11_15	FAILED	(d2),(e)|CONTAINED:PF.YangMills.YMContinuumViaH3Scaling.YMContinuumLimit_WilsonScalingViaH3;CONTAINED:hypothesis	5.6
+PF.YangMills.YM_Substrate_NamedAnchors_2026_06_19	FAILED	(e),(f),(f),(f),(f),(f),(f)|	0.9
+PF.YangMillsCanonicalAsymmetricPadeKernel	PRISTINE		32.0
+PF.YangMillsCanonicalConvexKernel	FAILED	(e)|	10.8
+PF.YangMillsCanonicalKernelMixedOrder	PRISTINE		11.7
+PF.YangMillsCanonicalOperatorMonotoneKernel	PRISTINE		12.8
+PF.YangMillsCanonicalPade22Kernel	PRISTINE		18.5
+PF.YangMillsCanonicalPadeApproximantKernel	PRISTINE		14.8
+PF.YangMillsCanonicalPadeOperatorInstance	PRISTINE		13.1
+PF.YangMillsCanonicalPartialFractionKernel	PRISTINE		18.2
+PF.YangMillsCanonicalQuantumPropagatorKernel	PRISTINE		16.8
+PF.YangMillsCanonicalResolventKernel	PRISTINE		14.5
+PF.YangMillsCanonicalStieltjesKernel	PRISTINE		17.2
+PF.YangMillsCanonicalStrictMonotoneKernel	PRISTINE		10.3
+PF.YangMillsConcentrationViaMultiscaleAveraging	PRISTINE		11.1
+PF.YangMillsContinuumLimit	PRISTINE		7.7
+PF.YangMillsLevel2Spectrum	PRISTINE		20.9
+PF.YangMillsLevel3Spectrum	FAILED	(d2),(e)|CONTAINED:PrincipiaTractalis.fractalYMLevel3EigenvalueBracket;CONTAINED:PrincipiaTractalis.fractalYMLevel3FrobeniusSqLeFour;CONTAINED:PrincipiaTractalis.fractalYMLevel3TraceEqTwo;CONTAINED:hypothesis	10.7
+PF.YangMillsLevel4Spectrum	FAILED	(d2),(e)|CONTAINED:PrincipiaTractalis.fractalYMLevel4EigenvalueBracket;CONTAINED:PrincipiaTractalis.fractalYMLevel4FrobeniusSqLeFour;CONTAINED:PrincipiaTractalis.fractalYMLevel4TraceEqTwo;CONTAINED:hypothesis	14.9
+PF.YangMillsLevel5Spectrum	FAILED	(d2),(e)|CONTAINED:PrincipiaTractalis.fractalYMLevel5EigenvalueBracket;CONTAINED:PrincipiaTractalis.fractalYMLevel5FrobeniusSqLeFour;CONTAINED:PrincipiaTractalis.fractalYMLevel5TraceEqTwo;CONTAINED:hypothesis	13.0
+PF.YangMillsMassGapBracket	PRISTINE		15.3
+PF.YangMillsMeasure	PRISTINE		7.6
+PF.YangMillsMixedOrderKernelCalculus	PRISTINE		13.3
+PF.YangMillsNonAffineCoupledResidual	PRISTINE		14.9
+PF.YangMillsPerelmanTemplateY1Y4Discharge	FAILED	(d2)|CONTAINED:PrincipiaTractalis.YMParabolicFlow;CONTAINED:PrincipiaTractalis.YMSingularityRemoval;CONTAINED:hypothesis	11.2
+PF.YangMillsQuadraticKernelMechanism	PRISTINE		15.0
+PF.YangMillsSpectralConcentrationAttempt	FAILED	(e)|	14.1
+PF.YangMillsUniformConcentrationViaKernelStructure	PRISTINE		20.4
+PF.YangMillsUniformGapViaRepulsion	PRISTINE		12.0
