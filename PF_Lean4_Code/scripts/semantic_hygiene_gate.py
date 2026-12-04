@@ -75,7 +75,7 @@ import re
 import sys
 from collections import Counter, defaultdict
 
-ROOT = "/Storage 2TB/home/xluxx/Principia-Fractalis-ACTIVE/PF_Lean4_Code"
+ROOT = os.environ.get("PF_TREE", "/Storage 2TB/home/xluxx/Principia-Fractalis-ACTIVE/PF_Lean4_Code")
 
 NL = chr(10)
 OPENERS = "([{" + chr(0x27E8)

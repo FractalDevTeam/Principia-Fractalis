@@ -26,7 +26,7 @@ import os
 import re
 import sys
 
-ROOT = "/Storage 2TB/home/xluxx/Principia-Fractalis-ACTIVE/PF_Lean4_Code"
+ROOT = os.environ.get("PF_TREE", "/Storage 2TB/home/xluxx/Principia-Fractalis-ACTIVE/PF_Lean4_Code")
 
 
 def strip_comments(s):

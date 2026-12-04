@@ -33,10 +33,11 @@ import subprocess
 import sys
 import time
 
-ROOT = "/Storage 2TB/home/xluxx/Principia-Fractalis-ACTIVE/PF_Lean4_Code"
+ROOT = os.environ.get("PF_TREE", "/Storage 2TB/home/xluxx/Principia-Fractalis-ACTIVE/PF_Lean4_Code")
 GATE = "scripts/pristine_gate.sh"
-DEFAULT_OUT = ("/Storage 2TB/home/xluxx/Principia-Fractalis-ACTIVE/"
-               "codex/PRISTINE_SWEEP_2026-10-07.tsv")
+DEFAULT_OUT = os.environ.get(
+    "PF_SWEEP_OUT",
+    "/Storage 2TB/home/xluxx/Principia-Fractalis-ACTIVE/codex/PRISTINE_SWEEP_2026-10-07.tsv")
 CPUS = "0,1"
 
 
