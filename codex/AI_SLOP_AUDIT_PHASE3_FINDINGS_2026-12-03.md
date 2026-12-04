@@ -6,8 +6,24 @@
 `AI_SLOP_AUDIT_PHASE1_FINDINGS_2026-11-14.md` (findings),
 `AI_SLOP_AUDIT_LOG_2026-11-14.tsv` (150 rows), Phase 2 = `56a541c6`.
 **Baseline:** `56a541c6..HEAD`, i.e. everything written after Phase 1 ran.
-**Scope:** book only; **added lines only**, so every hit is AI-authored by
-construction and no pre-AI/AI attribution step is needed.
+**Scope:** book only; **added lines only**.
+
+> **PROVENANCE CORRECTION, 2026-12-04.** This scope was chosen on the reading
+> that added lines are AI-authored *in contrast to* an earlier human baseline.
+> That contrast does not exist. The audit's own baseline `1722ddfd`
+> (2026-07-24) contains raw assistant chat text -- "the user said" x1,
+> "Let me recalculate" x1, "Wait," x2; ch11's original line was
+> *"Wait, the user said 78. Let me recalculate including all degrees of
+> freedom:"* -- and all 75 pre-baseline book commits sit under Pablo's git
+> identity, so **git author is not prose author**. `pre_AI=Y` means only
+> "present before 2026-07-24".
+>
+> Pablo, 2026-12-04: *"You wrote the book for me, so it's very important that
+> you understand that."* Essentially all the prose is AI-written and Pablo is
+> the author of record, so stratifying by an AI/human boundary measures
+> nothing. The only questions that survive per sentence are whether it is
+> **true** and whether it **reads like a working mathematician wrote it**. The
+> low hit count below is partly an artifact of looking only at added lines.
 
 ---
 
@@ -37,7 +53,9 @@ the charter's "not more than once" rule governs a single short paper.
 
 Deliberately **excluded** from the battery, per
 `feedback_pablos_voice_is_not_slop`: profound / comprehensive / robust /
-crucial / critical (measured pre-AI and the author's own voice), the `✓`
+crucial / critical (left alone as an EDITORIAL decision, which is Pablo's to
+make -- the earlier justification, "measured pre-AI therefore the author's
+voice", rests on the broken inference corrected above), the `✓`
 checkmarks, and the difficulty-legend glyphs. Sweeping those would be editing
 the author.
 
