@@ -248,7 +248,7 @@ theorem BSDRankSixUniversalConcordanceProven_holds : BSDRankSixUniversalConcorda
   PrincipiaTractalis.BSDRankFourFiveFrameworks.bsd_rank_six_universal_concordance
 theorem NS3DLocalBoundLeFiveProven_holds : NS3DLocalBoundLeFiveProven := fun T hT =>
   PrincipiaTractalis.NS3DLocalRegularityAtNEqFourFive.local_vortex_stretching_bound_at_n_le_five T hT
-theorem PolylogResonanceOrthogonalityProven_holds : PolylogResonanceOrthogonalityProven := fun {α} hα =>
+theorem PolylogResonanceOrthogonalityProven_holds : PolylogResonanceOrthogonalityProven := fun {_α} hα =>
   PrincipiaTractalis.PolylogOrthogonality.polylog_resonance_pnp_orthogonality_citable hα
 theorem Wave24ManuscriptCh34PropagationProven_holds : Wave24ManuscriptCh34PropagationProven := trivial
 

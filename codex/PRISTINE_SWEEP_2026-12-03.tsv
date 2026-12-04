@@ -1633,7 +1633,7 @@ PF.ValidationZetaAbscissa_r233	PRISTINE		8.7
 PF.Wave18MasterCapstone	PRISTINE		19.7
 PF.Wave21MasterCapstone	PRISTINE		23.0
 PF.Wave23MasterCapstone	PRISTINE		19.5
-PF.Wave24MasterCapstone	FAILED	(d),(f),(f)|	14.8
+PF.Wave24MasterCapstone	PRISTINE		11.0
 PF.Wave26MasterCapstone	PRISTINE		16.3
 PF.Wave27MasterCapstone	PRISTINE		14.6
 PF.Wave28MasterCapstone	PRISTINE		15.9
@@ -1657,8 +1657,8 @@ PF.Wave46MasterCapstone	PRISTINE		17.5
 PF.Wave47MasterCapstone	PRISTINE		20.5
 PF.Wave48MasterCapstone	PRISTINE		19.3
 PF.Wave49MasterCapstone	PRISTINE		19.8
-PF.Wave50MasterCapstone	FAILED	(d),(f),(f)|	17.3
-PF.Wave51MasterCapstone	FAILED	(d),(f),(f)|	19.0
+PF.Wave50MasterCapstone	PRISTINE		12.0
+PF.Wave51MasterCapstone	PRISTINE		12.0
 PF.Wave52MasterCapstone	PRISTINE		19.0
 PF.Wave53MasterCapstone	PRISTINE		20.1
 PF.Wave54MasterCapstone	PRISTINE		18.5

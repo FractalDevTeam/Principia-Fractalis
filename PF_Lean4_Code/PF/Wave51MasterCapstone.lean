@@ -133,8 +133,14 @@ def Wave51YMReflectionPositivity3plus1DRank2Proven : Prop :=
       _root_.PrincipiaTractalis.YMReflectionPositivity3plus1DRank2Attempt.osGramSummand1_3p1 t x +
       _root_.PrincipiaTractalis.YMReflectionPositivity3plus1DRank2Attempt.osGramSummand2_3p1 t x
 -- 2026-11-10 RESTATE: pinned to HodgeConjectureChow clause (1) of hodge_codim_2_mixedCmRankOne_first_principles_capstone.
+-- 2026-12-04 CORRECTION: the `∀ class_idx : ℕ` binder here was vacuous. `HodgeConjectureChow`
+-- already quantifies over every Hodge class internally and takes no class index, and
+-- conjunct (1) of the capstone -- the one extracted by `.1` -- is constant in `class_idx`.
+-- Since ℕ is nonempty, `∀ n : ℕ, P` is `P`, so the binder advertised parametricity the
+-- statement does not have. Removed; the capstone is instantiated at `0` because the
+-- extracted conjunct ignores the index. Flagged by criterion (d) of the 2026-12-04
+-- pristine audit as a regression from 2026-10-07.
 def Wave51HodgeMixedCmRankOneProven : Prop :=
-  ∀ class_idx : ℕ,
     _root_.PrincipiaTractalis.AlgebraicGeometry.HodgeConjectureChow
       (_root_.PrincipiaTractalis.AlgebraicGeometry.CodimTwoAmbient
         _root_.PrincipiaTractalis.HodgeCodim2MixedCmRankOneAttempt.mixedCmRankOneAbelian3FoldSubstrate.cy3Dim22) 2
@@ -181,8 +187,8 @@ theorem wave51_additions_hold : Wave51Additions :=
       (_root_.PrincipiaTractalis.NS3DVortexStretchingUniformGalerkinAttempt.ns_3d_vortex_stretching_uniform_galerkin_attempt_capstone).1
     wave51_ym_reflection_positivity_3plus1D_rank2 :=
       (_root_.PrincipiaTractalis.YMReflectionPositivity3plus1DRank2Attempt.ym_reflection_positivity_3plus1d_rank2_attempt_capstone).1
-    wave51_hodge_mixed_cm_rank_one := fun class_idx =>
-      (_root_.PrincipiaTractalis.HodgeCodim2MixedCmRankOneAttempt.hodge_codim_2_mixedCmRankOne_first_principles_capstone class_idx).1
+    wave51_hodge_mixed_cm_rank_one :=
+      (_root_.PrincipiaTractalis.HodgeCodim2MixedCmRankOneAttempt.hodge_codim_2_mixedCmRankOne_first_principles_capstone 0).1
     wave51_bsd_L_partial_evaluation_extended :=
       (_root_.PrincipiaTractalis.BSDLPartialEvaluationExtendedAttempt.bsd_L_partial_evaluation_extended_attempt_capstone).1
     wave51_bsd_coates_wiles_rank_zero :=
@@ -216,8 +222,8 @@ theorem Wave51NSVortexStretchingUniformGalerkinProven_holds : Wave51NSVortexStre
   (_root_.PrincipiaTractalis.NS3DVortexStretchingUniformGalerkinAttempt.ns_3d_vortex_stretching_uniform_galerkin_attempt_capstone).1
 theorem Wave51YMReflectionPositivity3plus1DRank2Proven_holds : Wave51YMReflectionPositivity3plus1DRank2Proven :=
   (_root_.PrincipiaTractalis.YMReflectionPositivity3plus1DRank2Attempt.ym_reflection_positivity_3plus1d_rank2_attempt_capstone).1
-theorem Wave51HodgeMixedCmRankOneProven_holds : Wave51HodgeMixedCmRankOneProven := fun class_idx =>
-  (_root_.PrincipiaTractalis.HodgeCodim2MixedCmRankOneAttempt.hodge_codim_2_mixedCmRankOne_first_principles_capstone class_idx).1
+theorem Wave51HodgeMixedCmRankOneProven_holds : Wave51HodgeMixedCmRankOneProven :=
+  (_root_.PrincipiaTractalis.HodgeCodim2MixedCmRankOneAttempt.hodge_codim_2_mixedCmRankOne_first_principles_capstone 0).1
 theorem Wave51BSDLPartialEvaluationExtendedProven_holds : Wave51BSDLPartialEvaluationExtendedProven :=
   (_root_.PrincipiaTractalis.BSDLPartialEvaluationExtendedAttempt.bsd_L_partial_evaluation_extended_attempt_capstone).1
 theorem Wave51BSDCoatesWilesRankZeroProven_holds : Wave51BSDCoatesWilesRankZeroProven :=

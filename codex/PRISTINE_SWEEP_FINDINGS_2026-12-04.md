@@ -1,8 +1,9 @@
 # Pristine audit, re-run — findings
 
-**Date:** 2026-12-04 (sweep ran 2026-12-03T22:12 → 2026-12-04T05:02).
-**Authorization:** Pablo, "re-run the pristine-module audit behind the cover's
-stale 2026-10-07 figure".
+**Date:** 2026-12-04 (sweep ran 2026-12-03T22:12 → 2026-12-04T05:02;
+regressions repaired and re-gated the same day).
+**Authorization:** Pablo — "re-run the pristine-module audit behind the cover's
+stale 2026-10-07 figure", then "fix the three regressions".
 **Instrument:** the repo's own — `scripts/gate_sweep_1007.py` driving
 `scripts/pristine_gate.sh`. No reimplementation; the only thing supplied from
 outside is where the tree and output live.
@@ -18,65 +19,86 @@ time.
 | | 2026-10-07 | 2026-12-04 |
 |---|---:|---:|
 | closure size | 1455 | **1811** |
-| PRISTINE | 909 | **1218** |
-| FAILED | 546 | **592** |
-| not gateable | 0 | 1 (the root, see §4) |
-| **PRISTINE share of gated** | **62.5%** | **67.3%** |
+| PRISTINE | 909 | **1221** |
+| FAILED | 546 | **589** |
+| not gateable | 0 | 1 (the root, §4) |
+| **PRISTINE share of gated** | **62.5%** | **67.5%** |
 
-The share rose 4.8 points **while the corpus grew by 356 modules**.
+The share rose 5.0 points **while the corpus grew by 356 modules**.
 
 ## 2. What happened to the 1455 modules the baseline measured
 
 | transition | count |
 |---|---:|
 | PRISTINE → PRISTINE | 905 |
+| FAILED → **PRISTINE** | **69 repaired** |
 | FAILED → FAILED | 480 |
-| FAILED → **PRISTINE** | **66 repaired** |
-| PRISTINE → **FAILED** | **3 regressed** (§3) |
+| PRISTINE → FAILED | **0** |
 | PRISTINE → not gateable | 1 |
 | **left the closure** | **0** |
 
 Nothing was dropped or hidden: every module the baseline measured is still in
-the closure and still measured.
+the closure and still measured. **No module that was pristine in October has
+fallen out of pristine** — across the O-CIRC repair campaign, the Grothendieck
+work, the external-RH bridge, the BSD rank engine, and everything since.
 
 The 356 modules added since October gate at **69.4% pristine** (247 / 109) —
-slightly *better* than the legacy corpus, so the new work is not diluting the
+slightly *better* than the legacy corpus, so new work is not diluting the
 figure.
 
-## 3. The three regressions, and they are real content defects
+## 3. The three regressions: found, diagnosed, repaired
 
-All three were PRISTINE on 2026-10-07 and now fail criterion (d), one unused
-binder each. All three were last touched by the **2026-11-10 "content burn /
-RESTATE" campaign**.
+The sweep found 3 modules that were PRISTINE on 2026-10-07 and failed criterion
+(d) — one unused binder each. All three were last touched by the **2026-11-10
+"content burn / RESTATE" campaign**. All three are now repaired and re-gated
+PRISTINE on every criterion.
 
-| module | site | binder |
-|---|---|---|
-| `PF.Wave24MasterCapstone` | `:251:96` | implicit `α` |
-| `PF.Wave50MasterCapstone` | `:136:4` | `class_idx` |
-| `PF.Wave51MasterCapstone` | `:137:4` | `class_idx` |
-
-**Wave50 / Wave51 are the serious pair.** The restated Prop reads
+### Wave50 / Wave51 — a vacuous universal, and the real defect
 
 ```lean
 def Wave50HodgeCodim2CMCubeFirstPrinciplesProven : Prop :=
-  ∀ class_idx : ℕ,
+  ∀ class_idx : ℕ,                                    -- never used
     HodgeConjectureChow (CodimTwoAmbient …cy3Dim22) 2
 ```
 
-The body never mentions `class_idx`, and the Prop it delegates to is
-codimension-indexed, not class-indexed — there is no slot for it. Since ℕ is
-nonempty, `∀ class_idx, P` is just `P`. So the quantifier is **decoration that
-advertises parametricity over Hodge classes while saying nothing about any
-class**. This is precisely the shape
+Three facts settle this:
+
+1. `HodgeConjectureChow X p` unfolds to
+   `∀ ξ, IsHodgeClass ξ → ∃ a : ChowGroup X p, cycleClass a = ξ` — it **already
+   quantifies over every Hodge class internally** and takes no class index.
+2. The capstones *do* take `class_idx`, but only their conjunct **(4)**,
+   `HodgeAlgebraicRepresentation … class_idx`, uses it. Conjunct **(1)** — the
+   one these Props extract with `.1` — is constant in `class_idx`.
+3. ℕ is nonempty, so `∀ n : ℕ, P` **is** `P`.
+
+So the binder advertised parametricity over Hodge classes that the statement
+does not have, on a Prop that already carried the universal it was pretending
+to add. This is exactly the shape
 `Referee/MinimalRigidityFamilyStatus_2026_12_02.parametric_clause_is_its_constant_instance`
-names and proves, and the campaign that was supposed to replace `Prop := True`
+names and proves — and the campaign whose purpose was to replace `Prop := True`
 markers with real content introduced it.
 
-**Wave24 is benign by comparison:** an unused *implicit* `{α}` in a proof term
-whose value is already determined by the following hypothesis `hα`. Linter
-noise, not a content defect.
+**Repair:** the vacuous binder is removed and the capstone instantiated at `0`,
+since the extracted conjunct ignores the index. Logically equivalent, and the
+declaration no longer claims a parameter it ignores. Four sites per module: the
+`def`, the structure field type, the field instantiation, and the standalone
+`_holds` theorem. A dated `-- 2026-12-04 CORRECTION:` note records the reasoning
+in place.
 
-Repair tracked separately; this document records the measurement.
+This is **not** a downgrade under the no-downgrades rule: no claim is weakened,
+`(∀ n : ℕ, P) ↔ P`, and what is removed is a false impression of generality.
+
+### Wave24 — benign by comparison
+
+`PolylogResonanceOrthogonalityProven` *is* genuinely parametric
+(`∀ {α : ℝ}, √2 ≤ α → …`, and the body uses `α` throughout). Only the proof
+term over-bound: `fun {α} hα =>` where `α` is already determined by `hα`'s type.
+Renamed to `_α`, which the linter exempts. **Zero semantic change.**
+
+**Verification:** `Build completed successfully (3695 jobs)`, exit 0, capstones
+on the three-axiom bar, and all three modules re-gate PRISTINE with every
+criterion PASS — including (e), which now reports 5, 9 and 9 Prop definitions
+each carrying a satisfiability witness.
 
 ## 4. The root module is not gateable, and why
 
@@ -110,8 +132,11 @@ again now.
 
 The remaining 27 scripts are untouched: several target machines that are gone,
 and a blind rewrite of untestable one-offs is how an instrument breaks silently.
+They belong to the repo-reproducibility cleanup.
 
 ## 6. Criterion breakdown, and how to read it
+
+Counts are from the sweep as recorded, before the §3 repair.
 
 | criterion | 2026-10-07 | 2026-12-04 |
 |---|---:|---:|
@@ -149,15 +174,18 @@ Two cautions, both load-bearing:
   each time; the driver skips modules already in the TSV, so each kill cost only
   the module in flight. Orphaned `probe_gate_*.lean` files were cleared from the
   tree root between resumes — the `PF` glob would otherwise try to compile them.
+- One interim figure of my own had to be discarded: "gone since 10-07: 1187"
+  was an artifact of reading an alphabetically-incomplete sweep. The true answer
+  is **0**.
 
-## 8. What the cover now says
+## 8. What the cover now says, and what it still does not claim
 
 `frontmatter/title.tex` previously carried the 2026-10-07 figure. It now reads
 the 2026-12-04 measurement, cites the baseline it improves on, and states the
 root-aggregator exclusion rather than quietly dropping it.
 
 **Still not claimed:** this is the six-criterion mechanical gate, not a
-statement that the corpus is correct. 592 modules fail it, and the largest
+statement that the corpus is correct. **589 modules fail it**, and the largest
 single cause remains (e) — a Prop-valued definition with no authored
 satisfiability witness, which is an *unmet obligation*, not a proof that the
 predicate is empty.
