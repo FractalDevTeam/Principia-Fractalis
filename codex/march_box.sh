@@ -24,7 +24,7 @@ RAD="${2:-1/16}"
 # (--extend-midpoint is a no-op at D=1: int(693/1000 * 4) = 2).
 DENS="${3:-1}"
 EXTRA="--density $DENS --extend-midpoint --safety 1.25"
-REPO="/Storage 2TB/home/xluxx/Principia-Fractalis-ACTIVE"
+REPO="${PF_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 PROD="$REPO/codex"
 # Emergency fallback only; restore explicitly after investigating a repo failure:
 # PROD=/tmp/prod

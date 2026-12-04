@@ -3,7 +3,7 @@
 # can fire -- that is precisely how the CI gate stayed vacuous for 400 runs.
 # Feed it doctored source/log pairs and require the right verdict each time.
 set -u
-cd '/Storage 2TB/home/xluxx/Principia-Fractalis-ACTIVE' || exit 1
+cd "${PF_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}" || exit 1
 G=codex/check_march_axioms.py
 W=/tmp/gatectl; rm -rf "$W"; mkdir -p "$W"
 

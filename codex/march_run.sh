@@ -12,7 +12,7 @@
 # pilot when the box criterion fails, and a centre unreachable at its ladder
 # density is a measurement to report, not a knob to turn.
 set -u
-REPO="/Storage 2TB/home/xluxx/Principia-Fractalis-ACTIVE"
+REPO="${PF_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 LOG=/tmp/march_run.log
 cd "$REPO" || exit 1
 

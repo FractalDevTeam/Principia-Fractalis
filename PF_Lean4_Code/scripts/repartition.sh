@@ -1,6 +1,6 @@
 set -u
-P="/Storage 2TB/home/xluxx/Principia-Fractalis-ACTIVE/PF_Lean4_Code"
-R="/Storage 2TB/home/xluxx/Principia-Fractalis-ACTIVE"
+R="${PF_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
+P="$R/PF_Lean4_Code"
 LOG=/tmp/r331b_logs/endgame_queue.log
 before=$(grep -cE "^########## BOX [0-9]+ CLOSED" "$LOG"); before=${before:-0}
 echo "REPART_ARMED $(date -Is) baseline=$before — Acer will take 113 112 103 116 (Legion owns 107-111)"

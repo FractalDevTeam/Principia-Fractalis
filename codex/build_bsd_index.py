@@ -16,7 +16,9 @@ rebuild, and that is stated).
 import re
 import subprocess
 
-REPO = "/Storage 2TB/home/xluxx/Principia-Fractalis-ACTIVE"
+import os
+REPO = (os.environ.get("PF_ROOT")
+        or os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BSD_HINTS = ("Duplication", "NaiveHeight", "MordellWeil", "RankOne",
              "NonTorsion", "Parallelogram", "CanonicalHeight", "Secant",
              "RankPipeline", "Canheight", "BiAdditive", "E91a1", "E43a1",

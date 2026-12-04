@@ -7,7 +7,10 @@ from fractions import Fraction as F
 from pathlib import Path
 
 B    = F(50, 1727)   # uniform ||Λ₀|| bound
-ROOT = Path("/Storage 2TB/home/xluxx/Principia-Fractalis-ACTIVE/PF_Lean4_Code/PF/Analytic/PilotBoxes")
+import os
+ROOT = Path(os.environ.get("PF_TREE")
+            or Path(__file__).resolve().parents[1] / "PF_Lean4_Code"
+            ) / "PF" / "Analytic" / "PilotBoxes"
 
 # Pilot parameters: c, r, Mc_lb_num, Mc_lb_den, name_suffix
 # Each verified: c²(c²+1)·B² ≤ (1-2·Mc_lb)²  AND  L·r = 1·r < Mc_lb  AND  (1+2|t_max|)·B + (t_max²+|t_max|)·B ≤ 2 at t_max = c+r

@@ -18,7 +18,7 @@
 # session's convention), and the LOCKED retry below is belt-and-braces for the
 # timeout case.
 set -u
-REPO="/Storage 2TB/home/xluxx/Principia-Fractalis-ACTIVE"
+REPO="${PF_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 SCHED="$REPO/codex/march_schedule.txt"
 LOG=/tmp/march_sched.log
 ST=/tmp/march_sched_status

@@ -26,7 +26,9 @@ import os
 import re
 import sys
 
-ROOT = os.environ.get("PF_TREE", "/Storage 2TB/home/xluxx/Principia-Fractalis-ACTIVE/PF_Lean4_Code")
+ROOT = (os.environ.get("PF_TREE") or os.path.join(
+    os.path.dirname(os.path.dirname(os.path.dirname(
+        os.path.abspath(__file__)))), "PF_Lean4_Code"))
 
 
 def strip_comments(s):

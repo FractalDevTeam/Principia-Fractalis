@@ -8,7 +8,7 @@
 set -u
 C="${1:?usage: commit_box.sh CENTRE RADIUS BOXNUM FRONTIER_FROM FRONTIER_TO}"
 RAD="$2"; NUM="$3"; FROM="$4"; TO="$5"
-REPO="/Storage 2TB/home/xluxx/Principia-Fractalis-ACTIVE"
+REPO="${PF_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 TAG="c$(echo "$C" | tr '/' '_')"
 ST="/tmp/march_${TAG}_status"
 PG="/tmp/march_${TAG}_progress"

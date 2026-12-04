@@ -13,7 +13,9 @@ import sys, json
 from fractions import Fraction as F
 import mpmath as mp
 
-sys.path.insert(0, "/Storage 2TB/home/xluxx/Principia-Fractalis-ACTIVE/PF_Lean4_Code/scripts")
+import os
+sys.path.insert(0, os.path.dirname(os.path.dirname(
+    os.path.abspath(__file__))))
 import emit_box_segment as G
 from opt40tight import SEGMENTS
 

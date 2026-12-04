@@ -23,7 +23,8 @@ import subprocess
 import sys
 from fractions import Fraction as F
 
-REPO = "/Storage 2TB/home/xluxx/Principia-Fractalis-ACTIVE"
+REPO = (os.environ.get("PF_ROOT")
+        or os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
 def git(args):

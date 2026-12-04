@@ -43,7 +43,8 @@ import re
 import sys
 from collections import Counter, defaultdict
 
-ROOT = "/Storage 2TB/home/xluxx/Principia-Fractalis-ACTIVE/PF_Coq_Code"
+ROOT = (os.environ.get("PF_COQ_TREE")
+        or os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 NL = chr(10)
 
 ESCAPES = {

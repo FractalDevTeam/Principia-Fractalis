@@ -8,7 +8,7 @@
 # script lazily by byte offset, so overwriting a running script can corrupt it.
 # So we wait for a clean boundary and swap the whole driver.
 set -u
-R="/Storage 2TB/home/xluxx/Principia-Fractalis-ACTIVE"
+R="${PF_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
 P="$R/PF_Lean4_Code"
 LEDGER="$R/codex/DISPATCH_RESULTS_2026-08-30.md"
 LOG=/tmp/r331b_logs/strip_queue.log

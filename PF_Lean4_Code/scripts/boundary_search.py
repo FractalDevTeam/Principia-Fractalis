@@ -55,7 +55,7 @@ import sys
 from fractions import Fraction as F
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-for cand in (HERE, "/Storage 2TB/home/xluxx/Principia-Fractalis-ACTIVE/PF_Lean4_Code/scripts",
+for cand in (HERE,
              os.path.expanduser("~/pf-worker/Principia-Fractalis-ACTIVE/PF_Lean4_Code/scripts")):
     if os.path.isfile(os.path.join(cand, "opt40tight.py")):
         sys.path.insert(0, cand)

@@ -33,7 +33,7 @@
 
 set -uo pipefail
 
-TREE="${PF_TREE:-/Storage 2TB/home/xluxx/Principia-Fractalis-ACTIVE/PF_Lean4_Code}"
+TREE="${PF_TREE:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 ALLOWED_AXIOMS=("propext" "Classical.choice" "Quot.sound")
 CPU="${PF_GATE_CPU:-1}"          # keep off core 0 (panel build)
 

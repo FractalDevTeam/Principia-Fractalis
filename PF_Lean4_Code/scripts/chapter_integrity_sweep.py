@@ -41,8 +41,11 @@ import os
 import re
 import sys
 
-D = ("/Storage 2TB/home/xluxx/Principia-Fractalis-ACTIVE/"
-     "Principia_Fractalis_master_folder/chapters")
+D = os.path.join(
+    os.environ.get("PF_ROOT")
+        or os.path.dirname(os.path.dirname(os.path.dirname(
+            os.path.abspath(__file__)))),
+    "Principia_Fractalis_master_folder", "chapters")
 
 ENVS = ("equation", "align", "itemize", "enumerate", "theorem", "lemma",
         "proof", "remark", "definition", "proposition", "example", "center",

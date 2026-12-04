@@ -31,9 +31,13 @@ from datetime import datetime
 import numpy as np
 from scipy.fft import fft
 
-SRC = ("/Storage 2TB/home/xluxx/Principia-Fractalis-ACTIVE/ARCHIVE/"
-       "2026-06-08-cleanup/dirs/Evidence_and_Data_for_GitHub/"
-       "IBM_Quantum_Verification/143 Problems Solved On IBM.py")
+import os
+SRC = os.path.join(
+    os.environ.get("PF_ROOT")
+        or os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+    "ARCHIVE", "2026-06-08-cleanup", "dirs",
+    "Evidence_and_Data_for_GitHub", "IBM_Quantum_Verification",
+    "143 Problems Solved On IBM.py")
 
 raw = io.open(SRC, "rb").read()
 print("source sha256 : %s" % hashlib.sha256(raw).hexdigest())

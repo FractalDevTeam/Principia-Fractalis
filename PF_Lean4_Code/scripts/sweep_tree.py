@@ -15,7 +15,9 @@ import os
 import re
 import sys
 
-ROOT = "/Storage 2TB/home/xluxx/Principia-Fractalis-ACTIVE"
+ROOT = (os.environ.get("PF_ROOT")
+        or os.path.dirname(os.path.dirname(os.path.dirname(
+            os.path.abspath(__file__)))))
 
 EXTS = (".tex", ".md", ".py", ".lean", ".sh", ".txt", ".bib", ".yml", ".yaml",
         ".json", ".toml", ".cls", ".sty")

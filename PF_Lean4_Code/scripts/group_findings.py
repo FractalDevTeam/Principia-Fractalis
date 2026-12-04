@@ -19,7 +19,11 @@ import io
 import os
 import sys
 
-CODEX = "/Storage 2TB/home/xluxx/Principia-Fractalis-ACTIVE/codex"
+CODEX = os.path.join(
+    os.environ.get("PF_ROOT")
+        or os.path.dirname(os.path.dirname(os.path.dirname(
+            os.path.abspath(__file__)))),
+    "codex")
 
 
 def _newest_sweep():

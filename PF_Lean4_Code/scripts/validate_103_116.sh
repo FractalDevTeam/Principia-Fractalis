@@ -1,6 +1,6 @@
 set -u
-P="/Storage 2TB/home/xluxx/Principia-Fractalis-ACTIVE/PF_Lean4_Code"
-R="/Storage 2TB/home/xluxx/Principia-Fractalis-ACTIVE"
+R="${PF_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
+P="$R/PF_Lean4_Code"
 LOG=/tmp/r331b_logs/endgame_queue.log
 export PATH="$HOME/.elan/bin:$PATH"
 cd "$P" || exit 2

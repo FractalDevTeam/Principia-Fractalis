@@ -10,7 +10,7 @@
 #
 # Runs at a strip boundary so it never contends with a panel.
 set -u
-R="/Storage 2TB/home/xluxx/Principia-Fractalis-ACTIVE"
+R="${PF_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
 P="$R/PF_Lean4_Code"
 LEDGER="$R/codex/DISPATCH_RESULTS_2026-08-30.md"
 LOG=/tmp/r331b_logs/endgame_queue.log

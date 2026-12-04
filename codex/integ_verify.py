@@ -19,8 +19,11 @@ import os
 import mpmath as mp
 
 mp.mp.dps = 25
-BASE = ("/Storage 2TB/home/xluxx/Principia-Fractalis-ACTIVE/PF_Lean4_Code/"
-        "PF/Analytic/FourierPanels/")
+BASE = os.path.join(
+    os.environ.get("PF_TREE")
+    or os.path.join(os.path.dirname(os.path.dirname(
+        os.path.abspath(__file__))), "PF_Lean4_Code"),
+    "PF", "Analytic", "FourierPanels", "")
 H = 1.0 / 32
 MIDPOINT_M = {1: 24, 2: 24, 3: 30, 4: 30, 5: 72, 6: 72}
 NPANEL = 8
