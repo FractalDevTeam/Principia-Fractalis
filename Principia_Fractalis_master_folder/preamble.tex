@@ -8,6 +8,19 @@
 
 % Page layout and formatting
 \usepackage[letterpaper,margin=1in,includefoot]{geometry}
+
+% Page fill. The book class defaults to twoside, which implies \\flushbottom:
+% every page is forced to exactly \\textheight by stretching or shrinking the
+% vertical glue. With 27 tcolorbox environments in play that is not achievable
+% on every page, and the failures are visible -- measured 2026-12-04 on the
+% 1,167-page build: 188 Underfull \\vbox (pages stretched, leaving white
+% gaps) and 3 Overfull \\vbox, where the glue could not shrink far enough
+% and a box ran past the bottom of the text block with its frame cut (worst:
+% 155.73pt, the Understanding Intuitively box on printed p.592). Nothing was
+% lost -- the text completed and the next page started a new section -- but the
+% frame was cut. \\raggedbottom lets a page end where its content ends,
+% which is the standard remedy and keeps every box whole.
+\raggedbottom
 \usepackage{fancyhdr}
 \usepackage{setspace}
 
