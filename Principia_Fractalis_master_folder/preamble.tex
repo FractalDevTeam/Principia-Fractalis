@@ -21,6 +21,14 @@
 % frame was cut. \\raggedbottom lets a page end where its content ends,
 % which is the standard remedy and keeps every box whole.
 \raggedbottom
+
+% Display breaking. The boxes above are all `breakable`, but a multi-line
+% display (align / gather / multline) is by default ONE unbreakable vertical
+% unit, so a breakable box wrapping a tall align can only break AROUND it and
+% sets it whole -- which is why the overflows measured 155.73pt and 98.85pt
+% rather than a few points. \\allowdisplaybreaks lets such a display break
+% between its rows. Counterpart to \\raggedbottom above.
+\allowdisplaybreaks
 \usepackage{fancyhdr}
 \usepackage{setspace}
 
