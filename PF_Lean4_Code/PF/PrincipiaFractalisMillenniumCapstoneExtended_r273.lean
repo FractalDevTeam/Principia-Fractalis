@@ -2,7 +2,7 @@
 # r273: PRINCIPIA FRACTALIS MILLENNIUM SUPREME CAPSTONE EXTENDED
 #      (adds Route B mathlib-native RH front to r256).
 
-★ 2026-08-15 r273 — extends r256's four-layer supreme composition with
+★ 2026-08-15 r273 — extends r256's four-layer composition with
 a fifth layer (E) capturing the r272 Route B mathlib-native RH-atom
 front. The result is the framework's TOTAL Millennium position at HEAD
 including BOTH:
@@ -51,28 +51,28 @@ No `sorry`, no `native_decide`, no `axiom`, no `Prop := True` in the
 capstone. Kernel-only.
 -/
 
-import PF.PrincipiaFractalisMillenniumSupremeCapstone_r256
+import PF.PrincipiaFractalisMillenniumCapstone_r256
 import PF.RouteBFactAViaNamedResiduals_r272
 
 open scoped Real
 
-namespace PrincipiaTractalis.PrincipiaFractalisMillenniumSupremeCapstoneExtended
+namespace PrincipiaTractalis.PrincipiaFractalisMillenniumCapstoneExtended
 
 open PrincipiaTractalis.DirichletEtaHalfBridge
 open PrincipiaTractalis.RouteBFactAViaNamedResiduals
 open PrincipiaTractalis.XiRealWitness
 
-/-! ## §1 The five-layer extended supreme composition. -/
+/-! ## §1 The five-layer extended composition. -/
 
-/-- **`principia_fractalis_millennium_supreme_capstone_extended_at_HEAD`** —
+/-- **`principia_fractalis_millennium_capstone_extended_at_HEAD`** —
 the framework's total Millennium position at HEAD including Route B,
 as one theorem.
 
-Layers (A-D) inline the r256 supreme capstone statement. Layer (E)
+Layers (A-D) inline the r256 capstone statement. Layer (E)
 adds the r272 Route B mathlib-native RH front. The extension is
-proved by composing r256's supreme capstone theorem with r272's
+proved by composing r256's capstone theorem with r272's
 Route B capstone theorems. -/
-theorem principia_fractalis_millennium_supreme_capstone_extended_at_HEAD :
+theorem principia_fractalis_millennium_capstone_extended_at_HEAD :
     -- (A) Substrate σ machine grand capstone at HEAD.
     (∃ _p : Prop, _p = True ∧
       PrincipiaTractalis.SigmaAbscissa.sigma 0 = 1) ∧
@@ -113,9 +113,9 @@ theorem principia_fractalis_millennium_supreme_capstone_extended_at_HEAD :
     (Dirichlet1858_AlternatingEta_MatchesExtensionAtHalf →
       ∀ {b : ℝ}, 0 < b → 0 < Xi b →
         HilbertPolyaPositiveReductionToCountability.PositiveOnLineZetaZeroOrdinatesNonempty) := by
-  -- Delegate the r256 (A-D) layers to the existing supreme capstone theorem.
+  -- Delegate the r256 (A-D) layers to the existing capstone theorem.
   have h256 :=
-    PrincipiaTractalis.PrincipiaFractalisMillenniumSupremeCapstone.principia_fractalis_millennium_supreme_capstone_at_HEAD
+    PrincipiaTractalis.PrincipiaFractalisMillenniumCapstone.principia_fractalis_millennium_capstone_at_HEAD
   -- Destructure r256 into its ten conjuncts.
   obtain ⟨hA, hB1, hB2, hB3, hB4, hB5, hC, hD1, hD2, hD3⟩ := h256
   refine ⟨hA, hB1, hB2, hB3, hB4, hB5, hC, hD1, hD2, hD3, ?_, ?_⟩
@@ -128,6 +128,6 @@ theorem principia_fractalis_millennium_supreme_capstone_extended_at_HEAD :
 /-! ## §2 Axiom check. -/
 
 #print axioms
-  PrincipiaTractalis.PrincipiaFractalisMillenniumSupremeCapstoneExtended.principia_fractalis_millennium_supreme_capstone_extended_at_HEAD
+  PrincipiaTractalis.PrincipiaFractalisMillenniumCapstoneExtended.principia_fractalis_millennium_capstone_extended_at_HEAD
 
-end PrincipiaTractalis.PrincipiaFractalisMillenniumSupremeCapstoneExtended
+end PrincipiaTractalis.PrincipiaFractalisMillenniumCapstoneExtended

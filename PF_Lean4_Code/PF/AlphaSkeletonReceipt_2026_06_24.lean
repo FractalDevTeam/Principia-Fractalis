@@ -1,5 +1,5 @@
 /-
-# PF.AlphaSkeletonSupremeReceipt_2026_06_24
+# PF.AlphaSkeletonReceipt_2026_06_24
 
 ★★★★★★★★ 2026-06-24 — THE SUPREME α-SKELETON RECEIPT.
 
@@ -37,7 +37,7 @@ one `#print axioms` line.
 
 This file introduces no new axioms. Both source capstones are kernel-only
 `[propext, Classical.choice, Quot.sound]`. The combined theorem
-`α_skeleton_supreme_receipt` inherits exactly the same kernel dependency.
+`α_skeleton_receipt` inherits exactly the same kernel dependency.
 The `#print axioms` invocation at the bottom of this file makes that
 visible in the build output for any reader running `lake build PF` from
 a clean clone.
@@ -47,7 +47,7 @@ import PF.AllNineAxisUniquenessBundle
 import PF.UniversalAlphaOperatorFamily
 
 namespace PrincipiaTractalis
-namespace AlphaSkeletonSupremeReceipt
+namespace AlphaSkeletonReceipt
 
 open PrincipiaTractalis.AllNineAxisUniquenessBundle
 open PrincipiaTractalis.CrossMillenniumSharedInvariants
@@ -73,7 +73,7 @@ open PrincipiaTractalis.CrossMillenniumSharedInvariants
            λ_0 · α = π/10 on all 9 instances)
 
     Zero project axioms. -/
-theorem α_skeleton_supreme_receipt :
+theorem α_skeleton_receipt :
     -- (A) Uniqueness of the nine α-axes.
     (α_Poincare = 1 ∧
      α_RH = 3/2 ∧
@@ -96,9 +96,9 @@ theorem α_skeleton_supreme_receipt :
   ⟨all_nine_axis_uniqueness_capstone,
    all_9_framework_operators_share_universal_HAlpha_structure⟩
 
-end AlphaSkeletonSupremeReceipt
+end AlphaSkeletonReceipt
 end PrincipiaTractalis
 
 -- ★ Axiom-freeness check, visible in build output. ★
 #print axioms
-  PrincipiaTractalis.AlphaSkeletonSupremeReceipt.α_skeleton_supreme_receipt
+  PrincipiaTractalis.AlphaSkeletonReceipt.α_skeleton_receipt

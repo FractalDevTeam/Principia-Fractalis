@@ -2,7 +2,7 @@
 # r299: PRINCIPIA FRACTALIS MILLENNIUM SUPREME CAPSTONE EXTENDED V2
 #      (adds dual-citation aggregate C'-layer to r273's five-layer total position)
 
-★ 2026-08-20 r299 — extends r273's five-layer extended supreme capstone
+★ 2026-08-20 r299 — extends r273's five-layer extended capstone
 with a sixth layer (C', NEW) capturing the r299 dual-citation aggregate
 substrate-closure route. The result is the framework's TOTAL Millennium
 position at HEAD as ONE theorem carrying SIX layers:
@@ -50,26 +50,26 @@ empirical, Ch 34A § 34A.5. Paper `principia_fractalis_alpha_skeleton_
 2026-07-13.pdf` § 6 Corollary 6.3.
 -/
 
-import PF.PrincipiaFractalisMillenniumSupremeCapstoneExtended_r273
+import PF.PrincipiaFractalisMillenniumCapstoneExtended_r273
 import PF.Analytic.UnifiedClayClosureDualCitationAggregate_r299
 
 open scoped Real
 
-namespace PrincipiaTractalis.PrincipiaFractalisMillenniumSupremeCapstoneExtendedV2
+namespace PrincipiaTractalis.PrincipiaFractalisMillenniumCapstoneExtendedV2
 
 open PrincipiaTractalis.DirichletEtaHalfBridge
 open PrincipiaTractalis.RouteBFactAViaNamedResiduals
 open PrincipiaTractalis.XiRealWitness
 open PrincipiaTractalis.UnifiedClayClosureDualCitationAggregate
 
-/-! ## §1 The six-layer extended supreme composition v2. -/
+/-! ## §1 The six-layer extended composition v2. -/
 
-/-- **`principia_fractalis_millennium_supreme_capstone_extended_v2_at_HEAD`** —
+/-- **`principia_fractalis_millennium_capstone_extended_v2_at_HEAD`** —
 the framework's total Millennium position at HEAD including BOTH the
 substrate-linkage-bulletproof C-layer route AND the r299 dual-citation
 aggregate C'-layer route, as ONE theorem.
 
-Layers (A, B, C, D, E) inline the r273 extended supreme capstone.
+Layers (A, B, C, D, E) inline the r273 extended capstone.
 Layer (C', NEW) adds the dual-citation aggregate route via
 `unified_clay_closure_via_dual_citation_aggregate_r299`.
 
@@ -87,7 +87,7 @@ premise is untouched; only the claim that RH is an *output* is gone.
 
 Found mechanically by `codex/ocirc/`; see `codex/OCIRC_MECHANICAL_2026-11-28.md`.
 -/
-theorem principia_fractalis_millennium_supreme_capstone_extended_v2_at_HEAD :
+theorem principia_fractalis_millennium_capstone_extended_v2_at_HEAD :
     -- (A) Substrate σ machine grand capstone at HEAD.
     (∃ _p : Prop, _p = True ∧
       PrincipiaTractalis.SigmaAbscissa.sigma 0 = 1) ∧
@@ -142,7 +142,7 @@ theorem principia_fractalis_millennium_supreme_capstone_extended_v2_at_HEAD :
         PF.Referee.HodgeCapstoneTypedBridge.PF_HodgeEncoding) := by
   -- Delegate the r273 five-layer capstone.
   have h273 :=
-    PrincipiaTractalis.PrincipiaFractalisMillenniumSupremeCapstoneExtended.principia_fractalis_millennium_supreme_capstone_extended_at_HEAD
+    PrincipiaTractalis.PrincipiaFractalisMillenniumCapstoneExtended.principia_fractalis_millennium_capstone_extended_at_HEAD
   obtain ⟨hA, hB1, hB2, hB3, hB4, hB5, hC, hD1, hD2, hD3, hE1, hE2⟩ := h273
   refine ⟨hA, hB1, hB2, hB3, hB4, hB5, hC, hD1, hD2, hD3, hE1, hE2, ?_⟩
   -- (C', NEW) Dual-citation aggregate route.
@@ -151,6 +151,6 @@ theorem principia_fractalis_millennium_supreme_capstone_extended_v2_at_HEAD :
 /-! ## §2 Axiom check. -/
 
 #print axioms
-  PrincipiaTractalis.PrincipiaFractalisMillenniumSupremeCapstoneExtendedV2.principia_fractalis_millennium_supreme_capstone_extended_v2_at_HEAD
+  PrincipiaTractalis.PrincipiaFractalisMillenniumCapstoneExtendedV2.principia_fractalis_millennium_capstone_extended_v2_at_HEAD
 
-end PrincipiaTractalis.PrincipiaFractalisMillenniumSupremeCapstoneExtendedV2
+end PrincipiaTractalis.PrincipiaFractalisMillenniumCapstoneExtendedV2

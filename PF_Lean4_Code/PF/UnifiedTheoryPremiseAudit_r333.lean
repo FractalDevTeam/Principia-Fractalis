@@ -22,7 +22,7 @@ imported by exact name and left exactly as it stands.
 
 ## What is disclosed
 
-`PF/PrincipiaFractalisMillenniumSupremeCapstoneUniversal_r301.lean` states the
+`PF/PrincipiaFractalisMillenniumCapstoneUniversal_r301.lean` states the
 framework's "TOTAL Millennium position at HEAD" as
 
     theorem …_universal_at_HEAD (h : ClayClosureBundleUniversal) : …
@@ -73,7 +73,7 @@ Axiom-free beyond the mathlib three. No `sorry`. `#print axioms` at the end.
 SPDX-License-Identifier: Apache-2.0
 -/
 
-import PF.PrincipiaFractalisMillenniumSupremeCapstoneUniversal_r301
+import PF.PrincipiaFractalisMillenniumCapstoneUniversal_r301
 
 namespace PrincipiaTractalis
 namespace UnifiedTheoryPremiseAudit
@@ -81,7 +81,7 @@ namespace UnifiedTheoryPremiseAudit
 open PrincipiaTractalis.HilbertPolyaIdentificationBulletproof
 open PF.Referee.UnifiedClayClosureLinkageBulletproof
 open PF.Analytic.RH_FrameworkStandardDischarge_NamedAnchors_2026_06_19
-open PrincipiaTractalis.PrincipiaFractalisMillenniumSupremeCapstoneUniversal
+open PrincipiaTractalis.PrincipiaFractalisMillenniumCapstoneUniversal
 
 /-! ## §1 — The RH premise entails the RH conclusion by application -/
 
@@ -169,7 +169,7 @@ The directive requires a reviewer to see the substantive assumptions from
 `#check @` plus unfolds, not from prose. These commands emit exactly that into
 the build log. -/
 
-#check @principia_fractalis_millennium_supreme_capstone_universal_at_HEAD
+#check @principia_fractalis_millennium_capstone_universal_at_HEAD
 #check @rh_from_bulletproof_bundle_by_application
 
 #print ClayClosureBundleUniversal

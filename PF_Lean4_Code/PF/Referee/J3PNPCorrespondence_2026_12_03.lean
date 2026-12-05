@@ -43,7 +43,7 @@ in the kernel.
 
 ## A correction to this session's own work, two days running
 
-`AbsoluteCapstoneInheritedScope_2026_12_02` proved that three of
+`CapstoneInheritedScope_2026_12_02` proved that three of
 `SimultaneousClayClosureBundle`'s seven fields suffice, and described
 `pnp_classes_distinct` as the P-vs-NP half being *assumed*. **It is not
 assumed — it is provable.** §2 derives the full six-axis conclusion from
@@ -106,7 +106,7 @@ ADDITIVE ONLY. Nothing renamed, reproved or weakened.
 -/
 import PF.TuringEncoding.InClassPRepair_2026_10_08
 import PF.Referee.PNPCanonicalEncoding
-import PF.Referee.AbsoluteCapstoneInheritedScope_2026_12_02
+import PF.Referee.CapstoneInheritedScope_2026_12_02
 import Mathlib.Data.Set.Countable
 import Mathlib.Data.Countable.Basic
 import Mathlib.SetTheory.Cardinal.Basic
@@ -140,7 +140,7 @@ theorem pnp_bundle_field_is_inert (Q : Prop) :
 
 /-! ## §2 — So TWO bundle fields suffice, not three
 
-Correcting `AbsoluteCapstoneInheritedScope_2026_12_02`, which needed three. The
+Correcting `CapstoneInheritedScope_2026_12_02`, which needed three. The
 third was `pnp_classes_distinct`, and §1 supplies it. Both survivors are RH
 residuals. -/
 
@@ -158,7 +158,7 @@ theorem simultaneous_closure_from_two_fields
       PF.Referee.BSDCapstoneTypedBridgeV4.PF_BSDEncodingV4
     ∧ PF.Referee.StandardClayStatements.Clay_Hodge_Standard
       PrincipiaTractalis.AlgebraicGeometry.Voisin2007GeneralQuinticPrecision.PF_HodgeEncoding_FullGeneral :=
-  PF.Referee.AbsoluteCapstoneInheritedScope.simultaneous_closure_from_three_fields
+  PF.Referee.CapstoneInheritedScope.simultaneous_closure_from_three_fields
     h_mayer h_hp legacy_ClassP_ne_ClassNP
 
 /-! ## §3 — `ClassP_Step` is a proper subclass

@@ -17,7 +17,7 @@ This session spent two days documenting compositions that dropped the scope of
 their parts, so: **§1–§4 below are re-exports. No new mathematics is claimed
 there, and every conjunct is someone else's theorem, cited by name so that
 deleting it breaks this file.** What is new is §5's taxonomy and nothing else.
-`AbsoluteCapstoneInheritedScope_2026_12_02` is the cautionary case; this header
+`CapstoneInheritedScope_2026_12_02` is the cautionary case; this header
 is the correction applied in advance.
 
 ## The taxonomy — the one new thing here

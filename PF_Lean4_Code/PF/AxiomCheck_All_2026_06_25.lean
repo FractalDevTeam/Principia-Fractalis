@@ -2,7 +2,7 @@ import PF.AllNineAlphaNumericalBrackets_2026_06_24
 import PF.AllNineLambda0NumericalBrackets_2026_06_24
 import PF.AllNineAlphaStrictOrdering_2026_06_24
 import PF.AllNineLambda0StrictOrdering_2026_06_24
-import PF.AlphaSkeletonSupremeReceipt_2026_06_24
+import PF.AlphaSkeletonReceipt_2026_06_24
 import PF.Cosmology.LambdaEffParameterFreeCapstone
 import PF.Cosmology.E6ChernIndex78pi
 import PF.Empirical.SubstrateNaturalPrior_NeutrinoAnchor_2026_06_24
@@ -35,8 +35,8 @@ kernel axioms.
 -- λ_0-spectrum 6-way strict ordering
 #print axioms PrincipiaTractalis.AllNineLambda0StrictOrdering.six_way_lambda_0_strict_ordering
 
--- Supreme α-skeleton receipt
-#print axioms PrincipiaTractalis.AlphaSkeletonSupremeReceipt.α_skeleton_supreme_receipt
+-- α-skeleton receipt
+#print axioms PrincipiaTractalis.AlphaSkeletonReceipt.α_skeleton_receipt
 
 -- Cosmological-constant derivation chain
 #print axioms PrincipiaTractalis.Cosmology.Lambda_eff_parameter_free_capstone

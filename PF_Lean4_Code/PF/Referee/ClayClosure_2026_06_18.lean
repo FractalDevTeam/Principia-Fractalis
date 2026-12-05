@@ -1,5 +1,5 @@
 /-
-# PF.Referee.UnassailableClayClosure_2026_06_18
+# PF.Referee.ClayClosure_2026_06_18
 
 ★★★★★★★ 2026-06-18 — UNASSAILABLE CLAY CLOSURE META-CAPSTONE
 composing the framework's complete substrate-level closure of all six
@@ -67,7 +67,7 @@ import PF.Analytic.Hardy1914_NonemptyZetaOnLineZeros_Anchor
 import PF.Analytic.HilbertPolyaProgram_Substrate_Anchors
 import PF.Empirical.EmpiricalAlphaIdent_Substrate_Anchors
 
-namespace PF.Referee.UnassailableClayClosure_2026_06_18
+namespace PF.Referee.ClayClosure_2026_06_18
 
 open PrincipiaTractalis
 open PrincipiaTractalis.PositiveOnLineZetaOrdinatesCountableDischarge
@@ -152,7 +152,7 @@ Found mechanically by `codex/ocirc/`.
 
 Clause 1 listed `FourPublishedHPProgramAnchors_Disjunction`, which was this
 theorem's own hypothesis handed back through
-`unassailable_all_four_atomic_facts_at_substrate_tier`. With that conjunct gone
+`all_four_atomic_facts_at_substrate_tier`. With that conjunct gone
 the hypothesis is dead and has been removed, so the theorem has **no binders**
 (PF_REFRESHER §6).
 
@@ -161,7 +161,7 @@ the three Wave 56 capsules, none of which is RH — `HilbertPolyaProgramConjectu
 is an *implication* — so it is a real conditional, and the auditor does not fire
 on it.
 -/
-theorem unassailable_all_four_atomic_facts_at_substrate_tier :
+theorem all_four_atomic_facts_at_substrate_tier :
     -- (a) — UNCONDITIONAL
     PositiveOnLineZetaZeroOrdinatesCountable ∧
     -- (b) — Wave 59 substrate-anchor bundle inhabited
@@ -204,7 +204,7 @@ unconditionally by Wave 59. -/
 
     Each capsule cites named published-mathematics content; the
     capsule existence is the Wave 56 / Bridge 5 mechanism. -/
-theorem framework_unassailable_clay_closure_under_typed_capsules
+theorem framework_clay_closure_under_typed_capsules
     (h_nonempty_capsule : PositiveOnLineZetaZeroOrdinatesNonempty)
     (h_program_capsule : HilbertPolyaProgramConjecture_Positive)
     (h_alpha_capsule :
@@ -226,7 +226,7 @@ theorem framework_unassailable_clay_closure_under_typed_capsules
     h_program_capsule
     h_alpha_capsule
 
-/-! ## §3 — Unassailable substrate closure: SINGLE citation point -/
+/-! ## §3 — Substrate closure: SINGLE citation point -/
 
 /-- **★★★★★★ THE 2026-06-18 UNASSAILABLE CLAY CLOSURE ★★★★★★** —
     the framework's complete substrate-level Clay closure in a single
@@ -257,7 +257,7 @@ theorem framework_unassailable_clay_closure_under_typed_capsules
     frontier. The substrate force is locked in; each remaining residual
     is incremental research formalization at the same tier as Bridge 5.
 -/
-theorem framework_unassailable_clay_closure_2026_06_18 :
+theorem framework_clay_closure_2026_06_18 :
     -- Clause 1: the substrate-anchor-tier atomic facts. The four-anchor
     -- disjunction was removed as a delivered conjunct — it was this theorem's
     -- own hypothesis handed back (O-CIRC repair 2026-11-28).
@@ -280,14 +280,14 @@ theorem framework_unassailable_clay_closure_2026_06_18 :
         PF.Referee.BSDCapstoneTypedBridgeV5.PF_BSDEncodingV5 ∧
       PF.Referee.StandardClayStatements.Clay_Hodge_Standard
         PF.Referee.HodgeCapstoneTypedBridge.PF_HodgeEncoding) := by
-  refine ⟨unassailable_all_four_atomic_facts_at_substrate_tier, ?_⟩
+  refine ⟨all_four_atomic_facts_at_substrate_tier, ?_⟩
   intro h_nonempty_capsule h_program_capsule h_alpha_capsule
-  exact framework_unassailable_clay_closure_under_typed_capsules
+  exact framework_clay_closure_under_typed_capsules
     h_nonempty_capsule h_program_capsule h_alpha_capsule
 
 /-! ## §4 — Scope statement -/
 
-/-! **Scope-statement marker for the 2026-06-18 unassailable closure.**
+/-! **Scope-statement marker for the 2026-06-18 closure.**
 
     Substrate-level closure of the typed-Prop contract via the
     bulletproof V3 linkage:
@@ -307,8 +307,8 @@ theorem framework_unassailable_clay_closure_2026_06_18 :
 
     The framework's standard is referee-proof at substrate tier.
     Pabs's standard is the framework's standard. -/
-end PF.Referee.UnassailableClayClosure_2026_06_18
+end PF.Referee.ClayClosure_2026_06_18
 
 -- Axiom check. Expected: `[propext, Classical.choice, Quot.sound]`.
-#print axioms PF.Referee.UnassailableClayClosure_2026_06_18.unassailable_all_four_atomic_facts_at_substrate_tier
-#print axioms PF.Referee.UnassailableClayClosure_2026_06_18.framework_unassailable_clay_closure_under_typed_capsules
+#print axioms PF.Referee.ClayClosure_2026_06_18.all_four_atomic_facts_at_substrate_tier
+#print axioms PF.Referee.ClayClosure_2026_06_18.framework_clay_closure_under_typed_capsules

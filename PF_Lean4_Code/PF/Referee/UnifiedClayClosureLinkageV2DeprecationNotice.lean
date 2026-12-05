@@ -19,7 +19,7 @@ the pinned constants) or migrate to V3.
 
 ## Active consumers (as of 2026-06-17 HEAD)
 
-  * `PF.SupremeFrameworkAnswer`
+  * `PF.FrameworkAnswer`
   * `PF.Referee.FrameworkUniversalReach`
   * `PF.Referee.ClayMasterTheorem`
   * `PF.Referee.PerelmanAnchoredSimultaneousClosure`

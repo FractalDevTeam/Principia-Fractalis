@@ -45,9 +45,9 @@ master implication is a genuinely single-outcome map.
 | Stage | Statement | Discharge |
 |---|---|---|
 | r299a | sixteen-variant surface → 1 aggregate | 4 leaf projections + primary headline |
-| r299b | supreme capstone extended v2 with C'-layer aggregate route | six-layer total position |
+| r299b | capstone extended v2 with C'-layer aggregate route | six-layer total position |
 | r300 | aggregate → Clay closure + Route B second front from ONE input | 3 Route-B bridges + full-service headline |
-| r301 | ONE universal input → ALL SIX layers of supreme capstone extended v2 as direct facts | universal-input flat theorem |
+| r301 | ONE universal input → ALL SIX layers of capstone extended v2 as direct facts | universal-input flat theorem |
 | r302 | framework's TOTAL Millennium position at HEAD as ONE named output structure inhabited via TWO alternative routes | named output structure + 2 route inhabitants |
 | **r303** | **position at HEAD is a Subsingleton; two route constructors converge to equal outputs on every universal input** | **Subsingleton instance + two-route-equal theorem; kernel-only** |
 
@@ -62,7 +62,7 @@ namespace PrincipiaTractalis.PrincipiaFractalisMillenniumPositionUniqueness
 
 open PrincipiaTractalis
 open PrincipiaTractalis.PrincipiaFractalisMillenniumPositionAtHEAD
-open PrincipiaTractalis.PrincipiaFractalisMillenniumSupremeCapstoneUniversal
+open PrincipiaTractalis.PrincipiaFractalisMillenniumCapstoneUniversal
 
 /-! ## §1 Subsingleton instance for the named position structure. -/
 

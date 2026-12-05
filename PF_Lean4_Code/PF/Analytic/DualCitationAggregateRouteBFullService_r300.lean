@@ -5,11 +5,11 @@
 substrate-closure input carrying the Clay-Standard six-axis conjunction
 (C'-layer route) to a FULL-SERVICE referee-facing input that also
 discharges the r272 Route B mathlib-native RH front (E-layer statements
-of r273's extended supreme capstone) from the SAME single input.
+of r273's extended capstone) from the SAME single input.
 
 ## Framework-first position
 
-r273's five-layer extended supreme capstone kept two independent
+r273's five-layer extended capstone kept two independent
 substrate-closure routes AND a mathlib-native Route B second front on
 literal `Complex.riemannZeta`:
 
@@ -27,7 +27,7 @@ the r275 Abel bridge, and the aggregate's Xi witness field (Platt 2011
 b := 15.
 
 Consequence: ONE aggregate consumer inhabits ALL SIX layers of the
-extended supreme capstone (A, B unconditional; C' via r299 primary
+extended capstone (A, B unconditional; C' via r299 primary
 headline; D3 via aggregate's RH anchors; E via r300 bridges).
 
 ## What r300 delivers
@@ -55,7 +55,7 @@ headline; D3 via aggregate's RH anchors; E via r300 bridges).
 | Stage | Statement | Discharge |
 |---|---|---|
 | r299a | sixteen-variant surface → 1 citable aggregate input | 4 leaf projections + 4 route agreements + primary headline |
-| r299b | supreme capstone extended v2 with C'-layer aggregate route | six-layer total position |
+| r299b | capstone extended v2 with C'-layer aggregate route | six-layer total position |
 | **r300** | **aggregate discharges BOTH substrate-linkage Clay closure AND Route B mathlib-native second front from ONE input** | **3 route-B bridges + full-service headline; kernel-only** |
 
 Framework's referee-facing surface at HEAD: ONE citable aggregate

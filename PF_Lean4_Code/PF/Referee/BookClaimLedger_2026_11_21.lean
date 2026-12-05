@@ -150,7 +150,7 @@ import PF.Referee.Wave56CascadeCollapse_2026_12_02
 import PF.Referee.AlphaIdentityFamilyStatus_2026_12_02
 import PF.Referee.MinimalRigidityFamilyStatus_2026_12_02
 import PF.Referee.PNPSpectralVariationalInputVacuity_2026_12_02
-import PF.Referee.AbsoluteCapstoneInheritedScope_2026_12_02
+import PF.Referee.CapstoneInheritedScope_2026_12_02
 import PF.Referee.J2AlphaSectorUnitChange_2026_12_02
 import PF.Referee.J3PNPCorrespondence_2026_12_03
 import PF.Referee.ThreeJoinsVerdict_2026_12_03
@@ -2721,20 +2721,20 @@ def entry_pnp_spectral_variational_input : ClaimEntry where
 
 /-- The absolute capstone's inherited scope: four of the six Clay-Standards
     need no bundle hypothesis, and the BSD one is substitution. -/
-def entry_absolute_capstone_scope : ClaimEntry where
+def entry_capstone_scope : ClaimEntry where
   id := "absolute-capstone-inherited-scope"
   source := "Lean per-module status coverage / 2026-12-02"
   register := .proved
   inventoryStatus := "KERNEL-VERIFIED (inherited scope made citable)"
   leanName :=
-    "PF.Referee.AbsoluteCapstoneInheritedScope.absolute_capstone_inherited_scope"
+    "PF.Referee.CapstoneInheritedScope.capstone_inherited_scope"
   statement := type_of%
-    @PF.Referee.AbsoluteCapstoneInheritedScope.absolute_capstone_inherited_scope
+    @PF.Referee.CapstoneInheritedScope.capstone_inherited_scope
   note := "THE ABSOLUTE CAPSTONE INHERITED FOUR CAVEATS AND REPEATED NONE OF THEM. \
     Last of the thirteen undeclared claim-makers, and the finding is not \
     that anything downstream is wrong -- it is that the COMPOSITION DROPPED \
     THE SCOPE ITS PARTS CARRY. Every dependency of \
-    PF_framework_absolute_capstone declares itself: \
+    PF_framework_capstone declares itself: \
     perelman_anchor_yields_simultaneous_clay_closure carries an HONEST SCOPE \
     paragraph ('the NS, YM, BSD, Hodge halves are independent of any bundle \
     hypothesis ... NOT a Clay discharge of RH or P != NP at the literal \
@@ -2750,7 +2750,7 @@ def entry_absolute_capstone_scope : ClaimEntry where
     axioms command.' A CLEAN AXIOM BAR DOES NOT DISTINGUISH PROVED FROM TRUE \
     BY HOW THE ENCODING WAS DEFINED. REPAIRED AT THE CAUSE, not disclosed \
     elsewhere: an HONEST SCOPE block now sits in \
-    PFFrameworkAbsoluteCapstone.lean itself carrying all four inherited \
+    PFFrameworkCapstone.lean itself carrying all four inherited \
     caveats, with the original wording and the original claims preserved and \
     nothing deleted. PROVED HERE so the caveats are citable at the \
     capstone's own level: (1) FOUR OF THE SIX Clay-Standards hold with NO \
@@ -2778,7 +2778,7 @@ def entry_absolute_capstone_scope : ClaimEntry where
     at this level. ALSO CLOSED, AND THE HONEST VERDICT IS THAT THEY NEED \
     NOTHING: r302 and r303. r302 is a REPACKAGING module -- both theorems \
     take one ClayClosureBundleUniversal, destructure the \
-    supreme-capstone-universal theorem, and assemble eleven projections into \
+    capstone-universal theorem, and assemble eleven projections into \
     a named structure; no new mathematics is claimed or asserted, and its \
     header says so. Its 'two alternative routes converge on the SAME output \
     structure' is explained by r303, which proves the structure is a \
@@ -2801,7 +2801,7 @@ def entry_absolute_capstone_scope : ClaimEntry where
     carries [propext, Quot.sound] without Classical.choice, inherited from \
     the equivalence it re-exports."
   obligation := PLift.up
-    @PF.Referee.AbsoluteCapstoneInheritedScope.absolute_capstone_inherited_scope
+    @PF.Referee.CapstoneInheritedScope.capstone_inherited_scope
 
 /-- J2 answered: the alpha-to-sector edge exists and is a change of units.
     The zeta bridge is one member of a free one-parameter family. -/
@@ -2914,7 +2914,7 @@ def entry_j3_pnp_correspondence : ClaimEntry where
     doing any work.' O-CORR VERDICT FOR THIS SECTOR: NOT FAITHFUL -- ClassP \
     != ClassNP here is a fact about a mis-stated definition, not about \
     complexity classes. A CORRECTION TO THIS SESSION'S OWN WORK, two days \
-    running: entry_absolute_capstone_scope said THREE of the bundle's seven \
+    running: entry_capstone_scope said THREE of the bundle's seven \
     fields suffice and described pnp_classes_distinct as the P-vs-NP half \
     being ASSUMED. It is not assumed, it is PROVABLE, so TWO fields suffice, \
     and both survivors are RH residuals one of which \
@@ -3084,7 +3084,7 @@ def ledger : List ClaimEntry :=
     entry_rh_external_bridge,
     entry_rigidity_family_status,
     entry_pnp_spectral_variational_input,
-    entry_absolute_capstone_scope,
+    entry_capstone_scope,
     entry_j2_unit_change,
     entry_j3_pnp_correspondence,
     entry_three_joins_settled ]
@@ -3151,7 +3151,7 @@ theorem ledger_registers :
     entry_alpha_identity_family_status.register = .proved ∧
     entry_rigidity_family_status.register = .proved ∧
     entry_pnp_spectral_variational_input.register = .proved ∧
-    entry_absolute_capstone_scope.register = .proved ∧
+    entry_capstone_scope.register = .proved ∧
     entry_j2_unit_change.register = .proved ∧
     entry_j3_pnp_correspondence.register = .proved ∧
     entry_three_joins_settled.register = .proved :=

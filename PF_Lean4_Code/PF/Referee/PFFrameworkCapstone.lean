@@ -1,5 +1,5 @@
 /-
-# PF.Referee.PFFrameworkAbsoluteCapstone
+# PF.Referee.PFFrameworkCapstone
 
 ★★★★★★★★★★ 2026-06-11 — THE PF FRAMEWORK ABSOLUTE CAPSTONE ★★★★★★★★★★
 
@@ -24,7 +24,7 @@ explicit, kernel-only.
 
 ## The single theorem
 
-`PF_framework_absolute_capstone` states: given the substrate-rigidity
+`PF_framework_capstone` states: given the substrate-rigidity
 hypotheses (UnifiedMinimalInvariants + α_Poincaré = 1 + positivity on
 the three irrational forced values) AND the SimultaneousClayClosureBundle
 of named published-conjecture residuals, the following hold
@@ -85,7 +85,7 @@ proved where it belongs:
    NS, YM, BSD and Hodge hold on their canonical/V4 encodings with nothing
    assumed — the `HONEST SCOPE` paragraph of
    `perelman_anchor_yields_simultaneous_clay_closure` says so, and
-   `AbsoluteCapstoneInheritedScope_2026_12_02.four_of_six_need_no_bundle`
+   `CapstoneInheritedScope_2026_12_02.four_of_six_need_no_bundle`
    proves it. Consequently the 7-field `SimultaneousClayClosureBundle`
    hypothesis is **stronger than this theorem needs**: three fields suffice
    (`simultaneous_closure_from_three_fields`). Two of the unused four are
@@ -117,7 +117,7 @@ withdraws is the reading that one `#print axioms` on this theorem certifies six
 Clay discharges at the literal mathlib tier. It does not, and the corpus never
 claimed it did anywhere except by omission here.
 
-Companion: `PF/Referee/AbsoluteCapstoneInheritedScope_2026_12_02.lean`.
+Companion: `PF/Referee/CapstoneInheritedScope_2026_12_02.lean`.
 
 Author: Pablo Cohen. 2026-06-11.
 -/
@@ -126,7 +126,7 @@ import PF.Referee.SubstrateRigidityMasterCapstone
 import PF.Referee.MinimalRigidityForces143ProblemCoherence
 import PF.Referee.PerelmanAnchoredSimultaneousClosure
 
-namespace PF.Referee.PFFrameworkAbsoluteCapstone
+namespace PF.Referee.PFFrameworkCapstone
 
 open PF.Referee.CrossMillenniumCascadeParameterized
 open PF.Referee.MinimalSubstrateRigidity
@@ -157,7 +157,7 @@ theorem substrate_rigidity_supplies_perelman_anchor :
 /-! ## §2 — The absolute capstone -/
 
 /-- **★★★★★★★★★★ THE PF FRAMEWORK ABSOLUTE CAPSTONE ★★★★★★★★★★** —
-    `PF_framework_absolute_capstone`.
+    `PF_framework_capstone`.
 
     The single citable theorem for the Principia Fractalis framework's
     COMPLETE machine-checked content.
@@ -184,7 +184,7 @@ theorem substrate_rigidity_supplies_perelman_anchor :
 
     This is the substrate-as-TOE thesis in single-citation form.
     Kernel-only axioms `[propext, Classical.choice, Quot.sound]`. -/
-theorem PF_framework_absolute_capstone
+theorem PF_framework_capstone
     (u : UnifiedAlphaAssignment)
     (hM : UnifiedMinimalInvariants u)
     (h_P : u.sector1.a_Poincare = 1)
@@ -280,7 +280,7 @@ theorem PF_framework_absolute_capstone
     exact perelman_anchor_yields_simultaneous_clay_closure
             substrate_rigidity_supplies_perelman_anchor h_bundle
 
-end PF.Referee.PFFrameworkAbsoluteCapstone
+end PF.Referee.PFFrameworkCapstone
 
 #print axioms
-  PF.Referee.PFFrameworkAbsoluteCapstone.PF_framework_absolute_capstone
+  PF.Referee.PFFrameworkCapstone.PF_framework_capstone

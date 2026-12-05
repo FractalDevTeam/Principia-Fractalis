@@ -289,7 +289,7 @@ theorem substrate_rigidity_extended_master_capstone
 /-! ## §7 — The 9-clause ULTIMATE master capstone -/
 
 /-- **★★★★★★★★★ THE ULTIMATE SUBSTRATE-RIGIDITY MASTER CAPSTONE ★★★★★★★★★** —
-    `substrate_rigidity_ultimate_master_capstone`.
+    `substrate_rigidity_master_capstone_m6_m9`.
 
     Single citable theorem consolidating the ENTIRE night's
     substrate-rigidity work into one statement. Under the 13-condition
@@ -324,7 +324,7 @@ theorem substrate_rigidity_extended_master_capstone
 
     All forced from the same 13-condition minimal hypothesis set,
     machine-checked, kernel-only. -/
-theorem substrate_rigidity_ultimate_master_capstone
+theorem substrate_rigidity_master_capstone_m6_m9
     (u : UnifiedAlphaAssignment)
     (hM : UnifiedMinimalInvariants u)
     (h_P : u.sector1.a_Poincare = 1)
@@ -372,4 +372,4 @@ end PF.Referee.SubstrateRigidityMasterCapstone
 #print axioms
   PF.Referee.SubstrateRigidityMasterCapstone.substrate_rigidity_extended_master_capstone
 #print axioms
-  PF.Referee.SubstrateRigidityMasterCapstone.substrate_rigidity_ultimate_master_capstone
+  PF.Referee.SubstrateRigidityMasterCapstone.substrate_rigidity_master_capstone_m6_m9

@@ -1,8 +1,8 @@
 /-
-# PF.Referee.UnassailableClayClosure_With_BSD_NamedAnchors_2026_06_19
+# PF.Referee.ClayClosure_With_BSD_NamedAnchors_2026_06_19
 
 ★★★★★★★★ 2026-06-19 — BULLETPROOFING META-CAPSTONE composing the
-2026-06-18 unassailable Clay closure with the BSD Phase 1 named-anchor
+2026-06-18 Clay closure with the BSD Phase 1 named-anchor
 audit-trail capstone into a single citable position.
 
 ## What this file does
@@ -10,8 +10,8 @@ audit-trail capstone into a single citable position.
 Single citable composition exhibiting BOTH
 
   (1) the framework's substrate-level closure of all six Clay
-      Millennium Problems (the `framework_unassailable_clay_closure_2026_06_18`
-      bundle from `UnassailableClayClosure_2026_06_18.lean`), and
+      Millennium Problems (the `framework_clay_closure_2026_06_18`
+      bundle from `ClayClosure_2026_06_18.lean`), and
 
   (2) the 17-curve LMFDB Mordell-Weil rank agreement
       `mordellWeilRankAgreementOn17Curves` under the explicit
@@ -37,12 +37,12 @@ Zero project axioms. Composes existing axiom-free content. Every
 theorem reports `[propext, Classical.choice, Quot.sound]` only.
 -/
 
-import PF.Referee.UnassailableClayClosure_2026_06_18
+import PF.Referee.ClayClosure_2026_06_18
 import PF.AlgebraicGeometry.MordellWeilRankAgreement17_NamedAnchors
 
-namespace PF.Referee.UnassailableClayClosure_With_BSD_NamedAnchors_2026_06_19
+namespace PF.Referee.ClayClosure_With_BSD_NamedAnchors_2026_06_19
 
-open PF.Referee.UnassailableClayClosure_2026_06_18
+open PF.Referee.ClayClosure_2026_06_18
 open PF.AlgebraicGeometry.MordellWeilRankAgreement17
 open PF.AlgebraicGeometry.MordellWeilGroup
 
@@ -53,7 +53,7 @@ open PF.AlgebraicGeometry.MordellWeilGroup
 
     (i) the framework's substrate-level closure of all six Clay
         Millennium Standards on the canonical PF encodings (from the
-        2026-06-18 unassailable closure capstone), conditional on the
+        2026-06-18 closure capstone), conditional on the
         three Wave 56 typed published-content capsules; AND
 
     (ii) the LMFDB 17-curve Mordell-Weil rank agreement
@@ -87,7 +87,7 @@ theorem framework_bulletproofed_clay_closure_2026_06_19
     -- (ii) BSD 17-curve LMFDB Mordell-Weil rank agreement under named anchors
     mordellWeilRankAgreementOn17Curves := by
   refine ⟨?_, ?_⟩
-  · exact framework_unassailable_clay_closure_under_typed_capsules
+  · exact framework_clay_closure_under_typed_capsules
       h_nonempty_capsule h_program_capsule h_alpha_capsule
   · exact mordellWeilRankAgreementOn17Curves_under_namedAnchors hMW
 
@@ -117,7 +117,7 @@ theorem framework_bulletproofed_clay_closure_2026_06_19
 
 The four-fact clause listed `FourPublishedHPProgramAnchors_Disjunction`, which
 was this theorem's own hypothesis arriving back through
-`unassailable_all_four_atomic_facts_at_substrate_tier`. Removing it left the
+`all_four_atomic_facts_at_substrate_tier`. Removing it left the
 hypothesis dead, so it is gone and the theorem has **no binders**. The BSD
 17-curve clause is untouched and was always axiom-free.
 -/
@@ -130,7 +130,7 @@ theorem framework_bulletproofed_all_four_plus_BSD_substrate_inhabitance :
      PF.Empirical.EmpiricalAlphaIdent_Substrate_Anchors.EmpiricalAlphaIdentificationHypothesis_Substrate) ∧
     -- BSD 17-curve V4 readings axiom-free
     AllSeventeenV4ReadingsKnown :=
-  ⟨unassailable_all_four_atomic_facts_at_substrate_tier,
+  ⟨all_four_atomic_facts_at_substrate_tier,
    allSeventeenV4ReadingsKnown_axiom_free⟩
 
 /-! ## §3 — Scope statement (no-axiom typed Prop) -/
@@ -144,7 +144,7 @@ theorem framework_bulletproofed_all_four_plus_BSD_substrate_inhabitance :
     thesis stands: the six Clay axes are co-implied, not independent,
     and the BSD axis additionally surfaces the per-curve published-
     rank-computation citation by name. -/
-end PF.Referee.UnassailableClayClosure_With_BSD_NamedAnchors_2026_06_19
+end PF.Referee.ClayClosure_With_BSD_NamedAnchors_2026_06_19
 
 -- Axiom check. Expected: `[propext, Classical.choice, Quot.sound]`.
-#print axioms PF.Referee.UnassailableClayClosure_With_BSD_NamedAnchors_2026_06_19.framework_bulletproofed_clay_closure_2026_06_19
+#print axioms PF.Referee.ClayClosure_With_BSD_NamedAnchors_2026_06_19.framework_bulletproofed_clay_closure_2026_06_19

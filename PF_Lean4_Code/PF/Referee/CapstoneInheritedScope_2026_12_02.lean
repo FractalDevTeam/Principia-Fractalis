@@ -12,7 +12,7 @@ scope its parts carry.**
 `...Uniqueness_r303.lean` need **nothing**, and that is the honest verdict
 rather than manufactured work. r302 is a repackaging module: both of its
 theorems take one `ClayClosureBundleUniversal`, destructure
-`principia_fractalis_millennium_supreme_capstone_universal_at_HEAD h`, and
+`principia_fractalis_millennium_capstone_universal_at_HEAD h`, and
 assemble eleven projections into a named structure. No new mathematics is
 claimed and none is asserted. Its header says so ("names the framework's TOTAL
 Millennium POSITION at HEAD … as a single named structure whose fields ARE the
@@ -24,7 +24,7 @@ output structure" is explained by **r303**, which proves the structure is a
 are also **O-CIRC clean** — 4 theorems, 0 findings, 11 premises
 (`codex/OCIRC_MECHANICAL_2026-11-28.md`).
 
-`PF/Referee/PFFrameworkAbsoluteCapstone.lean` is different, and it is the one
+`PF/Referee/PFFrameworkCapstone.lean` is different, and it is the one
 place in this chain with no scope language of any kind.
 
 ## What its dependencies already declare — all of it, already in the corpus
@@ -62,7 +62,7 @@ accurate, self-authored declaration.
 
 ## The finding
 
-`PF_framework_absolute_capstone` composes all of it and declares none of it. Its
+`PF_framework_capstone` composes all of it and declares none of it. Its
 header says "the framework's COMPLETE machine-checked content", "the
 substrate-as-TOE thesis made explicit", and — the sentence that matters —
 "**A referee can verify this via one `#print axioms` command.**"
@@ -136,7 +136,7 @@ ADDITIVE ONLY. Nothing renamed, reproved or weakened.
 import PF.Referee.PerelmanAnchoredSimultaneousClosure
 import PF.Referee.H4CapstoneHypothesisSweep_2026_12_01
 
-namespace PF.Referee.AbsoluteCapstoneInheritedScope
+namespace PF.Referee.CapstoneInheritedScope
 
 -- Mirror the dependency's own `open` list so every bare name below resolves
 -- exactly as it does in `PerelmanAnchoredSimultaneousClosure`.
@@ -264,7 +264,7 @@ theorem anchor_hypothesis_is_inert (Q : Prop) :
 
 /-! ## §6 — One citable statement for the absolute capstone's own level -/
 
-theorem absolute_capstone_inherited_scope :
+theorem capstone_inherited_scope :
     -- four of the six are unconditional,
     (PF.Referee.StandardClayStatements.Clay_NavierStokes_Standard PF_NS3DEncodingV4
       ∧ PF.Referee.StandardClayStatements.Clay_YangMillsMassGap_Standard PF_YMEncodingV4
@@ -290,6 +290,6 @@ theorem absolute_capstone_inherited_scope :
 #print axioms bsdV4_clay_standard_is_substitution
 #print axioms pnp_conjunct_is_equivalent_to_P_ne_NP
 #print axioms anchor_hypothesis_is_inert
-#print axioms absolute_capstone_inherited_scope
+#print axioms capstone_inherited_scope
 
-end PF.Referee.AbsoluteCapstoneInheritedScope
+end PF.Referee.CapstoneInheritedScope

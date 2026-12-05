@@ -46,7 +46,7 @@ exposes what the framework holds at HEAD as a single object.
 
 ## Contents
 
-§1 `principia_fractalis_millennium_supreme_capstone_at_HEAD` — the
+§1 `principia_fractalis_millennium_capstone_at_HEAD` — the
    four-layer meta-composition.
 §2 Axiom check.
 
@@ -66,11 +66,11 @@ import PF.MillenniumRHSubstratePositionCapstone_r255
 
 open scoped Real
 
-namespace PrincipiaTractalis.PrincipiaFractalisMillenniumSupremeCapstone
+namespace PrincipiaTractalis.PrincipiaFractalisMillenniumCapstone
 
-/-! ## §1 The four-layer supreme composition. -/
+/-! ## §1 The four-layer composition. -/
 
-/-- **`principia_fractalis_millennium_supreme_capstone_at_HEAD`** — the
+/-- **`principia_fractalis_millennium_capstone_at_HEAD`** — the
 framework's total Millennium position at HEAD, as one theorem.
 
 Four kernel-clean layers, composed:
@@ -89,7 +89,7 @@ Four kernel-clean layers, composed:
 Composition delivers the framework's total substrate + framework +
 Clay + RH-specific mathematical output at HEAD as a referee-facing
 single-citation object. -/
-theorem principia_fractalis_millennium_supreme_capstone_at_HEAD :
+theorem principia_fractalis_millennium_capstone_at_HEAD :
     -- (A) Substrate σ machine grand capstone at HEAD.
     (∃ _p : Prop, _p = True ∧
       PrincipiaTractalis.SigmaAbscissa.sigma 0 = 1) ∧
@@ -151,6 +151,6 @@ theorem principia_fractalis_millennium_supreme_capstone_at_HEAD :
 
 /-! ## §2 Axiom check. -/
 
-#print axioms PrincipiaTractalis.PrincipiaFractalisMillenniumSupremeCapstone.principia_fractalis_millennium_supreme_capstone_at_HEAD
+#print axioms PrincipiaTractalis.PrincipiaFractalisMillenniumCapstone.principia_fractalis_millennium_capstone_at_HEAD
 
-end PrincipiaTractalis.PrincipiaFractalisMillenniumSupremeCapstone
+end PrincipiaTractalis.PrincipiaFractalisMillenniumCapstone

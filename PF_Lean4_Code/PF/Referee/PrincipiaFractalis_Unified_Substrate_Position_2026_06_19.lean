@@ -12,7 +12,7 @@ level position at HEAD comprises FIVE simultaneously-holding
 substrate components:
 
   (A) UNASSAILABLE CLAY CLOSURE (2026-06-18) —
-      `framework_unassailable_clay_closure_2026_06_18`. The substrate's
+      `framework_clay_closure_2026_06_18`. The substrate's
       bundle-thesis discharge of the six remaining Clay-standard
       predicates on their canonical PF encodings, conditional on the
       three Wave 56 typed published-content capsules (nonempty,
@@ -20,7 +20,7 @@ substrate components:
 
   (B) BULLETPROOFED CLOSURE (2026-06-19) —
       `framework_bulletproofed_clay_closure_2026_06_19`. The 2026-06-18
-      unassailable closure composed with the BSD Phase 1 17-curve
+      closure composed with the BSD Phase 1 17-curve
       LMFDB Mordell-Weil rank agreement under explicit named-anchor
       audit trail.
 
@@ -60,16 +60,16 @@ Zero project axioms. The unified capstone is kernel-only under the
 substrate's conditional structure.
 -/
 
-import PF.Referee.UnassailableClayClosure_2026_06_18
-import PF.Referee.UnassailableClayClosure_With_BSD_NamedAnchors_2026_06_19
+import PF.Referee.ClayClosure_2026_06_18
+import PF.Referee.ClayClosure_With_BSD_NamedAnchors_2026_06_19
 import PF.Referee.SemanticBridgeAuditTrail_2026_06_19
 import PF.Referee.CrossMillenniumInvariants_Extended_2026_06_19
 import PF.Referee.SixAxisPhase1NamedAnchors_MasterCapstone_2026_06_19
 
 namespace PF.Referee.PrincipiaFractalis_Unified_Substrate_Position_2026_06_19
 
-open PF.Referee.UnassailableClayClosure_2026_06_18
-open PF.Referee.UnassailableClayClosure_With_BSD_NamedAnchors_2026_06_19
+open PF.Referee.ClayClosure_2026_06_18
+open PF.Referee.ClayClosure_With_BSD_NamedAnchors_2026_06_19
 open PF.Referee.SemanticBridgeAuditTrail_2026_06_19
 open PF.Referee.CrossMillenniumInvariants_Extended_2026_06_19
 open PF.Referee.SixAxisPhase1NamedAnchors_MasterCapstone_2026_06_19

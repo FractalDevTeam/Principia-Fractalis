@@ -62,9 +62,9 @@ named output.
 | Stage | Statement | Discharge |
 |---|---|---|
 | r299a | sixteen-variant surface → 1 aggregate | 4 leaf projections + primary headline |
-| r299b | supreme capstone extended v2 with C'-layer aggregate route | six-layer total position |
+| r299b | capstone extended v2 with C'-layer aggregate route | six-layer total position |
 | r300 | aggregate → Clay closure + Route B second front from ONE input | 3 Route-B bridges + full-service headline |
-| r301 | ONE universal input → ALL SIX layers of supreme capstone extended v2 as direct facts | universal-input flat theorem |
+| r301 | ONE universal input → ALL SIX layers of capstone extended v2 as direct facts | universal-input flat theorem |
 | **r302** | **framework's TOTAL Millennium position at HEAD as ONE named structure inhabited from universal input via TWO alternative routes** | **named output structure + 2 route inhabitants; kernel-only** |
 
 Book anchors: Ch 20 § 20.4, Ch 21 § 4.1-4.2 canonical pair + § 6-7
@@ -72,7 +72,7 @@ empirical, Ch 34A § 34A.5. Paper `principia_fractalis_alpha_skeleton_
 2026-07-13.pdf` § 6 Corollary 6.3.
 -/
 
-import PF.PrincipiaFractalisMillenniumSupremeCapstoneUniversal_r301
+import PF.PrincipiaFractalisMillenniumCapstoneUniversal_r301
 
 open scoped Real
 
@@ -85,7 +85,7 @@ namespace PrincipiaTractalis.PrincipiaFractalisMillenniumPositionAtHEAD
 set_option linter.dupNamespace false
 
 open PrincipiaTractalis
-open PrincipiaTractalis.PrincipiaFractalisMillenniumSupremeCapstoneUniversal
+open PrincipiaTractalis.PrincipiaFractalisMillenniumCapstoneUniversal
 open PrincipiaTractalis.UnifiedClayClosureDualCitationAggregate
 open PrincipiaTractalis.DualCitationAggregateRouteBFullService
 open PF.Referee.UnifiedClayClosureLinkageBulletproof
@@ -197,7 +197,7 @@ ONE named output. -/
 theorem pf_millennium_position_at_HEAD_via_aggregate_from_universal
     (h : ClayClosureBundleUniversal) :
     PrincipiaFractalisMillenniumPositionAtHEAD := by
-  have hU := principia_fractalis_millennium_supreme_capstone_universal_at_HEAD h
+  have hU := principia_fractalis_millennium_capstone_universal_at_HEAD h
   obtain ⟨hA, hB1, hB2, hB3, hB4, hB5, _hC_bp, hCprime_agg, hD1, hD2, _hD3, hE1, hE2⟩ := hU
   exact {
     sigma_at_boundary := hA,
@@ -222,7 +222,7 @@ converge on the same named position structure. -/
 theorem pf_millennium_position_at_HEAD_via_bulletproof_from_universal
     (h : ClayClosureBundleUniversal) :
     PrincipiaFractalisMillenniumPositionAtHEAD := by
-  have hU := principia_fractalis_millennium_supreme_capstone_universal_at_HEAD h
+  have hU := principia_fractalis_millennium_capstone_universal_at_HEAD h
   obtain ⟨hA, hB1, hB2, hB3, hB4, hB5, hC_bp, _hCprime_agg, hD1, hD2, _hD3, hE1, hE2⟩ := hU
   exact {
     sigma_at_boundary := hA,

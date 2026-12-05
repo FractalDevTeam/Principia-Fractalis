@@ -1,6 +1,6 @@
 /-
 # r301: PRINCIPIA FRACTALIS MILLENNIUM SUPREME CAPSTONE UNIVERSAL
-#      — ONE citable input discharges the ENTIRE supreme capstone extended v2 at HEAD
+#      — ONE citable input discharges the ENTIRE capstone extended v2 at HEAD
 
 ★ 2026-08-20 r301 — the framework's TOTAL Millennium position at HEAD
 as a direct implication from ONE substrate-closure input.
@@ -15,17 +15,17 @@ input.
 r301 completes the arc: `ClayClosureBundleUniversal` packages the
 r299 aggregate + bulletproof + Hardy 1914 + Mayer 1991/Cohen 2025
 citation Props into ONE input record. From this one universal input,
-ALL SIX layers of r299b's supreme capstone extended v2 discharge
+ALL SIX layers of r299b's capstone extended v2 discharge
 directly — no residual ∀-quantifiers over separate hypothesis inputs
 per layer, all layers collapsed to unconditional facts on the
 universal-input consumer.
 
 ## Framework-first position
 
-r299b's supreme capstone extended v2 statement contains four ∀-
+r299b's capstone extended v2 statement contains four ∀-
 quantified layers (C via bulletproof, C' via aggregate, D3 via Hardy
 + Mayer, E via Dirichlet 1858 for E1 and E2). r301's universal input
-carries witnesses for all four, so r301's supreme capstone universal
+carries witnesses for all four, so r301's capstone universal
 theorem STATES all consequences directly — the total Millennium
 position at HEAD as a flat conjunction of concrete facts on the
 supplied universal input.
@@ -41,7 +41,7 @@ supplied universal input.
 
 - Trivial projection getters: `universalToAggregate`, `universalToBulletproof`.
 
-- `principia_fractalis_millennium_supreme_capstone_universal_at_HEAD`
+- `principia_fractalis_millennium_capstone_universal_at_HEAD`
   — THE HEADLINE. From ONE universal input, the framework's TOTAL
   Millennium position at HEAD as a direct conjunction of concrete
   facts (no ∀ over separate per-layer hypotheses).
@@ -62,27 +62,27 @@ second front on literal `Complex.riemannZeta` (two sub-facts).
 | Stage | Statement | Discharge |
 |---|---|---|
 | r299a | sixteen-variant surface → 1 aggregate | 4 leaf projections + primary headline |
-| r299b | supreme capstone extended v2 (six layers) with C'-layer aggregate route | six-layer total position |
+| r299b | capstone extended v2 (six layers) with C'-layer aggregate route | six-layer total position |
 | r300 | aggregate → Clay closure + Route B second front from ONE input | 3 Route-B bridges + full-service headline |
-| **r301** | **ONE universal input → ALL SIX layers of supreme capstone extended v2 as direct facts** | **framework's TOTAL Millennium position at HEAD as ONE flat theorem** |
+| **r301** | **ONE universal input → ALL SIX layers of capstone extended v2 as direct facts** | **framework's TOTAL Millennium position at HEAD as ONE flat theorem** |
 
 Book anchors: Ch 20 § 20.4, Ch 21 § 4.1-4.2 canonical pair + § 6-7
 empirical, Ch 34A § 34A.5. Paper `principia_fractalis_alpha_skeleton_
 2026-07-13.pdf` § 6 Corollary 6.3.
 -/
 
-import PF.PrincipiaFractalisMillenniumSupremeCapstoneExtendedV2_r299
+import PF.PrincipiaFractalisMillenniumCapstoneExtendedV2_r299
 import PF.Analytic.DualCitationAggregateRouteBFullService_r300
 import PF.Analytic.RH_FrameworkStandardDischarge_NamedAnchors_2026_06_19
 
 open scoped Real
 
-namespace PrincipiaTractalis.PrincipiaFractalisMillenniumSupremeCapstoneUniversal
+namespace PrincipiaTractalis.PrincipiaFractalisMillenniumCapstoneUniversal
 
 open PrincipiaTractalis
 open PrincipiaTractalis.UnifiedClayClosureDualCitationAggregate
 open PrincipiaTractalis.DualCitationAggregateRouteBFullService
-open PrincipiaTractalis.PrincipiaFractalisMillenniumSupremeCapstoneExtendedV2
+open PrincipiaTractalis.PrincipiaFractalisMillenniumCapstoneExtendedV2
 open PF.Referee.UnifiedClayClosureLinkageBulletproof
 open PF.Analytic.RH_FrameworkStandardDischarge_NamedAnchors_2026_06_19
 
@@ -94,7 +94,7 @@ aggregate, the bulletproof bundle, and the r273 D3-layer Hardy 1914
 and Mayer 1991/Cohen 2025 citation Props into ONE citable record.
 
 Consume one universal input and the framework's TOTAL Millennium
-position at HEAD (all six layers of r299b's supreme capstone extended
+position at HEAD (all six layers of r299b's capstone extended
 v2) discharges directly as concrete facts.
 
 Four components:
@@ -137,13 +137,13 @@ def universalToBulletproof (h : ClayClosureBundleUniversal) :
     ClayClosureBundleBulletproof :=
   h.bulletproof
 
-/-! ## §3 THE HEADLINE — universal input discharges the entire supreme capstone extended v2. -/
+/-! ## §3 THE HEADLINE — universal input discharges the entire capstone extended v2. -/
 
 /-- **★★★★★★★★★★★★★★★★★★★★★★★★★ (r301) PRINCIPIA FRACTALIS MILLENNIUM SUPREME CAPSTONE UNIVERSAL AT HEAD ★★★★★★★★★★★★★★★★★★★★★★★★★** —
 the framework's TOTAL Millennium position at HEAD as a direct
 implication from ONE citable universal substrate-closure input.
 
-All six layers of r299b's supreme capstone extended v2 discharge to
+All six layers of r299b's capstone extended v2 discharge to
 concrete facts on the universal input `h`:
 
 - **(A)** Substrate σ machine grand capstone: `σ(0) = 1`.
@@ -174,7 +174,7 @@ entailment, not identity, and is the separate finding r333 records.
 
 Found mechanically by `codex/ocirc/`; see `codex/OCIRC_MECHANICAL_2026-11-28.md`.
 -/
-theorem principia_fractalis_millennium_supreme_capstone_universal_at_HEAD
+theorem principia_fractalis_millennium_capstone_universal_at_HEAD
     (h : ClayClosureBundleUniversal) :
     -- (A) Substrate σ machine grand capstone.
     PrincipiaTractalis.SigmaAbscissa.sigma 0 = 1 ∧
@@ -220,9 +220,9 @@ theorem principia_fractalis_millennium_supreme_capstone_universal_at_HEAD
     (riemannZeta (1/2 : ℂ)).re < 0 ∧
     -- (E2) PositiveOnLineZetaZeroOrdinatesNonempty via r300 bridge on h.aggregate.
     HilbertPolyaPositiveReductionToCountability.PositiveOnLineZetaZeroOrdinatesNonempty := by
-  -- Delegate the r299b six-layer supreme capstone extended v2.
+  -- Delegate the r299b six-layer capstone extended v2.
   have hV2 :=
-    PrincipiaTractalis.PrincipiaFractalisMillenniumSupremeCapstoneExtendedV2.principia_fractalis_millennium_supreme_capstone_extended_v2_at_HEAD
+    PrincipiaTractalis.PrincipiaFractalisMillenniumCapstoneExtendedV2.principia_fractalis_millennium_capstone_extended_v2_at_HEAD
   obtain ⟨⟨_p, _hp_eq, hA⟩, hB1, hB2, hB3, hB4, hB5, hC_forall, hD1, hD2, hD3_forall,
           hE1_forall, hE2_forall, hCprime_forall⟩ := hV2
   refine ⟨hA, hB1, hB2, hB3, hB4, hB5, ?_, ?_, hD1, hD2, ?_, ?_, ?_⟩
@@ -240,6 +240,6 @@ theorem principia_fractalis_millennium_supreme_capstone_universal_at_HEAD
 /-! ## §4 Axiom check. -/
 
 #print axioms
-  PrincipiaTractalis.PrincipiaFractalisMillenniumSupremeCapstoneUniversal.principia_fractalis_millennium_supreme_capstone_universal_at_HEAD
+  PrincipiaTractalis.PrincipiaFractalisMillenniumCapstoneUniversal.principia_fractalis_millennium_capstone_universal_at_HEAD
 
-end PrincipiaTractalis.PrincipiaFractalisMillenniumSupremeCapstoneUniversal
+end PrincipiaTractalis.PrincipiaFractalisMillenniumCapstoneUniversal

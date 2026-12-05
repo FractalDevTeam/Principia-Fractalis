@@ -1,7 +1,7 @@
 /-
-# SupremeFrameworkAnswer — single-file supreme headline witness
+# FrameworkAnswer — single-file headline witness
 
-★ 2026-06-13 — SUPREME HEADLINE: the framework-level Millennium
+★ 2026-06-13 — HEADLINE: the framework-level Millennium
 answer of the Principia Fractalis substrate Theory of Everything,
 as a single citable Lean theorem combining:
 
@@ -26,12 +26,15 @@ Author: Pablo Cohen. 2026-06-13.
 import PF.FrameworkMillenniumAnswerMaster
 import PF.Referee.UnifiedClayClosureLinkage
 
-namespace PrincipiaTractalis.SupremeFrameworkAnswer
+namespace PrincipiaTractalis.FrameworkAnswer
 
-/-! ## §1 — The supreme headline -/
+/-! ## §1 — The headline -/
 
-/-- **★ SUPREME FRAMEWORK ANSWER ★** —
-    `principia_fractalis_supreme_framework_answer`.
+/-- **★ FRAMEWORK ANSWER ★** —
+    `master_answer` and `unified_clay_closure_headline` below.
+    (Corrected 2026-12-05: this line previously cited
+    `principia_fractalis_supreme_framework_answer`, which is not a
+    declaration in this file or anywhere in the corpus.)
 
     The single citable headline witness of the Principia Fractalis
     framework's positive Millennium answer at framework scope.
@@ -53,15 +56,15 @@ namespace PrincipiaTractalis.SupremeFrameworkAnswer
          Hodge) follows. ONE bundle discharge IS the six-axis
          discharge.
 
-    Together (S1) and (S2) are the supreme headline of the
+    Together (S1) and (S2) are the headline of the
     framework-level Millennium answer. -/
-noncomputable def supreme_master_answer :=
+noncomputable def master_answer :=
   PrincipiaTractalis.FrameworkMillenniumAnswerMaster.principia_fractalis_framework_level_millennium_master_answer
 
-noncomputable def supreme_unified_clay_closure :=
+noncomputable def unified_clay_closure_headline :=
   PF.Referee.UnifiedClayClosureLinkage.unified_clay_closure_via_substrate_linkage
 
-end PrincipiaTractalis.SupremeFrameworkAnswer
+end PrincipiaTractalis.FrameworkAnswer
 
-#print axioms PrincipiaTractalis.SupremeFrameworkAnswer.supreme_master_answer
-#print axioms PrincipiaTractalis.SupremeFrameworkAnswer.supreme_unified_clay_closure
+#print axioms PrincipiaTractalis.FrameworkAnswer.master_answer
+#print axioms PrincipiaTractalis.FrameworkAnswer.unified_clay_closure_headline
