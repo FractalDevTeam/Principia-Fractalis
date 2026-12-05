@@ -734,10 +734,22 @@ The implication
 \texttt{PFSubstrateConsequences}
 \end{aligned}
 \]
-holds. Equivalently: the substrate antecedents (A1)--(A5) of
-Definition~\ref{def:pf-substrate-antecedents} determine the
-twenty-five consequences (C1)--(C25) of
-\S\ref{sec:substrate-consequences}.
+holds. \textbf{Correction (2026-12-05).} This statement previously
+continued: ``Equivalently: the substrate antecedents (A1)--(A5) of
+Definition~\ref{def:pf-substrate-antecedents} determine the twenty-five
+consequences (C1)--(C25) of \S\ref{sec:substrate-consequences}.'' That is
+not what the implication says. Its Lean proof opens
+\texttt{intro \_h\_antecedents} under the comment \emph{antecedent DISCARDED}
+(\texttt{PF/\allowbreak{}Referee/\allowbreak{}Principia\allowbreak{}Fractalis\allowbreak{}Substrate\allowbreak{}Theorem.lean}:392),
+and the companion of \S\ref{subsec:substrate-meta-theorem-unconditional}
+proves \texttt{PFSubstrateConsequences} outright. An implication whose
+consequent is independently provable carries no information about its
+antecedent. What this theorem records is that (A1)--(A5) are \emph{sufficient}
+for (C1)--(C25), which is trivially so once (C1)--(C25) hold
+unconditionally; it does not record that the antecedents determine anything.
+The corrected reading in the box of
+\S\ref{subsec:substrate-meta-theorem-unconditional} already said so,
+and this propagates it to the statement it contradicted.
 
 \textbf{Lean source:}
 \texttt{PF/\allowbreak{}Referee/\allowbreak{}Principia\allowbreak{}Fractalis\allowbreak{}Substrate\allowbreak{}Theorem.\allowbreak{}lean},
