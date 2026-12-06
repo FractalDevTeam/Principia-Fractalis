@@ -12,7 +12,7 @@ Extends `Wave43MasterCapstone`.
 ## Wave 44 headline: META-ARCHITECTURE SINGLE CITATION + IDENTITY-WITNESS UNIFICATION
 
   * **Framework Meta-Architecture Wave 29-43** (Wave 44B): the
-    ULTIMATE single-citation surface for the framework's complete
+    single-citation surface for the framework's complete
     cross-Millennium structural content. 12 fields across 4
     primary axes + 6 supporting connections + 2 conditional /
     leverage. 11 load-bearing cite theorems pin every underlying
@@ -64,7 +64,7 @@ structure Wave44Additions : Prop where
       conditional discharge, framework headline Wave 29-39). 11
       load-bearing cite theorems pin every underlying capstone via
       rfl — any rename/signature change breaks compilation.
-      ULTIMATE single-citation surface for framework's complete
+      single-citation surface for framework's complete
       cross-Millennium structural content. 410 lines. -/
   wave44_framework_meta_architecture :
     Wave44FrameworkMetaArchitectureProven

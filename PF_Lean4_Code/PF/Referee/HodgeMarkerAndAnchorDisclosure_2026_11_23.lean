@@ -38,9 +38,15 @@ hodge_axis_framework_level_millennium_answer     (Hodge_FrameworkMillenniumAnswe
 at conjunct `X.canonical_trivial` (line 85) sees a theorem titled "FRAMEWORK-LEVEL
 HODGE MILLENNIUM ANSWER" appearing to establish that every Calabi-Yau 3-fold
 substrate has trivial canonical bundle, `K_X ≃ 𝒪_X`. The same marker rides inside
-`Hodge_bulletproof_substrate_closure` (`Hodge_SubstrateBulletproofClosure.lean:27`,
+`Hodge_substrate_closure` (`Hodge_SubstrateClosure.lean:27`,
 conjunct at line 46) under the banner "BULLETPROOF", and in
 `Wave18MasterCapstone.lean:465`.
+
+(Note added 2026-12-06: that banner no longer reads "BULLETPROOF" --
+the triumphalist adjective was removed corpus-wide and the module is
+now `Hodge_SubstrateClosure`. The quotation above is left as written
+because it is the dated evidence this disclosure rests on. The marker
+defect it reports is unaffected by the rename.)
 
 `poincareDual_h` likewise makes `h^{2,2} = h^{1,1}` look established
 (`HodgeCalabiYau3FoldDim22Substrate.lean:350, :436, :499, :546`,
@@ -168,7 +174,7 @@ theorem cm6_canonical_trivial_is_const_true :
 /-! ## §2 — Therefore the capstone conjuncts carrying them are free
 
 `hodge_axis_framework_level_millennium_answer`'s conjunct (H7) includes
-`X.canonical_trivial`; `Hodge_bulletproof_substrate_closure`'s conjunct at line
+`X.canonical_trivial`; `Hodge_substrate_closure`'s conjunct at line
 46 is the same. These hold for every substrate with no hypothesis, so they
 cannot be evidence about any particular variety. -/
 

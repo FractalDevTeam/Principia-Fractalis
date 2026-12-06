@@ -3,7 +3,7 @@
 
 **Date**: 2026-05-30
 **Status**: axiom-free.
-**Scope**: ULTIMATE single-citation surface for the framework's
+**Scope**: single-citation surface for the framework's
 complete cross-Millennium structural skeleton (Waves 29-43).
 
 ## What this file is

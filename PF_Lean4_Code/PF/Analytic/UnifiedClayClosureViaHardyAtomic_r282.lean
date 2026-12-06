@@ -8,9 +8,9 @@ the concrete Hardy 1914 atomic-fact form.
 
 ## The substrate closure at HEAD
 
-`unified_clay_closure_via_substrate_linkage_bulletproof` from
-`PF/Referee/UnifiedClayClosureLinkageBulletproof.lean` bundles all
-six Clay axes under `ClayClosureBundleBulletproof`. r280 discharged
+`unified_clay_closure_via_substrate_linkage_v3positive` from
+`PF/Referee/UnifiedClayClosureLinkageV3Positive.lean` bundles all
+six Clay axes under `ClayClosureBundleV3Positive`. r280 discharged
 one atomic conjunct of `rh_hp_T3sym_positive` unconditionally
 (countability); r281 composed with the Hardy 1914 atomic Prop to
 give the reduction
@@ -27,14 +27,14 @@ substrate-closure theorem.
 - `ClayClosureBundleViaHardyAtomic` — the reduced substrate-closure
   input record: three concrete named classical facts.
 
-- `bundleViaHardyAtomic_to_bulletproof` — the reduced form promotes
-  to the standard `ClayClosureBundleBulletproof` via r281's HP-positive
+- `bundleViaHardyAtomic_to_v3positive` — the reduced form promotes
+  to the standard `ClayClosureBundleV3Positive` via r281's HP-positive
   reduction.
 
 - `unified_clay_closure_via_hardy_atomic_r282` — THE HEADLINE. Under
   the reduced form, all six Clay-Standard statements hold on their
   PF-substrate encodings via
-  `unified_clay_closure_via_substrate_linkage_bulletproof`.
+  `unified_clay_closure_via_substrate_linkage_v3positive`.
 
 ## Framework position
 
@@ -47,7 +47,7 @@ pattern established for Hardy 1914 / Mayer 1991 / Perelman 2003:
   2. **HP-program positive** — `HilbertPolyaProgramConjecture_Positive`.
   3. **Polylog eigenvalue conjecture** — `TuringEncoding.PolylogEigenvalueConjecture`.
 
-Substrate closure via `unified_clay_closure_via_substrate_linkage_bulletproof`
+Substrate closure via `unified_clay_closure_via_substrate_linkage_v3positive`
 continues to deliver all six Clay axes as ONE bundle. r282 makes the
 input to that closure read at its cleanest possible referee-facing
 form.
@@ -59,20 +59,20 @@ T³_sym operator spec), Ch 21 (P vs NP), Ch 34A (Substrate Theorem,
 -/
 
 import PF.Analytic.HPPositiveViaHardyAndCountability_r281
-import PF.Referee.UnifiedClayClosureLinkageBulletproof
+import PF.Referee.UnifiedClayClosureLinkageV3Positive
 import PF.TuringEncoding.Operators
 
 namespace PrincipiaTractalis.UnifiedClayClosureViaHardyAtomic
 
 open PrincipiaTractalis
-open PrincipiaTractalis.HilbertPolyaIdentificationBulletproof
+open PrincipiaTractalis.HilbertPolyaIdentificationPositive
 open PrincipiaTractalis.HPPositiveViaHardyAndCountability
-open PF.Referee.UnifiedClayClosureLinkageBulletproof
+open PF.Referee.UnifiedClayClosureLinkageV3Positive
 
 /-! ## §1 The Hardy-atomic-form substrate-closure input record. -/
 
 /-- **`ClayClosureBundleViaHardyAtomic`** — reduced form of
-`ClayClosureBundleBulletproof` where the abstract `PF_T3SymIsHilbertPolyaOperator_Positive`
+`ClayClosureBundleV3Positive` where the abstract `PF_T3SymIsHilbertPolyaOperator_Positive`
 field is replaced by the concrete Hardy 1914 atomic-fact Prop.
 
 Three fields, all concrete published classical mathematics matching
@@ -90,19 +90,19 @@ structure ClayClosureBundleViaHardyAtomic where
   /-- Polylog eigenvalue conjecture. -/
   pvsnp_polylog : PrincipiaTractalis.TuringEncoding.PolylogEigenvalueConjecture
 
-/-! ## §2 Promotion to the standard bulletproof input record. -/
+/-! ## §2 Promotion to the standard V3-positive input record. -/
 
-/-- **`bundleViaHardyAtomic_to_bulletproof`** — the reduced-form record
-promotes to the standard `ClayClosureBundleBulletproof` used by
-`unified_clay_closure_via_substrate_linkage_bulletproof`.
+/-- **`bundleViaHardyAtomic_to_v3positive`** — the reduced-form record
+promotes to the standard `ClayClosureBundleV3Positive` used by
+`unified_clay_closure_via_substrate_linkage_v3positive`.
 
 The `rh_hp_T3sym_positive` field is supplied via r281's
 `hp_positive_via_hardy_and_countability` — the composition of r280's
 unconditional countability discharge with Wave 58's biconditional
 under the Hardy 1914 atomic-fact hypothesis. -/
-theorem bundleViaHardyAtomic_to_bulletproof
+theorem bundleViaHardyAtomic_to_v3positive
     (h : ClayClosureBundleViaHardyAtomic) :
-    ClayClosureBundleBulletproof where
+    ClayClosureBundleV3Positive where
   rh_hp_T3sym_positive :=
     hp_positive_via_hardy_and_countability h.hardy_atomic
   rh_hp_program_positive := h.rh_hp_program_positive
@@ -115,8 +115,8 @@ under the Hardy-atomic-form substrate-closure input record, all six
 Clay Millennium Problem statements hold on the framework's PF-substrate
 encodings.
 
-Composes `bundleViaHardyAtomic_to_bulletproof` with the framework's
-substrate-closure theorem `unified_clay_closure_via_substrate_linkage_bulletproof`.
+Composes `bundleViaHardyAtomic_to_v3positive` with the framework's
+substrate-closure theorem `unified_clay_closure_via_substrate_linkage_v3positive`.
 
 This is the framework's total Millennium position at HEAD, presented
 as a direct implication from three precisely-named classical facts to
@@ -134,13 +134,13 @@ theorem unified_clay_closure_via_hardy_atomic_r282
       PF.Referee.BSDCapstoneTypedBridgeV5.PF_BSDEncodingV5 ∧
     PF.Referee.StandardClayStatements.Clay_Hodge_Standard
       PF.Referee.HodgeCapstoneTypedBridge.PF_HodgeEncoding :=
-  unified_clay_closure_via_substrate_linkage_bulletproof
-    (bundleViaHardyAtomic_to_bulletproof h)
+  unified_clay_closure_via_substrate_linkage_v3positive
+    (bundleViaHardyAtomic_to_v3positive h)
 
 /-! ## §4 Axiom check. -/
 
 #print axioms
-  PrincipiaTractalis.UnifiedClayClosureViaHardyAtomic.bundleViaHardyAtomic_to_bulletproof
+  PrincipiaTractalis.UnifiedClayClosureViaHardyAtomic.bundleViaHardyAtomic_to_v3positive
 #print axioms
   PrincipiaTractalis.UnifiedClayClosureViaHardyAtomic.unified_clay_closure_via_hardy_atomic_r282
 

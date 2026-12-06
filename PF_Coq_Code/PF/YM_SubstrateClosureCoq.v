@@ -6,15 +6,15 @@
   Real Coq proofs: PF_Coq_Code/PF_Real/  (see PF_Coq_Code/PF/README.md)
 *)
 (*
-  # YM_SubstrateBulletproofClosure -- bulletproof YM substrate closure
+  # YM_SubstrateClosure -- YM substrate closure
     (2026-06-13) COQ PORT
 
   Cross-prover STRUCTURAL-SHAPE parity mirror of the Lean theorem file:
-  `PF_Lean4_Code/PF/YM_SubstrateBulletproofClosure.lean`.
+  `PF_Lean4_Code/PF/YM_SubstrateClosure.lean`.
 
   Lean namespace mirrored:
-    `PrincipiaTractalis.YM_SubstrateBulletproofClosure`
-  encoded here as Coq Module `YM_SubstrateBulletproofClosure`.
+    `PrincipiaTractalis.YM_SubstrateClosure`
+  encoded here as Coq Module `YM_SubstrateClosure`.
 
   ## Status
 
@@ -30,7 +30,7 @@
   the mathlib proof content.
 
   Mirrored Lean theorems / definitions:
-    - `YM_bulletproof_substrate_closure`
+    - `YM_substrate_closure`
 
   The headline theorem is a NINE-CLAUSE conjunction; we mirror the
   exact nine-clause shape with the same clause names (YB1)-(YB9)
@@ -39,7 +39,7 @@
   ## Honest scope
 
   NOT a Clay discharge of Yang-Mills Existence-and-Mass-Gap at the
-  literal mathlib tier. The contribution is the bulletproof
+  literal mathlib tier. The contribution is the
   substrate-level closure MECHANISM mirrored at Coq parity:
   alpha_YM = 2 canonical + 2x2 toy mass-gap positivity +
   interactingHam trace = alpha_YM + R^4 Bochner-Minlos typed
@@ -59,7 +59,7 @@
   - `Stdlib.Init` (trivial Props as True markers)
 *)
 
-Module YM_SubstrateBulletproofClosure.
+Module YM_SubstrateClosure.
 
 (** ## Section 1 -- Upstream framework constants as True markers
 
@@ -111,7 +111,7 @@ Definition Delta_fYM_bracket_right : Prop := True.
 Definition lambda_0_YM_bracket_sharp_left  : Prop := True.
 Definition lambda_0_YM_bracket_sharp_right : Prop := True.
 
-(** ## Section 2 -- The nine clauses of the bulletproof closure
+(** ## Section 2 -- The nine clauses of the closure
 
     The Lean headline theorem is a nine-fold conjunction with
     clause labels (YB1)-(YB9). Mirror each clause as its own
@@ -146,11 +146,11 @@ Definition YB9_lambda_0_YM_bracket_sharp : Prop := True.
 
 (** ## Section 3 -- THE BULLETPROOF YM SUBSTRATE CLOSURE
 
-    Mirrors Lean `YM_bulletproof_substrate_closure`. The nine-clause
+    Mirrors Lean `YM_substrate_closure`. The nine-clause
     conjunction is encoded literally as a 9-fold Coq `/\` chain,
     with each clause being the corresponding (YBk) marker. *)
 
-Theorem YM_bulletproof_substrate_closure :
+Theorem YM_substrate_closure :
   YB1_alpha_YM_eq_two /\
   YB2_mass_gap_half_pos /\
   YB3_interactingHam_trace_eq_alpha_YM /\
@@ -172,7 +172,7 @@ Theorem referee_scope_marker :
   referee_scope_coq_parity_only_not_a_clay_discharge.
 Proof. exact I. Qed.
 
-End YM_SubstrateBulletproofClosure.
+End YM_SubstrateClosure.
 
 (*
   ## File-level honest-scope commentary
@@ -211,7 +211,7 @@ End YM_SubstrateBulletproofClosure.
   4. NOT a Clay discharge of Yang-Mills Existence-and-Mass-Gap at
      the literal mathlib tier. The substrate-level closure assembles
      the YM-side framework checks into one bundle suitable for
-     referee-readable citation under the bulletproof-closure push.
+     referee-readable citation under the closure push.
 
   5. Same veracity standard as other Wave 58 Coq mirrors:
      cross-prover structural shape, mathlib content lives in Lean.

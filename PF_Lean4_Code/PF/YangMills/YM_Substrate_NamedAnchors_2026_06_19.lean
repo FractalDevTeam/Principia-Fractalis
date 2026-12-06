@@ -35,7 +35,7 @@ RH / NS NamedAnchors cleanups.
 
 ## Where the real YM content is
 
-  - `PF.YangMills.YM_SubstrateBulletproofClosure` — substrate-level
+  - `PF.YangMills.YM_SubstrateClosure` — substrate-level
     closure.
   - `PF.YangMills.YM_FrameworkMillenniumAnswer` — framework's answer
     to Clay YM.

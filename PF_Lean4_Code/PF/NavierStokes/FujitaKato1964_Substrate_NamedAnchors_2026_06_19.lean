@@ -37,7 +37,7 @@ theorems; the real NS content lives elsewhere.
 
 ## Where the real NS content is
 
-  - `PF.NavierStokes.NS_SubstrateBulletproofClosure` — substrate-level
+  - `PF.NavierStokes.NS_SubstrateClosure` — substrate-level
     closure.
   - `PF.NavierStokes.NS3D_FullSubstrateNSCapstone` — the full substrate
     NS capstone.

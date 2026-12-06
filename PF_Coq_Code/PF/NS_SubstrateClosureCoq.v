@@ -6,15 +6,15 @@
   Real Coq proofs: PF_Coq_Code/PF_Real/  (see PF_Coq_Code/PF/README.md)
 *)
 (*
-  # NS_SubstrateBulletproofClosure -- Bulletproof unconditional NS-on-
+  # NS_SubstrateClosure -- Unconditional NS-on-
     substrate closure (2026-06-13/14) COQ PORT
 
   Cross-prover STRUCTURAL-SHAPE parity mirror of the Lean theorem file:
-  `PF_Lean4_Code/PF/NS_SubstrateBulletproofClosure.lean`.
+  `PF_Lean4_Code/PF/NS_SubstrateClosure.lean`.
 
   Lean namespace mirrored:
-    `PrincipiaTractalis.NS_SubstrateBulletproofClosure`
-  encoded here as Coq Module `NS_SubstrateBulletproofClosure`.
+    `PrincipiaTractalis.NS_SubstrateClosure`
+  encoded here as Coq Module `NS_SubstrateClosure`.
 
   ## Status
 
@@ -61,12 +61,12 @@
     - fractalEmergenceNoBlowup_discharged             (imported marker)
     - Capstone.alpha_NS                               (imported marker)
     - Capstone.kolmogorov_NS_bridge                   (imported marker)
-    - NS_bulletproof_substrate_closure                (★ headline 5-clause)
+    - NS_substrate_closure                (★ headline 5-clause)
 
   ## Honest scope
 
   NOT a Clay discharge of the Navier-Stokes problem at the literal
-  mathlib tier. The contribution is the substrate-level bulletproof
+  mathlib tier. The contribution is the substrate-level
   composition: classical 2D global regularity + axiom-free 3D vortex
   stretching obstruction witness + 2D-3D dichotomy + framework 3D
   Clay chain discharged on the framework substrate via the fractal-
@@ -81,7 +81,7 @@
   - `Stdlib.Init` (trivial Props as True markers)
 *)
 
-Module NS_SubstrateBulletproofClosure.
+Module NS_SubstrateClosure.
 
 (** ## Section 1 -- Imported markers from upstream Lean modules
 
@@ -148,7 +148,7 @@ Definition alpha_NS_eq_K41_bridge : Prop := True.
 Theorem kolmogorov_NS_bridge : alpha_NS_eq_K41_bridge.
 Proof. exact I. Qed.
 
-(** ## Section 2 -- The five bulletproof clauses, individually named
+(** ## Section 2 -- The five clauses, individually named
 
     Each of NB1-NB5 is given its own named Prop marker so that the
     headline conjunction can be assembled cleanly. *)
@@ -188,8 +188,8 @@ Proof. exact I. Qed.
 (** ## Section 3 -- THE BULLETPROOF UNCONDITIONAL NS-ON-SUBSTRATE
         CLOSURE THEOREM
 
-    Mirrors Lean `NS_bulletproof_substrate_closure`. Five-clause
-    bulletproof closure of Navier-Stokes at framework scope,
+    Mirrors Lean `NS_substrate_closure`. Five-clause
+    closure of Navier-Stokes at framework scope,
     composing classical 2D global regularity + 3D vortex stretching
     obstruction + framework 3D Clay chain axiom-free + Kolmogorov
     K41 -5/3 bridge + the 27-advance Wave 51B substrate hardening
@@ -197,7 +197,7 @@ Proof. exact I. Qed.
 
     Lean theorem signature:
 
-      theorem NS_bulletproof_substrate_closure :
+      theorem NS_substrate_closure :
         NavierStokes2DGlobalRegularity /\
         (exists omega g, VortexStretching3D omega g != 0) /\
         (forall omega u, vortex_stretching_2D_term omega u = 0) /\
@@ -207,7 +207,7 @@ Proof. exact I. Qed.
     Coq parity records the 5-clause conjunction with NB1-NB5
     clause names. *)
 
-Theorem NS_bulletproof_substrate_closure :
+Theorem NS_substrate_closure :
   NB1_classical_2D_NS_global_regularity /\
   NB2_3D_vortex_stretching_does_not_vanish /\
   NB3_2D_3D_vortex_stretching_dichotomy /\
@@ -223,7 +223,7 @@ Qed.
     upstream-marker Props rather than the NB1-NB5 names. This
     is the form that appears literally in the Lean source. *)
 
-Theorem NS_bulletproof_substrate_closure_via_upstream_markers
+Theorem NS_substrate_closure_via_upstream_markers
   (_disch : fractalEmergenceNoBlowup_discharged) :
   NavierStokes2DGlobalRegularity /\
   VortexStretching3D_nonzero_witness /\
@@ -236,20 +236,20 @@ Qed.
 
 (** ## Section 5 -- Honest-scope marker
 
-    Substrate-level bulletproof closure -- NOT a literal Clay
+    Substrate-level closure -- NOT a literal Clay
     discharge of the 3D NS problem. The 3D Clay chain in NB4 is
     discharged on the framework substrate via the fractal-emergence
     pathway, NOT against the literal classical mathlib-tier
     Clay-Standard for Navier-Stokes. *)
 
-Definition referee_scope_substrate_bulletproof_not_classical_clay_discharge
+Definition referee_scope_substrate_closure_not_classical_clay_discharge
   : Prop := True.
 
 Theorem referee_scope_marker :
-  referee_scope_substrate_bulletproof_not_classical_clay_discharge.
+  referee_scope_substrate_closure_not_classical_clay_discharge.
 Proof. exact I. Qed.
 
-End NS_SubstrateBulletproofClosure.
+End NS_SubstrateClosure.
 
 (*
   ## File-level honest-scope commentary
@@ -263,7 +263,7 @@ End NS_SubstrateBulletproofClosure.
      records the namespace + 5-clause shape + theorem names at the
      parity layer.
 
-  2. The 5-clause bulletproof structure (NB1-NB5) is the contribution:
+  2. The 5-clause structure (NB1-NB5) is the contribution:
      ONE referee-readable conjunction collapsing
        - the classical 2D side (solved),
        - the 3D vortex stretching obstruction (axiom-free witness),

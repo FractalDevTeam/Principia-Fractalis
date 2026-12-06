@@ -74,7 +74,7 @@ four anchors NAME but do not REPLACE.
 
 ## Dependencies
 
-  * `PF.Analytic.HilbertPolyaIdentificationBulletproof` — provides
+  * `PF.Analytic.HilbertPolyaIdentificationPositive` — provides
     `HilbertPolyaProgramConjecture_Positive`,
     `PF_T3SymIsHilbertPolyaOperator_Positive`,
     `BerryKeatingHamiltonianHypothesis_Positive`,
@@ -90,14 +90,14 @@ ZERO project axioms. ZERO sorries. Additive only.
 -/
 
 import PF.Analytic.Mayer1991TransferOperatorFormalization
-import PF.Analytic.HilbertPolyaIdentificationBulletproof
+import PF.Analytic.HilbertPolyaIdentificationPositive
 import PF.Analytic.HilbertPolyaIdentificationPrecise
 import PF.Referee.StandardClayStatements
 
 namespace PrincipiaTractalis
 namespace HilbertPolyaProgram_Substrate_Anchors
 
-open PrincipiaTractalis.HilbertPolyaIdentificationBulletproof
+open PrincipiaTractalis.HilbertPolyaIdentificationPositive
 open PrincipiaTractalis.HilbertPolyaIdentificationPrecise
 
 /-! ## §1 — Four named-published-mathematics typed substrate anchors
@@ -166,7 +166,7 @@ def BerryKeating1999_HilbertPolyaProgram_Anchor : Prop :=
 
 /-! **2026-11-04 — no longer `True`;** now
     `BerryKeatingHamiltonianHypothesis_Positive`, already defined in
-    `HilbertPolyaIdentificationBulletproof.lean`. No `..._holds` theorem:
+    `HilbertPolyaIdentificationPositive.lean`. No `..._holds` theorem:
     the statement is an open conjecture. -/
 
 /-! **Connes 1999 Hilbert-Pólya program substrate anchor** — typed
@@ -232,7 +232,7 @@ def BostConnes1995_HilbertPolyaProgram_Anchor : Prop :=
 
 /-! **2026-11-04 — no longer `True`;** now
     `BostConnesKMSPhaseTransition_Positive`, already defined in
-    `HilbertPolyaIdentificationBulletproof.lean`. No `..._holds` theorem:
+    `HilbertPolyaIdentificationPositive.lean`. No `..._holds` theorem:
     the statement is an open conjecture. -/
 
 /-! ## §1a — 2026-11-04: what each anchor IS, restored
@@ -299,7 +299,7 @@ def FourPublishedHPProgramAnchors_Disjunction : Prop :=
 
     **Read this before treating the disjunction as corroboration.** The
     Berry-Keating and Bost-Connes anchors are, by their definitions in
-    `HilbertPolyaIdentificationBulletproof.lean`, the SAME `Prop` --
+    `HilbertPolyaIdentificationPositive.lean`, the SAME `Prop` --
     `∃ s, ZetaZeroOrdinateValid s ∧ ZetaZeroOrdinateCompletePositive s ∧
     ∀ k, 0 < s k` -- and that Prop is also `PF_T3SymIsHilbertPolyaOperator_
     Positive`. §6's "four-way structural equivalence" is therefore `Iff.rfl`
@@ -365,7 +365,7 @@ not REPLACE the published implication content. The published content
 capsule Prop, mirroring `HilbertPolyaProgramConjecture` from
 `HilbertPolyaIdentificationPrecise.lean` and
 `HilbertPolyaProgramConjecture_Positive` from
-`HilbertPolyaIdentificationBulletproof.lean`. -/
+`HilbertPolyaIdentificationPositive.lean`. -/
 
 /-- **`PublishedHPProgramImplicationContent`** — the typed capsule
     encoding the published implication content of the four HP-program
@@ -381,7 +381,7 @@ def PublishedHPProgramImplicationContent : Prop :=
   PF_T3SymIsHilbertPolyaOperator_Positive → RiemannHypothesis
 
 /-- The published HP-program implication content capsule is LITERALLY
-    equal to the bulletproof HP-program-positive conjecture (Iff.rfl). -/
+    equal to the HP-program-positive conjecture (Iff.rfl). -/
 theorem published_hp_program_implication_iff_conjecture_positive :
     PublishedHPProgramImplicationContent ↔
       HilbertPolyaProgramConjecture_Positive :=
@@ -514,7 +514,7 @@ theorem hp_program_positive_via_Connes1999
     (Iff.rfl x 4) at the mathlib-API granularity — re-exposed here for
     referee-readability of the substrate-anchor file. This composes the
     existing `hilbert_polya_formulations_equivalent_positive` from
-    `HilbertPolyaIdentificationBulletproof.lean`. -/
+    `HilbertPolyaIdentificationPositive.lean`. -/
 theorem four_hp_formulations_positive_equivalent_xref :
     (BerryKeatingHamiltonianHypothesis_Positive ↔
        ConnesTraceFormulaHypothesis_Positive) ∧

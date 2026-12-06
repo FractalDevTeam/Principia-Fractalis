@@ -93,7 +93,7 @@ strip zero `s`, `0 < s.re` rules out `s = -2 * (n + 1)` (whose real part is
     — `Riemann1859_CriticalLineHypothesis`, definitionally the PF predicate.
   * `PF/Analytic/RH_ClayLiteralClosureAttempt.lean` —
     `LiteralClayRiemannHypothesis`, the unfolded critical-strip form.
-  * `PF/Analytic/HilbertPolyaIdentificationBulletproof.lean` —
+  * `PF/Analytic/HilbertPolyaIdentificationPositive.lean` —
     `HilbertPolyaProgramConjecture_Positive`, an implication *into* RH.
   * `PF/Analytic/HilbertPolyaIdentificationPrecise.lean` —
     `HilbertPolyaProgramConjecture`, an implication *into* RH.
@@ -218,7 +218,7 @@ instead.
 
 /-- **`mathlib_RH_implies_hilbert_polya_program_positive`** — the published
 Hilbert-Polya program conjecture, upper-half-plane convention
-(`PF/Analytic/HilbertPolyaIdentificationBulletproof.lean`), from mathlib's RH.
+(`PF/Analytic/HilbertPolyaIdentificationPositive.lean`), from mathlib's RH.
 
 `HilbertPolyaProgramConjecture_Positive` is
 `PF_T3SymIsHilbertPolyaOperator_Positive -> RiemannHypothesis`, an
@@ -226,7 +226,7 @@ implication and **not** definitionally RH. RH discharges it by ignoring the
 operator-identification antecedent. -/
 theorem mathlib_RH_implies_hilbert_polya_program_positive
     (h : _root_.RiemannHypothesis) :
-    PrincipiaTractalis.HilbertPolyaIdentificationBulletproof.HilbertPolyaProgramConjecture_Positive :=
+    PrincipiaTractalis.HilbertPolyaIdentificationPositive.HilbertPolyaProgramConjecture_Positive :=
   fun _ => mathlib_RH_implies_PF_RH h
 
 /-- **`mathlib_RH_implies_hilbert_polya_program`** — the published
@@ -315,7 +315,7 @@ theorem mathlib_RH_discharges_corpus_RH_family
     PrincipiaTractalis.UnifiedClayClosureViaBombieri2000ClayOfficialRH.Bombieri2000_ClayOfficialRH_Hypothesis ∧
     PrincipiaTractalis.UnifiedClayClosureViaRouteBSpecificXiAndRiemann1859AndFullPinning.Riemann1859_CriticalLineHypothesis ∧
     PrincipiaTractalis.RH_ClayLiteralClosureAttempt.LiteralClayRiemannHypothesis ∧
-    PrincipiaTractalis.HilbertPolyaIdentificationBulletproof.HilbertPolyaProgramConjecture_Positive ∧
+    PrincipiaTractalis.HilbertPolyaIdentificationPositive.HilbertPolyaProgramConjecture_Positive ∧
     PrincipiaTractalis.HilbertPolyaIdentificationPrecise.HilbertPolyaProgramConjecture ∧
     PrincipiaTractalis.HilbertPolyaProgram_Substrate_Anchors.PublishedHPProgramImplicationContent :=
   ⟨mathlib_RH_implies_PF_RH h,

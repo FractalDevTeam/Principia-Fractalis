@@ -1,7 +1,7 @@
 /-
-# BSD_SubstrateBulletproofClosure — bulletproof BSD substrate closure
+# BSD_SubstrateClosure — BSD substrate closure
 
-★ 2026-06-13 — bulletproof BSD closure at framework scope.
+★ 2026-06-13 — BSD closure at framework scope.
 ZERO project axioms; kernel-only `[propext, Classical.choice, Quot.sound]`.
 -/
 
@@ -10,7 +10,7 @@ import PF.BSD_E32a3_RankZero_Discharge
 import PF.BSDLPartialEvaluationAttempt
 import PF.BSDLPartialEvaluationExtendedAttempt
 
-namespace PrincipiaTractalis.BSD_SubstrateBulletproofClosure
+namespace PrincipiaTractalis.BSD_SubstrateClosure
 
 open PrincipiaTractalis
 open PrincipiaTractalis.CrossMillenniumSharedInvariants
@@ -18,8 +18,8 @@ open PrincipiaTractalis.BSD_E32a3_RankZero_Discharge
 open PrincipiaTractalis.BSDLPartialEvaluationAttempt
 open PrincipiaTractalis.BSDLPartialEvaluationExtendedAttempt
 
-/-- **★ BULLETPROOF BSD SUBSTRATE CLOSURE ★** -/
-theorem BSD_bulletproof_substrate_closure :
+/-- **★ BSD SUBSTRATE CLOSURE ★** -/
+theorem BSD_substrate_closure :
     -- (BB1) alpha_BSD = 3 pi / 4 canonical
     (α_BSD = 3 * Real.pi / 4) ∧
     (0 < α_BSD) ∧
@@ -41,7 +41,7 @@ theorem BSD_bulletproof_substrate_closure :
    L_partial_E32a3_at_1_extended_pos,
    L_partial_E32a3_at_1_extended_ne_zero⟩
 
-end PrincipiaTractalis.BSD_SubstrateBulletproofClosure
+end PrincipiaTractalis.BSD_SubstrateClosure
 
 #print axioms
-  PrincipiaTractalis.BSD_SubstrateBulletproofClosure.BSD_bulletproof_substrate_closure
+  PrincipiaTractalis.BSD_SubstrateClosure.BSD_substrate_closure

@@ -245,7 +245,7 @@ Composes `bundleViaIBMQuantum2025_to_titchmarsh1951` with r295's
 which composes downstream through r294 → r293 → r292 → r291 → r290
 → r289 → r288 → r287 → r286 → r285 → r284 → r283 → r282 → the
 framework's substrate-closure theorem
-`unified_clay_closure_via_substrate_linkage_bulletproof`.
+`unified_clay_closure_via_substrate_linkage_v3positive`.
 
 Framework's total Millennium position at HEAD presented as a direct
 implication from FOUR named residuals with the canonical α-pair leg

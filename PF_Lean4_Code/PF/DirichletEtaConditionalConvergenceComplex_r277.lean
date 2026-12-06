@@ -83,7 +83,7 @@ r262 numerical positive Xi witness. r277 removes ONE named residual
 tightens the classical-ingredient layer of Dirichlet 1858 without
 changing Route B's residual list.
 
-Substrate closure via `unified_clay_closure_via_substrate_linkage_bulletproof`
+Substrate closure via `unified_clay_closure_via_substrate_linkage_v3positive`
 unchanged; all six Clay axes still ONE bundle.
 
 ## Scope

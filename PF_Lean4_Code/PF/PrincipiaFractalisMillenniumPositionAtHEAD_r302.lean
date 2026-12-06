@@ -27,9 +27,9 @@ mathlib-native second front sits alongside as `route_b_*` fields on
 the same output structure — the framework's total position at HEAD is
 ONE named object, not fragmented per-axis records.
 
-The bulletproof and dual-citation-aggregate routes converge on the
+The V3-positive and dual-citation-aggregate routes converge on the
 SAME output structure. r302 provides the aggregate-route primary
-inhabitant + a bulletproof-route alternative inhabitant, both from a
+inhabitant + a V3-positive-route alternative inhabitant, both from a
 single `ClayClosureBundleUniversal` consumer.
 
 ## What r302 delivers
@@ -49,9 +49,9 @@ single `ClayClosureBundleUniversal` consumer.
   inhabitant. Builds the position from a universal input using the
   aggregate C'-route for the six-axis Clay bundle.
 
-- `pf_millennium_position_at_HEAD_via_bulletproof_from_universal` —
+- `pf_millennium_position_at_HEAD_via_v3positive_from_universal` —
   alternative inhabitant. Builds the position from a universal input
-  using the bulletproof C-route for the six-axis Clay bundle.
+  using the V3-positive C-route for the six-axis Clay bundle.
 
 Both routes converge on the same named position structure — the
 framework's referee-facing surface at HEAD as ONE named input → ONE
@@ -88,7 +88,7 @@ open PrincipiaTractalis
 open PrincipiaTractalis.PrincipiaFractalisMillenniumCapstoneUniversal
 open PrincipiaTractalis.UnifiedClayClosureDualCitationAggregate
 open PrincipiaTractalis.DualCitationAggregateRouteBFullService
-open PF.Referee.UnifiedClayClosureLinkageBulletproof
+open PF.Referee.UnifiedClayClosureLinkageV3Positive
 
 /-! ## §1 The framework's TOTAL Millennium position at HEAD as a named output structure. -/
 
@@ -134,9 +134,9 @@ that inhabits this structure carries RH as a hypothesis field of
 `ClayClosureBundleDualCitationAggregate` — so delivering RH there was
 information-free.
 
-NOTHING IS LOST. The (C) bulletproof route genuinely derives RH from
+NOTHING IS LOST. The (C) V3-positive route genuinely derives RH from
 `HilbertPolyaProgramConjecture_Positive`, an implication; r301's (C) conjunct
-was deliberately left intact and still carries it, and the bulletproof
+was deliberately left intact and still carries it, and the V3-positive
 inhabitant here supplies `hC_bp.2`.
 
 The field name is unchanged on purpose — see `feedback_no_downgrades`. RH is
@@ -213,13 +213,13 @@ theorem pf_millennium_position_at_HEAD_via_aggregate_from_universal
     route_b_hardy_nonempty := hE2
   }
 
-/-! ## §3 Alternative inhabitant — via bulletproof C-route. -/
+/-! ## §3 Alternative inhabitant — via V3-positive C-route. -/
 
-/-- **`pf_millennium_position_at_HEAD_via_bulletproof_from_universal`** —
+/-- **`pf_millennium_position_at_HEAD_via_v3positive_from_universal`** —
 alternative inhabitant. Builds the position from a universal input using
-the bulletproof C-route for the six-axis Clay bundle. Both routes
+the V3-positive C-route for the six-axis Clay bundle. Both routes
 converge on the same named position structure. -/
-theorem pf_millennium_position_at_HEAD_via_bulletproof_from_universal
+theorem pf_millennium_position_at_HEAD_via_v3positive_from_universal
     (h : ClayClosureBundleUniversal) :
     PrincipiaFractalisMillenniumPositionAtHEAD := by
   have hU := principia_fractalis_millennium_capstone_universal_at_HEAD h
@@ -243,6 +243,6 @@ theorem pf_millennium_position_at_HEAD_via_bulletproof_from_universal
 #print axioms
   PrincipiaTractalis.PrincipiaFractalisMillenniumPositionAtHEAD.pf_millennium_position_at_HEAD_via_aggregate_from_universal
 #print axioms
-  PrincipiaTractalis.PrincipiaFractalisMillenniumPositionAtHEAD.pf_millennium_position_at_HEAD_via_bulletproof_from_universal
+  PrincipiaTractalis.PrincipiaFractalisMillenniumPositionAtHEAD.pf_millennium_position_at_HEAD_via_v3positive_from_universal
 
 end PrincipiaTractalis.PrincipiaFractalisMillenniumPositionAtHEAD

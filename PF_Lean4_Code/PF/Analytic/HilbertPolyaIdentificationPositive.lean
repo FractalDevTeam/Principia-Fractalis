@@ -1,7 +1,7 @@
 /-
-# PF.Analytic.HilbertPolyaIdentificationBulletproof
+# PF.Analytic.HilbertPolyaIdentificationPositive
 
-★★★★★ 2026-06-17/18 — bulletproof (conjugate-symmetry-compatible)
+★★★★★ 2026-06-17/18 — inhabitable (conjugate-symmetry-compatible)
 positive-variant Hilbert-Pólya formulations.
 
 ## Why this file exists
@@ -14,7 +14,7 @@ clause `∀ k, 0 < ev k`, those Props are structurally UNINHABITABLE:
 zeros come in `±t` pairs, and a positive oracle cannot hit the
 negative-`t` member of each pair.
 
-This file provides BULLETPROOF (inhabitable) positive variants of the
+This file provides inhabitable positive variants of the
 four formulations, each using `ZetaZeroOrdinateCompletePositive` —
 the upper-half-plane-restricted variant that matches the conventional
 ζ-zero indexing (LMFDB et al., `t_1 < t_2 < …`).
@@ -33,14 +33,14 @@ upper-half-plane convention.
 import PF.Analytic.HilbertPolyaIdentificationPrecise
 
 namespace PrincipiaTractalis
-namespace HilbertPolyaIdentificationBulletproof
+namespace HilbertPolyaIdentificationPositive
 
 open OnLineSurjectivitySubDecomposition
 
 /-! ## §1 — Berry-Keating (positive variant) -/
 
 /-- **`BerryKeatingHamiltonianHypothesis_Positive`** — Berry-Keating
-    1999 in the upper-half-plane convention. Bulletproof variant. -/
+    1999 in the upper-half-plane convention. Positive variant. -/
 def BerryKeatingHamiltonianHypothesis_Positive : Prop :=
   ∃ spectrum : ℕ → ℝ,
     ZetaZeroOrdinateValid spectrum ∧
@@ -50,7 +50,7 @@ def BerryKeatingHamiltonianHypothesis_Positive : Prop :=
 /-! ## §2 — Connes (positive variant) -/
 
 /-- **`ConnesTraceFormulaHypothesis_Positive`** — Connes 1999 in the
-    upper-half-plane convention. Bulletproof variant. -/
+    upper-half-plane convention. Positive variant. -/
 def ConnesTraceFormulaHypothesis_Positive : Prop :=
   ∃ spectrum : ℕ → ℝ,
     ZetaZeroOrdinateValid spectrum ∧
@@ -60,7 +60,7 @@ def ConnesTraceFormulaHypothesis_Positive : Prop :=
 /-! ## §3 — Bost-Connes (positive variant) -/
 
 /-- **`BostConnesKMSPhaseTransition_Positive`** — Bost-Connes 1995 in
-    the upper-half-plane convention. Bulletproof variant. -/
+    the upper-half-plane convention. Positive variant. -/
 def BostConnesKMSPhaseTransition_Positive : Prop :=
   ∃ spectrum : ℕ → ℝ,
     ZetaZeroOrdinateValid spectrum ∧
@@ -70,7 +70,7 @@ def BostConnesKMSPhaseTransition_Positive : Prop :=
 /-! ## §4 — PF canonical (positive variant) -/
 
 /-- **`PF_T3SymIsHilbertPolyaOperator_Positive`** — PF Mayer 1991 in
-    the upper-half-plane convention. Bulletproof variant. -/
+    the upper-half-plane convention. Positive variant. -/
 def PF_T3SymIsHilbertPolyaOperator_Positive : Prop :=
   ∃ ev : ℕ → ℝ,
     ZetaZeroOrdinateValid ev ∧
@@ -130,10 +130,10 @@ theorem hilbert_polya_implies_Clay_RiemannHypothesis_Standard_positive
   unfold PF.Referee.StandardClayStatements.Clay_RiemannHypothesis_Standard
   exact hilbert_polya_implies_RH_positive h_HP h_program
 
-end HilbertPolyaIdentificationBulletproof
+end HilbertPolyaIdentificationPositive
 end PrincipiaTractalis
 
 -- Axiom checks. Expected: `[propext, Classical.choice, Quot.sound]`.
-#print axioms PrincipiaTractalis.HilbertPolyaIdentificationBulletproof.hilbert_polya_formulations_equivalent_positive
-#print axioms PrincipiaTractalis.HilbertPolyaIdentificationBulletproof.hilbert_polya_implies_RH_positive
-#print axioms PrincipiaTractalis.HilbertPolyaIdentificationBulletproof.hilbert_polya_implies_Clay_RiemannHypothesis_Standard_positive
+#print axioms PrincipiaTractalis.HilbertPolyaIdentificationPositive.hilbert_polya_formulations_equivalent_positive
+#print axioms PrincipiaTractalis.HilbertPolyaIdentificationPositive.hilbert_polya_implies_RH_positive
+#print axioms PrincipiaTractalis.HilbertPolyaIdentificationPositive.hilbert_polya_implies_Clay_RiemannHypothesis_Standard_positive

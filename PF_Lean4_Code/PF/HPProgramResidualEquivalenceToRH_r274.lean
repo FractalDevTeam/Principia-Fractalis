@@ -61,8 +61,8 @@ discharged conditionally at r272), NOT via direct attempts on
 ## Framework-first position
 
 The 6 Clay axes remain ONE bundle via
-`unified_clay_closure_via_substrate_linkage_bulletproof`. The two
-RH named residuals in `ClayClosureBundleBulletproof` are:
+`unified_clay_closure_via_substrate_linkage_v3positive`. The two
+RH named residuals in `ClayClosureBundleV3Positive` are:
 
 - `rh_hp_T3sym_positive` = `PF_T3SymIsHilbertPolyaOperator_Positive`
    (reducible to Countable ∧ Nonempty; Countable unconditional,
@@ -88,7 +88,7 @@ where future substrate attacks belong.
 No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
-import PF.Analytic.HilbertPolyaIdentificationBulletproof
+import PF.Analytic.HilbertPolyaIdentificationPositive
 import PF.Analytic.HilbertPolyaPositiveReductionToCountability
 import PF.Analytic.PositiveOnLineZetaOrdinatesCountableDischarge
 import PF.Analytic.RH_FrameworkStandardDischarge_NamedAnchors_2026_06_19
@@ -97,7 +97,7 @@ open scoped Real
 
 namespace PrincipiaTractalis.HPProgramResidualEquivalenceToRH
 
-open PrincipiaTractalis.HilbertPolyaIdentificationBulletproof
+open PrincipiaTractalis.HilbertPolyaIdentificationPositive
 open PrincipiaTractalis.HilbertPolyaPositiveReductionToCountability
 open PrincipiaTractalis.PositiveOnLineZetaOrdinatesCountableDischarge
 

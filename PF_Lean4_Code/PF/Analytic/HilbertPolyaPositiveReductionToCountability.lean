@@ -45,7 +45,7 @@ import PF.Analytic.HilbertPolyaPositiveImageRigidity
 
 namespace PrincipiaTractalis.HilbertPolyaPositiveReductionToCountability
 
-open PrincipiaTractalis.HilbertPolyaIdentificationBulletproof
+open PrincipiaTractalis.HilbertPolyaIdentificationPositive
 open PrincipiaTractalis.HilbertPolyaPositiveImageRigidity
 
 /-! ## §1 — The two atomic factual Props -/

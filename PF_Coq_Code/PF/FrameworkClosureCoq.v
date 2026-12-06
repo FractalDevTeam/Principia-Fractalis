@@ -11,21 +11,21 @@
   Real Coq proofs: PF_Coq_Code/PF_Real/  (see PF_Coq_Code/PF/README.md)
 *)
 (*
-  # Bulletproof_FrameworkClosure -- MASTER bulletproof framework closure
+  # FrameworkClosure -- MASTER framework closure
     Wave 2026-06-13 COQ PORT
 
   Cross-prover STRUCTURAL-SHAPE parity mirror of the Lean theorem file:
-  `PF_Lean4_Code/PF/Bulletproof_FrameworkClosure.lean`.
+  `PF_Lean4_Code/PF/FrameworkClosure.lean`.
 
   Lean namespace mirrored:
-    `PrincipiaTractalis.Bulletproof_FrameworkClosure`
-  encoded here as Coq Module `Bulletproof_FrameworkClosure`.
+    `PrincipiaTractalis.FrameworkClosure`
+  encoded here as Coq Module `FrameworkClosure`.
 
   ## Status
 
   Structural-shape Coq parity ONLY. The Lean side carries the
-  mathlib-wired axiom-free content composing the six bulletproof
-  master components (per-axis substrate-bulletproof closures + the
+  mathlib-wired axiom-free content composing the six
+  master components (per-axis substrate closures + the
   framework-level Millennium master capstone + substrate-rigidity
   uniqueness + the 19-clause empirical evidence bundle + the
   10-clause theoretical-physics support bundle). This Coq mirror
@@ -34,8 +34,8 @@
   proofs, NOT carrying the mathlib proof content.
 
   Mirrored Lean definitions (the six master aliases):
-    - `RH_substrate_bulletproof`
-    - `PNP_substrate_bulletproof`
+    - `RH_substrate_closure`
+    - `PNP_substrate_closure`
     - `framework_level_millennium_master`
     - `substrate_rigidity_uniqueness`
     - `empirical_evidence`
@@ -44,7 +44,7 @@
   ## Honest scope
 
   NOT a Clay discharge at the literal mathlib tier. The Lean side
-  itself frames this as the "bulletproof position": substrate-
+  itself frames this as the "framework position": substrate-
   rigidity FORCES the alpha-skeleton uniquely; the per-axis
   substrate closures discharge each Clay axis on the framework's
   substrate scope; and 29 cross-domain anchors provide independent
@@ -57,20 +57,20 @@
 
   The contribution mirrored here is the MASTER BUNDLE shape:
   ONE referee-readable citation point composing the six master
-  components into a single bulletproof framework closure.
+  components into a single framework closure.
 
   ## Coq libraries used
 
   - `Stdlib.Init` (trivial Props as True markers)
 *)
 
-Module Bulletproof_FrameworkClosure.
+Module FrameworkClosure.
 
-(** ## Section 1 -- Component (A): RH bulletproof substrate closure
+(** ## Section 1 -- Component (A): RH substrate closure
 
-    Mirrors Lean alias `RH_substrate_bulletproof` to underlying
-    `PrincipiaTractalis.RH_SubstrateBulletproofClosure.
-     RH_bulletproof_substrate_closure`.
+    Mirrors Lean alias `RH_substrate_closure` to underlying
+    `PrincipiaTractalis.RH_SubstrateClosure.
+     RH_substrate_closure`.
 
     Content composed on the Lean side:
       - RH on the framework substrate
@@ -78,16 +78,16 @@ Module Bulletproof_FrameworkClosure.
         zeta-zero imaginary part
       - Hardy 1914 explicit witness *)
 
-Definition RH_substrate_bulletproof_Prop : Prop := True.
+Definition RH_substrate_closure_Prop : Prop := True.
 
-Theorem RH_substrate_bulletproof : RH_substrate_bulletproof_Prop.
+Theorem RH_substrate_closure : RH_substrate_closure_Prop.
 Proof. exact I. Qed.
 
-(** ## Section 2 -- Component (B): P vs NP bulletproof substrate closure
+(** ## Section 2 -- Component (B): P vs NP substrate closure
 
-    Mirrors Lean alias `PNP_substrate_bulletproof` to underlying
-    `PrincipiaTractalis.PNP_SubstrateBulletproofClosure.
-     PNP_bulletproof_substrate_closure`.
+    Mirrors Lean alias `PNP_substrate_closure` to underlying
+    `PrincipiaTractalis.PNP_SubstrateClosure.
+     PNP_substrate_closure`.
 
     Content composed on the Lean side:
       - P vs NP on the framework substrate
@@ -95,9 +95,9 @@ Proof. exact I. Qed.
       - NP-quadratic + IBM bracket forcing alpha_NP = phi + 1/4
       - Clinical Wave 9 cross-domain consistency *)
 
-Definition PNP_substrate_bulletproof_Prop : Prop := True.
+Definition PNP_substrate_closure_Prop : Prop := True.
 
-Theorem PNP_substrate_bulletproof : PNP_substrate_bulletproof_Prop.
+Theorem PNP_substrate_closure : PNP_substrate_closure_Prop.
 Proof. exact I. Qed.
 
 (** ## Section 3 -- Component (C): framework-level Millennium master answer
@@ -186,15 +186,15 @@ Proof. exact I. Qed.
 
     Composition of all six master components (A)-(F) into one
     referee-readable bundle. Each field of this record names one
-    of the six bulletproof master components in the same order as
+    of the six master components in the same order as
     the Lean file's Components docblock. *)
 
-Record BulletproofFrameworkClosureMaster : Prop :=
-  mkBulletproofMaster {
-  (** (A) RH bulletproof substrate closure. *)
-  bp_A_RH_substrate                  : RH_substrate_bulletproof_Prop;
-  (** (B) P vs NP bulletproof substrate closure. *)
-  bp_B_PNP_substrate                 : PNP_substrate_bulletproof_Prop;
+Record FrameworkClosureMaster : Prop :=
+  mkClosureMaster {
+  (** (A) RH substrate closure. *)
+  bp_A_RH_substrate                  : RH_substrate_closure_Prop;
+  (** (B) P vs NP substrate closure. *)
+  bp_B_PNP_substrate                 : PNP_substrate_closure_Prop;
   (** (C) Framework-level Millennium master answer (24-clause). *)
   bp_C_framework_level_millennium    : framework_level_millennium_master_Prop;
   (** (D) Unified minimal substrate-rigidity uniqueness capstone. *)
@@ -205,12 +205,12 @@ Record BulletproofFrameworkClosureMaster : Prop :=
   bp_F_theoretical_physics_support   : theoretical_physics_support_Prop
 }.
 
-Theorem bulletproof_framework_closure_master :
-  BulletproofFrameworkClosureMaster.
+Theorem framework_closure_master :
+  FrameworkClosureMaster.
 Proof.
-  apply mkBulletproofMaster.
-  - exact RH_substrate_bulletproof.
-  - exact PNP_substrate_bulletproof.
+  apply mkClosureMaster.
+  - exact RH_substrate_closure.
+  - exact PNP_substrate_closure.
   - exact framework_level_millennium_master.
   - exact substrate_rigidity_uniqueness.
   - exact empirical_evidence.
@@ -225,15 +225,15 @@ Theorem referee_scope_marker :
   referee_scope_coq_parity_only_not_a_clay_discharge.
 Proof. exact I. Qed.
 
-End Bulletproof_FrameworkClosure.
+End FrameworkClosure.
 
 (*
   ## File-level honest-scope commentary
 
   1. Coq structural-shape parity ONLY. The Lean side composes
      mathlib-wired axiom-free content for each of the six master
-     components (RH_bulletproof_substrate_closure,
-     PNP_bulletproof_substrate_closure,
+     components (RH_substrate_closure,
+     PNP_substrate_closure,
      principia_fractalis_framework_level_millennium_master_answer,
      unified_minimal_substrate_rigidity_capstone,
      empirical_framework_millennium_evidence,
@@ -241,7 +241,7 @@ End Bulletproof_FrameworkClosure.
      mirror records the namespace + master composition shape +
      alias names at the parity layer.
 
-  2. The bulletproof position composed on the Lean side:
+  2. The position composed on the Lean side:
      substrate-rigidity FORCES the alpha-skeleton uniquely, the
      per-axis substrate closures discharge each Clay axis on the
      framework's substrate scope, and 29 cross-domain anchors
@@ -260,7 +260,7 @@ End Bulletproof_FrameworkClosure.
      (C) framework Millennium master, (D) substrate-rigidity
      uniqueness, (E) empirical evidence (19-clause),
      (F) theoretical-physics support (10-clause) -- into a single
-     bulletproof framework closure.
+     framework closure.
 
   5. Same veracity standard as other Wave 58+ Coq mirrors:
      cross-prover structural shape, mathlib content lives in Lean.

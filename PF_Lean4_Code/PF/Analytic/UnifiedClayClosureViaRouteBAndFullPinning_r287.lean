@@ -223,7 +223,7 @@ Composes `bundleViaRouteBAndFullPinning_to_routeBAndPPinning` with
 r286's `unified_clay_closure_via_route_b_and_p_pinning_r286`, which
 composes downstream through r285 → r284 → r283 → r282 → the framework's
 substrate-closure theorem
-`unified_clay_closure_via_substrate_linkage_bulletproof`.
+`unified_clay_closure_via_substrate_linkage_v3positive`.
 
 This surfaces the framework's total Millennium position at HEAD as a
 direct implication from FIVE named residuals with the polylog leg

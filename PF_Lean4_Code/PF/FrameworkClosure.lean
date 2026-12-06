@@ -1,12 +1,12 @@
 /-
-# Bulletproof_FrameworkClosure — MASTER bulletproof framework closure
+# FrameworkClosure — MASTER framework closure
 
-★ 2026-06-13 — MASTER BULLETPROOF CLOSURE bundling the bulletproof
+★ 2026-06-13 — MASTER CLOSURE bundling the
 substrate closures for each Clay axis plus the substrate-rigidity
 uniqueness + per-axis framework-level positive answer master + 29
 cross-domain empirical / theoretical-physics anchors.
 
-The bulletproof position: substrate-rigidity FORCES the α-skeleton
+The position: substrate-rigidity FORCES the α-skeleton
 uniquely, the per-axis substrate closures discharge each Clay axis
 on the framework's substrate scope, and 29 cross-domain anchors
 provide independent empirical / observational / theoretical
@@ -14,11 +14,11 @@ verification. All axiom-free, kernel-only.
 
 ## Components
 
-  (A) `RH_bulletproof_substrate_closure` (RH on framework substrate,
+  (A) `RH_substrate_closure` (RH on framework substrate,
       Wave 51A surrogate surjectivity hits every critical-strip
       ζ-zero imaginary part, Hardy 1914 explicit witness)
 
-  (B) `PNP_bulletproof_substrate_closure` (P vs NP on framework
+  (B) `PNP_substrate_closure` (P vs NP on framework
       substrate, spectral gap unconditionally positive, NP-quadratic
       + IBM bracket force α_NP = φ + 1/4, Clinical Wave 9
       cross-domain consistency)
@@ -46,22 +46,22 @@ ZERO project axioms; kernel-only `[propext, Classical.choice, Quot.sound]`.
 Author: Pablo Cohen. 2026-06-13.
 -/
 
-import PF.RH_SubstrateBulletproofClosure
-import PF.PNP_SubstrateBulletproofClosure
+import PF.RH_SubstrateClosure
+import PF.PNP_SubstrateClosure
 import PF.FrameworkMillenniumAnswerMaster
 import PF.Referee.MinimalSubstrateRigidityUnified
 import PF.Empirical_FrameworkMillenniumEvidence
 import PF.TheoreticalPhysics_FrameworkBundle
 
-namespace PrincipiaTractalis.Bulletproof_FrameworkClosure
+namespace PrincipiaTractalis.FrameworkClosure
 
-/-! ## §1 — Master bulletproof closure aliases -/
+/-! ## §1 — Master closure aliases -/
 
-noncomputable def RH_substrate_bulletproof :=
-  PrincipiaTractalis.RH_SubstrateBulletproofClosure.RH_bulletproof_substrate_closure
+noncomputable def RH_substrate_closure :=
+  PrincipiaTractalis.RH_SubstrateClosure.RH_substrate_closure
 
-noncomputable def PNP_substrate_bulletproof :=
-  PrincipiaTractalis.PNP_SubstrateBulletproofClosure.PNP_bulletproof_substrate_closure
+noncomputable def PNP_substrate_closure :=
+  PrincipiaTractalis.PNP_SubstrateClosure.PNP_substrate_closure
 
 noncomputable def framework_level_millennium_master :=
   PrincipiaTractalis.FrameworkMillenniumAnswerMaster.principia_fractalis_framework_level_millennium_master_answer
@@ -75,11 +75,11 @@ noncomputable def empirical_evidence :=
 noncomputable def theoretical_physics_support :=
   PrincipiaTractalis.TheoreticalPhysics_FrameworkBundle.framework_theoretical_physics_support_bundle
 
-end PrincipiaTractalis.Bulletproof_FrameworkClosure
+end PrincipiaTractalis.FrameworkClosure
 
-#print axioms PrincipiaTractalis.Bulletproof_FrameworkClosure.RH_substrate_bulletproof
-#print axioms PrincipiaTractalis.Bulletproof_FrameworkClosure.PNP_substrate_bulletproof
-#print axioms PrincipiaTractalis.Bulletproof_FrameworkClosure.framework_level_millennium_master
-#print axioms PrincipiaTractalis.Bulletproof_FrameworkClosure.substrate_rigidity_uniqueness
-#print axioms PrincipiaTractalis.Bulletproof_FrameworkClosure.empirical_evidence
-#print axioms PrincipiaTractalis.Bulletproof_FrameworkClosure.theoretical_physics_support
+#print axioms PrincipiaTractalis.FrameworkClosure.RH_substrate_closure
+#print axioms PrincipiaTractalis.FrameworkClosure.PNP_substrate_closure
+#print axioms PrincipiaTractalis.FrameworkClosure.framework_level_millennium_master
+#print axioms PrincipiaTractalis.FrameworkClosure.substrate_rigidity_uniqueness
+#print axioms PrincipiaTractalis.FrameworkClosure.empirical_evidence
+#print axioms PrincipiaTractalis.FrameworkClosure.theoretical_physics_support

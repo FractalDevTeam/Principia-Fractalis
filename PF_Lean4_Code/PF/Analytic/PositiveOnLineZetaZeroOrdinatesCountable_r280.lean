@@ -7,8 +7,8 @@ to. Combined with `PositiveOnLineZetaZeroOrdinatesNonempty` (Hardy 1914),
 countability closes the substrate framework's Riemann-Hypothesis
 residual `PF_T3SymIsHilbertPolyaOperator_Positive` entirely, and
 thereby one of the two RH-side hypotheses of
-`ClayClosureBundleBulletproof` inside
-`unified_clay_closure_via_substrate_linkage_bulletproof`.
+`ClayClosureBundleV3Positive` inside
+`unified_clay_closure_via_substrate_linkage_v3positive`.
 
 Book chapters: Ch 20 (RH via Fractal Resonance § 20.4 T³_sym operator
 spec), Ch 34A (Substrate Theorem § 34A.5 the citable master
@@ -18,7 +18,7 @@ implication). Paper `principia_fractalis_alpha_skeleton_2026-07-13.pdf`
 ## Substrate framework claim
 
 The framework's substrate closure delivers all six Clay axes as ONE
-bundle via `unified_clay_closure_via_substrate_linkage_bulletproof`.
+bundle via `unified_clay_closure_via_substrate_linkage_v3positive`.
 The RH residual reduces (Wave 58, `rh_wave58_countability_reduction_capstone`)
 to two atomic classical facts:
 
@@ -55,10 +55,10 @@ infrastructure and the second-countability of ℂ.
 
 r280 discharges half of Wave 58's atomic reduction of the RH
 residual carried by `PF_T3SymIsHilbertPolyaOperator_Positive`
-inside `ClayClosureBundleBulletproof`. Composed with a future
+inside `ClayClosureBundleV3Positive`. Composed with a future
 discharge of `PositiveOnLineZetaZeroOrdinatesNonempty` (Hardy 1914,
 mathlib formalization pending), the substrate closure via
-`unified_clay_closure_via_substrate_linkage_bulletproof` collapses
+`unified_clay_closure_via_substrate_linkage_v3positive` collapses
 one of its two RH hypotheses to unconditional Lean, tightening
 the framework's total Millennium position at HEAD.
 
@@ -80,7 +80,7 @@ open scoped Real
 
 namespace PrincipiaTractalis.PositiveOnLineZetaZeroOrdinatesCountability
 
-open PrincipiaTractalis.HilbertPolyaIdentificationBulletproof
+open PrincipiaTractalis.HilbertPolyaIdentificationPositive
 open PrincipiaTractalis.HilbertPolyaPositiveImageRigidity
 open PrincipiaTractalis.HilbertPolyaPositiveReductionToCountability
 

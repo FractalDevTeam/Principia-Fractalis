@@ -93,14 +93,14 @@ Author: Pablo Cohen. 2026-10-06.
 -/
 import PF.Analytic.HPPositiveViaHardyAndCountability_r281
 import PF.Analytic.UnifiedClayClosureViaHardyAndRH_r284
-import PF.Analytic.HilbertPolyaIdentificationBulletproof
+import PF.Analytic.HilbertPolyaIdentificationPositive
 import PF.Analytic.XiOnLineZero
 import Mathlib.Tactic
 
 namespace PrincipiaTractalis.HPPositiveUnconditional
 
 open PrincipiaTractalis.HPPositiveViaHardyAndCountability
-open PrincipiaTractalis.HilbertPolyaIdentificationBulletproof
+open PrincipiaTractalis.HilbertPolyaIdentificationPositive
 open PrincipiaTractalis.XiOnLineZero
 
 /-! ## §1 — Hardy's atomic fact is a theorem here -/
@@ -118,7 +118,7 @@ theorem hardy1914_atomicFact_holds : Hardy1914_AtomicFact :=
 /-- **★★★ The HP-positive substrate residual is UNCONDITIONAL. ★★★**
 
     Composes r281's conditional discharge with §1. This is the field that
-    `ClayClosureBundleBulletproof` carries as an *assumed* input
+    `ClayClosureBundleV3Positive` carries as an *assumed* input
     (`rh_hp_T3sym_positive`); it is a theorem. -/
 theorem PF_T3SymIsHilbertPolyaOperator_Positive_unconditional :
     PF_T3SymIsHilbertPolyaOperator_Positive :=

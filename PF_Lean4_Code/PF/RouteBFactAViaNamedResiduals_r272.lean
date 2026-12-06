@@ -47,7 +47,7 @@ established corpus pattern for RH's HP-program named residuals
 
 Route B is NOT the substrate closure of RH. That closure is already
 delivered kernel-clean by
-`unified_clay_closure_via_substrate_linkage_bulletproof` (all six
+`unified_clay_closure_via_substrate_linkage_v3positive` (all six
 Clay axes as ONE bundle). Route B is the mathlib-native second front:
 an independent Lean-native path to the RH atom on literal
 `Complex.riemannZeta`, complementing the substrate closure via the

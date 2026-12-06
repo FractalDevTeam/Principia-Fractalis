@@ -1,7 +1,7 @@
 /-
-# PF.Referee.BulletproofingMetaCapstone_2026_06_17
+# PF.Referee.ClosureMetaCapstone_2026_06_17
 
-★★★★★★★★★★★★ 2026-06-17 — BULLETPROOFING META-CAPSTONE ★★★★★★★★★★★★
+★★★★★★★★★★★★ 2026-06-17 — CLOSURE META-CAPSTONE ★★★★★★★★★★★★
 
 Single referee-reading point for the 2026-06-17 unassailability work.
 Bundles four typed components into one citable theorem:
@@ -25,7 +25,7 @@ Bundles four typed components into one citable theorem:
 ## What the day's work establishes
 
 The framework's six-Clay-axis closure has been **structurally
-bulletproofed** at the typed-Prop level:
+documented** at the typed-Prop level:
 
   * The V2 RH route's structural uninhabitability is documented as a
     typed theorem, not a comment.
@@ -53,7 +53,7 @@ and a single migration notice covering the V2 → V3 transition.
   * Does NOT include the NS PDE-satisfaction content for the spacetime
     lift.
 
-What is BULLETPROOFED is the **scope honesty** of the framework's
+What is established is the **scope honesty** of the framework's
 claims: every gap between substrate-level discharge and literal Clay
 statement is now a typed Lean theorem, not a prose comment.
 
@@ -66,11 +66,11 @@ import PF.Referee.UnifiedClayClosureLinkageV3
 import PF.Referee.SixAxisScopeAccountabilitySuite
 import PF.Referee.UnifiedClayClosureLinkageV2DeprecationNotice
 
-namespace PF.Referee.BulletproofingMetaCapstone_2026_06_17
+namespace PF.Referee.ClosureMetaCapstone_2026_06_17
 
-/-! ## §1 — The 2026-06-17 bulletproofing meta-capstone -/
+/-! ## §1 — The 2026-06-17 closure meta-capstone -/
 
-/-- **★★★★★★★★★★★★ THE BULLETPROOFING META-CAPSTONE ★★★★★★★★★★★★** —
+/-- **★★★★★★★★★★★★ THE CLOSURE META-CAPSTONE ★★★★★★★★★★★★** —
 
     Single citable bundle of the 2026-06-17 unassailability work.
 
@@ -91,7 +91,7 @@ namespace PF.Referee.BulletproofingMetaCapstone_2026_06_17
 
       (D) `V2_to_V3_migration_capstone` — typed V2 → V3 migration
           notice (`UnifiedClayClosureLinkageV2DeprecationNotice`). -/
-theorem bulletproofing_2026_06_17_meta_capstone :
+theorem closure_2026_06_17_meta_capstone :
     -- (A) V2 RH route formal obstruction.
     ((∀ n : ℕ, PrincipiaTractalis.eigenvalueToT
                   PrincipiaTractalis.α_star_empirical
@@ -148,8 +148,8 @@ theorem bulletproofing_2026_06_17_meta_capstone :
 
 /-! ## §2 — Scope statement -/
 
-end PF.Referee.BulletproofingMetaCapstone_2026_06_17
+end PF.Referee.ClosureMetaCapstone_2026_06_17
 
 -- Axiom check.
 #print axioms
-  PF.Referee.BulletproofingMetaCapstone_2026_06_17.bulletproofing_2026_06_17_meta_capstone
+  PF.Referee.ClosureMetaCapstone_2026_06_17.closure_2026_06_17_meta_capstone

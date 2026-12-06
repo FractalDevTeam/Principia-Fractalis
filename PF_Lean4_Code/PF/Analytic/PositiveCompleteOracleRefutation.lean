@@ -23,12 +23,12 @@ suffice and is the strictly weaker input; r324 is used here because its `∃ t,
 
 Two files diagnosed this correctly in prose in June 2026 —
 `OnLineSurjectivitySubDecomposition` ("structurally uninhabitable") and
-`HilbertPolyaIdentificationBulletproof` ("ζ has conjugate symmetry … a positive
+`HilbertPolyaIdentificationPositive` ("ζ has conjugate symmetry … a positive
 oracle cannot hit the negative-`t` member of each pair"). The response was to
 **add** repaired `_Positive` variants while leaving the eight false originals
 standing, unmarked, with their published-conjecture docstrings intact.
 
-`V3SubstrateForcedDischargeBulletproof` states the reason: *"Lean can't refute
+`V3SubstrateForcedDischarge` states the reason: *"Lean can't refute
 it because mathlib lacks usable ζ-conjugate-symmetry."* **That stopped being
 true of this tree when `riemannZeta_conj` was proved here.** The refutation has
 been available and unexecuted; this module executes it.

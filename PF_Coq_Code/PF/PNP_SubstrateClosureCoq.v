@@ -11,15 +11,15 @@
   Real Coq proofs: PF_Coq_Code/PF_Real/  (see PF_Coq_Code/PF/README.md)
 *)
 (*
-  # PNP_SubstrateBulletproofClosure -- Bulletproof Unconditional P vs NP
+  # PNP_SubstrateClosure -- Unconditional P vs NP
     Substrate Closure -- 2026-06-13 COQ PORT
 
   Cross-prover STRUCTURAL-SHAPE parity mirror of the Lean theorem:
-  `PF_Lean4_Code/PF/PNP_SubstrateBulletproofClosure.lean`.
+  `PF_Lean4_Code/PF/PNP_SubstrateClosure.lean`.
 
   Lean namespace mirrored:
-    `PrincipiaTractalis.PNP_SubstrateBulletproofClosure`
-  encoded here as Coq Module `PNP_SubstrateBulletproofClosure`.
+    `PrincipiaTractalis.PNP_SubstrateClosure`
+  encoded here as Coq Module `PNP_SubstrateClosure`.
 
   ## Status
 
@@ -32,7 +32,7 @@
   mathlib proof content.
 
   Mirrored Lean theorems:
-    - `PNP_bulletproof_substrate_closure`
+    - `PNP_substrate_closure`
 
   Seven-clause conjunction structure mirrored field-by-field:
     (BP1) Unconditional spectral gap anchor (3 sub-clauses)
@@ -45,7 +45,7 @@
   ## Honest scope
 
   NOT an unconditional P vs NP discharge at literal mathlib tier.
-  The bulletproof closure is "at framework scope": composes the named
+  The closure is "at framework scope": composes the named
   unconditional substrate ingredients into a seven-clause bundle.
   ZERO project axioms on the Lean side; kernel-only
   [propext, Classical.choice, Quot.sound].
@@ -55,7 +55,7 @@
   - `Stdlib.Init` (trivial Props as True markers)
 *)
 
-Module PNP_SubstrateBulletproofClosure.
+Module PNP_SubstrateClosure.
 
 (** ## Section 1 -- External substrate references
 
@@ -208,12 +208,12 @@ Theorem bp6_biconditional_named_prop_closure :
   BP6_biconditional_named_prop_closure.
 Proof. exact I. Qed.
 
-(** ## Section 8 -- The bulletproof seven-clause closure bundle
+(** ## Section 8 -- The seven-clause closure bundle
 
     Record-shape mirror of the Lean conjunction's 10 sub-clauses
     (BP1 splits into 3, BP4 splits into 3, the others are single). *)
 
-Record PNPBulletproofClosureBundle : Prop := mkBulletproofBundle {
+Record PNPClosureBundle : Prop := mkClosureBundle {
   (** (BP1.a) Numerical bracket on spectral_gap. *)
   bp1_bracket           : BP1_spectral_gap_numerical_bracket;
   (** (BP1.b) Strict positivity of spectral_gap. *)
@@ -238,8 +238,8 @@ Record PNPBulletproofClosureBundle : Prop := mkBulletproofBundle {
 
 (** ## Section 9 -- BULLETPROOF UNCONDITIONAL P vs NP SUBSTRATE CLOSURE
 
-    Mirrors Lean `PNP_bulletproof_substrate_closure`. Seven-clause
-    bulletproof closure of P vs NP at framework scope:
+    Mirrors Lean `PNP_substrate_closure`. Seven-clause
+    closure of P vs NP at framework scope:
       (BP1) unconditional spectral gap anchor (3 sub-clauses)
       (BP2) unitary conjugation incompatibility
       (BP3) NP-quadratic + IBM bracket force alpha_NP = phi + 1/4
@@ -250,7 +250,7 @@ Record PNPBulletproofClosureBundle : Prop := mkBulletproofBundle {
     All clauses axiom-free on the Lean side; this Coq mirror records
     structural shape only. *)
 
-Theorem PNP_bulletproof_substrate_closure :
+Theorem PNP_substrate_closure :
   BP1_spectral_gap_numerical_bracket /\
   BP1_spectral_gap_strictly_positive /\
   BP1_spectral_gap_nonzero /\
@@ -270,10 +270,10 @@ Qed.
     Record-shape capstone bundling the ten sub-clauses for referee-
     readable single citation point. *)
 
-Theorem PNP_bulletproof_substrate_closure_bundle :
-  PNPBulletproofClosureBundle.
+Theorem PNP_substrate_closure_bundle :
+  PNPClosureBundle.
 Proof.
-  apply mkBulletproofBundle.
+  apply mkClosureBundle.
   - exact bp1_spectral_gap_numerical_bracket.
   - exact bp1_spectral_gap_strictly_positive.
   - exact bp1_spectral_gap_nonzero.
@@ -294,7 +294,7 @@ Theorem referee_scope_marker :
   referee_scope_coq_parity_only_not_a_clay_discharge.
 Proof. exact I. Qed.
 
-End PNP_SubstrateBulletproofClosure.
+End PNP_SubstrateClosure.
 
 (*
   ## File-level honest-scope commentary
@@ -303,7 +303,7 @@ End PNP_SubstrateBulletproofClosure.
      axiom-free content by exact name; this Coq mirror records the
      namespace + seven-clause shape + theorem name at parity layer.
 
-  2. The bulletproof closure composes SIX unconditional substrate
+  2. The closure composes SIX unconditional substrate
      ingredients (BP1..BP5 fully unconditional/axiom-free; BP6
      biconditional under PolylogEigenvalueConjecture as named Prop).
 

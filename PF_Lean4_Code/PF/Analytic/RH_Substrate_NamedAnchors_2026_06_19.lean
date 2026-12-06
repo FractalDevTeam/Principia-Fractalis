@@ -48,7 +48,7 @@ does.
 
 ## Where the real RH content is
 
-  - `PF.Analytic.RH_SubstrateBulletproofClosure` — the framework's
+  - `PF.Analytic.RH_SubstrateClosure` — the framework's
     substrate-level RH closure.
   - `PF.Analytic.HilbertPolyaProgram_Substrate_Anchors` — the four
     HP-program anchors (Mayer / Berry-Keating / Connes / Bost-Connes)

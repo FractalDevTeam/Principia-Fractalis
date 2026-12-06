@@ -1,7 +1,7 @@
 /-
-# PF.Referee.UnifiedClayClosureLinkageBulletproof
+# PF.Referee.UnifiedClayClosureLinkageV3Positive
 
-★★★★★ 2026-06-17/18 — bulletproof V3 closure linkage on the
+★★★★★ 2026-06-17/18 — V3-positive closure linkage on the
 conjugate-symmetry-compatible positive HP bundle.
 
 ## Why this file exists
@@ -12,12 +12,12 @@ Combined with positivity, this Prop is structurally uninhabitable due
 to ζ-conjugate-symmetry: on-line zeros come in `±t` pairs, and a
 positive oracle cannot hit the negative-`t` representatives.
 
-This file provides BULLETPROOF V3 closure on the positive-variant HP
+This file provides V3-positive closure on the positive-variant HP
 bundle (`PF_T3SymIsHilbertPolyaOperator_Positive` from
-`HilbertPolyaIdentificationBulletproof`), which IS inhabitable in
+`HilbertPolyaIdentificationPositive`), which IS inhabitable in
 principle (matches the LMFDB upper-half-plane convention).
 
-## Bulletproof bundle
+## V3-positive bundle
 
   rh_hp_T3sym_positive : PF_T3SymIsHilbertPolyaOperator_Positive
   rh_hp_program_positive : HilbertPolyaProgramConjecture_Positive
@@ -31,16 +31,16 @@ ZERO project axioms. Kernel-only `[propext, Classical.choice, Quot.sound]`.
 -/
 
 import PF.Referee.UnifiedClayClosureLinkageV3
-import PF.Analytic.HilbertPolyaIdentificationBulletproof
+import PF.Analytic.HilbertPolyaIdentificationPositive
 
-namespace PF.Referee.UnifiedClayClosureLinkageBulletproof
+namespace PF.Referee.UnifiedClayClosureLinkageV3Positive
 
 open PrincipiaTractalis
-open PrincipiaTractalis.HilbertPolyaIdentificationBulletproof
+open PrincipiaTractalis.HilbertPolyaIdentificationPositive
 
-/-! ## §1 — The bulletproof closure bundle -/
+/-! ## §1 — The V3-positive closure bundle -/
 
-/-- **★ THE BULLETPROOF CLAY-CLOSURE BUNDLE ★** — three published-open
+/-- **★ THE CLAY-CLOSURE BUNDLE ★** — three published-open
     fields, all inhabitable at the typed-Prop level (conjugate-symmetry
     compatible), whose joint discharge closes all six Clay Millennium
     axes on the framework's substrate encodings.
@@ -53,7 +53,7 @@ open PrincipiaTractalis.HilbertPolyaIdentificationBulletproof
         the published HP-operator-IMPLIES-RH content in the
         upper-half-plane convention.
       * (P vs NP) `pvsnp_polylog` — `PolylogEigenvalueConjecture`. -/
-structure ClayClosureBundleBulletproof where
+structure ClayClosureBundleV3Positive where
   /-- (RH-1) Hilbert-Pólya operator-identification for `T₃^sym`
       (upper-half-plane convention). -/
   rh_hp_T3sym_positive : PF_T3SymIsHilbertPolyaOperator_Positive
@@ -63,26 +63,26 @@ structure ClayClosureBundleBulletproof where
   /-- (P vs NP) Polylog eigenvalue conjecture. -/
   pvsnp_polylog : TuringEncoding.PolylogEigenvalueConjecture
 
-/-! ## §2 — The bulletproof linkage theorem -/
+/-! ## §2 — The V3-positive linkage theorem -/
 
-/-- **★★★★★ THE BULLETPROOF LINKAGE — ONE BUNDLE CLOSES ALL SIX CLAY AXES ★★★★★** —
+/-- **★★★★★ THE V3-POSITIVE LINKAGE — ONE BUNDLE CLOSES ALL SIX CLAY AXES ★★★★★** —
 
-    Given a `ClayClosureBundleBulletproof`, all six unsolved Clay
+    Given a `ClayClosureBundleV3Positive`, all six unsolved Clay
     Millennium Problem statements hold on the framework's substrate
     encodings.
 
     Composes:
-      * RH via Hilbert-Pólya (positive) — bulletproof, inhabitable
+      * RH via Hilbert-Pólya (positive) — inhabitable
       * P vs NP via polylog conjecture
       * NS, YM, BSD, Hodge unconditionally (re-exports from V3)
 
     Unlike V3's RH route which uses a structurally-uninhabitable Prop,
-    this bulletproof version uses the positive-variant HP bundle that
+    this version uses the positive-variant HP bundle that
     matches the LMFDB upper-half-plane convention. The bundle is
     INHABITABLE in principle; discharging it gives all six Clay
     statements without silent inconsistency. -/
-theorem unified_clay_closure_via_substrate_linkage_bulletproof
-    (h : ClayClosureBundleBulletproof) :
+theorem unified_clay_closure_via_substrate_linkage_v3positive
+    (h : ClayClosureBundleV3Positive) :
     PF.Referee.StandardClayStatements.Clay_RiemannHypothesis_Standard ∧
     PF.Referee.StandardClayStatements.Clay_PvsNP_Standard
       PF.Referee.PNPCapstoneTypedBridge.PF_ComplexityEncoding ∧
@@ -112,8 +112,8 @@ theorem unified_clay_closure_via_substrate_linkage_bulletproof
 
 /-! ## §3 — Scope statement -/
 
-end PF.Referee.UnifiedClayClosureLinkageBulletproof
+end PF.Referee.UnifiedClayClosureLinkageV3Positive
 
 -- Axiom checks. Expected: `[propext, Classical.choice, Quot.sound]`.
 #print axioms
-  PF.Referee.UnifiedClayClosureLinkageBulletproof.unified_clay_closure_via_substrate_linkage_bulletproof
+  PF.Referee.UnifiedClayClosureLinkageV3Positive.unified_clay_closure_via_substrate_linkage_v3positive

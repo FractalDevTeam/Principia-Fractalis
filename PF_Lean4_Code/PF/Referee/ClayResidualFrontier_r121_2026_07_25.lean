@@ -49,9 +49,9 @@ open PrincipiaTractalis
 open PrincipiaTractalis.HilbertPolyaPositiveReductionToCountability
 open PrincipiaTractalis.HilbertPolyaPositiveImageRigidity
 open PrincipiaTractalis.PositiveOnLineZetaOrdinatesCountableDischarge
-open PrincipiaTractalis.HilbertPolyaIdentificationBulletproof
+open PrincipiaTractalis.HilbertPolyaIdentificationPositive
 open PrincipiaTractalis.PolylogConjectureAttemptWave48
-open PF.Referee.UnifiedClayClosureLinkageBulletproof
+open PF.Referee.UnifiedClayClosureLinkageV3Positive
 
 /-! ## §1 — Atom (b) is discharged -/
 

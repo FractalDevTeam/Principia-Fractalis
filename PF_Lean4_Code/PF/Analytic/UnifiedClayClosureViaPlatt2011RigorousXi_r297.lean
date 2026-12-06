@@ -245,7 +245,7 @@ Composes `bundleViaPlatt2011_to_ibmQuantum2025` with r296's
 which composes downstream through r295 → r294 → r293 → r292 → r291 →
 r290 → r289 → r288 → r287 → r286 → r285 → r284 → r283 → r282 → the
 framework's substrate-closure theorem
-`unified_clay_closure_via_substrate_linkage_bulletproof`.
+`unified_clay_closure_via_substrate_linkage_v3positive`.
 
 Framework's total Millennium position at HEAD presented as a direct
 implication from FOUR named residuals with the Xi witness leg surfaced

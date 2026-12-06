@@ -222,7 +222,7 @@ with r290's
 `unified_clay_closure_via_route_b_refined_dirichlet1858_and_full_pinning_r290`,
 which composes downstream through r289 → r288 → r287 → r286 → r285 →
 r284 → r283 → r282 → the framework's substrate-closure theorem
-`unified_clay_closure_via_substrate_linkage_bulletproof`.
+`unified_clay_closure_via_substrate_linkage_v3positive`.
 
 Framework's total Millennium position at HEAD presented as a direct
 implication from FOUR named residuals — the surface count reduced by

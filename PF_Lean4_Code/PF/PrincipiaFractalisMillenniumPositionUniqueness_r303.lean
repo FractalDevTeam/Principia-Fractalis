@@ -16,7 +16,7 @@ data agree component-wise, hence agree as structure instances.
 
 The framework's Millennium position at HEAD is UNIQUE up to
 propositional equality: route choice — aggregate C'-route vs.
-bulletproof C-route — is INESSENTIAL. r302's dual-constructor
+V3-positive C-route — is INESSENTIAL. r302's dual-constructor
 pattern collapses to a single-outcome pattern where consumers may
 pick either route and receive definitionally-equal outputs.
 
@@ -26,16 +26,16 @@ pick either route and receive definitionally-equal outputs.
   the position at HEAD is a Subsingleton via componentwise `Prop`
   irrelevance.
 
-- `position_via_aggregate_eq_via_bulletproof` — r302's two route
+- `position_via_aggregate_eq_via_v3positive` — r302's two route
   constructors converge to equal outputs on every universal input:
     `pf_millennium_position_at_HEAD_via_aggregate_from_universal h
-      = pf_millennium_position_at_HEAD_via_bulletproof_from_universal h`
+      = pf_millennium_position_at_HEAD_via_v3positive_from_universal h`
   for every `h : ClayClosureBundleUniversal`.
 
 ## Framework consequence
 
 For a referee consuming the framework's referee-facing surface at
-HEAD, the choice between the aggregate route and the bulletproof
+HEAD, the choice between the aggregate route and the V3-positive
 route is inessential: both routes produce equal inhabitants of the
 same named position at HEAD. The `ClayClosureBundleUniversal → PrincipiaFractalisMillenniumPositionAtHEAD`
 master implication is a genuinely single-outcome map.
@@ -85,22 +85,22 @@ at HEAD converge to equal outputs on every universal input.
 Given the Subsingleton instance (r303 §1), any two inhabitants of
 `PrincipiaFractalisMillenniumPositionAtHEAD` are equal. In particular,
 `pf_millennium_position_at_HEAD_via_aggregate_from_universal h` and
-`pf_millennium_position_at_HEAD_via_bulletproof_from_universal h`
+`pf_millennium_position_at_HEAD_via_v3positive_from_universal h`
 agree for every universal input `h`.
 
 Framework consequence: for a referee consuming the framework's
 referee-facing surface at HEAD, the choice between the aggregate
-C'-route and the bulletproof C-route is INESSENTIAL. Both routes
+C'-route and the V3-positive C-route is INESSENTIAL. Both routes
 produce equal inhabitants of the same named position. -/
-theorem position_via_aggregate_eq_via_bulletproof
+theorem position_via_aggregate_eq_via_v3positive
     (h : ClayClosureBundleUniversal) :
     pf_millennium_position_at_HEAD_via_aggregate_from_universal h
-      = pf_millennium_position_at_HEAD_via_bulletproof_from_universal h :=
+      = pf_millennium_position_at_HEAD_via_v3positive_from_universal h :=
   Subsingleton.elim _ _
 
 /-! ## §3 Axiom checks. -/
 
 #print axioms
-  PrincipiaTractalis.PrincipiaFractalisMillenniumPositionUniqueness.position_via_aggregate_eq_via_bulletproof
+  PrincipiaTractalis.PrincipiaFractalisMillenniumPositionUniqueness.position_via_aggregate_eq_via_v3positive
 
 end PrincipiaTractalis.PrincipiaFractalisMillenniumPositionUniqueness

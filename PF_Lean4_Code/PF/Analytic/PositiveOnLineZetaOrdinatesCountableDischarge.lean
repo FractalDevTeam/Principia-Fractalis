@@ -47,7 +47,7 @@ import Mathlib.Topology.Compactness.Lindelof
 
 namespace PrincipiaTractalis.PositiveOnLineZetaOrdinatesCountableDischarge
 
-open PrincipiaTractalis.HilbertPolyaIdentificationBulletproof
+open PrincipiaTractalis.HilbertPolyaIdentificationPositive
 open PrincipiaTractalis.HilbertPolyaPositiveImageRigidity
 open PrincipiaTractalis.HilbertPolyaPositiveReductionToCountability
 open Complex Filter Topology Set

@@ -24,7 +24,7 @@ holding substrate components:
               spanning IBM Quantum hardware (1), particle physics
               (4), and cosmology (5), UNCONDITIONAL.
 
-  (Closure) The framework's six-Clay-Standard bulletproofed closure
+  (Closure) The framework's six-Clay-Standard closure
             on canonical PF encodings AND the BSD 17-curve LMFDB
             Mordell-Weil rank agreement under named-anchor bundle,
             conditional on Wave 56 typed published-content capsules.
@@ -145,7 +145,7 @@ theorem principia_fractalis_complete_substrate_position_unconditional :
     (h_nonempty + h_program + h_alpha + hBSD), the framework's
     complete substrate position holds:
 
-      (Closure) Six-Clay-Standard bulletproofed closure on canonical
+      (Closure) Six-Clay-Standard closure on canonical
                 PF encodings + BSD 17-curve LMFDB Mordell-Weil rank
                 agreement under named-anchor bundle.
 
@@ -156,7 +156,7 @@ theorem principia_fractalis_complete_substrate_position_2026_06_19
     (h_nonempty :
       PrincipiaTractalis.HilbertPolyaPositiveReductionToCountability.PositiveOnLineZetaZeroOrdinatesNonempty)
     (h_program :
-      PrincipiaTractalis.HilbertPolyaIdentificationBulletproof.HilbertPolyaProgramConjecture_Positive)
+      PrincipiaTractalis.HilbertPolyaIdentificationPositive.HilbertPolyaProgramConjecture_Positive)
     (h_alpha :
       PrincipiaTractalis.PolylogConjectureAttemptWave47.EmpiricalAlphaIdentificationHypothesis)
     (hBSD : AllSeventeenMordellWeilRanksKnown_namedAnchors) :

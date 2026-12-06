@@ -638,7 +638,7 @@ theorem bridge_to_PFFujitaKato1964Theorem_via_implemented_stack :
   obtain ⟨u, hsol⟩ := _h_univ u0' h_small
   exact ⟨u, hsol⟩
 
-/-- **★★★★ ULTIMATE CAPSTONE — implemented Fujita-Kato 1964
+/-- **★★★★ CAPSTONE — implemented Fujita-Kato 1964
     infrastructure stack** (2026-06-06).
 
     Bundles the FIVE real Lean infrastructure modules + the

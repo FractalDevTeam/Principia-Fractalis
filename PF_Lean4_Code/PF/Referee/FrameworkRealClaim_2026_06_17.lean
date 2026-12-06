@@ -6,7 +6,7 @@
 Single citable typed declaration of what the Principia Fractalis
 framework actually claims, with full precision and no overreach.
 
-Written 2026-06-17 after the bulletproofing-accountability layer
+Written 2026-06-17 after the scope-accountability layer
 (11 commits, lifting substrate-vs-literal-Clay scope from prose
 comments to typed theorems) and the math-closure wave (≥14 commits,
 extending cross-axis identities and power towers).

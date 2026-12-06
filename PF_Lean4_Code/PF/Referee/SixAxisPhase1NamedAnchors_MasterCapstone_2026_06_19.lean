@@ -279,7 +279,7 @@ theorem six_axis_phase1_named_anchors_master_capstone_is_its_own_hypothesis
     via their explicit Wave 56 published-mathematics named anchors.
     NOT a literal Clay discharge of any of the six remaining
     Millennium Problems. The framework's substrate-level six-axis
-    bundle closure (via the bulletproof V3 substrate linkage and
+    bundle closure (via the V3-positive substrate linkage and
     the canonical PF encodings) is unchanged; this file crystallizes
     the named-anchor citation pattern across all six axes in a
     single citable theorem for explicit referee-readable

@@ -30,7 +30,7 @@ conditional: it takes `Hardy1914_published_theorem_substrate_citation`
 and `Mayer1991_Cohen2025_substrate_HP_program_citation` and concludes
 `Clay_RiemannHypothesis_Standard`. The second unfolds to
 `HilbertPolyaProgramConjecture_Positive`, whose own docstring in
-`PF/Analytic/HilbertPolyaIdentificationBulletproof.lean` reads
+`PF/Analytic/HilbertPolyaIdentificationPositive.lean` reads
 "Status: PUBLISHED CONJECTURE; not a theorem. Encoded as a typed
 hypothesis", and the discharge's own docstring says its scope is
 "overtly hypothesis-conditional". `UnifiedTheoryPremiseAudit_r333` had
@@ -257,7 +257,7 @@ theorem hardy_citation_is_a_nonemptiness :
     premise. Nothing here is renamed. -/
 theorem hp_program_citation_is_the_open_conjecture :
     Mayer1991_Cohen2025_substrate_HP_program_citation
-      ↔ PrincipiaTractalis.HilbertPolyaIdentificationBulletproof.HilbertPolyaProgramConjecture_Positive :=
+      ↔ PrincipiaTractalis.HilbertPolyaIdentificationPositive.HilbertPolyaProgramConjecture_Positive :=
   ⟨fun h => h, fun h => h⟩
 
 /-- The discharge needs both premises. Re-exported here so that a reader

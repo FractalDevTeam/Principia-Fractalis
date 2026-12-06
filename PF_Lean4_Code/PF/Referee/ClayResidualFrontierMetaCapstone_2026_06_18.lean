@@ -10,8 +10,8 @@ Wave 58 (HP countability reduction).
 Single citable theorem exhibiting the CURRENT STATE of the framework's
 Clay closure residual:
 
-  framework_finishes_all_six_clay_axes_bulletproof
-    requires: ClayClosureBundleBulletproof (1 substrate axiom)
+  framework_finishes_all_six_clay_axes
+    requires: ClayClosureBundleV3Positive (1 substrate axiom)
     fields:
       (1) PF_T3SymIsHilbertPolyaOperator_Positive  (RH-1)
       (2) HilbertPolyaProgramConjecture_Positive    (RH-2)
@@ -51,7 +51,7 @@ or a published conjecture awaiting analytic discharge.
 Zero project axioms, zero sorries. Composes existing axiom-free content.
 -/
 
-import PF.Referee.V3SubstrateForcedDischargeBulletproof
+import PF.Referee.V3SubstrateForcedDischarge
 import PF.PolylogConjectureAttemptWave48
 import PF.Analytic.HilbertPolyaPositiveImageRigidity
 import PF.Analytic.HilbertPolyaPositiveReductionToCountability
@@ -62,8 +62,8 @@ open PrincipiaTractalis
 open PrincipiaTractalis.PolylogConjectureAttemptWave48
 open PrincipiaTractalis.HilbertPolyaPositiveImageRigidity
 open PrincipiaTractalis.HilbertPolyaPositiveReductionToCountability
-open PF.Referee.UnifiedClayClosureLinkageBulletproof
-open PrincipiaTractalis.HilbertPolyaIdentificationBulletproof
+open PF.Referee.UnifiedClayClosureLinkageV3Positive
+open PrincipiaTractalis.HilbertPolyaIdentificationPositive
 open PrincipiaTractalis.TuringEncoding
 
 /-! ## §1 — The frontier snapshot -/
@@ -73,7 +73,7 @@ open PrincipiaTractalis.TuringEncoding
     after Wave 48 (polylog rigidity), Wave 57 (HP image rigidity),
     and Wave 58 (HP countability reduction).
 
-    Exhibits the THREE-WAY EQUIVALENCE of `ClayClosureBundleBulletproof`'s
+    Exhibits the THREE-WAY EQUIVALENCE of `ClayClosureBundleV3Positive`'s
     fields with their reduced forms:
 
       (RH-1) HP-positive ↔ (countable ∧ nonempty)         [Wave 58]
@@ -108,7 +108,7 @@ theorem clay_residual_frontier_2026_06_18 :
       (d) `EmpiricalAlphaIdentificationHypothesis`
 
     Discharging (a)+(b)+(c)+(d) gives all six Clay statements via
-    composition with the Wave 48/57/58 bricks and the bulletproof V3
+    composition with the Wave 48/57/58 bricks and the V3-positive
     linkage. -/
 theorem framework_finishes_all_six_from_atomic_facts
     (h_countable : PositiveOnLineZetaZeroOrdinatesCountable)
@@ -126,8 +126,8 @@ theorem framework_finishes_all_six_from_atomic_facts
       PF.Referee.BSDCapstoneTypedBridgeV5.PF_BSDEncodingV5 ∧
     PF.Referee.StandardClayStatements.Clay_Hodge_Standard
       PF.Referee.HodgeCapstoneTypedBridge.PF_HodgeEncoding := by
-  -- Build the bulletproof bundle
-  refine unified_clay_closure_via_substrate_linkage_bulletproof
+  -- Build the V3-positive bundle
+  refine unified_clay_closure_via_substrate_linkage_v3positive
     { rh_hp_T3sym_positive := ?_,
       rh_hp_program_positive := h_program,
       pvsnp_polylog :=

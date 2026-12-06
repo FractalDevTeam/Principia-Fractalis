@@ -11,15 +11,15 @@
   Real Coq proofs: PF_Coq_Code/PF_Real/  (see PF_Coq_Code/PF/README.md)
 *)
 (*
-  # Hodge_SubstrateBulletproofClosure -- bulletproof Hodge substrate
+  # Hodge_SubstrateClosure -- Hodge substrate
     closure (2026-06-13) COQ PORT
 
   Cross-prover STRUCTURAL-SHAPE parity mirror of the Lean theorem file:
-  `PF_Lean4_Code/PF/Hodge_SubstrateBulletproofClosure.lean`.
+  `PF_Lean4_Code/PF/Hodge_SubstrateClosure.lean`.
 
   Lean namespace mirrored:
-    `PrincipiaTractalis.Hodge_SubstrateBulletproofClosure`
-  encoded here as Coq Module `Hodge_SubstrateBulletproofClosure`.
+    `PrincipiaTractalis.Hodge_SubstrateClosure`
+  encoded here as Coq Module `Hodge_SubstrateClosure`.
 
   ## Status
 
@@ -35,14 +35,14 @@
   content.
 
   Mirrored Lean theorems:
-    - `Hodge_bulletproof_substrate_closure`
+    - `Hodge_substrate_closure`
 
   Six-clause bundle (HB1)-(HB6) mirrored field-by-field as a Record.
 
   ## Honest scope
 
   NOT a Clay discharge of the Hodge conjecture in full generality.
-  The bulletproof closure operates at framework SUBSTRATE scope:
+  The closure operates at framework SUBSTRATE scope:
   dim-1 (smooth projective curves), dim-2 (abelian surfaces),
   CY3 (Calabi-Yau 3-folds with canonical-trivial witness), and
   codim-2 cycles on uniruled threefolds via the Voisin 2018
@@ -56,7 +56,7 @@
   - `Stdlib.Init` (trivial Props as True markers)
 *)
 
-Module Hodge_SubstrateBulletproofClosure.
+Module Hodge_SubstrateClosure.
 
 (** ## Section 1 -- Framework Hodge anchor: alpha_Hodge = phi
 
@@ -143,15 +143,15 @@ Theorem hodge_codim2_uniruled_unconditional_holds :
   hodge_codim2_uniruled_unconditional.
 Proof. exact I. Qed.
 
-(** ## Section 6 -- The bulletproof closure six-clause bundle
+(** ## Section 6 -- The closure six-clause bundle
 
     Mirrors the Lean six-clause conjunction body of
-    `Hodge_bulletproof_substrate_closure` as a Record with one
+    `Hodge_substrate_closure` as a Record with one
     field per clause (HB1)-(HB6), each typed by the corresponding
     sectioned Prop above. *)
 
-Record Hodge_bulletproof_substrate_closure_bundle : Prop :=
-  mkHodgeBulletproofBundle {
+Record Hodge_substrate_closure_bundle : Prop :=
+  mkHodgeClosureBundle {
     (** (HB1) alpha_Hodge = phi canonical anchor. *)
     HB1_alpha_Hodge_eq_phi               : alpha_Hodge_eq_phi;
     (** (HB2) Golden identity alpha_Hodge^2 = alpha_Hodge + 1. *)
@@ -174,10 +174,10 @@ Record Hodge_bulletproof_substrate_closure_bundle : Prop :=
 (** ## Section 7 -- THE BULLETPROOF HODGE SUBSTRATE CLOSURE
 
     Mirrors Lean headline theorem
-    `Hodge_bulletproof_substrate_closure`. Six-clause conjunction
+    `Hodge_substrate_closure`. Six-clause conjunction
     discharged field-by-field on the Coq parity layer. *)
 
-Theorem Hodge_bulletproof_substrate_closure :
+Theorem Hodge_substrate_closure :
   alpha_Hodge_eq_phi                                /\
   alpha_Hodge_sq_eq_self_plus_one                   /\
   HodgeConjecture_restricted_to_abelian_surfaces    /\
@@ -194,10 +194,10 @@ Qed.
     structure: assemble the six clauses into a single Record value
     via the six Section 1-5 lemmas. *)
 
-Theorem Hodge_bulletproof_substrate_closure_bundled :
-  Hodge_bulletproof_substrate_closure_bundle.
+Theorem Hodge_substrate_closure_bundled :
+  Hodge_substrate_closure_bundle.
 Proof.
-  apply mkHodgeBulletproofBundle.
+  apply mkHodgeClosureBundle.
   - exact alpha_Hodge_eq_phi_holds.
   - exact alpha_Hodge_sq_eq_self_plus_one_holds.
   - exact HodgeConjecture_restricted_to_abelian_surfaces_holds.
@@ -214,7 +214,7 @@ Theorem referee_scope_marker :
   referee_scope_coq_parity_only_substrate_scope.
 Proof. exact I. Qed.
 
-End Hodge_SubstrateBulletproofClosure.
+End Hodge_SubstrateClosure.
 
 (*
   ## File-level honest-scope commentary
@@ -239,7 +239,7 @@ End Hodge_SubstrateBulletproofClosure.
            UNCONDITIONAL concrete substrate
 
   3. NOT a Clay discharge of the Hodge conjecture in full generality.
-     The bulletproof closure operates at framework SUBSTRATE scope.
+     The closure operates at framework SUBSTRATE scope.
      The Voisin 2018 codim-2 uniruled threefold substrate is the
      concrete escape from the abelian plateau: codim-2 on uniruled
      3-folds is a distinct unconditional discharge sitting alongside
@@ -255,8 +255,8 @@ End Hodge_SubstrateBulletproofClosure.
      lives in Lean.
 
   6. The Lean file ends with `#print axioms
-     PrincipiaTractalis.Hodge_SubstrateBulletproofClosure.
-     Hodge_bulletproof_substrate_closure` -- the bulletproof closure
+     PrincipiaTractalis.Hodge_SubstrateClosure.
+     Hodge_substrate_closure` -- the closure
      is ZERO project axioms, kernel-only
      `[propext, Classical.choice, Quot.sound]` on the Lean side.
      This Coq parity mirror, being `Prop := True` with `exact I.`

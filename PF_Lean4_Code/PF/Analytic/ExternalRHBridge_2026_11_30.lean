@@ -76,7 +76,7 @@ No `sorry`, no `native_decide`, no project axioms.
 -/
 import PF.SpectralBijection
 import PF.Referee.StandardClayStatements
-import PF.Analytic.HilbertPolyaIdentificationBulletproof
+import PF.Analytic.HilbertPolyaIdentificationPositive
 
 namespace PrincipiaTractalis.ExternalRHBridge
 
@@ -159,7 +159,7 @@ RH.** `HilbertPolyaProgramConjecture_Positive` is
 implication holds for any antecedent and therefore says nothing about the
 operator. This is the cost of the bridge, and it is a theorem, not a remark. -/
 theorem hp_program_inert_given_mathlib_rh (h : _root_.RiemannHypothesis) :
-    PrincipiaTractalis.HilbertPolyaIdentificationBulletproof.HilbertPolyaProgramConjecture_Positive :=
+    PrincipiaTractalis.HilbertPolyaIdentificationPositive.HilbertPolyaProgramConjecture_Positive :=
   fun _ => mathlib_rh_implies_pf_rh h
 
 /-- The inertness in its sharp form: given Mathlib's RH, *every* implication

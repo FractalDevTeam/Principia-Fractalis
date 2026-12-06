@@ -13,7 +13,7 @@ r273's five-layer extended capstone kept two independent
 substrate-closure routes AND a mathlib-native Route B second front on
 literal `Complex.riemannZeta`:
 
-- **C route (bulletproof)**: framework's substrate-linkage discharge.
+- **C route (V3-positive)**: framework's substrate-linkage discharge.
 - **E route (Route B)**: mathlib-native second front, previously
   requiring separate Dirichlet 1858 (r271) hypothesis and a certified
   positive Xi witness.

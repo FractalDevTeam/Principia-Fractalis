@@ -10,7 +10,7 @@ capstone statement: the framework's universal coupling λ_0 = π/(10·α)
 admits CLOSED-FORM CLEAN EXPRESSIONS at multiple α-instances, plus
 the cosmological-constant discharge chain.
 
-This is the definitive Lean record of the framework's current discharge state.
+This is the Lean record of the framework's current discharge state.
 
 ## The capstone
 

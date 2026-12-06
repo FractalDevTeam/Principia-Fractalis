@@ -10,7 +10,7 @@
    Coq cross-prover structural-shape parity for the Lean file
    PF_Lean4_Code/PF/Referee/CrossMillenniumInvariants_Extended_2026_06_19.lean.
 
-   2026-06-19 — Wave 59 bulletproofing: 17 extended cross-Millennium
+   2026-06-19 — Wave 59: 17 extended cross-Millennium
    invariants beyond I1-I12 surfaced and bundled with the baseline
    I1-I12 set, exhibiting 29 axiom-free real-arithmetic constraints
    on the 9 alpha-skeleton unknowns (over-determination ratio 3.22).

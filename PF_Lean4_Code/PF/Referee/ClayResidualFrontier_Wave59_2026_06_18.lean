@@ -33,7 +33,7 @@ atomic facts:
 ONE complete citation showing:
   - The atomic-fact frontier is THREE, not four
   - All six Clay Millennium Problems discharge SIMULTANEOUSLY from
-    the three atomic facts via the bulletproof V3 substrate linkage
+    the three atomic facts via the V3-positive substrate linkage
   - The Wave 59 countability brick is wired into the meta-capstone
   - Each remaining atomic fact has a NAMED published-mathematics or
     manuscript anchor — none is a 100-year-open problem
@@ -54,8 +54,8 @@ open PrincipiaTractalis.PolylogConjectureAttemptWave48
 open PrincipiaTractalis.HilbertPolyaPositiveImageRigidity
 open PrincipiaTractalis.HilbertPolyaPositiveReductionToCountability
 open PrincipiaTractalis.PositiveOnLineZetaOrdinatesCountableDischarge
-open PF.Referee.UnifiedClayClosureLinkageBulletproof
-open PrincipiaTractalis.HilbertPolyaIdentificationBulletproof
+open PF.Referee.UnifiedClayClosureLinkageV3Positive
+open PrincipiaTractalis.HilbertPolyaIdentificationPositive
 open PrincipiaTractalis.TuringEncoding
 open PF.Referee.ClayResidualFrontierMetaCapstone_2026_06_18
 
@@ -66,7 +66,7 @@ open PF.Referee.ClayResidualFrontierMetaCapstone_2026_06_18
     framework's Clay closure residual is exactly THREE atomic facts,
     with countability folded into mathlib.
 
-    The HP-positive field of the bulletproof closure bundle reduces to
+    The HP-positive field of the V3-positive closure bundle reduces to
     `PositiveOnLineZetaZeroOrdinatesNonempty` alone. The P/NP polylog
     field reduces to the canonical-pair pin (Wave 48). The HP-program
     field is unchanged. -/

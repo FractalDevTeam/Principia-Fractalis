@@ -1,7 +1,7 @@
 /-
 # PF.AlphaSkeletonReceipt_2026_06_24
 
-★★★★★★★★ 2026-06-24 — THE SUPREME α-SKELETON RECEIPT.
+★★★★★★★★ 2026-06-24 — THE α-SKELETON RECEIPT.
 
 This file does ONE thing. It imports two existing kernel-only capstones
 that together form the substrate's algebraic backbone, and it conjoins
@@ -52,7 +52,7 @@ namespace AlphaSkeletonReceipt
 open PrincipiaTractalis.AllNineAxisUniquenessBundle
 open PrincipiaTractalis.CrossMillenniumSharedInvariants
 
-/-- **★★★★★★★★ THE SUPREME α-SKELETON RECEIPT ★★★★★★★★** —
+/-- **★★★★★★★★ THE α-SKELETON RECEIPT ★★★★★★★★** —
     the substrate's algebraic backbone in one theorem.
 
     The substrate's nine α-axes are each uniquely determined

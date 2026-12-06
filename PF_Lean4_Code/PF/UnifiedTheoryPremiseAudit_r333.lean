@@ -33,12 +33,12 @@ Its conclusion includes `Clay_RiemannHypothesis_Standard`, which unfolds to
 
     ∀ s : ℂ, 0 < s.re → s.re < 1 → riemannZeta s = 0 → s.re = 1/2
 
-Its hypothesis carries `ClayClosureBundleBulletproof`, whose fields include
+Its hypothesis carries `ClayClosureBundleV3Positive`, whose fields include
 
     rh_hp_T3sym_positive   : PF_T3SymIsHilbertPolyaOperator_Positive
     rh_hp_program_positive : HilbertPolyaProgramConjecture_Positive
 
-and, at `PF/Analytic/HilbertPolyaIdentificationBulletproof.lean:113-114`,
+and, at `PF/Analytic/HilbertPolyaIdentificationPositive.lean:113-114`,
 
     def HilbertPolyaProgramConjecture_Positive : Prop :=
       PF_T3SymIsHilbertPolyaOperator_Positive → RiemannHypothesis
@@ -78,41 +78,41 @@ import PF.PrincipiaFractalisMillenniumCapstoneUniversal_r301
 namespace PrincipiaTractalis
 namespace UnifiedTheoryPremiseAudit
 
-open PrincipiaTractalis.HilbertPolyaIdentificationBulletproof
-open PF.Referee.UnifiedClayClosureLinkageBulletproof
+open PrincipiaTractalis.HilbertPolyaIdentificationPositive
+open PF.Referee.UnifiedClayClosureLinkageV3Positive
 open PF.Analytic.RH_FrameworkStandardDischarge_NamedAnchors_2026_06_19
 open PrincipiaTractalis.PrincipiaFractalisMillenniumCapstoneUniversal
 
 /-! ## §1 — The RH premise entails the RH conclusion by application -/
 
-/-- **★★★ r333.A — THE BULLETPROOF BUNDLE YIELDS RH BY MODUS PONENS ALONE ★★★**
+/-- **★★★ r333.A — THE V3-POSITIVE BUNDLE YIELDS RH BY MODUS PONENS ALONE ★★★**
 
-    Given only a `ClayClosureBundleBulletproof`, `RiemannHypothesis` follows by
+    Given only a `ClayClosureBundleV3Positive`, `RiemannHypothesis` follows by
     applying one field to another. The proof term is
     `h.rh_hp_program_positive h.rh_hp_T3sym_positive` — function application.
 
     No substrate, no α-skeleton, no transfer operator, no box campaign, and no
     other framework content appears in this proof. Whatever the framework
     contributes to the six-axis closure, it does not contribute this. -/
-theorem rh_from_bulletproof_bundle_by_application
-    (h : ClayClosureBundleBulletproof) : RiemannHypothesis :=
+theorem rh_from_v3positive_bundle_by_application
+    (h : ClayClosureBundleV3Positive) : RiemannHypothesis :=
   h.rh_hp_program_positive h.rh_hp_T3sym_positive
 
 /-- **r333.B — the same, stated at the Clay-standard name** the capstone uses in
     its conclusion, so the premise/conclusion coincidence is visible without
     chasing a definitional unfolding. -/
-theorem clay_rh_standard_from_bulletproof_bundle_by_application
-    (h : ClayClosureBundleBulletproof) :
+theorem clay_rh_standard_from_v3positive_bundle_by_application
+    (h : ClayClosureBundleV3Positive) :
     PF.Referee.StandardClayStatements.Clay_RiemannHypothesis_Standard :=
   h.rh_hp_program_positive h.rh_hp_T3sym_positive
 
 /-- **r333.C — and from the universal input** that `r301`'s headline actually
-    takes, via its `bulletproof` projection. This is the premise set of the
+    takes, via its `v3positive` projection. This is the premise set of the
     framework's advertised "TOTAL Millennium position". -/
 theorem clay_rh_standard_from_universal_input_by_application
     (h : ClayClosureBundleUniversal) :
     PF.Referee.StandardClayStatements.Clay_RiemannHypothesis_Standard :=
-  h.bulletproof.rh_hp_program_positive h.bulletproof.rh_hp_T3sym_positive
+  h.v3positive.rh_hp_program_positive h.v3positive.rh_hp_T3sym_positive
 
 /-! ## §2 — A premise that is literally one of the conclusions -/
 
@@ -133,7 +133,7 @@ theorem hardy_premise_equals_conclusion_E2 :
 /-- **r333.E — the second RH citation is definitionally the first.**
 
     `Mayer1991_Cohen2025_substrate_HP_program_citation` is *defined* as
-    `HilbertPolyaProgramConjecture_Positive`, which `ClayClosureBundleBulletproof`
+    `HilbertPolyaProgramConjecture_Positive`, which `ClayClosureBundleV3Positive`
     already carries as `rh_hp_program_positive`. `ClayClosureBundleUniversal`
     therefore requires the same Prop twice, through two differently-named
     fields. -/
@@ -170,10 +170,10 @@ The directive requires a reviewer to see the substantive assumptions from
 the build log. -/
 
 #check @principia_fractalis_millennium_capstone_universal_at_HEAD
-#check @rh_from_bulletproof_bundle_by_application
+#check @rh_from_v3positive_bundle_by_application
 
 #print ClayClosureBundleUniversal
-#print ClayClosureBundleBulletproof
+#print ClayClosureBundleV3Positive
 #print HilbertPolyaProgramConjecture_Positive
 #print Hardy1914_published_theorem_substrate_citation
 #print Mayer1991_Cohen2025_substrate_HP_program_citation
@@ -182,8 +182,8 @@ the build log. -/
 
 /-! ## §4 — Axiom check -/
 
-#print axioms rh_from_bulletproof_bundle_by_application
-#print axioms clay_rh_standard_from_bulletproof_bundle_by_application
+#print axioms rh_from_v3positive_bundle_by_application
+#print axioms clay_rh_standard_from_v3positive_bundle_by_application
 #print axioms clay_rh_standard_from_universal_input_by_application
 #print axioms hardy_premise_equals_conclusion_E2
 #print axioms mayer_citation_equals_hp_program_conjecture

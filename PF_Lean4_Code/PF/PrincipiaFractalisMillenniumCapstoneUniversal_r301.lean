@@ -1,5 +1,5 @@
 /-
-# r301: PRINCIPIA FRACTALIS MILLENNIUM SUPREME CAPSTONE UNIVERSAL
+# r301: PRINCIPIA FRACTALIS MILLENNIUM CAPSTONE UNIVERSAL
 #      — ONE citable input discharges the ENTIRE capstone extended v2 at HEAD
 
 ★ 2026-08-20 r301 — the framework's TOTAL Millennium position at HEAD
@@ -13,7 +13,7 @@ closure AND the r272 Route B mathlib-native second front from ONE
 input.
 
 r301 completes the arc: `ClayClosureBundleUniversal` packages the
-r299 aggregate + bulletproof + Hardy 1914 + Mayer 1991/Cohen 2025
+r299 aggregate + V3-positive + Hardy 1914 + Mayer 1991/Cohen 2025
 citation Props into ONE input record. From this one universal input,
 ALL SIX layers of r299b's capstone extended v2 discharge
 directly — no residual ∀-quantifiers over separate hypothesis inputs
@@ -23,7 +23,7 @@ universal-input consumer.
 ## Framework-first position
 
 r299b's capstone extended v2 statement contains four ∀-
-quantified layers (C via bulletproof, C' via aggregate, D3 via Hardy
+quantified layers (C via V3-positive, C' via aggregate, D3 via Hardy
 + Mayer, E via Dirichlet 1858 for E1 and E2). r301's universal input
 carries witnesses for all four, so r301's capstone universal
 theorem STATES all consequences directly — the total Millennium
@@ -35,11 +35,11 @@ supplied universal input.
 - `ClayClosureBundleUniversal` — 4-component universal substrate-
   closure input:
     1. `aggregate : ClayClosureBundleDualCitationAggregate` (r299)
-    2. `bulletproof : ClayClosureBundleBulletproof` (bulletproof route)
+    2. `v3positive : ClayClosureBundleV3Positive` (V3-positive route)
     3. `hardy1914 : Hardy1914_published_theorem_substrate_citation`
     4. `mayer1991_cohen2025 : Mayer1991_Cohen2025_substrate_HP_program_citation`
 
-- Trivial projection getters: `universalToAggregate`, `universalToBulletproof`.
+- Trivial projection getters: `universalToAggregate`, `universalToV3Positive`.
 
 - `principia_fractalis_millennium_capstone_universal_at_HEAD`
   — THE HEADLINE. From ONE universal input, the framework's TOTAL
@@ -52,7 +52,7 @@ supplied universal input.
 substrate-closure input surface at HEAD. Consume one universal input
 and receive: (A) substrate σ machine capstone, (B) framework α-
 skeleton with r76 doubling identity, (C) six-axis Clay bundle via
-bulletproof route, (C') six-axis Clay bundle via dual-citation
+V3-positive route, (C') six-axis Clay bundle via dual-citation
 aggregate route, (D) RH substrate position (three sub-facts including
 D3 discharge via Hardy + Mayer), and (E) Route B mathlib-native
 second front on literal `Complex.riemannZeta` (two sub-facts).
@@ -83,14 +83,14 @@ open PrincipiaTractalis
 open PrincipiaTractalis.UnifiedClayClosureDualCitationAggregate
 open PrincipiaTractalis.DualCitationAggregateRouteBFullService
 open PrincipiaTractalis.PrincipiaFractalisMillenniumCapstoneExtendedV2
-open PF.Referee.UnifiedClayClosureLinkageBulletproof
+open PF.Referee.UnifiedClayClosureLinkageV3Positive
 open PF.Analytic.RH_FrameworkStandardDischarge_NamedAnchors_2026_06_19
 
 /-! ## §1 The universal substrate-closure input. -/
 
 /-- **`ClayClosureBundleUniversal`** — the framework's TOTAL referee-
 facing substrate-closure input at HEAD. Combines the r299 dual-citation
-aggregate, the bulletproof bundle, and the r273 D3-layer Hardy 1914
+aggregate, the V3-positive bundle, and the r273 D3-layer Hardy 1914
 and Mayer 1991/Cohen 2025 citation Props into ONE citable record.
 
 Consume one universal input and the framework's TOTAL Millennium
@@ -103,7 +103,7 @@ Four components:
      BOTH shoulder-of-giants named anchors per residual leg across
      all four residual legs (r298/r295, r297/r293, r294/r289,
      r296/r292).
-  2. `bulletproof` — the substrate-linkage bulletproof bundle
+  2. `v3positive` — the substrate-linkage V3-positive bundle
      (HP-operator-identification for T³_sym positive + HP-program
      positive + polylog eigenvalue conjecture).
   3. `hardy1914` — Hardy 1914 published-theorem substrate citation
@@ -113,9 +113,9 @@ Four components:
 structure ClayClosureBundleUniversal where
   /-- r299 dual-citation aggregate (8-field, dual-anchoring complete). -/
   aggregate : ClayClosureBundleDualCitationAggregate
-  /-- Substrate-linkage bulletproof bundle (RH via HP-positive + P vs NP
+  /-- Substrate-linkage V3-positive bundle (RH via HP-positive + P vs NP
       via polylog conjecture). -/
-  bulletproof : ClayClosureBundleBulletproof
+  v3positive : ClayClosureBundleV3Positive
   /-- Hardy 1914 published-theorem substrate citation for the RH atomic
       residual (positive on-line ζ-zero nonemptiness). -/
   hardy1914 : Hardy1914_published_theorem_substrate_citation
@@ -131,15 +131,15 @@ def universalToAggregate (h : ClayClosureBundleUniversal) :
     ClayClosureBundleDualCitationAggregate :=
   h.aggregate
 
-/-- **`universalToBulletproof`** — projects the universal input to the
-bulletproof bundle component. -/
-def universalToBulletproof (h : ClayClosureBundleUniversal) :
-    ClayClosureBundleBulletproof :=
-  h.bulletproof
+/-- **`universalToV3Positive`** — projects the universal input to the
+V3-positive bundle component. -/
+def universalToV3Positive (h : ClayClosureBundleUniversal) :
+    ClayClosureBundleV3Positive :=
+  h.v3positive
 
 /-! ## §3 THE HEADLINE — universal input discharges the entire capstone extended v2. -/
 
-/-- **★★★★★★★★★★★★★★★★★★★★★★★★★ (r301) PRINCIPIA FRACTALIS MILLENNIUM SUPREME CAPSTONE UNIVERSAL AT HEAD ★★★★★★★★★★★★★★★★★★★★★★★★★** —
+/-- **★★★★★★★★★★★★★★★★★★★★★★★★★ (r301) PRINCIPIA FRACTALIS MILLENNIUM CAPSTONE UNIVERSAL AT HEAD ★★★★★★★★★★★★★★★★★★★★★★★★★** —
 the framework's TOTAL Millennium position at HEAD as a direct
 implication from ONE citable universal substrate-closure input.
 
@@ -149,7 +149,7 @@ concrete facts on the universal input `h`:
 - **(A)** Substrate σ machine grand capstone: `σ(0) = 1`.
 - **(B)** Framework α-skeleton: α_NS = 3π/2, α_BSD = 3π/4, α_YM = 2,
   α_Poincaré = 1, plus r76 doubling identity α_NS = 2·α_BSD.
-- **(C)** Six-axis Clay bundle via bulletproof route on `h.bulletproof`.
+- **(C)** Six-axis Clay bundle via V3-positive route on `h.v3positive`.
 - **(C')** Six-axis Clay bundle via r299 dual-citation aggregate route
   on `h.aggregate`.
 - **(D)** RH substrate position: `σ(3/2) = 0`, unconditional
@@ -166,7 +166,7 @@ The framework's total position, from ONE input, as ONE theorem.
 Of this theorem's three RH occurrences exactly one was a definitional
 containment. (C') is quantified over `ClayClosureBundleDualCitationAggregate`,
 which carries RH as a field, so delivering RH there was information-free.
-(C) is left intact: its `ClayClosureBundleBulletproof` carries
+(C) is left intact: its `ClayClosureBundleV3Positive` carries
 `HilbertPolyaProgramConjecture_Positive`, an IMPLICATION rather than RH, so
 that conditional is honest. (D3) is also left intact: it is modus ponens
 from `hardy1914` and `mayer1991_cohen2025`, neither of which IS RH — that is
@@ -187,7 +187,7 @@ theorem principia_fractalis_millennium_capstone_universal_at_HEAD
     (PrincipiaTractalis.CrossMillenniumSharedInvariants.α_Poincare = 1) ∧
     (PrincipiaTractalis.CrossMillenniumSharedInvariants.α_NS
       = 2 * PrincipiaTractalis.CrossMillenniumSharedInvariants.α_BSD) ∧
-    -- (C) Six-axis Clay bundle via bulletproof route on h.bulletproof.
+    -- (C) Six-axis Clay bundle via V3-positive route on h.v3positive.
     (PF.Referee.StandardClayStatements.Clay_RiemannHypothesis_Standard ∧
      PF.Referee.StandardClayStatements.Clay_PvsNP_Standard
        PF.Referee.PNPCapstoneTypedBridge.PF_ComplexityEncoding ∧
@@ -226,8 +226,8 @@ theorem principia_fractalis_millennium_capstone_universal_at_HEAD
   obtain ⟨⟨_p, _hp_eq, hA⟩, hB1, hB2, hB3, hB4, hB5, hC_forall, hD1, hD2, hD3_forall,
           hE1_forall, hE2_forall, hCprime_forall⟩ := hV2
   refine ⟨hA, hB1, hB2, hB3, hB4, hB5, ?_, ?_, hD1, hD2, ?_, ?_, ?_⟩
-  · -- (C) six-axis Clay via bulletproof on h.bulletproof.
-    exact hC_forall h.bulletproof
+  · -- (C) six-axis Clay via V3-positive on h.v3positive.
+    exact hC_forall h.v3positive
   · -- (C') six-axis Clay via aggregate on h.aggregate.
     exact hCprime_forall h.aggregate
   · -- (D3) Clay-Standard RH via h.hardy1914 + h.mayer1991_cohen2025.

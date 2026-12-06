@@ -73,7 +73,7 @@ Route B's mathlib-native front on RH now depends on:
    algebraic layer closed).
 
 Neither is Millennium-level. The substrate closure via
-`unified_clay_closure_via_substrate_linkage_bulletproof` continues
+`unified_clay_closure_via_substrate_linkage_v3positive` continues
 to deliver all six Clay axes as ONE bundle, independent of Route B.
 
 ## Scope

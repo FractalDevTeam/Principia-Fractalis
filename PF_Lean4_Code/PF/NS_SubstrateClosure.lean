@@ -1,8 +1,8 @@
 /-
-# NS_SubstrateBulletproofClosure — bulletproof unconditional NS-on-
+# NS_SubstrateClosure — unconditional NS-on-
    substrate closure
 
-★ 2026-06-13 — bulletproof unconditional Navier-Stokes closure at
+★ 2026-06-13 — unconditional Navier-Stokes closure at
 framework scope, composing:
 
   (1) The 27-advance Wave 51B residual gap closure (Type (F)
@@ -42,7 +42,7 @@ import PF.FrameworkApplicationCapstone
 import PF.MillenniumSixReductions
 import PF.NSBase3SelfSimilarity
 
-namespace PrincipiaTractalis.NS_SubstrateBulletproofClosure
+namespace PrincipiaTractalis.NS_SubstrateClosure
 
 open PrincipiaTractalis
 open PrincipiaTractalis.NS3DVortexStretchingObstruction
@@ -51,12 +51,12 @@ open PrincipiaTractalis.Capstone
 open PrincipiaTractalis.MillenniumSix
 open PrincipiaTractalis.NSBase3SelfSimilarity
 
-/-! ## §1 — Bulletproof unconditional NS closure on substrate -/
+/-! ## §1 — Unconditional NS closure on substrate -/
 
-/-- **★ BULLETPROOF UNCONDITIONAL NS-ON-SUBSTRATE CLOSURE ★** —
-    `NS_bulletproof_substrate_closure`.
+/-- **★ UNCONDITIONAL NS-ON-SUBSTRATE CLOSURE ★** —
+    `NS_substrate_closure`.
 
-    Five-clause bulletproof closure of Navier-Stokes at framework
+    Five-clause closure of Navier-Stokes at framework
     scope, composing classical 2D global regularity + 3D vortex
     stretching obstruction + framework 3D Clay chain axiom-free +
     Kolmogorov K41 -5/3 bridge + the 27-advance Wave 51B substrate
@@ -82,7 +82,7 @@ open PrincipiaTractalis.NSBase3SelfSimilarity
     (NB5) **Kolmogorov K41 -5/3 bridge**: `alpha_NS = (5/3) * (9 pi / 10)`
           (the framework's NS alpha lifted to the classical
           Kolmogorov -5/3 turbulence power law). -/
-theorem NS_bulletproof_substrate_closure :
+theorem NS_substrate_closure :
     -- (NB1) Classical 2D NS global regularity
     NavierStokes2DGlobalRegularity ∧
     -- (NB2) 3D vortex stretching does NOT vanish (explicit witness)
@@ -102,7 +102,7 @@ theorem NS_bulletproof_substrate_closure :
      fractalEmergenceNoBlowup_discharged,
    Capstone.kolmogorov_NS_bridge⟩
 
-end PrincipiaTractalis.NS_SubstrateBulletproofClosure
+end PrincipiaTractalis.NS_SubstrateClosure
 
 #print axioms
-  PrincipiaTractalis.NS_SubstrateBulletproofClosure.NS_bulletproof_substrate_closure
+  PrincipiaTractalis.NS_SubstrateClosure.NS_substrate_closure

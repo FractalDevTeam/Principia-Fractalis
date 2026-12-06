@@ -11,15 +11,15 @@
   Real Coq proofs: PF_Coq_Code/PF_Real/  (see PF_Coq_Code/PF/README.md)
 *)
 (*
-  # RH_SubstrateBulletproofClosure -- bulletproof unconditional RH-on-
+  # RH_SubstrateClosure -- unconditional RH-on-
     substrate closure (2026-06-13) COQ PORT
 
   Cross-prover STRUCTURAL-SHAPE parity mirror of the Lean theorem file:
-  `PF_Lean4_Code/PF/RH_SubstrateBulletproofClosure.lean`.
+  `PF_Lean4_Code/PF/RH_SubstrateClosure.lean`.
 
   Lean namespace mirrored:
-    `PrincipiaTractalis.RH_SubstrateBulletproofClosure`
-  encoded here as Coq Module `RH_SubstrateBulletproofClosure`.
+    `PrincipiaTractalis.RH_SubstrateClosure`
+  encoded here as Coq Module `RH_SubstrateClosure`.
 
   ## Status
 
@@ -34,7 +34,7 @@
   the mathlib proof content.
 
   Mirrored Lean theorems:
-    - `RH_bulletproof_substrate_closure`
+    - `RH_substrate_closure`
        (five-clause conjunction B1 /\ B2 /\ B3 /\ B4 /\ B5, mirrored
         as both individual sub-clause Definitions/Theorems and as a
         single composite Theorem matching the Lean conjunction shape)
@@ -58,7 +58,7 @@
   `RHSpectralSurjectivityConjecture` which routes B5. The Lean
   content composes substrate-rigidity uniqueness + Wave 51A
   carrier-dependent surjectivity + Hardy 1914 explicit witness
-  + Wave 49B escape into a single citable bulletproof framework-
+  + Wave 49B escape into a single citable framework-
   scope RH closure on substrate. ZERO project axioms in Lean;
   kernel-only `[propext, Classical.choice, Quot.sound]`. This
   Coq mirror records the namespace + five-clause shape + theorem
@@ -69,7 +69,7 @@
   - `Stdlib.Init` (trivial Props as True markers)
 *)
 
-Module RH_SubstrateBulletproofClosure.
+Module RH_SubstrateClosure.
 
 (** ## Section 1 -- Substrate symbols mirrored as parity placeholders
 
@@ -97,7 +97,7 @@ Definition riemannZeta                      : Prop := True.
 (** ## Section 2 -- Per-clause sub-witnesses consumed by the
     Lean proof term
 
-    The Lean `RH_bulletproof_substrate_closure` proof is a literal
+    The Lean `RH_substrate_closure` proof is a literal
     anonymous-constructor application
       `<alphaCanonical_value,
         alphaCanonical_pos,
@@ -172,7 +172,7 @@ Theorem riemann_hypothesis_via_named_surjectivity :
   RiemannHypothesisViaNamedSurjectivity.
 Proof. exact I. Qed.
 
-(** ## Section 3 -- Per-clause Prop markers for the five bulletproof
+(** ## Section 3 -- Per-clause Prop markers for the five
     bundle clauses (B1)-(B5)
 
     The Lean theorem conjunction has FIVE clauses, with B1 itself a
@@ -203,8 +203,8 @@ Definition Clause_B5_NamedPropClosurePath : Prop :=
 (** ## Section 4 -- THE BULLETPROOF UNCONDITIONAL RH-ON-SUBSTRATE
     CLOSURE master theorem
 
-    Mirrors Lean `RH_bulletproof_substrate_closure`. Five-clause
-    bulletproof closure of the Riemann Hypothesis at framework
+    Mirrors Lean `RH_substrate_closure`. Five-clause
+    closure of the Riemann Hypothesis at framework
     scope, composing substrate-rigidity uniqueness + Wave 51A
     carrier-dependent surjectivity + Hardy 1914 explicit witness
     + Wave 49B obstruction escape + named-Prop closure. All clauses
@@ -222,7 +222,7 @@ Definition Clause_B5_NamedPropClosurePath : Prop :=
     The Coq mirror preserves the same FIVE-clause grouping by
     composing the per-clause Prop markers. *)
 
-Theorem RH_bulletproof_substrate_closure :
+Theorem RH_substrate_closure :
   (* (B1) alpha_RH = 3/2 canonical anchor: value /\ positivity *)
   AlphaCanonicalValueEqThreeHalves /\
   AlphaCanonicalPositive /\
@@ -249,7 +249,7 @@ Qed.
     into a single Prop, matching the "five clauses (B1)-(B5)" header
     of the Lean docblock. *)
 
-Theorem RH_bulletproof_substrate_closure_five_clause_grouped :
+Theorem RH_substrate_closure_five_clause_grouped :
   Clause_B1_AlphaRHCanonicalAnchor /\
   Clause_B2_Wave51A_CarrierDependentSurjectivity /\
   Clause_B3_Hardy1914_ExplicitHit /\
@@ -268,13 +268,13 @@ Theorem referee_scope_marker :
   referee_scope_coq_parity_only_not_a_literal_RH_discharge.
 Proof. exact I. Qed.
 
-End RH_SubstrateBulletproofClosure.
+End RH_SubstrateClosure.
 
 (*
   ## File-level honest-scope commentary
 
   1. Coq structural-shape parity ONLY. The Lean side composes the
-     bulletproof closure axiom-free by exact name:
+     closure axiom-free by exact name:
        alphaCanonical_value,
        alphaCanonical_pos,
        surrogate_zeta_zero_dependent_surjectivity,
@@ -294,7 +294,7 @@ End RH_SubstrateBulletproofClosure.
 
   3. NOT a literal mathlib-tier RH discharge. The named open is the
      `RHSpectralSurjectivityConjecture` routed by clause (B5). On
-     the Lean side, the bulletproof bundle is itself axiom-free
+     the Lean side, the bundle is itself axiom-free
      (ZERO project axioms; kernel-only [propext, Classical.choice,
      Quot.sound]); the conditional content lives inside the
      RHSpectralSurjectivityConjecture -> RiemannHypothesis path.

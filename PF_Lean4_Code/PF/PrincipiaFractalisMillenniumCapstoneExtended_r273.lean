@@ -1,12 +1,12 @@
 /-
-# r273: PRINCIPIA FRACTALIS MILLENNIUM SUPREME CAPSTONE EXTENDED
+# r273: PRINCIPIA FRACTALIS MILLENNIUM CAPSTONE EXTENDED
 #      (adds Route B mathlib-native RH front to r256).
 
 ★ 2026-08-15 r273 — extends r256's four-layer composition with
 a fifth layer (E) capturing the r272 Route B mathlib-native RH-atom
 front. The result is the framework's TOTAL Millennium position at HEAD
 including BOTH:
-- the substrate closure via `unified_clay_closure_via_substrate_linkage_bulletproof`
+- the substrate closure via `unified_clay_closure_via_substrate_linkage_v3positive`
   (all six Clay axes as ONE bundle on PF_*Encoding carriers), and
 - the Route B mathlib-native second front on RH (r272 arc capstone
   on literal `Complex.riemannZeta`).
@@ -31,8 +31,8 @@ substrate ToE.
 - **(B)** Framework α-skeleton: α_NS = 3π/2, α_BSD = 3π/4, α_YM = 2,
   α_Poincaré = 1, plus r76 doubling identity α_NS = 2·α_BSD.
 - **(C)** Six-axis Clay bundle discharge via
-  `unified_clay_closure_via_substrate_linkage_bulletproof` conditional
-  on `ClayClosureBundleBulletproof`.
+  `unified_clay_closure_via_substrate_linkage_v3positive` conditional
+  on `ClayClosureBundleV3Positive`.
 - **(D)** RH substrate position: σ(3/2) = 0, Wave 59 unconditional
   countability, and Clay-Standard reduction to two named published
   citations (Hardy 1914 + Mayer 1991/Cohen 2025).
@@ -87,7 +87,7 @@ theorem principia_fractalis_millennium_capstone_extended_at_HEAD :
     (PrincipiaTractalis.CrossMillenniumSharedInvariants.α_NS
       = 2 * PrincipiaTractalis.CrossMillenniumSharedInvariants.α_BSD) ∧
     -- (C) Six-axis Clay bundle.
-    (∀ (h : PF.Referee.UnifiedClayClosureLinkageBulletproof.ClayClosureBundleBulletproof),
+    (∀ (h : PF.Referee.UnifiedClayClosureLinkageV3Positive.ClayClosureBundleV3Positive),
       PF.Referee.StandardClayStatements.Clay_RiemannHypothesis_Standard ∧
       PF.Referee.StandardClayStatements.Clay_PvsNP_Standard
         PF.Referee.PNPCapstoneTypedBridge.PF_ComplexityEncoding ∧

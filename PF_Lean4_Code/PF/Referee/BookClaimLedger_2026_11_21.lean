@@ -510,7 +510,7 @@ def entry_hp_implies_rh : ClaimEntry where
     its whole content is the refuted front. The register stays `proved` \
     because the Lean implication IS proved -- a true statement about an empty \
     hypothesis class -- and that is exactly why the note has to say so. Use \
-    the _Positive variants in HilbertPolyaIdentificationBulletproof for the \
+    the _Positive variants in HilbertPolyaIdentificationPositive for the \
     live form; ch20 records that their operator premise is discharged \
     unconditionally, leaving the positive program conjecture equivalent to RH \
     itself."

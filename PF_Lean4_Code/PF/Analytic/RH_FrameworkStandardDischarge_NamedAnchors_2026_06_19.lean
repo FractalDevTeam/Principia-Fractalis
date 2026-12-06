@@ -121,7 +121,7 @@ substrate-tier discharge: the citations are named and made
 inspectable, but no longer inhabit the project axiom budget.
 -/
 
-import PF.Analytic.HilbertPolyaIdentificationBulletproof
+import PF.Analytic.HilbertPolyaIdentificationPositive
 import PF.Analytic.HilbertPolyaPositiveReductionToCountability
 import PF.Analytic.PositiveOnLineZetaOrdinatesCountableDischarge
 import PF.Referee.StandardClayStatements
@@ -129,7 +129,7 @@ import PF.Referee.StandardClayStatements
 namespace PF.Analytic.RH_FrameworkStandardDischarge_NamedAnchors_2026_06_19
 
 open PrincipiaTractalis
-open PrincipiaTractalis.HilbertPolyaIdentificationBulletproof
+open PrincipiaTractalis.HilbertPolyaIdentificationPositive
 open PrincipiaTractalis.HilbertPolyaPositiveReductionToCountability
 open PrincipiaTractalis.PositiveOnLineZetaOrdinatesCountableDischarge
 

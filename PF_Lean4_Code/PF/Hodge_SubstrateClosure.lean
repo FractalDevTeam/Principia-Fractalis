@@ -1,8 +1,8 @@
 /-
-# Hodge_SubstrateBulletproofClosure — bulletproof Hodge substrate
+# Hodge_SubstrateClosure — Hodge substrate
    closure
 
-★ 2026-06-13 — bulletproof Hodge closure at framework scope.
+★ 2026-06-13 — Hodge closure at framework scope.
 ZERO project axioms; kernel-only `[propext, Classical.choice, Quot.sound]`.
 -/
 
@@ -13,7 +13,7 @@ import PF.HodgeCalabiYau3FoldSubstrate
 import PF.HodgeCodim2UniruledThreefoldVoisin2018Attempt
 import PF.MillenniumSixReductions
 
-namespace PrincipiaTractalis.Hodge_SubstrateBulletproofClosure
+namespace PrincipiaTractalis.Hodge_SubstrateClosure
 
 open PrincipiaTractalis
 open PrincipiaTractalis.CrossMillenniumSharedInvariants
@@ -23,8 +23,8 @@ open PrincipiaTractalis.HodgeCalabiYau3Fold
 open PrincipiaTractalis.HodgeCodim2UniruledThreefoldVoisin2018Attempt
 open PrincipiaTractalis.MillenniumSix
 
-/-- **★ BULLETPROOF HODGE SUBSTRATE CLOSURE ★** -/
-theorem Hodge_bulletproof_substrate_closure :
+/-- **★ HODGE SUBSTRATE CLOSURE ★** -/
+theorem Hodge_substrate_closure :
     -- (HB1) alpha_Hodge = phi canonical
     (α_Hodge = phi) ∧
     -- (HB2) Golden-ratio identity: alpha_Hodge^2 = alpha_Hodge + 1
@@ -56,7 +56,7 @@ theorem Hodge_bulletproof_substrate_closure :
   · exact hodge_calabi_yau_3fold_full_discharge
   · exact hodge_codim2_uniruled_unconditional
 
-end PrincipiaTractalis.Hodge_SubstrateBulletproofClosure
+end PrincipiaTractalis.Hodge_SubstrateClosure
 
 #print axioms
-  PrincipiaTractalis.Hodge_SubstrateBulletproofClosure.Hodge_bulletproof_substrate_closure
+  PrincipiaTractalis.Hodge_SubstrateClosure.Hodge_substrate_closure

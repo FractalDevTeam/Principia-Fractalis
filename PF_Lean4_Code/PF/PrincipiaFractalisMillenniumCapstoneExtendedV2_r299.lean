@@ -1,5 +1,5 @@
 /-
-# r299: PRINCIPIA FRACTALIS MILLENNIUM SUPREME CAPSTONE EXTENDED V2
+# r299: PRINCIPIA FRACTALIS MILLENNIUM CAPSTONE EXTENDED V2
 #      (adds dual-citation aggregate C'-layer to r273's five-layer total position)
 
 ★ 2026-08-20 r299 — extends r273's five-layer extended capstone
@@ -10,8 +10,8 @@ position at HEAD as ONE theorem carrying SIX layers:
 - (A)  Substrate σ machine grand capstone (r252).
 - (B)  Framework α-skeleton (α_NS = 3π/2, α_BSD = 3π/4, α_YM = 2,
        α_Poincaré = 1, α_NS = 2·α_BSD).
-- (C)  Six-axis Clay bundle via `ClayClosureBundleBulletproof` route
-       (r273 substrate-linkage-bulletproof).
+- (C)  Six-axis Clay bundle via `ClayClosureBundleV3Positive` route
+       (r273 substrate-linkage V3-positive).
 - (C', NEW) Six-axis Clay bundle via r299 dual-citation aggregate route
        (referee-facing honest-scope surface with FULL shoulder-of-
        giants coverage across all four residual legs, both citation
@@ -27,7 +27,7 @@ The 6 Clay axes remain ONE bundle. The C and C' layers are not per-axis
 fragmentation; they are two INDEPENDENT substrate-closure input
 surfaces yielding the same six-axis conjunction:
 
-- **C route (bulletproof)**: input surface tailored to the framework's
+- **C route (V3-positive)**: input surface tailored to the framework's
   own substrate-linkage discharge machinery.
 - **C' route (dual-citation aggregate)**: input surface tailored to
   referee-facing citation traditions, offering dual anchors per leg.
@@ -66,7 +66,7 @@ open PrincipiaTractalis.UnifiedClayClosureDualCitationAggregate
 
 /-- **`principia_fractalis_millennium_capstone_extended_v2_at_HEAD`** —
 the framework's total Millennium position at HEAD including BOTH the
-substrate-linkage-bulletproof C-layer route AND the r299 dual-citation
+substrate-linkage V3-positive C-layer route AND the r299 dual-citation
 aggregate C'-layer route, as ONE theorem.
 
 Layers (A, B, C, D, E) inline the r273 extended capstone.
@@ -101,8 +101,8 @@ theorem principia_fractalis_millennium_capstone_extended_v2_at_HEAD :
     -- (B) r76 doubling identity.
     (PrincipiaTractalis.CrossMillenniumSharedInvariants.α_NS
       = 2 * PrincipiaTractalis.CrossMillenniumSharedInvariants.α_BSD) ∧
-    -- (C) Six-axis Clay bundle via bulletproof route.
-    (∀ (h : PF.Referee.UnifiedClayClosureLinkageBulletproof.ClayClosureBundleBulletproof),
+    -- (C) Six-axis Clay bundle via V3-positive route.
+    (∀ (h : PF.Referee.UnifiedClayClosureLinkageV3Positive.ClayClosureBundleV3Positive),
       PF.Referee.StandardClayStatements.Clay_RiemannHypothesis_Standard ∧
       PF.Referee.StandardClayStatements.Clay_PvsNP_Standard
         PF.Referee.PNPCapstoneTypedBridge.PF_ComplexityEncoding ∧

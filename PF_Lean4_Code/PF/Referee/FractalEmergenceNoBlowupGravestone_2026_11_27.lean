@@ -39,7 +39,7 @@ consumed at **eleven** sites:
 |---|---|
 | `CrossProblemEquivalenceAttack.lean` | 165, 221, 234, 340, 419, 463 |
 | `NSCascadeCrowBound.lean` | 429 |
-| `NS_SubstrateBulletproofClosure.lean` | 102 |
+| `NS_SubstrateClosure.lean` | 102 |
 | `NSBase3SelfSimilarity.lean` | 323 |
 | `NS3DVortexStretchingObstruction.lean` | 524, 606, 753 |
 | `NS2DGlobalRegularity.lean` | 402, 476 |

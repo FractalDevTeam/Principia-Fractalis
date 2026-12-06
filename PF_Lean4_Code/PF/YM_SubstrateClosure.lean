@@ -1,7 +1,7 @@
 /-
-# YM_SubstrateBulletproofClosure — bulletproof YM substrate closure
+# YM_SubstrateClosure — YM substrate closure
 
-★ 2026-06-13 — bulletproof Yang-Mills closure at framework scope.
+★ 2026-06-13 — Yang-Mills closure at framework scope.
 ZERO project axioms; kernel-only `[propext, Classical.choice, Quot.sound]`.
 -/
 
@@ -11,7 +11,7 @@ import PF.YM_BochnerMinlosR4Witness
 import PF.YangMillsMassGapBracket
 import PF.CrossMillenniumSharedInvariants
 
-namespace PrincipiaTractalis.YM_SubstrateBulletproofClosure
+namespace PrincipiaTractalis.YM_SubstrateClosure
 
 open PrincipiaTractalis
 open PrincipiaTractalis.YMInteractingHamiltonianEmpiricalAnchor
@@ -20,8 +20,8 @@ open PrincipiaTractalis.YM_BochnerMinlosR4Witness
 open PrincipiaTractalis.YangMills
 open PrincipiaTractalis.CrossMillenniumSharedInvariants
 
-/-- **★ BULLETPROOF YM SUBSTRATE CLOSURE ★** -/
-theorem YM_bulletproof_substrate_closure :
+/-- **★ YM SUBSTRATE CLOSURE ★** -/
+theorem YM_substrate_closure :
     -- (YB1) alpha_YM = 2 canonical
     (α_YM = 2) ∧
     -- (YB2) Mass gap 1/2 > 0 on 2x2 toy Hamiltonian
@@ -55,7 +55,7 @@ theorem YM_bulletproof_substrate_closure :
    ⟨YangMills.lambda_0_YM_bracket_sharp.left,
     YangMills.lambda_0_YM_bracket_sharp.right⟩⟩
 
-end PrincipiaTractalis.YM_SubstrateBulletproofClosure
+end PrincipiaTractalis.YM_SubstrateClosure
 
 #print axioms
-  PrincipiaTractalis.YM_SubstrateBulletproofClosure.YM_bulletproof_substrate_closure
+  PrincipiaTractalis.YM_SubstrateClosure.YM_substrate_closure

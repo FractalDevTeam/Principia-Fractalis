@@ -148,7 +148,7 @@ partial def conjuncts (e : Expr) : MetaM (Array Expr) := do
     structure-valued fields up to `depth`. Returns `(accessPath, fieldType)`.
 
     Needed because §3.1's circularity is not at the top level: `r301` takes one
-    bundle `h`, and the containment lives at `h.bulletproof.rh_hp_program_positive`. -/
+    bundle `h`, and the containment lives at `h.v3positive.rh_hp_program_positive`. -/
 partial def leafFields (x : Expr) (path : String) (depth : Nat) :
     MetaM (Array (String × Expr)) := do
   if depth == 0 then return #[(path, ← inferType x)]

@@ -14,7 +14,7 @@
    capstone composing the framework's full 2026-06-19 substrate-
    level position including BOTH published-mathematics anchors AND
    empirical-observation anchors into a single citable theorem
-   (45 unconditional + the bulletproofed Clay closure conditional
+   (45 unconditional + the Clay closure conditional
    on Wave 56 published-content capsules + BSD 17-tuple).
 *)
 

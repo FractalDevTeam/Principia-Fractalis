@@ -1,8 +1,8 @@
 /-
-# PNP_SubstrateBulletproofClosure — bulletproof unconditional P vs NP
+# PNP_SubstrateClosure — unconditional P vs NP
    substrate closure
 
-★ 2026-06-13 — bulletproof unconditional P vs NP closure at framework
+★ 2026-06-13 — unconditional P vs NP closure at framework
 scope, composing:
 
   (1) Substrate-rigidity uniqueness forcing α_NP = φ + 1/4
@@ -48,17 +48,17 @@ import PF.PolylogIBMEmpiricalPinDischarge
 import PF.Consciousness.ClinicalCh2Calibration
 import PF.IBMPeaksGaloisPair
 
-namespace PrincipiaTractalis.PNP_SubstrateBulletproofClosure
+namespace PrincipiaTractalis.PNP_SubstrateClosure
 
 open PrincipiaTractalis.PolylogIBMEmpiricalPinDischarge
 open PrincipiaTractalis.Consciousness
 
-/-! ## §1 — Bulletproof unconditional P vs NP closure on substrate -/
+/-! ## §1 — Unconditional P vs NP closure on substrate -/
 
-/-- **★ BULLETPROOF UNCONDITIONAL P vs NP SUBSTRATE CLOSURE ★** —
-    `PNP_bulletproof_substrate_closure`.
+/-- **★ UNCONDITIONAL P vs NP SUBSTRATE CLOSURE ★** —
+    `PNP_substrate_closure`.
 
-    Seven-clause bulletproof closure of P vs NP at framework scope,
+    Seven-clause closure of P vs NP at framework scope,
     composing unconditional spectral gap positivity + unitary
     obstruction + axiom-free NP-quadratic+IBM forcing of α_NP +
     IBM Galois pair structure + clinical Wave 9 cross-domain
@@ -88,7 +88,7 @@ open PrincipiaTractalis.Consciousness
 
     (BP6) **Biconditional named-Prop closure**: under
           `PolylogEigenvalueConjecture`, `Δ > 0 ↔ P ≠ NP`. -/
-theorem PNP_bulletproof_substrate_closure :
+theorem PNP_substrate_closure :
     -- (BP1) unconditional spectral gap anchor
     (|spectral_gap - 0.0539677287| < 1e-8) ∧
     (spectral_gap > 0) ∧
@@ -125,7 +125,7 @@ theorem PNP_bulletproof_substrate_closure :
    alpha_NP_cross_domain_consistency_witness,
    fun hpoly => spectral_gap_iff_P_neq_NP hpoly⟩
 
-end PrincipiaTractalis.PNP_SubstrateBulletproofClosure
+end PrincipiaTractalis.PNP_SubstrateClosure
 
 #print axioms
-  PrincipiaTractalis.PNP_SubstrateBulletproofClosure.PNP_bulletproof_substrate_closure
+  PrincipiaTractalis.PNP_SubstrateClosure.PNP_substrate_closure

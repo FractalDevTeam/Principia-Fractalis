@@ -190,13 +190,13 @@ PF/Wave58/HeadlineEncodingUpgrade2026_06_07Coq.v
 PF/Referee/RefereeIndex.v
 
 # 2026-06-15 — bulletproof substrate closures (Coq mirror parity)
-PF/RH_SubstrateBulletproofClosureCoq.v
-PF/NS_SubstrateBulletproofClosureCoq.v
-PF/YM_SubstrateBulletproofClosureCoq.v
-PF/BSD_SubstrateBulletproofClosureCoq.v
-PF/Hodge_SubstrateBulletproofClosureCoq.v
-PF/PNP_SubstrateBulletproofClosureCoq.v
-PF/Bulletproof_FrameworkClosureCoq.v
+PF/RH_SubstrateClosureCoq.v
+PF/NS_SubstrateClosureCoq.v
+PF/YM_SubstrateClosureCoq.v
+PF/BSD_SubstrateClosureCoq.v
+PF/Hodge_SubstrateClosureCoq.v
+PF/PNP_SubstrateClosureCoq.v
+PF/FrameworkClosureCoq.v
 PF/AlphaSkeletonAlgebraicLocusBundleCoq.v
 
 # 2026-06-15 — 2026-06-13 substrate infrastructure + capstones (Coq mirror parity, 42 files)
@@ -210,7 +210,7 @@ PF/Hodge_FrameworkMillenniumAnswerCoq.v
 PF/FrameworkMillenniumAnswerMasterCoq.v
 PF/PNP_FrameworkMillenniumAnswerCoq.v
 PF/FrameworkRigidityPlusAnswerCoq.v
-PF/SupremeFrameworkAnswerCoq.v
+PF/FrameworkAnswerCoq.v
 PF/Empirical_FrameworkMillenniumEvidenceCoq.v
 PF/TheoreticalPhysics_FrameworkBundleCoq.v
 PF/NS3D_HeatEquationPerModeCoq.v
@@ -246,7 +246,7 @@ PF/NS3D_Wave51BResidualClosedCoq.v
 # 2026-06-15 r2 — Referee-layer capstones (Coq mirror parity)
 PF/Referee/FrameworkFalsifiabilityConditionsCoq.v
 PF/Referee/SubstrateRigidityMasterCapstoneCoq.v
-PF/Referee/PFFrameworkAbsoluteCapstoneCoq.v
+PF/Referee/PFFrameworkCapstoneCoq.v
 PF/Referee/CrossMillenniumMetaClosureCoq.v
 PF/Referee/CrossMillenniumCascadeParameterizedCoq.v
 
@@ -644,8 +644,8 @@ PF/Analytic/HilbertPolyaProgram_Substrate_AnchorsCoq.v
 PF/Empirical/EmpiricalAlphaIdent_Substrate_AnchorsCoq.v
 PF/Referee/ClayResidualFrontierMetaCapstone_2026_06_18Coq.v
 PF/Referee/ClayResidualFrontier_Wave59_2026_06_18Coq.v
-PF/Referee/UnassailableClayClosure_2026_06_18Coq.v
-PF/Referee/UnassailableClayClosure_With_BSD_NamedAnchors_2026_06_19Coq.v
+PF/Referee/ClayClosure_2026_06_18Coq.v
+PF/Referee/ClayClosure_With_BSD_NamedAnchors_2026_06_19Coq.v
 PF/AlgebraicGeometry/MordellWeilRankAgreement17_NamedAnchorsCoq.v
 PF/Referee/CrossMillenniumInvariants_Extended_2026_06_19Coq.v
 PF/Referee/SemanticBridgeAuditTrail_2026_06_19Coq.v

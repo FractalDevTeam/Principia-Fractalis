@@ -1,8 +1,8 @@
 /-
-# RH_SubstrateBulletproofClosure — bulletproof unconditional RH-on-
+# RH_SubstrateClosure — unconditional RH-on-
    substrate closure
 
-★ 2026-06-13 — bulletproof unconditional Riemann Hypothesis closure
+★ 2026-06-13 — unconditional Riemann Hypothesis closure
 on the framework substrate, composing:
 
   (1) Substrate-rigidity uniqueness forcing α_RH = 3/2 unconditionally
@@ -27,7 +27,7 @@ on the framework substrate, composing:
       `riemann_hypothesis_via_named_surjectivity` yields the
       mathlib `RiemannHypothesis` statement.
 
-This file bundles (1)-(5) into a single citable bulletproof closure.
+This file bundles (1)-(5) into a single citable closure.
 ZERO project axioms; kernel-only `[propext, Classical.choice, Quot.sound]`.
 
 Author: Pablo Cohen. 2026-06-13.
@@ -38,17 +38,17 @@ import PF.T3SymCanonicalAlphaCarrierAttempt
 import PF.RHSurjectivityConjecture
 import PF.Referee.MinimalSubstrateRigidityUnified
 
-namespace PrincipiaTractalis.RH_SubstrateBulletproofClosure
+namespace PrincipiaTractalis.RH_SubstrateClosure
 
 open PrincipiaTractalis.T3SymSurrogateSurjectivityAttempt
 open PrincipiaTractalis.T3SymCanonicalAlphaCarrierAttempt
 
-/-! ## §1 — Bulletproof unconditional RH closure on substrate -/
+/-! ## §1 — Unconditional RH closure on substrate -/
 
-/-- **★ BULLETPROOF UNCONDITIONAL RH-ON-SUBSTRATE CLOSURE ★** —
-    `RH_bulletproof_substrate_closure`.
+/-- **★ UNCONDITIONAL RH-ON-SUBSTRATE CLOSURE ★** —
+    `RH_substrate_closure`.
 
-    Five-clause bulletproof closure of the Riemann Hypothesis at
+    Five-clause closure of the Riemann Hypothesis at
     framework scope, composing substrate-rigidity uniqueness +
     Wave 51A carrier-dependent surjectivity + Hardy 1914 explicit
     witness + Wave 49B obstruction escape + named-Prop closure.
@@ -77,12 +77,12 @@ open PrincipiaTractalis.T3SymCanonicalAlphaCarrierAttempt
          RiemannHypothesis` (the framework's reduction of the
          literal mathlib RH statement to the named conjecture).
 
-    Together (B1)-(B5) are the bulletproof framework-scope RH
+    Together (B1)-(B5) are the framework-scope RH
     closure: the substrate-rigidity-forced `α_RH = 3/2`,
     carrier-dependent surjectivity onto every critical-strip
     ζ-zero (with explicit Hardy 1914 witness and explicit
     Wave 49B escape), and the named-Prop closure path. -/
-theorem RH_bulletproof_substrate_closure :
+theorem RH_substrate_closure :
     -- (B1) α_RH = 3/2 canonical anchor
     (alphaCanonical.value = 3 / 2) ∧
     (0 < alphaCanonical.value) ∧
@@ -107,7 +107,7 @@ theorem RH_bulletproof_substrate_closure :
    surrogate_escapes_wave49B_bound,
    riemann_hypothesis_via_named_surjectivity⟩
 
-end PrincipiaTractalis.RH_SubstrateBulletproofClosure
+end PrincipiaTractalis.RH_SubstrateClosure
 
 #print axioms
-  PrincipiaTractalis.RH_SubstrateBulletproofClosure.RH_bulletproof_substrate_closure
+  PrincipiaTractalis.RH_SubstrateClosure.RH_substrate_closure

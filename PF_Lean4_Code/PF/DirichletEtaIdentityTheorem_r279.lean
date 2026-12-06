@@ -93,7 +93,7 @@ r262 numerical positive Xi witness. r279 does NOT reduce Route B's
 residual list; it discharges the SYMBOLIC content of ingredient (4)
 of the four-ingredient Dirichlet 1858 design.
 
-Substrate closure via `unified_clay_closure_via_substrate_linkage_bulletproof`
+Substrate closure via `unified_clay_closure_via_substrate_linkage_v3positive`
 unchanged; all six Clay axes still ONE bundle.
 
 ## Scope

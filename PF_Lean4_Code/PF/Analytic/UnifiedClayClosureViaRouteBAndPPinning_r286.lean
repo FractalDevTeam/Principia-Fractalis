@@ -200,7 +200,7 @@ encodings.
 Composes `bundleViaRouteBAndPPinning_to_routeBAndRH` with r285's
 `unified_clay_closure_via_route_b_and_rh_r285`, which composes
 downstream through r284 → r283 → r282 → the framework's substrate-
-closure theorem `unified_clay_closure_via_substrate_linkage_bulletproof`.
+closure theorem `unified_clay_closure_via_substrate_linkage_v3positive`.
 
 This surfaces the framework's total Millennium position at HEAD as a
 direct implication from FIVE named residuals — with the P-side polylog

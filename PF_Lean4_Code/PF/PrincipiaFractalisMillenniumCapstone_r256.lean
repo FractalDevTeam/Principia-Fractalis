@@ -1,5 +1,5 @@
 /-
-# r256: PRINCIPIA FRACTALIS MILLENNIUM SUPREME CAPSTONE at HEAD.
+# r256: PRINCIPIA FRACTALIS MILLENNIUM CAPSTONE at HEAD.
 
 ★ 2026-08-13 r256 — the framework's total Millennium position at HEAD,
 bundled into ONE referee-facing conjunctive theorem. Four layers of
@@ -13,10 +13,10 @@ kernel-clean substrate + framework content:
       canonical α-skeleton values, cross-Millennium algebraic identities,
       IBM Galois pair over ℚ(√5), and positivity clauses.
 
-  (C) Unified Clay closure via substrate linkage bulletproof (existing):
+  (C) Unified Clay closure via substrate linkage V3-positive (existing):
       the six-axis Clay-Standard bundle discharge on the framework's
       PF encoding carriers, conditional on the three-field
-      `ClayClosureBundleBulletproof`.
+      `ClayClosureBundleV3Positive`.
 
   (D) RH substrate position at HEAD (r255): the four-conjunct
       composition of substrate σ(3/2) = 0, Wave 59 countability, Wave 58/59
@@ -61,7 +61,7 @@ capstone. Kernel-only.
 
 import PF.SubstrateMachineGrandCapstone_r252
 import PF.FrameworkMillenniumAnswerMaster
-import PF.Referee.UnifiedClayClosureLinkageBulletproof
+import PF.Referee.UnifiedClayClosureLinkageV3Positive
 import PF.MillenniumRHSubstratePositionCapstone_r255
 
 open scoped Real
@@ -80,9 +80,9 @@ Four kernel-clean layers, composed:
 - (B) `FrameworkMillenniumAnswerMaster.principia_fractalis_framework_level_millennium_master_answer`
       — the framework's α-skeleton + cross-Millennium identities + IBM
       Galois pair.
-- (C) `PF.Referee.UnifiedClayClosureLinkageBulletproof.unified_clay_closure_via_substrate_linkage_bulletproof`
+- (C) `PF.Referee.UnifiedClayClosureLinkageV3Positive.unified_clay_closure_via_substrate_linkage_v3positive`
       — the six-axis Clay-Standard bundle discharge conditional on
-      `ClayClosureBundleBulletproof`.
+      `ClayClosureBundleV3Positive`.
 - (D) `MillenniumRHSubstratePositionCapstone.millennium_rh_substrate_position_at_HEAD`
       — the four-conjunct RH substrate position bundle.
 
@@ -103,9 +103,9 @@ theorem principia_fractalis_millennium_capstone_at_HEAD :
     -- (B) r76 doubling identity.
     (PrincipiaTractalis.CrossMillenniumSharedInvariants.α_NS
       = 2 * PrincipiaTractalis.CrossMillenniumSharedInvariants.α_BSD) ∧
-    -- (C) The six-axis Clay bundle: for every `ClayClosureBundleBulletproof`,
+    -- (C) The six-axis Clay bundle: for every `ClayClosureBundleV3Positive`,
     -- all six Clay-Standard statements hold on the PF encodings.
-    (∀ (h : PF.Referee.UnifiedClayClosureLinkageBulletproof.ClayClosureBundleBulletproof),
+    (∀ (h : PF.Referee.UnifiedClayClosureLinkageV3Positive.ClayClosureBundleV3Positive),
       PF.Referee.StandardClayStatements.Clay_RiemannHypothesis_Standard ∧
       PF.Referee.StandardClayStatements.Clay_PvsNP_Standard
         PF.Referee.PNPCapstoneTypedBridge.PF_ComplexityEncoding ∧
@@ -140,7 +140,7 @@ theorem principia_fractalis_millennium_capstone_at_HEAD :
     exact PrincipiaTractalis.CrossMillenniumSharedInvariants.α_NS_eq_two_α_BSD
   · -- (C) Six-axis Clay bundle discharge.
     intro h
-    exact PF.Referee.UnifiedClayClosureLinkageBulletproof.unified_clay_closure_via_substrate_linkage_bulletproof h
+    exact PF.Referee.UnifiedClayClosureLinkageV3Positive.unified_clay_closure_via_substrate_linkage_v3positive h
   · -- (D) σ(3/2) = 0
     exact PrincipiaTractalis.SigmaAbscissa.sigma_three_halves
   · -- (D) Wave 59 countability

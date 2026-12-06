@@ -1,7 +1,7 @@
 /-
 # PF.Referee.ClayClosure_With_BSD_NamedAnchors_2026_06_19
 
-★★★★★★★★ 2026-06-19 — BULLETPROOFING META-CAPSTONE composing the
+★★★★★★★★ 2026-06-19 — CLOSURE META-CAPSTONE composing the
 2026-06-18 Clay closure with the BSD Phase 1 named-anchor
 audit-trail capstone into a single citable position.
 
@@ -29,7 +29,7 @@ named individually by the published-rank-computation anchor:
 
 This file's capstone exhibits the framework's substrate-level Clay
 closure AND the per-curve named-anchor BSD audit-trail as a single
-citation point, threaded through the bulletproof V3 linkage.
+citation point, threaded through the V3-positive linkage.
 
 ## Axiom budget
 
@@ -46,9 +46,9 @@ open PF.Referee.ClayClosure_2026_06_18
 open PF.AlgebraicGeometry.MordellWeilRankAgreement17
 open PF.AlgebraicGeometry.MordellWeilGroup
 
-/-! ## §1 — Bulletproofed closure under all three substrate-anchor families -/
+/-! ## §1 — Closure under all three substrate-anchor families -/
 
-/-- **★★★★★★★★ THE 2026-06-19 BULLETPROOFED CLAY CLOSURE ★★★★★★★★** —
+/-- **★★★★★★★★ THE 2026-06-19 CLAY CLOSURE ★★★★★★★★** —
     single citable theorem exhibiting:
 
     (i) the framework's substrate-level closure of all six Clay
@@ -64,11 +64,11 @@ open PF.AlgebraicGeometry.MordellWeilGroup
     BOTH conditioned on their respective named-anchor families. The
     named anchors are auditable; the composition is machine-checked
     against the standard Lean kernel trio. -/
-theorem framework_bulletproofed_clay_closure_2026_06_19
+theorem framework_clay_closure_2026_06_19
     (h_nonempty_capsule :
       PrincipiaTractalis.HilbertPolyaPositiveReductionToCountability.PositiveOnLineZetaZeroOrdinatesNonempty)
     (h_program_capsule :
-      PrincipiaTractalis.HilbertPolyaIdentificationBulletproof.HilbertPolyaProgramConjecture_Positive)
+      PrincipiaTractalis.HilbertPolyaIdentificationPositive.HilbertPolyaProgramConjecture_Positive)
     (h_alpha_capsule :
       PrincipiaTractalis.PolylogConjectureAttemptWave47.EmpiricalAlphaIdentificationHypothesis)
     (hMW : AllSeventeenMordellWeilRanksKnown_namedAnchors) :
@@ -121,7 +121,7 @@ was this theorem's own hypothesis arriving back through
 hypothesis dead, so it is gone and the theorem has **no binders**. The BSD
 17-curve clause is untouched and was always axiom-free.
 -/
-theorem framework_bulletproofed_all_four_plus_BSD_substrate_inhabitance :
+theorem framework_all_four_plus_BSD_substrate_inhabitance :
     -- Substrate-anchor-tier atomic facts. The four-anchor disjunction was
     -- removed as a delivered conjunct — it was this theorem's own hypothesis
     -- handed back (O-CIRC repair 2026-11-28), which left the hypothesis dead.
@@ -135,10 +135,10 @@ theorem framework_bulletproofed_all_four_plus_BSD_substrate_inhabitance :
 
 /-! ## §3 — Scope statement (no-axiom typed Prop) -/
 
-/-! **Scope-statement marker for the 2026-06-19 bulletproofed closure.**
+/-! **Scope-statement marker for the 2026-06-19 closure.**
 
     Substrate-level closure of the typed-Prop contract via the
-    bulletproof V3 linkage, now bundled with the per-curve named-anchor
+    V3-positive linkage, now bundled with the per-curve named-anchor
     BSD audit-trail. All composition is machine-checked against the
     standard Lean kernel trio. The substrate's distinctive bundle
     thesis stands: the six Clay axes are co-implied, not independent,
@@ -147,4 +147,4 @@ theorem framework_bulletproofed_all_four_plus_BSD_substrate_inhabitance :
 end PF.Referee.ClayClosure_With_BSD_NamedAnchors_2026_06_19
 
 -- Axiom check. Expected: `[propext, Classical.choice, Quot.sound]`.
-#print axioms PF.Referee.ClayClosure_With_BSD_NamedAnchors_2026_06_19.framework_bulletproofed_clay_closure_2026_06_19
+#print axioms PF.Referee.ClayClosure_With_BSD_NamedAnchors_2026_06_19.framework_clay_closure_2026_06_19

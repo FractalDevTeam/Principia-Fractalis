@@ -160,7 +160,7 @@ Composes `bundleViaRouteBAndRH_to_hardyAndRH` with r284's
 `unified_clay_closure_via_hardy_and_rh_r284`, which in turn composes
 downstream through r283's polylog atomic composition, r282's Hardy-
 atomic reduction, and finally the framework's substrate-closure
-theorem `unified_clay_closure_via_substrate_linkage_bulletproof`.
+theorem `unified_clay_closure_via_substrate_linkage_v3positive`.
 
 This surfaces the framework's total Millennium position at HEAD as a
 direct implication from FIVE named residuals — with the Hardy 1914

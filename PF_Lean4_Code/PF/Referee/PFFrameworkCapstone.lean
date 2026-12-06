@@ -10,7 +10,7 @@ total content. Composes:
     minimal hypothesis set (9 invariants + Perelman anchor + 3
     positivities), the substrate forces the framework's full
     algebraic + IBM + consciousness + group-theoretic + cosmological
-    content (M1-M9 from the ultimate master capstone, plus the
+    content (M1-M9 from the master capstone, plus the
     143-problem coherence).
 
   * **Perelman-anchored simultaneous Clay closure** (existing

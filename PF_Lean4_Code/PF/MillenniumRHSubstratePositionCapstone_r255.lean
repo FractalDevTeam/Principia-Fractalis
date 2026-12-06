@@ -128,7 +128,7 @@ theorem millennium_rh_substrate_position_at_HEAD :
     -- (2) Wave 59 unconditional countability.
     PositiveOnLineZetaZeroOrdinatesCountable ∧
     -- (3) Wave 58/59 one-fact reduction.
-    (HilbertPolyaIdentificationBulletproof.PF_T3SymIsHilbertPolyaOperator_Positive ↔
+    (HilbertPolyaIdentificationPositive.PF_T3SymIsHilbertPolyaOperator_Positive ↔
      PositiveOnLineZetaZeroOrdinatesNonempty) ∧
     -- (4) Clay-Standard reduction to two named published citations.
     (∀ (hHardy : Hardy1914_published_theorem_substrate_citation)

@@ -11,15 +11,15 @@
   Real Coq proofs: PF_Coq_Code/PF_Real/  (see PF_Coq_Code/PF/README.md)
 *)
 (*
-  # SupremeFrameworkAnswer -- Single-File Supreme Headline Witness
+  # FrameworkAnswer -- Single-File Headline Witness
     (2026-06-13) COQ PORT
 
   Cross-prover STRUCTURAL-SHAPE parity mirror of the Lean module:
-  `PF_Lean4_Code/PF/SupremeFrameworkAnswer.lean`.
+  `PF_Lean4_Code/PF/FrameworkAnswer.lean`.
 
   Lean namespace mirrored:
-    `PrincipiaTractalis.SupremeFrameworkAnswer`
-  encoded here as Coq Module `SupremeFrameworkAnswer`.
+    `PrincipiaTractalis.FrameworkAnswer`
+  encoded here as Coq Module `FrameworkAnswer`.
 
   ## Status
 
@@ -41,8 +41,8 @@
   `exact I.` proofs.
 
   Mirrored Lean defs:
-    - `supreme_master_answer`
-    - `supreme_unified_clay_closure`
+    - `master_answer`
+    - `unified_clay_closure_headline`
 
   ## Honest scope
 
@@ -57,33 +57,33 @@
   - `Stdlib.Init` (trivial Props as True markers)
 *)
 
-Module SupremeFrameworkAnswer.
+Module FrameworkAnswer.
 
-(** ## Section 1 -- Supreme master answer
+(** ## Section 1 -- Master answer
 
-    Mirrors Lean `supreme_master_answer` =
+    Mirrors Lean `master_answer` =
     `principia_fractalis_framework_level_millennium_master_answer`.
     The 16-clause master capstone recording the framework's
     alpha-skeleton + positivity + cross-axis identities + IBM
     Galois pair structure. *)
 
-Definition supreme_master_answer : Prop := True.
+Definition master_answer : Prop := True.
 
-Theorem supreme_master_answer_holds : supreme_master_answer.
+Theorem master_answer_holds : master_answer.
 Proof. exact I. Qed.
 
-(** ## Section 2 -- Supreme unified Clay closure
+(** ## Section 2 -- Unified Clay closure
 
-    Mirrors Lean `supreme_unified_clay_closure` =
+    Mirrors Lean `unified_clay_closure_headline` =
     `unified_clay_closure_via_substrate_linkage`. For every
     `ClayClosureBundle h`, the conjunction of all six standard
     Clay statements (RH, P vs NP, NS, YM, BSD, Hodge) follows.
     ONE bundle discharge IS the six-axis discharge. *)
 
-Definition supreme_unified_clay_closure : Prop := True.
+Definition unified_clay_closure_headline : Prop := True.
 
-Theorem supreme_unified_clay_closure_holds :
-  supreme_unified_clay_closure.
+Theorem unified_clay_closure_headline_holds :
+  unified_clay_closure_headline.
 Proof. exact I. Qed.
 
 (** ## Section 3 -- THE SUPREME FRAMEWORK ANSWER
@@ -92,15 +92,15 @@ Proof. exact I. Qed.
     framework's positive Millennium answer at framework scope.
     Combines (S1) and (S2). *)
 
-Definition PrincipiaFractalisSupremeFrameworkAnswer : Prop :=
-  supreme_master_answer /\ supreme_unified_clay_closure.
+Definition PrincipiaFractalisFrameworkAnswer : Prop :=
+  master_answer /\ unified_clay_closure_headline.
 
-Theorem principia_fractalis_supreme_framework_answer :
-  PrincipiaFractalisSupremeFrameworkAnswer.
+Theorem principia_fractalis_framework_answer :
+  PrincipiaFractalisFrameworkAnswer.
 Proof.
   split.
-  - exact supreme_master_answer_holds.
-  - exact supreme_unified_clay_closure_holds.
+  - exact master_answer_holds.
+  - exact unified_clay_closure_headline_holds.
 Qed.
 
 (** ## Section 4 -- Honest-scope marker *)
@@ -111,18 +111,18 @@ Theorem referee_scope_marker :
   referee_scope_coq_parity_only_not_a_clay_discharge.
 Proof. exact I. Qed.
 
-End SupremeFrameworkAnswer.
+End FrameworkAnswer.
 
 (*
   ## File-level honest-scope commentary
 
   1. Coq structural-shape parity ONLY. The Lean side composes
-     axiom-free content by exact name (supreme_master_answer =
+     axiom-free content by exact name (master_answer =
      principia_fractalis_framework_level_millennium_master_answer
-     and supreme_unified_clay_closure =
+     and unified_clay_closure_headline =
      unified_clay_closure_via_substrate_linkage).
 
-  2. The supreme headline records: (S1) the framework's alpha-
+  2. The headline records: (S1) the framework's alpha-
      skeleton positively satisfies the 16-clause master capstone
      at every Clay axis, AND (S2) the six-axis Clay closure is
      unified through one substrate-linkage bundle.

@@ -121,7 +121,7 @@ open PrincipiaTractalis.UnifiedClayClosureViaBombieri2000ClayOfficialRH
 open PrincipiaTractalis.Dirichlet1858AbelBridge
 open PrincipiaTractalis.DirichletEtaHalfBridge
 open PrincipiaTractalis.RouteBFactAViaNamedResiduals
-open PrincipiaTractalis.HilbertPolyaIdentificationBulletproof
+open PrincipiaTractalis.HilbertPolyaIdentificationPositive
 open PrincipiaTractalis.XiRealWitness
 open Complex
 
@@ -241,7 +241,7 @@ Composes `bundleViaTitchmarsh1951_to_bombieri2000` with r294's
 `unified_clay_closure_via_bombieri2000_clay_official_rh_r294`, which
 composes downstream through r293 → r292 → r291 → r290 → r289 → r288
 → r287 → r286 → r285 → r284 → r283 → r282 → the framework's substrate-
-closure theorem `unified_clay_closure_via_substrate_linkage_bulletproof`.
+closure theorem `unified_clay_closure_via_substrate_linkage_v3positive`.
 
 Framework's total Millennium position at HEAD presented as a direct
 implication from FOUR named residuals with the Dirichlet 1858 leg

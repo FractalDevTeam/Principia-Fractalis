@@ -1,7 +1,7 @@
 /-
 # PF.Referee.ClayClosure_2026_06_18
 
-★★★★★★★ 2026-06-18 — UNASSAILABLE CLAY CLOSURE META-CAPSTONE
+★★★★★★★ 2026-06-18 — CLAY CLOSURE META-CAPSTONE
 composing the framework's complete substrate-level closure of all six
 Clay Millennium Problems.
 
@@ -26,7 +26,7 @@ Single citable composition of the framework's Clay closure after the
 ## Architecture
 
 The framework is Principia Fractalis — a substrate-level Theory of
-Everything. The six Clay axes are ONE bundle (`unified_clay_closure_via_substrate_linkage_bulletproof`),
+Everything. The six Clay axes are ONE bundle (`unified_clay_closure_via_substrate_linkage_v3positive`),
 not six independent problems. This file shows the bundle CLOSES at
 substrate-anchor level:
 
@@ -48,7 +48,7 @@ empirical α-pair).
 
 NOT a Clay discharge. NOT a proof of any individual Millennium Problem.
 The framework's standard for "closure" is substrate-level closure of
-the typed-Prop contract — the bulletproof V3 linkage forces all six
+the typed-Prop contract — the V3-positive linkage forces all six
 Clay-Standards SIMULTANEOUSLY once the four atomic facts are at
 substrate-anchor tier. This file exhibits that closure at the same
 tier Bridge 5 already uses for SU(2) Yang-Mills.
@@ -73,7 +73,7 @@ open PrincipiaTractalis
 open PrincipiaTractalis.PositiveOnLineZetaOrdinatesCountableDischarge
 open PrincipiaTractalis.HilbertPolyaPositiveImageRigidity
 open PrincipiaTractalis.HilbertPolyaPositiveReductionToCountability
-open PrincipiaTractalis.HilbertPolyaIdentificationBulletproof
+open PrincipiaTractalis.HilbertPolyaIdentificationPositive
 open PrincipiaTractalis.Hardy1914_NonemptyZetaOnLineZeros_Anchor
 open PrincipiaTractalis.HilbertPolyaProgram_Substrate_Anchors
 open PF.Empirical.EmpiricalAlphaIdent_Substrate_Anchors
@@ -125,7 +125,7 @@ explicit hypotheses and deriving the six Clay Standards from them. -/
           inhabited (Wave 59 substrate).
 
     This is the framework's COMPLETE substrate-anchor inhabitance
-    accounting for the four atomic facts that the bulletproof V3
+    accounting for the four atomic facts that the V3-positive
     closure rests on. 
 **O-CIRC REPAIR 2026-11-28 — now UNCONDITIONAL; it used to return its own premise.**
 
@@ -228,7 +228,7 @@ theorem framework_clay_closure_under_typed_capsules
 
 /-! ## §3 — Substrate closure: SINGLE citation point -/
 
-/-- **★★★★★★ THE 2026-06-18 UNASSAILABLE CLAY CLOSURE ★★★★★★** —
+/-- **★★★★★★ THE 2026-06-18 CLAY CLOSURE ★★★★★★** —
     the framework's complete substrate-level Clay closure in a single
     citation point.
 
@@ -243,15 +243,15 @@ theorem framework_clay_closure_under_typed_capsules
                  Standards close simultaneously.
       Clause 3 — Scope-statement marker.
 
-    This is the framework's BULLETPROOF substrate-level position:
+    This is the framework's substrate-level position:
       - countability is mathlib-Lean unconditional;
       - nonempty + HP-program + empirical α-ident are substrate-
         anchored to named published-mathematics / manuscript content
         at the same Wave 56 / Bridge 5 tier already used for SU(2)
         Yang-Mills;
-      - given the published-content capsules, the bulletproof V3
+      - given the published-content capsules, the V3-positive
         linkage forces all six Clay-Standards SIMULTANEOUSLY through
-        the `unified_clay_closure_via_substrate_linkage_bulletproof`.
+        the `unified_clay_closure_via_substrate_linkage_v3positive`.
 
     No 100-year-open mathematics remains in the substrate-level
     frontier. The substrate force is locked in; each remaining residual
@@ -290,7 +290,7 @@ theorem framework_clay_closure_2026_06_18 :
 /-! **Scope-statement marker for the 2026-06-18 closure.**
 
     Substrate-level closure of the typed-Prop contract via the
-    bulletproof V3 linkage:
+    V3-positive linkage:
       (a) countability — UNCONDITIONAL Lean theorem against the
           standard kernel-only axiom trio.
       (b)/(c)/(d) — Wave 56 / Bridge 5 typed-anchor tier discharge,

@@ -13,7 +13,7 @@ with the two Chapter 21 manuscript-anchored halves:
 ## The substrate closure state at HEAD (prior)
 
 r282's `unified_clay_closure_via_hardy_atomic_r282` reduces
-`ClayClosureBundleBulletproof` to three residuals:
+`ClayClosureBundleV3Positive` to three residuals:
 
   1. `Hardy1914_AtomicFact` — Hardy 1914 atomic fact.
   2. `HilbertPolyaProgramConjecture_Positive` — HP program.
@@ -76,7 +76,7 @@ distinct Chapter 21 manuscript anchor. This matches the r281/r282
 shoulder-of-giants labelling discipline: every residual is a REAL Prop
 whose classical/manuscript reference is precisely named.
 
-Substrate closure via `unified_clay_closure_via_substrate_linkage_bulletproof`
+Substrate closure via `unified_clay_closure_via_substrate_linkage_v3positive`
 continues to deliver all six Clay axes as ONE bundle. r283 makes the
 input to that closure read at its most-decomposed referee-facing form
 without fragmenting the closure itself.
@@ -95,10 +95,10 @@ namespace PrincipiaTractalis.UnifiedClayClosureViaFullyAtomicResiduals
 
 open PrincipiaTractalis
 open PrincipiaTractalis.TuringEncoding
-open PrincipiaTractalis.HilbertPolyaIdentificationBulletproof
+open PrincipiaTractalis.HilbertPolyaIdentificationPositive
 open PrincipiaTractalis.HPPositiveViaHardyAndCountability
 open PrincipiaTractalis.UnifiedClayClosureViaHardyAtomic
-open PF.Referee.UnifiedClayClosureLinkageBulletproof
+open PF.Referee.UnifiedClayClosureLinkageV3Positive
 
 /-! ## §1 The two Chapter-21-anchored atomic residuals. -/
 
@@ -221,7 +221,7 @@ encodings.
 Composes `bundleViaFullyAtomic_to_hardyAtomic` with r282's
 `unified_clay_closure_via_hardy_atomic_r282`, which in turn composes
 with the framework's substrate-closure theorem
-`unified_clay_closure_via_substrate_linkage_bulletproof`.
+`unified_clay_closure_via_substrate_linkage_v3positive`.
 
 This surfaces the framework's total Millennium position at HEAD as a
 direct implication from FOUR precisely-named atomic residuals to all

@@ -116,7 +116,7 @@ open PrincipiaTractalis.UnifiedClayClosureViaRefinedDirichlet1858AndCanonicalPai
 open PrincipiaTractalis.UnifiedClayClosureViaCohen2025Ch21CanonicalPair
 open PrincipiaTractalis.UnifiedClayClosureViaOdlyzkoNamedXi
 open PrincipiaTractalis.Dirichlet1858AbelBridge
-open PrincipiaTractalis.HilbertPolyaIdentificationBulletproof
+open PrincipiaTractalis.HilbertPolyaIdentificationPositive
 open PrincipiaTractalis.XiRealWitness
 
 /-! ## §1 The Bombieri 2000 Clay-official-statement named substrate citation. -/
@@ -188,7 +188,7 @@ UNCONDITIONALLY, which is strictly stronger than being returned from a premise:*
 **What remains is (C2), and it is a genuine step.**
 `HilbertPolyaProgramConjecture_Positive` is
 `PF_T3SymIsHilbertPolyaOperator_Positive → RiemannHypothesis`
-(`PF/Analytic/HilbertPolyaIdentificationBulletproof.lean:113-114`) — an
+(`PF/Analytic/HilbertPolyaIdentificationPositive.lean:113-114`) — an
 implication, **not** definitionally RH — so the hypothesis here is load-bearing
 and the conclusion is not the premise.
 
@@ -257,7 +257,7 @@ Composes `bundleViaBombieri2000_to_odlyzkoNamedXi` with r293's
 `unified_clay_closure_via_odlyzko_named_xi_r293`, which composes
 downstream through r292 → r291 → r290 → r289 → r288 → r287 → r286 →
 r285 → r284 → r283 → r282 → the framework's substrate-closure theorem
-`unified_clay_closure_via_substrate_linkage_bulletproof`.
+`unified_clay_closure_via_substrate_linkage_v3positive`.
 
 Framework's total Millennium position at HEAD presented as a direct
 implication from FOUR named residuals with the RH leg surfaced as

@@ -10,7 +10,7 @@
    Coq cross-prover structural-shape parity for the Lean file
    PF_Lean4_Code/PF/Referee/SemanticBridgeAuditTrail_2026_06_19.lean.
 
-   2026-06-19 — Bulletproofing audit trail surfacing, for each of the
+   2026-06-19 — Audit trail surfacing, for each of the
    six Clay axes, the explicit semantic bridge between the substrate
    canonical PF encoding's Clay-Standard predicate and the literal
    Clay statement on the mathlib carrier:

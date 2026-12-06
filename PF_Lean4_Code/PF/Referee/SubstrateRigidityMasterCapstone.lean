@@ -286,9 +286,9 @@ theorem substrate_rigidity_extended_master_capstone
   · exact unified_minimal_forces_consciousness_mass_NP_fibre_product_one
             u hM h_P h_P_pos h_Hodge_pos h_QG_pos
 
-/-! ## §7 — The 9-clause ULTIMATE master capstone -/
+/-! ## §7 — The 9-clause master capstone -/
 
-/-- **★★★★★★★★★ THE ULTIMATE SUBSTRATE-RIGIDITY MASTER CAPSTONE ★★★★★★★★★** —
+/-- **★★★★★★★★★ THE SUBSTRATE-RIGIDITY MASTER CAPSTONE ★★★★★★★★★** —
     `substrate_rigidity_master_capstone_m6_m9`.
 
     Single citable theorem consolidating the ENTIRE night's

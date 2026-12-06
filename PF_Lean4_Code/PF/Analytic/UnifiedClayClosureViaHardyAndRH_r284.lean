@@ -89,7 +89,7 @@ namespace PrincipiaTractalis.UnifiedClayClosureViaHardyAndRH
 
 open PrincipiaTractalis
 open PrincipiaTractalis.TuringEncoding
-open PrincipiaTractalis.HilbertPolyaIdentificationBulletproof
+open PrincipiaTractalis.HilbertPolyaIdentificationPositive
 open PrincipiaTractalis.HPPositiveViaHardyAndCountability
 open PrincipiaTractalis.UnifiedClayClosureViaHardyAtomic
 open PrincipiaTractalis.UnifiedClayClosureViaFullyAtomicResiduals
@@ -156,7 +156,7 @@ Composes `bundleViaHardyAndRH_to_fullyAtomic` with r283's
 `unified_clay_closure_via_fully_atomic_r283`, which in turn composes
 with r282's `unified_clay_closure_via_hardy_atomic_r282` and the
 framework's substrate-closure theorem
-`unified_clay_closure_via_substrate_linkage_bulletproof`.
+`unified_clay_closure_via_substrate_linkage_v3positive`.
 
 This surfaces the framework's total Millennium position at HEAD as a
 direct implication from FOUR precisely-named residuals — with the

@@ -11,15 +11,15 @@ Single citable theorem exhibiting that the framework's substrate-
 level position at HEAD comprises FIVE simultaneously-holding
 substrate components:
 
-  (A) UNASSAILABLE CLAY CLOSURE (2026-06-18) —
+  (A) CLAY CLOSURE (2026-06-18) —
       `framework_clay_closure_2026_06_18`. The substrate's
       bundle-thesis discharge of the six remaining Clay-standard
       predicates on their canonical PF encodings, conditional on the
       three Wave 56 typed published-content capsules (nonempty,
       HP-program, empirical alpha-ident).
 
-  (B) BULLETPROOFED CLOSURE (2026-06-19) —
-      `framework_bulletproofed_clay_closure_2026_06_19`. The 2026-06-18
+  (B) CLOSURE (2026-06-19) —
+      `framework_clay_closure_2026_06_19`. The 2026-06-18
       closure composed with the BSD Phase 1 17-curve
       LMFDB Mordell-Weil rank agreement under explicit named-anchor
       audit trail.
@@ -94,7 +94,7 @@ open PF.AlgebraicGeometry.MordellWeilRankAgreement17
     The five-axis 35-anchor inhabitance is the framework's
     UNCONDITIONAL substrate-level position. Components (D)
     algebraic over-determination, (C) semantic-bridge audit trail,
-    and (B) bulletproofed Clay closure are conditional and bundled
+    and (B) Clay closure are conditional and bundled
     in `principia_fractalis_unified_substrate_position_2026_06_19`
     below. -/
 theorem principia_fractalis_unified_substrate_position_2026_06_19_unconditional :
@@ -170,12 +170,12 @@ theorem principia_fractalis_unified_substrate_position_2026_06_19
     (h_nonempty :
       PrincipiaTractalis.HilbertPolyaPositiveReductionToCountability.PositiveOnLineZetaZeroOrdinatesNonempty)
     (h_program :
-      PrincipiaTractalis.HilbertPolyaIdentificationBulletproof.HilbertPolyaProgramConjecture_Positive)
+      PrincipiaTractalis.HilbertPolyaIdentificationPositive.HilbertPolyaProgramConjecture_Positive)
     (h_alpha :
       PrincipiaTractalis.PolylogConjectureAttemptWave47.EmpiricalAlphaIdentificationHypothesis)
     (hBSD :
       PF.AlgebraicGeometry.MordellWeilRankAgreement17.AllSeventeenMordellWeilRanksKnown_namedAnchors) :
-    -- (A) + (B) The bulletproofed Clay closure (six-Clay-Standard
+    -- (A) + (B) The Clay closure (six-Clay-Standard
     --           simultaneous closure on canonical PF encodings AND
     --           BSD 17-curve LMFDB MW rank agreement under named
     --           anchors)
@@ -191,7 +191,7 @@ theorem principia_fractalis_unified_substrate_position_2026_06_19
      PF.Referee.StandardClayStatements.Clay_Hodge_Standard
        PF.Referee.HodgeCapstoneTypedBridge.PF_HodgeEncoding) ∧
     PF.AlgebraicGeometry.MordellWeilGroup.mordellWeilRankAgreementOn17Curves :=
-  framework_bulletproofed_clay_closure_2026_06_19
+  framework_clay_closure_2026_06_19
     h_nonempty h_program h_alpha hBSD
 
 /-! ## §2 — Honest-scope marker -/

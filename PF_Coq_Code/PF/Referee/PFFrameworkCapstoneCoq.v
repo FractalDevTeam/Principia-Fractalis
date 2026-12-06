@@ -14,11 +14,11 @@
   # PF Framework Absolute Capstone -- Referee (2026-06-11) COQ PORT
 
   Cross-prover STRUCTURAL-SHAPE parity mirror of the Lean theorem file:
-  `PF_Lean4_Code/PF/Referee/PFFrameworkAbsoluteCapstone.lean`.
+  `PF_Lean4_Code/PF/Referee/PFFrameworkCapstone.lean`.
 
   Lean namespace mirrored:
-    `PF.Referee.PFFrameworkAbsoluteCapstone`
-  encoded here as Coq Module `PFFrameworkAbsoluteCapstone`.
+    `PF.Referee.PFFrameworkCapstone`
+  encoded here as Coq Module `PFFrameworkCapstone`.
 
   ## Status
 
@@ -78,7 +78,7 @@
   - `Stdlib.Init` (trivial Props as True markers)
 *)
 
-Module PFFrameworkAbsoluteCapstone.
+Module PFFrameworkCapstone.
 
 (** ## Section 1 -- Substrate-rigidity hypothesis set (parity markers)
 
@@ -214,7 +214,7 @@ Theorem referee_scope_marker :
   referee_scope_coq_parity_only_not_a_clay_discharge.
 Proof. exact I. Qed.
 
-End PFFrameworkAbsoluteCapstone.
+End PFFrameworkCapstone.
 
 (*
   ## File-level honest-scope commentary

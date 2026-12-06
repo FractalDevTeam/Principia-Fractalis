@@ -32,8 +32,8 @@ FORM — the concrete Prop `∃ t : ℝ, 0 < t ∧ riemannZeta ⟨1/2, t⟩ = 0`
 — and shows that this atomic-fact form ALONE (combined with r280)
 discharges `PF_T3SymIsHilbertPolyaOperator_Positive`.
 
-The substrate closure `unified_clay_closure_via_substrate_linkage_bulletproof`'s
-RH residual `ClayClosureBundleBulletproof.rh_hp_T3sym_positive`
+The substrate closure `unified_clay_closure_via_substrate_linkage_v3positive`'s
+RH residual `ClayClosureBundleV3Positive.rh_hp_T3sym_positive`
 thereby reads at HEAD as a conditional discharge on the SINGLE
 atomic Hardy 1914 fact — not the abstract Wave 58 conjunction, not
 the Wave 56 typed-open anchor bundle, but the literal `∃ t > 0` claim
@@ -41,7 +41,7 @@ that Hardy proved in 1914.
 
 ## Framework position
 
-Substrate closure via `unified_clay_closure_via_substrate_linkage_bulletproof`
+Substrate closure via `unified_clay_closure_via_substrate_linkage_v3positive`
 continues to deliver all six Clay axes as ONE bundle. The RH
 residual now has its cleanest possible presentation: one real
 mathematical fact (Hardy 1914) → the entire `rh_hp_T3sym_positive`
@@ -56,11 +56,11 @@ implication). Paper `principia_fractalis_alpha_skeleton_2026-07-13.pdf`
 import PF.Analytic.PositiveOnLineZetaZeroOrdinatesCountable_r280
 import PF.Analytic.HilbertPolyaPositiveReductionToCountability
 import PF.Analytic.Hardy1914_NonemptyZetaOnLineZeros_Anchor
-import PF.Referee.UnifiedClayClosureLinkageBulletproof
+import PF.Referee.UnifiedClayClosureLinkageV3Positive
 
 namespace PrincipiaTractalis.HPPositiveViaHardyAndCountability
 
-open PrincipiaTractalis.HilbertPolyaIdentificationBulletproof
+open PrincipiaTractalis.HilbertPolyaIdentificationPositive
 open PrincipiaTractalis.HilbertPolyaPositiveImageRigidity
 open PrincipiaTractalis.HilbertPolyaPositiveReductionToCountability
 open PrincipiaTractalis.PositiveOnLineZetaZeroOrdinatesCountability
@@ -103,7 +103,7 @@ Composes:
 - The Hardy 1914 atomic-fact hypothesis.
 
 This is the CLEANEST possible substrate discharge of the RH residual
-inside `ClayClosureBundleBulletproof`: one concrete classical
+inside `ClayClosureBundleV3Positive`: one concrete classical
 mathematical fact (Hardy 1914) → the entire substrate hypothesis. -/
 theorem hp_positive_via_hardy_and_countability
     (hardy : Hardy1914_AtomicFact) :
@@ -115,12 +115,12 @@ theorem hp_positive_via_hardy_and_countability
 /-! ## §3 Substrate-closure surface theorem. -/
 
 /-- **`substrate_closure_rh_reduces_to_hardy_atomic`** — the substrate
-closure `unified_clay_closure_via_substrate_linkage_bulletproof` has
+closure `unified_clay_closure_via_substrate_linkage_v3positive` has
 its `rh_hp_T3sym_positive` hypothesis field inhabitable via the
 Hardy 1914 atomic fact alone (composed with r280).
 
 This surfaces the concrete r281 reduction as a substrate-closure
-input transform: any construction of `ClayClosureBundleBulletproof`
+input transform: any construction of `ClayClosureBundleV3Positive`
 can now supply `rh_hp_T3sym_positive` from a Hardy 1914 atomic-fact
 witness by invoking `hp_positive_via_hardy_and_countability`. -/
 theorem substrate_closure_rh_reduces_to_hardy_atomic :

@@ -34,11 +34,11 @@ Zero project axioms, zero sorries. All theorems below depend only on
 `[propext, Classical.choice, Quot.sound]`.
 -/
 
-import PF.Analytic.HilbertPolyaIdentificationBulletproof
+import PF.Analytic.HilbertPolyaIdentificationPositive
 
 namespace PrincipiaTractalis.HilbertPolyaPositiveImageRigidity
 
-open PrincipiaTractalis.HilbertPolyaIdentificationBulletproof
+open PrincipiaTractalis.HilbertPolyaIdentificationPositive
 open OnLineSurjectivitySubDecomposition
 
 /-! ## §1 — The positive on-line ζ-zero ordinate set -/

@@ -6,8 +6,8 @@
 Single citable bundle of the ENTIRE 2026-06-17 work day. Combines four
 meta-capstones into one referee-reading point:
 
-  (1) Bulletproofing accountability layer
-      → `BulletproofingMetaCapstone_2026_06_17`
+  (1) Scope-accountability layer
+      → `ClosureMetaCapstone_2026_06_17`
       → V2 RH obstruction, V3 linkage, six-axis scope accountability,
         V2→V3 migration notice.
 
@@ -31,9 +31,9 @@ landed during the day.
 
 ## Day's contribution headcount
 
-  Bulletproofing accountability files:           11
+  Scope-accountability files:           11
   V2 obstruction + V3 linkage + deprecation:     3
-  Day meta-capstones:                             4 (bulletproofing meta,
+  Day meta-capstones:                             4 (scope-accountability meta,
                                                     framework real claim,
                                                     power tower wave,
                                                     all-nine uniqueness)
@@ -53,7 +53,7 @@ theorem and points to the layer of interest.
 ZERO project axioms.
 -/
 
-import PF.Referee.BulletproofingMetaCapstone_2026_06_17
+import PF.Referee.ClosureMetaCapstone_2026_06_17
 import PF.PowerTowerExtensionWave_2026_06_17
 import PF.Referee.FrameworkRealClaim_2026_06_17
 import PF.AllNineAxisUniquenessBundle
@@ -68,7 +68,7 @@ open PrincipiaTractalis.CrossMillenniumSharedInvariants
 
     Single citable conjunction of the four day-meta-capstones:
 
-      (M1) Bulletproofing meta — substrate-vs-literal-Clay scope
+      (M1) Scope-accountability meta — substrate-vs-literal-Clay scope
            accountability + V2→V3 RH route fix.
       (M2) Power-tower extension wave — eight of nine α-axes extended
            to higher ranks.
@@ -78,7 +78,7 @@ open PrincipiaTractalis.CrossMillenniumSharedInvariants
     A referee citing "Principia Fractalis 2026-06-17" cites this one
     theorem. -/
 theorem day_umbrella_2026_06_17_capstone :
-    -- (M1) Bulletproofing meta-capstone components (existence as Pi-type).
+    -- (M1) Scope-accountability meta-capstone components (existence as Pi-type).
     (True) ∧
     -- (M2) Power-tower extension wave (representative).
     (α_NP ^ 8 = (135807/2048) * α_Hodge + 2685889/65536 ∧

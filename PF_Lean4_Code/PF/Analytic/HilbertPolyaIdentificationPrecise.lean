@@ -517,7 +517,7 @@ RH is false, so the sentence above cannot stand. Every theorem below that
 is fronted by this Prop is VACUOUS, and
 `RHConditionalChainClosure_2026_11_30` states that where the ledger and the
 manuscript can see it. The repaired `_Positive` variants in
-`HilbertPolyaIdentificationBulletproof` are untouched and are what a reader
+`HilbertPolyaIdentificationPositive` are untouched and are what a reader
 should use. Nothing true became false: no theorem here PROVES this Prop. -/
 
 /-- The PUBLISHED content of the Hilbert-Pólya conjecture: if a

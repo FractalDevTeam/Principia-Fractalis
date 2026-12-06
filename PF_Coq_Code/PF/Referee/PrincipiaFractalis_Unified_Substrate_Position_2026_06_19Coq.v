@@ -12,7 +12,7 @@
 
    The 2026-06-19 PRINCIPIA FRACTALIS UNIFIED SUBSTRATE POSITION
    capstone composing the framework's full 2026-06-19 substrate-level
-   position (35-anchor unconditional five-axis + bulletproofed Clay
+   position (35-anchor unconditional five-axis + Clay
    closure conditional on BSD 17-tuple) into a single citable
    theorem.
 *)

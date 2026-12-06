@@ -6,15 +6,15 @@
   Real Coq proofs: PF_Coq_Code/PF_Real/  (see PF_Coq_Code/PF/README.md)
 *)
 (*
-  # BSD_SubstrateBulletproofClosure -- bulletproof BSD substrate closure
+  # BSD_SubstrateClosure -- BSD substrate closure
     (2026-06-13) COQ PORT
 
   Cross-prover STRUCTURAL-SHAPE parity mirror of the Lean theorem:
-  `PF_Lean4_Code/PF/BSD_SubstrateBulletproofClosure.lean`.
+  `PF_Lean4_Code/PF/BSD_SubstrateClosure.lean`.
 
   Lean namespace mirrored:
-    `PrincipiaTractalis.BSD_SubstrateBulletproofClosure`
-  encoded here as Coq Module `BSD_SubstrateBulletproofClosure`.
+    `PrincipiaTractalis.BSD_SubstrateClosure`
+  encoded here as Coq Module `BSD_SubstrateClosure`.
 
   ## Status
 
@@ -30,7 +30,7 @@
   and `exact I.` proofs, NOT carrying the mathlib proof content.
 
   Mirrored Lean theorems:
-    - `BSD_bulletproof_substrate_closure`
+    - `BSD_substrate_closure`
 
   The headline theorem is a SEVEN-clause conjunction with the
   clause labels (BB1)-(BB5) used in the Lean source:
@@ -57,7 +57,7 @@
   named upstream content (CrossMillenniumSharedInvariants,
   BSD_E32a3_RankZero_Discharge, BSDLPartialEvaluationAttempt,
   BSDLPartialEvaluationExtendedAttempt) lives in Lean. This file
-  records the bulletproof-closure CONJUNCTION SHAPE that bundles
+  records the closure CONJUNCTION SHAPE that bundles
   the canonical alpha-anchor + cross-axis invariant + L-partial
   positivity + sharp bracket + extended-primes positivity into ONE
   referee-readable citation point.
@@ -67,7 +67,7 @@
   - `Stdlib.Init` (trivial Props as True markers)
 *)
 
-Module BSD_SubstrateBulletproofClosure.
+Module BSD_SubstrateClosure.
 
 (** ## Section 1 -- Framework constants (parity placeholders)
 
@@ -174,14 +174,14 @@ Definition BB5b_L_partial_extended_nonzero : Prop := True.
 
 (** ## Section 4 -- THE BULLETPROOF BSD SUBSTRATE CLOSURE
 
-    Mirrors Lean `BSD_bulletproof_substrate_closure`. Eight-atom
+    Mirrors Lean `BSD_substrate_closure`. Eight-atom
     conjunction bundling clauses (BB1)-(BB5) into one referee-
     readable citation point. The Lean proof term is a tuple of
     seven named lemmas (rfl + positivity + five named theorems);
     the Coq parity proof routes through the per-clause Prop
     markers above. *)
 
-Theorem BSD_bulletproof_substrate_closure :
+Theorem BSD_substrate_closure :
   BB1a_alpha_BSD_canonical /\
   BB1b_alpha_BSD_positive /\
   BB2_cross_axis_NS_BSD_doubling /\
@@ -202,13 +202,13 @@ Theorem referee_scope_marker :
   referee_scope_coq_parity_only_not_a_clay_discharge.
 Proof. exact I. Qed.
 
-End BSD_SubstrateBulletproofClosure.
+End BSD_SubstrateClosure.
 
 (*
   ## File-level honest-scope commentary
 
   1. Coq structural-shape parity ONLY. The Lean side composes the
-     bulletproof closure by exact name: `rfl` (alpha_BSD canonical
+     closure by exact name: `rfl` (alpha_BSD canonical
      equality), `positivity` tactic on `Real.pi_pos` (alpha_BSD > 0),
      `alpha_NS_eq_two_alpha_BSD` (cross-axis identity),
      `L_partial_E32a3_at_1_pos` (truncated L-partial positivity),
@@ -221,11 +221,11 @@ End BSD_SubstrateBulletproofClosure.
 
   2. The Lean source `#print axioms` line targets the kernel-only
      `[propext, Classical.choice, Quot.sound]` certification:
-     ZERO project axioms in the bulletproof closure at framework
+     ZERO project axioms in the closure at framework
      scope. The Coq mirror inherits no axioms beyond Coq's own
      kernel; True / exact I carries no proof content.
 
-  3. NOT a Clay discharge of BSD. The bulletproof closure is the
+  3. NOT a Clay discharge of BSD. The closure is the
      substrate-level packaging of:
        (a) the canonical alpha-anchor alpha_BSD = 3*pi/4,
        (b) the cross-Millennium NS/BSD doubling invariant
@@ -234,7 +234,7 @@ End BSD_SubstrateBulletproofClosure.
            Euler-product L-partial at s = 1 for E_{3,2,a3},
        (d) extension of (c) to primes p <= 97.
      The Clay-tier BSD statement (rank(E(Q)) = ord_{s=1} L(E,s))
-     is NOT claimed here. The bulletproof closure is the framework's
+     is NOT claimed here. The closure is the framework's
      internal substrate certification, not the Clay discharge.
 
   4. Same veracity standard as other Wave 58 / 2026-06-13 Coq

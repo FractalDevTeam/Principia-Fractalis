@@ -25,7 +25,7 @@ import PF.UnifiedTheoryPremiseAudit_r333
 
 /-! ## Layer 4 — top-level -/
 #print axioms PrincipiaTractalis.PrincipiaFractalisMillenniumCapstoneUniversal.principia_fractalis_millennium_capstone_universal_at_HEAD
-#print axioms PrincipiaTractalis.UnifiedTheoryPremiseAudit.rh_from_bulletproof_bundle_by_application
+#print axioms PrincipiaTractalis.UnifiedTheoryPremiseAudit.rh_from_v3positive_bundle_by_application
 
 /-! ## Closed-term status — `@` shows every binder; a closed term shows none. -/
 #check @PrincipiaTractalis.AlphaL5PiScalingObstruction.pi_not_ktheoretic_ratio

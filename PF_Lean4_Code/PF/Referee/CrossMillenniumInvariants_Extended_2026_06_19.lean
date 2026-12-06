@@ -25,7 +25,7 @@ ships an over-determination capstone showing the union (I1-I12) ∪
 
 The 17 extended invariants are NOT new theorems. Each is already proved
 axiom-free in `PF.CrossMillenniumMoreInvariants`. The contribution of
-this file is the SINGLE-CITATION BULLETPROOFING BUNDLE: one referee
+this file is the SINGLE-CITATION CLOSURE BUNDLE: one referee
 read-point exhibiting that the substrate satisfies (I1-I12) + (R1-S2)
 simultaneously, i.e. at least 29 axiom-free real-arithmetic constraints
 on a 9-tuple. The over-determination ratio is 29/9 ≈ 3.22.
@@ -57,7 +57,7 @@ on a 9-tuple. The over-determination ratio is 29/9 ≈ 3.22.
     S1: α_NS + α_BSD = 9π/4
     S2: 2·α_BSD      = α_NS                  (additive form of I5)
 
-## Why this bulletproofs the substrate
+## Why this defends the substrate
 
 The 9 α-values together with the union of constraints (I1-I12) and
 (R1-S2) form an HEAVILY OVER-DETERMINED algebraic system on ℝ⁹: 29
@@ -211,7 +211,7 @@ theorem cross_millennium_invariants_I1_to_I12_baseline :
     parameter assignment but the (essentially unique) solution of a
     heavily over-determined polynomial-plus-reciprocal system on ℝ⁹.
 
-    This bulletproofs the substrate against the "you're just choosing
+    This defends the substrate against the "you're just choosing
     numerology" objection: 29 independent kernel-checked identities on
     a 9-tuple is not numerology, it is algebraic rigidity. -/
 theorem framework_alpha_skeleton_over_determined_capstone :

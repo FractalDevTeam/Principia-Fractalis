@@ -91,7 +91,7 @@ r262 numerical positive Xi witness. r278 does NOT reduce Route B's
 residual list; it discharges another of the four historical Dirichlet
 1858 ingredients at the classical-analysis layer.
 
-Substrate closure via `unified_clay_closure_via_substrate_linkage_bulletproof`
+Substrate closure via `unified_clay_closure_via_substrate_linkage_v3positive`
 unchanged; all six Clay axes still ONE bundle.
 
 ## Scope
