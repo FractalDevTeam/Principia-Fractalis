@@ -31,6 +31,10 @@ DECL = re.compile(
     r'(theorem|lemma|def|abbrev|structure|inductive|instance|opaque|axiom|class)\s+'
     r'([A-Za-z_\u03b1-\u03c9][A-Za-z0-9_.\'\u2080-\u2089\u03b1-\u03c9!?]*)')
 NS = re.compile(r'^\s*namespace\s+([A-Za-z_][A-Za-z0-9_.\']*)')
+# v5: a record field is an indented `name : Type` line that is not itself a
+# declaration keyword; a constructor is an indented `| name`.
+FIELD = re.compile(r'^\s{2,}([a-z_][A-Za-z0-9_\'\u2080-\u2089]*)\s*:(?!=)')
+CTOR = re.compile(r'^\s*\|\s*([A-Za-z_][A-Za-z0-9_\']*)')
 ENDNS = re.compile(r'^\s*end\s+([A-Za-z_][A-Za-z0-9_.\']*)')
 
 
@@ -47,14 +51,21 @@ def scan(rootdir, subdir, want_vac):
             p = os.path.join(root, fn)
             rel = os.path.relpath(p, base)
             modpath = rel[:-5]
-            mods.add(modpath.replace(os.sep, '.'))
+            dotted = modpath.replace(os.sep, '.')
+            mods.add(dotted)
             mods.add(os.path.basename(modpath))
             mods.add(os.path.basename(modpath) + '.lean')
+            # v5: the book cites module paths WITH their package prefix --
+            # `PF.TuringEncoding.Basic`, `Mathlib.NumberTheory.FLT.Four`.
+            # The scan stores them relative to `subdir`, so add the prefixed
+            # form or every such citation reads UNRESOLVED.
+            mods.add(subdir + '.' + dotted)
             try:
                 lines = io.open(p, encoding='utf-8', errors='replace').read().split('\n')
             except Exception:
                 continue
             stack = []
+            owner = [None]   # v5: current structure/inductive/class, for fields
             for i, ln in enumerate(lines):
                 m = NS.match(ln)
                 if m:
@@ -66,17 +77,61 @@ def scan(rootdir, subdir, want_vac):
                     if stack:
                         stack.pop()
                     continue
+                # v5: record FIELDS and constructors. They are not
+                # declarations, so DECL never matched them, yet the book
+                # cites them (isDivFree, acceptingStates, hasseWeil, ...).
+                mf = FIELD.match(ln)
+                if mf and owner[0]:
+                    fname = mf.group(1)
+                    for key in (fname, owner[0] + '.' + fname):
+                        names[key]['mods'].add(modpath)
+                mc = CTOR.match(ln)
+                if mc and owner[0]:
+                    cname = mc.group(1)
+                    for key in (cname, owner[0] + '.' + cname):
+                        names[key]['mods'].add(modpath)
+
                 m = DECL.match(ln)
                 if not m:
                     continue
+                if m.group(1) in ('structure', 'inductive', 'class'):
+                    owner[0] = m.group(2)
+                else:
+                    owner[0] = None
                 nm = m.group(2)
                 vac = False
                 if want_vac:
-                    window = ' '.join(lines[i:i + 3])
-                    vac = bool(re.search(r':\s*Prop\s*:=\s*True\b', window) or
-                               re.search(r':\s*True\s*:=', window) or
-                               re.search(r':=\s*True\s*$', ln.rstrip()))
-                for key in {nm, ('.'.join(stack + [nm]) if stack else nm)}:
+                    # v4: slice THIS declaration only -- from its own line to
+                    # the next declaration or `end`. v3 used lines[i:i+3],
+                    # which let a neighbouring `theorem x : True := trivial`
+                    # two lines below an `abbrev` re-export mark that re-export
+                    # vacuous (Clay_NavierStokes_Standard, a false positive).
+                    j = i + 1
+                    while j < len(lines) and j < i + 8:
+                        if DECL.match(lines[j]) or ENDNS.match(lines[j]):
+                            break
+                        j += 1
+                    slice_ = ' '.join(lines[i:j])
+                    kind = m.group(1)
+                    if kind == 'abbrev' and re.search(r':=\s*[A-Za-z_]', ln):
+                        # a re-export: its content is the target's, not a
+                        # local True. Do not guess.
+                        vac = False
+                    else:
+                        vac = bool(
+                            re.search(r':\s*Prop\s*:=\s*True\s*$', slice_) or
+                            re.search(r':\s*True\s*:=', slice_) or
+                            re.search(r':=\s*True\s*$', ln.rstrip()))
+                # v4: index EVERY dotted suffix of the qualified name, not
+                # just the leaf and the single fully-qualified form. The book
+                # cites intermediate forms such as
+                # `BSD_HeegnerRank1Proof.bsd_rank_one_E37a1_via_heegner_and_GZ`,
+                # which v3 reported UNRESOLVED although the leaf exists.
+                parts = (stack + [nm]) if stack else [nm]
+                keys = {nm}
+                for s in range(len(parts)):
+                    keys.add('.'.join(parts[s:]))
+                for key in keys:
                     e = names[key]
                     e['mods'].add(modpath)
                     if vac:
@@ -132,7 +187,15 @@ def extract_tokens(txt):
 SHAPED = re.compile(r'^[A-Za-z_][A-Za-z0-9_.\'\u2080-\u2089]*$')
 SKIP = {'sorry', 'True', 'False', 'Prop', 'Type', 'propext', 'Quot.sound',
         'Classical.choice', 'native_decide', 'decide', 'rfl', 'simp',
-        'norm_num', 'linarith', 'sorryAx', 'ofReduceBool'}
+        'norm_num', 'linarith', 'sorryAx', 'ofReduceBool',
+        # v4: Lean core terms the book legitimately cites as tactics or
+        # proof terms. `Iff.rfl` was the single most-cited UNRESOLVED token
+        # in the 2026-12-08 run (x4) and is not a missing declaration.
+        'Iff.rfl', 'Eq.refl', 'trivial', 'Iff.intro', 'And.intro',
+        'Or.inl', 'Or.inr', 'Exists.intro', 'congrArg', 'congrFun',
+        'Nat.rec', 'Classical.em', 'funext', 'propext.symm',
+        'omega', 'ring', 'ring_nf', 'field_simp', 'nlinarith', 'positivity',
+        'aesop', 'exact?', 'norm_cast', 'push_cast', 'gcongr', 'bound'}
 
 rows = []
 allunres = collections.Counter()
