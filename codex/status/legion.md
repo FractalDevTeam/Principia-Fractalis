@@ -1,3 +1,151 @@
+# Legion status — 2026-12-08
+
+## Master is `240063bfe`. Three commits, all pushed by refspec. 0 unpushed, 0 dirty.
+
+Branch `lean/ocirc-mechanical-2026-11-28` == `origin/master`. The 2026-11-30
+sections below remain live — read them for the RH bridge, the anchor set, and
+the α-cascade.
+
+**One thing below IS superseded:** "Legion IS still grinding a panel lane" is
+no longer true. Nothing is running — 0 `lake`/`lean` processes as of
+2026-12-08. The panel lane it refers to, and the 126 closure panels, are all
+built. The "do not start a third lean lane on 22 GB" rule still stands on its
+own merits.
+
+    e6dbbef1f  Drop the triumphalist names: Bulletproof, plus wave 1's tail
+    18d2ac659  Rebuild the book PDF from the wave-2 source
+    240063bfe  README: one front door, current numbers, no self-contradiction
+
+## THE AGGREGATE GATE IS GREEN. Do not re-run it to check.
+
+`LEAN_NUM_THREADS=1 lake build PFClosure` →
+**`Build completed successfully (5636 jobs)`, exit 0**, 0 `error:`, 0 `sorryAx`,
+0 "Some builds failed". Axiom census over every `#print axioms` line:
+2,511 at `[propext, Classical.choice, Quot.sound]`, 164 at `[propext]`,
+118 at `[propext, Quot.sound]` — all proper subsets, **no empty bars** (an empty
+bar is the diagnostic signature of a `Prop := True`, not a stronger result).
+Verbatim evidence committed: `codex/FULL_CLOSURE_BUILD_EVIDENCE_2026-12-07.txt`.
+
+**`LEAN_NUM_THREADS` is the lever, not `taskset`.** Lake 5.0.0 has no `--jobs`,
+and it sizes its job pool from `LEAN_NUM_THREADS`; it reads `/proc/cpuinfo`, so
+affinity is ignored — `taskset -c 0` still spawned **8** concurrent `lean`.
+`LEAN_NUM_THREADS=1` gives exactly one. This matters because the
+`XiPanels`/`XiPanelsT15` panels inside the closure take **8–10 GB resident and
+150–240 s each**; two concurrently needs ~20 GB, and uncapped fan-out
+OOM-killed the distro's own `systemd` six times in one session.
+
+## Measured corpus shape (2026-12-07) — supersedes the README's old figures
+
+| | |
+|---|---|
+| modules under `PF/` | **10,928** |
+| inside `PF.lean`'s transitive closure | **1,811** (0 unbuilt) |
+| outside the closure | **9,117** — 8,296 panels across 23 families + 821 other |
+| panels *inside* the closure | **126** (all built) |
+
+The README previously said "roughly 1,200" panels outside the closure —
+understated ~7×, and it was load-bearing for the feasibility paragraph.
+Its stale "full = 8,928 jobs" figure is also gone; that was the number people
+remembered and could not reconcile with the 5,xxx quoted elsewhere.
+
+## The rename (what `e6dbbef1f` actually did)
+
+Wave 2 of "get rid of the triumphant names": **Bulletproof**, plus wave 1's
+tail. Rule: delete the unearned adjective, keep everything else.
+
+- **Lean**: 11 modules moved, 20 declarations, 12 namespaces, 1 structure field.
+  Where deleting collided with the existing `UnifiedClayClosureLinkage.lean`,
+  the distinguisher came from the file's own header — "the
+  conjugate-symmetry-compatible **positive** HP bundle" → `Positive`/`V3Positive`.
+- **Coq**: 11 files moved, 43 identifiers, 3 constructors, `_CoqProject`
+  updated. The Coq layer mirrors the Lean module names and cites Lean paths in
+  its headers, so the Lean rename had left 11 dangling
+  `PF_Lean4_Code/PF/....lean` references.
+- **PRESERVED on purpose**: the `"BULLETPROOF"` banner quoted as evidence in
+  `HodgeMarkerAndAnchorDisclosure_2026_11_23` (a dated disclosure that quotes
+  the corpus is a record — it gained a dated note instead);
+  `FrameworkAnswer.lean`'s correction note; "The Definitive Textbook" (the
+  book's own subtitle); the quoted mandate "no claims until irrefutable"; every
+  "ultimately requires"; and all 272 `absolute` occurrences
+  (`AbsoluteValue`/`AbsolutelyContinuous`).
+
+**Wave 1 had broken a book citation and it shipped.** It renamed
+`substrate_rigidity_ultimate_master_capstone` →
+`substrate_rigidity_master_capstone_m6_m9` and left ch34A citing the old name
+twice. Repaired. A reverse-citation check over all **1,330** `\texttt` tokens
+against the **33** declaration names the two waves removed now returns **zero**
+broken citations.
+
+That check first returned zero *falsely*: its `\texttt{...}` matcher was
+`[^}|]*`, which stops at the first `}`, and every Lean citation in the book is
+written with `\allowbreak{}` between the underscores — so it truncated every
+citation and could not see its own subject. **Any citation gate here needs a
+known-positive control that must survive the whole pipeline.**
+
+## Book
+
+`Principia_Fractalis_master_folder/main.pdf` **is tracked**, and it had been
+stale since `713299823` — the committed PDF still contained "Bulletproof" ×5
+and "Unassailable" ×4 while the `.tex` source was clean. Every "working tree
+clean" check was true and told us nothing, because the stale PDF was
+*committed*, not modified. Rebuilt at `18d2ac659`.
+
+Gate: **1,167 pages**, 0 LaTeX errors, 0 undefined refs, 0 undefined cites,
+0 multiply-defined, 292 bibitems, 0 underfull vboxes, 3 benign overfull vboxes,
+**498** overfull hboxes (499 before an `\allowbreak` repair in appL).
+Rendered-text census on the committed bytes: Bulletproof 0, Unassailable 0,
+Supreme 0; `V3-positive` 8.
+
+Build recipe reminder: pdflatex on **Windows** (TeX Live 2025), build **in
+place**, `pdflatex → bibtex → pdflatex ×3`. **Do not exclude `*.pdf` from the
+build sync** — the figures are PDFs and excluding them silently costs 20 pages
+(1,147 instead of 1,167).
+
+## NOT DONE — the honest gaps
+
+1. **Chapter-to-code agreement is UNMEASURED.** What was verified is that
+   every Lean name the book cites *exists* — that is existence, not agreement.
+   A chapter can cite a real theorem and misdescribe it; that exact defect was
+   in ch34A at `713299823` (prose said the antecedents DETERMINE the
+   consequences; the kernel discards them). The instrument is
+   `codex/chapter_lean_gate.py` and **it was not run**. This is the highest-value
+   next measurement.
+2. **The Coq layer does not compile here** — no `coqc`, no `~/.opam` on this
+   box. Only mechanical checks passed: 813 cited Lean paths resolve, 684
+   `_CoqProject` entries exist, `Module`/`End` and `Section`/`End` pair across
+   all 766 files, 0 residual identifiers.
+3. **One pre-existing dangling reference**, not from the rename:
+   `PF/P_NP_Axiom_EliminationCoq.v` cites
+   `PF_Lean4_Code/PF/P_NP_Axiom_Elimination.lean`, which is absent at
+   `f4e4956ad^` too.
+4. **A green build is not a referee-proof claim.** It says the closure
+   elaborates and is axiom-clean. It says nothing about whether the theorems
+   mean what the book says. The three-joins verdict, the `Prop := True` layer
+   (301 occurrences in-tree), the Clay-axis faithfulness status and
+   `OPEN_PROBLEMS.md` all still govern.
+
+## `.wslconfig` was changed — know this before any heavy build
+
+`swap` **8 GB → 40 GB** (kept; it is what stops an OOM from killing the
+distro's `systemd`). `memory` was moved 22 → 16 → 12 → **back to 22 GB**.
+
+**Size the memory cap to what WINDOWS can spare, not to what Lean needs.**
+Linux grows its page cache to fill the VM and never returns it —
+`autoMemoryReclaim` is **inert on this build** (WSL logs `Unknown key`). At a
+16 GB cap `vmmemWSL` reached 13.3 GB while `free -g` inside showed 4 GB truly
+used, leaving Windows 0.8 GB and killing harness background tasks. **Drop the
+cap to 12 GB before any panel build**, then restore 22 GB. Backup:
+`~/.wslconfig.before-wave2-2026-12-06`.
+
+Also: an OOM inside WSL kills `systemd`, after which every `wsl -e` returns
+`Catastrophic failure  Wsl/Service/E_UNEXPECTED` — that is a dead distro, not a
+bad command. `wsl --terminate` restores exec but can leave it with **no
+network**; `wsl --shutdown` fixes networking. A push failing with
+`Could not resolve host: github.com` right after a crash loop is that, not
+credentials.
+
+---
+
 # Legion status — 2026-11-30
 
 ## Master is `eec18ba5`. Eleven commits merged today, by refspec push.
