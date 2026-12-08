@@ -1,0 +1,963 @@
+Reconnection of Gravitational Fields
+Luca Comisso1, 2, 3, ∗ and Felipe A. Asenjo4, †
+1
+
+arXiv:2609.25241v1 [gr-qc] 21 Sep 2026
+
+Department of Astronomy, Columbia University, New York, NY 10027, USA
+2
+Department of Physics, Columbia University, New York, NY 10027, USA
+3
+Columbia Astrophysics Laboratory, Columbia University, New York, NY 10027, USA
+4
+Facultad de Ingeniería y Ciencias, Universidad Adolfo Ibáñez, Santiago 7491169, Chile
+In a tetrad formulation of general relativity, an ideal Ohm-type condition for the gravitational
+field implies the conservation of gravitational fluxes and the preservation of the connectivity of
+gravitational field sheets. We investigate the consequences of departures from ideal gravitational
+evolution by developing a theory of gravitational reconnection, defined as a change in the connectivity of gravitational field sheets arising from the breakdown of the ideal frozen-in evolution of the
+gravitational field. We derive quantitative measures of the gravitational reconnection rate, show
+that gravitational reconnection alters the energy-momentum exchange between the gravitational
+and matter sectors, and determine how it modifies the evolution of gravitational helicity. Our results provide a quantitative framework for describing changes in gravitational connectivity and their
+consequences in dynamical spacetimes.
+
+I.
+
+INTRODUCTION
+
+General relativity provides the theoretical framework
+for describing dynamical spacetimes, including those associated with black-hole and neutron-star mergers, corecollapse supernovae, and the formation of large-scale
+cosmological structure. One of the main objectives is
+to develop a predictive and physically transparent description of these spacetimes. Much of the progress toward this goal has relied on numerical relativity simulations [1–3], which have enabled detailed studies of
+compact-object mergers [4–6] and the interpretation of
+gravitational-wave observations [7, 8]. Numerical relativity has thus become the principal tool for investigating nonlinear spacetime dynamics. At the same time,
+the complexity of these spacetimes motivates the search
+for general principles that go beyond individual solutions
+and characterize the geometric structure of the gravitational field.
+This search for general principles lies at the heart of
+geometrodynamics [9, 10], which seeks to understand
+gravitation through the dynamical geometry of spacetime [11, 12]. An important development within this
+program has been the reformulation of the Einstein equations in terms of quantities analogous to electric and magnetic fields [e.g. 13], whereby spacetime curvature is organized into field-like geometric structures with an electrodynamical interpretation. Field-based descriptions of
+gravitation have found applications in the visualization
+and analysis of tidal gravitational accelerations and differential frame dragging through tendex and vortex lines
+[14–17], studies of relativistic tidal dynamics around compact objects [18–20], as well as in Maxwell-type interpre-
+
+∗ luca.comisso@columbia.edu
+† felipe.asenjo@uai.cl
+
+tations of binary-black-hole mergers and gravitationalwave turbulence [21, 22]. These developments underscore
+the value of electrodynamical formulations of general relativity for analyzing nonlinear spacetime dynamics.
+Of particular importance for the present work, an electrodynamical formulation of general relativity, together
+with an ideal Ohm-type condition for the gravitational
+field, reveals a set of topological constraints governing
+spacetime dynamics [23]. These constraints parallel those
+governing force-free electrodynamics [24–27] and dissipationless magnetohydrodynamics [28–31]. Under an ideal
+evolution of the gravitational field, the connectivity of
+gravitational field sheets is preserved, and gravitational
+flux and gravitational helicity satisfy corresponding conservation laws. These frozen-in properties and conservation laws constrain the admissible spacetime dynamics
+and provide the basis for defining the motion, connectivity, and topology of gravitational field sheets [23].
+Understanding spacetime dynamics requires understanding not only the ideal evolution governed by these
+topological constraints, but also how these constraints
+break down. When the ideal frozen-in evolution is violated, the connectivity of gravitational field sheets can
+change through their reconfiguration. By analogy with
+magnetic reconnection in plasmas, we refer to this process as gravitational reconnection. In the present work,
+we formulate a theory of gravitational reconnection. We
+identify the conditions under which gravitational connectivity changes, introduce quantitative measures of the
+gravitational reconnection rate, and examine its implications for energy-momentum exchange between the gravitational and matter sectors and for gravitational helicity.
+These results provide a framework for describing gravitational reconnection and its consequences in dynamical
+spacetimes.
+Throughout this paper, we adopt units with G = c = 1
+and metric signature (−, +, +, +).
+
+2
+II.
+
+GRAVITATIONAL FIELD EQUATIONS
+
+Einstein’s field equations,
+Gµν = 8πTµν ,
+
+(1)
+
+can be recast in a form analogous to nonlinear electrodynamics in continuous media. This becomes manifest in a
+tetrad formulation of general relativity, characterized by
+a local tetrad satisfying
+ν
+
+µ
+
+A α̂ A β̂ gµν = ηα̂β̂ ,
+
+(2)
+
+with gµν the spacetime metric and ηα̂β̂ the Minkowski
+metric. Unhatted Greek indices µ, ν, λ, . . . label spacetime components, while hatted Greek indices α̂, β̂, γ̂, . . .
+label tetrad-frame components. Treating the tetrad as a
+gravitational vector potential [32, 33], the corresponding
+gravitational field-strength tensor is
+F α̂ µν = ∂µ Aα̂ ν − ∂ν Aα̂ µ .
+
+(3)
+
+For a torsion-free, metric-compatible connection, the spin
+connection takes the form
+
+1
+ωα̂β̂γ̂ =
+Fβ̂ α̂γ̂ + Fγ̂ α̂β̂ − Fα̂β̂γ̂ ,
+(4)
+2
+where
+F α̂ β̂γ̂ = Aµ β̂ Aν γ̂ F α̂ µν .
+
+(5)
+
+Central to the reformulation of the Einstein equations
+is the dual Nester-Witten form [34, 35], defined in terms
+of the spin connection by
+∗
+
+U β̂γ̂ α̂ = ω [β̂γ̂] α̂ + δ β̂ α̂ ω [γ̂ δ̂] δ̂ − δ γ̂ α̂ ω [β̂ δ̂] δ̂ .
+
+(6)
+
+The dual Nester–Witten form allows the tetrad-projected
+Einstein tensor to be represented as a Levi-Civita covariant divergence term plus a self-interaction term [36, 37],
+Gµ α̂ = ∇ν ∗ Uα̂ νµ − tµ α̂ ,
+
+(7)
+
+where the gravitational Sparling self-current tµ α̂ is given
+by
+1
+tµ̂ ν̂ = F α̂ β̂ ν̂ ∗ U α̂ β̂ µ̂ − δ µ̂ ν̂ F α̂ β̂ λ̂ ∗ U α̂ β̂ λ̂ .
+4
+
+(8)
+
+Here and throughout, ∇ν denotes the Levi-Civita covariant derivative acting only on spacetime indices.
+With the Sparling–Nester–Witten decomposition,
+Eqs. (7) and (8), Einstein’s field equations (1) take the
+Sparling form [36–38]
+∇µ ∗ Uα̂
+
+µν
+
+= tα̂ ν + 8π Tα̂ ν .
+
+(9)
+
+The Sparling equation is complemented by the homogeneous identity following from the definition (3),
+∇µ ∗ F α̂ µν = 0 ,
+
+(10)
+
+where ∗ F α̂ µν = 21 ϵµνρσ F α̂ρσ is the dual gravitational
+field-strength tensor. Equation (9) is equivalent to
+the Einstein field equations and has a structure closely
+analogous to the inhomogeneous Maxwell equations.
+Since ∗ Uα̂ µν is antisymmetric in its spacetime indices,
+∇ν ∇µ ∗ Uα̂ µν = 0 identically, implying the conservation
+law
+∇ν (tα̂ ν + 8π Tα̂ ν ) = 0
+
+(11)
+
+for the combined gravitational plus matter energymomentum current.
+III.
+
+IDEAL EVOLUTION OF THE
+GRAVITATIONAL FIELD
+
+The electrodynamical formulation of the Einstein
+equations, together with an ideal Ohm-type condition
+for the gravitational field, implies the conservation of
+gravitational flux associated with the field-strength twoform F α̂ = 21 F α̂ µν dxµ ∧ dxν , as well as the preservation
+of the connectivity of the associated gravitational field
+sheets. As the hatted Lorentz index α̂ labels the four
+field-strength two-forms associated with the tetrad, the
+following discussion applies independently to each member of this collection.
+Let uµ be a timelike transport four-velocity. Assume
+that the gravitational field strength satisfies an ideal
+Ohm-type condition [23]
+uλ F α̂ λν = 0 .
+
+(12)
+
+Equation (12) is the direct analogue of the ideal Ohm law
+of relativistic magnetohydrodynamics, with the electromagnetic field-strength tensor replaced by the gravitational field-strength tensor. For a tetrad adapted to the
+transport congruence, whose timelike leg is aligned with
+uµ , so that Aα̂ µ uµ = δ α̂ 0̂ , Eq. (12) can also be interpreted as a condition on the propagation of the adapted
+tetrad. A similar interpretation based on tetrads adapted
+to freely falling observer congruences is adopted in [22].
+The gravitational field strength defined by Eq. (3) satisfies identically ∇[λ F α̂ µν] = 0. Contracting it with the
+transport four-velocity uλ yields
+uλ ∇λ F α̂ µν = −uλ ∇µ F α̂ νλ − uλ ∇ν F α̂ λµ .
+
+(13)
+
+Using Eq. (13) together with Eq. (12) yields
+(Lu F α̂ )µν = 0 ,
+
+(14)
+
+where Lu denotes the Lie derivative along uµ ,
+(Lu F α̂ )µν = uλ ∇λ F α̂ µν + F α̂ λν ∇µ uλ + F α̂ µλ ∇ν uλ .
+(15)
+The gravitational field-strength two-form F α̂ is thus Lie
+transported by the flow generated by uµ .
+The Lie-transport equation (14) implies the conservation of the gravitational flux through two-surfaces transported by the flow generated by uµ . Let S(τ ) denote
+
+3
+a one-parameter family of such two-surfaces, and define
+the gravitational flux as
+Z
+1
+α̂
+(16)
+F α̂ µν dΣµν ,
+Φ (τ ) =
+2 S(τ )
+where dΣµν is the oriented antisymmetric area element
+on S(τ ). By the transport theorem for differential forms,
+Z
+dΦα̂
+1
+=
+(Lu F α̂ )µν dΣµν .
+(17)
+dτ
+2 S(τ )
+It follows that
+dΦα̂
+= 0.
+dτ
+
+(18)
+
+Thus, the flow generated by uµ preserves gravitational
+flux.
+The Lie transport of the gravitational field-strength
+two-form implies both the conservation of gravitational
+flux through every transported two-surface and the
+preservation of the connectivity of the associated gravitational field sheets. More precisely, denoting by dℓµ =
+x′µ − xµ the infinitesimal separation vector joining neighboring integral curves of uµ , such that
+uλ ∇λ dℓµ = dℓλ ∇λ uµ ,
+
+(19)
+
+and using Eq. (14), we obtain the gravitational fieldconnection equation [23]
+
+
+
+uλ ∇λ dℓµ F α̂ µν = − ∇ν uλ dℓµ F α̂ µλ ,
+(20)
+which governs the preservation of the connectivity of the
+gravitational field sheets. Equation (20) implies that if
+dℓµ F α̂ µν = 0
+
+(21)
+
+is satisfied on an initial two-surface, then it remains satisfied under transport by the flow generated by uµ , provided that the transport field remains regular. Consequently, the directions annihilated by F α̂ µν define a family of integral two-surfaces, which we refer to as gravitational field sheets, whose connectivity remains invariant
+under transport by the flow generated by uµ .
+IV.
+
+GRAVITATIONAL RECONNECTION
+
+We define gravitational reconnection as a change in the
+connectivity of gravitational field sheets. Since the ideal
+gravitational Ohm-type condition (12), together with
+a regular transport field uµ , preserves the connectivity
+of gravitational field sheets, any gravitational reconnection process necessarily requires either a breakdown of
+Eq. (12) or the occurrence of a singularity in the transport field.
+To describe departures from ideal transport, we relax
+Eq. (12) and consider a generalized (non-ideal) gravitational Ohm-type condition
+uλ F α̂ λν = Rα̂ ν ,
+
+(22)
+
+where Rα̂ ν encodes departures from ideal transport. Owing to the antisymmetry of F α̂ µν , it necessarily satisfies
+uν Rα̂ ν = 0. Even an infinitesimally small non-ideal term
+can, in principle, permit gravitational reconnection.
+A nonvanishing Rα̂ ν may have different origins. It
+may arise when no transport congruence exists for which
+Eq. (12) is satisfied. Singularities, including those associated with black-hole spacetimes, may constitute one
+possible source of non-ideal behavior. Other structures,
+such as topological defects, may also be relevant if they
+induce a departure from the ideal gravitational Ohm-type
+condition. Another possibility is that Rα̂ ν represents an
+effective coarse-grained description in which unresolved
+degrees of freedom are encoded in a non-ideal constitutive relation. These unresolved degrees of freedom may
+belong to either the matter or gravitational sector. In the
+gravitational sector, they may include gravitational-wave
+modes on scales not resolved by the effective description.
+Quantum effects may also enter such an effective description. For example, quantum-field effects associated with
+Hawking radiation can influence the spacetime geometry through their backreaction. Finally, modifications of
+general relativity, such as f (R) gravity or theories involving Lorentz violation in the gravitational sector, alter the gravitational dynamics relative to general relativity. If such modifications produce a departure from
+the ideal gravitational Ohm-type condition, their effect
+could in principle be represented phenomenologically by
+Rα̂ ν . Here, rather than specifying a particular form of
+Rα̂ ν , we examine the general conditions for gravitational
+reconnection.
+Since gravitational reconnection requires a breakdown
+of the ideal Lie transport of the gravitational fieldstrength two-form, we reconsider the transport of F α̂ by
+the flow generated by uµ . Repeating the previous steps,
+but now using the non-ideal Ohm-type condition (22),
+yields
+(Lu F α̂ )µν = ∇µ Rα̂ ν − ∇ν Rα̂ µ .
+Substituting Eq. (23) into Eq. (17) gives
+Z
+dΦα̂
+=
+∇[µ Rα̂ ν] dΣµν .
+dτ
+S(τ )
+
+(23)
+
+(24)
+
+Thus, a local breakdown of the ideal Lie transport occurs
+wherever
+∇[µ Rα̂ ν] ̸= 0 ,
+
+(25)
+
+while a net change of gravitational flux through a particular transported surface additionally requires the corresponding surface integral to be nonzero.
+However, a local violation of the ideal Lie transport of
+F α̂ with respect to the transport field uµ does not by
+itself imply gravitational reconnection. If there exists a
+vector field ζ µ such that Rα̂ ν = F α̂ λν ζ λ and the vector
+field
+wµ ≡ uµ − ζ µ
+
+(26)
+
+4
+intersections of separatrix gravitational field sheets M1
+and M2 , which separate regions of distinct gravitational
+field-sheet connectivity across the non-ideal region (see
+Fig. 1).
+In configurations admitting spatial translational symmetry, the integration surface S may be chosen so that
+only the boundary segment coincident with the separator
+curve Csep contributes to the flux transfer rate. The corresponding gravitational reconnection rate is then given
+by
+Z
+dΦα̂
+rec
+(30)
+uλ F α̂ λν dlν ,
+=
+dτ
+Csep
+
+FIG. 1. Schematic illustration of neighboring gravitational
+field sheets associated with the gravitational field-strength
+two-form F α̂ . The intersection of separatrix gravitational
+field sheets defines a separator curve associated with changes
+in gravitational connectivity.
+
+defines a regular transport flow, then the generalized
+gravitational Ohm-type condition (22) becomes
+wλ F α̂ λν = 0
+
+(27)
+
+and the ideal transport argument then applies with uµ replaced by wµ . Consequently, the flux of F α̂ is conserved
+along the flow generated by wµ and the connectivity of
+the corresponding gravitational field sheets is preserved.
+In this case, F α̂ slips relative to the original transport
+field uµ but does not reconnect. A necessary condition
+for gravitational reconnection is therefore
+Rα̂ ν ̸= F α̂ λν ζ λ
+
+(28)
+
+for every vector field ζ µ such that wµ is smooth and nonvanishing.
+To quantify the transfer of gravitational flux, let ∂S
+denote a contour of interest and let S be an oriented twosurface spanning it. The rate of change of gravitational
+flux through S is
+Z
+dΦα̂
+=
+uλ F α̂ λν dlν ,
+(29)
+dτ
+∂S
+where dlν is the directed line element tangent to ∂S. A
+nonzero flux transfer rate therefore requires uλ F α̂ λν ̸= 0
+at least somewhere along ∂S. Equation (29) motivates
+characterizing gravitational reconnection through line integrals evaluated along the curves where the connectivity
+of gravitational field sheets changes. The corresponding
+separator curves, Csep = M1 ∩ M2 , are formed by the
+
+where dlν is the directed line element tangent to Csep .
+In the absence of spatial translational symmetry, a preferred separator curve is generally not available. Motivated by the definition of the magnetic reconnection rate
+in plasmas [39], we consider integral curves Υ of the vector field uλ ∗ F α̂µλ that intersect the non-ideal region and
+extend into the ideal region. For each such curve, parameterized by a parameter λ with directed line element
+dlν = (dxν /dλ) dλ, the accumulated non-ideal contribution along Υ is measured by the line integral of uλ F α̂ λν .
+The gravitational reconnection rate is then defined as
+Z
+dΦα̂
+rec
+(31)
+uλ F α̂ λν dlν ,
+= max
+Υ
+dτ
+Υ
+where the maximum is taken over the integral curves Υ
+described above. Equations (30) and (31) provide quantitative measures of gravitational reconnection through
+the transfer of gravitational flux associated with changes
+in gravitational connectivity.
+Gravitational reconnection also affects the exchange
+of energy and momentum between the Sparling gravitational energy-momentum current and the matter energymomentum current. The total energy–momentum current satisfies the conservation law (11), whereas the corresponding densitized gravitational and matter currents
+need not be separately conserved. Accordingly, Eq. (11)
+can be written as the pair of balance laws
+
+√
+∂ν
+−g tν α̂ = +Xα̂ ,
+(32)
+8π ∂ν
+
+√
+
+
+−g T ν α̂ = −Xα̂ ,
+
+(33)
+
+where Xα̂ denotes the local energy-momentum exchange
+density between the Sparling gravitational and matter
+currents.
+An explicit expression for the exchange density Xα̂ follows by expressing the conservation law ∇µ T µ ν = 0 in
+the tetrad frame. With the Lorentz-covariant derivative
+convention
+Dµ V ν α̂ = ∂µ V ν α̂ + Γν µκ V κ α̂ + ω β̂ α̂µ V ν β̂ ,
+
+(34)
+
+the tetrad postulate implies
+∇µ Aν α̂ = −ω β̂ α̂µ Aν β̂ ,
+
+(35)
+
+5
+which, together with the matter conservation law, yields
+
+
+√
+Xα̂ = 4π −g Fα̂ β̂ γ̂ + Fγ̂ β̂ α̂ − F β̂ α̂γ̂ Aγ̂ ν T ν β̂ . (36)
+Thus, with the above sign convention, Xα̂ < 0 corresponds to a local gain of the matter current and a local
+loss of the gravitational current, whereas Xα̂ > 0 corresponds to the opposite transfer. Since the gravitational
+field strength F α̂ µν enters explicitly in the exchange density Xα̂ , any non-ideal evolution of Xα̂ , including that associated with gravitational reconnection, modifies the local rate of energy-momentum exchange between the gravitational and matter sectors.
+Gravitational helicity conservation is another property
+of the ideal evolution of the gravitational field that is
+modified by gravitational reconnection. To show this, we
+define the gravitational helicity current as [23]
+Kµ = ∗ F α̂µν Aα̂ν ,
+
+(37)
+
+in analogy with the electromagnetic helicity current, with
+the electromagnetic field strength and potential replaced
+by their gravitational counterparts. Using the homogeneous identity (10), its covariant divergence is
+∇µ K µ =
+
+1 ∗ α̂µν
+F
+Fα̂µν .
+2
+
+(38)
+
+Employing the four-dimensional algebraic identity
+1
+F α̂ λµ ∗ Fα̂ µν = − δλν F α̂ ρσ ∗ Fα̂ ρσ ,
+4
+
+(39)
+
+which is satisfied by any antisymmetric two-form, together with the non-ideal gravitational Ohm-type relation (22), the covariant divergence becomes
+∇µ Kµ = 2 Rα̂ µ ∗ F α̂ µν uν .
+
+(40)
+
+In the ideal limit, Rα̂ µ = 0, and therefore ∇µ Kµ = 0.
+In the non-ideal case, however, Eq. (40) shows that
+gravitational helicity can be locally generated or destroyed through the coupling of the non-ideal term Rα̂ µ
+to ∗ F α̂ µν uν .
+The corresponding gravitational helicity on a spacelike
+hypersurface Σ(τ ), labeled by the proper time τ , is
+Z
+H(τ ) =
+Kµ dΣµ ,
+(41)
+Σ(τ )
+
+where dΣµ = −nµ dV is the directed hypersurface element on Σ(τ ), with nµ the future-directed unit normal
+and dV the induced volume element. Gauge invariance of
+H requires either a closed hypersurface or boundary conditions that ensure the vanishing of the boundary term
+arising under gauge transformations. Applying the covariant divergence theorem to Eq. (40) over the spacetime slab bounded by Σ(τ ), Σ(τ + dτ ), and the timelike
+boundary, and assuming vanishing gravitational-helicity
+flux through the latter, yields
+Z
+dH
+=2
+Rα̂ µ ∗ Fα̂ µν uν dV .
+(42)
+dτ
+Σ(τ )
+
+The ideal limit Rα̂ µ = 0 implies dH/dτ = 0, so gravitational helicity is conserved. Gravitational reconnection,
+however, removes this ideal constraint, allowing gravitational helicity to change through the non-ideal coupling
+Rα̂ µ ∗ Fα̂ µν uν .
+V.
+
+GRAVITATIONAL RECONNECTION: FIELD
+DECOMPOSITION
+
+To define gravitational analogues of electric and magnetic fields, we perform a 3 + 1 decomposition of spacetime [40] with future-directed unit normal nµ , normalized
+according to nµ nµ = −1, and the spatial projector
+γ µ ν = g µ ν + n µ nν .
+
+(43)
+
+The contractions of the gravitational field-strength tensor
+and its dual with the unit normal nµ define “gravitational
+electric” and “gravitational magnetic” fields,
+E α̂µ = nλ F α̂µλ ,
+B
+
+α̂µ
+
+∗
+
+= nλ F
+
+α̂µλ
+
+(44)
+.
+
+(45)
+
+Accordingly, the “gravitational electric” and “gravitational magnetic” fields are purely spatial, satisfying
+nµ E α̂µ = 0 and nµ B α̂µ = 0.
+With these definitions, the gravitational field-strength
+tensor and its dual are given by
+F α̂µν = nµ E α̂ν − nν E α̂µ − ϵµνρλ B α̂ ρ nλ ,
+∗
+
+F
+
+α̂µν
+
+= −B
+
+α̂µ ν
+
+n +B
+
+α̂ν µ
+
+n −ϵ
+
+µνρλ α̂
+
+E ρ nλ ,
+
+(46)
+(47)
+
+where ϵµνρλ denotes the Levi–Civita tensor. The transport four-velocity is decomposed with respect to the same
+foliation as
+uµ = Γ (nµ + v µ ) ,
+
+nµ v µ = 0 ,
+
+(48)
+
+where v µ is the hypersurface-tangent component of the
+four-velocity and
+Γ = − nµ uµ
+
+(49)
+
+is the Lorentz factor measured by the Eulerian observer
+associated with the foliation.
+Using the decomposition (46) and Eq. (48), the nonideal gravitational Ohm-type relation (22) becomes
+(uµ E α̂ µ )nν + ΓE α̂ ν + uµ ϵµνρλ B α̂ρ nλ = −Rα̂ ν .
+
+(50)
+
+Contracting this equation with nν and using nν E α̂ ν = 0
+and nν nν = −1 gives
+uµ E α̂ µ = nµ Rα̂ µ .
+
+(51)
+
+Since uν Rα̂ ν = 0, the velocity decomposition (48) implies nν Rα̂ ν = −v ν Rα̂ ν , from which it follows that
+uµ E α̂ µ = −v ν Rα̂ ν . Thus, unlike in the ideal case discussed in Ref. [23], uµ E α̂ µ need not vanish. Projecting
+
+6
+onto the hypersurface orthogonal to nµ , the non-ideal
+gravitational Ohm-type relation becomes
+E α̂ µ =
+
+1
+1
+ϵµνρλ uν B α̂ρ nλ − γµ ν Rα̂ ν .
+Γ
+Γ
+
+(52)
+
+This relation contains a non-ideal contribution that cannot be written as a pure cross product with Bα̂µ . Contracting Eq. (52) with Bα̂ µ yields
+1
+Bα̂ µ E α̂ µ = − Bα̂ µ Rα̂ µ ,
+Γ
+
+(53)
+
+where the right-hand side generally does not vanish, in
+contrast to the ideal case [23].
+Introducing coordinates (t, xi ) adapted to the foliation,
+with the hypersurfaces of the foliation given by t = const,
+the unit normal has components
+
+Here ∥ · ∥ denotes the norm induced by the spatial metric γij . Values Ξα̂
+R ∼ O(1) indicate that the non-ideal
+contribution is locally comparable to the ideal transport
+contribution and therefore cannot be neglected in the
+evolution of the “gravitational magnetic” field. The presence of a significant non-ideal contribution alone is not
+sufficient for gravitational reconnection, which additionally requires that the non-ideal term cannot be eliminated by a redefinition of the spatial transport field, i.e.
+Rα̂ ̸= ζ × Bα̂ (see condition (28)).
+The field decomposition discussed above also allows for
+a convenient representation of the gravitational flux and
+reconnection measures introduced in Sec. IV. In particular, the gravitational flux (16) can be expressed in terms
+of the “gravitational magnetic” field as
+Z
+√
+α̂
+Φ =
+ds γ B α̂ρ sρ ,
+(60)
+S
+
+nµ = (−α, 0i ) ,
+
+(54)
+
+nµ = (1/α, −β i /α) ,
+
+(55)
+
+where α is the lapse function and β i is the shift vector.
+Expressing Eq. (52) in coordinates adapted to the foliation gives
+α
+α E α̂ + (v + β) × Bα̂ = − Rα̂ ,
+Γ
+
+(56)
+
+where v is the three-vector whose coordinate components are (v)i = αui /Γ, with Γ = αu0 , and Rα̂ is the
+three-vector associated with the hypersurface projection
+γµ ν Rα̂ ν . Here and in the following, the vector product is
+defined using the three-dimensional alternating symbol.
+Expressing Eq. (10) in coordinates adapted to the foliation similarly gives
+
+
+
+∂ √
+γ Bα̂ + ∇ × αE α̂ + β × Bα̂ = 0 ,
+(57)
+∂t
+√
+√
+where γ = det(γij ), so that γ = −g/α, and ∇× denotes the coordinate curl, (∇ × X)i ≡ [ijk] ∂j Xk , with
+[ijk] the three-dimensional alternating symbol. Combining Eqs. (56) and (57), we obtain
+
+
+
+α
+
+∂ √
+γ Bα̂ − ∇ × v × Bα̂ = ∇ ×
+Rα̂ .
+∂t
+Γ
+
+(58)
+
+The second term on the left-hand side represents the ideal
+advection of the “gravitational magnetic” field, whereas
+the term on the right-hand side represents the non-ideal
+contribution.
+This decomposition motivates the definition of a local Reynolds-like number for the “gravitational magnetic”
+field as the ratio of the advection and non-ideal terms appearing in Eq. (58):
+
+
+∇ × v × Bα̂
+α
+ .
+Ξα̂
+(59)
+R ≡
+∇×
+Rα̂
+Γ
+
+where the directed surface element on the hypersurfaces
+of the foliation is related to the antisymmetric surface ele√
+ment in Eq. (16) by γ sρ ds = ϵµνρλ nλ dΣµν . Therefore,
+the flux of the “gravitational magnetic” field through the
+two-surface S comoving with v evolves according to
+Z
+
+
+dΦα̂
+α
+=
+ds ∇ × Rα̂ · s .
+(61)
+dt
+Γ
+S
+The reconnection measures given by Eqs. (30) and (31)
+can likewise be expressed in vector form. In configurations admitting a spatial translational symmetry, the
+integration contour ∂S may be chosen so that only segments parallel to the translationally invariant direction
+ζ̂ contribute. Equation (30) then reduces to
+dΦα̂
+rec
+=
+dt
+
+Z
+Csep
+
+dlζ̂
+
+
+
+
+αE α̂ + β × Bα̂ · ζ̂ .
+
+(62)
+
+In the absence of spatial translational symmetry, we
+consider integral curves Υ of the “gravitational magnetic”
+field Bα̂ that thread the non-ideal region, where E α̂·Bα̂ ̸=
+0, and extend into ideal regions, where E α̂ · Bα̂ = 0. Parameterizing each curve by arclength l, the corresponding
+directed line element is dl = (Bα̂ /|Bα̂ |)dl. Equation (31)
+then becomes
+Z
+dΦα̂
+E α̂ · Bα̂
+rec
+= max
+dl α
+.
+(63)
+Υ
+dt
+|Bα̂ |
+Υ
+Equations (62) and (63) show that gravitational reconnection can be quantified entirely in terms of the “gravitational electric” and “gravitational magnetic” fields.
+The gravitational helicity and its evolution also admit
+a representation in terms of the “gravitational magnetic”
+field. Using the decompositions (46) and (47), the local
+gravitational helicity balance law takes the form
+∇µ Kµ = −2Bα̂ µ E α̂ µ =
+
+2 α̂
+R · Bα̂ ,
+Γ
+
+(64)
+
+7
+where the second equality follows from Eq. (53). The
+gravitational helicity (41) then becomes
+Z
+H=−
+
+√
+d3 x γ nµ Kµ =
+
+Z
+
+√
+d3 x γ Aα̂ · Bα̂ ,
+
+(65)
+
+Σt
+
+Σt
+
+√
+where we used dΣµ = −nµ γ d3 x, so that αnµ dΣµ dt =
+√
+−g dt d3 x is the spacetime volume element. The corresponding evolution equation for the gravitational helicity
+then takes the form
+√ Rα̂ · Bα̂
+d3 x α γ
+Γ
+Σt
+Σt
+(66)
+up to the helicity flux through the boundary of the integration domain. Thus, gravitational helicity is generated
+or annihilated by the component of the non-ideal field
+parallel to the “gravitational magnetic” field.
+dH
+= −2
+dt
+
+Z
+
+3
+
+√
+
+α̂
+
+Z
+
+d x α γ Bα̂ · E = 2
+
+VI.
+
+CONCLUSIONS
+
+In an ideal evolution of the gravitational field, characterized by the ideal gravitational Ohm-type condition
+uλ F α̂ λν = 0, the gravitational flux Φα̂ associated with
+the gravitational field-strength tensor F α̂ µν is conserved
+and the connectivity of the corresponding gravitational
+field sheets is preserved. These properties impose topological constraints on the admissible spacetime dynamics.
+Gravitational reconnection becomes possible only when
+these constraints break down.
+Departures from ideal gravitational evolution arise either from singularities in the transport field uµ or from
+a violation of the ideal gravitational Ohm-type condition, uλ F α̂ λν ̸= 0, which may reflect the absence of an
+ideal transport congruence, effective coarse graining, or
+modifications of general relativity. We have shown that
+violating the ideal gravitational Ohm-type condition is
+not by itself sufficient to change the connectivity of gravitational field sheets. If the non-ideal term can be absorbed into a redefinition of the transport field, gravitational flux freezing is restored with respect to the redefined transport field and the frozen-in connectivity is
+preserved. Changes in gravitational connectivity therefore occur only when no such redefinition is possible.
+To quantify gravitational reconnection, we have introduced measures of the gravitational reconnection rate,
+dΦα̂
+rec /dτ , which characterize the rate at which gravitational flux undergoes reconnection in both symmetry-
+
+[1] L. Lehner, Classical Quantum Gravity 18, R25 (2001).
+[2] M. Alcubierre, Introduction to 3+1 Numerical Relativity
+(Oxford University Press, Oxford, 2008).
+[3] T. W. Baumgarte and S. L. Shapiro, Numerical Relativity: Solving Einstein’s Equations on the Computer (Cam-
+
+reduced and general configurations. These measures provide quantitative diagnostics of gravitational reconnection and a means of comparing reconnection processes
+across different configurations.
+Gravitational reconnection has consequences that extend beyond changes in gravitational field-sheet connectivity. We have shown that it alters the exchange of energy and momentum between the Sparling gravitational
+and matter energy-momentum currents through the exchange density Xα̂ and gives rise to changes in the gravitational helicity H. Gravitational reconnection therefore
+constitutes a mechanism that simultaneously reshapes
+gravitational connectivity, alters the local exchange of energy and momentum between the gravitational and matter currents, and modifies gravitational helicity.
+Upon decomposing the gravitational field-strength tensor F α̂ µν into “gravitational electric” and “gravitational
+magnetic” fields, these results admit a formulation closely
+analogous to magnetohydrodynamics. The gravitational
+field sheets correspond to “gravitational magnetic” field
+sheets, whose intersections with the spacelike hypersurfaces of the foliation define “gravitational magnetic” field
+lines. The corresponding evolution equations take a
+magnetohydrodynamic-like form. From these equations,
+we define a local Reynolds-like number, Ξα̂
+R , which quantifies the relative importance of the advective and nonideal terms. The same decomposition also enables a
+magnetohydrodynamic-like interpretation of the gravitational helicity evolution law.
+The framework developed here provides a means of
+characterizing changes in gravitational connectivity and
+determining when the topological constraints associated
+with ideal gravitational evolution break down. The existence of these topological constraints, together with the
+possibility of gravitational reconnection, suggests that
+gravitational connectivity plays an important role in nonlinear spacetime dynamics. The present results form a
+basis for investigating changes in gravitational connectivity, energy-momentum exchange, and gravitational helicity in nonlinear regimes of general relativity.
+
+ACKNOWLEDGMENTS
+
+We thank Filippo Camilloni, Luciano Combi, and Peter Rau for insightful comments on the manuscript. L.C.
+acknowledges support from NSF grant PHY-2308944 and
+NASA ATP award 80NSSC24K1230. F.A.A. acknowledges support from FONDECYT grant No. 1230094.
+
+bridge University Press, Cambridge, 2010).
+[4] F. Pretorius, Phys. Rev. Lett. 95, 121101 (2005).
+[5] M. Campanelli, C. O. Lousto, P. Marronetti, and Y. Zlochower, Phys. Rev. Lett. 96, 111101 (2006).
+[6] J. G. Baker, J. Centrella, D.-I. Choi, M. Koppitz, and J.
+
+8
+van Meter, Phys. Rev. Lett. 96, 111102 (2006).
+[7] B. P. Abbott et al. (LIGO Scientific Collaboration and
+Virgo Collaboration), Phys. Rev. Lett. 116, 061102
+(2016).
+[8] B. P. Abbott et al. (LIGO Scientific Collaboration and
+Virgo Collaboration), Phys. Rev. Lett. 119, 161101
+(2017).
+[9] J. A. Wheeler, Geometrodynamics (Academic Press, New
+York, 1963).
+[10] J. A. Wheeler, in Relativity, Groups and Topology (Les
+Houches Summer School, 1963), edited by B. DeWitt
+and C. DeWitt (Gordon and Breach, New York, 1964),
+p. 325.
+[11] C. W. Misner, K. S. Thorne, and J. A. Wheeler, Gravitation (Freeman, San Francisco, 1973).
+[12] K. S. Thorne, Science 337, 536 (2012).
+[13] R. Maartens and B. A. Bassett, Classical Quantum Gravity 15, 705 (1998).
+[14] R. Owen, J. Brink, Y. Chen, J. D. Kaplan, G. Lovelace,
+K. D. Matthews, D. A. Nichols, M. A. Scheel, F. Zhang,
+A. Zimmerman, and K. S. Thorne, Phys. Rev. Lett. 106,
+151101 (2011).
+[15] D. A. Nichols, R. Owen, F. Zhang, A. Zimmerman,
+J. Brink, Y. Chen, J. D. Kaplan, G. Lovelace, K. D.
+Matthews, M. A. Scheel, and K. S. Thorne, Phys. Rev.
+D 84, 104028 (2011).
+[16] D. A. Nichols, A. Zimmerman, Y. Chen, G. Lovelace, K.
+D. Matthews, R. Owen, F. Zhang, and K. S. Thorne,
+Phys. Rev. D 86, 104028 (2012).
+[17] K. S. Thorne and R. D. Blandford, Modern Classical
+Physics (Princeton University Press, Princeton, 2017).
+[18] E. Poisson, Phys. Rev. Lett. 94, 161103 (2005).
+[19] E. Poisson and I. Vlasov, Phys. Rev. D 81, 024029 (2010).
+[20] F. Camilloni, G. Grignani, T. Harmark, R. Oliveri, M.
+Orselli and D. Pica, Phys. Rev. D 107, 084011 (2005).
+
+[21] S. Boyeneni, J. Wu and E. R. Most, Phys. Rev. Lett.
+135, 101401 (2025).
+[22] H. Krynicki, J. Wu and E. R. Most, arXiv:2509.19769.
+[23] F. A. Asenjo, M. A. Winkler and L. Comisso, Phys. Rev.
+Lett. 136, 161401 (2026).
+[24] B. Carter, in Active Galactic Nuclei, edited by C. Hazard
+and S. Mitton (Cambridge University Press, Cambridge,
+England, 1979), p. 273.
+[25] T. Uchida, Phys. Rev. E 56, 2181 (1997).
+[26] T. Uchida, Phys. Rev. E 56, 2198 (1997).
+[27] S. E. Gralla and T. Jacobson, Mon. Not. R. Astron. Soc.
+445, 2500 (2014).
+[28] F. A. Asenjo and L. Comisso, Phys. Rev. Lett. 114,
+115003 (2015).
+[29] F. Pegoraro, J. Plasma Phys. 82, 555820201 (2016)
+[30] F. A. Asenjo and L. Comisso, Phys. Rev. D 96, 123004
+(2017).
+[31] L. Comisso and F. A. Asenjo, Phys. Rev. D 102, 023032
+(2020).
+[32] H. Olivares, I. M. Peshkoz, E. R. Most, F. M. Guercilena
+and L. J. Papenfort, Phys. Rev. D 105, 124038 (2022).
+[33] I. Peshkov, H. Olivares, E. Romenski, Phys. Rev. D 112,
+084070 (2025).
+[34] J. M. Nester, Phys. Lett. 83A, 241 (1981).
+[35] E. Witten, Commun. Math. Phys. 80, 381 (1981).
+[36] J. Frauendiener, Gen. Relativ. Gravit. 22, 1423 (1990).
+[37] L. B. Szabados, Classical Quantum Gravity 9, 2521
+(1992).
+[38] G. A. J. Sparling, “Twistors, Spinors and the Einstein
+vacuum equations”, University of Pittsburgh preprint
+(1982).
+[39] L. Comisso and A. Bhattacharjee, J. Plasma Phys. 82,
+595820601 (2016).
+[40] R. Arnowitt, S. Deser, and C. W. Misner, in Gravitation:
+An Introduction to Current Research, edited by L. Witten
+(Wiley, New York, 1962), p. 227.
+
+

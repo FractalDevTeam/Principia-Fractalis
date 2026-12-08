@@ -246,7 +246,7 @@ the papers.
 | `Papers/Data/principia_fractalis_143_problems_IBM_dataset.csv` | The 143-problem panel data |
 | `Papers/PriorWork_*/` | Seven Pabs-authored prior-work manuscripts (substrate-tier named anchors) |
 | `PF_Lean4_Code/` | Lean 4 verification (mathlib4 pin `eed770a4`, toolchain `v4.24.0-rc1`). Targets and their sizes are in [Building from source](#building-from-source); job counts are cache-dependent and are deliberately not quoted here. |
-| `PF_Lean4Lean/` | Lean4Lean independent kernel re-verification (separate package configuration + hash) |
+| `PF_Lean4Lean/` | Lean4Lean third layer — **quarantined, 0 build artifacts, re-verification not currently claimed**; see [`L4L_ARCHITECTURAL_DECISION.md`](PF_Lean4Lean/L4L_ARCHITECTURAL_DECISION.md) (2026-04-28) |
 | `PF_Coq_Code/` | Coq 8.18 cross-prover structural-shape parity. The load-bearing mathematical verification lives in the Lean 4 + Lean4Lean kernels; the Coq layer is a declaration-level structural-shape mirror, not an independent mathematical verification |
 | `websites/` | Four public-facing companion sites (see below) |
 | `docs/` | [Referee quickstart](docs/REFEREE_QUICKSTART.md), [per-axis citation cards](docs/CLAY_PER_AXIS_CITATION_CARDS.md), and [pre-loaded responses to common audit attacks](docs/AUDIT_FINDINGS_AND_RESPONSES.md) |
@@ -310,15 +310,24 @@ therefore reproducible only against an identical cache state. The stable figures
 count, and the verdicts: zero errors, zero `sorryAx`, zero project axioms, and every axiom
 token inside `[propext, Classical.choice, Quot.sound]`.
 
-### Lean4Lean independent re-verification
+### Lean4Lean third layer — QUARANTINED, not currently a verification
 
-```bash
-cd PF_Lean4Lean
-lake build
-```
+**Do not expect this to re-verify anything today.** `PF_Lean4Lean/` holds 41
+`.lean` files and **zero** build artifacts, and
+[`PF_Lean4Lean/L4L_ARCHITECTURAL_DECISION.md`](PF_Lean4Lean/L4L_ARCHITECTURAL_DECISION.md)
+records the reason, dated 2026-04-28: the layer is quarantined and "the L4L
+source files themselves have not been restored to active build
+participation".
 
-Separate package hash re-elaborates the substrate's load-bearing theorems through an
-independent build configuration.
+The reason is a real trade, not neglect. Restoring L4L to the canonical build
+would pull its framework-level postulates into the `PF/` namespace and
+**inflate the referee-visible axiom count**, weakening the kernel-only claim
+that the rest of this repository rests on. That decision document sets out the
+two paths and their costs.
+
+So the honest status of the third prover is: **source present, build
+deliberately inactive, re-verification not claimed.** The load-bearing
+verification is the Lean 4 layer, gated by `./verify.sh`.
 
 ### Coq 8.18 cross-prover
 
