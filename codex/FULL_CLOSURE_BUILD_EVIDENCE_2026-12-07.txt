@@ -1,0 +1,91 @@
+FULL CLOSURE BUILD EVIDENCE -- 2026-12-07
+==========================================
+
+Repository  : https://github.com/FractalDevTeam/Principia-Fractalis
+HEAD        : 18d2ac659ef0532a7f8bc7dbcf53b9bde5a67b44
+Branch      : lean/ocirc-mechanical-2026-11-28 (pushed to master by refspec)
+Toolchain   : leanprover/lean4:v4.24.0-rc1
+mathlib pin : eed770a4
+Machine     : Legion, WSL2 Ubuntu, 24 cores, 22 GB cap, 40 GB swap
+
+Command
+-------
+    cd PF_Lean4_Code
+    LEAN_NUM_THREADS=1 lake build PFClosure
+
+Why LEAN_NUM_THREADS -- this is the reproducibility-critical part.
+
+Lake 5.0.0 has no --jobs flag, and it sizes its job pool from
+LEAN_NUM_THREADS, NOT from the CPU affinity mask. taskset does not work for
+this, because lake reads /proc/cpuinfo, which ignores affinity: a run under
+"taskset -c 0" still spawned 8 concurrent lean processes. LEAN_NUM_THREADS=1
+yields exactly one concurrent lean.
+
+That matters because the XiPanels / XiPanelsT15 quadrature panels inside the
+closure take 8-10 GB resident and 150-240 s each. Two concurrently needs
+roughly 20 GB. On a 12 GB budget two of them swap; uncapped, the fan-out
+OOM-killed the WSL distro's own init repeatedly. One at a time finishes
+unattended on a 22 GB box without touching swap.
+
+Verbatim completion
+-------------------
+    Build completed successfully (5636 jobs).
+    EXIT=0 2026-12-07T05:16:01Z
+
+Verdicts
+--------
+    error: lines                                   0
+    sorryAx occurrences                            0
+    "Some builds failed" / "Some builds logged"    0
+    modules in PF.lean's transitive closure        1811  (0 unbuilt)
+    XiPanels/XiPanelsT15 panels inside closure     126   (all built)
+
+Axiom census over every "#print axioms" line in the build
+---------------------------------------------------------
+    2511  [propext, Classical.choice, Quot.sound]
+     164  [propext]
+     118  [propext, Quot.sound]
+
+Distinct axiom tokens appearing anywhere in the build:
+    Classical.choice
+    propext
+    Quot.sound
+
+No sorryAx. No ofReduceBool. No project-level axioms. The 164 and 118 rows
+are proper subsets of the three-axiom bar -- not every theorem needs choice.
+
+An EMPTY axiom bar would be a DEFECT, not a stronger result: it identifies a
+declaration whose statement reduces to `Prop := True`. No empty bars appear.
+
+Scope -- what this establishes, and what it does not
+----------------------------------------------------
+ESTABLISHES: every module in PF.lean's 1,811-module transitive closure
+elaborates under the pinned toolchain; nothing uses `sorry` or a
+project-level axiom; every axiom token is inside
+[propext, Classical.choice, Quot.sound].
+
+DOES NOT ESTABLISH: that the book's prose matches what the cited theorems
+state. A theorem can typecheck perfectly and still be misdescribed in the
+text -- that exact defect was repaired in ch34A at 713299823, where the prose
+said the antecedents DETERMINE the consequences while the kernel discards
+them. Chapter-to-code agreement is a separate measurement; see
+codex/chapter_lean_gate.py.
+
+Specifically NOT settled by a green build, and disclosed elsewhere in this
+repository rather than hidden:
+  * the three-joins verdict -- PF/Referee/ThreeJoinsVerdict_2026_12_03.lean
+  * the `Prop := True` layer
+  * the faithfulness status of the individual Clay axes
+  * OPEN_PROBLEMS.md, and the dated audit records under codex/
+
+Not covered at all: the roughly 8,300 standalone numerical panels under PF/
+that nothing in the closure imports. `lake build PF` globs those (10,928
+modules) and does not finish on this hardware.
+
+Reading note on job counts
+--------------------------
+Lake reports JOBS, not modules, and a job count depends on what is already
+cached -- this same target was observed reporting a rising total within a
+single run as Lake discovered work (4,324 -> 4,588 -> 5,636). Job counts are
+reproducible only against an identical cache state. The stable figures are
+the module count and the verdicts above.

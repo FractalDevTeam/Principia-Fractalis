@@ -105,11 +105,18 @@ than clean.
 
 The badge asserts that the modules the headline theorems live in elaborate, and
 that every axiom token reported on them is inside the contract. **It does not
-assert that all 1,653 modules of PF.lean's closure build.**
+assert that all 1,811 modules of PF.lean's closure build.**
 
 That larger claim is true and is kept with its evidence, not dropped: the full
-closure is verified on dedicated hardware and the verbatim output is committed
-at [`codex/FULL_CLOSURE_BUILD_EVIDENCE_2026-11-26.txt`](codex/FULL_CLOSURE_BUILD_EVIDENCE_2026-11-26.txt)
+closure is verified on dedicated hardware and the verbatim output is committed.
+
+**Current:** [`codex/FULL_CLOSURE_BUILD_EVIDENCE_2026-12-07.txt`](codex/FULL_CLOSURE_BUILD_EVIDENCE_2026-12-07.txt)
+— 1,811 modules, 0 unbuilt, `Build completed successfully (5636 jobs)`, exit 0,
+zero `sorryAx`, every axiom token inside the three-axiom bar. That file also
+records the one reproducibility detail that is easy to get wrong:
+`LEAN_NUM_THREADS` is what caps Lake's parallelism, not `taskset`.
+
+**Earlier record:** [`codex/FULL_CLOSURE_BUILD_EVIDENCE_2026-11-26.txt`](codex/FULL_CLOSURE_BUILD_EVIDENCE_2026-11-26.txt)
 — 1,653 modules, 0 unbuilt, `Build completed successfully (5398 jobs)`.
 
 The reason for the split is measured rather than assumed. A free GitHub-hosted
@@ -125,22 +132,25 @@ section says so.
 Exit codes: `0` pass, `1` build or environment failure, `2` axiom outside
 contract, `3` inconclusive.
 
-**Build state at HEAD `874f7304` (2026-11-25):**
+**Build state at HEAD `18d2ac659` (2026-12-07):**
 
 | | |
 |---|---|
-| `lake build +PF:olean` (full closure, Legion) | 5,398 jobs clean |
-| full closure modules | 1,653, of which 0 unbuilt |
-| AxiomCheck closure (what CI gates) | 501 modules, 4,027 jobs |
+| `lake build PFClosure` (full closure, Legion) | `Build completed successfully (5636 jobs)`, exit 0 |
+| full closure modules | 1,811, of which 0 unbuilt |
+| AxiomCheck closure (what CI gates) | 501 modules |
 | Sorries | 0 |
 | Project axioms | 0 |
 | Axiom bar | `[propext, Classical.choice, Quot.sound]` |
 | mathlib pin | `eed770a4` |
 | toolchain | `leanprover/lean4:v4.24.0-rc1` |
 
-The closure is what this gate certifies. The corpus also contains roughly 1,200
-standalone numerical panels that nothing in the book or the closure imports;
-those are built on dedicated hardware and are not part of the badge.
+The closure is what this gate certifies. The corpus also contains 8,296
+standalone numerical panels, across 23 families, that nothing in the book or
+the closure imports; those are built on dedicated hardware and are not part of
+the badge. (Measured 2026-12-07: 10,928 modules under `PF/`, of which 1,811 are
+in the closure and 9,117 outside it -- 8,296 panels and 821 other modules. A
+further 126 panels *are* inside the closure and are built.)
 
 **Build history.** Figures in this README dated 2026-07-23 and 2026-08 are historical and have been superseded; `git log` is authoritative. The arcs recorded in those notes — Mordell–Weil ranks r129–r182, the transfer-operator/Lefschetz arc r183–r194, Friedmann r187, the universal rank pipeline r193–r203, and Hausdorff dimension r205–r209 — are all still in the corpus.
 
@@ -227,7 +237,7 @@ the papers.
 
 | Path | Content |
 |---|---|
-| `Principia_Fractalis_master_folder/` | The book *Principia Fractalis* (LaTeX source + `main.pdf`, V2.6.1, ~918 pp) |
+| `Principia_Fractalis_master_folder/` | The book *Principia Fractalis* (LaTeX source + `main.pdf`, revision 2, 1,167 pp) |
 | `Papers/uhf_faithful_trace_glimm_2026-07-23.{tex,pdf}` | **Today's headline paper.** Full ITP-style presentation of the UHF $M_{3^\infty}$ faithful-trace + Glimm-simplicity result (14 pp; kernel-verified at HEAD `d5ad2881`) |
 | `Papers/principia_fractalis_alpha_skeleton_2026-07-13.{tex,pdf}` | Canonical framework paper (Wiles-pattern skeleton, 17 pp): the α-skeleton, the twelve invariants, and the substrate-level reductions of the Clay axes to the enumerated substrate-tier conjectures |
 | `Papers/principia_fractalis_millennium_problems_2026-07-13.{tex,pdf}` | Extended companion (73 pp): the full substrate-level Theory-of-Everything paper — Clay-bundle substrate reductions, ΛCDM rebuttal, Weinstein-GU $H^2=78$, base-3 ternary, Grothendieck-topos consciousness, $T_3^{\mathsf{sym}}$ N=25000 spectral resonance data, Filtration Theorem 8.X.1, Extremal-Trace Conjecture 8.X.2 |
@@ -235,7 +245,7 @@ the papers.
 | `Papers/principia_fractalis_clean_2026-06-29.{tex,pdf}` | Back-pocket algebraic-skeleton-only exposition (20 pp, companion) |
 | `Papers/Data/principia_fractalis_143_problems_IBM_dataset.csv` | The 143-problem panel data |
 | `Papers/PriorWork_*/` | Seven Pabs-authored prior-work manuscripts (substrate-tier named anchors) |
-| `PF_Lean4_Code/` | Lean 4 verification (mathlib4 pin `eed770a4`; `lake build PF` = 4,471 jobs, full = 8,928 jobs, kernel-clean) |
+| `PF_Lean4_Code/` | Lean 4 verification (mathlib4 pin `eed770a4`, toolchain `v4.24.0-rc1`). Targets and their sizes are in [Building from source](#building-from-source); job counts are cache-dependent and are deliberately not quoted here. |
 | `PF_Lean4Lean/` | Lean4Lean independent kernel re-verification (separate package configuration + hash) |
 | `PF_Coq_Code/` | Coq 8.18 cross-prover structural-shape parity. The load-bearing mathematical verification lives in the Lean 4 + Lean4Lean kernels; the Coq layer is a declaration-level structural-shape mirror, not an independent mathematical verification |
 | `websites/` | Four public-facing companion sites (see below) |
@@ -248,11 +258,15 @@ the papers.
 
 ### One-command verification
 
+The same gate as [Reproduce it](#reproduce-it) above -- one command, one
+answer. Repeated here only so this section stands alone.
+
 ```bash
 ./verify.sh
 ```
 
-Fetches the prebuilt mathlib cache, builds the `PFClosure` target, then prints the
+Fetches the prebuilt mathlib cache, builds the **AxiomCheck closure** (501
+modules -- not the full `PFClosure` target), then prints the
 `#print axioms` output for the load-bearing kernel-only theorems (including the r107a–r112
 summit chain) and classifies every axiom token it finds. The gate self-tests its own classifier
 first, so a classifier that has stopped working cannot report a pass. Exit `0` pass, `1` build
@@ -269,8 +283,10 @@ lake build PFClosure
 Expected: 5,386 jobs clean. Every theorem in the summit chain reports kernel-only axioms
 `[propext, Classical.choice, Quot.sound]`.
 
-`PFClosure` is PF.lean and its transitive imports. `lake build PF` builds that *plus* roughly
-1,200 standalone numerical panels that nothing in the book or the closure imports.
+`PFClosure` is PF.lean and its transitive imports -- 1,811 modules. `lake build PF` globs
+**all 10,928** modules under `PF/`: that same closure *plus* 9,117 modules nothing in the book
+or the closure imports, of which 8,296 are standalone numerical panels. It does not finish on
+this hardware, and it is not what any gate here certifies.
 
 **Corrected 2026-12-03: `PFClosure` is itself dedicated-hardware work, not a laptop build.**
 This paragraph previously attached that warning only to the `PF` target. Measured on a 22 GB
