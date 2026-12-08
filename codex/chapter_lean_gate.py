@@ -99,7 +99,36 @@ def compiled(mod):
     return os.path.exists(os.path.join(BUILD, mod + '.olean'))
 
 
-TOKEN = re.compile(r'\\(?:texttt|lstinline|lean|leanname)\{([^}]{3,120})\}')
+# --- v3, 2026-12-07: brace-balanced extraction -------------------------
+# v2 used r'\\(?:texttt|...)\{([^}]{3,120})\}'. `[^}]` stops at the first
+# closing brace, and every Lean name this book cites is written with
+# `\allowbreak{}` between the underscore parts -- so the match truncated,
+# failed the SHAPED test, and the citation was SILENTLY DROPPED. The gate
+# therefore under-counted precisely what it exists to check. Measured: the
+# balanced scanner below finds several hundred citations v2 never saw.
+TOKENCMD = re.compile(r'\\(?:texttt|lstinline|lean|leanname)\s*\{')
+BREAKMACROS = re.compile(r'\\(?:allowbreak|-|/|discretionary)(?:\{\})?')
+
+
+def extract_tokens(txt):
+    r"""Brace-balanced \texttt{...} / \lstinline{...} bodies."""
+    out = []
+    for m in TOKENCMD.finditer(txt):
+        i, depth = m.end(), 1
+        while i < len(txt) and depth:
+            ch = txt[i]
+            if ch == '{':
+                depth += 1
+            elif ch == '}':
+                depth -= 1
+                if not depth:
+                    break
+            i += 1
+        body = txt[m.end():i]
+        if 3 <= len(body) <= 400:
+            out.append(body)
+    return out
+
 SHAPED = re.compile(r'^[A-Za-z_][A-Za-z0-9_.\'\u2080-\u2089]*$')
 SKIP = {'sorry', 'True', 'False', 'Prop', 'Type', 'propext', 'Quot.sound',
         'Classical.choice', 'native_decide', 'decide', 'rfl', 'simp',
@@ -117,8 +146,10 @@ for sub in ('chapters', 'appendices', 'backmatter'):
         txt = io.open(os.path.join(d, fn), encoding='utf-8',
                       errors='replace').read()
         toks = []
-        for raw in TOKEN.findall(txt):
-            t = raw.replace('\\_', '_').replace('\\', '').strip()
+        for raw in extract_tokens(txt):
+            t = BREAKMACROS.sub('', raw)
+            t = t.replace('{}', '')
+            t = t.replace('\\_', '_').replace('\\', '').strip()
             if not SHAPED.match(t) or t in SKIP:
                 continue
             if '.' not in t and '_' not in t and not re.search(r'[a-z][A-Z]', t):
