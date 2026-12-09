@@ -1,0 +1,326 @@
+files scanned : 65
+flags raised  : 53
+   DEF-AS-THM         41
+   INSTANCE-vs-ALL    10
+   DISCARDED-HYP      2
+
+============================================================================
+REVIEW QUEUE -- Lean statement, its proof opening, and the prose.
+============================================================================
+
+[DEF-AS-THM]  ch08_field_equations.tex
+  cited : thresholdGate   (def, PF/Cosmology/VortexCavitationBridgeChecks.lean)
+  stmt  : noncomputable def thresholdGate (x : ℝ) : ℝ
+  proof : := if (19 / 20 : ℝ) ≤ x then 1 else 0
+  prose : the two that can currently be evaluated. Results in Chapter~ ref ch:hydrodynamic follow from that tensor, not from this definition, and the two must not be composed. paragraph The gate and the density are now composed in the companion (added 2026-11-26). Until this revision the two factors of the boxed formula existed in the Lea
+
+[DISCARDED-HYP]  ch08_field_equations.tex
+  cited : classical_energy_not_forced_conserved   (theorem, PF/GeneralRelativityContentful_2026_10_08.lean)
+  stmt  : theorem classical_energy_not_forced_conserved : ∃ (c2 : ℝ) (Ecl Eqm Ic : ℝ → ℝ), 0 < c2 ∧ Differentiable ℝ Ecl ∧ Differentiable ℝ Eqm ∧ Differentiable ℝ Ic ∧ (∀ t, deriv (totalBudget c2 Ecl Eqm Ic) t 
+  proof : := by refine ⟨1, fun t => t, fun _ => 0, fun t => -t, one_pos, differentiable_fun_id, differentiable_const 0, 
+  prose : it is negative , which is the useful part: matter allowbreak _divergence allowbreak _not allowbreak _forced exhibits a configuration where matter divergence is not forced; combined allowbreak _divergence allowbreak _needs allowbreak _metric allowbreak _compatibility and … _needs allowbreak _bianchi prove the combined conservatio
+
+[DEF-AS-THM]  ch20_riemann_hypothesis.tex
+  cited : RiemannHypothesis   (def, PF/SpectralBijection.lean)
+  stmt  : def RiemannHypothesis : Prop
+  proof : := ∀ s : ℂ, 0 < s.re → s.re < 1 → riemannZeta s = 0 → s.re = 1/2
+  prose : Lean~4 archive claiming the Riemann Hypothesis and the generalized Riemann Hypothesis for Dirichlet L -functions, developed with an unreleased Claude model. On 2026-11-21 the Lean and textsc Mathlib communities, endorsed by the Lean FRO and the textsc Mathlib Initiative, stated full confidence in the classical-RH proof. The chec
+
+[DEF-AS-THM]  ch20_riemann_hypothesis.tex
+  cited : HilbertPolyaProgramConjecture   (def, PF/Analytic/HilbertPolyaIdentificationPrecise.lean)
+  stmt  : def HilbertPolyaProgramConjecture : Prop
+  proof : := PF_T3SymIsHilbertPolyaOperator → RiemannHypothesis
+  prose : enumerate a zero of negative ordinate. The other seven are StripComplete allowbreak PositiveOracle allowbreak Exists , OnLineOrdinate allowbreak OracleExists , the Berry--Keating, Connes and Bost--Connes encodings, and the two Mayer spectrum Props. Two consequences follow, and the second is sharp. Every implication fronted by on
+
+[DEF-AS-THM]  ch21_p_vs_np.tex
+  cited : run   (def, PF/TuringEncoding/InClassPRepair_2026_10_08.lean)
+  stmt  : def run (M : TM) : ℕ → Cfg M → Cfg M | 0, c => c | n + 1, c => M.step (M.run n c)
+  prose : tep relation on TMConfig in the corpus. Updated 2026-12-03. That remains true of TMConfig , but the corpus does now contain a carrier with a genuine step relation, on its own machine type: PF/ allowbreak TuringEncoding/ allowbreak InClassP allowbreak Repair _ allowbreak 2026 _10 _08 allowbreak .lean defines a two-tape TM with a 
+
+[DEF-AS-THM]  ch21_p_vs_np.tex
+  cited : step   (def, PF/TuringEncoding/InClassPRepair_2026_10_08.lean)
+  stmt  : def step (M : TM) (c : Cfg M) : Cfg M
+  proof : := if M.halt c.q = true then c else M.next c
+  prose : ated 2026-12-03. That remains true of TMConfig , but the corpus does now contain a carrier with a genuine step relation, on its own machine type: PF/ allowbreak TuringEncoding/ allowbreak InClassP allowbreak Repair _ allowbreak 2026 _10 _08 allowbreak .lean defines a two-tape TM with a total transition function, a step-indexed r
+
+[DEF-AS-THM]  ch22_navier_stokes.tex
+  cited : VorticityAPrioriBound   (def, PF/NavierStokes/Fefferman2000_Faithful_Slots_2026_11_21.lean)
+  stmt  : def VorticityAPrioriBound : Prop
+  proof : := ∀ u0 : SchwartzMap V V, AdmissibleDatum u0 → ∃ M : ℝ, 0 ≤ M ∧ VorticityBoundedBy u0 M
+  prose : tsc Mathlib infrastructure for constructing and connecting weak solutions, and they do not imply global regularity --- if they did, 3D Navier--Stokes would follow from three library lemmas. The antecedent above is the one this section's own argument reasons towards, and it is the one the kernel's repointed hypothesis fractalEmer
+
+[DEF-AS-THM]  ch22_navier_stokes.tex
+  cited : VortexStretchingBoundedHypothesis   (def, PF/NS3DVortexStretchingObstruction.lean)
+  stmt  : def VortexStretchingBoundedHypothesis : Prop
+  proof : := ∃ K : ℝ, 0 < K ∧ ∀ (ω : Vorticity3DState n) (g : VelocityGradient3DState n), ‖VortexStretching3D ω g‖ ≤ K *
+  prose : they did, 3D Navier--Stokes would follow from three library lemmas. The antecedent above is the one this section's own argument reasons towards, and it is the one the kernel's repointed hypothesis fractalEmergenceNoBlowup has meant since 2026-11-27 ( alpha = 3 pi/2 Rightarrow VorticityAPrioriBound ); the book's statement was lag
+
+[DEF-AS-THM]  ch22_navier_stokes.tex
+  cited : VorticityAPrioriBound   (def, PF/NavierStokes/Fefferman2000_Faithful_Slots_2026_11_21.lean)
+  stmt  : def VorticityAPrioriBound : Prop
+  proof : := ∀ u0 : SchwartzMap V V, AdmissibleDatum u0 → ∃ M : ℝ, 0 ≤ M ∧ VorticityBoundedBy u0 M
+  prose : lEmergenceNoBlowup previously had the body `` alpha = 3 pi/2 implies that for every Unit there exists a Unit such that True '' --- trivially true, and therefore unable to transport anything to the Clay statement no matter what was proved about it. It now means the vorticity a priori bound: fractalEmergenceNoBlowup ~ alpha is `` 
+
+[DEF-AS-THM]  ch22_navier_stokes.tex
+  cited : VortexStretchingBoundedHypothesis   (def, PF/NS3DVortexStretchingObstruction.lean)
+  stmt  : def VortexStretchingBoundedHypothesis : Prop
+  proof : := ∃ K : ℝ, 0 < K ∧ ∀ (ω : Vorticity3DState n) (g : VelocityGradient3DState n), ‖VortexStretching3D ω g‖ ≤ K *
+  prose : ze Mechanism (framework reading). Counter-rotating vortices spontaneously form, creating emergence points. Heuristic / substrate-level content, not a Clay-form proof. Result (framework reading). Potential singularities transform into zero-energy N-states. Reduction (kernel-verified sub-step). At every Galerkin truncation n , the
+
+[INSTANCE-vs-ALL]  ch24_birch_swinnerton_dyer.tex
+  cited : Ecurve32a2_rank_eq_zero   (theorem, PF/Ch24DescentSub2TorsionRatBridge_2026_11_14.lean)
+  stmt  : theorem Ecurve32a2_rank_eq_zero : Module.rank ℤ Ecurve.toAffine.Point = 0
+  proof : := rank_eq_zero_of_two_torsion Ecurve_two_torsion
+  prose : athtt propext , mathtt Classical.choice , mathtt Quot.sound ] , independent of the fractal construction: begin itemize Two exact rank- 0 curves via Fermat infinite descent: y^2 = x^3 + x (conductor 64, 2026-10-17) and y^2 = x^3 - x (LMFDB 32.a3, 2026-11-14) --- the two rational 2 -isogenies of the congruent-number curve E_1 at n
+
+[DEF-AS-THM]  ch24_birch_swinnerton_dyer.tex
+  cited : Fermat42Sub   (def, PF/Fermat42SubFoundations_2026_11_13.lean)
+  stmt  : def Fermat42Sub (a b c : ℤ) : Prop
+  proof : := a ≠ 0 ∧ b ≠ 0 ∧ c ≠ 0 ∧ a ^ 4 - b ^ 4 = c ^ 2 namespace Fermat42Sub
+  prose : PF.not _fermat _42 _sub : forall a, b, c : mathbb Z , a neq 0 to b neq 0 to c neq 0 to a^4 - b^4 neq c^2 . end center This is the classical theorem of Fermat, companion to mathlib's not _fermat _42 ; together they close both diophantine shapes of the n = 4 case. Dependencies and site in the corpus: begin itemize PF/Fermat42SubFo
+
+[DEF-AS-THM]  ch24_birch_swinnerton_dyer.tex
+  cited : Minimal   (def, PF/Fermat42SubFoundations_2026_11_13.lean)
+  stmt  : def Minimal (a b c : ℤ) : Prop
+  proof : := Fermat42Sub a b c ∧ ∀ a1 b1 c1 : ℤ, Fermat42Sub a1 b1 c1 → Int.natAbs c ≤ Int.natAbs c1
+  prose : b : forall a, b, c : mathbb Z , a neq 0 to b neq 0 to c neq 0 to a^4 - b^4 neq c^2 . end center This is the classical theorem of Fermat, companion to mathlib's not _fermat _42 ; together they close both diophantine shapes of the n = 4 case. Dependencies and site in the corpus: begin itemize PF/Fermat42SubFoundations _2026 _11 _1
+
+[DEF-AS-THM]  ch24_birch_swinnerton_dyer.tex
+  cited : E43a1   (def, PF/E43a1RankOne_r135.lean)
+  stmt  : def E43a1 : WeierstrassCurve ℚ
+  proof : := ⟨0, 1, 1, 0, 0⟩
+  prose : l sixteen, and PF.lean imports the registry. Second, the 80b module's own header listed its final theorem under `` NOT yet delivered (future sessions) '' while proving it; every item on that list now exists in the file. A reader trusting that header would have read this chapter's sixteen as an overcount. Two naming traps, writte
+
+[DEF-AS-THM]  ch24_birch_swinnerton_dyer.tex
+  cited : E_43a1   (def, PF/BSD_HeegnerRank1ProofE43a1.lean)
+  stmt  : def E_43a1 : WeierstrassCurve ℚ where a₁
+  proof : := 0 a₂ := 1 a₃ := 1 a₄ := 0 a₆ := 0
+  prose : ttt PF.lean imports the registry. Second, the 80b module's own header listed its final theorem under `` NOT yet delivered (future sessions) '' while proving it; every item on that list now exists in the file. A reader trusting that header would have read this chapter's sixteen as an overcount. Two naming traps, written into the 
+
+[DEF-AS-THM]  ch24_birch_swinnerton_dyer.tex
+  cited : Ecurve   (def, PF/Ch24Descent2TorsionRatBridge_2026_10_17.lean)
+  stmt  : def Ecurve : WeierstrassCurve ℚ
+  proof : := ⟨0, 0, 0, 1, 0⟩
+  prose : s an overcount. Two naming traps, written into the registry's statement because unqualified they mislead. E43a1 and E _43a1 are different Lean objects for the same LMFDB curve --- the ``two naming patterns'' Appendix~ ref app:residual-compaction-2026-06-15-16 records --- so a count that merges them double-counts. And the two exa
+
+[DEF-AS-THM]  ch24_birch_swinnerton_dyer.tex
+  cited : NoZerosOutsideStrip   (def, PF/Analytic/ExternalRHBridge_2026_11_30.lean)
+  stmt  : def NoZerosOutsideStrip : Prop
+  proof : := ∀ s : ℂ, riemannZeta s = 0 → ¬(∃ n : ℕ, s = -2 * (n + 1)) → s ≠ 1 → 0 < s.re ∧ s.re < 1
+  prose : at the restatement needs no infrastructure . A descent map, a Selmer group and local-solubility machinery are all absent from this dependency pin, and the criterion above mentions none of them: it is one Diophantine sentence about pairs of rational points, which can be attacked directly. The same move is made for the Riemann axi
+
+[INSTANCE-vs-ALL]  ch24_birch_swinnerton_dyer.tex
+  cited : Ecurve32a2_rank_eq_zero   (theorem, PF/Ch24DescentSub2TorsionRatBridge_2026_11_14.lean)
+  stmt  : theorem Ecurve32a2_rank_eq_zero : Module.rank ℤ Ecurve.toAffine.Point = 0
+  proof : := rank_eq_zero_of_two_torsion Ecurve_two_torsion
+  prose : theorems, three-axiom bar [ mathtt propext , mathtt Classical.choice , mathtt Quot.sound ] . The corpus now carries two exact rank- 0 curves and five rank- ge 1 bounds, all kernel-verified, with no sorry and no native _decide . Rank- 0 : y^2 = x^3 + x (conductor 64, 2026-10-17, Ecurve _rank _eq _zero ) and y^2 = x^3 - x (LMFDB 3
+
+[DEF-AS-THM]  ch34A_substrate_theorem.tex
+  cited : framework_alpha   (def, PF/Referee/CrossMillenniumCascadeParameterized.lean)
+  stmt  : noncomputable def framework_alpha : AlphaAssignment where a_Poincare
+  proof : := PrincipiaTractalis.CrossMillenniumSharedInvariants.α_Poincare a_RH := PrincipiaTractalis.CrossMillenniumSha
+  prose : end keyidea begin theorem [The Parameterized Cascade Specializes to the Framework] label thm:parameterized-cascade-specializes-to-framework The framework's hard-coded alpha -assignment is one realization of the invariant system: [ framework _ allowbreak alpha _ allowbreak satisfies _ allowbreak invariants : Satisfies allowbreak 
+
+[DISCARDED-HYP]  ch34A_substrate_theorem.tex
+  cited : PrincipiaFractalisSubstrateTheorem   (theorem, PF/Referee/PrincipiaFractalisSubstrateTheorem.lean)
+  stmt  : theorem PrincipiaFractalisSubstrateTheorem : PFSubstrateAntecedents → PFSubstrateConsequences
+  proof : := by intro _h_antecedents exact { RH_via_substrate := ⟨ framework_alpha_values_match_rigidity.2.2 , (Principi
+  prose : ilosophical claim, and the unconditional form , which expresses the framework's current verification level. subsection The Implication Form label subsec:substrate-meta-theorem-implication begin theorem [The Principia Fractalis Substrate Theorem] label thm:pf-substrate-theorem index Principia Fractalis Substrate Theorem index sub
+
+[INSTANCE-vs-ALL]  ch34_verification.tex
+  cited : E389a1_rank_ge_two_universal   (theorem, PF/RankTransferWitnesses_r203.lean)
+  stmt  : theorem E389a1_rank_ge_two_universal : (2 : Cardinal) ≤ Module.rank ℤ E389a1.toAffine.Point
+  proof : := rank_ge_two_universal h389_b₂ h389_b₄ h389_b₆ h389_b₈ h389_hΔ h389_2tor (Point.some P389_nonsingular) Q389 
+  prose : zero Gram determinant of the canonical-height pairing at n points forces n le rank E( Q) , for any Weierstrass curve over Q with integer b -invariants, Delta ne 0 , and no rational 2 -torsion ( gram _det _fin _two , gram _det _fin _three ). r203 --- end-to-end transfer: both historical flags re-derived through the universal mach
+
+[INSTANCE-vs-ALL]  ch34_verification.tex
+  cited : E5077a1_rank_ge_three_universal   (theorem, PF/RankTransferWitnesses_r203.lean)
+  stmt  : theorem E5077a1_rank_ge_three_universal : (3 : Cardinal) ≤ Module.rank ℤ E5077a1.toAffine.Point
+  proof : := by have h := rank_ge_universal (n := 3) h5077_b₂ h5077_b₄ h5077_b₆ h5077_b₈ h5077_hΔ h5077_2tor ![Pt, Qt, R
+  prose : ht pairing at n points forces n le rank E( Q) , for any Weierstrass curve over Q with integer b -invariants, Delta ne 0 , and no rational 2 -torsion ( gram _det _fin _two , gram _det _fin _three ). r203 --- end-to-end transfer: both historical flags re-derived through the universal machine from the committed regulator certificat
+
+[DEF-AS-THM]  appI_lean_cross_reference.tex
+  cited : RankWitnessTyped   (def, PF/BSD_RankWitnessTypedUpgrade.lean)
+  stmt  : def RankWitnessTyped (_E : WeierstrassCurve ℚ) (r : ℕ) : Prop
+  proof : := ∃ (g : Fin r → ℚ), (∀ i j : Fin r, i ≠ j → g i ≠ g j) ∧ (∀ i : Fin r, g i ≠ 0)
+  prose : unconditional (2026-11-14 full-day descent for 2a^2 = s^4 + t^4 ). & --- Ch~ ref ch:birch-swinnerton-dyer (BSD, Bounded encoding + tree-state diagnostic, 2026-09-12) & Two-rank-witness encoding paired with tree-completeness asymmetry diagnostics. The encoding carries two independent rank-lower-bound fields with typed evidence; t
+
+[INSTANCE-vs-ALL]  appI_lean_cross_reference.tex
+  cited : treeStateInstance_E37a1   (def, PF/BSD_BoundedEncodingHonest.lean)
+  stmt  : noncomputable def treeStateInstance_E37a1 : RankLowerBoundWitness E_rank_one where r_alg_lb
+  proof : := 1 r_an_lb := 0 alg_evidence := AlgebraicRankLowerBoundEvidence.heegnerRankOne E_rank_one heegnerDerived_ran
+  prose : PF/EllipticTrace _r194.lean ). & Structural: PrincipiaTractalis.BSD.BoundedEncoding.StandardBSDEncoding _Bounded ; no _analytic _rank _ge _one _evidence _yet ; bounded _witness _forces _analytic _zero ; bounded _encoding _projectionAsymmetry _from _algebraic _lb ; bounded _encoding _ClayPredicate _falsifiable _via _algebraic _lb
+
+[INSTANCE-vs-ALL]  appI_lean_cross_reference.tex
+  cited : boundedEncoding_projectionAsymmetry_at_E37a1   (theorem, PF/BSD_BoundedEncodingHonest.lean)
+  stmt  : theorem boundedEncoding_projectionAsymmetry_at_E37a1 : boundedAnalyticRank treeStateSigma_E37a1 ≠ boundedAlgebraicRank treeStateSigma_E37a1
+  proof : := by apply bounded_encoding_projectionAsymmetry_from_algebraic_lb exact Nat.le_refl 1 @[deprecated boundedEnc
+  prose : ). & Structural: PrincipiaTractalis.BSD.BoundedEncoding.StandardBSDEncoding _Bounded ; no _analytic _rank _ge _one _evidence _yet ; bounded _witness _forces _analytic _zero ; bounded _encoding _projectionAsymmetry _from _algebraic _lb ; bounded _encoding _ClayPredicate _falsifiable _via _algebraic _lb . Tree-state diagnostics on
+
+[INSTANCE-vs-ALL]  appI_lean_cross_reference.tex
+  cited : witness_E37a1   (def, PF/BSD_BoundedEncodingHonest.lean)
+  stmt  : noncomputable def witness_E37a1 : RankLowerBoundWitness E_rank_one
+  proof : := treeStateInstance_E37a1
+  prose : ncoding _ClayPredicate _falsified _by _treeAsymmetry (all in PF/BSD _BoundedEncodingHonest.lean ; charter codex/BSD _HONEST _REWRITE _CHARTER _2026-09-12.md ). Provenance aliases for the original commit- b00cf776 names bounded _encoding _exhibits _bsd _gap and bounded _Clay _BSD _not _provable _under _populated _algebraic , and 
+
+[INSTANCE-vs-ALL]  appI_lean_cross_reference.tex
+  cited : sigmaWitness_E37a1   (def, PF/BSD_BoundedEncodingHonest.lean)
+  stmt  : noncomputable def sigmaWitness_E37a1 : Σ E : WeierstrassCurve ℚ, RankLowerBoundWitness E
+  proof : := treeStateSigma_E37a1
+  prose : alsified _by _treeAsymmetry (all in PF/BSD _BoundedEncodingHonest.lean ; charter codex/BSD _HONEST _REWRITE _CHARTER _2026-09-12.md ). Provenance aliases for the original commit- b00cf776 names bounded _encoding _exhibits _bsd _gap and bounded _Clay _BSD _not _provable _under _populated _algebraic , and for the original commit- 
+
+[INSTANCE-vs-ALL]  appI_lean_cross_reference.tex
+  cited : bounded_encoding_gap_at_E37a1   (theorem, PF/BSD_BoundedEncodingHonest.lean)
+  stmt  : theorem bounded_encoding_gap_at_E37a1 : boundedAnalyticRank treeStateSigma_E37a1 ≠ boundedAlgebraicRank treeStateSigma_E37a1
+  proof : := boundedEncoding_projectionAsymmetry_at_E37a1
+  prose : all in PF/BSD _BoundedEncodingHonest.lean ; charter codex/BSD _HONEST _REWRITE _CHARTER _2026-09-12.md ). Provenance aliases for the original commit- b00cf776 names bounded _encoding _exhibits _bsd _gap and bounded _Clay _BSD _not _provable _under _populated _algebraic , and for the original commit- 146c153d names witness _E37a1
+
+[DEF-AS-THM]  appJ_refinement_pass_2026-06-07.tex
+  cited : NS_Solution   (def, PF/NavierStokes/Wave58TimeGlobalExistenceUpgrade.lean)
+  stmt  : def NS_Solution (u : SchwartzMap (Fin 4 → ℝ) (Fin 3 → ℝ)) (u0 : NS3DSchwartzInitialData) : Prop
+  proof : := initialDataMatch u u0 ∧ divergenceFreePreserved u u0 ∧ forwardTimeDomain u ∧ smoothness u
+  prose : -- Navier--Stokes via Fujita--Kato 1964 substrate label subsec:bridge2-ns File: PF/NavierStokes/FujitaKato1964SubstrateDischarge.lean (commit 76bbb15 , 587 lines). The Fujita--Kato 1964 local-existence theorem~ cite fujitakato1964 is discharged at the substrate level via a Gaussian time-damping lift (u(t,x) := e^ -t^2 cdot u_0(x
+
+[DEF-AS-THM]  appJ_refinement_pass_2026-06-07.tex
+  cited : initialDataMatch   (def, PF/NavierStokes/Wave58TimeGlobalExistenceUpgrade.lean)
+  stmt  : def initialDataMatch (u : SchwartzMap (Fin 4 → ℝ) (Fin 3 → ℝ)) (u0 : NS3DSchwartzInitialData) : Prop
+  proof : := ∀ (x : Fin 3 → ℝ), u (fun i => if h : i.val = 0 then 0 else x ⟨i.val - 1, by have hne : i.val ≠ 0 := h have
+  prose : tt 76bbb15 , 587 lines). The Fujita--Kato 1964 local-existence theorem~ cite fujitakato1964 is discharged at the substrate level via a Gaussian time-damping lift (u(t,x) := e^ -t^2 cdot u_0(x) ), where u_0 is a Schwartz initial datum. Three of the four NS _Solution typed-Prop clauses (divergence-free preservation, forward-time d
+
+[DEF-AS-THM]  appJ_refinement_pass_2026-06-07.tex
+  cited : ClassP   (def, PF/TuringEncoding/Complexity.lean)
+  stmt  : def ClassP : Set Language
+  proof : := {L : Language | InClassP L}
+  prose : q ClassNP via the alpha -rigidity argument (using alpha_P = sqrt 2 and alpha_ NP = varphi + 1/4 as provably distinct real numbers) was investigated and confirmed to be provably equivalent to deciding P~vs~NP itself. The framework's own meta-barrier theorem alpha _realization _canonical _pair _iff _classes _distinct proves that a
+
+[DEF-AS-THM]  appJ_refinement_pass_2026-06-07.tex
+  cited : ClassNP   (def, PF/TuringEncoding/Complexity.lean)
+  stmt  : def ClassNP : Set Language
+  proof : := {L : Language | InClassNP L}
+  prose : he alpha -rigidity argument (using alpha_P = sqrt 2 and alpha_ NP = varphi + 1/4 as provably distinct real numbers) was investigated and confirmed to be provably equivalent to deciding P~vs~NP itself. The framework's own meta-barrier theorem alpha _realization _canonical _pair _iff _classes _distinct proves that any concrete rea
+
+[DEF-AS-THM]  appJ_refinement_pass_2026-06-07.tex
+  cited : evV2   (def, PF/Referee/RHCapstoneTypedBridgeV2.lean)
+  stmt  : noncomputable def evV2 : ℕ → ℝ
+  proof : := fun n => 1 / ((n : ℝ) + 1)
+  prose : dual). The refinement re-points the RH branch from V1 of the RH bridge to V2 , which discharges nine of the ten RH parameters axiom-free internally: begin itemize Inner-product axioms ( hsmul _left , hsmul _right , hpos _def ) to the LogWeightedL2 instance theorems in PF/SpectralBijection.lean . Eigenvalue sequence to concrete e
+
+[DEF-AS-THM]  appJ_refinement_pass_2026-06-07.tex
+  cited : evV2   (def, PF/Referee/RHCapstoneTypedBridgeV2.lean)
+  stmt  : noncomputable def evV2 : ℕ → ℝ
+  proof : := fun n => 1 / ((n : ℝ) + 1)
+  prose : which discharges nine of the ten RH parameters axiom-free internally: begin itemize Inner-product axioms ( hsmul _left , hsmul _right , hpos _def ) to the LogWeightedL2 instance theorems in PF/SpectralBijection.lean . Eigenvalue sequence to concrete evV2 (n) := 1/(n+1) . Bound / non-vanishing / distinctness to mechanical evV2 le
+
+[DEF-AS-THM]  appJ_refinement_pass_2026-06-07.tex
+  cited : sruti_01   (def, PF/Substrate/VedicCymaticBridge.lean)
+  stmt  : noncomputable def sruti_01 : ℝ
+  proof : := 1
+  prose : Muni's Natya Shastra~ cite bharatamuninatyashastra as exact mathbb R ratios. Proves Pythagorean triadic closure (3/2) cdot (4/3) = 2 , just major + minor third = perfect fifth, octave closure, and the syntonic comma 81/80 identification. Establishes the bridge map from the framework's alpha -skeleton to specific 'sruti positions
+
+[DEF-AS-THM]  appJ_refinement_pass_2026-06-07.tex
+  cited : sruti_14   (def, PF/Substrate/VedicCymaticBridge.lean)
+  stmt  : noncomputable def sruti_14 : ℝ
+  proof : := 3 / 2
+  prose : as exact mathbb R ratios. Proves Pythagorean triadic closure (3/2) cdot (4/3) = 2 , just major + minor third = perfect fifth, octave closure, and the syntonic comma 81/80 identification. Establishes the bridge map from the framework's alpha -skeleton to specific 'sruti positions: alpha_ text Poincar 'e = sruti _01 (the tonic Sa)
+
+[DEF-AS-THM]  appJ_refinement_pass_2026-06-07.tex
+  cited : PF_YMEncoding   (def, PF/Referee/YMCapstoneTypedBridge.lean)
+  stmt  : noncomputable def PF_YMEncoding : PF.Referee.StandardClayStatements.StandardYMEncoding where GaugeGroup
+  proof : := Unit QYM := Matrix (Fin 2) (Fin 2) ℝ satisfiesClayAxioms M := M.IsSymm ∧ (∀ ψ : Fin 2 → ℝ, 0 ≤ ψ 0 * ψ 0 + 
+  prose : t three of the headline theorem's substrate encodings had structurally weak load-bearing types, three encoding upgrades were landed on the same day and the headline theorem re-pointed to the upgraded encodings. All three re-pointings preserved the kernel-only axiom-freeness of the headline theorem. subsection YM: texorpdfstring 
+
+[DEF-AS-THM]  appJ_refinement_pass_2026-06-07.tex
+  cited : PF_YMEncodingBridge5   (def, PF/YangMills/Bridge5_YM_SubstrateDischarge.lean)
+  stmt  : noncomputable def PF_YMEncodingBridge5 : PF.Referee.StandardClayStatements.StandardYMEncoding where GaugeGroup
+  proof : := SU2Type QYM := Bridge5SubstrateQYM satisfiesClayAxioms T := BochnerMinlosR4TypedStatement ∧ ContinuumMassGa
+  prose : e-pointings preserved the kernel-only axiom-freeness of the headline theorem. subsection YM: texorpdfstring GaugeGroup := Unit to GaugeGroup := Unit -> mathlib SU(2) The previous PF _YMEncoding ( PF/Referee/YMCapstoneTypedBridge.lean:46 ) used GaugeGroup := Unit (the one-element type) and a two-clause satisfiesClayAxioms predica
+
+[DEF-AS-THM]  appJ_refinement_pass_2026-06-07.tex
+  cited : SU2Type   (abbrev, PF/YangMills/Bridge5_YM_SubstrateDischarge.lean)
+  stmt  : abbrev SU2Type : Type
+  proof : := ↥(Matrix.specialUnitaryGroup (Fin 2) ℂ) instance : Monoid SU2Type := inferInstance
+  prose : tion YM: texorpdfstring GaugeGroup := Unit to GaugeGroup := Unit -> mathlib SU(2) The previous PF _YMEncoding ( PF/Referee/YMCapstoneTypedBridge.lean:46 ) used GaugeGroup := Unit (the one-element type) and a two-clause satisfiesClayAxioms predicate. The upgraded encoding PF _YMEncodingBridge5 (commit daad81f ) uses GaugeGroup :=
+
+[DEF-AS-THM]  appendix_grothendieck.tex
+  cited : fractalJ   (def, PF/Grothendieck/FractalJ_2026_11_30.lean)
+  stmt  : def fractalJ : GrothendieckTopology TWord where sieves w
+  proof : := {S | IsLevelCover S} top_mem' w := ⟨0, fun _ _ _ => trivial⟩ pullback_stable' := by intro X Y S f hS obtain
+  prose : the three axioms cheap, and recorded in that module as not equal to J_ text fractal , which is specified above by the coherence condition on R_f . That module proves only that its topology contains the base-3 subdivision covers. PF/ allowbreak Grothendieck/ allowbreak FractalJ _ allowbreak 2026 _ allowbreak 11 _ allowbreak 30.le
+
+[DEF-AS-THM]  appendix_grothendieck.tex
+  cited : TimelessFieldCompletion   (abbrev, PF/SubstrateTimelessFieldCompletion.lean)
+  stmt  : abbrev TimelessFieldCompletion : Type
+  proof : := UniformSpace.Completion TimelessFieldRing
+  prose : Sh ( mathcal C _k, J_k) . This is a category-level obstruction rather than an unfinished computation, so it will not yield to further work on the site. And requirement four, the limit, is obstructed too --- by facts this corpus already had. PF/ allowbreak SubstrateNotCommutative _ allowbreak r217.lean proved at stage r217, kerne
+
+[DEF-AS-THM]  appendix_grothendieck.tex
+  cited : fractalJ   (def, PF/Grothendieck/FractalJ_2026_11_30.lean)
+  stmt  : def fractalJ : GrothendieckTopology TWord where sieves w
+  proof : := {S | IsLevelCover S} top_mem' w := ⟨0, fun _ _ _ => trivial⟩ pullback_stable' := by intro X Y S f hS obtain
+  prose : ing else identical, is not a fractalJ -sheaf ( not _isSheaf _allPresheaf ). The topology is therefore fine enough to see the fractal relation, rather than coarse enough to make the sheaf condition cheap. The limits that remain are the ones that were never about the sheaf condition. This says nothing about A_k , nothing about the
+
+[DEF-AS-THM]  appendix_grothendieck.tex
+  cited : fractalJ   (def, PF/Grothendieck/FractalJ_2026_11_30.lean)
+  stmt  : def fractalJ : GrothendieckTopology TWord where sieves w
+  proof : := {S | IsLevelCover S} top_mem' w := ⟨0, fun _ _ _ => trivial⟩ pullback_stable' := by intro X Y S f hS obtain
+  prose : talSheafCondition _2026 _11 _29 ): the presheaf of coherent weights satisfies Presieve.IsSheafFor for the subdivision cover and provably fails it once coherence is dropped. That is a sheaf of weights rather than of text ch _2 , and is still not this theorem. Since 2026-11-30 it is no longer confined to one presieve. FractalJ _20
+
+[DEF-AS-THM]  appendix_grothendieck.tex
+  cited : fractalJ   (def, PF/Grothendieck/FractalJ_2026_11_30.lean)
+  stmt  : def fractalJ : GrothendieckTopology TWord where sieves w
+  proof : := {S | IsLevelCover S} top_mem' w := ⟨0, fun _ _ _ => trivial⟩ pullback_stable' := by intro X Y S f hS obtain
+  prose : he two sheaves are the same object. coherentW _ allowbreak one _ allowbreak ninth _ allowbreak iff _ allowbreak rescaled shows that F satisfies the churn condition precisely when w mapsto (1/9)^ , text depth (w) F(w) satisfies the weight condition, both being the single pointwise statement that 9F(w) equals the sum over the thre
+
+[INSTANCE-vs-ALL]  revision2_changes.tex
+  cited : Ecurve32a2_rank_eq_zero   (theorem, PF/Ch24DescentSub2TorsionRatBridge_2026_11_14.lean)
+  stmt  : theorem Ecurve32a2_rank_eq_zero : Module.rank ℤ Ecurve.toAffine.Point = 0
+  proof : := rank_eq_zero_of_two_torsion Ecurve_two_torsion
+  prose : mpty in Lean. Revision 2 lands two exact rank- 0 curves and five rank- ge 1 curves , all on [ mathtt propext , mathtt Classical.choice , mathtt Quot.sound ] , with no sorry and no native _decide . The two rank- 0 cases are y^2 = x^3 + x (conductor 64, 2026-10-17, Ecurve _rank _eq _zero ) and y^2 = x^3 - x (LMFDB 32.a3, the congr
+
+[DEF-AS-THM]  version_history.tex
+  cited : RiemannHypothesis   (def, PF/SpectralBijection.lean)
+  stmt  : def RiemannHypothesis : Prop
+  proof : := ∀ s : ℂ, 0 < s.re → s.re < 1 → riemannZeta s = 0 → s.re = 1/2
+  prose : riemann-hypothesis 's Verification status block gains an EXTERNAL SETTLEMENT register. On 2026-11-20 a 175 , 187-file Lean~4 archive claiming RH and the Dirichlet GRH was released; on 2026-11-21 the Lean and textsc Mathlib communities, endorsed by the Lean FRO and the textsc Mathlib Initiative, stated full confidence in the clas
+
+[DEF-AS-THM]  version_history.tex
+  cited : entry_rh_external   (def, PF/Referee/BookClaimLedger_2026_11_21.lean)
+  stmt  : def entry_rh_external : ClaimEntry where id
+  proof : := "rh-external-settlement" source := "ch20_riemann_hypothesis / anchor set" register := .external inventorySt
+  prose : 187-file Lean~4 archive claiming RH and the Dirichlet GRH was released; on 2026-11-21 the Lean and textsc Mathlib communities, endorsed by the Lean FRO and the textsc Mathlib Initiative, stated full confidence in the classical-RH proof, having compared the statement against textsc Mathlib 's own RiemannHypothesis with two indepe
+
+[DEF-AS-THM]  version_history.tex
+  cited : Clay_RiemannHypothesis_Standard   (def, PF/Referee/StandardClayStatements.lean)
+  stmt  : def Clay_RiemannHypothesis_Standard : Prop
+  proof : := PrincipiaTractalis.RiemannHypothesis
+  prose : ble by projection through nested structures --- is definitionally equal to a conclusion conjunct. It discharges S5b of codex/UNIFIED _THEORY _PROOF _PROGRAM.md , which had asked for exactly this check and noted that the one previously known instance was found by one person reading 2 , 467 lines, not by a tool. It was not the onl
+
+[DEF-AS-THM]  version_history.tex
+  cited : RealisesNS_forced   (def, PF/NSAlphaFromH3ExponentSum_r340.lean)
+  stmt  : def RealisesNS_forced (a : ℝ) : Prop
+  proof : := 0 < a ∧ 2 * a = 3 * Real.pi
+  prose : a = alpha_ NS was circular against the literal definition alpha_ NS := 3 pi/2 . PF/NSAlphaFromH3ExponentSum _r340.lean closes this via the observation that 15 is not a free constant: it is the sum of the H_3 exponents [1, 5, 9] , and PF/H3CoxeterOrigin.lean proves that sum from the list itself. Running the universal coupling for
+
+[DEF-AS-THM]  version_history.tex
+  cited : RealisesPoincare   (def, PF/PoincareAnchorForced_r338.lean)
+  stmt  : def RealisesPoincare (a : ℝ) : Prop
+  proof : := 0 < a ∧ a ^ 2 = 1
+  prose : oses this via the observation that 15 is not a free constant: it is the sum of the H_3 exponents [1, 5, 9] , and PF/H3CoxeterOrigin.lean proves that sum from the list itself. Running the universal coupling forward, pi / (10 cdot (1/15)) = 15 pi/10 = 3 pi/2 . The new RealisesNS _forced (a) := 0 < a wedge 2a = 3 pi pins the value 
+
+[DEF-AS-THM]  version_history.tex
+  cited : TimelessFieldCompletion   (abbrev, PF/SubstrateTimelessFieldCompletion.lean)
+  stmt  : abbrev TimelessFieldCompletion : Type
+  proof : := UniformSpace.Completion TimelessFieldRing
+  prose : ity _rigidity : forall (A : Type*) [CStarAlgebra A] (h : Substrate3Inf A), Nonempty (A simeq star_a [ mathbb C ] TimelessFieldCompletion) end quote states that any C textsuperscript * -algebra carrying a Substrate3Inf witness (ternary tower of M_ 3^k ( mathbb C ) subalgebras, monotone inclusions, dense union, unique tracial line
+
+[DEF-AS-THM]  version_history.tex
+  cited : conjByUnitary   (def, PF/SubstrateRigidity.lean)
+  stmt  : private noncomputable def conjByUnitary {N : ℕ} (U : Matrix (Fin N) (Fin N) ℂ) (hU1 : U * star U = 1) (hU2 : star U * U = 1) : Matrix (Fin N) (Fin N) ℂ ≃⋆ₐ[ℂ] Matrix (Fin N) (Fin N) ℂ where toFun x
+  proof : := U * x * star U invFun x := star U * x * U left_inv x := by show star U * (U * x * star U) * U = x simp only
+  prose : ttt TimelessFieldCompletion . Rigidity theorem in the Stone--von Neumann / GNS / Glimm lineage. Proof organized into four arcs: C1 (block-diagonal M_n to M_ kn embedding), C2 (Noether--Skolem uniqueness for M_n( mathbb C ) ), C3 (completion universal property, star-upgraded), C4 (Elliott back-and-forth for 3^ infty towers), plus
+
+[DEF-AS-THM]  version_history.tex
+  cited : reindexStarAlgEquiv   (def, PF/SubstrateRigidity.lean)
+  stmt  : private noncomputable def reindexStarAlgEquiv {m n : ℕ} (e : Fin m ≃ Fin n) : Matrix (Fin m) (Fin m) ℂ ≃⋆ₐ[ℂ] Matrix (Fin n) (Fin n) ℂ
+  proof : := { Matrix.reindexAlgEquiv ℂ ℂ e with map_star' := fun x => by change Matrix.reindex e e (star x) = star (Mat
+  prose : ion . Rigidity theorem in the Stone--von Neumann / GNS / Glimm lineage. Proof organized into four arcs: C1 (block-diagonal M_n to M_ kn embedding), C2 (Noether--Skolem uniqueness for M_n( mathbb C ) ), C3 (completion universal property, star-upgraded), C4 (Elliott back-and-forth for 3^ infty towers), plus the W arc for the compl
