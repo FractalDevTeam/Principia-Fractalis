@@ -1,3 +1,70 @@
+# Legion status — 2026-12-09
+
+## Book-to-code agreement is measured, and twelve citations were wrong
+
+Full write-up: `codex/BOOK_CODE_AGREEMENT_2026-12-09.md`. Nothing is running;
+0 `lake`/`lean` processes. Tree parity confirmed with a control (10,928 `.lean`
+files on both sides, 0 diffs) before any gate was trusted.
+
+**The gate's name index was blind four ways**, and under that blindness twelve
+citations that disagree with the code were hiding among hundreds of false
+alarms. The worst: `end` popped the NAMESPACE stack when it closed a
+`section`, so every declaration below `PF/SubstrateRigidity.lean:948` was
+indexed at the top level -- **including `T_infinity_rigidity` at :1541, the
+central theorem**, whose correct citation the gate called unresolved.
+Namespaces captured went 11,066 -> 21,212. Also fixed: nested comments scanned
+as code, `_root_.`-prefixed mathlib names, dotted `namespace A.B` lines, and
+uppercase (type-valued) structure fields.
+
+The scanner now lives in `codex/lean_index.py`, shared by the gate and the
+triage, and the gate ABORTS unless the central theorem resolves by all three
+routes the book cites it under.
+
+| | 12-08 | 12-09 |
+|---|---|---|
+| citations | 1,391 | **1,402** |
+| resolve to PF / of those compiled | 797 / 797 | **846 / 846** |
+| unresolved | 137 | **84** |
+| vacuous (all disclosed by the chapter) | 2 | **4** |
+
+**Twelve repairs, each verified against the Lean source first.** Highlights:
+ch34A cited the pre-rename `...HonestScope` while the same sentence cited the
+renamed inhabitant (the 12-08 reverse-citation check could not catch it -- it
+only covered the 33 names the rename waves removed); appL claimed a "literal
+mathlib carrier `ProjectiveSpace`" for the Hodge bridge when no such mathlib
+declaration exists and the cited file records a framework-defined substrate;
+ch24 cited `Int.Fermat42.not_fermat_42` when mathlib declares `not_fermat_42`
+in the ROOT namespace; appI cited a `lintegral_sub_right_eq_self` that mathlib
+does not have.
+
+**Of the 84 that remain, 22 are the book deliberately citing a dead name to
+report that it is dead** -- and appN's claim that five names never existed was
+independently confirmed by git pickaxe. 7 name non-Lean artefacts, 14 are Lean
+terms rather than names, and 11 are listed individually in the findings doc.
+
+**Book gate: built BOTH the repaired tree and the pristine tree from
+`git archive HEAD`**, in the same copy, so the comparison is measured, not
+remembered. 1,167 pages both; 0 undefined refs, 0 undefined cites, 0
+multiply-defined, 0 missing files; overfull hbox 498 -> 499 (+1 net, three
+widest boxes byte-identical and pre-existing); `main.pdf` rebuilt and
+committed so it cannot lag the source.
+
+## ONE DECISION FOR PABLO (not a citation)
+
+`preamble.tex:31` calls `\allowdisplaybreaks`, but `amsmath` loads at
+`preamble.tex:36` -- five lines later. The command is undefined when it runs,
+errors, and is ignored, so **display math cannot break across pages anywhere
+in the 1,167-page book** -- the opposite of what the comment at :29 says the
+line is for. This is the build's ONLY hard error and it is present in the
+pristine build too, which also means the committed gate line "0 LaTeX errors"
+does not reproduce.
+
+Fix: move one line below :36. Left unapplied because it changes page breaking
+across the whole submission artifact, and pagination of the publication
+candidate is Pablo's call.
+
+---
+
 # Legion status — 2026-12-08
 
 ## Master is `240063bfe`. Three commits, all pushed by refspec. 0 unpushed, 0 dirty.

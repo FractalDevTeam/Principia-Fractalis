@@ -18,9 +18,9 @@ into eight categories:
 \begin{enumerate}
   \item \textbf{Wave 59 unconditional countability discharge}: the
     last analytic dependency on the framework's
-    \texttt{PositiveOnLineZetaOrdinates} predicate is dispatched from
-    mathlib alone via the analytic identity theorem on the
-    Riemann zeta function.
+    \texttt{Positive\allowbreak{}OnLine\allowbreak{}ZetaZero\allowbreak{}Ordinates\allowbreak{}Countable}
+    atomic fact is dispatched from mathlib alone via the analytic identity
+    theorem on the Riemann zeta function.
   \item \textbf{V3-positive Clay closure}: a single
     citable theorem
     \texttt{framework\_clay\_closure\_2026\_06\_18}
@@ -84,11 +84,19 @@ one-paper directive).
 
 File: \texttt{PF/Analytic/PositiveOnLineZetaOrdinatesCountableDischarge.lean}.
 
-The framework's \texttt{PositiveOnLineZetaOrdinates} predicate parameterises
-a positive set of $t \in \mathbb{R}$ such that $\zeta(\sigma + it)$ has
-a designated property along a horizontal line. Wave 59 dispatches the
-countability of any such parameterised set unconditionally from mathlib
-alone via the following chain:
+The framework's
+\texttt{Positive\allowbreak{}OnLine\allowbreak{}ZetaZero\allowbreak{}Ordinates\allowbreak{}Countable}
+atomic fact parameterises a positive set of $t \in \mathbb{R}$ such that
+$\zeta(\sigma + it)$ has a designated property along a horizontal line.
+Wave 59 dispatches the countability of any such parameterised set
+unconditionally from mathlib alone via the following chain:
+(\textbf{Name corrected 2026-12-09:} this appendix twice wrote
+\texttt{PositiveOnLineZetaOrdinates}, dropping \texttt{Zero}. No such
+predicate exists; the file's own atomic facts are
+\texttt{Positive\-OnLine\-ZetaZero\-Ordinates\-Countable} and
+\texttt{Positive\-OnLine\-ZetaZero\-Ordinates\-Nonempty}, and the
+discharge theorem is
+\texttt{positive\_\allowbreak{}on\_\allowbreak{}line\_\allowbreak{}zeta\_\allowbreak{}zero\_\allowbreak{}ordinates\_\allowbreak{}countable\_\allowbreak{}discharged}.)
 \begin{itemize}
   \item Riemann's $\zeta$ is analytic on $\mathbb{C} \setminus \{1\}$
     (mathlib).
@@ -171,13 +179,21 @@ premise-containment auditor (\texttt{codex/ocirc/}), which discharges
 
 File: \texttt{PF/Referee/SemanticBridgeAuditTrail\_2026\_06\_19.lean}.
 
-The framework's six per-axis bridges from canonical PF encodings to
-literal mathlib carriers are exhibited as a single citable inventory:
+The framework's six per-axis bridge claims from canonical PF encodings
+to literal mathlib carriers are exhibited as a single citable inventory.
+\textbf{Four stand; two are withdrawn below} --- P vs NP (the declaration
+cited does not exist) and Hodge (no literal mathlib carrier exists at this
+pin). The count is six claims, not six bridges:
 \begin{itemize}
-  \item \textbf{RH bridge}: \texttt{Iff.rfl} between the framework's
-    \texttt{ZetaCriticalLineFramework} encoding and mathlib's
-    \texttt{Complex.riemannZeta} zero-locus claim restricted to the
-    critical line.
+  \item \textbf{RH bridge}: \texttt{RH\_substrate\_bridge\_to\_literal}
+    (\texttt{:146}) --- the framework's substrate encoding and mathlib's
+    \texttt{riemannZeta} critical-strip statement, $0 < \Re s < 1$ and
+    $\zeta(s) = 0$ implying $\Re s = 1/2$ (\texttt{:144--145}).
+    \textbf{Corrected 2026-12-09.} This bullet previously named an
+    \texttt{ZetaCriticalLineFramework} encoding and a
+    \texttt{Complex.riemannZeta} carrier. Neither name exists: the first
+    in no revision of this corpus, the second in no revision of mathlib,
+    where the declaration is \texttt{riemannZeta} in the root namespace.
   \item \textbf{P vs NP bridge} --- \textbf{the declaration this bullet
     cited does not exist, and no bridge of the form described was
     located.}
@@ -191,9 +207,16 @@ literal mathlib carriers are exhibited as a single citable inventory:
   \item \textbf{YM bridge}: literal mathlib carrier
     \texttt{specialUnitaryGroup (Fin 2) }$\mathbb{C}$ consumed by the
     YM mass-gap substrate standard.
-  \item \textbf{Hodge bridge}: literal mathlib carrier
-    \texttt{ProjectiveSpace} $\mathbb{C}$ \texttt{(Fin 5)} consumed by
-    the non-CM quintic consolidation.
+  \item \textbf{Hodge bridge} --- \textbf{there is no literal mathlib
+    carrier, and this bullet claimed one.} \textbf{Corrected 2026-12-09.}
+    The Hodge axis runs on the framework-defined substrate
+    \texttt{Hodge\allowbreak{}General\allowbreak{}Surface\allowbreak{}Substrate} under
+    \texttt{PF\_\allowbreak{}Hodge\allowbreak{}Encoding}
+    (\texttt{:65--73} of the cited file), which is what that file itself
+    records; the refinement-pass appendix's carrier table says the same in
+    its own words. \texttt{ProjectiveSpace} is not a mathlib declaration at
+    this pin --- the projective-space type is \texttt{Projectivization} ---
+    so no \texttt{(Fin 5)} carrier of that name was ever consumed.
 \end{itemize}
 The audit trail is the framework's response to the question
 ``what literal mathlib types is the framework's substrate standard

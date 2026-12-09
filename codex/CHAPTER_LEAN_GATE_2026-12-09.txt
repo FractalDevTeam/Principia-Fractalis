@@ -1,0 +1,150 @@
+ZONE         FILE                                          CITE  UNIQ   PF COMPD VACUO  MLIB STRCT FILE?  UNRES
+--------------------------------------------------------------------------------------------------------------------------
+chapters     ch01_numbers.tex                                 7     7    4     4     0     3     0     0  0
+chapters     ch02_complex.tex                                 0     0    0     0     0     0     0     0  0
+chapters     ch03_resonance.tex                               2     2    1     1     0     0     0     1  0
+chapters     ch04_timeless_field.tex                         49    37   33    33     1     1     1     1  1
+chapters     ch05_peixoto.tex                                 4     4    4     4     0     0     0     0  0
+chapters     ch06_consciousness.tex                          31    28   27    27     0     1     0     0  0
+chapters     ch07_constants.tex                              14    13   11    11     0     0     1     0  1
+chapters     ch08_field_equations.tex                        38    38   38    38     0     0     0     0  0
+chapters     ch09_spectral_unity.tex                         18    18   17    17     0     1     0     0  0
+chapters     ch10_hydrodynamic.tex                            8     4    4     4     0     0     0     0  0
+chapters     ch11_geometric_unity.tex                         6     5    5     5     0     0     0     0  0
+chapters     ch12_qft_consciousness.tex                      13    13   13    13     0     0     0     0  0
+chapters     ch13_solutions_dynamics.tex                      2     2    1     1     0     1     0     0  0
+chapters     ch14_symmetries_conservation.tex                 6     6    6     6     0     0     0     0  0
+chapters     ch15_computational_methods.tex                   6     6    1     1     0     1     0     2  2
+chapters     ch16_spectral_foundations.tex                   12    10    6     6     0     0     3     1  0
+chapters     ch17_operator_theory.tex                         5     5    4     4     0     0     0     1  0
+chapters     ch18_spectral_measures.tex                       4     4    4     4     0     0     0     0  0
+chapters     ch19_physical_applications.tex                   3     3    1     1     0     1     0     1  0
+chapters     ch20_rev2_dirichlet_eta_inserts_2026_11_18.t    32    31   20    20     0     5     1     4  1
+chapters     ch20_riemann_hypothesis.tex                     73    56   39    39     0     6     4     4  3
+chapters     ch21_p_vs_np.tex                                49    35   29    29     0     0     3     1  2
+chapters     ch22_navier_stokes.tex                          44    21   19    19     0     0     0     0  2
+chapters     ch23_yang_mills.tex                             43    34   18    18     0     5     1     4  6
+chapters     ch24_birch_swinnerton_dyer.tex                  67    48   36    36     1     4     3     2  3
+chapters     ch25_hodge_conjecture.tex                       15    13   11    11     0     0     0     1  1
+chapters     ch26_cosmological_constant.tex                   3     3    3     3     0     0     0     0  0
+chapters     ch27_dark_energy_expansion.tex                  12    10    9     9     0     0     0     1  0
+chapters     ch28_early_universe.tex                          1     1    1     1     0     0     0     0  0
+chapters     ch29_observational_tests.tex                     2     2    2     2     0     0     0     0  0
+chapters     ch30_clinical_consciousness.tex                  3     3    2     2     0     0     0     1  0
+chapters     ch31_neuroscience_iit.tex                        1     1    1     1     0     0     0     0  0
+chapters     ch32_consciousness_quantification.tex            1     1    1     1     0     0     0     0  0
+chapters     ch33_numerical_methods.tex                       0     0    0     0     0     0     0     0  0
+chapters     ch34A_substrate_theorem.tex                    307   235  185   185     0     6    33     0  11
+chapters     ch34_verification.tex                           90    79   55    55     0     4     1     4  15
+chapters     ch35_software.tex                               10    10    0     0     0     0     0     9  1
+appendices   appA_zeros.tex                                   6     6    1     1     0     0     0     5  0
+appendices   appB_brst.tex                                    0     0    0     0     0     0     0     0  0
+appendices   appC_clinical.tex                               10     2    0     0     0     0     0     0  2
+appendices   appD_software.tex                                0     0    0     0     0     0     0     0  0
+appendices   appE_weinstein.tex                               0     0    0     0     0     0     0     0  0
+appendices   appF_solutions.tex                               0     0    0     0     0     0     0     0  0
+appendices   appG_notation.tex                                0     0    0     0     0     0     0     0  0
+appendices   appH_numerical_validation.tex                   11    11    1     1     0     0     0     9  1
+appendices   appI_lean_cross_reference.tex                  164   143  115   115     0    10     8     3  7
+appendices   appJ_refinement_pass_2026-06-07.tex             93    81   68    68     2     6     1     3  3
+appendices   appK_residual_compaction_2026-06-15_16.tex      34    31    4     4     0     0     9     7  11
+appendices   appL_substrate_bundle_closure_2026-06-18_19.    22    18    8     8     0     3     3     0  4
+appendices   appM_toe_diagram_2026-11-15.tex                  1     1    0     0     0     0     0     1  0
+appendices   appN_chapter_diagnostic_sheet.tex               28    27   20    20     0     0     0     2  5
+appendices   appendix_grothendieck.tex                       49    30   18    18     0     8     4     0  0
+backmatter   appendix_lexicon.tex                             3     3    0     0     0     0     0     1  2
+backmatter   author.tex                                       0     0    0     0     0     0     0     0  0
+backmatter   epilogue.tex                                     0     0    0     0     0     0     0     0  0
+backmatter   glossary.tex                                     0     0    0     0     0     0     0     0  0
+--------------------------------------------------------------------------------------------------------------------------
+TOTAL        56 files                                      1402  1141  846   846     4    66    76    69  84
+
+### PF citations whose module is NOT COMPILED
+  (none)
+
+### PF citations that are VACUOUS (statement is True)
+  ch04_timeless_field.tex                    scope_tensor_carrier_untouched
+  ch24_birch_swinnerton_dyer.tex             BSD_equality_holds
+  appJ_refinement_pass_2026-06-07.tex        BochnerMinlosOnNuclearSpaces, WightmanReconstructionTheorem
+
+
+### UNRESOLVED tokens, by how many files cite them (the real queue)
+  compute_ch2                                                    x3   ch35_software.tex, appC_clinical.tex, appH_numerical_validation.
+  OmegaTailBound                                                 x2   ch20_rev2_dirichlet_eta_in, ch20_riemann_hypothesis.te
+  peak_alpha                                                     x2   ch21_p_vs_np.tex, ch34A_substrate_theorem.te
+  u0.isDivFree                                                   x2   ch22_navier_stokes.tex, ch34A_substrate_theorem.te
+  ch2.value                                                      x1   ch04_timeless_field.tex
+  CoxeterMatrix.H                                                x1   ch07_constants.tex
+  ConsciousnessField                                             x1   ch15_computational_methods
+  TmunuBase                                                      x1   ch15_computational_methods
+  DirichletEta                                                   x1   ch20_riemann_hypothesis.te
+  _Positive                                                      x1   ch20_riemann_hypothesis.te
+  fractal_dimension                                              x1   ch21_p_vs_np.tex
+  _T                                                             x1   ch22_navier_stokes.tex
+  bochner_minlos_existence                                       x1   ch23_yang_mills.tex
+  bochner_minlos_uniqueness                                      x1   ch23_yang_mills.tex
+  gaussian_measure_exists                                        x1   ch23_yang_mills.tex
+  minlos_sigma_additivity                                        x1   ch23_yang_mills.tex
+  qft_measure_foundation                                         x1   ch23_yang_mills.tex
+  yang_mills_measure_exists_proven                               x1   ch23_yang_mills.tex
+  Mathlib.NumberTheory.FLT.Four                                  x1   ch24_birch_swinnerton_dyer
+  Module.rank                                                    x1   ch24_birch_swinnerton_dyer
+  hasseWeil                                                      x1   ch24_birch_swinnerton_dyer
+  hodge_corrected_k3_N30                                         x1   ch25_hodge_conjecture.tex
+  PF_BSDEncodingV4.EllipticCurve                                 x1   ch34A_substrate_theorem.te
+  PF_HodgeEncoding_FullGeneral.SmoothProjectiveComplexVariety    x1   ch34A_substrate_theorem.te
+  PF_NS3DEncodingV4.Velocity                                     x1   ch34A_substrate_theorem.te
+  PF_YMEncodingV4.GaugeGroup                                     x1   ch34A_substrate_theorem.te
+  PrincipiaFractalisSubstrateConsequences_holds_                 x1   ch34A_substrate_theorem.te
+  _h_antecedents                                                 x1   ch34A_substrate_theorem.te
+  _via_BostConnes                                                x1   ch34A_substrate_theorem.te
+  _via_Connes                                                    x1   ch34A_substrate_theorem.te
+  c.rank_one                                                     x1   ch34A_substrate_theorem.te
+  P5_holds_LpNatSubstrate_is_open                                x1   ch34_verification.tex
+  PF.Axioms                                                      x1   ch34_verification.tex
+  PF.BSD_Equivalence                                             x1   ch34_verification.tex
+  PF.ConsciousnessCore                                           x1   ch34_verification.tex
+  PF.RH_Equivalence                                              x1   ch34_verification.tex
+  PF.YM_Equivalence                                              x1   ch34_verification.tex
+  PF_L4L                                                         x1   ch34_verification.tex
+  PF_L4L.Ch21.pnpContractPF                                      x1   ch34_verification.tex
+  PF_L4L.Core.spectralGapSpecPF                                  x1   ch34_verification.tex
+  PF_L4L.Referee.flagshipConsequencesReverified                  x1   ch34_verification.tex
+  PF_L4L.Referee.flagshipReverified                              x1   ch34_verification.tex
+  PF_Lean4Lean                                                   x1   ch34_verification.tex
+  Qed.                                                           x1   ch34_verification.tex
+  W.Point                                                        x1   ch34_verification.tex
+  WeylAveraging.v                                                x1   ch34_verification.tex
+  ch2_raw                                                        x1   appC_clinical.tex
+  DeepSubstantiveCore                                            x1   appI_lean_cross_reference.
+  Nat.succ_pos                                                   x1   appI_lean_cross_reference.
+  PF_PoincareEncoding.SmoothThreeManifold                        x1   appI_lean_cross_reference.
+  _RankOneCapstone                                               x1   appI_lean_cross_reference.
+  github.ref                                                     x1   appI_lean_cross_reference.
+  principia_fractalis_substrate_positions_at_HEAD.1              x1   appI_lean_cross_reference.
+  reviewDecision                                                 x1   appI_lean_cross_reference.
+  hpos_def                                                       x1   appJ_refinement_pass_2026-
+  hsmul_left                                                     x1   appJ_refinement_pass_2026-
+  hsmul_right                                                    x1   appJ_refinement_pass_2026-
+  AlphaPowerTowers                                               x1   appK_residual_compaction_2
+  AlphaSkeletonExtendedLocus                                     x1   appK_residual_compaction_2
+  AlphaSkeletonLogLayer                                          x1   appK_residual_compaction_2
+  FrameworkExperimentalWins                                      x1   appK_residual_compaction_2
+  IITSaturationIdentity                                          x1   appK_residual_compaction_2
+  LambdaEffExponentProduct                                       x1   appK_residual_compaction_2
+  PF_Lean4_Code                                                  x1   appK_residual_compaction_2
+  ScalarFingerprints                                             x1   appK_residual_compaction_2
+  SharpBracketSaturation                                         x1   appK_residual_compaction_2
+  _holds                                                         x1   appK_residual_compaction_2
+  d2c336c..HEAD                                                  x1   appK_residual_compaction_2
+  Complex.riemannZeta                                            x1   appL_substrate_bundle_clos
+  PositiveOnLineZetaOrdinates                                    x1   appL_substrate_bundle_clos
+  ProjectiveSpace                                                x1   appL_substrate_bundle_clos
+  ZetaCriticalLineFramework                                      x1   appL_substrate_bundle_clos
+  digitalSum_bound                                               x1   appN_chapter_diagnostic_sh
+  maxD3                                                          x1   appN_chapter_diagnostic_sh
+  max_D3                                                         x1   appN_chapter_diagnostic_sh
+  max_D3_bound                                                   x1   appN_chapter_diagnostic_sh
+  max_digit                                                      x1   appN_chapter_diagnostic_sh
+  best_scaling                                                   x1   appendix_lexicon.tex
+  universality_test                                              x1   appendix_lexicon.tex

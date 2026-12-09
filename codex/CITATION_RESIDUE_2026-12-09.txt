@@ -1,0 +1,74 @@
+### CONTROLS
+  bochner_minlos_existence       disclosed=True  OK
+  max_D3_bound                   disclosed=True  OK
+  PF.RH_Equivalence              disclosed=True  OK
+  (negative probe)               disclosed=False OK
+
+### RESIDUE OF 54 TOKENS
+  DISCLOSED BY THE BOOK     22
+  NON-LEAN REFERENT          7
+  LEAN TERM, NOT A NAME     14
+  UNEXPLAINED               11
+
+=== UNEXPLAINED (11)
+  AlphaPowerTowers                                               appK_residual_compaction_2026-06-15_16.tex:917
+  AlphaSkeletonExtendedLocus                                     appK_residual_compaction_2026-06-15_16.tex:422
+  AlphaSkeletonLogLayer                                          appK_residual_compaction_2026-06-15_16.tex:914
+  DeepSubstantiveCore                                            appI_lean_cross_reference.tex:534
+  DirichletEta                                                   ch20_riemann_hypothesis.tex:855
+  FrameworkExperimentalWins                                      appK_residual_compaction_2026-06-15_16.tex:915
+  IITSaturationIdentity                                          appK_residual_compaction_2026-06-15_16.tex:422
+  LambdaEffExponentProduct                                       appK_residual_compaction_2026-06-15_16.tex:423
+  OmegaTailBound                                                 ch20_rev2_dirichlet_eta_inserts_2026_11_18.tex:216; ch20_riemann_hypothesis.tex:590
+  ScalarFingerprints                                             appK_residual_compaction_2026-06-15_16.tex:918
+  SharpBracketSaturation                                         appK_residual_compaction_2026-06-15_16.tex:920
+
+=== NON-LEAN REFERENT (7)
+  ConsciousnessField                                             Einstein Toolkit thorn to be CREATED (ch15 step 1)
+  TmunuBase                                                      Einstein Toolkit infrastructure (ch15 names the toolkit)
+  best_scaling                                                   key in high_precision_verification_results.json, named beside it
+  fractal_dimension                                              Python panel field (315 occurrences in the layer)
+  hodge_corrected_k3_N30                                         Python run name, reported with its num_cycles
+  principia_fractalis_substrate_positions_at_HEAD.1              conjunct projection `.1` of a theorem that does resolve
+  universality_test                                              key in the same JSON, named beside it
+
+=== LEAN TERM, NOT A NAME (14)
+  CoxeterMatrix.H                                                LaTeX split: source is \texttt{CoxeterMatrix.H}$_3$
+  PF_BSDEncodingV4.EllipticCurve                                 projection on the BSD encoding def; field assigned in its `where` block
+  PF_HodgeEncoding_FullGeneral.SmoothProjectiveComplexVariety    projection on the Hodge encoding def; field assigned in its `where` block
+  PF_NS3DEncodingV4.Velocity                                     projection on the NS encoding def; field assigned in its `where` block
+  PF_PoincareEncoding.SmoothThreeManifold                        projection on a def (PF/Referee/PoincareCapstoneTypedBridge.lean:39); field `: Type` at PF/Referee/StandardPoincareStatement.lean:44
+  PF_YMEncodingV4.GaugeGroup                                     projection on a def (PF/YM_ContinuumWightmanV4.lean:208); field at V3:235
+  PrincipiaFractalisSubstrateConsequences_holds_                 LaTeX split: source hyphenates across two \texttt groups
+  W.Point                                                        mathlib's own spelling: projection on the curve variable W
+  c.rank_one                                                     projection on the local c (decl is QuinticCohomologyClassesH22.rank_one)
+  ch2.value                                                      projection on ch2 (decl at PF/ChernWeil.lean:103)
+  hpos_def                                                       inner-product bundle field name
+  hsmul_left                                                     inner-product bundle field name
+  hsmul_right                                                    inner-product bundle field name
+  u0.isDivFree                                                   field projection on the local u0
+
+=== DISCLOSED BY THE BOOK (22)
+  Complex.riemannZeta                                            ...) = 0$ implying $\Re s = 1/2$ (\texttt{:144--145}). \textbf{Corrected 2026-12-09.} This bullet previously named an \texttt{ZetaCriti...
+  Module.rank                                                    ...$a^4 - b^4 \neq c^2$ for nonzero integers, a result mathlib does not have. \item \textbf{PROVEN (kernel-verified)} --- rank lower bou...
+  PF.Axioms                                                      ...e}, \texttt{PF.Axioms}, \texttt{PF.ConsciousnessCore}) that no longer exist at HEAD; their re-binding to the current PF API is a ...
+  PF.BSD_Equivalence                                             ...e}, \texttt{PF.Axioms}, \texttt{PF.ConsciousnessCore}) that no longer exist at HEAD; their re-binding to the current PF API is a ...
+  PF.ConsciousnessCore                                           ...e}, \texttt{PF.Axioms}, \texttt{PF.ConsciousnessCore}) that no longer exist at HEAD; their re-binding to the current PF API is a ...
+  PF.RH_Equivalence                                              ...e}, \texttt{PF.Axioms}, \texttt{PF.ConsciousnessCore}) that no longer exist at HEAD; their re-binding to the current PF API is a ...
+  PF.YM_Equivalence                                              ...e}, \texttt{PF.Axioms}, \texttt{PF.ConsciousnessCore}) that no longer exist at HEAD; their re-binding to the current PF API is a ...
+  PositiveOnLineZetaOrdinates                                    ...y from mathlib alone via the following chain: (\textbf{Name corrected 2026-12-09:} this appendix twice wrote \texttt{PositiveOnLineZ...
+  ProjectiveSpace                                                ... The Hodge axis runs on the framework-defined substrate \texttt{HodgeGeneralSurfaceSubstrate} under \text...
+  ZetaCriticalLineFramework                                      ...) = 0$ implying $\Re s = 1/2$ (\texttt{:144--145}). \textbf{Corrected 2026-12-09.} This bullet previously named an \texttt{ZetaCriti...
+  bochner_minlos_existence                                       ...existence result whose formal support had been deliberately removed, so the Lean position is recorded here rather than left to ...
+  bochner_minlos_uniqueness                                      ... ther than left to be inferred. \emph{Retired by deletion.} The axiom \texttt{bochner\_minlos\_existenc...
+  digitalSum_bound                                               ... tbf{Instruction retired as unexecutable --- re-specification needed.} The origina...
+  gaussian_measure_exists                                        ...existence result whose formal support had been deliberately removed, so the Lean position is recorded here rather than left to ...
+  hasseWeil                                                      ...xttt{Mathlib/NumberTheory/LSeries/}, and \texttt{hasseWeil} occurs nowhere in mathlib. So $\operatorname{ord}_{s=1} L(E,s)$ cannot cur...
+  maxD3                                                          ... cts). \item \textbf{Instruction retired as unexecutable --- re-specification needed.} The origina...
+  max_D3                                                         ... to mathlib, 0 defects). \item \textbf{Instruction retired as unexecutable --- re-specification needed.} The origina...
+  max_D3_bound                                                   ...mpiled, 3 to mathlib, 0 defects). \item \textbf{Instruction retired as unexecutable --- re-specification needed.} The origina...
+  max_digit                                                      ... xecutable --- re-specification needed.} The original item read ``cross-check $\max D_3$ fi...
+  minlos_sigma_additivity                                        ... and \texttt{yang\_mills\_measure\_exists\_proven} --- were deleted on 2026-05-14, together with \texttt{bochner\_minlos\_uni...
+  qft_measure_foundation                                         ...existence result whose formal support had been deliberately removed, so the Lean position is recorded here rather than left to ...
+  yang_mills_measure_exists_proven                               ... whose formal support had been deliberately removed, so the Lean position is recorded here rather than left to ...
+

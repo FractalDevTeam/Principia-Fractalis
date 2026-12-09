@@ -1,0 +1,241 @@
+### CONTROLS
+  PrincipiaTractalis.SubstrateRigidity.T_infinity_rigidity   want PF       got PF       OK
+  flagshipReverified                                         want L4L      got L4L      OK
+  riemannZeta                                                want MLIB     got MLIB     OK
+  Nat.succ_pos                                               want CORE     got CORE     OK
+  compute_ch2                                                want PY       got PY       OK
+  PF.ControlProbe_DoesNotExist                               want MISSING  got MISSING  OK
+  index sizes: {"PF": 1990204, "L4L": 1459, "MLIB": 1142271, "DEP": 28484, "CORE": 354809, "COQ": 14624, "PY": 4620, "FILES": 18342}
+
+### WHERE THE BOOK CITATIONS LAND (1402 citations, 890 distinct)
+  PF          1041 citations    639 distinct
+  L4L            4 citations      4 distinct
+  MLIB          86 citations     43 distinct
+  CORE           1 citations      1 distinct
+  COQ            3 citations      2 distinct
+  PY            18 citations      3 distinct
+  STRUCT        91 citations     73 distinct
+  FILE          81 citations     60 distinct
+  CI             3 citations      3 distinct
+  FRAGMENT      12 citations      8 distinct
+  MISSING       62 citations     54 distinct
+
+### MISSING -- cited, resolves in NO corpus (candidate defects)
+  AlphaPowerTowers                                                       appK_residual_compaction_2026-06-15_16.tex:917
+  AlphaSkeletonExtendedLocus                                             appK_residual_compaction_2026-06-15_16.tex:422
+  AlphaSkeletonLogLayer                                                  appK_residual_compaction_2026-06-15_16.tex:914
+  Complex.riemannZeta                                                    appL_substrate_bundle_closure_2026-06-18_19.tex:194
+  ConsciousnessField                                                     ch15_computational_methods.tex:410
+  CoxeterMatrix.H                                                        ch07_constants.tex:169
+  DeepSubstantiveCore                                                    appI_lean_cross_reference.tex:534
+  DirichletEta                                                           ch20_riemann_hypothesis.tex:855
+  FrameworkExperimentalWins                                              appK_residual_compaction_2026-06-15_16.tex:915
+  IITSaturationIdentity                                                  appK_residual_compaction_2026-06-15_16.tex:422
+  LambdaEffExponentProduct                                               appK_residual_compaction_2026-06-15_16.tex:423
+  Module.rank                                                            ch24_birch_swinnerton_dyer.tex:831; ch24_birch_swinnerton_dyer.tex:883
+  OmegaTailBound                                                         ch20_rev2_dirichlet_eta_inserts_2026_11_18.tex:216; ch20_riemann_hypothesis.tex:590
+  PF.Axioms                                                              ch34_verification.tex:670
+  PF.BSD_Equivalence                                                     ch34_verification.tex:670
+  PF.ConsciousnessCore                                                   ch34_verification.tex:671
+  PF.RH_Equivalence                                                      ch34_verification.tex:669
+  PF.YM_Equivalence                                                      ch34_verification.tex:669
+  PF_BSDEncodingV4.EllipticCurve                                         ch34A_substrate_theorem.tex:1682
+  PF_HodgeEncoding_FullGeneral.SmoothProjectiveComplexVariety            ch34A_substrate_theorem.tex:1704
+  PF_NS3DEncodingV4.Velocity                                             ch34A_substrate_theorem.tex:1674
+  PF_PoincareEncoding.SmoothThreeManifold                                appI_lean_cross_reference.tex:216
+  PF_YMEncodingV4.GaugeGroup                                             ch34A_substrate_theorem.tex:1696
+  PositiveOnLineZetaOrdinates                                            appL_substrate_bundle_closure_2026-06-18_19.tex:94
+  PrincipiaFractalisSubstrateConsequences_holds_                         ch34A_substrate_theorem.tex:2357
+  ProjectiveSpace                                                        appL_substrate_bundle_closure_2026-06-18_19.tex:216
+  ScalarFingerprints                                                     appK_residual_compaction_2026-06-15_16.tex:918
+  SharpBracketSaturation                                                 appK_residual_compaction_2026-06-15_16.tex:920
+  TmunuBase                                                              ch15_computational_methods.tex:427
+  W.Point                                                                ch34_verification.tex:978
+  ZetaCriticalLineFramework                                              appL_substrate_bundle_closure_2026-06-18_19.tex:193
+  best_scaling                                                           appendix_lexicon.tex:283
+  bochner_minlos_existence                                               ch23_yang_mills.tex:351; ch23_yang_mills.tex:881
+  bochner_minlos_uniqueness                                              ch23_yang_mills.tex:355
+  c.rank_one                                                             ch34A_substrate_theorem.tex:1710; ch34A_substrate_theorem.tex:1715
+  ch2.value                                                              ch04_timeless_field.tex:1081
+  digitalSum_bound                                                       appN_chapter_diagnostic_sheet.tex:64
+  fractal_dimension                                                      ch21_p_vs_np.tex:1175
+  gaussian_measure_exists                                                ch23_yang_mills.tex:352
+  hasseWeil                                                              ch24_birch_swinnerton_dyer.tex:999
+  hodge_corrected_k3_N30                                                 ch25_hodge_conjecture.tex:548
+  hpos_def                                                               appJ_refinement_pass_2026-06-07.tex:206
+  hsmul_left                                                             appJ_refinement_pass_2026-06-07.tex:205
+  hsmul_right                                                            appJ_refinement_pass_2026-06-07.tex:205
+  maxD3                                                                  appN_chapter_diagnostic_sheet.tex:64
+  max_D3                                                                 appN_chapter_diagnostic_sheet.tex:63
+  max_D3_bound                                                           appN_chapter_diagnostic_sheet.tex:62; appN_chapter_diagnostic_sheet.tex:63
+  max_digit                                                              appN_chapter_diagnostic_sheet.tex:64
+  minlos_sigma_additivity                                                ch23_yang_mills.tex:356
+  principia_fractalis_substrate_positions_at_HEAD.1                      appI_lean_cross_reference.tex:516
+  qft_measure_foundation                                                 ch23_yang_mills.tex:353
+  u0.isDivFree                                                           ch22_navier_stokes.tex:686; ch34A_substrate_theorem.tex:864; ch34A_substrate_theorem.tex:868
+  universality_test                                                      appendix_lexicon.tex:283
+  yang_mills_measure_exists_proven                                       ch23_yang_mills.tex:354; ch23_yang_mills.tex:882
+
+### MISSING with prose context
+--- AlphaPowerTowers   (appK_residual_compaction_2026-06-15_16.tex:917)
+     any $\alpha$-instance at parts-per-thousand level breaks at least one bracket endpoint. Seven substrate-rigidity composition files this session: \begin{enumerate} \item \texttt{AlphaSkeletonLogLayer} \item \texttt{FrameworkExperimentalWins} \item \texttt{AlphaSkeletonMasterCapstone} \item \texttt{AlphaPowerTowers} \item \texttt{ScalarFingerprints} \item \texttt{SubstrateRigidityEndToEndMetaCapstone} \item \texttt{SharpBracketSaturation} (this wave) \end{enumerate} These are the names as of 2026-06-16; none resolves at HEAD. See the currency note earlier in this appendix. \subs
+
+--- AlphaSkeletonExtendedLocus   (appK_residual_compaction_2026-06-15_16.tex:422)
+    tion ($\alpha_{\text{RH}} = 3/2$ via Mayer 1991) and the M$_1$ glueball lattice-QCD prediction exposes a deep substrate connection between number theory and hadron physics. \end{itemize} Session total substrate-rigidity composition files: \textbf{4} new (\texttt{IITSaturationIdentity}, \texttt{AlphaSkeletonExtendedLocus}, \texttt{LambdaEffExponentProduct}, \texttt{M1Glueball}). \textbf{Currency of the module names in this appendix (2026-12-09).} The names above are as they stood on 2026-06-15/16. Checked today against the corpus and against git history: each is present in the his
+
+--- AlphaSkeletonLogLayer   (appK_residual_compaction_2026-06-15_16.tex:914)
+    et holds parametrically. The substrate's reach is now at the referee-saturated precision regime — any plausible perturbation of any $\alpha$-instance at parts-per-thousand level breaks at least one bracket endpoint. Seven substrate-rigidity composition files this session: \begin{enumerate} \item \texttt{AlphaSkeletonLogLayer} \item \texttt{FrameworkExperimentalWins} \item \texttt{AlphaSkeletonMasterCapstone} \item \texttt{AlphaPowerTowers} \item \texttt{ScalarFingerprints} \item \texttt{SubstrateRigidityEndToEndMetaCapstone} \item \texttt{SharpBracketSaturation} (this wave) \end
+
+--- Complex.riemannZeta   (appL_substrate_bundle_closure_2026-06-18_19.tex:194)
+    work's substrate encoding and mathlib's \texttt{riemannZeta} critical-strip statement, $0 < \Re s < 1$ and $\zeta(s) = 0$ implying $\Re s = 1/2$ (\texttt{:144--145}). \textbf{Corrected 2026-12-09.} This bullet previously named an \texttt{ZetaCriticalLineFramework} encoding and a \texttt{Complex.riemannZeta} carrier. Neither name exists: the first in no revision of this corpus, the second in no revision of mathlib, where the declaration is \texttt{riemannZeta} in the root namespace. \item \textbf{P vs NP bridge} --- \textbf{the declaration this bullet cited doe
+
+--- ConsciousnessField   (ch15_computational_methods.tex:410)
+    gy) \end{itemize} \end{level3} \section{Software Implementations} \subsection{Einstein Toolkit} The \textbf{Einstein Toolkit} (\url{http://einsteintoolkit.org}) is an open-source framework for numerical relativity. To add consciousness: \begin{enumerate} \item Create a new thorn (module) called \texttt{ConsciousnessField} \item Define consciousness variables in \texttt{interface.ccl}: \begin{lstlisting} CCTK_REAL consciousness TYPE=gf TIMELEVELS=3 { chi, # Second Chern character C_energy, # Consciousness energy density C_momentum # Consciousness momentum density } 
+
+--- CoxeterMatrix.H   (ch07_constants.tex:169)
+    cation is, and is not} (2026-11-29, stated at the strength the kernel supports). Three distinct things are involved and only the middle one is soft: \begin{enumerate} \item \textbf{Derived.} $h(H_3) = 10$ is not stipulated. The H$_3$ Coxeter data are built from Mathlib's own classification datum \texttt{CoxeterMatrix.H}$_3$ and the order-$10$ Coxeter element is pinned by \texttt{H3\_coxeterElement\^{}5 = -1} (\texttt{PF/H3CoxeterDiagramDerivation.lean}). After that file the four literals $\{10, \{1,5,9\}, 15, 4\}$ are theorems, not \texttt{def}s believed. \item \textbf{Definitional.
+
+--- DeepSubstantiveCore   (appI_lean_cross_reference.tex:534)
+    disclosed via \texttt{computability := True}; V4 carrier non-vacuous with \texttt{L\_const\_true} / \texttt{L\_const\_false} witnesses) \\ 6 & YM (three-tier) & \texttt{ym\_substrate\_attack\_HEAD\_bundle\_EXTENDED\_2026\_11\_16} (structural tag + 2026-11-15 substantive core + 2026-11-16 \texttt{DeepSubstantiveCore}: \texttt{ProbabilityMeasure}~$\mathbb{R}$ convergence, physical anchor Wilson SU(2) plaquette $\langle P \rangle \approx 0.613$) \\ 7 & NS (\textbf{disclosure, not a discharge}) & \texttt{clay\_standard\_substrate\_is\_vacuous}; \texttt{clay\_standard\_faithful\_if
+
+--- DirichletEta   (ch20_riemann_hypothesis.tex:855)
+    (kernel-verified), and inside the build gate} --- the Dirichlet eta extension and its zero structure: the pointwise zero equivalence, the extra family on $\Re s = 1$, non-vanishing on $\Re s \ge 1$, and the Euler values, including \texttt{dirichletEtaExt\_at\_two} ($\eta(2) = \pi^2/12$). Thirty-one \texttt{DirichletEta} modules sit in \texttt{PF.lean}'s import closure. As the chapter already says, this \emph{transposes} the Riemann Hypothesis rather than closing it. \item \textbf{PROVEN (kernel-verified), unconditional} --- \texttt{xi\_positive\_at\_15\_certified\_direct\_r120}, giving $\Xi$-
+
+--- FrameworkExperimentalWins   (appK_residual_compaction_2026-06-15_16.tex:915)
+    s reach is now at the referee-saturated precision regime — any plausible perturbation of any $\alpha$-instance at parts-per-thousand level breaks at least one bracket endpoint. Seven substrate-rigidity composition files this session: \begin{enumerate} \item \texttt{AlphaSkeletonLogLayer} \item \texttt{FrameworkExperimentalWins} \item \texttt{AlphaSkeletonMasterCapstone} \item \texttt{AlphaPowerTowers} \item \texttt{ScalarFingerprints} \item \texttt{SubstrateRigidityEndToEndMetaCapstone} \item \texttt{SharpBracketSaturation} (this wave) \end{enumerate} These are the names as of 2
+
+--- IITSaturationIdentity   (appK_residual_compaction_2026-06-15_16.tex:422)
+    H the framework's RH-axis prediction ($\alpha_{\text{RH}} = 3/2$ via Mayer 1991) and the M$_1$ glueball lattice-QCD prediction exposes a deep substrate connection between number theory and hadron physics. \end{itemize} Session total substrate-rigidity composition files: \textbf{4} new (\texttt{IITSaturationIdentity}, \texttt{AlphaSkeletonExtendedLocus}, \texttt{LambdaEffExponentProduct}, \texttt{M1Glueball}). \textbf{Currency of the module names in this appendix (2026-12-09).} The names above are as they stood on 2026-06-15/16. Checked today against the corpus and against git his
+
+--- LambdaEffExponentProduct   (appK_residual_compaction_2026-06-15_16.tex:423)
+    via Mayer 1991) and the M$_1$ glueball lattice-QCD prediction exposes a deep substrate connection between number theory and hadron physics. \end{itemize} Session total substrate-rigidity composition files: \textbf{4} new (\texttt{IITSaturationIdentity}, \texttt{AlphaSkeletonExtendedLocus}, \texttt{LambdaEffExponentProduct}, \texttt{M1Glueball}). \textbf{Currency of the module names in this appendix (2026-12-09).} The names above are as they stood on 2026-06-15/16. Checked today against the corpus and against git history: each is present in the history of \texttt{PF\_Lean4\_Code} and 
+
+--- Module.rank   (ch24_birch_swinnerton_dyer.tex:831)
+     \begin{itemize} \item \textbf{PROVEN (kernel-verified)} --- two \emph{exact} Mordell--Weil ranks, unconditionally and with no hypotheses: \texttt{Ecurve\_rank\_eq\_zero} and \texttt{Ecurve32a2\_rank\_eq\_zero}, each of the form $\operatorname{rank}_{\mathbb{Z}} E(\mathbb{Q}) = 0$ on mathlib's own \texttt{Module.rank}. Supported by \texttt{not\_fermat\_42\_sub}: $a^4 - b^4 \neq c^2$ for nonzero integers, a result mathlib does not have. \item \textbf{PROVEN (kernel-verified)} --- rank lower bounds $1 \le \operatorname{rank}_{\mathbb{Z}} E(\mathbb{Q})$ for \textbf{sixteen} distinct curves: $37
+
+--- OmegaTailBound   (ch20_rev2_dirichlet_eta_inserts_2026_11_18.tex:216)
+    {AssemblePart00..11\_c829\_64\_threehalves\_HYBRID\_2026\_10\_20.lean} files plus the apex \texttt{Assemble\_c829\_64\_threehalves\_HYBRID\_2026\_10\_20.lean}, 193 \texttt{Seg\{N\}Range\_c829\_64\_2026\_10\_16.lean} segments, 88 \texttt{Seg\{N\}Midpoint\_c829\_64\_2026\_10\_20.lean} companions, the \texttt{OmegaTailBound}, \texttt{ResidueBound}, and two \texttt{PilotBoxes/R1\_c829\_64\_...} files --- had been sitting uncommitted in the working tree since 2026-10-16/10-20. Commit \texttt{92524e10} (2026-11-18) locked all 300 files into git history plus the matching \texttt{PF/Analytic/\_buildo
+
+--- PF.Axioms   (ch34_verification.tex:670)
+    ore/}, \texttt{PF\_L4L/Ch20/RH.lean}, \texttt{PF\_L4L/Ch23/YM.lean}, \texttt{PF\_L4L/Ch24/BSD.lean}, and \texttt{PF\_L4L/Core/AxiomAudit.lean} were authored against a pre-2026-04-28 set of PF symbol names (e.g.\ \texttt{PF.RH\_Equivalence}, \texttt{PF.YM\_Equivalence}, \texttt{PF.BSD\_Equivalence}, \texttt{PF.Axioms}, \texttt{PF.ConsciousnessCore}) that no longer exist at HEAD; their re-binding to the current PF API is a multi-day refactor deferred to future work. The gated modules are marked with explanatory comments in source; no \texttt{sorry} / \texttt{admit} is used. \item \textbf{Scopin
+
+--- PF.BSD_Equivalence   (ch34_verification.tex:670)
+    L4L files in \texttt{PF\_L4L/Core/}, \texttt{PF\_L4L/Ch20/RH.lean}, \texttt{PF\_L4L/Ch23/YM.lean}, \texttt{PF\_L4L/Ch24/BSD.lean}, and \texttt{PF\_L4L/Core/AxiomAudit.lean} were authored against a pre-2026-04-28 set of PF symbol names (e.g.\ \texttt{PF.RH\_Equivalence}, \texttt{PF.YM\_Equivalence}, \texttt{PF.BSD\_Equivalence}, \texttt{PF.Axioms}, \texttt{PF.ConsciousnessCore}) that no longer exist at HEAD; their re-binding to the current PF API is a multi-day refactor deferred to future work. The gated modules are marked with explanatory comments in source; no \texttt{sorry} / \texttt{admit} 
+
+--- PF.ConsciousnessCore   (ch34_verification.tex:671)
+    4L/Ch20/RH.lean}, \texttt{PF\_L4L/Ch23/YM.lean}, \texttt{PF\_L4L/Ch24/BSD.lean}, and \texttt{PF\_L4L/Core/AxiomAudit.lean} were authored against a pre-2026-04-28 set of PF symbol names (e.g.\ \texttt{PF.RH\_Equivalence}, \texttt{PF.YM\_Equivalence}, \texttt{PF.BSD\_Equivalence}, \texttt{PF.Axioms}, \texttt{PF.ConsciousnessCore}) that no longer exist at HEAD; their re-binding to the current PF API is a multi-day refactor deferred to future work. The gated modules are marked with explanatory comments in source; no \texttt{sorry} / \texttt{admit} is used. \item \textbf{Scoping.} This is a \emph{
+
+--- PF.RH_Equivalence   (ch34_verification.tex:669)
+    main gated} on a documented architectural gap: the legacy L4L files in \texttt{PF\_L4L/Core/}, \texttt{PF\_L4L/Ch20/RH.lean}, \texttt{PF\_L4L/Ch23/YM.lean}, \texttt{PF\_L4L/Ch24/BSD.lean}, and \texttt{PF\_L4L/Core/AxiomAudit.lean} were authored against a pre-2026-04-28 set of PF symbol names (e.g.\ \texttt{PF.RH\_Equivalence}, \texttt{PF.YM\_Equivalence}, \texttt{PF.BSD\_Equivalence}, \texttt{PF.Axioms}, \texttt{PF.ConsciousnessCore}) that no longer exist at HEAD; their re-binding to the current PF API is a multi-day refactor deferred to future work. The gated modules are marked with explanato
+
+--- PF.YM_Equivalence   (ch34_verification.tex:669)
+    rchitectural gap: the legacy L4L files in \texttt{PF\_L4L/Core/}, \texttt{PF\_L4L/Ch20/RH.lean}, \texttt{PF\_L4L/Ch23/YM.lean}, \texttt{PF\_L4L/Ch24/BSD.lean}, and \texttt{PF\_L4L/Core/AxiomAudit.lean} were authored against a pre-2026-04-28 set of PF symbol names (e.g.\ \texttt{PF.RH\_Equivalence}, \texttt{PF.YM\_Equivalence}, \texttt{PF.BSD\_Equivalence}, \texttt{PF.Axioms}, \texttt{PF.ConsciousnessCore}) that no longer exist at HEAD; their re-binding to the current PF API is a multi-day refactor deferred to future work. The gated modules are marked with explanatory comments in source; no \te
+
+--- PF_BSDEncodingV4.EllipticCurve   (ch34A_substrate_theorem.tex:1682)
+    k}). Reduces to Fujita-Kato 1964 via \texttt{NS\_\allowbreak{}Local\allowbreak{}To\allowbreak{}Global\allowbreak{}Bootstrap\_\allowbreak{}under\_\allowbreak{}FujitaKato1964} (\texttt{PF/\allowbreak{}Referee/\allowbreak{}NSYMPaired\allowbreak{}Closure.\allowbreak{}lean}). \item \textbf{BSD} (C3) --- \texttt{PF\_\allowbreak{}BSDEncodingV4.\allowbreak{}EllipticCurve} $:= \texttt{WeierstrassCurve \ensuremath{\mathbb{Q}}}$ (mathlib standard). Discharge axiom-free on V4 encoding (\texttt{algebraic\allowbreak{}Rank\allowbreak{}V4 = analyticRankV4} by \texttt{rfl}). 17-LMFDB-curve agreement via \textt
+
+--- PF_HodgeEncoding_FullGeneral.SmoothProjectiveComplexVariety   (ch34A_substrate_theorem.tex:1704)
+    gauge group). The mass gap $\Delta = 3/2$ is discharged axiom-free on the $\ell^{2}(\mathbb{R})$ substrate with explicit eigenvector spectrum. Open work: lift to a Clay-compact-simple gauge group on $\mathbb{R}^{4}$ via Wightman or Osterwalder--Schrader reconstruction. \item \textbf{Hodge} (C5) --- \texttt{PF\_\allowbreak{}HodgeEncoding\_\allowbreak{}FullGeneral.\allowbreak{}Smooth\allowbreak{}Projective\allowbreak{}Complex\allowbreak{}Variety} $:= \texttt{GeneralSmoothQuintic}$ (framework-restricted). \texttt{Voisin2007\_\allowbreak{}general\_\allowbreak{}quintic\_\allowbreak{}open\_\allowbre
+
+--- PF_NS3DEncodingV4.Velocity   (ch34A_substrate_theorem.tex:1674)
+    wbreak{}lean}). Mayer 1991 $\equiv$ \texttt{PF\_\allowbreak{}T3Sym\allowbreak{}Is\allowbreak{}Hilbert\allowbreak{}Polya\allowbreak{}Operator} by \texttt{Iff.rfl} (\texttt{PF\_\allowbreak{}RH\_\allowbreak{}Mayer1991\_\allowbreak{}iff\_\allowbreak{}PF\_\allowbreak{}T3sym}). \item \textbf{NS} (C4) --- \texttt{PF\_NS3DEncodingV4.Velocity} $:= \texttt{SchwartzMap (Fin 3 → \ensuremath{\mathbb{R}}) (Fin 3 → \ensuremath{\mathbb{R}})}$ (mathlib standard). Discharge axiom-free on encoding with substrate-PROVEN scaffolds (\texttt{hs\allowbreak{}Sigma\allowbreak{}Inner\allowbreak{}Product\allowbreak{}Scaf
+
+--- PF_PoincareEncoding.SmoothThreeManifold   (appI_lean_cross_reference.tex:216)
+    /3)^{-1} = 3$, kernel-verified as \texttt{cascade\_geometric\_series\_value}. What is false is calling that a Poincar\'e discharge. \texttt{PF/Referee/ToECapstoneVacuityDisclosure\_2026\_11\_22.lean} proves \texttt{poincare\_contract\_unfolds\_to\_series\_identity} and \texttt{PF\_PoincareEncoding.SmoothThreeManifold} $= \mathbb{R}$ by \texttt{rfl}; \texttt{BookClaimLedger\_2026\_11\_21} records the entry as ``TRUE, and NOT the Poincar\'e conjecture''. Perelman remains exactly what this manuscript says elsewhere --- a settled \emph{external
+
+--- PF_YMEncodingV4.GaugeGroup   (ch34A_substrate_theorem.tex:1696)
+    dell\allowbreak{}Weil\allowbreak{}Ranks\allowbreak{}Known} (LMFDB- calculable). Rank-1 cascades on $E_{37.a1}$, $E_{43.a1}$ axiom-free via Heegner / Gross-Zagier 1986 / Kolyvagin chain. \end{itemize} \textbf{Three axes use substrate-restricted encodings.} \begin{itemize} \item \textbf{YM} (C2) --- \texttt{PF\_YMEncodingV4.GaugeGroup} $:= \texttt{L2RInf}$ ($\ell^{2}(\mathbb{R})$ Hilbert-space substrate, NOT a compact simple gauge group). The mass gap $\Delta = 3/2$ is discharged axiom-free on the $\ell^{2}(\mathbb{R})$ substrate with explicit eigenvector spectrum. Open work: lift to a Clay-com
+
+--- PositiveOnLineZetaOrdinates   (appL_substrate_bundle_closure_2026-06-18_19.tex:94)
+    ve set of $t \in \mathbb{R}$ such that $\zeta(\sigma + it)$ has a designated property along a horizontal line. Wave 59 dispatches the countability of any such parameterised set unconditionally from mathlib alone via the following chain: (\textbf{Name corrected 2026-12-09:} this appendix twice wrote \texttt{PositiveOnLineZetaOrdinates}, dropping \texttt{Zero}. No such predicate exists; the file's own atomic facts are \texttt{Positive\-OnLine\-ZetaZero\-Ordinates\-Countable} and \texttt{Positive\-OnLine\-ZetaZero\-Ordinates\-Nonempty}, and the discharge theorem is \texttt{positive\_on\_line\_zet
+
+--- PrincipiaFractalisSubstrateConsequences_holds_   (ch34A_substrate_theorem.tex:2357)
+    s\_hold\_under\_an\_unrelated\_hypothesis}), and the implication follows from its own conclusion (\texttt{substrate\_implication\_from\_conclusion}). The implication therefore carries no information about the antecedents, and the theorem's own docstring directs the reader to the unconditional form, \texttt{Prin\-cipia\-Fractalis\-Substrate\-Consequences\_holds\_}\allowbreak \texttt{unconditionally}, for corpus content. Cite that one. Accepting the implication is not accepting that a substrate exists or that it determines anything. \item \textbf{PROVEN-as-Lean-tautology (only)} --- the Voisin 
+
+--- ProjectiveSpace   (appL_substrate_bundle_closure_2026-06-18_19.tex:216)
+     The Hodge axis runs on the framework-defined substrate \texttt{HodgeGeneralSurfaceSubstrate} under \texttt{PF\_HodgeEncoding} (\texttt{:65--73} of the cited file), which is what that file itself records; the refinement-pass appendix's carrier table says the same in its own words. \texttt{ProjectiveSpace} is not a mathlib declaration at this pin --- the projective-space type is \texttt{Projectivization} --- so no \texttt{(Fin 5)} carrier of that name was ever consumed. \end{itemize} The audit trail is the framework's response to the question ``what literal mathlib typ
+
+--- ScalarFingerprints   (appK_residual_compaction_2026-06-15_16.tex:918)
+    r-thousand level breaks at least one bracket endpoint. Seven substrate-rigidity composition files this session: \begin{enumerate} \item \texttt{AlphaSkeletonLogLayer} \item \texttt{FrameworkExperimentalWins} \item \texttt{AlphaSkeletonMasterCapstone} \item \texttt{AlphaPowerTowers} \item \texttt{ScalarFingerprints} \item \texttt{SubstrateRigidityEndToEndMetaCapstone} \item \texttt{SharpBracketSaturation} (this wave) \end{enumerate} These are the names as of 2026-06-16; none resolves at HEAD. See the currency note earlier in this appendix. \subsection{Elementary 7-product sharp 
+
+--- SharpBracketSaturation   (appK_residual_compaction_2026-06-15_16.tex:920)
+    n files this session: \begin{enumerate} \item \texttt{AlphaSkeletonLogLayer} \item \texttt{FrameworkExperimentalWins} \item \texttt{AlphaSkeletonMasterCapstone} \item \texttt{AlphaPowerTowers} \item \texttt{ScalarFingerprints} \item \texttt{SubstrateRigidityEndToEndMetaCapstone} \item \texttt{SharpBracketSaturation} (this wave) \end{enumerate} These are the names as of 2026-06-16; none resolves at HEAD. See the currency note earlier in this appendix. \subsection{Elementary 7-product sharp bracket} \verb|prod_α_skeleton_elementary_sharp_bracket|: $\Pi_{7} \alpha_i \in (118.07, 1
+
+--- TmunuBase   (ch15_computational_methods.tex:427)
+    "Consciousness field variables" \end{lstlisting} \item Implement evolution equations in \texttt{evolve.c}: \begin{lstlisting}[language=C] CCTK_REAL dt_chi = laplacian(chi) - m_C * chi; CCTK_REAL dt_C_energy = -div(C_momentum) + source_terms; \end{lstlisting} \item Couple to Einstein equations via \texttt{TmunuBase} infrastructure \end{enumerate} Full implementation details are in Appendix D. \subsection{Python Libraries} For smaller-scale simulations, Python suffices: \textbf{NumPy/SciPy}: Basic numerics, FFTs, ODE solvers \textbf{SymPy}: Symbolic tensor calculus (compute connection coe
+
+--- W.Point   (ch34_verification.tex:978)
+    {r198} --- the universal secant upper window at point level: $H(x(P{+}Q))\,H(x(P{-}Q)) \le 2\,C_{\mathrm{U}}^{\mathrm{sec}}H(x_1)^2H(x_2)^2$ over mathlib's group law, for affine points with distinct $x$-coordinates. \item \textbf{r199} --- universal point-level quasi-parallelogram: the $X$-layer on \texttt{W.Point}, $x(P{+}Q)\ne x(P{-}Q)$ under explicit non-$2$-torsion hypotheses, and $|\text{defect}| \le \log C_{\mathrm{par}}$. \item \textbf{r200} --- the exact parallelogram law universally, $\hat{h}(P{+}Q)+\hat{h}(P{-}Q)=2\hat{h}(P)+2\hat{h}(Q)$, for any admissible curve with zero per-curve 
+
+--- ZetaCriticalLineFramework   (appL_substrate_bundle_closure_2026-06-18_19.tex:193)
+    bridge\_to\_literal} (\texttt{:146}) --- the framework's substrate encoding and mathlib's \texttt{riemannZeta} critical-strip statement, $0 < \Re s < 1$ and $\zeta(s) = 0$ implying $\Re s = 1/2$ (\texttt{:144--145}). \textbf{Corrected 2026-12-09.} This bullet previously named an \texttt{ZetaCriticalLineFramework} encoding and a \texttt{Complex.riemannZeta} carrier. Neither name exists: the first in no revision of this corpus, the second in no revision of mathlib, where the declaration is \texttt{riemannZeta} in the root namespace. \item \textbf{P vs NP bridge}
+
+--- best_scaling   (appendix_lexicon.tex:283)
+    truncation, not a factor in the eigenvalue--zero map. That map is $t_n = 10/(\pi |\lambda_n|)$ (Ch.~20), which the 2025 run data satisfies exactly: every one of its ten correspondences has $t \cdot |\lambda| = 10/\pi$ to nine digits. \textbf{Status:} $\triangle$ MEASURED. $5 \times 10^{-6}$ is the \texttt{best\_scaling} returned by the 2025 universality sweep (\texttt{high\_precision\_verification\_results.json}, \texttt{universality\_test}: $N = 20$, mean distance $8.50$). It is an empirical best fit, not a first-principles result. A first-principles derivation remains open. \subsection{Con
+
+--- bochner_minlos_existence   (ch23_yang_mills.tex:351)
+    lised, and what is not (2026-11-28).} This is the one place in the chapter where the manuscript asserted a Clay-adjacent existence result whose formal support had been deliberately removed, so the Lean position is recorded here rather than left to be inferred. \emph{Retired by deletion.} The axiom \texttt{bochner\_minlos\_existence} and its three consumers --- \texttt{gaussian\_measure\_exists}, \texttt{qft\_measure\_foundation} and \texttt{yang\_mills\_measure\_exists\_proven} --- were deleted on 2026-05-14, together with \texttt{bochner\_minlos\_uniqueness} (2026-05-10) and \texttt{minlos\_
+
+--- bochner_minlos_uniqueness   (ch23_yang_mills.tex:355)
+    ther than left to be inferred. \emph{Retired by deletion.} The axiom \texttt{bochner\_minlos\_existence} and its three consumers --- \texttt{gaussian\_measure\_exists}, \texttt{qft\_measure\_foundation} and \texttt{yang\_mills\_measure\_exists\_proven} --- were deleted on 2026-05-14, together with \texttt{bochner\_minlos\_uniqueness} (2026-05-10) and \texttt{minlos\_sigma\_additivity} (2026-05-11). The record is in \texttt{PF/BochnerMinlos.lean}, whose own words are that ``the framework no longer makes claims about Yang--Mills/QFT measure existence in Lean''. That was the right call and it is
+
+--- c.rank_one   (ch34A_substrate_theorem.tex:1710)
+    rop} \textbf{PROVEN-as-Lean-tautology (only)} axiom-free on \texttt{FermatQuinticConcrete} via \texttt{Algebraic\allowbreak{}Cycles\allowbreak{}On\allowbreak{}Quintic\_\allowbreak{}holds} (\texttt{PF/\allowbreak{}Hodge\_\allowbreak{}Quintic\allowbreak{}CYCodim2Scaffold.\allowbreak{}lean}), proof by \texttt{c.rank\_one}. \textbf{Scope, corrected 2026-10-05:} that proof is a tautology and the label above refers to a Lean fact, not a geometric one. The bare \textbf{PROVEN} that stood here until 2026-10-05 is now qualified to \textbf{PROVEN-as-Lean-tautology (only)}, by the same construction this 
+
+--- ch2.value   (ch04_timeless_field.tex:1081)
+    equals $\mathbb{Z}[1/3]$, which would need operator $K$-theory that mathlib does not yet have. \item \textbf{EMPIRICAL HYPOTHESIS --- UNTESTED / NOT INDEPENDENTLY VALIDATED} --- the crystallisation threshold $\mathrm{ch}_2 > 0.95$ and the species table. In Lean the threshold is the chosen numeral $\texttt{ch2.value} \ge 19/20$; no measurement in this corpus sets it, and no proof assistant can. \end{itemize} \section{Summary and Looking Ahead} \label{sec:summary} \subsection{What We've Built} The Timeless Field $\mathcal{T}_\infty$ is: \begin{itemize} \item A nuclear C*-algebra (well-defin
+
+--- digitalSum_bound   (appN_chapter_diagnostic_sheet.tex:64)
+    tbf{Instruction retired as unexecutable --- re-specification needed.} The original item read ``cross-check $\max D_3$ figures vs \texttt{max\_D3\_bound}''. Measured 2026-11-27: \textbf{no such declaration exists} in the corpus, under any of \texttt{max\_D3\_bound}, \texttt{max\_D3}, \texttt{maxD3}, \texttt{digitalSum\_bound} or \texttt{max\_digit}. This chapter's Lean citations are all Hausdorff-dimension and Cantor-set results (\texttt{dimH\_cantorSet}, \texttt{le\_dimH\_of\_massDistribution}, \texttt{le\_dimH\_of\_holder\_surj}, \texttt{dimH\_le\_of\_bounded\_covers}), none of which bounds a
+
+--- fractal_dimension   (ch21_p_vs_np.tex:1175)
+    chor~6 already carries. ``143'' is retained only where it names the panel historically (and in the Lean module name \texttt{PF.Empirical.HundredFortyThreeProblems}); as a count of measured rows the correct number is 142. \end{remark} \begin{remark}[What the panel does not exercise] The per-problem \texttt{fractal\_dimension} values driving this panel (P-vs-NP $1.618$, Navier--Stokes $1.667$, Yang--Mills $2.15$, Hodge $2.1$) are the \emph{pre-$\alpha$-skeleton} set, so the panel does not use this book's own $\alpha$ values, and its \texttt{peak\_alpha} column takes 89 distinct values rather th
+
+--- gaussian_measure_exists   (ch23_yang_mills.tex:352)
+    he chapter where the manuscript asserted a Clay-adjacent existence result whose formal support had been deliberately removed, so the Lean position is recorded here rather than left to be inferred. \emph{Retired by deletion.} The axiom \texttt{bochner\_minlos\_existence} and its three consumers --- \texttt{gaussian\_measure\_exists}, \texttt{qft\_measure\_foundation} and \texttt{yang\_mills\_measure\_exists\_proven} --- were deleted on 2026-05-14, together with \texttt{bochner\_minlos\_uniqueness} (2026-05-10) and \texttt{minlos\_sigma\_additivity} (2026-05-11). The record is in \texttt{PF/Boc
+
+--- hasseWeil   (ch24_birch_swinnerton_dyer.tex:999)
+    wo sides of that equality are the same function in the encoding. \item \textbf{BLOCKED, measured} --- the $L$-function half. At this pin mathlib has \emph{no} elliptic-curve $L$-function: zero files mention an elliptic or Weierstrass curve anywhere under \texttt{Mathlib/NumberTheory/LSeries/}, and \texttt{hasseWeil} occurs nowhere in mathlib. So $\operatorname{ord}_{s=1} L(E,s)$ cannot currently be stated, let alone computed, and the Clay statement is untouched --- as this chapter's opening scope note already says. \item \textbf{REFUTED / WITHDRAWN} --- the $\varphi/e$ eigenvalue-multiplicit
+
+--- hodge_corrected_k3_N30   (ch25_hodge_conjecture.tex:548)
+    mplete\_proof.json}, whose entry \texttt{results[1]} is labelled \texttt{\textquotedbl K3 Surface ($\rho=20$)\textquotedbl} --- agreeing with this chapter's own prose against the table --- and reports \texttt{cycles\_found\,=\,5} for $H^{1,1}$ at spectral concentration $0.9999998620$. The companion \texttt{hodge\_corrected\_k3\_N30} run reports \texttt{num\_cycles\,=\,3} per test case over six cases. The cell now reads $5$, which is the run's own figure and satisfies $\rho \le 20$; the $22$ was never a count the algorithm produced. \noindent\textbf{(2)} \textbf{Two hundred and forty exceeds t
+
+--- hpos_def   (appJ_refinement_pass_2026-06-07.tex:206)
+    surjectivity residual $+$ P vs NP residual). The refinement re-points the RH branch from \texttt{V1} of the RH bridge to \texttt{V2}, which discharges nine of the ten RH parameters axiom-free internally: \begin{itemize} \item Inner-product axioms (\texttt{hsmul\_left}, \texttt{hsmul\_right}, \texttt{hpos\_def}) $\to$ the \texttt{LogWeightedL2} instance theorems in \texttt{PF/SpectralBijection.lean}. \item Eigenvalue sequence $\to$ concrete $\texttt{evV2}(n) := 1/(n+1)$. \item Bound / non-vanishing / distinctness $\to$ mechanical \texttt{evV2} lemmas. \item Scaling paramete
+
+--- hsmul_left   (appJ_refinement_pass_2026-06-07.tex:205)
+    ndle had twelve fields (ten RH parameters $+$ RH surjectivity residual $+$ P vs NP residual). The refinement re-points the RH branch from \texttt{V1} of the RH bridge to \texttt{V2}, which discharges nine of the ten RH parameters axiom-free internally: \begin{itemize} \item Inner-product axioms (\texttt{hsmul\_left}, \texttt{hsmul\_right}, \texttt{hpos\_def}) $\to$ the \texttt{LogWeightedL2} instance theorems in \texttt{PF/SpectralBijection.lean}. \item Eigenvalue sequence $\to$ concrete $\texttt{evV2}(n) := 1/(n+1)$. \item Bound / non-vanishing / distinctness $\to$ mechanical 
+
+--- hsmul_right   (appJ_refinement_pass_2026-06-07.tex:205)
+     (ten RH parameters $+$ RH surjectivity residual $+$ P vs NP residual). The refinement re-points the RH branch from \texttt{V1} of the RH bridge to \texttt{V2}, which discharges nine of the ten RH parameters axiom-free internally: \begin{itemize} \item Inner-product axioms (\texttt{hsmul\_left}, \texttt{hsmul\_right}, \texttt{hpos\_def}) $\to$ the \texttt{LogWeightedL2} instance theorems in \texttt{PF/SpectralBijection.lean}. \item Eigenvalue sequence $\to$ concrete $\texttt{evV2}(n) := 1/(n+1)$. \item Bound / non-vanishing / distinctness $\to$ mechanical \texttt{evV2} lemma
+
+--- maxD3   (appN_chapter_diagnostic_sheet.tex:64)
+    cts). \item \textbf{Instruction retired as unexecutable --- re-specification needed.} The original item read ``cross-check $\max D_3$ figures vs \texttt{max\_D3\_bound}''. Measured 2026-11-27: \textbf{no such declaration exists} in the corpus, under any of \texttt{max\_D3\_bound}, \texttt{max\_D3}, \texttt{maxD3}, \texttt{digitalSum\_bound} or \texttt{max\_digit}. This chapter's Lean citations are all Hausdorff-dimension and Cantor-set results (\texttt{dimH\_cantorSet}, \texttt{le\_dimH\_of\_massDistribution}, \texttt{le\_dimH\_of\_holder\_surj}, \texttt{dimH\_le\_of\_bounded\_covers}), none o
+
+--- max_D3   (appN_chapter_diagnostic_sheet.tex:63)
+    to mathlib, 0 defects). \item \textbf{Instruction retired as unexecutable --- re-specification needed.} The original item read ``cross-check $\max D_3$ figures vs \texttt{max\_D3\_bound}''. Measured 2026-11-27: \textbf{no such declaration exists} in the corpus, under any of \texttt{max\_D3\_bound}, \texttt{max\_D3}, \texttt{maxD3}, \texttt{digitalSum\_bound} or \texttt{max\_digit}. This chapter's Lean citations are all Hausdorff-dimension and Cantor-set results (\texttt{dimH\_cantorSet}, \texttt{le\_dimH\_of\_massDistribution}, \texttt{le\_dimH\_of\_holder\_surj}, \texttt{dimH\_le\_of\_bounded
+
+--- max_D3_bound   (appN_chapter_diagnostic_sheet.tex:62)
+    ~1 --- Numbers \hfill [\,\,]} \begin{itemize} \item 6 Lean cites: \textbf{closed} by the 2026-11-22 gate (4 resolve to PF, 4 compiled, 3 to mathlib, 0 defects). \item \textbf{Instruction retired as unexecutable --- re-specification needed.} The original item read ``cross-check $\max D_3$ figures vs \texttt{max\_D3\_bound}''. Measured 2026-11-27: \textbf{no such declaration exists} in the corpus, under any of \texttt{max\_D3\_bound}, \texttt{max\_D3}, \texttt{maxD3}, \texttt{digitalSum\_bound} or \texttt{max\_digit}. This chapter's Lean citations are all Hausdorff-dimension and Cantor-set resul
+
+--- max_digit   (appN_chapter_diagnostic_sheet.tex:64)
+    xecutable --- re-specification needed.} The original item read ``cross-check $\max D_3$ figures vs \texttt{max\_D3\_bound}''. Measured 2026-11-27: \textbf{no such declaration exists} in the corpus, under any of \texttt{max\_D3\_bound}, \texttt{max\_D3}, \texttt{maxD3}, \texttt{digitalSum\_bound} or \texttt{max\_digit}. This chapter's Lean citations are all Hausdorff-dimension and Cantor-set results (\texttt{dimH\_cantorSet}, \texttt{le\_dimH\_of\_massDistribution}, \texttt{le\_dimH\_of\_holder\_surj}, \texttt{dimH\_le\_of\_bounded\_covers}), none of which bounds a digital sum. The cross-check 
+
+--- minlos_sigma_additivity   (ch23_yang_mills.tex:356)
+    ion.} The axiom \texttt{bochner\_minlos\_existence} and its three consumers --- \texttt{gaussian\_measure\_exists}, \texttt{qft\_measure\_foundation} and \texttt{yang\_mills\_measure\_exists\_proven} --- were deleted on 2026-05-14, together with \texttt{bochner\_minlos\_uniqueness} (2026-05-10) and \texttt{minlos\_sigma\_additivity} (2026-05-11). The record is in \texttt{PF/BochnerMinlos.lean}, whose own words are that ``the framework no longer makes claims about Yang--Mills/QFT measure existence in Lean''. That was the right call and it is why the theorem above is conditional. \emph{Proved, 
+
+--- principia_fractalis_substrate_positions_at_HEAD.1   (appI_lean_cross_reference.tex:516)
+    pstone level; the file is a pure composition surface. \begin{table}[h] \centering \footnotesize \caption{ToE Meta-Capstone conjuncts (2026-11-16 EOD).} \begin{tabular}{p{0.5cm}p{3.0cm}p{7.5cm}} \toprule \textbf{\#} & \textbf{Axis} & \textbf{Discharging theorem} \\ \midrule 1 & YM (H$_3$ scaling) & \texttt{principia\_fractalis\_substrate\_positions\_at\_HEAD.1} ($\alpha_{\text{YM}} = \pi / (10 \cdot (\pi / h(H_3))) + 1$) \\ 2 & RH (4/5 Dirichlet-1858) & \texttt{rh\_substrate\_attack\_HEAD\_bundle\_EXTENDED2\_2026\_11\_16} (Abel bridge + analytic continuation + identity-template + point 
+
+--- qft_measure_foundation   (ch23_yang_mills.tex:353)
+    rted a Clay-adjacent existence result whose formal support had been deliberately removed, so the Lean position is recorded here rather than left to be inferred. \emph{Retired by deletion.} The axiom \texttt{bochner\_minlos\_existence} and its three consumers --- \texttt{gaussian\_measure\_exists}, \texttt{qft\_measure\_foundation} and \texttt{yang\_mills\_measure\_exists\_proven} --- were deleted on 2026-05-14, together with \texttt{bochner\_minlos\_uniqueness} (2026-05-10) and \texttt{minlos\_sigma\_additivity} (2026-05-11). The record is in \texttt{PF/BochnerMinlos.lean}, whose own words ar
+
+--- u0.isDivFree   (ch22_navier_stokes.tex:686)
+    large} \end{equation} Applications: \begin{itemize} \item Fusion plasma confinement \item Acoustic energy focusing \item Electromagnetic field concentration \item Chemical reaction enhancement \end{itemize} Hence \texttt{NS\_Solution u u0} $\leftrightarrow$ \texttt{initialDataMatch u u0} $\wedge$ \texttt{u0.isDivFree}, and the whole time-global existential reduces to \[ \texttt{NS3DTimeGlobalSmoothSolution } u_0 \;\longleftrightarrow\; u_0.\texttt{isDivFree} \;\wedge\; \exists\,u \in \mathcal{S}(\R^4;\R^3),\ u|_{t=0} = u_0 , \] i.e.\ to a divergence-free hypothesis plus a \emph{Schwart
+
+--- universality_test   (appendix_lexicon.tex:283)
+    5 run data satisfies exactly: every one of its ten correspondences has $t \cdot |\lambda| = 10/\pi$ to nine digits. \textbf{Status:} $\triangle$ MEASURED. $5 \times 10^{-6}$ is the \texttt{best\_scaling} returned by the 2025 universality sweep (\texttt{high\_precision\_verification\_results.json}, \texttt{universality\_test}: $N = 20$, mean distance $8.50$). It is an empirical best fit, not a first-principles result. A first-principles derivation remains open. \subsection{Consciousness Threshold $\text{ch}_2 = 0.95$} \textbf{Multiple Derivations:} \begin{enumerate} \item Information theory:
+
+--- yang_mills_measure_exists_proven   (ch23_yang_mills.tex:354)
+    whose formal support had been deliberately removed, so the Lean position is recorded here rather than left to be inferred. \emph{Retired by deletion.} The axiom \texttt{bochner\_minlos\_existence} and its three consumers --- \texttt{gaussian\_measure\_exists}, \texttt{qft\_measure\_foundation} and \texttt{yang\_mills\_measure\_exists\_proven} --- were deleted on 2026-05-14, together with \texttt{bochner\_minlos\_uniqueness} (2026-05-10) and \texttt{minlos\_sigma\_additivity} (2026-05-11). The record is in \texttt{PF/BochnerMinlos.lean}, whose own words are that ``the framework no longer makes
+
