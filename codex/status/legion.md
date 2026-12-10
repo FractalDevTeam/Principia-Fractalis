@@ -1,3 +1,66 @@
+# Legion status — 2026-12-09 (fourth pass)
+
+## A MULTI-DAY LAKE BUILD IS RUNNING. DO NOT START ANOTHER.
+
+The T=15 endgame is wired into `PF.lean` (G4/G5, authorised by Pablo
+2026-12-09) and `lake build PFClosure` is in flight on Legion with a measured
+ETA of about **8 days**.
+
+| | |
+|---|---|
+| tree | `/home/xluxx/pf-legion-20261120/PF_Lean4_Code` |
+| log (durable) | `~/pflogs/pfclosure-t15-20261209.log` |
+| done marker | `~/pflogs/pfclosure-t15-20261209.done` -> `exit=N` |
+| notice | `~/pflogs/PFCLOSURE_IN_FLIGHT.txt` |
+| launch | `setsid nohup`, `LEAN_NUM_THREADS=1`, detached (parent chain reaches PID 1) |
+
+**Guards.** Do **not** start a second `lake build` anywhere on this box — a
+second build of the same target is what OOM-killed the distro's systemd six
+times on 2026-12-06. Do **not** run the book pdflatex gate while this runs; it
+OOM-kills Lean builds. Check with `ps -eo pid,etime,cmd | grep -E "lake|bin/lean"
+| grep -v grep` — never `pgrep -f`, which self-matches.
+
+**`~/.wslconfig` is temporarily `memory=12GB`** (backup
+`.wslconfig.before-t15-run-20261209`). **Restore it to 22GB when the pass
+finishes.** At the 22GB cap vmmemWSL was already 10.7GB with Windows down to
+5.9GB free; at 12GB, Windows has 14.3GB free, swap is 0, and one ~9GB panel
+fits with room. The file's own comment history records why 20GB was a mistake
+already made once.
+
+## What the one import line changed
+
+| | before | after |
+|---|---|---|
+| `PF.lean` imports | 1,391 | 1,392 |
+| closure (PF modules) | 1,810 | **6,657** |
+| missing oleans in the new closure | — | **0 of 6,657** |
+| `PFClosure` jobs | 5,636 | **10,483** |
+| panel-like modules inside the closure | — | **4,230** |
+
+Nothing new is being *proved*: every one of the 6,657 already had an olean.
+Lake is **re-elaborating the panels rather than replaying them** — 0 of 4,230
+replayed, and the first (`RiemannXiBox0Panels.Seg40P1`) took **167 s at ~8 GB
+RSS**. That is documented behaviour, not a fault: lake's staleness lives in its
+trace metadata under `.lake/build/ir/**`, so oleans written by direct `lean -o`
+satisfy nothing on lake's side.
+
+Clean at every check so far: **0 errors, 0 `sorryAx`**, 1,297 modules replayed
+from cache.
+
+## The commit is LOCAL-ONLY on purpose
+
+`31489d1b2`, 1 unpushed, `origin/master` still `62a33e31d`. It changes the
+aggregate gate and the gate has not reported; push it when the log says
+`Build completed successfully`. The edit itself is verified — placed flush with
+the last real import (`PF.lean:1580`, after 1579), positional check
+`imports after the first ^/-!` == 0, synced to the warm tree under an md5
+parity control.
+
+If the build fails on a panel, that is a finding about the panel and not about
+the import.
+
+---
+
 # Legion status — 2026-12-09 (third pass)
 
 ## THE COQ LAYER COMPILES — 684/684, and the book's Coq figures are exactly right
