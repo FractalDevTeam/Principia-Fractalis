@@ -1,4 +1,27 @@
-# Legion status — 2026-12-09
+# Legion status — 2026-12-09 (second pass)
+
+## THE CITATION RESIDUE IS ZERO, and the book builds clean
+
+`codex/chapter_lean_gate.py` is now the single citation gate and it exits non-zero if anything is UNACCOUNTED. Current run:
+
+```
+TOTAL 56 files  1413 citations  1141 distinct  PF 846/846 compiled
+                VACUOUS 4 (all disclosed)      UNACCOUNTED 0
+```
+
+Every citation carries an evidence-backed class: PF 846, STRUCT 78, FILE 70, MLIB 66, **ABSENCE 21** (the book naming a dead symbol to report it is dead -- git confirms each, including that appN's five never existed), TERM 14, STEM 13, FRAGMENT 8, EXTERNAL 6, PY 6, L4L 4, DATA 3, CI 3, COQ 2, CORE 1. 17 controls, three of them NEGATIVE probes that must stay UNACCOUNTED.
+
+**Two more defects, found only by driving it to zero.** (1) The currency note I added to appK this morning was FALSE: those eight module names are not absent, each is the stem of `MinimalRigidityForces<Name>.lean`, which exists. A pickaxe hit plus an index miss is not evidence of removal -- `find -iname` settles it. (2) ch20 was off by one twice: **30** DirichletEta modules in PF.lean's closure, not 31, and **15** under the `_2026_11_18` glob, not 16 (measured over the real transitive closure, which reproduces the committed 1,811 census).
+
+**The negative probe earned its place:** with DATA and STEM added, `Qq_no_such_stem_anywhere_zzz` classified as DATA, because the DATA index scans `.py` and `codex/` holds the gate's own source -- every control-probe name quoted in the script had become a data key. A gate that can read its own source accounts for anything. `codex/` is now excluded.
+
+**`\allowdisplaybreaks` is fixed** (moved below the amsmath load): hard errors **1 -> 0**, pages **1,167 -> 1,163**, overfull vbox 3 -> 2. The book builds with ZERO LaTeX errors for the first time, and the committed gate line "0 LaTeX errors" finally reproduces. Final gate: 1,163 pages, 0 undefined refs, 0 undefined cites, 0 multiply-defined, 0 missing files, 502 overfull hbox (+3 small from the new text, widest added 44.8pt), 2 overfull vbox. `main.pdf` rebuilt and committed.
+
+Write-ups: `codex/BOOK_CODE_AGREEMENT_2026-12-09.md` (pass 1) and `codex/BOOK_CODE_AGREEMENT_2026-12-09_PASS2.md` (this pass).
+
+---
+
+# Legion status — 2026-12-09 (first pass)
 
 ## Book-to-code agreement is measured, and twelve citations were wrong
 
@@ -49,7 +72,7 @@ multiply-defined, 0 missing files; overfull hbox 498 -> 499 (+1 net, three
 widest boxes byte-identical and pre-existing); `main.pdf` rebuilt and
 committed so it cannot lag the source.
 
-## ONE DECISION FOR PABLO (not a citation)
+## ONE DECISION FOR PABLO (not a citation) — RESOLVED 2026-12-09, Pablo said move it
 
 `preamble.tex:31` calls `\allowdisplaybreaks`, but `amsmath` loads at
 `preamble.tex:36` -- five lines later. The command is undefined when it runs,

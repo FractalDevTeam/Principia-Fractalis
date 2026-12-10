@@ -660,7 +660,7 @@ value $\widetilde{\eta}_{\mathrm{filled}}(1) = \log 2$.  Every theorem
 below carries axioms exactly
 $[\mathtt{propext}, \mathtt{Classical.choice}, \mathtt{Quot.sound}]$;
 no \texttt{sorry}, no \texttt{native\_decide}, no project axioms.
-The 16 Lean modules under \texttt{PF/DirichletEta*\_2026\_11\_18.lean}
+The 15 Lean modules under \texttt{PF/DirichletEta*\_2026\_11\_18.lean}
 and the generic Weierstrass Selmer helpers are the architecture.
 
 \paragraph{Entire and analytic everywhere.}
@@ -851,8 +851,11 @@ the registers below record.
 Dirichlet eta extension and its zero structure: the pointwise zero
 equivalence, the extra family on $\Re s = 1$, non-vanishing on
 $\Re s \ge 1$, and the Euler values, including
-\texttt{dirichletEtaExt\_at\_two} ($\eta(2) = \pi^2/12$). Thirty-one
-\texttt{DirichletEta} modules sit in \texttt{PF.lean}'s import closure. As the
+\texttt{dirichletEtaExt\_at\_two} ($\eta(2) = \pi^2/12$). Thirty
+\texttt{DirichletEta} modules sit in \texttt{PF.lean}'s import closure
+(counted 2026-12-09 over the transitive closure, not by grep: the import
+lines carry long trailing comments, several of which name a
+\texttt{DirichletEta} declaration while importing something else). As the
 chapter already says, this \emph{transposes} the Riemann Hypothesis rather
 than closing it.
 

@@ -22,18 +22,25 @@
 % which is the standard remedy and keeps every box whole.
 \raggedbottom
 
+\usepackage{fancyhdr}
+\usepackage{setspace}
+
+% Mathematics
+\usepackage{amsmath,amssymb,amsthm}
+
 % Display breaking. The boxes above are all `breakable`, but a multi-line
 % display (align / gather / multline) is by default ONE unbreakable vertical
 % unit, so a breakable box wrapping a tall align can only break AROUND it and
 % sets it whole -- which is why the overflows measured 155.73pt and 98.85pt
 % rather than a few points. \\allowdisplaybreaks lets such a display break
 % between its rows. Counterpart to \\raggedbottom above.
+%
+% MUST STAY BELOW amsmath (moved here 2026-12-09). amsmath DEFINES
+% \\allowdisplaybreaks. This call used to sit five lines above the
+% \\usepackage line, where it was undefined: it raised the build's only
+% hard error and was then ignored, so no display ever broke across a
+% page in 1,167 pages. Keep it after the amsmath load.
 \allowdisplaybreaks
-\usepackage{fancyhdr}
-\usepackage{setspace}
-
-% Mathematics
-\usepackage{amsmath,amssymb,amsthm}
 \usepackage{mathtools}
 \usepackage{physics}
 \usepackage{tensor}
