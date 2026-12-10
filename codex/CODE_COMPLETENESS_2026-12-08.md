@@ -124,9 +124,17 @@ is preserved at `/home/xluxx/acer_rescue_20261208/acer_verifyyml.patch`.
 
 ## Remaining known gaps
 
-1. **Coq: 766 `.v` files, 0 `.vo`, no `coqc` and no `~/.opam` on this box.**
+1. ~~**Coq: 766 `.v` files, 0 `.vo`, no `coqc` and no `~/.opam` on this box.**
    Never compiled here. A third of the three-prover parity claim is
-   unverified. Needs a toolchain install first; duration unmeasured.
+   unverified. Needs a toolchain install first; duration unmeasured.~~
+   **CLOSED 2026-12-09.** Built on the Acer, which already had the toolchain
+   TOOLCHAIN.md documents (Rocq 9.1.0 + mathcomp 2.5.0) -- no install was
+   needed and none was done. **684 of 684 `_CoqProject` entries compile, 0
+   errors, 1.6 min**; `PF_Real/` rebuilds from scratch in 20.4 s with **27
+   `Print Assumptions` all reading "Closed under the global context" and zero
+   `Axioms:` lines**. Note what it does and does not buy: 77.7% of `PF/`'s
+   9,866 proofs are `exact I.`, and type-checking a proof of `True` is not
+   mathematical content. See `codex/COQ_LAYER_COMPILED_2026-12-09.md`.
 2. **8,296 panel modules** outside the closure (~48,000 theorems by sample
    extrapolation). Documented as gating nothing; auditing them is not
    proportionate, and the axiom bound above covers them by construction.

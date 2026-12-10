@@ -1,3 +1,55 @@
+# Legion status — 2026-12-09 (third pass)
+
+## THE COQ LAYER COMPILES — 684/684, and the book's Coq figures are exactly right
+
+Full write-up: `codex/COQ_LAYER_COMPILED_2026-12-09.md`. This closes gap 1 of
+`codex/CODE_COMPLETENESS_2026-12-08.md` ("never compiled here; a third of the
+three-prover parity claim is unverified").
+
+**Built on the ACER, not here, and nothing was installed.** `TOOLCHAIN.md`
+says the toolchain was verified on acer 2026-10-07 and it is still there:
+opam 2.1.5, switch `default`, **Rocq 9.1.0 + mathcomp 2.5.0**, hierarchy-builder,
+elpi. Legion has no `coqc` and no passwordless sudo. Today's tree was shipped
+to `~/pf-coq-20261209/` on the acer (its own checkout is at `21f7bf8b`, 11
+dirty files, left untouched); ship control was md5-of-md5s over `PF_Real/*.v`,
+identical both sides.
+
+| | |
+|---|---|
+| `_CoqProject` entries built | **684 / 684**, 0 errors, 1.6 min |
+| `PF_Real/` from scratch | **5 / 5**, 20.4 s, 0 errors |
+| `Print Assumptions` closed under the global context | **27** |
+| lines reading `Axioms:` | **0** |
+
+**`eval $(opam env)` is mandatory** — `/usr/bin/coqc` is 8.18.0, has no
+mathcomp, and its `.vo` format is mutually unreadable with 9.1.0's.
+
+**A clean compile of `PF/` is NOT mathematical content.** 77.7% of its 9,866
+proofs are `exact I.`, which proves `True`. The README rule stands: cite
+`PF_Real/` for cross-prover verification, never `PF/`. What the compile buys
+is that `PF_Real/`'s 141 theorems are accepted by Rocq 9.1.0 with no axioms
+and no `Admitted`, and that no file in the mirror is broken or stale.
+
+**Every one of the six Coq figures in ch34_verification reproduces exactly**
+(761 files, 9,866 `Qed.`, 7,668 `exact I` = 77.7%, 5,447 `:= True`, one named
+`Axiom`, and PF_Real 5/141/zeroes). **Two of them I first measured wrong and
+the book was right both times**: `exact I.` must be counted WITH the
+terminating period (a complete proof) -- my 7,856 included 188 non-terminating
+uses, 250 of which are `; exact I` inside compound tactics -- and `:= True` is
+5,447 on-line occurrences, my 11 extra being line-straddling matches. When a
+measurement disagrees with a dated, method-stated figure in this corpus,
+suspect the definition first. Nothing in ch34 needed repair.
+
+The single `Axiom` (`P5_holds_LpNatSubstrate_is_open`) is an excluded-middle
+instance on an open Prop; Coq, Lean and the book all three call it open. No
+repair.
+
+Scope limit unchanged: Rocq/mathcomp has no C*-algebra theory, so the
+completion tier is not mirrored and must not be claimed as cross-prover
+verified.
+
+---
+
 # Legion status — 2026-12-09 (second pass)
 
 ## THE CITATION RESIDUE IS ZERO, and the book builds clean
