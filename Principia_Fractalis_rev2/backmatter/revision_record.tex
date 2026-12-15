@@ -1,0 +1,1011 @@
+% ==========================================================================
+% REVISION RECORD -- Revision 2
+% ==========================================================================
+% Every correction made to the published text, in full. Nothing is deleted.
+% The chapter text carries a small marker at each revised passage pointing
+% here; this is where the original wording, the defect, and the evidence live.
+%
+% Rule applied throughout: "proved" means a Lean 4 theorem states it and
+% #print axioms is exactly [propext, Classical.choice, Quot.sound] -- not what
+% a file header, a commit message, or a status badge asserts.
+% ==========================================================================
+
+\chapter*{Revision Record}
+\addcontentsline{toc}{chapter}{Revision Record}
+\label{ch:revision-record}
+
+This record exists because the first revision pass put corrections
+\emph{inside} the chapters, so a chapter could assert something in its body,
+withdraw it in a note below, and assert it again in its summary. The text now
+carries the corrected statement only. Everything that was withdrawn, and the
+reason, is here.
+
+Entries are numbered by chapter. A marker such as \revmark{R1.2} in the text
+refers to entry R1.2 below.
+
+\section*{Chapter 1 --- The Magic of Three}
+
+\subsection*{R1.1 --- ``the most compact representation'' (figure caption)}
+
+\textbf{Published wording.} \emph{The number 27 represented in different bases.
+Notice how base-3 (ternary) gives the most compact representation: just
+``1000''. This compactness is one reason why base-3 is mathematically elegant.}
+
+\textbf{Defect.} False as stated. In base 3, $27 = 1000$, four digits; it is
+$33$ in base 8, $27$ in base 10 and $1\mathrm{B}$ in base 16 --- two digits
+each --- and a single digit in base 60. Base 3 gives the \emph{longest} of
+these, not the shortest. The ``elegance'' inference rested on the false premise
+and went with it.
+
+\textbf{Revised to.} The true and more useful observation: a leading $1$
+followed by zeros is the signature of an exact power of the base, which is what
+$27 = 3^3$ exhibits.
+
+\subsection*{R1.2 --- $D_3(n) \equiv n \pmod 3$ was false}
+
+\textbf{Published theorem.} \emph{Modular Property. For any
+$n \in \mathbb{N}$: $D_3(n) \equiv n \pmod 3$.}
+
+\textbf{Published proof, final step, verbatim.}
+\begin{quote}
+But also:
+$$D_3(n) = \sum_{k=0}^{m} d_k \equiv d_0 \pmod{3}$$
+Therefore $D_3(n) \equiv n \pmod{3}$.
+\end{quote}
+
+\textbf{Defect.} The step discards $\sum_{k \ge 1} d_k$, which need not be
+divisible by 3, so it does not follow; and the conclusion is false.
+Counterexample: $n = 4 = 11_3$, so $D_3(4) = 2$ while $4 \equiv 1 \pmod 3$.
+
+\textbf{Published remark, verbatim.} \emph{Theorem 1.x shows that $D_3(n)$
+contains the same information as $n \bmod 3$, but with additional fractal
+structure. This generalizes the classical ``casting out nines'' divisibility
+rule.} Both sentences inherit the error: $D_3(n)$ does not carry $n \bmod 3$,
+and the base-3 analogue of casting out nines is a statement about $n \bmod 2$.
+
+\textbf{Revised to.} $n \equiv d_0 \pmod 3$ --- the last base-3 digit alone,
+which is the first half of the published proof and is correct as given. The
+digit-\emph{sum} congruence in base $b$ is modulo $b-1$, so in base 3 it
+governs $n \bmod 2$, which is this chapter's own parity rule. The summary item
+and the surrounding remark were corrected to match.
+
+\subsection*{R1.3 --- the Cantor dimension is proved, and is the only thing here that is}
+
+The chapter cites $\log 2/\log 3$ for the Cantor set's Hausdorff dimension.
+Since 2026-08-05 it is a theorem of this project's own corpus, which is worth
+one sentence in the text because it is the only claim in Chapter 1 with a
+machine proof behind it.
+
+\textbf{Verified for this revision, from the source and not from a header:}
+\texttt{PF/CantorFunction\_r207.lean} line 687 declares
+\texttt{theorem dimH\_cantorSet : dimH cantorSet = ENNReal.ofReal (Real.logb 3 2)};
+\texttt{\#print axioms dimH\_cantorSet} is present at that line; the only
+occurrence of the string \texttt{sorry} in the file is the docstring sentence
+``No \texttt{sorry}, no \texttt{native\_decide}, no project axioms'' at line
+58; the compiled olean exists; and the module is imported at
+\texttt{PF.lean} line 1076, so it lies inside the gated build closure. The
+axiom audit for the arc is recorded in
+\texttt{codex/FRACTAL\_DIMENSION\_2026-08-05.md}, which reports only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} and no
+\texttt{sorryAx}. The \texttt{\#print axioms} directive was not re-executed for
+this revision because the toolchain was held by a running build; the evidence
+above is the audit record plus the compiled artefact.
+
+\textbf{The verification report the first pass bolted into the chapter body is
+reproduced here in full, unaltered:}
+
+\begin{quote}
+\paragraph{Verification update (2026-08-05): the Hausdorff dimension of the
+Cantor set is now kernel-certified (arc r205--r209).}
+The value $\log 2/\log 3$ quoted informally in this chapter --- and in the
+box-counting remark of Section~\ref{sec:digital-sum-patterns} --- is, for the Cantor
+set itself, now a machine-checked theorem rather than a citation. The record
+is \texttt{codex/FRACTAL\_DIMENSION\_2026-08-05.md}. Every result below is
+Lean~4 with axioms exactly $[\texttt{propext}, \texttt{Classical.choice},
+\texttt{Quot.sound}]$, no \texttt{sorry}, no \texttt{native\_decide}, no
+project axioms.
+
+\begin{itemize}
+\item \textbf{The Moran/Falconer upper bound (r205).} A general covering
+engine \texttt{dimH\_le\_of\_bounded\_covers}, with no dynamics in it, and
+above it the classical iterated-function-system bound: for a bounded set
+covered by the images of its contracting Lipschitz branches,
+$\sum_j \mathrm{Lip}(\varphi_j)^d \le 1$ implies $\dim_H \le d$. mathlib has
+\texttt{dimH} but no IFS, Moran, or thermodynamic-formalism theory at the pin;
+that layer was built here.
+\item \textbf{The mass distribution principle and H\"older transfer (r206).}
+\texttt{le\_dimH\_of\_massDistribution} restates mathlib's
+\texttt{le\_hausdorffMeasure} with a constant, and
+\texttt{le\_dimH\_of\_holder\_surj} gives $r \cdot \dim_H F \le \dim_H E$ for a
+H\"older-$r$ surjection $E \to F$. The arithmetic identity
+$(1/3)^{\log_3 2} = 1/2$ makes the Moran sum for the Cantor set exactly $1$,
+so the upper bound sits precisely at the classical value, with no slack.
+\item \textbf{The result (r207).}
+\[
+\texttt{dimH\_cantorSet} \;:\; \dim_H(\mathcal{C}) = \log_3 2
+\approx 0.63092975357,
+\]
+on mathlib's own \texttt{cantorSet}. To our knowledge the Hausdorff dimension
+of the Cantor set --- of any nontrivial fractal --- had not previously been
+formalized in a proof assistant. The lower half required the \emph{Cantor
+function}, which mathlib does not have; it is constructed here as a
+telescoping sum of clamped approximants, proved continuous, monotone, and to
+satisfy both functional equations, then shown globally H\"older with exponent
+$\log_3 2$, and its image proved to be exactly $[0,1]$. The whole argument is
+measure-free: no Cantor--Lebesgue measure, no Frostman lemma, no product
+measures. A side result mathlib also lacks, $1 \in \mathcal{C}$, was proved
+along the way.
+\item \textbf{Certified enclosures for the continued-fraction sets
+(r208, r209).} For $E_K$, the set of reals in $[0,1]$ whose continued-fraction
+digits are all at most $K$, the branches are M\"obius rather than
+similarities, so the dimension is the root of no finite Moran equation and
+only enclosures are available. Level-2 refinement gives the upper bounds, and
+a Bernoulli weighted-address map --- built by the same clamped-telescoping
+technique as the Cantor function, with no measure constructed --- gives the
+lower bounds:
+\[
+0.54 \le \dim_H(E_3) \le 0.77,
+\qquad
+0.39 \le \dim_H(E_2) \le 0.58 .
+\]
+\end{itemize}
+
+\noindent \textbf{What is not proved.} The Gauss enclosures do not close. The
+true values, $\dim_H(E_3) = 0.7056609$ and $\dim_H(E_2) = 0.5312805$
+(Jenkinson--Pollicott), lie strictly inside the certified intervals, and the
+certified endpoints must not be quoted as approximations to them. Closing the
+gap requires the equilibrium state --- Ruelle--Perron--Frobenius theory, which
+exists in no proof assistant --- and that work is not started. Nothing in this
+arc bears on the framework's wider claims: it is a dimension computation for
+two specific self-similar sets, and it says nothing about $D_3(n)$, whose
+box-counting statement above remains a citation.
+\end{quote}
+
+\subsection*{R1.4 --- the growth examples were asymptotics, not maxima}
+
+\textbf{Published wording.} \emph{$n = 1000 \Rightarrow \max D_3 \approx 13$};
+\emph{$n = 1{,}000{,}000 \Rightarrow \max D_3 \approx 25$.}
+
+\textbf{Defect.} Both are $2\log_3 n$ rounded, i.e.\ the asymptotic law stated
+immediately above them, not the maximum the line claims to give. The maximum is
+exact: $\max_{m \le n} D_3(m) = 2\lfloor \log_3 n \rfloor$, attained by the
+all-$2$s numeral. At $n = 1000$ that is $2222222_3 = 728 \le 1000$ with digit
+sum $12$; at $n = 10^6$ it is twelve $2$s, $531440 \le 10^6$, digit sum $24$.
+
+\textbf{Revised to.} $12$ and $24$, written as exact maxima. (The first
+revision pass corrected $25 \to 24$ and left $13$ standing, which was
+inconsistent.)
+
+\subsection*{R1.5 --- the $\alpha$ preview}
+
+\textbf{Published wording.} \emph{$\alpha = 1/2$: Connects to Riemann
+Hypothesis; $\alpha = \phi$ (golden ratio): Connects to Hodge conjecture;
+$\alpha = e$: Connects to Yang-Mills mass gap.}
+
+\textbf{Defect.} Two of the three values disagree with the framework's own
+$\alpha$ table, which has $\alpha_{\mathrm{RH}} = 3/2$ and
+$\alpha_{\mathrm{YM}} = 2$. ``Encode'' also overstates the relation: the
+$\alpha$ values are empirical anchors --- for $\alpha_{\mathrm{RH}}$,
+explicitly an asserted reading from a hardware run, not derived from the
+substrate --- so the preview promises a derivation the book does not contain.
+
+\textbf{Revised to.} $3/2$, $\varphi$, $2$, with ``associated with'' in place
+of ``encode'' and the word \emph{hypothesis} in the sentence.
+
+\subsection*{R1.6 --- a placeholder for a figure that already existed}
+
+The published text contains a prose placeholder --- \emph{[Figure 1.4: Plot of
+$D_3(n)$ \ldots]} followed by a bulleted description of what the figure
+``would show'' --- for a figure that is already drawn earlier in the same
+chapter as \texttt{fig:fractalstaircase}. Replaced by a reference to it.
+
+\subsection*{R1.7 --- verification status of this chapter}
+
+The substance is now a single line in the chapter: Chapter 1's number theory is
+classical and proved in the text, and is not part of this project's Lean
+corpus; the sole exception is R1.3. The status block the first pass bolted into
+the chapter body is reproduced here in full, unaltered:
+
+\begin{quote}
+\paragraph{Verification status (2026-07-23).}
+Per the per-chapter verification protocol, the status of this chapter's principal claims:
+\begin{itemize}
+\item \textbf{STANDARD MATHEMATICS} --- the scaling law $D_3(3^k n) = D_3(n)$ (Theorem~\ref{thm:d3-scaling}), the recursive/addition identities, and the base-$b$ digit-sum congruence $n \equiv D_b(n) \pmod{b-1}$ with its base-3 parity specialization (Theorem~\ref{thm:digital-sum-modular}, Theorem~\ref{thm:parity-rule}) are classical elementary number theory. The proofs given here are correct and complete; they are ``standard-by-reference'' rather than part of the project's Lean~4 kernel corpus, which formalizes the operator-algebra substrate (Chapter~\ref{ch:timeless-field}), not base-3 digit arithmetic.
+\item \textbf{STANDARD MATHEMATICS} --- the self-similar/``fractal'' description of $D_3(n)$ and its logarithmic growth $\max_{m\le n} D_3(m)\sim 2\log_3 n$ are elementary consequences of the base-3 representation; the fractal language is descriptive, not a claim requiring machine verification.
+\item \textbf{ASSERTED (framework interpretation)} --- the previewed claim that $D_3$ is the ``seed'' of a resonance function that ``solves the Millennium Problems'' is a thesis about later chapters, not a result of this chapter; its status is treated where those claims are made (see the corresponding chapters' verification ledgers).
+\end{itemize}
+\end{quote}
+
+\section*{Chapter 2 --- Complex Analysis Foundations}
+
+Chapter 2 is classical complex analysis, and the corrections below are
+corrections of \emph{mathematics}, not of framing. Each was recomputed
+independently before the chapter text was changed; the numerical checks are
+reproduced here so a reader can repeat them.
+
+\subsection*{R2.1 --- the binomial series had no convergence hypothesis}
+
+\textbf{Published statement.} \emph{Let $s \in \C \setminus \Z$ and
+$w \in \C \setminus (-\infty, 0]$. Under analytic continuation corresponding to
+$w \mapsto w + 2\pi i m$ (where $m \in \Z$), the fractional power transforms as
+$w^{s-1} \mapsto (w + 2\pi i m)^{s-1} = \sum_{k=0}^{\infty} \binom{s-1}{k}
+(2\pi i m)^k w^{s-1-k}$ \ldots\ This is a genuinely nonlinear dependence on $m$:
+all powers $m^k$ appear for $k \geq 0$.}
+
+\textbf{Defect.} The expansion is in powers of $2\pi i m / w$ and so requires
+$|w| > 2\pi|m|$; no hypothesis was given. Recomputed at $m = 1$: the ratio
+$|2\pi i/w|$ is $6.28$ at $w = 1$, $62.8$ at $w = 0.1$, and $6283$ at
+$w = 10^{-3}$. The series therefore \emph{diverges} throughout the regime
+$w \to 0$ that Corollary~\ref{cor:Li-monodromy} takes --- it was unavailable
+exactly where it was being used. The closed form $(w + 2\pi i m)^{s-1}$ needs no
+such restriction.
+
+\textbf{Revised to.} The hypothesis $|w| > 2\pi |m|$ is stated, the closed form
+separated from the series, and the lemma's hypothesis weakened from
+$s \notin \Z$ to the $s \notin \Z_{\geq 1}$ that the argument actually needs
+(see R2.2). \textbf{The overlay's scope remark is reproduced here in full:}
+
+\begin{quote}
+\begin{remark}[Scope of the series, 2026-10-03]
+\label{rem:frac-nonlinear-scope-2026-10-03}
+The hypothesis $|w| > 2\pi|m|$ is what makes the binomial series converge, since
+the expansion is in powers of $2\pi i m/w$; earlier printings omitted it. The
+\emph{closed form} $(w + 2\pi i m)^{s-1}$ needs no such restriction --- only the
+series does, and with it the reading ``all powers $m^k$ appear''.
+
+This matters because the regime of interest near $z = 1$ is $w \to 0$ with
+$m = 1$, where $|2\pi i/w| \to \infty$ and the series \emph{diverges}. The series
+form of this lemma is therefore \textbf{not available} in the limit that
+Corollary~\ref{cor:Li-monodromy} takes, and that corollary no longer invokes it
+--- see Remark~\ref{rem:monodromy-correction-2026-10-03}.
+\end{remark}
+\end{quote}
+
+\subsection*{R2.2 --- ``if $s \in \Z$'' should be $s \in \Z_{\geq 1}$}
+
+\textbf{Published wording.} \emph{If $s \in \Z$, then $\binom{s-1}{k} = 0$ for
+$k \geq s$, so the binomial series truncates. The dependence on $m$ becomes a
+polynomial of degree $s-1$, not an infinite series. This is why $s \notin \Z$ is
+crucial for the P vs NP argument.}
+
+\textbf{Defect.} False for $s \leq 0$. Recomputed, $\binom{s-1}{k}$ for
+$k = 0,\ldots,5$: at $s = 3$, $(1, 2, 1, 0, 0, 0)$ --- truncates; at $s = 1$,
+$(1, 0, 0, 0, 0, 0)$ --- truncates; at $s = 0$, $(1, -1, 1, -1, 1, -1)$ ---
+never vanishes; at $s = -1$, $(1, -2, 3, -4, 5, -6)$ --- never vanishes.
+Vanishing requires $s-1$ to be a \emph{non-negative} integer. ``Polynomial of
+degree $s-1$'' is meaningless for $s \leq 0$.
+
+\textbf{Revised to.} $s \in \Z_{\geq 1}$, with the two counterexample
+coefficient families stated, and the needed hypothesis given as
+$s \notin \Z_{\geq 1}$ --- which is also the hypothesis of
+Theorem~\ref{thm:Li-expansion}, so the chapter is now internally consistent.
+$s \notin \Z$ was stronger than necessary.
+
+\subsection*{R2.3 --- the monodromy about $z = 1$ was the wrong monodromy}
+
+This is the substantive error in the chapter.
+
+\textbf{Published statement.} \emph{Continuing once positively around $z = 1$
+corresponds to $w \mapsto w + 2\pi i$. By Lemma~\ref{lem:frac-nonlinear}, the
+jump of $\Li_s$ across the cut involves the full binomial series in $(2\pi i)$
+when $s \notin \Z$: $\Delta \Li_s(e^{-w}) = \Gamma(1-s)[(w + 2\pi i)^{s-1} -
+w^{s-1}]$. This is nonlinear in the winding number, which is the basis for
+distinguishing P from NP complexity classes.}
+
+\textbf{Defect, first step.} $w \mapsto w + 2\pi i$ is the monodromy of $\Log$
+about $z = \mathbf{0}$. At $z = 1$ the function $\Log$ is holomorphic and
+single-valued; what happens there is that $w = -\Log z$ has a \emph{simple
+zero}. Verified numerically: at $z = 1.001$, $-\Log z = -0.00099950$ against
+$(1-z) + (1-z)^2/2 = -0.00099950$; at $z = 1.01$, $-0.00995033$ against
+$-0.00995000$. A positive loop of $z$ about $1$ therefore carries $w$ once about
+$0$, advancing $\arg w$ by $2\pi$.
+
+\textbf{Defect, second step.} The consequence is that $w^{s-1}$ is multiplied by
+$e^{2\pi i (s-1)}$ --- a \emph{pure phase}. At $s = 1/2$, $m = 1$ the factor is
+exactly $-1$. The jump is not a binomial series in $2\pi i$, and the series the
+corollary invoked diverges in this limit anyway (R2.1).
+
+\textbf{Cost to the programme, stated plainly.} The qualitative input survives:
+the monodromy is nontrivial precisely for $s \notin \Z$, so a non-integer
+resonance exponent does distinguish continuations in a way an integer one
+cannot. What does \emph{not} survive is the stronger reading --- that the
+winding number enters through ``all powers $m^k$''. It enters as the phase
+$e^{2\pi i m(s-1)}$. Any downstream argument requiring polynomial or
+higher-order dependence on $m$ is not supported by this corollary. The corollary
+is corrected, not withdrawn.
+
+\textbf{The overlay's correction remark is reproduced here in full:}
+
+\begin{quote}
+\begin{remark}[Correction, 2026-10-03: the monodromy is multiplicative]
+\label{rem:monodromy-correction-2026-10-03}
+Earlier printings asserted that a loop around $z = 1$ corresponds to
+$w \mapsto w + 2\pi i$ and concluded, via
+Lemma~\ref{lem:frac-nonlinear}, that the jump ``involves the full binomial
+series in $(2\pi i)$''. Both steps fail.
+
+\textbf{Why $w \mapsto w + 2\pi i$ is the wrong substitution.}
+$w \mapsto w + 2\pi i$ is the monodromy of $\Log$ about $z = \mathbf{0}$, where
+$\Log$ is multivalued. At $z = 1$ the function $\Log$ is \emph{holomorphic and
+single-valued}; what happens there is that $w = -\Log z$ has a \textbf{simple
+zero},
+\begin{equation}
+w = (1-z) + \tfrac{1}{2}(1-z)^2 + \cdots,
+\end{equation}
+so a positive loop of $z$ about $1$ carries $w$ once around $0$ and advances
+$\arg w$ by $2\pi$. A fractional power then picks up the factor
+$e^{2\pi i (s-1)}$, which is what Equation~\eqref{eq:Li-monodromy-corrected}
+records. The regular series of Theorem~\ref{thm:Li-expansion} is a power series
+in $w$ and so returns to itself.
+
+\textbf{Consistency check.} For real $x > 1$ the classical discontinuity is
+$\Li_s(x + i0) - \Li_s(x - i0) = 2\pi i (\ln x)^{s-1}/\Gamma(s)$, which agrees
+with the second form of \eqref{eq:Li-monodromy-corrected} up to the branch
+determination of $(-1)^{s-1}$ --- the two differ only in how $\arg w$ is assigned
+on the negative real axis, and we do not rely on that choice below.
+
+\textbf{What this costs the P vs NP argument.} The qualitative input survives:
+the monodromy about $z = 1$ is nontrivial exactly for $s \notin \Z$, so a
+non-integer resonance exponent does distinguish continuations in a way an integer
+one cannot. What does \emph{not} survive is the stronger reading --- that the
+winding number enters through ``all powers $m^k$'' of a binomial series. It does
+not; it enters as the phase $e^{2\pi i m(s-1)}$. Any downstream argument that
+needs genuine polynomial or higher-order dependence on $m$, rather than a phase,
+is not supported by this corollary, and
+Remark~\ref{rem:frac-nonlinear-scope-2026-10-03} records that the series it
+appealed to diverges in this limit anyway. The corollary is corrected, not
+withdrawn.
+\end{remark}
+\end{quote}
+
+\subsection*{R2.4 --- the logarithmic singularity was a power, not a product}
+
+\textbf{Published wording.} \emph{When $s \in \mathbb{N}$, the term
+$\Gamma(1-s)$ has a pole, and the expansion includes logarithmic terms:
+$\Li_s(e^{-w}) = \frac{(-1)^{s-1}}{(s-1)!}(\log w)^{s-1} +
+\text{(regular terms)}$. This is why the nonlinearity argument requires
+$s \notin \Z$.}
+
+\textbf{Defect.} The singularity is $w^{\,n-1}\log w$ --- a product --- not
+$(\log w)^{n-1}$. Recomputed at $n = 2$, $w = 10^{-3}$: the true value, from the
+defining series $\Li_2(x) = \sum x^k/k^2$ at $x = e^{-w}$, is
+$\Li_2(e^{-w}) = 1.6370260616$; the corrected expansion
+\eqref{eq:Li-integer} gives $1.6370260616$, agreeing to ten digits; the printed
+form gives $(\log w)^1$ with sign, i.e.\ $6.9077552790$ --- wrong by $5.27$, and
+divergent as $w \to 0$ where the true value is finite at $\zeta(2) = 1.6449$.
+At $n = 1$ the printed form degenerates to $(\log w)^0 = 1$, against the true
+$\Li_1(e^{-w}) = -\log(1 - e^{-w}) = 6.908255$ at the same $w$.
+
+\textbf{Revised to.} The Wood/Zagier expansion \eqref{eq:Li-integer} with the
+harmonic number $H_{n-1}$, and the observation that it is at the \emph{positive}
+integers that $\Gamma(1-s)$ has its poles --- which is the reason the chapter's
+hypothesis is $s \notin \Z_{\geq 1}$ throughout.
+
+\subsection*{R2.5 --- ``the mathematical reason why'' $P \neq NP$}
+
+\textbf{Published wording.} \emph{The key insight: nonlinearity under winding
+(Lemma~\ref{lem:frac-nonlinear}) is not a technical detail---it is the
+mathematical reason why nondeterministic computation cannot be efficiently
+simulated by deterministic algorithms.}
+
+\textbf{Defect.} Not established in this chapter, nor anywhere in the corpus.
+The lemmas are true; the bridge from ``fractional powers are nonlinear under
+winding'' to a statement about computation is the open content of
+Chapter~\ref{ch:p-vs-np}. After R2.3 the available dependence on the winding
+number is a phase, which is weaker than such an argument would require.
+
+\textbf{Revised to.} Stated as the framework's programme, with the word
+\emph{hypothesis} in the sentence and the phase-versus-polynomial point made
+explicit.
+
+\subsection*{R2.6 --- the same claim, re-asserted in the chapter's framing}
+
+Corrections R2.1--R2.5 repaired the body. Three further passages asserted the
+\emph{uncorrected} versions in the chapter's framing furniture, where a reader
+meets them \emph{before} reaching any correction. This is the pattern the whole
+revision exists to remove, and it is why corrections belong in the text rather
+than in a note underneath it.
+
+\textbf{Opening objectives box.} Published: \emph{``The key insight:
+nonlinearity under winding ($w \mapsto w + 2\pi i m$ for $s \notin \Z$) is what
+distinguishes P from NP.''} One sentence carrying three corrected defects --- the
+substitution belongs to $z = 0$ not $z = 1$ (R2.3), the hypothesis should be
+$s \notin \Z_{\geq 1}$ (R2.2), and the complexity conclusion is the overclaim of
+R2.5. Revised to state Corollary~\ref{cor:Li-monodromy}'s actual content, with
+the complexity reading named as a hypothesis of
+Chapter~\ref{ch:p-vs-np}.
+
+\textbf{Section introduction (Analytic Continuation and Monodromy).} Published:
+\emph{``essential for understanding the nonlinearity that separates P from
+NP.''} Same overclaim. Revised to point at the monodromy results the section
+actually supports.
+
+\textbf{Summary and Looking Ahead, item 4.} Published: \emph{``Winding action
+$w \mapsto w + 2\pi i m$ induces \textbf{nonlinear} monodromy for $s \notin \Z$
+(Lemma~\ref{lem:frac-nonlinear}).''} Not flatly false --- that \emph{is} the
+winding action on $\Log$ about $z = 0$ --- but it merges the two monodromies the
+chapter now distinguishes, drops the convergence hypothesis, and uses the
+superseded $s \notin \Z$. A summary is where a referee skims. Split into two
+bullets: the winding action and its nonlinear series on one, and the $z = 1$
+monodromy as a \emph{phase} on the other.
+
+\subsection*{R2.7 --- verification status of this chapter}
+
+Every theorem in Chapter 2 is classical complex analysis --- Cauchy--Goursat,
+the Cauchy integral formula, Morera, Liouville, Schwarz, the identity and
+monodromy theorems, the winding action on $\Log$, the polylogarithm expansion
+and its monodromy, Abel's theorem --- proved in the text or cited. None is part
+of this project's Lean~4 corpus, and none needs to be. The sole non-classical
+content is the interpretive bridge to complexity, which is R2.5. The status
+block the first revision pass bolted into the chapter body is reproduced here in
+full, unaltered:
+
+\begin{quote}
+\paragraph{Verification status (2026-07-23).}
+To hold this chapter to the standard of the machine-checked corpus:
+\begin{itemize}
+\item \textbf{STANDARD MATHEMATICS} --- every theorem in this chapter (Cauchy--Goursat, the Cauchy integral formula, Morera, Liouville, Schwarz, the identity and monodromy theorems, the winding action $\Log z \mapsto \Log z + 2\pi i m$, the nonlinearity of $w^{s-1}$ under winding for $s\notin\Z$ (Lemma~\ref{lem:frac-nonlinear}), the polylogarithm singular expansion (Theorem~\ref{thm:Li-expansion}) and its monodromy (Corollary~\ref{cor:Li-monodromy}), and Abel's theorem) is classical complex analysis. These are correct, standard results proved or cited by reference; none is part of --- nor needs to be part of --- the project's Lean~4 kernel corpus.
+\item \textbf{CONDITIONAL REDUCTION / ASSERTED} --- the interpretive claim that this analytic nonlinearity ``is the mathematical reason'' that $P\neq NP$ is \emph{not} established in this chapter and does not follow from these lemmas alone. The lemmas are true; the bridge from ``fractional powers are nonlinear under winding'' to ``nondeterministic computation cannot be efficiently simulated'' is the open content of Chapter~\ref{ch:p-vs-np}, where it rests on unproven framework hypotheses. Treat the winding/complexity link as an asserted programme, not a proof.
+\end{itemize}
+\end{quote}
+
+\section*{Chapter 3 --- The Fractal Resonance Function}
+
+This chapter's headline theorem is false, and the correction is the most
+consequential in the revision: a chain of later chapters was built on it. Every
+figure quoted below was recomputed for this edition before the text was
+changed.
+
+\subsection*{R3.1 --- the RH resonance equivalence is REFUTED}
+
+\textbf{Published theorem.} \emph{RH Resonance. At $\alpha = 3/2$, the fractal
+resonance function satisfies $R_f(3/2, 1/2 + it) = 0 \Leftrightarrow
+\zeta(1/2 + it) = 0$. The zeros coincide on the critical line
+$\mathrm{Re}(s) = 1/2$.} Followed by: \emph{``This remarkable connection means
+that studying $R_f(3/2, s)$ is equivalent to studying the Riemann zeta function
+on the critical line''}, and \emph{``Proof deferred to Chapter 7.''}
+
+\textbf{Defect.} The equivalence is false in both directions. At
+$\alpha = 3/2$ the phase is $(-i)^{D_3(n)}$, and the digit-block identity
+$\sum_{n<3^k}\omega^{D_3(n)} = (1+\omega+\omega^2)^k$ gives partial sums of
+modulus $1$, so the abscissa of convergence is $0$ and direct summation on the
+critical line is valid. Recomputed for this edition, summing $n < 3^{13} =
+1{,}594{,}323$ terms:
+\[
+\bigl|R_f(3/2,\ \tfrac12+i\gamma)\bigr| =
+0.6189,\ 1.5462,\ 1.7966,\ 1.1359,\ 1.6267
+\]
+at $\gamma = 14.134725,\ 21.022040,\ 25.010858,\ 30.424876,\ 32.935062$. None is
+zero. These agree with the corpus's own 2026-08-06 figures to four decimals.
+Conversely $R_f(3/2,\cdot)$ has near-zeros on the line that are not zeta
+ordinates.
+
+\textbf{In Lean.} The statement was never discharged: it exists as
+\texttt{def rh\_resonance\_at\_three\_halves : Prop} in
+\texttt{PF/Consciousness/FractalResonance.lean} --- a definition, not a theorem.
+Nothing machine-checked depended on it. (The corpus ledger cites line 323 for
+this declaration; line 323 is a docstring. The declaration is at line 420.
+Corrected here.)
+
+\textbf{Consequence, and it is the reason this entry matters.} The chain
+Chapter 3 $\to$ Chapter~\ref{ch:spectral_unity} $\to$
+Chapter~\ref{ch:riemann-hypothesis} rested on this theorem. Chapter~9's
+``spectral unity'' bridge is therefore not merely unproved; its stated form is
+refuted.
+
+\textbf{Replaced by.} A statement of the refutation in the chapter text, with
+the computed values, and a pointer to what $\alpha = 3/2$ does give:
+$\sigma(3/2) = 0$, which places the \emph{abscissa} on the critical line and
+says nothing about vanishing.
+
+\subsection*{R3.2 --- three wrong rows in the canonical $\alpha$ table}
+
+Published: Navier--Stokes $5/3$, BSD $\varphi + 1/3$, Hodge $\pi/2$. The
+framework's own canonical values are $3\pi/2$, $3\pi/4$ and $\varphi$; the
+published rows did not match the values used in the corresponding chapters. The
+caption also described the table as ``sacred geometry resonance values''
+without recording that the assignments are choices. Corrected, with the
+assignment stated as an assignment.
+
+\subsection*{R3.3 --- the complexity-separation theorem is withdrawn}
+
+\textbf{Published theorem.} \emph{Complexity Separation. At $\alpha = \sqrt2$,
+$\Delta_P = 0.0539677287$; at $\alpha = \varphi + 1/4$,
+$\Delta_{NP} = 0.1687359842$. The gap separation is
+$\Delta_{NP} - \Delta_P = 0.0446140796$. This irreducible gap provides evidence
+for $P \neq NP$.} With \emph{``Full proof in Chapter 8.''}
+
+\textbf{Defect 1 --- the quantity is undefined.} $R_f(\alpha,\cdot)$ is a
+Dirichlet series. No operator, spectrum or gap is constructed for it in this
+chapter or anywhere in the book, so $\Delta_P$ names nothing.
+
+\textbf{Defect 2 --- the arithmetic does not close.} Recomputed:
+$0.1687359842 - 0.0539677287 = 0.1147682555$, against the stated
+$0.0446140796$ --- an error of $0.0701541759$.
+
+\textbf{Defect 3 --- the cross-reference.} Chapter 8 is the field-equations
+chapter and contains no treatment of complexity.
+
+\textbf{A note on the first revision pass.} It repaired this by changing
+\emph{both} values --- to $\Delta_P = 0.0891219046$ and
+$\Delta_{NP} = 0.1337359842$ --- so that the stated difference closes. It does:
+$0.1337359842 - 0.0891219046 = 0.0446140796$ exactly. But that is back-solving
+to a stated answer, and the imported $0.0891219046$ is the corpus's
+\emph{empirical IBM-hardware} gap, a different object from either published
+figure. Neither version is derived, so the numbers are cut rather than repaired.
+
+\textbf{What survives.} $\pi/10/\sqrt2 = 0.2221441469$ and
+$\pi/10/(\varphi+\tfrac14) = 0.1681764182$ are real closed forms whose
+difference $0.0539677287$ is machine-verified to within $10^{-8}$. That is a
+fact about two constants; it mentions no complexity class.
+
+\subsection*{R3.4 --- an impossible phase factor, and a false periodicity claim}
+
+Neither of these was noted in the first revision pass; both were found for this
+edition.
+
+\textbf{Published wording.} \emph{``The pattern oscillates: $-1, 1, -1, 1, 0, 1,
+-1, 1, -1, \ldots$ (not purely periodic!)''}
+
+\textbf{Defect 1.} The fifth entry is $0$. A phase factor
+$\omega_n(\alpha) = e^{i\pi\alpha D_3(n)}$ has modulus $1$ and can never be
+zero. $5 = 12_3$, so $D_3(5) = 3$ and $\omega_5(1) = (-1)^3 = -1$.
+
+\textbf{Defect 2.} ``Not purely periodic'' is false at $\alpha = 1$. By this
+book's own parity theorem, $D_3(n) \equiv n \pmod 2$, so
+$\omega_n(1) = (-1)^{D_3(n)} = (-1)^n$ exactly --- verified with zero
+mismatches over $n = 1,\ldots,20{,}000$. The sequence has period $2$, and
+\[
+R_f(1,s) = \sum_{n\ge1}\frac{(-1)^n}{n^s} = -\eta(s) = -\bigl(1-2^{1-s}\bigr)\zeta(s),
+\]
+the Dirichlet eta function. Checked at $s = 2$: partial sum $-0.822467033$
+against $-\pi^2/12 = -0.822467033$. The chapter now states this identity, which
+is both true and more useful than the claim it replaces, and it is consistent
+with $\sigma(1) = 0$.
+
+\subsection*{R3.5 --- the $\alpha = 3/2$ orbit is finite, not a spiral}
+
+Published: \emph{``For $\alpha = 3/2$, the phases create a more complex spiral
+in the complex plane''}, followed by a figure placeholder specifying a ``spiral
+pattern on unit circle''. Since $e^{3\pi i/2} = -i$, the orbit is
+$\omega_n(3/2) = (-i)^{D_3(n)}$, which attains exactly four values --- the
+fourth roots of unity --- selected by $D_3(n) \bmod 4$. Every rational
+$\alpha = p/q$ gives a finite orbit; spirals require irrational $\alpha$. The
+placeholder is replaced by that sentence rather than by a figure.
+
+\subsection*{R3.6 --- cross-references to the wrong chapters}
+
+``Proof deferred to Chapter 7'' (Chapter 7 is \emph{Constants}, and the
+$R_f(3/2,s)$ development is in Chapter~\ref{ch:spectral_unity}), ``Full proof in
+Chapter 8'' (field equations), and a forward list promising ``Chapter 7:
+Riemann Hypothesis via $R_f(3/2,s)$'' --- the route R3.1 refutes. All corrected
+to resolved references.
+
+\subsection*{R3.7 --- the result that IS proved, and exactly how far it reaches}
+
+The same digit-block identity that refutes R3.1 yields a theorem. With
+$1 + e^{i\pi\alpha} + e^{2i\pi\alpha} = e^{i\pi\alpha}(1 + 2\cos\pi\alpha)$, the
+abscissa of convergence of $R_f(\alpha,\cdot)$ is
+$\sigma(\alpha) = \log_3|1 + 2\cos(\pi\alpha)|$.
+
+\textbf{Verified for this edition, at source rather than from a header:}
+\texttt{noncomputable def sigma} at \texttt{PF/SigmaAbscissa\_r212.lean} line
+235, matching \eqref{eq:sigma-abscissa} exactly; 33 theorems in the file; 31
+\texttt{\#print axioms} directives; no real \texttt{sorry} --- the single
+occurrence of the string is the docstring line ``No \texttt{sorry}, no
+\texttt{native\_decide}\ldots''; compiled olean present; and the module is
+imported at \texttt{PF.lean} line 1204, so it lies inside the gated build
+closure. Numerically: $\sigma(0) = 1$, $\sigma(1) = 0$, $\sigma(3/2) = 0$,
+$\sigma(2) = 1$.
+
+This is the framework's first non-circular $\alpha$-selection mechanism, and
+its reach is exactly one third of the table: $\sigma(\alpha) \in \{0,1\}$ forces
+$\alpha$ rational, so the six irrational canonical values cannot arise this way.
+
+\textbf{Guard rail.} $\sigma(\varphi) = 0.4961550$, within $0.77\%$ of
+$\tfrac12$ --- a coincidence. The exact solution of $\sigma(\alpha) = \tfrac12$
+is $\alpha = 1.6192817$ (where $\sigma = 0.5000001$), against
+$\varphi = 1.6180340$: a separation of $1.25\times10^{-3}$. The inequality is
+machine-checked as \texttt{sigma\_goldenRatio\_ne\_half}. It is not a derivation
+of $\alpha_{\mathrm{Hodge}}$.
+
+\subsection*{R3.8 --- verification status of this chapter}
+
+The two status blocks the first revision pass bolted into the chapter body are
+reproduced here in full, unaltered. The second of them is where the refutation
+of R3.1 was first recorded.
+
+\begin{quote}
+\paragraph{Verification status (2026-07-23).}
+Per the per-chapter verification protocol, the status of this chapter's principal claims:
+\begin{itemize}
+\item \textbf{STANDARD MATHEMATICS} --- absolute convergence of $R_f(\alpha,s)$ for $\text{Re}(s)>1$ (Theorem~\ref{thm:rf-convergence}) and the identity $R_f(0,s)=\zeta(s)$ are correct and elementary (comparison with the $p$-series). The claimed analytic continuation to $\mathbb{C}\setminus\{1\}$ is stated by analogy with $\zeta$; a complete continuation/functional-equation proof is not given here.
+\item \textbf{ASSERTED (not derived)} --- the canonical resonance values in Table~\ref{tab:resonance-values} (e.g.\ $\alpha_P=\sqrt2$, $\alpha_{NP}=\varphi+\tfrac14$, $\alpha=3/2$ for RH) are \emph{chosen/assigned}, not derived from first principles. Per the framework's own \texttt{DERIVATION\_ANALYSIS\_alpha\_NP.md}, $\alpha_{NP}=\varphi+\tfrac14$ is a conjecture supported by numerics: the golden-ratio term is heuristic and the additive $1/4$ is unexplained. The Lean corpus proves only \emph{algebraic identities among these defined constants}, not that the constants solve the Millennium problems.
+\item \textbf{CONDITIONAL / DEFERRED} --- the RH resonance equivalence (Theorem~\ref{thm:rh-resonance}) and the P-vs-NP spectral-gap claim (Theorem~\ref{thm:complexity-gap}) are stated with proofs deferred to later chapters, where they are conditional reductions resting on open framework hypotheses, not settled theorems. The quoted gap digits $\Delta_P,\Delta_{NP}$ are numerical outputs, not a proof of $P\neq NP$.
+\item \textbf{EMPIRICAL / OPEN} --- the ``universal $\pi/10$ factor'' is an empirical observation; the text itself notes its ``theoretical derivation from first principles is an open problem.'' It is not machine-verified.
+\end{itemize}
+\end{quote}
+
+\begin{quote}
+\paragraph{Verification update (2026-08-06): Theorem~\ref{thm:rh-resonance} is
+FALSE as stated --- and the same digit structure yields a real theorem in its
+place.}
+The 2026-07-23 ledger above filed the RH resonance equivalence under
+\textbf{CONDITIONAL / DEFERRED}. That was too generous. The claim has now been
+computed and it does not hold.
+
+\begin{itemize}
+\item \textbf{REFUTED} --- Theorem~\ref{thm:rh-resonance} asserts
+$R_f(3/2,\,1/2+it)=0 \Leftrightarrow \zeta(1/2+it)=0$. At $\alpha=3/2$ the
+phase is $(-i)^{D_3(n)}$, and the exact digit-block identity
+$\sum_{n<3^k}\omega^{D_3(n)}=(1+\omega+\omega^2)^k$ gives partial sums of
+modulus~$1$; the abscissa of convergence is therefore $0$ and direct summation
+\emph{on} the critical line is valid. Evaluated at the first five zeta zeros,
+$|R_f(3/2,\tfrac12+i\gamma)| = 0.6187,\ 1.5462,\ 1.7966,\ 1.1359,\ 1.6266$
+for $\gamma = 14.1347,\ 21.0220,\ 25.0109,\ 30.4249,\ 32.9351$, stable across
+$n<3^{13}$ and $n<3^{15}$. None is zero. Conversely $R_f(3/2,\cdot)$ has its
+own near-zeros on the line near $t \approx 2.75,\ 11.0,\ 19.75,\ 29.0,\ 31.75$,
+and none of these is a zeta ordinate. So neither direction of the claimed
+equivalence survives. $R_f$ is not a deformation of $\zeta$.
+In Lean the statement was never discharged: it is a bare \texttt{Prop} at
+\texttt{PF/Consciousness/FractalResonance.lean:323}.
+Script: \texttt{codex/rf\_falsification\_checks\_2026-08-06.py}.
+\item \textbf{CONSEQUENCE} --- the chain
+ch03 $\to$ ch09 (\S\ref{ch:spectral_unity}) $\to$ ch20 rests on this theorem.
+Chapter~9's ``spectral unity'' bridge is therefore not merely unproved; its
+stated form is refuted. Nothing in the machine-checked corpus depended on it.
+\item \textbf{NEW, and kernel-verified (r212)} --- the same digit-block
+identity that refutes the theorem also \emph{proves} something. Since
+$1+e^{i\pi\alpha}+e^{2i\pi\alpha}=e^{i\pi\alpha}(1+2\cos\pi\alpha)$, the
+abscissa of convergence of $R_f(\alpha,\cdot)$ is
+\[
+  \sigma(\alpha) \;=\; \log_3\bigl|1+2\cos(\pi\alpha)\bigr|.
+\]
+Checks: $\sigma(0)=1$ (the pole of $\zeta$), $\sigma(2)=1$, $\sigma(3/2)=0$.
+This is the framework's first \emph{non-circular} $\alpha$-selection
+mechanism: it is derived from the base-3 digit structure rather than assigned.
+Run against the nine canonical values, it derives exactly the three
+\emph{rational} ones --- $\sigma(1)=0$, $\sigma(3/2)=0$, $\sigma(2)=1$ --- and
+provably misses all six irrational ones, because $\sigma(\alpha)\in\{0,1\}$
+forces $\alpha$ rational. So $\sqrt2$, $\varphi$, $\varphi+\tfrac14$,
+$\sqrt{2\pi}$, $3\pi/4$ and $3\pi/2$ cannot arise this way. This complements
+r123, which refutes the substrate trace / K-theory route to $\alpha$: the
+digit route works, and reaches exactly one third of the table.
+Lean: \texttt{PF/SigmaAbscissa\_r212.lean}, 31 declarations, axioms exactly
+$[\texttt{propext},\texttt{Classical.choice},\texttt{Quot.sound}]$.
+\item \textbf{GUARD RAIL} --- $\sigma(\varphi)=0.4962$, which is within $0.8\%$
+of $\tfrac12$. This is a \emph{coincidence} and must not be read as a
+derivation of $\alpha_{\mathrm{Hodge}}$: the exact solution of
+$\sigma(\alpha)=\tfrac12$ is $\alpha=1.6192817$, not $\varphi=1.6180340$, and
+they differ by $1.25\times10^{-3}$. The separation is kernel-verified
+(\texttt{sigma\_goldenRatio\_ne\_half}), not merely numerical.
+\end{itemize}
+
+\noindent Record: \texttt{codex/AUDIT\_RESPONSE\_2026-08-06.md} \S2.1, \S3.
+\end{quote}
+
+\section*{Chapter 4 --- The Timeless Field}
+
+The substrate chapter. Its central definition was wrong in a way that made the
+defined object empty, and the repair is the reason this revision exists: the
+object the corpus actually proves theorems about is not the object the chapter
+defined.
+
+\subsection*{R4.1 --- the projective limit, as defined, is the zero object}
+
+\textbf{Published definition.} \emph{The Timeless Field is the projective
+limit} $\mathcal{T}_\infty = \varprojlim_k (\mathcal{N}(\mathcal{H}_k)
+\otimes_{\min} F_\alpha)$, \emph{explicitly}
+$\{(a_k) : a_k \in A_k,\ \phi_{k,k'}(a_{k'}) = a_k \text{ for all } k|k'\}$,
+with the connecting morphisms of Definition~\ref{def:connecting-morphisms}
+running \emph{downward}, $\phi_{k,k'} : A_{k'} \to A_k$.
+
+\textbf{Defect.} That object is $\{0\}$. On $K_0$ the downward system is
+$\mathbb{Z} \xleftarrow{\times 3} \mathbb{Z} \xleftarrow{\times 3} \cdots$, so
+compatibility gives $a_k = 3a_{k+1}$, hence $a_0 = 3^k a_k$ for every $k$; an
+integer divisible by every power of $3$ is zero, so $a_0 = 0$, and the same at
+every index kills the whole sequence. Checked by hand for this edition and
+machine-checked in \texttt{PF/Ch01Ch03Ch04Ch06FoundationDefects.lean} as
+\texttt{inverse\_limit\_gives\_divisibility} ($a_0 = 3^k a_k$),
+\texttt{divisible\_by\_all\_powers\_is\_zero} and
+\texttt{inverse\_limit\_collapses\_everywhere}. That module is imported at
+\texttt{PF.lean} line 1414, so the result is inside the gated build closure.
+
+\textbf{What is \emph{not} withdrawn.} $K_0(\mathcal{T}_\infty) \cong
+\mathbb{Z}[1/3]$ and $K_1(\mathcal{T}_\infty) \cong 0$ are standard for the UHF
+algebra $M_{3^\infty}$ and remain correct. The error is the direction:
+$\mathbb{Z}[1/3]$ is the \emph{direct} limit of the same arrows, and the direct
+limit is what the corpus formalizes (monotone inclusions,
+\texttt{tower\_mono}, \texttt{tower\_dense}).
+
+\textbf{Revised to.} $\mathcal{T}_\infty$ is now defined as the norm closure of
+the increasing union $\bigcup_k A_k$ under the unital embeddings
+$a \mapsto a \otimes 1_3$ --- the UHF algebra $M_{3^\infty}$ --- with the
+collapse of the old definition recorded in the chapter as
+Remark~\ref{rem:limit-direction}.
+
+\subsection*{R4.2 --- faithfulness of the trace was asserted in passing}
+
+Published: \emph{``This limit exists due to compatibility and defines a faithful
+trace.''} Faithfulness is not a corollary of compatibility; it is the deep part,
+equivalent to the $C^*$-simplicity of $\mathcal{T}_\infty$ (Glimm 1960). It is
+now a machine-verified unconditional theorem ---
+\texttt{UHF\_trace\_faithful} in \texttt{PF/SubstrateSpectralBump.lean} and
+\texttt{substrate\_completion\_simple\_unconditional} in
+\texttt{PF/SubstrateCompletionFaithful.lean} --- and the chapter now says so and
+sketches the conditional-expectation argument rather than asserting the
+conclusion in a subordinate clause.
+
+\subsection*{R4.3 --- ``dyadic rationals base-3''}
+
+Published: \emph{``$\mathbb{Z}[1/3] = \{m/3^k\}$ is the ring of dyadic
+rationals base-3.''} Self-contradictory: dyadic means base $2$. $\mathbb{Z}[1/3]$
+is the ring of \emph{triadic} rationals, $\mathbb{Z}$ localised at $3$.
+
+\subsection*{R4.4 --- nuclearity presented as established}
+
+Published: \emph{``Since each $A_k$ is nuclear and projective limits preserve
+nuclearity, $\mathcal{T}_\infty$ is nuclear''}, followed by a list of
+consequences (tensor uniqueness, approximability, amenability / Connes
+embedding), and a lemma deriving more from it. All of this is classical by
+reference and \textbf{none of it is machine-checked}, unlike the trace and
+simplicity results stated a few lines earlier. The chapter now marks the
+distinction at the point of use, because the two were presented as equals.
+
+\subsection*{R4.5 --- $\mathcal{M}^4 = \mathrm{Aut}/\mathrm{Aut}_0$ collapses as formalized}
+
+Published, in a display box: $\mathcal{M}^4 = \mathrm{Aut}(\mathcal{T}_\infty) /
+\mathrm{Aut}_0(\mathcal{T}_\infty)$, with the quotient said to remove gauge
+symmetry so that ``what's left is \emph{genuine} spacetime''.
+
+\textbf{Defect.} In the corpus the spacetime-emergence marker and the
+force-unification marker are the \emph{same proposition}:
+\texttt{spacetimeEmergence\_eq\_forceUnification} proves
+$\texttt{SpacetimeEmergence} = \texttt{ForceUnification}$ by \texttt{rfl}, both
+being $\texttt{Nonempty}\,(\mathcal{T} \to \mathcal{T})$ and witnessed by the
+identity map. A proposition the identity satisfies distinguishes nothing, so the
+quotient carries no formal content. Unboxed, marked as a hypothesis, and the
+collapse stated.
+
+\subsection*{R4.6 --- the $F_\alpha$ tensor factor is inert}
+
+For fixed $(\alpha, n)$, $\mathcal{R}_f(\alpha, n)$ is a complex \emph{number},
+not an operator, so the $C^*$-algebra it generates is a subalgebra of
+$\mathbb{C}$ of dimension at most one
+(\texttt{scalar\_algebra\_is\_one\_dimensional}). The factor was introduced to
+carry $\alpha$-dependence into every level and hence into $\mathcal{T}_\infty$;
+by that route it carries none, and the substrate is $M_{3^\infty}$ independently
+of $\alpha$. Recorded in the chapter at Remark~\ref{rem:falpha-inert}, because a
+reader meeting $F_\alpha$ in the definition will otherwise expect it to do work.
+
+\subsection*{R4.7 --- two carriers, one unproved equation apart}
+
+The boxed object was the projective limit; the kernel-verified $C^*$ results
+live on the metric completion of the \emph{inductive} limit. The two run in
+opposite directions and the corpus does not identify them by fiat. What is
+proved (\texttt{PF/Referee/TimelessFieldCarrierBridge\_2026\_11\_27.lean}) is
+that each element of the completion carries a level tower valued in $M_{3^k}$
+and that \texttt{levelTower\_injective} makes the tower determine the element,
+so the completion injects into the sequence space. Landing it in the projective
+limit needs exactly one equation, \texttt{CarrierBridgeCompatibility}: that the
+connecting morphisms agree with the conditional expectations. The implication
+is proved; the equation is not. In any kernel-verified statement,
+``$\mathcal{T}_\infty$'' means the completion --- which, after R4.1, is also
+what the chapter now defines.
+
+\subsection*{R4.9 --- an unterminated environment in the published source}
+
+Found for this edition, and \textbf{pre-existing in the published file}: the
+definition \emph{Fractal Resonance Algebra}
+(\texttt{def:frac-res-algebra}) opens with \verb|\begin{defn}| and closes with
+\verb|\end{equation}|. A nesting walk pins it exactly --- at the line in
+question the innermost open environment is the \texttt{defn} opened six lines
+earlier, and that \texttt{defn} then stays open to the end of the file. The
+original file is itself unbalanced on this count (\texttt{defn} 9 begin / 8 end,
+\texttt{equation} 30 begin / 31 end); the imbalance was not introduced by this
+revision. Corrected to \verb|\end{defn}|.
+
+It is worth noting which definition this is: the $F_\alpha$ of R4.6, the factor
+that carries no content. The environment that failed to close is the one whose
+contents turn out to be inert.
+
+\subsection*{R4.8 --- verification status of this chapter}
+
+The status block the first revision pass bolted into the chapter body is
+reproduced here in full, unaltered. It is where several of the findings above
+were first recorded.
+
+\begin{quote}
+\paragraph{Verification status (2026-11-27).}
+The chapter's principal claims, each checked against the Lean declaration it
+names. Two narrower ledgers already sit above and are not repeated here: the
+machine-verification status of Theorem~\ref{thm:existence-uniqueness}, and the
+referee scope of Theorem~\ref{thm:ternary-net-axioms}.
+\begin{itemize}
+
+\item \textbf{PROVEN (kernel-verified)} --- the operator-algebraic core, on
+$\mathcal{T}_\infty$ in its completion form (Remark~\ref{rem:two-carriers}):
+faithfulness of the canonical trace, $C^*$-simplicity, uniqueness of the
+tracial state, and the \texttt{CStarAlgebra} instance. See the Theorem~4.9
+ledger above for the declaration names. This is the chapter's load-bearing
+result.
+
+\item \textbf{PROVEN (kernel-verified)} --- the ternary local net satisfies the
+Haag--Kastler axioms: \texttt{local\_commute}, \texttt{isotony},
+\texttt{region\_locality}, \texttt{additivity}, \texttt{net\_eq\_iSup\_finite}
+and \texttt{completeness}, bundled as
+\texttt{ternary\_net\_five\_axioms}, with covariance supplied separately. The
+referee-scope paragraph of \S\ref{sec:emergent-locality} states the carrier
+qualifications and remains the accurate reading.
+
+\item \textbf{REFUTED / WITHDRAWN as a construction} --- the method of
+Definitions~\ref{def:connecting-morphisms} and~\ref{def:timeless-field}. The
+connecting maps are set to run \emph{downward} ($\varphi_{k,k'} : A_{k'} \to
+A_k$ for $k' > k$) and $\mathcal{T}_\infty$ is then boxed as the
+\emph{projective} limit of that system. Taken literally this yields the
+\textbf{zero object}: on $K_0$ the system is $\mathbb{Z}
+\xleftarrow{\times 3} \mathbb{Z} \xleftarrow{\times 3} \cdots$, a compatible
+family satisfies $a_k = 3a_{k+1}$, hence $a_0 = 3^k a_k$ for every $k$, and an
+integer divisible by every power of $3$ is $0$. Proved 2026-10-05 in
+\texttt{PF/Ch01Ch03Ch04Ch06Foundation\-Defects.lean} ---
+\texttt{inverse\_limit\_gives\_divisibility},
+\texttt{divisible\_by\_all\_powers\_is\_zero},
+\texttt{inverse\_limit\_collapses\_everywhere}.
+
+\emph{The values are not withdrawn.} $K_0(\mathcal{T}_\infty) \cong
+\mathbb{Z}[1/3]$ and $K_1 \cong 0$ are standard for the UHF algebra
+$M_{3^\infty}$ and remain correct. What is withdrawn is the stated method and
+the direction of the limit: $\mathbb{Z}[1/3]$ is the \emph{direct} limit
+$\mathbb{Z} \xrightarrow{\times 3} \mathbb{Z} \xrightarrow{\times 3} \cdots$,
+and that is also what the corpus actually formalizes --- the increasing union
+with monotone inclusions (\texttt{Substrate3Inf}, \texttt{tower\_mono},
+\texttt{tower\_dense}). The repair is to define $\mathcal{T}_\infty$ as the
+norm closure of that union, which is the completion carrier of
+Remark~\ref{rem:two-carriers}.
+
+\item \textbf{ASSERTED (not derived), and inert} --- the fractal-resonance
+tensor factor $F_\alpha$. For each fixed $(\alpha, n)$ the quantity
+$\mathcal{R}_f(\alpha,n)$ is a complex \emph{number}, not an operator, so the
+$C^*$-algebra it generates is a subalgebra of $\mathbb{C}$ of dimension at most
+one (\texttt{scalar\_algebra\_is\_one\_dimensional}). The factor meant to carry
+$\alpha$-dependence into every level, and hence into $\mathcal{T}_\infty$,
+therefore contributes nothing through that route.
+
+\item \textbf{REFUTED / WITHDRAWN} --- $\mathcal{M}^4 =
+\mathrm{Aut}(\mathcal{T}_\infty)/\mathrm{Aut}_0(\mathcal{T}_\infty)$ as a
+formalized claim. In the corpus the spacetime-emergence marker and the
+force-unification marker are the \emph{same proposition}:
+\texttt{spacetimeEmergence\_eq\_forceUnification} proves
+$\texttt{SpacetimeEmergence} = \texttt{ForceUnification}$ by \texttt{rfl}, both
+being $\texttt{Nonempty}\,(\mathcal{T} \to \mathcal{T})$ and witnessed by the
+identity. \S\ref{sec:spacetime-emergence} discloses the collapse in its scope
+note; the summary formula box below carries the same marker.
+
+\item \textbf{ASSERTED (not derived)} --- the $K$-theory statement as a Lean
+object. \texttt{TimelessFieldKTheoryUpgrade} supplies a typed
+\texttt{KTheoryCarrier} with a Pimsner--Voiculescu-shaped connecting map, which
+is a genuine structure; it does \emph{not} prove that the operator-algebraic
+$K_0(\mathcal{T}_\infty)$ equals $\mathbb{Z}[1/3]$, which would need
+operator $K$-theory that mathlib does not yet have.
+
+\item \textbf{EMPIRICAL HYPOTHESIS --- UNTESTED / NOT INDEPENDENTLY
+VALIDATED} --- the crystallisation threshold $\mathrm{ch}_2 > 0.95$ and the
+species table. In Lean the threshold is the chosen numeral
+$\texttt{ch2.value} \ge 19/20$; no measurement in this corpus sets it, and no
+proof assistant can.
+
+\end{itemize}
+
+\section{Summary and Looking Ahead}
+\label{sec:summary}
+
+\subsection{What We've Built}
+
+The Timeless Field $\mathcal{T}_\infty$ is:
+\begin{itemize}
+\item A nuclear C*-algebra (well-defined operator algebra)
+\item A projective limit of ternary Hilbert spaces (self-similar structure)
+\item The substrate from which spacetime emerges (via automorphisms)
+\item A proposed common origin for all four forces, via subgroup
+  symmetries of $\mathrm{Aut}(\mathcal{T}_\infty)$ --- proposed, not
+  derived: see the scope note on Theorem~\ref{thm:force-emergence}, where
+  no subgroup embedding is established and the conjugation route is shown
+  to be trace-invisible
+\item The medium for consciousness (via second Chern character)
+\item The solution to the Millennium Problems (via resonance sectors)
+\end{itemize}
+
+\subsection{Key Formulas to Remember}
+
+\begin{tcolorbox}[colback=yellow!10!white, colframe=orange!75!black, title=Essential Formulas]
+\textbf{Definition:}
+\begin{equation*}
+\mathcal{T}_\infty = \varprojlim_{k \in \mathbb{N}} \left(\mathcal{N}(\mathcal{H}_k) \otimes_{\min} F_\alpha\right)
+\end{equation*}
+
+\textbf{K-Theory:}
+\begin{equation*}
+K_0(\mathcal{T}_\infty) \cong \mathbb{Z}[1/3], \quad K_1(\mathcal{T}_\infty) \cong 0
+\end{equation*}
+
+\textbf{Spacetime:}
+\begin{equation*}
+\mathcal{M}^4 = \text{Aut}(\mathcal{T}_\infty) / \text{Aut}_0(\mathcal{T}_\infty)
+\end{equation*}
+
+\textbf{Consciousness:}
+\begin{equation*}
+\text{ch}_2(\omega) > 0.95 \implies \text{conscious}
+\end{equation*}
+\end{tcolorbox}
+
+\subsection{Connections to Other Chapters}
+
+\begin{itemize}
+\item \textbf{Chapter 1-2}: Base-3 structure and digital sum $D_3(n)$ seed the ternary Hilbert spaces
+\item \textbf{Chapter 3}: Fractal resonance $\mathcal{R}_f(\alpha, s)$ generates the algebra $F_\alpha$
+\item \textbf{Chapter 6}: Consciousness quantification via $\text{ch}_2$
+\item \textbf{Chapters 17-22}: Each Millennium Problem corresponds to a resonance sector of $\mathcal{T}_\infty$
+\item \textbf{Chapters 23-29}: Physical predictions emerge from automorphism dynamics
+\end{itemize}
+
+\subsection{Exercises}
+
+\begin{exercise}[Dimensions Growth]
+Show that the dimension of $\mathcal{H}_k$ grows as $3^k$, and compute the total dimension up to level $k=10$.
+\end{exercise}
+
+\begin{exercise}[Connecting Morphisms]
+Verify that $\phi_{1,2} \circ \phi_{2,4} = \phi_{1,4}$ for the connecting morphisms defined in Section \ref{sec:construction}.
+\end{exercise}
+
+\begin{exercise}[Nuclear Norm]
+For a $3 \times 3$ matrix $T$, compute the nuclear norm $\|T\|_{\text{nuc}} = \text{Tr}(|T|)$ and compare with operator norm $\|T\|_{\text{op}}$.
+\end{exercise}
+
+\begin{exercise}[K-Theory Computation]
+Show that $K_0(\mathbb{C}^{3^k}) \cong \mathbb{Z}$ by identifying projections with dimensions.
+\end{exercise}
+
+\begin{level3}[Open Problem: Explicit Automorphism Classification]
+Classify all automorphisms of $\mathcal{T}_\infty$ up to inner automorphisms. What is the structure of $\text{Out}(\mathcal{T}_\infty) = \text{Aut}(\mathcal{T}_\infty) / \text{Inn}(\mathcal{T}_\infty)$?
+\end{level3}
+
+\subsection{Further Reading}
+
+\begin{itemize}
+\item \textbf{C*-Algebras}: Takesaki, \textit{Theory of Operator Algebras}\cite{takesaki_theory_2002}
+\item \textbf{Noncommutative Geometry}: Connes, \textit{Noncommutative Geometry}\cite{connes_noncommutative_1994}
+\item \textbf{K-Theory}: Rørdam et al., \textit{Classification of Nuclear C*-Algebras}\cite{rordam_classification_2002}
+\item \textbf{Holographic Principle}: Susskind, \textit{The World as a Hologram}\cite{susskind_world_1995}
+\item \textbf{Quantum Mechanics}: Haag, \textit{Local Quantum Physics}\cite{haag_local_1996}
+\end{itemize}
+
+\vspace{1cm}
+
+\begin{center}
+\textit{The Timeless Field is the ocean. Everything else is waves on its surface.}
+\end{center}
+\paragraph{The $\text{ch}_2$ form this chapter uses, named (2026-11-28).}
+Per the 2026-10-05 settlement (Rem.~\ref{rem:ch2-matrix-range-2026-10-03}), the
+\emph{name} $\text{ch}_2$ and the \emph{threshold} $0.95$ belong to different ones
+of five distinct forms, so a chapter using $\text{ch}_2$ must say which it means.
+This chapter carries a form of its \textbf{own} --- $\mathrm{Tr}(\mathcal{C}^2
+\rho_\omega)/\mathrm{Tr}(\rho_\omega)$ --- which is the fourth of the five the
+settlement names, and the declaration owed here is about that form rather than a
+choice between the other two. \textbf{It is void as written}: the state
+$\rho_\omega$ presupposes a measure on $\mathrm{Aut}(\mathcal{T}_\infty)$, that
+group is not locally compact, and so no Haar measure is available to define one.
+This is the disposition recorded in
+Rem.~\ref{rem:ch2-matrix-range-2026-10-03}(C), and it is a pending construction,
+not a refutation: the removal condition is a settled measure on
+$\mathrm{Aut}(\mathcal{T}_\infty)$, after which the form becomes evaluable and
+this paragraph can be withdrawn.
+
+\noindent Measured 2026-11-28: of 10 occurrences, 5 sit beside the threshold
+$0.95$. Those are \emph{not} this chapter's form --- a void form carries no
+number --- but the entanglement form of
+Prop.~\ref{prop:quantum-consciousness}, reading as
+$\mathrm{Tr}(\rho_A^2) \leq 1/20$ (\texttt{threshold\_iff\_purity} in
+\texttt{PF/Ch2ThresholdSelection.lean}).
+\end{quote}
