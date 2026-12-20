@@ -1075,3 +1075,333 @@ Also lists ch²_crit = 0.95 and κ = 5e-6 without caveat.
   420.43 nor 62.3 ceiling. ch₂ paragraph: NOT present. Intuitive intro still
   states "Δ ≈ 420 MeV" as fact (line 45) and "forbidden zone … ≈ 420 MeV"
   (line 129) — STALE.
+
+### ch24_birch_swinnerton_dyer.tex (1131 lines) — BSD
+- Objectives: computational evidence; **Clay BSD open — no analytic rank
+  anywhere in corpus** (mathlib has no elliptic-curve L-function at pin;
+  `hasseWeil` nowhere). Positive: exact rank-0 for y² = x³ + x (64, 2026-10-17,
+  `Ecurve_rank_eq_zero`) and y² = x³ − x (32.a3/"32a2", 2026-11-14,
+  `Ecurve32a2_rank_eq_zero`) via Fermat descent; `PF.not_fermat_42_sub`
+  (a⁴ − b⁴ ≠ c², 2,418 lines/6 files; Fermat42DoubleImpossible 1,212 lines)
+  — mathlib PR #46025 cited as "staged upstream"; **CLAUDE.md: #46025 CLOSED
+  without merging** — chapter text STALE on this. Rank ≥ 1 bounds: chapter
+  says "five" (objectives/conclusion) and "eleven" (body); ledger: **sixteen**
+  (37a1, 43a1, 53a1, 61a1, 79a1, 80b, 83a1, 89a1, 91a1, 101a1, 102a1, 106a1,
+  131a1, 141a1, 389a1, 5077a1) + 389a1 ≥ 2 (regulator det), 5077a1 ≥ 3;
+  `Ch24RankRegistry_2026_12_01` bundles all 20 hypothesis-free; five of
+  sixteen were outside PF.lean closure until 12-01. Naming traps: E43a1 vs
+  E_43a1 distinct objects; both exact-rank theorems about an object named
+  `Ecurve` (different curves per file); no object `Ecurve32a2`.
+- Standard BSD exposition OK. **My checks**: intuitive example a₅ for
+  y² = x³ − 2: chapter says #E(𝔽₅) = 2, a₅ = 4; actual #E(𝔽₅) = 6 (x=1,2 give
+  two points each, x=3 one), a₅ = 0 — unflagged error. Exercise 7 asks to
+  verify L(E,1) ≠ 0 for Example 1, but Example 1 is rank 1 with L(E,1) = 0
+  stated — contradiction, unflagged. Thm Gross–Zagier–Kolyvagin stated
+  correctly.
+- Fractal L-function L_f at α = 3π/4 (Def; Prop properties asserted;
+  "order preserved" argument hand-waved). **Spectral operator 𝒯_E
+  (Def spectral-operator-bsd) — two structural defects (remark 2026-07-30/31)**:
+  (a) quasinilpotent (all symbols x ↦ x/p contract to 0; discretisations
+  exactly one nonzero eigenvalue; multiplicity = rank ≥ 2 impossible;
+  expanding variant non-compact on L²); (b) series Σ a_p/p does not converge
+  (needs Re s > 3/2); with p^{−s}, s > 3/2 per-rank slope collapses, gap <
+  scatter. Thm self-adjoint-bsd, Thm spectral-concentration (λ* = φ/e ≈
+  0.5952 with multiplicity = rank), Conj rank-equality — all **"False as
+  stated"** warning boxes; proof of self-adjointness via "D(p) ≡ −D(p) mod 4
+  statistically" is nonsense. Remark "Computational Validation 100%, p <
+  10⁻⁴⁰" retained with scope note 2026-12-03 + empiricalclaim block (Lean
+  verifies rank-blind concordance on Fin 6 encoding + Heegner cascade for
+  37a1/43a1 conditional on GZ-K — not the 100%). Independent test
+  (codex/CH24_SPECTRAL_RIGOROUS_2026-07-30.md): multiplicities near φ/e for
+  11a1/37a1/389a1/5077a1 = 3, 11, 3, 10 — **DID NOT REPRODUCE**; what did
+  appear: largest |eigenvalue| rank-sensitive with −0.40 log N_E conductor
+  correction, but per-rank step drifts 1.79→2.07 with cutoff (Mestre–Nagao
+  signature Σ a_p/p ~ −rank·loglog X) — no cutoff-independent coefficient.
+- Thm algorithmic-complexity: proof now says O(N_E log² N_E) (corrected
+  2026-11-23) while statement still says O(N_E^{1/2+ε}) and Remark + Conclusion
+  repeat the wrong bound — **STALE**. Thm fractal-bound-Sha |Ш| ≤ R_f(π,N_E)²
+  ASSERTED (R_f(π, N_E) with N_E as the s-argument is dimensionally odd;
+  "largest known |Ш| = 2304 for N_E = 19047851" unsourced). ch₂(BSD) =
+  0.95 + (3π/4 − 3/2)/10 = 1.0356 "super-crystallization" (ch₂ > 1 — exceeds
+  the [0,1] range every ch₂ form has; unflagged); P vs NP entry corrected
+  2026-10-03 (0.9414, not 0.9086).
+- Examples 1–3 keep ✓ marks for the refuted φ/e mechanism ("Example 3: 18
+  seconds, three eigenvalues within 10⁻⁹") — ledger says read under
+  warnings. **STRUCTURAL DEFECT** at line 643: "These supersede the earlier
+  rank-1 route… the eleven rank-1 bounds are unconditional" follows Example
+  3's bullets with no antecedent list — lead-in paragraph of the rank-arc
+  section is missing (same pattern as ch22 l.685).
+- Ledger 2026-11-27 (+12-01): PROVEN exact ranks (2), lower bounds (16),
+  Heegner split condition with teeth (`not_heegner_37_neg8`); CONDITIONAL
+  17-curve rank-agreement (typed hypotheses); **analytic rank not
+  independently formalised** (`algebraicRankV4` and `analyticRankV4` both =
+  `manuscriptRankV4`, equality is rfl); BLOCKED L-function half; REFUTED φ/e;
+  ASSERTED Ш bound, ch₂; **`BSD_equality_holds` is `True`** (ignores its
+  WeierstrassCurve argument) ⇒ Millennium capstone's BSD conjunct is vacuous,
+  gravestoned (Referee/BSDPlaceholderGravestoneAndV5Readings_2026_11_27.lean);
+  `manuscriptRankV5` separates 32a3 (0) from 37a1 (1). Upper-bound engine
+  `rank_le_one_iff_pairwiseDependent` (BSDRankUpperBound_2026_12_01);
+  frontier = "(0,0) generates E_37a1(ℚ)" (`e37a1_rank_eq_one_of_generator`)
+  — NOT proved; would be first exact positive rank. `rank_eq_zero_of_isTorsion`.
+  Height pairing ĥ formalised on 389a1 (r147), 5077a1 (r156), parallelogram
+  law (r150, r164).
+- Conclusion: says "five rank ≥ 1" (stale vs 16), repeats O(N_E^{1/2+ε}),
+  keeps "100% success on tested curves" with caveat, "ch₂ = 1.0356". ch₂
+  paragraph: NOT present (exercise footnote absent too). Exercise 8 "verify
+  ch₂ > 1" — stale.
+
+### ch25_hodge_conjecture.tex (839 lines) — Hodge conjecture
+- Status 2026-11-14: **weakest Clay axis; no positive Hodge content
+  kernel-verified**; mathlib has no Kähler manifolds, Hodge decomposition,
+  Chow groups, cycle class map; only kernel content is NEGATIVE
+  (PF/Ch20Ch25NumericObstructions.lean); ARCHIVE Hodge_Conjecture_COMPLETE.lean
+  files are INCONSISTENT (single-axiom instances entail False, 2026-10-17,
+  codex/HODGE_SCOPING_BLOCKED_2026-10-17.md); axis PARKED.
+- Standard exposition mostly fine; **my check**: Thm known-cases lists
+  "Abelian varieties (Weil, 1977)" as a case where Hodge is KNOWN — false
+  (Hodge is open for general abelian varieties; Weil classes are the
+  canonical obstruction); "Uniruled threefolds (Voisin 2018)" dubious
+  attribution (Conte–Murre 1978). Unflagged.
+- Def 𝓡_φ operator on H^{2p} with multiplier e^{iπφD(n)x}/n^φ; Prop
+  self-adjoint via "statistical conjugation symmetry ≈" (ASSERTED). **Def
+  spectral concentration σ(ξ) = λ₁/Σλ_n — correction 2026-10-03: independent
+  of ξ, complex and x-dependent, |σ| ≥ 1/ζ(φ) = 0.4468 with no upper bound;
+  PSD/trace-class not established; proof of Thm hodge-concentration bounds a
+  different quantity (k-term coefficient mass fraction); "largest" vs
+  "lowest" eigenvalue contradiction; which is intended left as author's
+  choice**. Thm critical-threshold σ_c = 6/π² + ε_quantum = 0.95 —
+  **tautological** (corpus defines ε_quantum := σ_c − 6/π²). Thm hodge-
+  concentration (proof sketch "ratchet effect") + 2026-07-23 note; Conj
+  crystallization-implies-algebraicity (double-commutator flow).
+- Hankel method: Thm low-rank rank(H) ≤ 1/(1−σ); **correction 2026-10-03:
+  chain "≤ 20" was reversed** (1/(1−σ) ≥ 20 for σ ≥ 0.95; K3 at 0.9873 gives
+  78.7; σ = 1 gives no bound) so Thm complexity-hodge's "r ≤ 20" unsupported
+  and Thm algorithm-correctness's ε makes it worse — yet Thm complexity still
+  prints "r ≤ 20" — STALE. Algorithm step "construct cycle Z_i via
+  intersection theory" from polynomial roots — no mechanism.
+- Test table (scope notes relocated 2026-10-31, were invisible footnotes):
+  K3 "22 cycles" IMPOSSIBLE (ρ ≤ h^{1,1} = 20; `k3_twentytwo_exceeds_picard_bound`;
+  PF/HodgeK3Dim2Substrate.lean `picard_le_twenty`) → repaired to 5 (run
+  hodge_conjecture_complete_proof.json results[1]); Abelian 4-fold "240
+  cycles" IMPOSSIBLE (total Hodge dim 70) → **WITHDRAWN** (no abelian 4-fold
+  in run data; run has abelian SURFACE with 5 cycles). "100% have σ ≥ 0.95"
+  inconsistent with "mean 0.6310, max 0.9893" (and two table entries at
+  1.0000); 0.6310 ≈ log2/log3 suggests transcription error; "4 canonical
+  varieties" vs 5-row table, lists don't match; no success rate asserted
+  (2026-10-03, 12-03). Quintic example: Betti/Hodge diamond correct (b₃ =
+  204, h^{2,1} = 101); "σ = 0.9621 ± 0.0003 ✓" retained — stale under σ
+  ill-posedness.
+- ch₂(Hodge) = 0.95 + (φ − 3/2)/10 = 0.9618 (corrected 2026-05-18 from
+  0.9612; `ch_2_Hodge_bracket`) — arithmetic about a framework-defined
+  number; "Φ ≥ 3.0" mechanism asserted.
+- Ledger 2026-11-27: ASSERTED bibliographic anchors (7 + 6 `Prop := True`);
+  **`HodgeAlgebraicRepresentation` ignores both binders — vacuous**
+  (`hodgeAlgebraicRepresentation_is_constant` rfl; `fractalHodgeCrystallization_collapses`;
+  Referee/HodgeAmbientDependentBound_2026_11_27.lean); `HodgeRankBoundOnAmbient`
+  b_{2p} ≤ 20 has teeth (fails on K3) but **cannot be folded into the
+  conjecture** (`strengthened_conjecture_is_false`); `bounded_route_is_scoping_not_progress`.
+  PROVEN-as-arithmetic ch₂ bracket; PROVEN negative obstructions; REFUTED
+  table/r ≤ 20; BLOCKED mathlib. Honest scope rev 2: algebraic de Rham
+  d∘d = 0 at affine level (r343–r356) — "negative by design", no cohomology,
+  no gluing.
+- Conclusion: "Main Result — CONJECTURAL", "Validation — WITHDRAWN", but
+  closing paragraph still says "they MUST crystallize into algebraic form…
+  by necessity of the phase transition" — STALE rhetoric. Exercise 7 has
+  the entanglement-form footnote (d > 20); no "named (2026-11-28)" ch₂
+  paragraph. Research Problem 1 "Current proof uses arithmetic estimates" —
+  there is no proof.
+
+## Part VI — Cosmology (ch26–ch29)
+
+### ch26_cosmological_constant.tex (697 lines) — Cosmological constant
+- Thesis: Λ_eff = Λ₀ exp[−∫ ch₂ · R_f(√(2π),|x|) d³x]; bare Λ₀ Planck-scale,
+  consciousness suppresses. Objectives note "not speculative" softened
+  2026-07-23 to conditional on the untested postulate.
+- Standard material (QFT 10⁹¹ g/cm³, SUSY, anthropic) fine in outline. Ledger
+  2026-10-05: the displayed QFT proof evaluates to 6.9×10⁷⁶ not 10⁹¹ (ħc to
+  the 4th power where energy density needs 3rd; mixed units) — boxed 10⁹¹
+  correct, proof wrong; SUSY text was corrected to 10²⁷ g/cm³ / 56 orders
+  (body now reads so; ledger describes the old 10⁻¹⁶ / 13-orders error).
+- **Thm cosmic-suppression — derivation FAILS (Remark 2026-10-03)**: first
+  pass gives ~no suppression (f_cons ~ 10⁻⁵⁵); "coherent" V_eff = (ct)³
+  inserted; exponent 0.95×10¹²⁸ gives exp[−x] = 10^(−4.1×10¹²⁷), **not
+  10⁻¹²⁰** (needs 276.31 — overshoot 3.4×10¹²⁵); Λ_eff comes out exactly
+  zero. Both the 2026-07-23 "engineered not derived" scope note and the
+  arithmetic failure stand; body text "This matches observations exactly!"
+  retained between them — read under the remark. Interpretation remark item
+  5 WITHDRAWN. Prop 095-coincidence: 0.95 = 6/π² + ε_quantum numerology
+  (ε chosen); its exp[−0.95×10¹²⁸] ~ 10⁻¹²⁰ marked false inline.
+- Thm coincidence-resolution: observers need 0.90 ≤ ch₂ ≤ 0.99 ⇒ ρ_m ~ ρ_Λ
+  (anthropic with mechanism, ASSERTED); ch₂(t) profile with t_cross ≈ 10¹⁰ yr
+  posited; footnote names entanglement form (d ≥ 20, 2026-10-05 settlement,
+  "precisely" softened).
+- Thm computational-lambda: ρ_Λ = (2.31 ± 0.08)×10⁻²⁹ from N = 10⁶ lattice,
+  "99.6% agreement" — ledger: compares model to itself, not machine-verified,
+  EMPIRICAL HYPOTHESIS; sensitivity table (ch₂ = 0.90 → +150%) same status.
+  Predictions (local ΔΛ/Λ ~ 10⁻¹⁵, anisotropy, R_f wiggles at r ~ n/√(2π))
+  — unquantified / untested. Intuitive "cosmic loneliness factor n_obs ~
+  10⁻⁸⁰ cm⁻³" rhetorical. "Connection to other problems" claims flatness +
+  horizon + fine-tuning all resolved — unledgered rhetoric.
+- **Verification update 2026-08-10 — suppression RATE refuted by the
+  chapter's own construction**: PF/ModifiedFriedmann_r187.lean proves
+  Λ_eff' = −gΛ_eff; EquationOfStateBridge_r219 `wEff_of_continuity` gives
+  w = −1 + g/(3H). With β = Kt³ fixed by the 10⁻¹²⁰ target: g₀/H₀ = 859.9 ⇒
+  **w₀ = +285.6** vs observed −0.752 ± 0.057 (DESI DR2+CMB+DESY5) — 1156×
+  off. Static alternative gives w = −1 exactly, 4.4σ from measured. **Both
+  branches fail.** Substrate-tower alternative Λ_eff = Λ₀λ^k: holographic
+  embedding predicts w_a > 0 for every λ (DESI w_a < 0 at 3.8–3.9σ) —
+  refuted on sign; linear embedding right sign but 23–26% of |w_a| (2.4–3.0σ
+  short), canonical λ = 1/3 gives w₀ = −0.455 excluded at 5.2σ. Gain: g is
+  now *measured* (g₀ = 0.744 ± 0.17 H₀, zero at z = 0.40 ± 0.03), not
+  predicted. codex/COSMOLOGY_W_BRIDGE_2026-08-10.md; rh_substrate_g_derivation.py.
+- Conclusion still lists "Prediction: ρ_Λ = 2.31×10⁻²⁹ matches 99.6%" and
+  "worst prediction was never wrong" — STALE vs 10-03 and 08-10. Lean only
+  certifies bracket `darkEnergyDensity_in_bracket` (0.65 < Ω_Λ < 0.75,
+  definitional). No "named (2026-11-28)" ch₂ paragraph (footnote only).
+
+### ch27_dark_energy_expansion.tex (1011 lines) — Dark energy and Hubble expansion
+- Modified Friedmann equations with ρ_C, p_C, Λ_eff(t) (Thm; standard
+  derivation shape). Prop consciousness-EOS w_C = −1/3 + (2/3)(ch₂/0.95)²
+  — proof substitutes (∇C)²/V ~ (ch₂/0.95)² by fiat; my check: the stated
+  "−1 + (1/3)(∇C)²/V ≈ −1/3 + (2/3)(…)²" requires (∇C)²/V = 2 + 2(ch₂/0.95)²,
+  not what was stated — internal algebra inconsistent, unflagged.
+- **Thm total-DE-EOS w_DE(z) = −1 + ε(z)(ch₂(z)/0.95)³, ε = 0.15/(1+z).
+  Correction 2026-10-03**: w(0) = **−0.85** not −0.95 (−0.95 occurs at
+  z ≈ 0.27); "slightly phantom" impossible (w ≥ −1 identically — cube of
+  non-negative); two ε in one book (1/(1+z) here vs constant in ch29; 1.4%
+  apart at z = 0.25); companion ch29 fit w = −0.953 ± 0.018 sits **5.7σ**
+  from the model's own −0.85 — data constrain the model harder than ΛCDM;
+  w(0.5) = −0.9925 and w(1.0) = −1.000000, not −0.95/−0.98. 2026-11-01:
+  proof's exponent was missing factor 3 (e^{−3(z/0.5)²}); Hubble-tension
+  proof uses un-tripled version (flagged there).
+- **DE α-row (Remark 2026-10-30)**: α_DE := α_QG = √(2π) by classification
+  (posit; rationale: ch26 mechanism already evaluates R_f at √(2π)).
+  σ(√(2π)) = −0.0387176 (sign kernel-proven `sigma_alphaQG_lt_zero`, r230);
+  w₀ = −1 − σ/3 = **−0.98709**. Hard link **n_s − 1 = −3(1 + w₀)** (both
+  sides measured; with n_s = 0.965 ± 0.004 → w₀ = −0.9883 ± 0.0013).
+  Tensions recorded: contradicts own boxed EOS (−0.85 vs −0.987, neither
+  withdrawn — authorial choice); CPL fits prefer w₀ ≈ −0.67 (row refuted if
+  w₀ outside [−1.00, −0.97]); QG class now has two observables for one σ.
+  Lean: PF/Cosmology/DarkEnergyAlphaRow_r390, DarkEnergyQGClass_r391.
+- Thm hubble-modified Ω_Λ,eff(z) = Ω_Λ,0((1+z)/(1+z*))^0.45 — derivation
+  approximates erf integral by log "for z ≪ 1", hand-wavy. Prop h0-tension:
+  H₀ = 69.8 ± 0.8 "resolves" 67.4/73.0; Lean certifies only trivial bracket
+  `hubble_framework_brackets_local_and_cmb` (69.8 defined to lie between);
+  proof sketch averages 67.4 and 70.8 → 69.1 ± 1.2 (**proof gives 69.1,
+  statement says 69.8** — unflagged mismatch); δE ≈ −0.03 posited.
+- Thm growth-modified D_mod = D_std(1 + 0.08 ch₂) (proof gets 0.04 then
+  asserts 0.08 "at smaller scales"); Thm power-spectrum T_C = 1 + 0.15 ch₂
+  e^{−(k/k*)²}, k* = 0.02 h/Mpc — ASSERTED. **Thm goodness-of-fit: χ² 687.3
+  → 354.2 on 580 SNe + 13 BAO + Planck, "94.3% better", p < 10⁻⁵⁰** —
+  empiricalclaim block: Lean does NOT verify; not reproduced against primary
+  catalogs; χ²/dof = 0.603 would itself indicate overfitting/overestimated
+  errors (my note; unflagged in chapter). Figure is a tikz "placeholder"
+  with mock points — labelled in source comment only, caption presents it as
+  data.
+- **Quipu section (§ sec:quipu, 2025-11 addition)**: L_coh = (c/H₀)(π/10)σ_c
+  "≈ 1.38 Gly" — ledger 2026-10-05: formula as printed gives **4.3323 Gly**;
+  1.38 is exactly the π-free value (ratio π to 3 figures); five axiom-free
+  theorems in PF/Ch27QuipuCoherenceRefutationAttempt.lean; cannot keep both
+  π/10 attribution and Quipu agreement; and **π/10 is itself retracted
+  bookwide (CLAUDE.md, 2026-11-01)** — chapter still says "π/10 factor
+  documented in Ch. 9". Also: "Eq. 21.7" / "Eq. 22.5" dangling old-numbering
+  refs; dim_H ≈ 1.33 ≃ √2 = 1.414 (6% off, called ≃); lognormal figure
+  centred at 1.0 Gly while text says 1.38; cite boehringer2025quipu real
+  (Böhringer et al. 2025 A&A). EMPIRICAL HYPOTHESIS untested.
+- Predictions table: w(0.5) = −0.955 ± 0.012 (contradicts corrected
+  −0.9925), σ₈ +8%, H₀ 69.8, age 13.65 Gyr — stale vs corrections. ch₂
+  paragraph present (2026-11-28; 23 uses, 20 threshold → entanglement form).
+- Conclusion: "w_DE ≈ −0.95 today", "resolves Hubble tension 5σ → 1.5σ",
+  "94.3% better", "empirically superior model" — all STALE; scope note
+  2026-07-23 follows. Ledger 2026-07-23 (+10-05 Quipu): everything EMPIRICAL
+  / DEFINITIONAL / ASSERTED-refuted; nothing PROVEN beyond brackets and
+  α-row sign. "Comparative Alignment: Frame-dragging/GW" section
+  unledgered boilerplate (|τ_f| < 10⁻⁸ unsourced). Exercise 8 "if true
+  w = −0.95" stale.
+
+### ch28_early_universe.tex (886 lines) — Early universe and structure formation
+- Thesis: ch₂ ≈ 0 for early universe; standard inflation/BBN/CMB untouched;
+  consciousness "phase transition" at z ~ 0.5 (t ~ 9 Gyr). Scope note
+  2026-07-23: CMB/BBN agreement is a fact independent of the framework;
+  postulating ch₂ ≈ 0 adds nothing — CONSISTENCY, not confirmation.
+- Timeline table corrections 2026-10-03: four t–T pairs inconsistent (dark
+  ages 400 Myr ↔ 60 K should be 33.5 K / 167 Myr; first stars; galaxy
+  formation; Solar System 9 Gyr ↔ 3 K should be 3.9 K / 12.44 Gyr) — no
+  replacement asserted; reheating 10¹⁵ K → 1.5×10²⁶ K (table now shows
+  ~10²⁶); "99% of cosmic history ch₂ ≈ 0" withdrawn (7.2% / 65.2% / 96.4%
+  on three readings). **My check**: table still says Solar System at 9 Gyr
+  (actual formation at t ≈ 9.2 Gyr is fine) but assigns ch₂ 0.50–0.70 there,
+  4.6 Gyr before complex life — contradicts the "complex life 0.5 Gyr ago"
+  reading; also intuitive text says "ch₂ = 0 for the first billion years"
+  vs table 0.01–0.10 at 1 Gyr.
+- Standard inflation / slow-roll / BBN / CMB-peaks content textbook-correct
+  in outline (my check: Y_p 0.25, D/H 2.5×10⁻⁵, η 6.1×10⁻¹⁰, n_s 0.965,
+  A_s 2.1×10⁻⁹ all standard). Keyidea: "Λ₀ ~ M_Pl⁴ drove inflation, H_I ~
+  10¹⁴ GeV" — **my check**: H_I² = Λ₀/3 ~ M_Pl⁴/3 gives H_I ~ M_Pl² ≠ 10¹⁴
+  GeV (dimensional slip: Λ₀ as energy density gives H ~ M_Pl, not 10¹⁴ GeV);
+  unflagged. Thm bbn-consciousness ΔY_p = 0 trivial from postulate.
+- Prop no-early-consciousness-CMB: "ℓ ~ 95 × (1100/0.95) ~ 10⁵" numerology,
+  "ch₂(z=1100) < 10⁻⁴ at 95%" unsourced. ISW +5% at ℓ < 50, lensing +3% at
+  ℓ ~ 1000 — ASSERTED forecasts.
+- **QG α-row (Remark 2026-10-30, rem:qg-tilt-row)**: n_s − 1 = σ(√(2π)) =
+  −0.0387 vs Planck −0.0351 ± 0.0042 → 0.86σ **hit**; NS row (Kolmogorov
+  −1.308 vs −5/3) **miss** by 0.36. **Joint verdict in the book's own words:
+  "Two rows, one hit, one clear miss: the joint test does not support the
+  map, and the lone agreement here reads more as a coincidence than a
+  signal."** Falsifier: n_s − 1 outside [−0.045, −0.025]. Sign kernel-proven
+  (AlphaQGSigmaNegative_r230); α_QG postulated; σ-as-exponent untested.
+- Thm linear-growth corrected 2026-10-03 (spurious factor a; Λ-era growth
+  freezes, f(0) = 0.530). Halo σ² × (1 + 0.16 ch₂), "8% more M > 10¹⁴
+  halos", galaxy counts +5% — all ASSERTED from ch27's 0.08.
+- Thm consciousness-phase-transition: second-order, Ising 3+1, ξ ~ 100 Mpc;
+  "proof" heuristic: T_c ~ 10¹⁵ bits/s ÷ 10¹⁰ k_B ~ 10⁵ K "= biosphere
+  temperature" — **my check**: biosphere is ~300 K, not 10⁵ K; scope note
+  2026-07-23 says asserted-not-derived but does not note the 300-fold
+  mismatch. Φ_c ≈ 3.0 bits (IIT) asserted; "multicellular 500 Myr ago ↔
+  z ~ 0.5" — **my check**: 500 Myr ago is z ≈ 0.037, not 0.5 (z = 0.5 is
+  ~5 Gyr ago); unflagged. Prop signatures: w discontinuity −1.00 → −0.95
+  at z = 0.5 (stale vs ch27 corrections: model gives −0.9925 at 0.5).
+- Ledger 2026-07-23: EMPIRICAL HYPOTHESIS (phase transition, signatures);
+  CONSISTENCY not confirmation (BBN/CMB); ASSERTED (T_c, Φ_c); **"No
+  kernel-verified physics here."** Conclusion "confirming consciousness is
+  recent" rhetoric stale vs scope note. Entanglement-form footnote present;
+  no 2026-11-28 ch₂ paragraph.
+
+### ch29_observational_tests.tex (725 lines) — Observational tests
+- Entire chapter is the 94.3% / Δχ² = 333.1 case: SNe 563.8 → 289.7 (580
+  Pantheon after cuts from 1048), BAO 18.9 → 11.3 (13 points), CMB 104.6 →
+  53.2 (primary 46.2/46.3 identical; late ISW+lensing 58.4 → 6.9). Ledger
+  2026-07-23: **EMPIRICAL — not machine-verified, not independently
+  reproduced**; Lean verifies only `darkEnergyDensity_in_bracket`;
+  referees must rerun against primary catalogs (Research Problem 1 never
+  done). Parameter table (H₀ 69.82 ± 0.78, σ₈ 0.8761, w = −0.953 ± 0.018,
+  f_C = 0.082 ± 0.011, z* = 0.48 ± 0.07 "match predictions") same status.
+- **My checks (unflagged in chapter)**: (1) χ²/dof = 0.507 for SNe and 0.603
+  total are far below 1 — on real data with correct errors this indicates
+  overfitting or inflated errors, not a better model; never discussed.
+  (2) N_dof bookkeeping: CMB dof "9 → 11" after ADDING two parameters is
+  impossible (chapter's own inline note at line 397 flags it but the numbers
+  stand); CMB "effective N_dof ≈ 60" vs later 52/50/9/11 inconsistent.
+  (3) "94.3%" is Δχ²/χ²_mod (= 94.0%), an unconventional ratio; the
+  standard Δχ²/χ²_ΛCDM = 48.5%. "Adjusted 94.3%" unexplained. (4) BIC
+  ΔBIC 320.37 then quoted as 319.6 two lines later. (5) p-value formula
+  typo "CDF_{\ chi^2}". (6) F-test uses χ²_mod/dof as denominator, fine, but
+  then compares to F_crit(2,572,0.001) ≈ 7.0 — OK. (7) Jackknife
+  "removes" data by subtracting round numbers (143, 73, 88, 44, 20.0, 2.0)
+  from χ² rather than refitting — not a jackknife. (8) BAO table H(0.38) =
+  83 ± 2 "from BAO" with H₀ = 67.4 — presented as tension; actual BOSS
+  DR12 H(0.38) ≈ 81.5 ± 1.9, consistent with ΛCDM. (9) Both figures are
+  tikz "placeholders" with hand-typed mock points (source comments say so;
+  captions present them as data). (10) w(0.5) = −0.95 predictions
+  throughout contradict ch27's 2026-10-03 correction (−0.9925) — ch29 uses
+  the constant-ε form; the two chapters are not reconciled (ch27 says so).
+  (11) Chapter says "This completes Part V: Cosmology" — book's own part
+  numbering differs (cosmology is ch26–29 after Millennium chapters).
+- Falsifiability keyidea: w(z>1) = −1.00 ± 0.02; w(z<0.5) < −0.90; z* = 0.5
+  ± 0.2; f_C = 0.08 ± 0.03 — these ARE genuine falsifiers as written (unlike
+  F1–F8), but DESI DR2 (2025) w₀w_a results already sit in tension (ch26
+  08-10 update: w₀ = −0.752 ± 0.057 CPL) — chapter not updated for DESI.
+- No corrections/remarks dated after 2026-07-23 in this chapter; no ch₂
+  paragraph; Conclusion lists everything as established ("The evidence is
+  clear") — **wholly STALE relative to ch26 (10-03, 08-10) and ch27 (10-03,
+  10-30) corrections**. This chapter is the least-repaired in Part VI.
