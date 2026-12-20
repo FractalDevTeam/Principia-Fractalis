@@ -748,3 +748,330 @@ Also lists ch²_crit = 0.95 and κ = 5e-6 without caveat.
   derive from fractal constants (Λ_QCD, α)". Exercise refs "Section 15.5.2"
   old numbering. "This completes Part III… Part IV tackles the Millennium
   Problems" — consistent with ch20 onward.
+
+## Part V — Millennium chapters (ch20–ch25)
+
+### ch20_riemann_hypothesis.tex (1056 lines) — RH via fractal resonance
+- Objectives (rev 2) state up front: **nothing closes the Clay statement**.
+  Three strands + anchor: (1) conditional spectral reduction via
+  T̃₃^sym conditional on HilbertPolyaProgramConjecture_Positive and
+  RHSpectralSurjectivityConjecture; (2) unconditional ξ-box march to
+  c = 829/64 = 12.84375 (Legion, FourierPanels, commit 92524e10; blocked by
+  gate LHS 1.108 > 1 at D=1, not r-tunable); (3) argument-principle
+  `rh_below_15_conditional` (PF/Analytic/RHBelow15Conditional_2026_10_10.lean)
+  on three open right-edge sign facts R₁–R₃; (4) Dirichlet eta extension
+  (2026-11-18, 15–16 modules PF/DirichletEta*_2026_11_18.lean): η̃_ext entire,
+  zeros = {1+2πik/log2} ⊔ ζ-zeros, none on Re s ≥ 1 except extra family,
+  Euler values at −1,0,1,2,4 — "RH transposed, not solved"; anchor α_RH = 3/2
+  ASSERTED from 2026-05-23 "IBM Quantum hardware run" (CLAUDE.md: "IBM" =
+  AerSimulator in theorem names; chapter says hardware — unreconciled).
+- **Older body text is pre-rev-2 and not re-written**: intuitive box "we're
+  going to prove it using consciousness"; Prop zeta-as-consciousness-spectrum
+  (Tr over 𝒯_∞ with Θ(ch₂−0.95)); Thm alpha-three-halves (no proof; ledger
+  ASSERTED); construction T̃₃ on L²([0,1],dx/x) with phases {1,−i,−1};
+  **Thm self-adjoint "proof" is hand-waved** ("creates exact cancellations" —
+  no computation; note ω̄₁ = −ω₁ is anti-Hermitian, which argues against,
+  not for, self-adjointness of that term; the rev-2 text relies on the
+  symmetrised (T+T*)/2 instead); basis φ_n = sin(nπlog₂x)/√x; N=20 eigenvalue
+  table; **Thm empirical-scaling s = 10/(π|λ|)** "verified at 150-digit
+  precision" yet table distances 0.018–0.092 from zeros (|ζ(½+14.2267i)| =
+  0.0735 called "extremely close"); Thm spectral-rigidity proof sketch cites
+  \cite{cohen2025riemannproof} with Δ = 0.08127 (a fourth Δ value); keyidea
+  α* = 5×10⁻⁶ = (ch₂−0.95)/R_f(3/2,1) — ch₂ = 0.95 makes this 0, unflagged;
+  Cor rh-resolution retitled "conditional" with 2026-07-23 scope note;
+  exercises/research problems still ask to derive α* = 5×10⁻⁶ and use it.
+- Substrate self-corroboration §(2026-07-01): T̃₃^sym at N=25000, α =
+  π/(10|λ|) reproduces 10-class α-skeleton, Δ_Σ 0.089→0.0059; null test
+  percentile 4.9% at N=25000 (p₅ = 0.0060 — canonical barely below);
+  rank-order q_max ≈ 0.37 "NOT bottom decile"; Kendall τ = 1 "tautological";
+  dense spectrum accumulating at 0 ⇒ look-elsewhere not closed; needs
+  extremal-trace theorem (OPEN_PROBLEMS 1a). Eigenvalue archive path is a
+  local disk (`/Storage 2TB/...`) — not in repo. Internal inconsistency:
+  "9-tuple"/"10-tuple"/"10-class" used interchangeably; caveats paragraph
+  still quotes N=15000 headline (0.0118, 87%) after N=25000 update.
+- Provenance note 2026-11-26: SHA 2d6919ea unreachable; corrected to 92524e10.
+- Ledger 2026-11-27 (+2026-11-28/30 amendments): **EXTERNAL SETTLEMENT**
+  Alpöge 2026-11-20 Lean RH/GRH archive (175,187 files, unreleased Claude
+  model), Lean FRO + Mathlib Initiative endorsement 2026-11-21; four caveats
+  (not Clay-certified; no human-readable proof; not merged in Mathlib, pin
+  can't import; PF's RiemannHypothesis is strip-restricted, Mathlib's
+  stronger). Bridge `mathlib_rh_implies_pf_rh` (ExternalRHBridge_2026_11_30)
+  3-axiom; converse needs `NoZerosOutsideStrip` (unproven here).
+  PROVEN in gate: DirichletEta (30 modules in closure, counted 2026-12-09);
+  `xi_positive_at_15_certified_direct_r120`. PROVEN per panel OUTSIDE gate:
+  box march (FourierPanels appears 0× in PF.lean). CONDITIONAL
+  REDUCTION, **non-informative**: `clay_riemann_hypothesis_standard_framework_standard`
+  — premise 2 is HilbertPolyaProgramConjecture_Positive ("PUBLISHED
+  CONJECTURE; not a theorem"); with external RH the consequent is available
+  so the conjecture is inert (`provable_consequent_is_inert`,
+  `every_rh_conditional_is_inert`); `hp_positive_iff_countable_nonempty` +
+  countability discharged ⇒ premise 2 ≡ RH itself. **2026-10-06 refutation**:
+  unrestricted `PF_T3SymIsHilbertPolyaOperator` + 7 siblings (Berry–Keating,
+  Connes, Bost–Connes, Mayer, oracle Props) are FALSE (r324 on-line zero +
+  ζ-conjugation ⇒ negative ordinate no positive oracle enumerates); so
+  `HilbertPolyaProgramConjecture` (unrestricted) is a vacuous theorem
+  (`hp_program_conjecture_is_provable`) — about the encoding, not Hilbert–
+  Pólya. Record: `rh_conditional_chain_closed_from_both_ends`; what remains
+  live: `OnLineSurjectivityConjecture`. rh_below_15_conditional outside gate,
+  imported by nothing. ASSERTED: Thm 3/2, α_RH. EMPIRICAL: N-convergence
+  study (source "unpublished manuscript whose own note disclaims the critical
+  line"; "complete rigorous proof" overstates).
+- Conclusion is rev-2-consistent ("RH remains open; nothing closes Clay")
+  but bullet 1 says eigenvalues "biject with ξ zeros on [0,15] conditional
+  on…" — fine. ch₂ paragraph: NOT present in this chapter (no "named
+  (2026-11-28)" block) — ch₂ = 0.95 appears 6× as live threshold.
+- `ch20_rev2_dirichlet_eta_inserts_2026_11_18.tex` (259): **superseded
+  staging file, NOT \input anywhere** (header 2026-11-24 verifies; grep
+  confirms zero references in any .tex). All four inserts already applied
+  to ch20. Unbalanced environments by design. Should be excluded from
+  "unswept .tex" counts.
+
+### ch21_p_vs_np.tex (1873 lines) — P vs NP through consciousness computation
+- Objectives: claims "rigorous foundations and computational evidence"; scope
+  note: `PF.SpectralGap.P_neq_NP` proves the REAL-NUMBER inequality
+  spectral_gap ≠ 0 where spectral_gap = π/(10√2) − π/(10(φ+¼)) ≈ 0.054, **not**
+  P ≠ NP; V2/V3 bridge conditional on faithful-separator premise; α_NP = φ+¼
+  ASSERTED from 2026-05-23 "IBM hardware" run. Intuitive box still says
+  "strong evidence for NO… the reason is consciousness itself".
+- Three different operator constructions presented as one: (a) H_P/H_NP on
+  L²(𝒫({0,1}*), μ) with Kolmogorov-complexity measure (Prop comp-measure: the
+  displayed μ is not a probability measure — unnormalised, limit undefined;
+  unflagged) and energy functionals via prime-power Gödel encoding; (b) Thm
+  self-adjoint-criterion / Thm critical-values α_P=√2, α_NP=φ+¼ "proof sketch"
+  cites Jacobi triple product, Dedekind η, "analytic number theory at
+  transcendental points" — no computation; generating function ∏(1+z+z²·3^k)
+  is wrong for digit-sum counts (should be ∏(1+z+z²) per digit; N_m is
+  infinite for every m anyway); (c) the "rigorous" §: compact Hilbert–Schmidt
+  kernel V_P = Σa⁻ⁿcos(πα^n d(x,y)) on a Cantor-type K with d_H = √2, V_NP =
+  V_P ⊗ R_φ — Thm spectral-properties (compact, self-adjoint, "λ_k → ∞" for a
+  COMPACT operator — contradiction unflagged; eigenvalues of compact ops → 0).
+- Empirical ground states λ₀(H_P) = 0.2221441469 = π/(10√2) to 7.9×10⁻¹²;
+  λ₀(H_NP) = 0.1330222423 (no closed form matches). **Corrections cascade**:
+  2026-05-18: ratio ≠ (√5−1)/3 (0.4120 vs 0.5988); π(√5−1)/(30√2) = 0.0915 not
+  0.1330; Δ^golden = 0.1306 not 0.0891; α_NP 5th decimal; sine ratio = 0.9427
+  not 0.5988 (Lean: MillenniumSixReductions.lean `manuscript_*_bracket`).
+  2026-11-01: ratio literal 0.5988854382 was stranded (true 0.5988104758);
+  proof display "|0.1330 − closed| < 10⁻¹⁰" was false by 4.15×10⁸; intuitive
+  box's λ₀(H_NP) identity removed; **φ symbol collision recorded not repaired**
+  (golden angle (√5−1)π/2 = 1.9416 in 4 sites vs golden ratio 1.618 in 20;
+  also 111.25° is not the literature's golden angle 137.51°).
+- **Δ three-way inconsistency** (Rem alpha-P-NP-derivation-status): empirical
+  0.0891 / golden 0.131 / Lean `spectral_gap_value` 0.0540 — open derivation
+  problem. Spectral gap Thm relabelled "empirically measured".
+- Polylog/monodromy §: Lem s=1 real-part rigidity (correct, elementary);
+  "Jonquières expansion" Prop with Γ(1−s)(−log z − 2πim)^{s−1} (standard
+  Jonquière inversion formula, cited to Zagier; proof "sketch" via KZ hand-
+  wave); Lem nonlinearity in m (trivial binomial); Prop quantized-shift uses
+  perturbation theory with step 3 "by Conj polylog-spectrum" — circular; Prop
+  spectral-scaling s* ∈ {1/d_s, d_H/2, 1−d_s/2}, picks s* = √2/2 ≈ 0.707
+  "numerical evidence"; Thm identifiability (statistics boilerplate, partials
+  "verified numerically" — no numbers); Cor predictions: α_BPP = π/2 ⇒ λ₀ ≈
+  π/(12√2) = 0.1851 (no derivation of the 12), convergence ∼ m^{−d_H/2}
+  contradicts the tables' 2^{−βm}; "ratio universality" sine formula already
+  refuted numerically above (0.9427).
+- Fractal dimension Thms dim(P) = √2, dim(NP) = φ+¼ with "proof sketches"
+  (bullets; "each certificate bit adds log φ", "verification overhead adds
+  1/4") — ASSERTED per ledger; Cor dim-gap 0.454 "second proof" — ledger
+  walks back to "exact inequality between two constants the framework assigns".
+- 143-problem panel §: "Why It Is Not Evidence" — CSV has **142** rows
+  (`Papers/Data/principia_fractalis_143_problems_IBM_dataset.csv`); 113 Open /
+  29 settled; `peak_alpha` takes **89 distinct values**, does not cluster on
+  √2, φ+¼; per-problem fractal_dimension values are pre-α-skeleton; panel
+  independent of IBM Galois-pair anchor (`PF.IBMPeaksGaloisPair`). 2026-11-29
+  withdrawals: "P resonates at √2 / NP at φ+¼ / no overlap / Δ appears in all
+  measurements" (Δ is arithmetic about asserted α's); p < 10⁻⁴³ withdrawn (no
+  trial model — one deterministic formula, n_max=300, evaluated 142×; and
+  0.95¹⁴² = 7×10⁻⁴). `PF/Empirical/HundredFortyThreeProblems.lean` docstring:
+  its theorem is a tautology over two hard-coded records. Yet "Evidence 1–3"
+  block still says "empirical measurements from 143 problems show λ₀(H_P) −
+  λ₀(H_NP) = 0.0891…", "Δdim ≈ 0.454 consistently observed across all 143
+  problems", ch₂(P) = 0.95, ch₂(NP) = 0.95 + (α_NP−α_P)/10 ≈ 0.9954 (formula
+  invented; Δch₂ 0.0454 corrected 2026-10-03 from 0.0054) "observed in all
+  142 problems" — **STALE vs the withdrawals 100 lines above**. Michelson–
+  Morley comparison retained.
+- Barrier §: Thm oracle-independence (D(n^A) = D(n) — meaningless notation),
+  Thm non-natural, Thm non-algebrizing — all ASSERTED, no Lean. Cor SAT-
+  hardness and one-way functions made conditional (2026-07-23). **Thm BQP ≠ NP
+  (α_BQP = √3) and Thm PSPACE ≠ EXP (gap π/15)** — bare assertions, ledger
+  ASSERTED; note PSPACE ≠ EXP is unknown classically (PSPACE ⊆ EXP, strictness
+  open) — presented as theorem.
+- Ledger 2026-11-27 (+2026-12-03): PROVEN: `TMConfig`/`encodeConfig` genuine
+  Gödel encoding (2^q·3^i·∏p_{j+1}^{a_j+1}); `DeterministicMachineV4` carrier
+  (zero Prop := True; V2/V3 trivial-inhabitation defects closed); `P_neq_NP`
+  real inequality only. **`Complexity.lean` classes are not P/NP**: `InClassP`
+  trailing-input clause forces constant acceptance ⇒ ClassP = {∅, univ} ⇒
+  ClassP ≠ ClassNP is a hypothesis-free theorem with no complexity content
+  (`InClassPRepair_2026_10_08`); `Machine` has free `steps` field. Faithful
+  `ClassP_Step` (two-tape TM, step-indexed run, derived time, Cook-1971
+  VerifiesInTime) proves ClassP_Step ⊆ ClassNP_Step, proper subclass of all
+  languages (countability), and leaves `PvsNP_Step` deliberately OPEN;
+  independent of α-web. Remaining gap: bridge TMConfig ↔ step-relation TM.
+  ASSERTED: α values (`alpha_of_class` is `opaque`; route gap→class separation
+  is circular since pinning distinct α's already forces classes to differ);
+  dims; barriers; BQP/PSPACE. **REFUTED**: golden-modulation conjecture
+  H_NP = U H_P U† (unitary conjugation preserves spectrum ⇒ gap = 0;
+  `unitary_conjugation_incompatible_with_spectral_gap`). EMPIRICAL UNTESTED:
+  142-panel, no significance figure.
+- Conclusion: opens correctly ("Clay statement remains open") but then lists
+  "Δ = 0.0891219046 ± 10⁻¹⁰", "values match closed form candidates to within
+  numerical precision" (immediately contradicted by its own correction note),
+  golden modulation as live conjecture (**REFUTED per ledger**), sine identity
+  "(verified numerically)" (refuted 2026-05-18), "all 143 problems achieve
+  χ = 1.0000", "Measured Δ consistent across all problem types" (withdrawn),
+  "four independent lines of evidence", Final Assessment "strongly suggests
+  P ≠ NP". Research Problem 1 says "Both λ₀ are now analytically solved" —
+  false per Thm ground-states. Exercise 4 asks to verify Δ = 0.0891219046;
+  exercise 7 refers to "Proof 3 of Theorem main-p-neq-np" (it is a Conjecture
+  with an `evidence` block). All **STALE**.
+- ch₂ paragraph: NOT present (no "named (2026-11-28)" block); footnote in
+  keyidea instead points to entanglement form (d ≥ 20, `ceiling_threshold_iff_dimension`).
+- Non-\input artefact: `ch21_p_vs_np.tex.prefix_2026-10-08-ibm` exists in
+  chapters/ (not read; filename suggests an IBM-wording prefix draft).
+
+### ch22_navier_stokes.tex (1085 lines) — Navier–Stokes and vortex dynamics
+- Objectives (rev 2, 2026-11-10/28): "Global existence and smoothness for
+  3D NS is NOT proven here". Three tiers: **Tier 1 = Clay problem** =
+  uniform-in-T `VorticityAPrioriBound`
+  (PF/NavierStokes/Fefferman2000_Faithful_Slots_2026_11_21.lean); Tier 2 =
+  formalisation debt (Fujita–Kato 1964, BKM 1984, not in Mathlib); Tier 3 =
+  Route A chain (Young (1,2,2) → Schwartz dense in L² → Galerkin→weak;
+  codex/NS_ROUTEA_GAP_IS_ORDERED_2026-10-29.md). Calling Route A "the Clay
+  bar" was a category error (corrected 2026-11-28). Alternative (C) forced
+  breakdown stated faithfully as `Clay_NS_BreakdownWithForce_Fefferman2000_C`;
+  (B),(D) not written.
+- Body: counter-rotating vortex "emergence points" (zero-energy N-states);
+  Thm emergence-structure (eigenvalues pure imaginary, pressure Hessian
+  saddle — hand-waved); Prop helicity singularity h ~ r^{−α}cos(β log r);
+  **Thm topological-stability DEMOTED (2026-10-03) to circulation
+  invariance**: counter-rotating pairs are Crow-unstable; δ²E step unsound;
+  no weaker stability claim substituted. Mechanism ℓ_n = 3^{−n}ℓ₀, Γ_n ∝
+  (−1)ⁿ3^{−n/2}; R_f(3π/2, s); Thm scale-resonance (asserted); Thm emergence-
+  fractal dim = log2/log3 (self-consistent counting given the mechanism).
+- Thm no-blowup now "conditional on VorticityAPrioriBound" (antecedent
+  corrected 2026-11-28 from Route A; 2026-12-01 Step 4 "vorticity remains
+  bounded" was the opposite — display gives |ω| ~ C/r, a blow-up RATE; Step 5
+  unconditional C^∞ overshoot scoped). Scope note 2026-07-23/11-14/11-28.
+- Thm emergence-consciousness ch₂(ℰ) = 0.95 + 0.05·H/H_max: **correction
+  2026-10-03** — helicity is pseudoscalar, range [0.90,1.00], fails for H<0,
+  not parity-invariant (mirror of conscious point is unconscious; a counter-
+  rotating pair contains both handednesses by construction); H_max undefined;
+  H is global so "helicity at a point" has no referent; density h diverges
+  with oscillating sign; proof sketch never mentions H. Prop brain-as-vortex
+  (CSF) — speculative. Tornado/hurricane/superfluid/BEC examples; "vortex
+  computing" gates; energy applications — speculative engineering.
+- **STRUCTURAL DEFECT**: line 685 begins mid-paragraph ("Hence NS_Solution u
+  u0 ↔ …") directly after the Energy Applications list — the opening of the
+  2026-08-06 typed-layer audit paragraph is missing (header/lead-in lost).
+  Content of that audit: typed Fujita–Kato layer is VACUOUS — local ≡ global
+  (`fujitaKatoLocalSolution_iff_timeGlobal`, horizon _T discarded),
+  conditional discharge is identity, linearised ≡ full, `bilinearOp := 0`,
+  `PicardFixedPointProp` carries literal ∧ True; must not be cited as
+  substrate NS content (incl. `PFSubstrateConsequences.NS_via_substrate`).
+  31-file `PF/NavierStokes/FujitaKato1964/` analytic layer (Leray projector,
+  heat semigroup, Schwartz/Sobolev) is real and NOT implicated. Record
+  codex/AUDIT_RESPONSE_2026-08-06.md §4.1.
+- **FALSIFIED (2026-10-30)**: substrate-to-observable map NS row —
+  σ(3π/2) = −1.3080 (sign kernel-proven, AlphaNSSigmaNegative_r229) vs
+  Kolmogorov −5/3 = −1.6667, miss 0.359; not rescued by IK −3/2. Joint test
+  (with ch25 tilt 0.86σ) "does not support the map". Record
+  codex/THE_MAP_2026-10-11.md §3.2.
+- `VortexStretchingBoundedHypothesis` discharged at every Galerkin n
+  (909d944f, PF/NS3DVortexStretchingBoundedDischarge.lean) — necessary not
+  sufficient; `fractalEmergenceNoBlowup` REPOINTED 2026-11-27 from Unit
+  placeholder ("∀ Unit ∃ Unit True", α-independent) to VorticityAPrioriBound;
+  gravestone Referee/FractalEmergenceNoBlowupGravestone_2026_11_27.lean.
+- Ledger 2026-12-01: OPEN (Clay) / PROVEN Galerkin / CORRECTED Step 4–5 /
+  HEURISTIC / FALSIFIED map row / VACUOUS typed layer / REPOINTED / NOT AN
+  ANCHOR (α_NS = 3π/2 asserted; Clay lists NS Active; settled anchors = one,
+  Poincaré).
+- External work § (amended 2026-10-21): Córdoba–Martínez-Zoroa(–Zheng) forced
+  blow-up; Buckmaster–Alpöge Lean Euler blow-up 2026-08-22 (unforced Euler);
+  OpenAI 2026-09-08 166-page NS-with-forcing + Euler Lean (alternatives C/D,
+  prize declined); Clay-aimed claim contested (arXiv:2610.08144); Tao
+  clarified rumours. "Settled anchor" framing retired. Two Lean Poincaré
+  formalisations "claimed, not established". Note the bullet still cites
+  `VortexStretchingBoundedHypothesis` + `NS3DVortexStretchingObstruction.lean`
+  as the substrate reduction — pre-11-10 wording, mildly stale.
+- "Comparative Alignment: multifractal cascades" § — Status Marker
+  "⊗ Computed — Matches experimental and DNS results" with no ζ_p numbers,
+  no f(α_h) construction, and "plateau set by α = √2" (α_NS is 3π/2) —
+  **unledgered, STALE** (claims match without data).
+- ch₂ paragraph: NOT present. Intuitive intro still says "We will prove
+  global existence by showing singularities cannot occur" (line 110) — STALE.
+  Exercise 7 asks to "analyze linear stability of a counter-rotating pair"
+  after the chapter records it is Crow-unstable — fine as exercise, but
+  answer key would differ from earlier printing.
+
+### ch23_yang_mills.tex (1022 lines) — Yang–Mills existence and mass gap
+- Objectives present the mass-gap construction Δ = ħc·ω_c·π/10 "together
+  with its refutation". **Positive result**: lattice reflection positivity
+  for Wilson action on finite even periodic SU(2) lattices —
+  `wilson_reflection_positivity_of_continuous` (PF/YangMills/WilsonFubiniClosed_r385.lean,
+  2026-10-29) and `wilson_reflection_positivity_of_L2_strong` (f29288c4,
+  2026-11-13; StronglyMeasurable + MemLp 2 + supportedOnPlusZero; five
+  extension steps closed 11-11→11-13). First OS axiom only; no thermodynamic
+  limit; SU(2) only. Clay (SU(3) continuum + gap) OPEN.
+- α = 2 "gauge duality"; Def R_f(2,s); **Thm alpha-2-properties is FALSE as
+  stated**: since D(n) ∈ ℤ, e^{2πiD(n)} ≡ 1 ⇒ R_f(2,s) = ζ(s); "R_f(2,s) ~ s²
+  Gaussian suppression" false (ζ(s) → 1); "ρ(ω) = Re R_f(2,1/ω) has zeros,
+  first at ω_c = 2.13198462" — **REFUTED** (ζ(0.469) = −1.3462; apparent
+  crossing at ω = 1 is ζ's pole). Prop modulation-properties (UV Gaussian,
+  IR → 1, positivity) all false for ℳ(s) = exp[−ζ(s)] — unflagged at the
+  Prop itself; regularisation comparison table "Fractal: Natural continuum
+  limit" — stale.
+- §Spectral embedding of SU(2)×U(1) (Weinstein bridge): hand-numbered
+  "Definition 23.1 / Prop 23.1 / Cor 23.1 / Eq (23.7)" outside the theorem
+  environments; uses projective limit 𝒻_α = lim N(H_k) ⊗_min F_α (ch04's
+  collapsing-to-zero form); figure fig23_2 absent, \includegraphics
+  commented out; claims "Weinstein's unification emerges as low-order n ≤ 3
+  approximation" — "In the next subsection we compare…" but no such
+  subsection follows. Prose, no Lean, unledgered.
+- Thm ym-measure-exists made **conditional** (2026-11-28) on (i) nuclearity,
+  (ii) C normalised/pos-def/continuous, (iii) σ-additivity (= Minlos
+  condition itself) — none established. Axiom `bochner_minlos_existence` +
+  consumers `yang_mills_measure_exists_proven` etc. DELETED 2026-05-10/14
+  (PF/BochnerMinlos.lean). Bochner half PROVEN in PF/CylindricalMeasures.lean
+  (pos_def_hermitian, |C| ≤ 1, modulus inequality, continuity-from-0,
+  charFun_positive_definite, finite_dim_bochner_uniqueness; Gaussian
+  witnesses ℝⁿ, ℝ⁴); functional→measure map is `Measure.dirac 0` placeholder;
+  σ-additivity is a definition; Mathlib lacks nuclear-space typeclass, Bochner
+  existence, Lévy continuity.
+- Thm mass-gap-ym: "hypothesis has no instance"; 420.43 MeV withdrawn (was
+  ħc × 2.1309, π/10 absent, ω altered in 4th decimal); formula gives 132.148;
+  corrected resonance condition (s* ≥ 0.9954 ⇒ ω ≤ 1.0046) caps at **62.3 MeV
+  for every α**, 23.7× below lattice 0⁺⁺ 1475 MeV. Lattice "validation"
+  WITHDRAWN (apparent 400–500 MeV match coincidental). Surviving: glueball
+  RATIOS m_{2⁺⁺}/m_{0⁺⁺} = √(8/3) = 1.633 (lattice 1.50–1.70), m_{0⁻⁺}/m_{0⁺⁺}
+  = √3 = 1.732 (1.60–1.80) — no derivation of the ratios shown either;
+  printed masses 686.37/728.49 inconsistent with own Δ (686.56/728.21).
+- Thm area-law σ = Δ²/(4πħc) = (440.21 MeV)² **REFUTED**: dimensionally
+  MeV/fm not MeV², evaluates to 71.29 not 1.938×10⁵; √σ ≈ 440 MeV is lattice
+  input. Yet the Thm/proof/intuitive "QCD string" box still stand unannotated
+  in body (only Exercise 4 + table + ledger correct them) — **STALE**.
+- Thm universal-factor π/10 (YM, PvsNP Δ_comp = (1/√2 − 1/(φ+¼))·π/10, RH
+  phase, NS spacing) — asserted; keyidea "π/10 is the universal exchange rate
+  between observation and reality". §Consciousness: ch₂(YM) = 0.95 + (α −
+  3/2)/10 = 1.00 (formula invented; same shape as ch21's); "perfect
+  crystallization" explains confinement; QED-vs-QCD argument. All ASSERTED,
+  not ledgered explicitly (ledger lists only kernel/refuted/withdrawn items).
+- Asymptotic freedom §: standard one-loop formula; "fractal modulation
+  e^{−cs²}" claim stale (ℳ = e^{−ζ(s)}); records: codex/rf_falsification_checks_2026-08-06.py,
+  AUDIT_RESPONSE_2026-08-06.md §2.3, STEELMAN_2026-08-06.md §6,
+  YM_BUILD_PLAN_STALE_2026-10-29.md. Fubini boundary-weight defect repaired
+  (Φ_i := exp(−βS₀/2)Φ_{R,i}; r383→r385); θ acts as identity on Λ₀ (r384).
+- Ledger 2026-11-24 (+11-27/28): KERNEL-VERIFIED reflection positivity;
+  REFUTED Δ; REFUTED σ; WITHDRAWN lattice agreement; RETAINED AS PROPOSAL
+  (confinement = destructive interference; ratios); OPEN Clay; WITHDRAWN
+  measure existence → conditional; KERNEL-VERIFIED Bochner half; **VACUOUS
+  gravestoned**: `YangMillsExistenceAndMassGap` and
+  `fractalYMLevel1LiftsToContinuum` ≡ True (Referee/YangMillsPlaceholderGravestones_2026_11_27.lean);
+  no repoint available (unlike NS) — `ym_free_while_ns_carries_the_open_estimate`.
+- Conclusion (scope 2026-10-25) consistent. Exercises 2–5 rewritten as
+  "corrected exercises" (good model for other chapters); exercise 6
+  "lattice m_{2⁺⁺} ≈ 600–700 MeV" stale vs 1475×1.63 ≈ 2400; exercise 7 uses
+  σ = 0.193 GeV² (lattice input, ok); exercise 8 "verify ch₂(YM) = 1.0" stale.
+  Research problems 2,3,6,7 reworded 2026-11-24.
+- Cross-ref: CLAUDE.md notes appB's 0.7329 GeV mass gap matches neither
+  420.43 nor 62.3 ceiling. ch₂ paragraph: NOT present. Intuitive intro still
+  states "Δ ≈ 420 MeV" as fact (line 45) and "forbidden zone … ≈ 420 MeV"
+  (line 129) — STALE.
