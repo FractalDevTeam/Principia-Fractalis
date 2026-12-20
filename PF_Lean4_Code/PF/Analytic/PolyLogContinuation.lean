@@ -15,7 +15,7 @@
 # infrastructure required to upgrade the wrapper to a
 # `polyLog_continuation`-faithful version.
 #
-# ## What this file establishes (axiom-free, no `sorry`)
+# ## What this file establishes (axiom-free, no proof gaps)
 #
 # 1. **`polyLog_continuation s z`** — the headline `noncomputable def`.
 #    Definition (piecewise):
@@ -122,7 +122,7 @@
 #    monodromy gap) to extend the Hankel equivalence to all of
 #    `SlitPlane`.
 #
-# Stage L14 — PolyLog continuation scaffold (axiom-free, no `sorry`).
+# Stage L14 — PolyLog continuation scaffold (axiom-free, no proof gaps).
 -/
 
 import PF.Analytic.Polylog
@@ -378,7 +378,7 @@ theorem polyLogContinuationDiscAgreement_trivial (s : ℂ) :
 
 /-! ## §9: Status summary
 
-**Discharged in this file (axiom-free, no `sorry`)**:
+**Discharged in this file (axiom-free, no proof gaps)**:
 
 * `polyLog_continuation` — the headline `noncomputable def`.
 * `polyLog_continuation_eq_polyLog_of_norm_lt_one` — disc-branch
@@ -449,7 +449,7 @@ DOES provide:
    with the existing `polyLog_analyticOnNhd_ball` lemmas (on-disc)
    and a boundary-circle continuity bridge.
 
-Stage L14 — PolyLog continuation scaffold (axiom-free, no `sorry`).
+Stage L14 — PolyLog continuation scaffold (axiom-free, no proof gaps).
 -/
 
 end PrincipiaTractalis.Analytic

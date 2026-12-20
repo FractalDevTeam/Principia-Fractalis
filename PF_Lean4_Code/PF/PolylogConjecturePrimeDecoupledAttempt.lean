@@ -76,7 +76,7 @@ canonical pair, (B) is what the Wave 41B no-go binds, (C) is unchanged.
 
 ## Axiom budget
 
-ZERO project axioms, ZERO sorries. All theorems below depend only on
+ZERO project axioms, ZERO proof gaps. All theorems below depend only on
 `[propext, Classical.choice, Quot.sound]`.
 
 ## Scope statement

@@ -42,7 +42,7 @@ because:
   * Therefore `LinearMap.IsSymmetric.continuous` cannot be invoked on
     the partial map.
 
-## What this file delivers (axiom-free, no sorry)
+## What this file delivers (axiom-free, no proof gaps)
 
 1. **`stdBasis α n`** — concrete column vectors `T(e_n) + V_α(e_n) ∈ EllTwoNat`,
    each a finite linear combination of standard basis vectors.
@@ -79,7 +79,7 @@ because:
 
 ## Axiom budget
 
-Zero project axioms, zero sorries. Uses only mathlib +
+Zero project axioms, zero proof gaps. Uses only mathlib +
 `PF.Operators.VAlphaExplicit` + `PF.Operators.KatoRellichDischarge`.
 `#print axioms` is expected to be `[propext, Classical.choice, Quot.sound]`.
 
@@ -377,7 +377,7 @@ this file or on the inner-product verification — it stems from
 
 ## Axiom budget
 
-Zero project axioms, zero sorries.
+Zero project axioms, zero proof gaps.
 -/
 
 end PrincipiaTractalis.Operators

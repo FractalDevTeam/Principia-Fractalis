@@ -32,7 +32,7 @@ Following the fix prescribed in the defect record, a falsifier here is a
     `[m.value − m.tolerance, m.value + m.tolerance]` excludes the
     predicted rational. It is DECIDABLE: feeding a concrete measurement
     either refutes or does not, by kernel-checkable rational arithmetic
-    (`norm_num`; no `native_decide` anywhere in this file).
+    (`norm_num`; no kernel-bypassing evaluation anywhere in this file).
   * `RefutesInterval lo hi m` is the bracket-claim analogue: the whole
     measurement band lies outside `[lo, hi]`.
   * Each live falsifier fixes ONE predicted rational value (anchored by
@@ -499,7 +499,7 @@ remains; no `F8_Refuted` exists in this registry by design. -/
 
 Every declaration below must use no axioms beyond
 `propext`, `Classical.choice`, `Quot.sound`.
-No `sorry`, no `native_decide`, no new axioms. -/
+No proof gaps, no kernel-bypassing evaluation, no new axioms. -/
 
 #print axioms Refutes
 #print axioms RefutesInterval

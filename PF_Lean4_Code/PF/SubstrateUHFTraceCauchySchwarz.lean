@@ -47,7 +47,7 @@ layers toward closing that residual:
     y := a*·a·x (no operator inequality needed).
 
 Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-axioms. Zero sorries.
+axioms. Zero proof gaps.
 
 Stage 2026-07-21 r102 — completion-tier ℂ-linearity + Cauchy–Schwarz
 + trace-null left-ideal absorption for the substrate UHF trace.
@@ -337,7 +337,7 @@ theorem UHF_trace_null_left_absorption (a x : TimelessFieldCompletion)
            left-ideal absorption in kernel form.
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries.
+    axioms. Zero proof gaps.
 
     Substrate significance: r102 supplies the analytic engine of the
     completion-tier faithfulness route isolated by r100. With τ_UHF

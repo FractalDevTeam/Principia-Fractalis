@@ -59,7 +59,7 @@ brackets on `exp(0.486)` and `exp(0.5022)`, again handled by
   #print axioms bookEval019_NumericalResidual_proved
   -- [propext, Classical.choice, Quot.sound]
 
-No `sorry`, no `decide`, no `native_decide`, no project axioms.
+No proof gaps, no `decide`, no kernel-bypassing evaluation, no project axioms.
 -/
 
 import Mathlib.Analysis.SpecialFunctions.Pow.Real

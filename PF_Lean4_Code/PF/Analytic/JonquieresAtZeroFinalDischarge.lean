@@ -44,7 +44,7 @@ Hence ANY future discharge of the classical germ hypothesis at
 project has been pursuing) instantly closes the entire disc-agreement
 chain at `s = 0`.
 
-## What this file delivers (axiom-free, no `sorry`)
+## What this file delivers (axiom-free, no proof gaps)
 
 1. **`jonquieresExpansionEqualsGeomFrequentlyAtHalf_of_germ`** — the
    reduction: germ identity at `(0, 1/2)` ⟹ frequent geometric/
@@ -216,7 +216,7 @@ theorem discAgreementReduced_at_zero_of_germ
 
 /-! ## Architecture summary
 
-**This file establishes (axiom-free, no `sorry`)**:
+**This file establishes (axiom-free, no proof gaps)**:
 
 * `nhdsNE_half_neBot` — `Filter.NeBot (𝓝[≠] (1/2 : ℂ))`.
 * `frequently_eq_of_eventuallyEq_punctured` — generic transfer:

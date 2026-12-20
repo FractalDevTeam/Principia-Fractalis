@@ -25,7 +25,7 @@ integrals) are needed to discharge them.
        discharge).
   §6 — Capstone bundling.
 
-Axiom-free. Zero `axiom`, zero `sorry`, zero `admit`.
+Axiom-free. Zero `axiom`, zero proof gaps, zero `admit`.
 
 Author: Pablo Cohen (formalization, 2026-06-06)
 -/

@@ -68,7 +68,7 @@ source.
 
 ## Axiom budget
 
-ZERO project axioms, ZERO sorries. All theorems depend only on
+ZERO project axioms, ZERO proof gaps. All theorems depend only on
 `[propext, Classical.choice, Quot.sound]`.
 -/
 
@@ -461,7 +461,7 @@ theorem ibm_measurement_NP_close_to_alpha_NP :
          contribution is REFEREE-REPRODUCIBILITY, not weakening of
          propositional strength.
 
-    Status: ZERO project axioms, ZERO sorries. -/
+    Status: ZERO project axioms, ZERO proof gaps. -/
 theorem polylog_ibm_empirical_pin_discharge_capstone :
     -- (D1) IBM measurement def values
     ibm_measurement_RH_peak = (1.5 : ℝ) ∧

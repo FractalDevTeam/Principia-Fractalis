@@ -107,7 +107,7 @@ Bundles into a single referee-citable theorem:
     function, axiom-free, evaluating to the LMFDB values at `p = 5, 7, 11`.
 
   * **(VERDICT d) delivered**: per-prime concrete verification against
-    LMFDB closed via `decide` / `native_decide` on the finite enumeration.
+    LMFDB closed via `decide` / kernel-bypassing evaluation on the finite enumeration.
 
   * **NOT DELIVERED**: the general `WeierstrassCurve ℚ → ℕ → ℤ` function
     (requires a Lean-side minimization algorithm — `Mathlib`'s
@@ -121,8 +121,8 @@ Bundles into a single referee-citable theorem:
 
 ## Build
 
-ZERO project axioms. ZERO sorries. The arithmetic verifications use
-`native_decide` over `ZMod p` for `p ∈ {5, 7, 11}` (small finite computation,
+ZERO project axioms. ZERO proof gaps. The arithmetic verifications use
+kernel-bypassing evaluation over `ZMod p` for `p ∈ {5, 7, 11}` (small finite computation,
 decidable equality on `ZMod p × ZMod p`).
 
 Depends on:
@@ -432,7 +432,7 @@ theorem frobeniusTraceGap_content_witness : FrobeniusTraceGap :=
       `WeierstrassCurve/Reduction.lean` but not a global algorithm),
       (b) the Tate algorithm for bad-reduction primes (not in mathlib).
 
-    * The verifications at `p ∈ {5, 7, 11}` go through `native_decide` on
+    * The verifications at `p ∈ {5, 7, 11}` go through kernel-bypassing evaluation on
       the finite `Finset.filter` over `ZMod p × ZMod p`. Axiom-free.
 
     * The bad prime `p = 2` (where `Δ = 64 ≡ 0 mod 2`) is NOT handled.

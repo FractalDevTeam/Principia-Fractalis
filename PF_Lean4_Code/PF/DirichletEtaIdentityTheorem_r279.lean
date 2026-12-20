@@ -105,7 +105,7 @@ unchanged; all six Clay axes still ONE bundle.
   r271 four-ingredient Dirichlet 1858 residual, plus the named-residual
   reduction of the analytic-extension existence.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`.
 Kernel-only.
 -/
 

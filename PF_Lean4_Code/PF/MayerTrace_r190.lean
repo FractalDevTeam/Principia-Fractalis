@@ -42,8 +42,8 @@ truncated traces, which is what the classical trace formula evaluates it to.
 Nuclearity/Lidskii for the infinite system remains open (r188 record).
 Selberg/RH connections: none claimed.
 
-Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-08-04.
 -/

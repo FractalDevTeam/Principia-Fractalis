@@ -19,7 +19,7 @@ Duplicates with t = 15 substitution:
 - assembled integral lower bound `int_lower_15`;
 - endpoint `Xi_15_pos` and definitional bridge to `Xi_Positive_At_15`.
 
-Zero project axioms, no `sorry`, no `native_decide`.
+Zero project axioms, no proof gaps, no kernel-bypassing evaluation.
 -/
 import PF.Analytic.XiOnLineZeroCoreT15
 import PF.Analytic.XiOnLineZeroConstants

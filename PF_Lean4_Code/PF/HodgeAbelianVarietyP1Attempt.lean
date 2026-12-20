@@ -113,7 +113,7 @@ to encode `E₁ × E₂ × E₃` typeclass-instantiationally, not enough to
 
 ## Status
 
-Zero `sorry`. Zero project `axiom`. Only `propext`, `Classical.choice`,
+Zero proof gaps. Zero project `axiom`. Only `propext`, `Classical.choice`,
 `Quot.sound`.
 
 ## References

@@ -51,7 +51,7 @@ gives `≈ 0.36374 < (√3 − 1)/2 ≈ 0.36603`. Margin ≈ 0.0023.
   to below the σ = 1/2 threshold — the tightest algebraically-clean
   Hodge bracket obtainable at HEAD.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.AlphaHodgeUpperBracketCantor_r243

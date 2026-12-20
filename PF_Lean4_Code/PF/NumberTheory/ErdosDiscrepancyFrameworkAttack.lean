@@ -86,7 +86,7 @@ sibling Twin Prime / Goldbach / Beal / abc attacks.
 
 ## Axiom budget
 
-Zero project axioms, zero sorries.
+Zero project axioms, zero proof gaps.
 
 Author: Pablo Cohen. 2026-06-03.
 -/

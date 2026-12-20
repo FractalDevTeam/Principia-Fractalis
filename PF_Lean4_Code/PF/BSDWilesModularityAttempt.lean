@@ -83,7 +83,7 @@ two curves.
 
 ## Build
 
-ZERO project axioms. ZERO sorries. The conclusion uses only the
+ZERO project axioms. ZERO proof gaps. The conclusion uses only the
 encoded hypotheses, applied via `.elim` / `.intro`. No `decide` on
 the modularity implication itself — only on the LMFDB-anchored
 conductor and Frobenius-trace data.

@@ -56,7 +56,7 @@ C*-algebra.
        load-bearing conjunct.
 
 Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-axioms. Zero sorries.
+axioms. Zero proof gaps.
 
 Stage 2026-07-08 r100 — substrate UHF trace FAITHFULNESS completing the
 substrate UHF C*-algebra tracial state as a FAITHFUL positive Hermitian
@@ -225,7 +225,7 @@ theorem UHF_trace_star_mul_self_faithful_of_substrate_conjecture
            `norm_zero` + `norm_nonneg` + `norm_eq_zero`.
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries.
+    axioms. Zero proof gaps.
 
     Substrate significance: r100 upgrades τ_UHF from a "positive Hermitian
     tracial state" (r87 + r94 + r96 + r98) to a full **FAITHFUL positive

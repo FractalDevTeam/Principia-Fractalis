@@ -36,8 +36,8 @@ HONEST SCOPE.  This is the *conditional* rank bound.  Establishing
 r153 (rational interval arithmetic on `canheight_window`); the unconditional
 flag is r154.  Nothing here asserts a value for the regulator.
 
-Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-07-28.
 -/

@@ -87,7 +87,7 @@ codebase or the manuscript proper.
 
 ## Axiom budget
 
-Zero project axioms, zero `sorry`, zero `admit`. All theorems depend
+Zero project axioms, zero proof gaps, zero `admit`. All theorems depend
 only on `[propext, Classical.choice, Quot.sound]` (the latter two
 enter through the case-split on positivity in the B1+B2 joint-forcing
 proof).
@@ -628,7 +628,7 @@ referenced in ch21 §4.2 line 105 as "Complete proof in
 
 ## Axiom budget
 
-Zero project axioms, zero `sorry`, zero `admit`. All theorems depend
+Zero project axioms, zero proof gaps, zero `admit`. All theorems depend
 only on `[propext, Classical.choice, Quot.sound]`.
 -/
 

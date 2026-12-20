@@ -88,7 +88,7 @@ level and therefore cannot be removed by passing to the limit. `A_k` is taken as
 `M_{3^k}(ℂ)`, which is what the Glimm UHF tower at `3^∞` gives; the file does not
 re-derive the substrate, which is `T_infinity_rigidity`'s business.
 
-No `sorry`, no `native_decide`, no project axioms.
+No proof gaps, no kernel-bypassing evaluation, no project axioms.
 -/
 import PF.Grothendieck.FractalJIdentification_2026_11_30
 import Mathlib.Data.Matrix.Basis

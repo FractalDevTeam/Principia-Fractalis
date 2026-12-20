@@ -149,7 +149,7 @@ one used.**  The multiplicative fallback `chi_pow_succ` and the real-valued
 * `PF/EulerFactorThree_r214.lean` — `digitSum3`, `digitSum3_pow_mul`
 * `PF/DigitWordSystem_r218.lean` — `sum_wordWeight`, `chi`
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`.
 Axiom audit at the end of the file.
 -/
 

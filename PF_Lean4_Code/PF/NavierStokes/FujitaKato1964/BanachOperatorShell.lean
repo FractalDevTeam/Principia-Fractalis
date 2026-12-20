@@ -57,7 +57,7 @@ the `H^{1/2}` space, and why the product estimate (step 3) is the
 load-bearing step — not a mechanical lift.
 
 Three-axiom bar: every declaration kernel-clean
-`[propext, Classical.choice, Quot.sound]`. No sorry.
+`[propext, Classical.choice, Quot.sound]`. No proof gaps.
 
 SPDX-License-Identifier: Apache-2.0
 Author: Pablo Cohen. 2026-10-17.

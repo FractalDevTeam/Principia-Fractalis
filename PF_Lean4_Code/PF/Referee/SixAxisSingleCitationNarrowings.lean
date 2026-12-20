@@ -73,7 +73,7 @@ content plus the BRIDGE that names the residual."
   closing each named gap remains the published content of the
   respective open conjecture.
 
-Build: ZERO project axioms. ZERO sorries. Single-aggregation file.
+Build: ZERO project axioms. ZERO proof gaps. Single-aggregation file.
 -/
 
 import PF.Analytic.RHSurjectivityViaHilbertPolya

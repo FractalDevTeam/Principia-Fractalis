@@ -124,7 +124,7 @@ remains open is whether `RHShortestChain` itself holds.
 
 ## Axiom budget
 
-ZERO project axioms. ZERO `sorry`. ZERO `admit`. All theorems
+ZERO project axioms. ZERO proof gaps. ZERO `admit`. All theorems
 depend only on `[propext, Classical.choice, Quot.sound]`.
 
 Author: Pablo Cohen (Wave 56 direct-discharge attempt)

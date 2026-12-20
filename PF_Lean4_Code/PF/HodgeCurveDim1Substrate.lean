@@ -54,13 +54,13 @@ What this file DOES achieve:
     content the Wave-13 discharge was missing (its witnesses were
     structural placeholders, not divisor data).
 
-  * **No demotion, no axiom, no sorry**. The witnesses are concrete
+  * **No demotion, no axiom, no proof gaps**. The witnesses are concrete
     `Finset`s and the σ, rank, λ values are exactly the Wave-6
     anchors. The dim=1 ambient is honestly built from below.
 
 ## Status
 
-Zero `sorry`. Zero project `axiom`. Only `propext`, `Classical.choice`,
+Zero proof gaps. Zero project `axiom`. Only `propext`, `Classical.choice`,
 `Quot.sound` (the Lean 4 standard kernel axioms).
 
 ## Relation to Wave 13 (`HodgeCrystallizationH3Discharge`)

@@ -31,7 +31,7 @@ this segment the argument `3u` may cross `kπ/2` critical points; v3's
 critical-point enumeration automatically encloses extrema correctly.
 
 Three-axiom bar: every top-level declaration prints
-`[propext, Classical.choice, Quot.sound]`.  No sorry, no native_decide,
+`[propext, Classical.choice, Quot.sound]`.  No proof gaps, no kernel-bypassing evaluation,
 no `interval` tactic, no project axioms.
 
 SPDX-License-Identifier: Apache-2.0

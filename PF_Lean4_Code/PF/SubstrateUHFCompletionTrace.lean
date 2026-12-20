@@ -41,7 +41,7 @@ compatibility) or an alternative substrate-native construction —
 is substrate residual for r87.
 
 Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-axioms. Zero sorries.
+axioms. Zero proof gaps.
 
 ## What r86 establishes
 
@@ -243,7 +243,7 @@ theorem substrate_UHF_trace_from_pre_trace :
            target of the UHF trace on completion.
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries.
+    axioms. Zero proof gaps.
 
     Substrate significance: r86 kernel-verifies the level-k analytic
     scaffolding (1-Lipschitz + UC) coming from r85b, AND the

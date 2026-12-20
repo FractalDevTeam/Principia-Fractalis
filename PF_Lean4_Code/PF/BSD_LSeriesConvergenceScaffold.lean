@@ -140,7 +140,7 @@ G5 — analytic continuation).
 
 ## Build
 
-ZERO project axioms. ZERO sorries. The four `Prop`s are encoded; (A1)
+ZERO project axioms. ZERO proof gaps. The four `Prop`s are encoded; (A1)
 and (A2) are theorem-level provable from Wave 51F point-counting; (A4)
 carries a placeholder discharge matching the Wave 51G / 52G encoding
 style. (A3) is, since 2026-07-24, a REAL analytic statement proved

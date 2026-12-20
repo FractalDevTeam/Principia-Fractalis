@@ -103,7 +103,7 @@ is discharged by:
 
 ## Build
 
-ZERO project axioms. ZERO sorries. Pure composition over the existing
+ZERO project axioms. ZERO proof gaps. Pure composition over the existing
 Wave 47B / Wave 55C / Wave 58 / `YMContinuumLiftAttempt` infrastructure.
 
 Author: Wave 58 CONTINUUM CLAY DISCHARGE, 2026-06-02.

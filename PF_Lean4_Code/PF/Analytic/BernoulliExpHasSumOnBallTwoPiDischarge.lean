@@ -322,7 +322,7 @@ end PrincipiaTractalis.Analytic.Sheaf
 /-!
 ## Manifest
 
-This file delivers (axiom-free, no `sorry`):
+This file delivers (axiom-free, no proof gaps):
 
 * `bernoulliFn` — the canonical extended function (= `1` at `v = 0`,
   `v / (exp v - 1)` elsewhere).

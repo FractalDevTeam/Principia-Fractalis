@@ -41,7 +41,7 @@ substructures are forced.
 The substrate's reach now includes the H₃-anchored ALGEBRAIC structure
 of 5 of the 9 framework α-values.
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen. 2026-06-11.
 -/

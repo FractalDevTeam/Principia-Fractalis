@@ -74,7 +74,7 @@ compactness of the unit ball + norm-preservation under compact `T`.
 
 ## Build state
 
-ZERO project axioms. ZERO `sorry`. Builds against the same mathlib
+ZERO project axioms. ZERO proof gaps. Builds against the same mathlib
 snapshot as the parent file.
 -/
 
@@ -317,7 +317,7 @@ proved above.
 
 ## Build state
 
-ZERO project axioms. ZERO `sorry`. Builds against the same mathlib
+ZERO project axioms. ZERO proof gaps. Builds against the same mathlib
 snapshot as `PF.Analytic.CompactSelfAdjointNatEigenvalueWeylDecayDischarge`.
 -/
 
@@ -390,7 +390,7 @@ theorem rayleighSupremumAttainedUniversally_iff_mathlibPR3
 
     This theorem records the **end-to-end discharge composite**: given
     mathlib's PR-3 as a hypothesis, (W1) holds on any complex Hilbert
-    space. NO `sorry`, NO project axiom. -/
+    space. NO proof gaps, NO project axiom. -/
 theorem compactSelfAdjointDiscreteEigenvalueEnumeration_of_mathlibPR3
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
     [CompleteSpace H]

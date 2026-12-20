@@ -111,7 +111,7 @@ genuine paraproduct content) remains mathlib-pending.
   bilinear at `s > 5/2`" is now ENCODED as a named Lean Prop
   with axiom-free substrate witness.
 
-ZERO project axioms. ZERO `sorry`s. ZERO `admit`s.
+ZERO project axioms. ZERO proof gaps. ZERO `admit`s.
 
 Author: Pablo Cohen (formalization, Wave 52C Kato bilinear encoding)
 Date: 2026-05-31

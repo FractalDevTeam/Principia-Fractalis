@@ -100,7 +100,7 @@ is unchanged by the envelope; the **amplitude** grows toward the past.
    `chi_norm_unity_at_odd_integer` / `chi_norm_unity_at_half_integer`.
 §5 Corpus miss: α_NS = 3π/2 excluded via `irrational_three_pi_div_two`.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.SigmaAbscissa_r212

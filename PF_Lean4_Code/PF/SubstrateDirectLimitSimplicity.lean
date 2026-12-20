@@ -69,7 +69,7 @@ obvious way) is recorded in the M3.3 target note at the end of this
 file's capstone docstring.
 
 Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-axioms. Zero sorries.
+axioms. Zero proof gaps.
 
 Stage 2026-07-22 r105 — matrix-level and direct-limit-tier
 simplicity: every two-sided ideal of every substrate matrix level
@@ -337,7 +337,7 @@ theorem directLimit_twoSidedIdeal_bot_or_top
            of the substrate UHF direct limit.
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries.
+    axioms. Zero proof gaps.
 
     Substrate significance: r105 discharges the direct-limit tier of
     Glimm's 1960 simplicity theorem for the substrate UHF tower. The

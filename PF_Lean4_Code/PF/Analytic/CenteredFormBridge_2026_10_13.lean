@@ -36,7 +36,7 @@ r325) and the line `t ↦ 1 + it : ℝ → ℂ` is differentiable. The per-box R
 specialisations state the sign claim as a function of `(center value, derivative
 modulus bound L on `deriv edgeRe` / `deriv edgeIm`, box radius r, strict margin)`.
 
-### No sorry / native_decide / axiom / Prop := True. autoImplicit off. Additive.
+### No proof gaps / kernel-bypassing evaluation / axiom / Prop := True. autoImplicit off. Additive.
 
 SPDX-License-Identifier: Apache-2.0
 Author: Pablo Cohen. 2026-10-13.

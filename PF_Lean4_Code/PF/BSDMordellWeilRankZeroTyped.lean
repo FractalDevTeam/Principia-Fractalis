@@ -83,7 +83,7 @@ where:
 
 ## Build
 
-ZERO project axioms. ZERO sorries. All routing through the encoded
+ZERO project axioms. ZERO proof gaps. All routing through the encoded
 hypotheses from Wave 51G + Wave 53F. Single-implication cascade per
 `PF/PolylogIBMEmpiricalGaloisCascade.lean`.
 

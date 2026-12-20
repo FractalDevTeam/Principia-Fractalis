@@ -12,7 +12,7 @@ This file attacks the **load-bearing open theorem**
 `PF/Analytic/PolyLogHankelRealization.lean`) for `s : ℂ` with
 `0 < Re s < 1`.
 
-## What this file delivers (PROVEN — no sorry, no axioms)
+## What this file delivers (PROVEN — no proof gaps, no axioms)
 
 The full **existence** of the extension requires multi-month
 analytic-continuation work (Hankel contour, Jonquières expansion;

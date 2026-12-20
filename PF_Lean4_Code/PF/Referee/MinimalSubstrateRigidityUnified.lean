@@ -50,7 +50,7 @@ There is no freedom in the substrate-α tuple. Any consistent
 α-assignment under 9 minimal constraints + the anchor IS the
 framework's α-assignment.
 
-ZERO project axioms. ZERO sorries. Pure algebra over reals.
+ZERO project axioms. ZERO proof gaps. Pure algebra over reals.
 
 Author: Pablo Cohen. 2026-06-11.
 -/

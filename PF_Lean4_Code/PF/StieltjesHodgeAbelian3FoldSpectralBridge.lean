@@ -65,7 +65,7 @@ This file builds:
   8. Capstone `stieltjes_hodge_abelian_3fold_spectral_bridge_capstone`
      bundling all of the above.
 
-ZERO project axioms; ZERO `sorry`; ZERO `admit`. `#print axioms`
+ZERO project axioms; ZERO proof gaps; ZERO `admit`. `#print axioms`
 returns only `[propext, Classical.choice, Quot.sound]` for every
 theorem.
 

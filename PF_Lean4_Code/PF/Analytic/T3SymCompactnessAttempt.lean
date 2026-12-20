@@ -100,7 +100,7 @@ the formal content (the implication compactness ⟹ Mercer-tail ⟹
 spectral theorem ⟹ RH precondition), all of which is already in this
 codebase or in mathlib.
 
-ZERO new project axioms; ZERO `sorry`.
+ZERO new project axioms; ZERO proof gaps.
 
 Stage T3 — `IsCompactOperator T3_sym` named-open structural upgrade.
 -/

@@ -35,7 +35,7 @@ QC prediction.
 The substrate's reach now extends to quantum computing: the maximum
 speedup factor is forced parametrically by the P/NP eigenvalue gap.
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen. 2026-06-11.
 -/

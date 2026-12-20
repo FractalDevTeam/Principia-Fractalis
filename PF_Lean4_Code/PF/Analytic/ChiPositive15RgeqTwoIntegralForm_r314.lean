@@ -41,7 +41,7 @@ absolute-value + tail-nonneg + `Integrable.mono'`. r314c uses `hasSum_geometric`
 + termwise domination. r314d uses `Real.exp` Taylor bounds. Splitting reduces
 cognitive/verification load per landing while each step removes a dependency.
 
-Standing rules absolute: no `sorry`, no `native_decide`, no floating-point-as-proof,
+Standing rules absolute: no proof gaps, no kernel-bypassing evaluation, no floating-point-as-proof,
 no hidden oracle, no assumed transcendental enclosure.
 
 ## What r314 delivers

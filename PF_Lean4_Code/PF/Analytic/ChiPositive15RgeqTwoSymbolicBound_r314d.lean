@@ -27,7 +27,7 @@
 NOT a numerical discharge. Symbolic bound in mathlib primitives (`Real.exp`,
 `Real.pi`). Rationalization to explicit rational `E < 10^(-6)` is r314e.
 
-Standing rules absolute: no `sorry`, no `native_decide`, no floating-point-as-proof,
+Standing rules absolute: no proof gaps, no kernel-bypassing evaluation, no floating-point-as-proof,
 no hidden oracle, no assumed transcendental enclosure.
 
 ## What r314d delivers

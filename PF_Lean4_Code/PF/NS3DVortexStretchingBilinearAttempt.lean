@@ -83,7 +83,7 @@ one residual concrete Prop**. Distance from Clay:
   Sobolev gap; the bilinear step itself has been factored through
   mathlib's `orthogonalProjection_norm_le`.
 
-ZERO project axioms. ZERO `sorry`s. ZERO `admit`s.
+ZERO project axioms. ZERO proof gaps. ZERO `admit`s.
 
 Author: Pablo Cohen (formalization, Wave 36 bilinear-bound attempt)
 Date: 2026-05-30

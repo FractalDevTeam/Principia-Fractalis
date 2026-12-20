@@ -31,7 +31,7 @@ continuation `polyLog 0 z = z/(1-z)`.
 So `JonquieresExpansionAnalyticOnPuncturedBall 0` **as literally stated
 is mathematically false** for the tsum-defined `jonquieresExpansion`.
 
-## What this file delivers (axiom-free, no `sorry`)
+## What this file delivers (axiom-free, no proof gaps)
 
 We sharpen the residual by:
 
@@ -374,7 +374,7 @@ theorem agreement_implies_both_targets
 
 /-! ## Architecture summary
 
-**This file establishes (axiom-free, no `sorry`)**:
+**This file establishes (axiom-free, no proof gaps)**:
 
 * `polyLog_zero_analyticOnNhd_slitDisc` — UNCONDITIONAL: `polyLog 0`
   is analytic on the full slit disc. Direct from

@@ -19,7 +19,7 @@ On `u ∈ [3/2, 5]`:
   `|∫_(3/2)^5 f| ≤ (66/279841) · (7/2) = 231/279841 < 1/10³`.
 
 Three-axiom bar: every top-level declaration prints exactly
-`[propext, Classical.choice, Quot.sound]`. No sorry, no native_decide,
+`[propext, Classical.choice, Quot.sound]`. No proof gaps, no kernel-bypassing evaluation,
 no `interval` tactic, no project axioms.
 
 SPDX-License-Identifier: Apache-2.0

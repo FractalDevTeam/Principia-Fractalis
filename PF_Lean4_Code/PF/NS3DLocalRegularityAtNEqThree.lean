@@ -29,7 +29,7 @@ which, via the 3D Lagrange identity, follows from non-negativity of the
 three cross-product squares
 `(x₀y₁ - x₁y₀)² + (x₀y₂ - x₂y₀)² + (x₁y₂ - x₂y₁)² ≥ 0`.
 
-ZERO project axioms. ZERO `sorry`s.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen (formalization, Wave 22 extension)
 Date: 2026-05-25

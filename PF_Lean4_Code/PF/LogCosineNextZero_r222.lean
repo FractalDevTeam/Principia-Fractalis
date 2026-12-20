@@ -73,7 +73,7 @@ Empirical numbers are docstring-only; the theorem below is the exact
   that normalization (`sqrt_three_from_logFrequency`, `sqrt_three_eq_exp_pi_div_logFrequency`).
   See `codex/R220_R222_LOG_FREQUENCY_ORIGIN_AUDIT_2026-08-24.md`.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.LogPeriodicity_r220

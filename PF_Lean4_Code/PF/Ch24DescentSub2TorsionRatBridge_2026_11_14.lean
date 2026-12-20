@@ -31,8 +31,8 @@ Chain: `descent_sub_core` → `descent_sub_lowest_terms` → the `Rat`
 bridge here → `rank_eq_zero_of_two_torsion`, with
 `PF.not_fermat_42_sub` (2026-11-14) as the Diophantine engine.
 
-Three-axiom bar `[propext, Classical.choice, Quot.sound]`.  No `sorry`,
-no project axioms, no `native_decide`.
+Three-axiom bar `[propext, Classical.choice, Quot.sound]`.  No proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Authors: Pablo Cohen. 2026-11-14.
 -/

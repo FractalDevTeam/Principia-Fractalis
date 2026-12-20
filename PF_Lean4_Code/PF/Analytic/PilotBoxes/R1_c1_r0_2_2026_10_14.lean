@@ -17,7 +17,7 @@ Uses the tight uniform bounds `‖Λ₀‖, ‖deriv Λ₀‖ ≤ 2/21`
 (`Lambda0TightBounds_2026_10_14`). Derivative-modulus chain at `|t| ≤ 6/5`
 gives `|deriv edgeRe x| ≤ 151/525 < 1`.
 
-No sorry, native_decide, axiom, Prop := True. autoImplicit off. Additive.
+No proof gaps, kernel-bypassing evaluation, axiom, Prop := True. autoImplicit off. Additive.
 
 SPDX-License-Identifier: Apache-2.0
 Author: Pablo Cohen. 2026-10-14.

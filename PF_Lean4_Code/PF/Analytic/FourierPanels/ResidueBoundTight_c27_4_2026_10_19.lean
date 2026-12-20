@@ -48,7 +48,7 @@ Everything consumed here already existed in the 2026-10-16 residue file:
 `exp_three_le_twentyone`.
 
 Three-axiom bar: every top-level declaration prints
-`[propext, Classical.choice, Quot.sound]`. No sorry, no native_decide,
+`[propext, Classical.choice, Quot.sound]`. No proof gaps, no kernel-bypassing evaluation,
 no `interval` tactic, no project axioms.
 
 Ported to c = 27/4 from the c = 13/2 module by codex/port_addons_c27_4.py

@@ -60,7 +60,7 @@ Cantor value. Remaining: α_NP (positive side; ≈ 0.947 > Cantor) and α_QG
 * IS the fourth sharp substrate bracket, completing the negative-side
   Cantor-value bounding pattern started by r244.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.AlphaNSSigmaNegative_r229

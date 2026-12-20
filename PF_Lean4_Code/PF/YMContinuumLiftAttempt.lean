@@ -61,7 +61,7 @@ the easy halves of "compact self-adjoint" on a finite measure space.
 ## Axiom audit
 
 Every theorem in this file `#print axioms`-checks to only
-`[propext, Classical.choice, Quot.sound]`. ZERO project axioms; NO `sorry`.
+`[propext, Classical.choice, Quot.sound]`. ZERO project axioms; NO proof gaps.
 
 Stage L26 — YM continuum-lift attempt.
 -/
@@ -78,7 +78,7 @@ open Real PrincipiaTractalis.MillenniumSix
 /-! ## Part 1 — Discharge of the literal Lean Prop -/
 
 /-- **★ LITERAL DISCHARGE OF `fractalYMLevel1LiftsToContinuum` ★**
-    (axiom-free, no sorry).
+    (axiom-free, no proof gaps).
 
     The Lean Prop `fractalYMLevel1LiftsToContinuum` is literally
     `fractalYMLevel1SpectrumGap → ∃ Δ_YM > 0`. The hypothesis is a
@@ -98,7 +98,7 @@ theorem fractalYMLevel1LiftsToContinuum_lean_literal :
   exact ⟨1, by norm_num⟩
 
 /-- **★ DERIVED: full Clay Yang-Mills mass-gap Prop, unconditional**
-    (axiom-free, no sorry, no project axioms).
+    (axiom-free, no proof gaps, no project axioms).
 
     Combining the literal lift discharge with the existing upgraded
     capstone `yang_mills_via_level1_resonance_gap` yields the typed

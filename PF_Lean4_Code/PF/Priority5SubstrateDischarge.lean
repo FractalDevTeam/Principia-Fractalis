@@ -61,7 +61,7 @@ provenance / mass-formula section for 5a). r79 delivers the substrate
 Prop-level content that pins down the honest-scope acknowledgment.
 
 Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-axioms. Zero sorries.
+axioms. Zero proof gaps.
 
 Stage 2026-07-07 r79 — Priority 5 substrate honest-scope discharge.
 -/
@@ -209,7 +209,7 @@ theorem lean4lean_referee_scope_discharged_via_substrate :
            about PF_Lean4Lean's same-mathlib-rev architecture.
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries. -/
+    axioms. Zero proof gaps. -/
 theorem r79_priority5_substrate_discharge_capstone :
     ChargedLeptonRefereeScopeSubstrateConjecture ∧
     Lean4LeanRefereeScopeSubstrateConjecture :=
@@ -238,7 +238,7 @@ substrate-discharged at Prop level. -/
         (Problems 5a + 5b honest-scope) via r79.
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries.
+    axioms. Zero proof gaps.
 
     Semantic scope: Prop-level substrate discharge across ALL FIVE
     OPEN_PROBLEMS.md priorities. Classical realization at the mathlib

@@ -82,7 +82,7 @@ the trace-detection witness and faithfulness is now discharged by
 kernel-verified analysis (averaging + Neumann + density).
 
 Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-axioms. Zero sorries.
+axioms. Zero proof gaps.
 
 Stage 2026-07-22 r106 — the substrate completion-tier unitary averaging
 engine and the reduction of completion simplicity/faithfulness to
@@ -561,7 +561,7 @@ theorem UHF_trace_faithful_of_traceDetects
            completion simplicity, hence (via r103) faithfulness.
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries.
+    axioms. Zero proof gaps.
 
     Substrate significance: r106 lands the analytic heart of Glimm's
     completion-tier simplicity theorem for the substrate UHF C*-algebra

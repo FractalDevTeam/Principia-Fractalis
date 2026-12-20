@@ -31,8 +31,8 @@ universal quasi-parallelogram window; the window assembly and the limit
 into r171's generic canonical height are the remaining (bookkeeping)
 stones of the coefficient-only rank pipeline.
 
-Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-08-05.
 -/

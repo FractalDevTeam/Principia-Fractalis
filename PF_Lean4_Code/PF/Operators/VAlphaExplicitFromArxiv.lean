@@ -54,7 +54,7 @@ bridge** that the formalisation can honestly stand behind.
 
 ## Axiom budget
 
-Zero project axioms, zero sorries. All theorems below depend on the
+Zero project axioms, zero proof gaps. All theorems below depend on the
 standard `[propext, Classical.choice, Quot.sound]` only.
 
 Stage Wave 12 — unified bridge (post-Wave-11 closure).
@@ -147,7 +147,7 @@ The bundle is `arxiv_construction_bridge`. -/
 
     The two halves of the original arxiv construction (the operator and
     its claimed eigenvalue) are thus joined in one referee-citable
-    statement, both with **zero project axioms** and **zero sorries**. -/
+    statement, both with **zero project axioms** and **zero proof gaps**. -/
 theorem arxiv_construction_bridge (α : ℝ) (hα : 1/2 < α) :
     -- Operator side: symmetric densely-defined PMap with the arxiv matrix.
     (arxivHalpha α).IsFormalAdjoint (arxivHalpha α) ∧
@@ -276,7 +276,7 @@ of the closed form on the explicit operator).
 
 ## Axiom budget
 
-Zero project axioms, zero sorries. -/
+Zero project axioms, zero proof gaps. -/
 
 end PrincipiaTractalis.Operators
 

@@ -40,7 +40,7 @@ necessary for uniqueness.
 Each counter-example shows the corresponding positivity hypothesis
 cannot be dropped without losing uniqueness.
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen. 2026-06-11.
 -/

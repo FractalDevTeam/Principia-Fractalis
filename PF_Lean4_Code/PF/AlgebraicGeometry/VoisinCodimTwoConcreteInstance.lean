@@ -64,7 +64,7 @@ the typed hypothesis is provable.
 
 ## Build
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 -/
 
 import PF.AlgebraicGeometry.VoisinObstructionTypedUpgrade

@@ -28,7 +28,7 @@ NOT a numerical discharge. Pointwise geometric bound. Establishes the
 exponential decay rate for the theta tail necessary for the integrable
 domination in r314d.
 
-Standing rules absolute: no `sorry`, no `native_decide`, no floating-point-as-proof,
+Standing rules absolute: no proof gaps, no kernel-bypassing evaluation, no floating-point-as-proof,
 no hidden oracle, no assumed transcendental enclosure.
 
 ## What r314c delivers

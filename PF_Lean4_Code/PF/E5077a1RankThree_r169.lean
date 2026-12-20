@@ -21,8 +21,8 @@ and mathlib's nine-decimal `log 2` bounds — the same dyadic route as r153's
 `log_1728_lt`.  (The true value is 11.5688709; 11.7836 is what the bracket gives
 cheaply, and only 11.7836 is used.)
 
-Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-07-31.
 -/

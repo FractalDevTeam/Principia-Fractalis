@@ -136,7 +136,7 @@ all. This brick closes that gap in four steps.
 Fields are complexified (`C3 = EuclideanSpace ℂ (Fin 3)`), matching the
 `FujitaKato1964` brick family.
 
-No `sorry`, no `native_decide`, no project axioms.
+No proof gaps, no kernel-bypassing evaluation, no project axioms.
 Axiom-free under `[propext, Classical.choice, Quot.sound]` only.
 
 Author: Pablo Cohen (framework + formalization, 2026-10-08)

@@ -54,7 +54,7 @@ interval are strictly smaller than the products `Lᵢ·Lⱼ` of the level-1 cons
    sitting just above those roots.  This is a level-2 refinement, not a new
    method: pushing further needs level-`n` cylinders or the transfer operator.
 
-5. No `sorry`, no `native_decide`, no project axioms.  All results reduce to
+5. No proof gaps, no kernel-bypassing evaluation, no project axioms.  All results reduce to
    `[propext, Classical.choice, Quot.sound]`.
 
 ## Index convention

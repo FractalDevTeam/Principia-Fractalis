@@ -54,7 +54,7 @@ sharper than the manuscript indicates. The algebraic skeleton on
 9 α-values is forced by **9 independent algebraic constraints +
 1 anchor**, with 2 manuscript-listed invariants being theorems.
 
-ZERO project axioms. ZERO sorries. Pure algebra over reals.
+ZERO project axioms. ZERO proof gaps. Pure algebra over reals.
 
 Author: Pablo Cohen. 2026-06-11.
 -/

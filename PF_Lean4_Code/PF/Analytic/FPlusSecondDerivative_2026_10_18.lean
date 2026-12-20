@@ -34,7 +34,7 @@ only side condition is `eᵘ > 0`), so `deriv F₊′ = F₊″` as functions an
 `aestronglyMeasurable_deriv` applies.
 
 Three-axiom bar: every top-level declaration prints
-`[propext, Classical.choice, Quot.sound]`. No sorry, no native_decide,
+`[propext, Classical.choice, Quot.sound]`. No proof gaps, no kernel-bypassing evaluation,
 no `interval` tactic, no project axioms.
 
 SPDX-License-Identifier: Apache-2.0

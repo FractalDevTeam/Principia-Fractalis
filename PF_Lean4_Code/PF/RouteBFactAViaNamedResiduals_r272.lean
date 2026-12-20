@@ -62,7 +62,7 @@ published-mathematics residuals.
 * IS the Route B arc capstone: the Dirichlet-eta path is now closed
   under two named residuals matching the corpus pattern.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.DirichletEtaHalfBridge_r271

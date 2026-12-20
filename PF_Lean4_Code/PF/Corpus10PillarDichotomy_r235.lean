@@ -34,7 +34,7 @@ machine at the 10-instance level. Trichotomy sizes shift from (4, 2, 3) to
 * Framework-first bundling. No new mathematical content beyond r231 + r232.
 * IS the completed corpus σ-sign machine at the 10-instance level.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.AlphaHNPillar_r232

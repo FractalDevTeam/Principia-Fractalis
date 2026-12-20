@@ -50,7 +50,7 @@ Wave 58/59 atom without the Hardy 1914 named citation.
   new properties of `Xi` from within mathlib + r115's conjugation
   content.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.Analytic.XiRealWitness

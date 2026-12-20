@@ -37,7 +37,7 @@ measure follows definitionally — the measure exists because Haar exists.
 ### Three-axiom bar
 
 Every declaration kernel-clean `[propext, Classical.choice, Quot.sound]`.
-No sorry.
+No proof gaps.
 
 SPDX-License-Identifier: Apache-2.0
 Author: Pablo Cohen. 2026-10-17.

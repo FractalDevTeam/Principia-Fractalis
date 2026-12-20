@@ -132,7 +132,7 @@ discharge of the bilinear estimate.
   explicit and axiom-free, but the residual mathlib gap
   (`WaveFiftyThreeCResidualGap` in Wave 53C) is unchanged.
 
-ZERO project axioms. ZERO `sorry`s. ZERO `admit`s.
+ZERO project axioms. ZERO proof gaps. ZERO `admit`s.
 
 Author: Pablo Cohen (formalization, Wave 54C concrete instance)
 Date: 2026-05-31

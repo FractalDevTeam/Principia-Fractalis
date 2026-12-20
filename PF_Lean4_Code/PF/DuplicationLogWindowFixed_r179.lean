@@ -41,8 +41,8 @@ rational 2-torsion.  That is a real hypothesis about the curve, not an artifact
 — 389a1 and 5077a1 satisfy it (r147's `g_ne_zero`, r166b's `D_ne_zero`), and a
 curve with rational 2-torsion needs the per-step variant instead.
 
-Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-08-01.
 -/

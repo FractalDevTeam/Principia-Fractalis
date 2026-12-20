@@ -131,7 +131,7 @@ operator:
 
 ## Build
 
-Zero project axioms. Zero sorries. No `native_decide`, no `axiom`, no
+Zero project axioms. Zero proof gaps. No kernel-bypassing evaluation, no `axiom`, no
 `Prop := True` anchors. Additive: no existing file is modified.
 
 Author: Lane 6 (YM spectral inclusion), 2026-10-08.

@@ -38,7 +38,7 @@ argument we now use its tight bound at `u = 3/2`, scaled by the standard
 family of exp-monotonicity + convexity facts.
 
 Three-axiom bar: every top-level declaration prints exactly
-`[propext, Classical.choice, Quot.sound]`. No sorry, no native_decide,
+`[propext, Classical.choice, Quot.sound]`. No proof gaps, no kernel-bypassing evaluation,
 no `interval` tactic, no project axioms.
 
 SPDX-License-Identifier: Apache-2.0

@@ -46,7 +46,7 @@ RH substrate atom kernel-clean via r266 composed with r257's
 * IS the conditional bridge exposing the last analytical hypothesis
   the Route B path depends on.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.DirichletEtaHalfValue_r265

@@ -50,7 +50,7 @@ so both reduce to `x·ω″(x) + k·ω′(x) ≥ 0` for `k ∈ {1, 2}`. Termwise
 `π n²(π n² x − k)·exp(−π n² x) ≥ 0`, which needs only `π n² x ≥ k`; at the
 worst point `n = 1`, `x = 1` it is `π ≥ k`, and `π > 2`. One lemma covers both.
 
-No sorry, native_decide, axiom, Prop := True. autoImplicit off. Additive.
+No proof gaps, kernel-bypassing evaluation, axiom, Prop := True. autoImplicit off. Additive.
 
 SPDX-License-Identifier: Apache-2.0
 Author: Pablo Cohen. 2026-10-20.

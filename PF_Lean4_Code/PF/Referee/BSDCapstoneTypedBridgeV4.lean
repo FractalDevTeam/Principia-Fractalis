@@ -110,7 +110,7 @@ Skinner-Zhang average results do not close any specific curve).
 
 ## Build
 
-ZERO project axioms. ZERO sorries. Additive over V3.
+ZERO project axioms. ZERO proof gaps. Additive over V3.
 -/
 
 import PF.Referee.BSDCapstoneTypedBridgeV3

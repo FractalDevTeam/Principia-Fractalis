@@ -100,7 +100,7 @@ This is a **CONDITIONAL** reduction, NOT a discharge of RH.
 ## Status
 
 Axiom-free. `#print axioms RH_conditional_via_framework` returns only
-`[propext, Classical.choice, Quot.sound]`. Zero new axioms, zero `sorry`,
+`[propext, Classical.choice, Quot.sound]`. Zero new axioms, zero proof gaps,
 zero `admit`. Pure logical chaining + reuse of axiom-free content from
 Waves 12/25/38A/42A/43C.
 -/

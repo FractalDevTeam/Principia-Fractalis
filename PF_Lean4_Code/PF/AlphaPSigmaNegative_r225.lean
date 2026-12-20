@@ -74,7 +74,7 @@ This file establishes the sign for α_P concretely.
 §8 Elevated to r223: `SO_αP_sigma_neg` — the SubstrateOscillator method.
 §9 Axiom check.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.SubstrateOscillator_r223

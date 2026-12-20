@@ -55,7 +55,7 @@ plus the unitary-equivalence content of (conj:fym-su3), strictly
 sharpening the residual published in `YMContinuumLiftAttempt.lean`
 Part 9.
 
-## Zero axioms, zero sorries
+## Zero axioms, zero proof gaps
 
 Every theorem in this file `#print axioms`-checks to only
 `[propext, Classical.choice, Quot.sound]`. ZERO project axioms.

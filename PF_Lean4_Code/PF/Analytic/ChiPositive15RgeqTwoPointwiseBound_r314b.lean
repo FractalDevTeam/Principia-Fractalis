@@ -18,7 +18,7 @@ NOT a numerical discharge. Analytic refinement. Removes the naked `|piece_2|`
 inside the integral and replaces it with the manifestly nonneg
 `tail · y^(-3/4)`, which is directly attackable via geometric domination in r314c.
 
-Standing rules absolute: no `sorry`, no `native_decide`, no floating-point-as-proof,
+Standing rules absolute: no proof gaps, no kernel-bypassing evaluation, no floating-point-as-proof,
 no hidden oracle, no assumed transcendental enclosure.
 
 ## What r314b delivers

@@ -58,7 +58,7 @@ the "global `K_T`" question to a SINGLE explicitly named open Prop,
 with the finite-`n` portion fully discharged and the structural
 obstruction to extension documented as a typed bridge.
 
-ZERO project axioms. ZERO `sorry`s.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen (formalization, Wave 26+ global-K_T attempt)
 Date: 2026-05-30

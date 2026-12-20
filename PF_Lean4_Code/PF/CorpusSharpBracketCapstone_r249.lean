@@ -60,7 +60,7 @@ exactly (from r239 or classical arithmetic like `1/2`).
 * IS the framework-first bundle of the substrate's sharp position on the
   five bracketable irrational corpus pillars.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.AlphaHodgeTighterHalfBracket_r248

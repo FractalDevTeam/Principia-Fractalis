@@ -97,7 +97,7 @@ What the file DOES is:
   witnessing that the substrate inhabits the residual class,
   without claiming P5 discharge.
 
-ZERO project axioms, ZERO sorries.
+ZERO project axioms, ZERO proof gaps.
 -/
 
 import PF.Consciousness.ConsciousnessRHBridge
@@ -372,7 +372,7 @@ theorem consciousness_LpNat_substrate_axiom_free : True :=
        `infinite-dim ∧ non-multiplicative` class.
 
     **Honest scope**: substrate exists, (P5) on it remains open
-    (= Hilbert–Pólya). ZERO project axioms, ZERO sorries. -/
+    (= Hilbert–Pólya). ZERO project axioms, ZERO proof gaps. -/
 theorem lpNat_substrate_summary : True := trivial
 
 end PrincipiaTractalis

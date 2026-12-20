@@ -77,7 +77,7 @@ the bound has been checked uniformly past `n = 5`.
   (where Wave 34 only addresses them implicitly via the `∀ n`
   quantifier of `UniformHadamardBoundAllN`).
 
-ZERO project axioms. ZERO `sorry`s. ZERO `admit`s.
+ZERO project axioms. ZERO proof gaps. ZERO `admit`s.
 
 Author: Pablo Cohen (formalization, Wave 51C uniform-N Galerkin shadow)
 Date: 2026-05-31

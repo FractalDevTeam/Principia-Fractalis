@@ -50,8 +50,8 @@ That is `Rat.num`/`Rat.den` bookkeeping, not arithmetic, and it is **not done
 here** — so this file does *not* yet yield `Module.rank ℤ E(ℚ) = 0`. What it
 yields is both halves with a named gap between them.
 
-Three-axiom bar: `[propext, Classical.choice, Quot.sound]`. No `sorry`,
-no `axiom`, no `native_decide`.
+Three-axiom bar: `[propext, Classical.choice, Quot.sound]`. No proof gaps,
+no `axiom`, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-10-17.
 -/

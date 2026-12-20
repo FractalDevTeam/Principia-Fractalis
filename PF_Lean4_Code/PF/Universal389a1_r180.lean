@@ -33,8 +33,8 @@ abstraction is faithful rather than merely type-correct.
 * `hx`              — r143's `dbl_x`, which is `Point.add_self_of_Y_ne` plus the
                       duplication formula; r178 shows that formula is `φ/ψ`.
 
-Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-08-01.
 -/

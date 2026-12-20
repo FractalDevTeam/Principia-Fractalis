@@ -85,7 +85,7 @@ where future substrate attacks belong.
 * IS an honest framework-first REPOSITIONING of the residual, exposing
   that the classical HP program's content lives above this Prop shape.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.Analytic.HilbertPolyaIdentificationPositive

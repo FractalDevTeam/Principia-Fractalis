@@ -84,7 +84,7 @@ formal expression of "this is too coordinated to be coincidence".
 
 ## Status
 
-Zero project axioms. Zero `sorry`. The capstone is constructive: the
+Zero project axioms. Zero proof gaps. The capstone is constructive: the
 proof of `principia_fractalis_cross_connection_certificate` is literally
 the term that bundles the cited theorems together. `#print axioms`
 returns only the three core Lean axioms.
@@ -265,7 +265,7 @@ structure CrossConnectionCertificate : Prop where
     `#print axioms principia_fractalis_cross_connection_certificate`
     returns only `[propext, Classical.choice, Quot.sound]` — the three
     core Lean axioms which Mathlib itself relies on. No project axiom,
-    no `sorry`, no hand-wave.
+    no proof gaps, no hand-wave.
 
     Referee-proof evidence by accumulation: each connection probes a
     structurally independent mathematical substrate (Coxeter geometry,
@@ -320,7 +320,7 @@ core Lean axioms `[propext, Classical.choice, Quot.sound]`.
 
 This is the precise sense in which the conjunction of all fifteen
 cross-field connections is **axiom-free**: no project axiom, no
-`sorry`, no manuscript-asserted constant pinned at face value. -/
+proof gaps, no manuscript-asserted constant pinned at face value. -/
 
 /-- **Axiom-freeness witness for the cross-connection certificate.**
     `True` proven by pattern-matching on the certificate, ensuring

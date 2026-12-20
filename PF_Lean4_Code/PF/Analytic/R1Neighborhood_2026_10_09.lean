@@ -29,7 +29,7 @@ open neighborhood; taking an explicit radius from that neighborhood gives `δ`.
   statement. The witness is extracted from an open ball of positive radius around
   a point where the value is `1/2`, so it carries real content (a true sign over a
   set of positive length), not a `True`-equivalent.
-* No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. `autoImplicit` off.
+* No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. `autoImplicit` off.
 * Additive: nothing existing is edited.
 
 ## Why not import RightEdgeSignsProof_2026_10_09 for `R1_at_zero`

@@ -100,7 +100,7 @@ content + the current mathlib pin. The reasons are PRECISE and named:
     by the framework's P ≠ NP chain) OR require the manuscript's
     Ch 21 operator-theoretic spectral derivation (not yet attempted).
 
-ZERO project axioms; ZERO `sorry`; ZERO `admit`. Kernel-only
+ZERO project axioms; ZERO proof gaps; ZERO `admit`. Kernel-only
 `[propext, Classical.choice, Quot.sound]`.
 
 Author: Pablo Cohen. 2026-06-04.

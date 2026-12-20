@@ -29,7 +29,7 @@ Therefore, on the open unit disc,
 
 The polylog side has DISAPPEARED — replaced by a rational function.
 
-## What this file delivers (axiom-free, no `sorry`)
+## What this file delivers (axiom-free, no proof gaps)
 
 1. **`polyLog_neg_one_eq_geom_sq`** — the unconditional closed form:
    `polyLog (-1) z = z / (1 - z)^2` for `‖z‖ < 1`.
@@ -224,7 +224,7 @@ theorem polyLog_neg_one_eq_jonquieresExpansion_at_half_of_value
 
 /-! ## Architecture summary
 
-**This file establishes (axiom-free, no `sorry`)**:
+**This file establishes (axiom-free, no proof gaps)**:
 
 * `polyLog_neg_one_eq_geom_sq` — the unconditional closed form
   `polyLog (-1) z = z / (1 - z)^2` for `‖z‖ < 1`. Proved directly via

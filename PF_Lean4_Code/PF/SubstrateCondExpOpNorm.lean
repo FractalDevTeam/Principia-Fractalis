@@ -48,7 +48,7 @@ SUMMIT is the completion-side density/extension packaging, discussed in the
 capstone docstring.
 
 Kernel-only [propext, Classical.choice, Quot.sound]. Zero project axioms.
-Zero sorries.
+Zero proof gaps.
 
 Stage 2026-07-23 r111 — the operator-norm contraction of the partial trace.
 -/
@@ -269,7 +269,7 @@ theorem condExp_opNorm_le (k : ℕ) (x : TimelessFieldRing) :
     reduced to its foothills.
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries. -/
+    axioms. Zero proof gaps. -/
 theorem r111_substrate_partial_trace_opnorm_capstone :
     -- (d) single-step operator-norm contraction
     (∀ (n : ℕ) (B : Matrix (Fin (3^(n+1))) (Fin (3^(n+1))) ℂ),

@@ -81,7 +81,7 @@ What this file DOES deliver:
       `T3_sym`-CLM discharges `T3SymFiniteRankTower` without further
       work.
 
-ZERO project axioms; ZERO `sorry`.
+ZERO project axioms; ZERO proof gaps.
 
 Stage T3 — `T3SymFiniteRankTower` constructive witnesses + iff-reduction.
 -/

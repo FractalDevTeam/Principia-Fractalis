@@ -106,7 +106,7 @@ finding is informative for IBM-peak structure analysis, but
 
 ## Axiom budget
 
-Zero project axioms, zero sorries. All theorems below depend only on
+Zero project axioms, zero proof gaps. All theorems below depend only on
 `[propext, Classical.choice, Quot.sound]`.
 
 Stage Wave 18 — Galois-pair specialisation of B-clean monodromy.

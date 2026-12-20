@@ -36,7 +36,7 @@ unconditional pilot `R1_box [95/16, 97/16]`.
 * **IS NOT:** a claim about the open Riemann Hypothesis. `rh_below_15_conditional`
   is RH on one finite rectangle, classically known since Riemann and Gram.
 
-### No sorry, native_decide, axiom, Prop := True. autoImplicit off. Additive.
+### No proof gaps, kernel-bypassing evaluation, axiom, Prop := True. autoImplicit off. Additive.
 
 SPDX-License-Identifier: Apache-2.0
 Author: Pablo Cohen. 2026-10-15.

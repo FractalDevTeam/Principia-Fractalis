@@ -80,7 +80,7 @@ It says nothing about `A_k` (requirement 3), nothing about the limit
 (requirement 4), and nothing about `T_infinity` being a topos. And the sections
 are still weights, not the churn observable and not `ch_2`.
 
-No `sorry`, no `native_decide`, no project axioms.
+No proof gaps, no kernel-bypassing evaluation, no project axioms.
 -/
 import PF.Grothendieck.FractalKraft_2026_11_30
 

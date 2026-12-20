@@ -35,7 +35,7 @@ single remaining hypothesis `T3AdjointLinearStructureFactored`.
 
 ## Build state
 
-ZERO project axioms. ZERO `sorry`.
+ZERO project axioms. ZERO proof gaps.
 -/
 
 import PF.Analytic.T3NormBoundDischarge

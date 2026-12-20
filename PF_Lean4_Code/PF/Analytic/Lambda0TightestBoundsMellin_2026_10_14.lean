@@ -20,7 +20,7 @@ there uses `exp(-π) ≤ 1/8, π ≥ 3` → `2/21`. Here we use:
 `c ≤ (-1 + √67)/2 ≈ 3.59` — nearly 2× the `≈ 1.845` ceiling under `2/21`.
 This unlocks pilot boxes centered at `c = 2, 5/2, 3, 7/2` and beyond.
 
-No sorry, native_decide, axiom, Prop := True. autoImplicit off. Additive.
+No proof gaps, kernel-bypassing evaluation, axiom, Prop := True. autoImplicit off. Additive.
 
 SPDX-License-Identifier: Apache-2.0
 Author: Pablo Cohen. 2026-10-14.

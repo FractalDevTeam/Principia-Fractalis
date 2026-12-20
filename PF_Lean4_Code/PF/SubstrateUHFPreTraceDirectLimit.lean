@@ -49,7 +49,7 @@ r87 delivers:
   * r87 capstone bundling all identities.
 
 Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-axioms. Zero sorries.
+axioms. Zero proof gaps.
 
 Stage 2026-07-07 r87 — substrate pre-trace on TimelessFieldRing +
 unconditional UHF trace on TimelessFieldCompletion.
@@ -336,7 +336,7 @@ theorem UHF_trace_coe (a : TimelessFieldRing) :
       (Z12) `UHF_trace_coe` — dense-image agreement of the UHF trace.
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries.
+    axioms. Zero proof gaps.
 
     Substrate significance: r87 closes the entire analytic side of
     the substrate UHF trace construction. The substrate normalized

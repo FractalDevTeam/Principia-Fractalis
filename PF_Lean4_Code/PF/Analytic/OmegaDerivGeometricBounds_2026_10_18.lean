@@ -37,7 +37,7 @@ are loose by about 2× and 4×. That is deliberate: the geometric route costs a
 few lines and the slack is free, since the majorant only has to be *integrable*.
 
 Three-axiom bar: every top-level declaration prints
-`[propext, Classical.choice, Quot.sound]`. No sorry, no native_decide,
+`[propext, Classical.choice, Quot.sound]`. No proof gaps, no kernel-bypassing evaluation,
 no `interval` tactic, no project axioms.
 
 SPDX-License-Identifier: Apache-2.0

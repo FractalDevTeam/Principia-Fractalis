@@ -77,7 +77,7 @@ general smooth quintic outside Dwork locus).
 
 ## Build
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 -/
 
 import PF.Referee.StandardClayStatements

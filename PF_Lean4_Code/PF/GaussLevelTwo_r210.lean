@@ -46,7 +46,7 @@ Further, as in r209:
   FALSE.  The inf-Moran root is itself below the truth because `a_w` is the
   INFIMUM of `|(φ_i ∘ φ_j)'|` over the interval.
 * The upper halves `77/100` and `29/50` are imported unchanged from r208.
-* No `sorry`, no `native_decide`, no project axioms.  All results reduce to
+* No proof gaps, no kernel-bypassing evaluation, no project axioms.  All results reduce to
   `[propext, Classical.choice, Quot.sound]`.
 
 ## Why level 2 beats level 1

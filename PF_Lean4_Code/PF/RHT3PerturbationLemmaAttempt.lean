@@ -74,7 +74,7 @@ named bridge between the numerical scheme and the Wave 45C open Prop.
 
 Axiom-free. `#print axioms rh_t3_perturbation_lemma_attempt_capstone`
 returns only `[propext, Classical.choice, Quot.sound]`. Zero new
-axioms, zero `sorry`, zero `admit`.
+axioms, zero proof gaps, zero `admit`.
 -/
 
 import PF.RHConditionalDischargeViaGaloisRigidity

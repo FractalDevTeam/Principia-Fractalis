@@ -34,7 +34,7 @@ Under substrate-rigidity, the prediction expression is parametric:
 The framework's substrate reach now extends to dark-matter physics
 via XENON-127.
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen. 2026-06-11.
 -/

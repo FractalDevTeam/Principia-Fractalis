@@ -47,7 +47,7 @@ to the entire counting object.
 * NOT: a Millennium result.
 * NOT: dependent on the α-skeleton, r128 StructuralLaws, I9, H_3, or T3.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 
 Author: Pablo Cohen. 2026-08-25.
 -/

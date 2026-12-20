@@ -94,7 +94,7 @@ substrate witnesses (P6) **restricted to its own 10-zero range**.
   that these are *actually* ζ-zeros; that is the calibration
   layer (cf. `Empirical/HundredFortyThreeProblems.lean`).
 
-ZERO project axioms, ZERO sorries.
+ZERO project axioms, ZERO proof gaps.
 -/
 
 import PF.Consciousness.ConsciousnessRHBridgeWitnesses

@@ -78,7 +78,7 @@ cited externally; the framework's distinguished eigenvalue is
 
 ## Build
 
-ZERO project axioms in this file. ZERO sorries. Depends only on:
+ZERO project axioms in this file. ZERO proof gaps. Depends only on:
 * `PF.BSDRankTwoCurveFramework` (for the existing rank-0 / rank-1
   / rank-2 curve values and the joint Galois-pair separation),
 * `PF.BSDGaloisPairConcordance` (for `E_rank_zero`, `E_rank_one`

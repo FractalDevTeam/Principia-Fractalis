@@ -52,7 +52,7 @@ that the Jonquières chain pivots through), but it is the SINGLE
 exact polyLog value at positive integer `s` accessible to mathlib's
 current zeta machinery.
 
-## What this file delivers (axiom-free, no `sorry`)
+## What this file delivers (axiom-free, no proof gaps)
 
 1. **`polyLog_two_at_one_eq_pi_sq_div_six`** — `polyLog 2 (1 : ℂ) =
    (π : ℂ)² / 6` via `hasSum_zeta_two`.
@@ -224,7 +224,7 @@ theorem discAgreementReduced_at_four_of_germ
 
 /-! ## Architecture summary
 
-**This file establishes (axiom-free, no `sorry`)**:
+**This file establishes (axiom-free, no proof gaps)**:
 
 * `polyLog_two_at_one_eq_pi_sq_div_six` — Basel: `polyLog 2 (1 : ℂ) =
   (π : ℂ)² / 6`. Sole closed-form polyLog value at positive integer

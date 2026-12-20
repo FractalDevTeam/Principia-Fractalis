@@ -129,7 +129,7 @@ construction side.
 
 ## Build
 
-ZERO project axioms. ZERO sorries. Composes existing axiom-free
+ZERO project axioms. ZERO proof gaps. Composes existing axiom-free
 content by exact name. Depends on:
   * `PF.Referee.RHCapstoneTypedBridgeV3` — V3 to re-export.
   * `PF.Analytic.Mayer1991TransferOperatorFormalization` — Mayer's

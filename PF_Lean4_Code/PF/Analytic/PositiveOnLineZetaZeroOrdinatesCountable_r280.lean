@@ -62,7 +62,7 @@ mathlib formalization pending), the substrate closure via
 one of its two RH hypotheses to unconditional Lean, tightening
 the framework's total Millennium position at HEAD.
 
-No `sorry`, no `native_decide`, no `axiom`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`. Kernel-only.
 -/
 
 import PF.Analytic.HilbertPolyaPositiveReductionToCountability

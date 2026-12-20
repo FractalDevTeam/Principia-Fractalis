@@ -63,7 +63,7 @@ extent the framework's other Ch 22 content is formalized (i.e. at the
 structural-Prop level, which is the framework's canonical level for the
 unsolved Clay claims).
 
-ZERO project axioms. ZERO `sorry`s.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen (formalization)
 Date: 2026-05-24

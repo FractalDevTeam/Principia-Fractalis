@@ -94,7 +94,7 @@ the generic Prop's notion of "eigenvalue" into the project's
 
 ## Build state
 
-ZERO project axioms. ZERO `sorry`. Builds against the same mathlib
+ZERO project axioms. ZERO proof gaps. Builds against the same mathlib
 snapshot as `PF.Analytic.T3SymCompactWitness`.
 -/
 
@@ -217,7 +217,7 @@ theorem T3SymEigenvalueExtraction_of_generic_spectral_theorem_and_witnesses
         numerical non-degeneracy),
       * `h_surjectivity` — bundle (c) (LOAD-BEARING open conjecture).
 
-    Build state: ZERO project axioms; ZERO `sorry`. -/
+    Build state: ZERO project axioms; ZERO proof gaps. -/
 theorem riemann_hypothesis_residual_after_T3SymCompactWitness_with_generic_spectral_theorem
     -- THE mathlib gap (the only NEW input over a0+a1+b+c)
     (hGen : CompactSelfAdjointNatEigenvalueWeylDecay LogWeightedL2)

@@ -92,7 +92,7 @@ What IS established here, axiom-free:
   (5) `consciousness_ns_bkm_bridge_capstone` — the full cross-Millennium
       bridge statement bundling (1)–(4).
 
-ZERO project axioms. ZERO `sorry`s. ZERO `admit`s.
+ZERO project axioms. ZERO proof gaps. ZERO `admit`s.
 
 ## Strategic significance
 

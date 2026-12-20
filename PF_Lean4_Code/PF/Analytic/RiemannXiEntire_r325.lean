@@ -62,7 +62,7 @@ by 2), and agrees with `s(s-1) · Λ s / 2` off the poles.
 * NOT: dependent on the α-skeleton, r128 StructuralLaws, I9, H_3, or
   T3 spectrum.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 
 Author: Pablo Cohen. 2026-08-25.
 -/

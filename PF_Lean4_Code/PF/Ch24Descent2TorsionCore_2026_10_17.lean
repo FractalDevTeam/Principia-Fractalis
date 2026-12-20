@@ -48,8 +48,8 @@ At `e = 0`, `IsCoprime m 0` forces `IsUnit m`, and `m = 1`, `n = 1` satisfies
 `n² = m(m² + 0)`. So the conclusion genuinely fails without it
 (`descent_core_needs_e_ne_zero` records this).
 
-Three-axiom bar: `[propext, Classical.choice, Quot.sound]`. No `sorry`,
-no `axiom`, no `native_decide`.
+Three-axiom bar: `[propext, Classical.choice, Quot.sound]`. No proof gaps,
+no `axiom`, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-10-17.
 -/

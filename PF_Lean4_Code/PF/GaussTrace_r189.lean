@@ -39,8 +39,8 @@ rational (no complex powers, no branch cuts).  The full Mayer operator has
 infinitely many branches and complex weight exponent 2s; neither
 infinite-branch traces nor complex powers are formalized here.
 
-Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-08-03.
 -/

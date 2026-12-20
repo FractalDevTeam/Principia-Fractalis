@@ -181,7 +181,7 @@ spectral correspondence with the SCPO biconditional and the literal Clay RH form
     BOTH cited to published literature, with the on-line oracle existence
     factored off as a Hardy 1914 + Odlyzko enumeration content.
 
-  * No new axioms. No new sorries.
+  * No new axioms. No new proof gaps.
 
 ## Dependencies
 

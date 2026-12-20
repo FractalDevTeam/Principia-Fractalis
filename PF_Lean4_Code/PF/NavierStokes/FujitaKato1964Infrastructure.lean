@@ -55,7 +55,7 @@ the literal Fujita-Kato 1964 proof requires.
 
 ## Build
 
-Axiom-free. ZERO `axiom`, ZERO `sorry`, ZERO `admit`. The typed
+Axiom-free. ZERO `axiom`, ZERO proof gaps, ZERO `admit`. The typed
 Props for missing mathlib infrastructure are `:= True` placeholders
 (honest-scope-marked, parallel to existing PF residuals like
 `MathlibSobolevDivFreeAvailable`).

@@ -42,7 +42,7 @@ Under substrate-rigidity, this connection is forced at every Clay axis,
 not just the canonical anchors. The consciousness chain is a downstream
 consequence of substrate-rigidity, not an independent feature.
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen. 2026-06-11.
 -/

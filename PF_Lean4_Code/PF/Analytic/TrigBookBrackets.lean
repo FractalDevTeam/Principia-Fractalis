@@ -22,7 +22,7 @@ For `t ∈ (0.2827, 0.2828)` (from mathlib's `Real.pi_gt_d6`, `Real.pi_lt_d6`),
 the centered Taylor approximations sit deep inside the requested brackets and
 the `5/96 · t⁴` error term is ~3·10⁻⁴, leaving margins of ~0.01 on both ends.
 
-No project axioms, no `sorry`, no `decide`/`native_decide`.
+No project axioms, no proof gaps, no `decide`/kernel-bypassing evaluation.
 -/
 
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic

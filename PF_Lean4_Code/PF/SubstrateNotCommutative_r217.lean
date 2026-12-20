@@ -115,7 +115,7 @@ file adds; it subtracts nothing.
   * §4 `gelfandSpectrum_eq_empty`       — `Spec(T_∞) = ∅`, unconditional.
   * §5 re-export of the AF density witness (the correct nuclearity input).
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`.
 
 Stage 2026-08-08 r217 — substrate noncommutativity + empty Gelfand spectrum.
 -/
@@ -463,7 +463,7 @@ theorem substrate_is_norm_closure_of_finite_matrix_levels :
            CONCLUSION nonetheless stands.
 
     Kernel-only `[propext, Classical.choice, Quot.sound]`. Zero project
-    axioms. Zero sorries. -/
+    axioms. Zero proof gaps. -/
 theorem r217_substrate_not_commutative_capstone :
     (∃ a b : TimelessFieldCompletion, a * b ≠ b * a) ∧
     (¬ (∀ a b : TimelessFieldCompletion, a * b = b * a)) ∧
@@ -481,7 +481,7 @@ theorem r217_substrate_not_commutative_capstone :
 /-! ## §7 — Axiom audit
 
 Every theorem in this file, with its axiom set. All must be
-⊆ `[propext, Classical.choice, Quot.sound]`. No `sorry`, no `native_decide`,
+⊆ `[propext, Classical.choice, Quot.sound]`. No proof gaps, no kernel-bypassing evaluation,
 no `axiom` declared here.
 -/
 

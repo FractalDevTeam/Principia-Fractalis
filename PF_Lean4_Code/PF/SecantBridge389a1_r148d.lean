@@ -28,8 +28,8 @@ r148b's content bound and r148c's size bounds.
 HONEST SCOPE.  Algebraic identities for the addition law only.  No height
 inequality, no canonical-height statement, no rank claim.
 
-Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-07-28.
 -/

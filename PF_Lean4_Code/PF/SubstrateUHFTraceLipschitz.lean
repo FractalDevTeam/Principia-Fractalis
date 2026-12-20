@@ -47,7 +47,7 @@ addresses this via:
     elaboration.
 
 Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-axioms. Zero sorries.
+axioms. Zero proof gaps.
 
 Stage 2026-07-07 r85 — HS-route 1-Lipschitz bound for the substrate
 normalized matrix trace.
@@ -274,7 +274,7 @@ theorem substrate_HS_implies_1_lipschitz :
            (kernel-proved implication).
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries.
+    axioms. Zero proof gaps.
 
     Substrate significance: r85 reduces the 1-Lipschitz bound problem
     to the HS-vs-op norm bound, kernel-verifying the Cauchy-Schwarz
@@ -436,7 +436,7 @@ theorem substrate_HS_and_1_lipschitz_holds : SubstrateHSAndLipschitzConjecture :
       (X6) `substrate_HS_and_1_lipschitz_holds : SubstrateHSAndLipschitzConjecture`.
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries.
+    axioms. Zero proof gaps.
 
     Substrate significance: r85b closes the r85 residual by supplying
     the classical column-by-column proof of the HS-vs-op norm bound

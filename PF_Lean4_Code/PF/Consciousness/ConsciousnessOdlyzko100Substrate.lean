@@ -47,7 +47,7 @@ witness the FULL (P6); the Odlyzko-N truncation series (N = 10, 100,
   input. The framework does not verify here that these are actually
   ζ-zeros (calibration layer, cf. `Empirical/HundredFortyThreeProblems.lean`).
 
-ZERO project axioms, ZERO sorries.
+ZERO project axioms, ZERO proof gaps.
 -/
 
 import PF.Consciousness.ConsciousnessRHBridge

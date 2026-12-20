@@ -66,7 +66,7 @@ single-point reduction.
   §4.3, the residual content is the published HP-program; this file
   makes that reduction citable as a single theorem.
 
-Build: ZERO project axioms. ZERO sorries. Composes existing
+Build: ZERO project axioms. ZERO proof gaps. Composes existing
 axiom-free content by exact name.
 -/
 

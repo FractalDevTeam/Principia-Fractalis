@@ -115,7 +115,7 @@ What this file delivers, axiom-free:
   (`DivFreeFourierDensityOnTorus3`) remains a named gap; the single
   Wave 35 Prop 1 layer is unchanged.
 
-ZERO project axioms. ZERO `sorry`s. ZERO `admit`s.
+ZERO project axioms. ZERO proof gaps. ZERO `admit`s.
 
 Author: Pablo Cohen (formalization, Wave 50B H^s scale on 𝕋³)
 Date: 2026-05-31

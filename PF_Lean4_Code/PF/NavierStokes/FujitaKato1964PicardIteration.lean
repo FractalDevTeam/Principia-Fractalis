@@ -24,7 +24,7 @@ This file provides:
   §5 — Bridge to `FujitaKato1964Theorem`.
   §6 — Capstone.
 
-Axiom-free. Zero `axiom`, zero `sorry`, zero `admit`.
+Axiom-free. Zero `axiom`, zero proof gaps, zero `admit`.
 
 Author: Pablo Cohen (formalization, 2026-06-06)
 -/

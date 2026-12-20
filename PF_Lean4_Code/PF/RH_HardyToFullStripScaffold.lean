@@ -90,7 +90,7 @@ This file scaffolds:
 
 ## Axiom budget
 
-ZERO project axioms. ZERO `sorry`. ZERO `admit`. All theorems depend
+ZERO project axioms. ZERO proof gaps. ZERO `admit`. All theorems depend
 only on `[propext, Classical.choice, Quot.sound]`.
 
 ## Scope statement (★ load-bearing)

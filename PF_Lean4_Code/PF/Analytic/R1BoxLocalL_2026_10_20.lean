@@ -28,7 +28,7 @@ bounds the panel chain already produces, and one rational inequality
 whose right side is precisely the best lower bound on `Re ξ(1+ic)` those two
 enclosures support. So a per-box emission is: two bounds, one `norm_num`.
 
-No sorry, native_decide, axiom, Prop := True. autoImplicit off. Additive.
+No proof gaps, kernel-bypassing evaluation, axiom, Prop := True. autoImplicit off. Additive.
 
 SPDX-License-Identifier: Apache-2.0
 Author: Pablo Cohen. 2026-10-20.

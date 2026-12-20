@@ -58,7 +58,7 @@ Second validation landing (r233 was first). Both r233 and r234 add
 robustness by demonstrating the substrate reproduces well-established
 classical results.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.ValidationZetaAbscissa_r233

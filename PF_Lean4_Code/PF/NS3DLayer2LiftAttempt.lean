@@ -102,7 +102,7 @@ mathlib gaps. This is structurally analogous to:
 In ALL THREE cases, naming the obstruction precisely is structural
 content even though it is not a discharge.
 
-ZERO project axioms. ZERO `sorry`s. ZERO `admit`s.
+ZERO project axioms. ZERO proof gaps. ZERO `admit`s.
 
 Author: Pablo Cohen (formalization, Wave 34+ Layer 2 attempt)
 Date: 2026-05-30

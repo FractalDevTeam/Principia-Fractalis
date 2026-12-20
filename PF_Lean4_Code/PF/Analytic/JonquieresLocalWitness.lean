@@ -7,7 +7,7 @@ This file SHARPENS the named hypothesis
 **germ-level pointwise identity at a SINGLE named point** inside the
 slit disc.
 
-## What this file delivers (axiom-free, no `sorry`)
+## What this file delivers (axiom-free, no proof gaps)
 
 1. **`JonquieresIdentityPointGerm s z₀`** — the sharper named
    hypothesis: the function germ `polyLog s` agrees with
@@ -306,7 +306,7 @@ theorem discAgreementReduced_of_germAtHalf
 
 /-! ## Architecture summary
 
-**This file establishes (axiom-free, no `sorry`)**:
+**This file establishes (axiom-free, no proof gaps)**:
 
 * `JonquieresIdentityPointGerm s z₀` — the sharper germ-level
   hypothesis: germ equality of `polyLog s` and

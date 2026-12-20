@@ -132,7 +132,7 @@ The cascade composition with Wave 56-RH yields a SINGLE referee-citable
 
 ## Axiom budget
 
-ZERO project axioms. ZERO `sorry`. ZERO `admit`. All theorems depend
+ZERO project axioms. ZERO proof gaps. ZERO `admit`. All theorems depend
 only on `[propext, Classical.choice, Quot.sound]`.
 
 Author: Pablo Cohen (Wave 57-RH-Mayer N → ∞ scaffold)

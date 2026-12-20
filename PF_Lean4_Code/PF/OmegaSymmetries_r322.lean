@@ -58,7 +58,7 @@ alone.
    non-injectivity witness for any function factoring through `omega`.
 §6 Axiom check.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.LogPeriodicity_r220

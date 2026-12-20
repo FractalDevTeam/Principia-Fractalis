@@ -55,7 +55,7 @@ expanding half remains as before pending an expanding-map QMP file.
 
 ## Build state
 
-ZERO project axioms. ZERO `sorry`. Builds against the same mathlib
+ZERO project axioms. ZERO proof gaps. Builds against the same mathlib
 snapshot as `PF.Analytic.T3SymLinearStructureDischarge`.
 -/
 

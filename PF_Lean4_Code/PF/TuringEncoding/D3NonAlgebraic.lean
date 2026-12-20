@@ -25,7 +25,7 @@ The argument has TWO components:
    degree, exists), and it implies the corresponding statement over every
    `𝔽_q`-extension obtained by base change.
 
-All theorems below are axiom-free and `sorry`-free.
+All theorems below are axiom-free and proof gaps-free.
 
 Refs:
   • `arxiv_submission/p_neq_np_spectral.tex` Lemma "Non-Polynomiality of `D_3`"

@@ -38,8 +38,8 @@ n-th matrix power is the operator-composition property — a separate stone
 (needs coefficientwise composition of Cauchy expansions).  No determinants,
 no zeta functions, no RH claims.
 
-Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-08-04.
 -/

@@ -69,7 +69,7 @@ of them is equivalent to deciding `ClassP = ClassNP`:
 
 ## Axiom budget
 
-Zero project axioms, zero sorries. All theorems depend only on
+Zero project axioms, zero proof gaps. All theorems depend only on
 `[propext, Classical.choice, Quot.sound]` (Classical entering through
 `AlphaRealizationNoGo`'s case-split machinery).
 
@@ -432,7 +432,7 @@ PolylogEigenvalueTypedUpgrade remains the strongest available result.
 
 ## Axiom budget
 
-Zero project axioms, zero sorries. All theorems depend only on
+Zero project axioms, zero proof gaps. All theorems depend only on
 `[propext, Classical.choice, Quot.sound]` (Classical entering via
 `AlphaRealizationNoGo` and `em`/`Classical.byCases`).
 -/

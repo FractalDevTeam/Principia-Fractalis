@@ -1035,7 +1035,7 @@ theorem hodge_via_fractal_resonance
 
     These theorems pin down the algebraic/arithmetic substrate that the
     Hodge conditional reduction sits on top of. They are *unconditional*
-    (zero project axioms): no `sorry`, no `axiom`, no appeal to the open
+    (zero project axioms): no proof gaps, no `axiom`, no appeal to the open
     `fractalHodge*` hypotheses.
 
     They make explicit:

@@ -78,7 +78,7 @@ be added as an additional corpus instance. Unlike α_HN which is a canonical
 odd-integer anchor per the corpus doc, α = 0 is the ZETA-EQUIVALENT case —
 useful as a validation instance, not as a Millennium pillar.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.AlphaHNPillar_r232

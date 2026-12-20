@@ -110,7 +110,7 @@ The literal continuum SU(N) Clay content remains open.
 
 ## Build
 
-ZERO project axioms.  ZERO sorries.  Additive only.
+ZERO project axioms.  ZERO proof gaps.  Additive only.
 
 Depends on:
   * `PF.YM_ContinuumWightmanV2` — V2, for backward compatibility.

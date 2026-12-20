@@ -69,7 +69,7 @@ Note the perfect overlap with the Wave 49C tables:
 
 ## Build
 
-ZERO project axioms. ZERO sorries. All evaluations via `rfl` on the
+ZERO project axioms. ZERO proof gaps. All evaluations via `rfl` on the
 if-then-else table or `norm_num` on the integer-trace comparisons.
 
 Depends on:

@@ -19,7 +19,7 @@ Derivation (parallel to `Lambda0UniformBound_2026_10_14`):
 This is the pilot's `|Λ₀'(1+it)|` bound needed for the derivative-modulus chain
 to `|deriv edgeRe x| ≤ L`.
 
-No sorry, native_decide, axiom, Prop := True. autoImplicit off. Additive.
+No proof gaps, kernel-bypassing evaluation, axiom, Prop := True. autoImplicit off. Additive.
 
 SPDX-License-Identifier: Apache-2.0
 Author: Pablo Cohen. 2026-10-14.

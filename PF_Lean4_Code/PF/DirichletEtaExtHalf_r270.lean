@@ -34,7 +34,7 @@ value. r271 attacks that direction.
 * NOT a Millennium discharge.
 * IS the algebraic evaluation brick.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.DirichletEtaExtension_r269

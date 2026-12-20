@@ -31,7 +31,7 @@ this drops `C(4,2)·2 = 12` off-diagonal squares; for `n = 5` it drops `20`.
 `nlinarith` discharges the Hadamard inequality directly using
 non-negativity of the off-diagonal `(xᵢ·yⱼ)²` terms.
 
-ZERO project axioms. ZERO `sorry`s.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen (formalization, Wave 23 extension)
 Date: 2026-05-25

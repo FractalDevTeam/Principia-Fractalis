@@ -120,7 +120,7 @@ residual: the framework's typed encodings carry enough structure for
 an axiom-free substrate-level discharge, with the literal mathlib
 content explicitly factored as a named bridge residual.
 
-ZERO project axioms. ZERO `sorry`. ZERO `admit`.
+ZERO project axioms. ZERO proof gaps. ZERO `admit`.
 Kernel-only `[propext, Classical.choice, Quot.sound]`.
 
 Author: Pablo Cohen. 2026-06-06.

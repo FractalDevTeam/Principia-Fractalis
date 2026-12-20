@@ -17,7 +17,7 @@ series `∑' m, [(1/2) − π·m²·x] · exp(−π·m²·x)`. For `x ≥ 1` and
 `m ≥ 1` the coefficient is bounded above by `(1/2) − π·x ≤ (1/2) − π < 0`
 (since `π > 1/2`), so every term is non-positive and the sum is.
 
-No sorry, native_decide, axiom, Prop := True. autoImplicit off. Additive.
+No proof gaps, kernel-bypassing evaluation, axiom, Prop := True. autoImplicit off. Additive.
 
 SPDX-License-Identifier: Apache-2.0
 Author: Pablo Cohen. 2026-10-15.

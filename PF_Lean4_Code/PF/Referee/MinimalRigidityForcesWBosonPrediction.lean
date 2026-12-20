@@ -41,7 +41,7 @@ The substrate's reach now includes:
   * Perelman W-entropy (universal monotone functional).
   * Particle physics (W boson mass anomaly).
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen. 2026-06-11.
 -/

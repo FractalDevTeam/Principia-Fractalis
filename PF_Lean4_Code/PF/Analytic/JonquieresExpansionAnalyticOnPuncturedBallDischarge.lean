@@ -29,7 +29,7 @@ on the LARGER set `ball 0 1 ∩ JonquieresAnalyticDomain`, which is
 not a subset of the convergence subdomain (points very close to the
 origin satisfy `|log z| > 2π`).
 
-## What this file delivers (axiom-free, no `sorry`)
+## What this file delivers (axiom-free, no proof gaps)
 
 1. **`JonquieresExpansionAnalyticOnAchievableSubdomain s`** — a
    sharpened named Prop on the precise achievable subset:
@@ -298,7 +298,7 @@ theorem discAgreementOnWitnessBall_at_one_of_germ
 
 /-! ## Architecture summary
 
-**This file establishes (axiom-free, no `sorry`)**:
+**This file establishes (axiom-free, no proof gaps)**:
 
 * `JonquieresExpansionAnalyticOnAchievableSubdomain s` — analyticity
   Prop on the precise achievable subset

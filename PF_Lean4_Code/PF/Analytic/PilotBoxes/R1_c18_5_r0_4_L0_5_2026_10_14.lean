@@ -26,7 +26,7 @@ giving `‖deriv ξ‖ ≤ 1450/3454 = 725/1727 ≤ 1/2`.
 After this pilot, R1 kernel-clean on **connected `[0, 4]`** — pilots
 7 ∪ 5' ∪ 2 ∪ 4 ∪ 3 ∪ 5 ∪ 6 ∪ 8 ∪ 9 ∪ 10 ∪ 11 ∪ 12. 30.8% of `[0, 13]`.
 
-No sorry, native_decide, axiom, Prop := True. autoImplicit off. Additive.
+No proof gaps, kernel-bypassing evaluation, axiom, Prop := True. autoImplicit off. Additive.
 
 SPDX-License-Identifier: Apache-2.0
 Author: Pablo Cohen. 2026-10-14.

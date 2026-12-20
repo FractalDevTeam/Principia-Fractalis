@@ -19,7 +19,7 @@ each of these eight curves ALSO has a GENUINE theorem
     `E{n}a1_rank_ge_one : 1 ≤ Module.rank ℤ E{n}a1.toAffine.Point`
 
 in the paired `PF/E{n}a1RankOne_r13{5,6,7,8,9,0,1,2}.lean` files, on
-the three-axiom bar `[propext, Classical.choice, Quot.sound]`, no sorry.
+the three-axiom bar `[propext, Classical.choice, Quot.sound]`, no proof gaps.
 
 **Why this file exists.** We cannot retire the mirrors by importing the
 genuine theorems from the mirrors themselves — the mirror files are

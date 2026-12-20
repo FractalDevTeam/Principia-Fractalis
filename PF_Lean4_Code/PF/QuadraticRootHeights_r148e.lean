@@ -31,8 +31,8 @@ difference are `2P` and `2Q`) — no further certificates needed.
 HONEST SCOPE.  A statement about rational numbers and integers only.  No
 elliptic curve appears; no height inequality on a curve is claimed here.
 
-Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-07-28.
 -/

@@ -47,7 +47,7 @@ substrate ToE.
 * IS the framework's total Millennium position at HEAD including
   Route B, as one referee-facing object.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True` in the
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True` in the
 capstone. Kernel-only.
 -/
 

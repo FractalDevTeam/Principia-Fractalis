@@ -49,7 +49,7 @@ data — paralleling the dim = 1 evidence in `WeierstrassHodgeBridgeRetry`.
 
 ## Status
 
-Zero `sorry`. Zero project `axiom`. Only `propext`, `Classical.choice`,
+Zero proof gaps. Zero project `axiom`. Only `propext`, `Classical.choice`,
 `Quot.sound`.
 -/
 

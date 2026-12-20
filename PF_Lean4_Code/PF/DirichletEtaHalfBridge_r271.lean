@@ -66,7 +66,7 @@ close Route B fact (a) modulo the two named residuals:
   substrate path, matching the corpus pattern for RH's HP-program
   named residuals.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`.
 Kernel-only. r271's named Prop is a genuine mathematical statement
 (not `Prop := True`) — its inhabitants are published-mathematics
 citations, not internal Lean proofs.

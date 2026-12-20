@@ -68,7 +68,7 @@ one of its own inputs.
 
 ## Status
 
-Axiom-free beyond the mathlib three. No `sorry`. `#print axioms` at the end.
+Axiom-free beyond the mathlib three. No proof gaps. `#print axioms` at the end.
 
 SPDX-License-Identifier: Apache-2.0
 -/

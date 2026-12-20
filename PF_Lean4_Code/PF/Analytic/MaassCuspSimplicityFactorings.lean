@@ -1,17 +1,17 @@
 /-
 # Maass Cusp Spectrum Simplicity — Structural Factorings of Bundle (b)
 
-**STATUS (2026-05-24, post-fix): BUILDS CLEAN. ZERO sorries. ZERO
+**STATUS (2026-05-24, post-fix): BUILDS CLEAN. ZERO proof gaps. ZERO
 project axioms (only `[propext, Classical.choice, Quot.sound]`).**
 
 History note: prior Wave-4 audit (commit 495aa91) flagged this file as
 WIP with three syntax errors at lines 195:20 / 382:36 / 403:38 and
-sorryAx fallouts in `CartierMultiplicityBound` and
+the proof-gap axiom fallouts in `CartierMultiplicityBound` and
 `maass_simplicity_iff_residual`. Root cause: the Greek letter `λ` is
 NOT a regular identifier in Lean 4 — it is parsed as the lambda-binder
 keyword (synonym of `fun`). Using `∀ λ : ℝ, …` and
 `fun _ λ => mult_maass λ` caused the parser to fail; Lean then
-inserted `sorry`-fallback bodies, which propagated the sorryAx
+inserted proof gaps-fallback bodies, which propagated the the proof-gap axiom
 dependency. The fix renames `λ` → `lam` (and `_h_maass`/`_h_LZ` to
 silence the unused-variable lint on the conceptual-bridge hypotheses).
 All theorems verified `#print axioms`-clean post-fix.
@@ -70,7 +70,7 @@ exactly 1 in the cuspidal space (Lewis–Zagier identification of
     For `PSL(2, ℤ) = Γ₀(1)` (squarefree, indeed the trivial level)
     the conjecture remains open and is supported by all evidence.
 
-## What this file delivers (axiom-free, no sorry)
+## What this file delivers (axiom-free, no proof gaps)
 
   1. **`MaassCuspSimplicityConjecture`** — named `Prop` encoding the
      classical conjecture: every Maass-cusp Laplacian eigenvalue on
@@ -127,7 +127,7 @@ on the Cartier and Lewis–Zagier inputs.
 ## Provenance
 
 Mission Phase 3 attack file (2026-05-24). Build state target:
-6354+ jobs clean, 0 sorries, 0 project axioms. Mirrors the structural
+6354+ jobs clean, 0 proof gaps, 0 project axioms. Mirrors the structural
 pattern of `PF/RHSpectralSurjectivityFactorings.lean` (Phase 2) and
 `PF/Analytic/Mayer1991NonDegeneracyDischarge.lean` itself.
 -/
@@ -506,7 +506,7 @@ Hilbert-Pólya spectral-realization content from Phase 2.
 
 ## Verification status
 
-ZERO project axioms. ZERO `sorry`. Structural extraction + composition
+ZERO project axioms. ZERO proof gaps. Structural extraction + composition
 only — same kind of contribution as the Phase 2 surjectivity factoring.
 -/
 

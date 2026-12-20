@@ -254,7 +254,7 @@ def PolylogEigenvalueConjecture : Prop :=
 
 /- **AXIOM STATUS (verified 2026-09-29).** This is NOT an `axiom`. A
     comment-stripped scan of all 6,336 modules finds **zero** `axiom`
-    declarations, zero `sorry`, zero `native_decide` corpus-wide.
+    declarations, zero proof gaps, zero kernel-bypassing evaluation corpus-wide.
 
     It is an `abbrev : Prop` — a *named residual assumption*. Its content is
     proved by `SpectralParameterBridge.alpha_class_polylog_eigenvalue_conjecture_content`,

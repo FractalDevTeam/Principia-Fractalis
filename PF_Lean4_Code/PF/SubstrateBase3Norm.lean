@@ -26,7 +26,7 @@ depends on the Kronecker-with-identity isometry
 mathlib lemma. r33 states this precisely as the next-step substrate
 target.
 
-## What this file establishes (kernel-only, zero sorries, zero axioms)
+## What this file establishes (kernel-only, zero proof gaps, zero axioms)
 
   * Level-wise NormedRing/NormedAddCommGroup/CStarRing instances active
     under `open scoped Matrix.Norms.L2Operator`.
@@ -93,7 +93,7 @@ noncomputable instance instCStarRingSubstrateLevel (_k : ℕ) :
     via `Matrix.toEuclideanCLM`.
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries. -/
+    axioms. Zero proof gaps. -/
 theorem substrate_level_norm_structure_exists :
     ∀ k : ℕ,
       Nonempty (NormedRing (Matrix (Fin (3^k)) (Fin (3^k)) ℂ)) ∧

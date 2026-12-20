@@ -23,7 +23,7 @@ then linked to the corresponding axiom-free **enum-level mirror**
 α values. This sharpens what content is and is not transportable across
 the set-level / enum-level divide (per `AlphaRealizationNoGo`).
 
-## What is delivered (axiom-free; no `sorry`)
+## What is delivered (axiom-free; no proof gaps)
 
 1. **Four typed sub-Props** isolating the ingredients of the conjecture:
    * `PolylogSubProp_alpha_P_sq_eq_two`
@@ -78,7 +78,7 @@ the set-level / enum-level divide (per `AlphaRealizationNoGo`).
 
 ## Axiom budget
 
-Zero project axioms, zero sorries. All theorems depend only on
+Zero project axioms, zero proof gaps. All theorems depend only on
 `[propext, Classical.choice, Quot.sound]` (the latter two enter through
 `AlphaRealizationNoGo`'s classical case-split).
 
@@ -409,7 +409,7 @@ derivation that aims at the set-level identification.
 
 ## Axiom budget
 
-Zero project axioms, zero sorries. All theorems depend only on
+Zero project axioms, zero proof gaps. All theorems depend only on
 `[propext, Classical.choice, Quot.sound]`.
 -/
 

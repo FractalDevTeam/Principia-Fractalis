@@ -27,7 +27,7 @@ extra `exp u` in both derivatives.
   factor).
 
 Three-axiom bar: every top-level declaration prints exactly
-`[propext, Classical.choice, Quot.sound]`. No sorry, no native_decide,
+`[propext, Classical.choice, Quot.sound]`. No proof gaps, no kernel-bypassing evaluation,
 no `interval` tactic, no project axioms.
 
 SPDX-License-Identifier: Apache-2.0

@@ -75,7 +75,7 @@ weakens the real finite-dimensional content -- the `2 × 2` symmetric PSD
 matrix facts and the propagator analysis are genuine, small, and correctly
 scoped in their own files.
 
-No `sorry`, no `native_decide`, no project axioms.
+No proof gaps, no kernel-bypassing evaluation, no project axioms.
 -/
 import PF.YangMills.Bridge5_YM_SubstrateDischarge
 

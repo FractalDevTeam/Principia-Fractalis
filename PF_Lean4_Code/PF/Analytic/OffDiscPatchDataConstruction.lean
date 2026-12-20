@@ -7,7 +7,7 @@ open analytic-continuation content (which requires either the
 Jonquières identity, the Hankel-contour integral, or an equivalent
 multi-month classical-analysis formalization not currently in mathlib).
 
-What it DOES deliver, axiom-free and `sorry`-free, is a clean
+What it DOES deliver, axiom-free and proof gaps-free, is a clean
 **interface refactor**: it shows that `OffDiscPatchData s` is
 constructible from a `PolyLogMonodromyHypothesis s` witness — the
 single-function packaging of the global monodromy data.
@@ -155,7 +155,7 @@ theorem polyLog_extension_exists_via_off_disc_of_monodromy
 
 /-! ## Status
 
-**Discharged (this file, axiom-free, no `sorry`)**:
+**Discharged (this file, axiom-free, no proof gaps)**:
 
 * `offDiscPatchData_of_monodromy` — explicit construction of
   `OffDiscPatchData s` from `PolyLogMonodromyHypothesis s`.

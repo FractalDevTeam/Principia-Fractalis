@@ -110,7 +110,7 @@ This is a **STRUCTURAL CARRIER UPGRADE**, not an RH discharge:
     injectivity (which Wave 48A sacrificed) on a manuscript-anchored
     carrier.
 
-ZERO project axioms. ZERO `sorry`s. ZERO `admit`s.
+ZERO project axioms. ZERO proof gaps. ZERO `admit`s.
 
 Author: Pablo Cohen (Wave 55B injectivity-restoring carrier)
 Date: 2026-05-31

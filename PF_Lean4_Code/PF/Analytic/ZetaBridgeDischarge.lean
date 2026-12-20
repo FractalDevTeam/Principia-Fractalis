@@ -20,7 +20,7 @@ on `Re ≥ 2`:
 These combine (after cancellation of `(2π)^k`) to the polynomial-times-
 factorial-over-`(2π)^k` form encoded by `ZetaShiftPolyExpBound`.
 
-## What this file delivers (axiom-free, no `sorry`)
+## What this file delivers (axiom-free, no proof gaps)
 
 1. **`ZetaShiftPolyExpBound s`** — the precise named residual encoding the
    classical functional-equation + Stirling interpolation.
@@ -258,7 +258,7 @@ theorem JonquieresZetaSeriesAnalyticityHypothesis_of_zetaShiftPolyExpBound
 
 /-! ## Architecture summary
 
-**This file establishes (axiom-free, no sorry)**:
+**This file establishes (axiom-free, no proof gaps)**:
 
 * `ZetaShiftPolyExpBound s` — the precise sharper named residual:
   `‖ζ(s - k)‖ ≤ A · (k+1)^d · k! / (2π)^k` eventually. Encodes the

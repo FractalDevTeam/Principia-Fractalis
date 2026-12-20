@@ -71,7 +71,7 @@ This file provides:
 
 ## Build
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Wave 58 STRENGTHENING (mass-gap propagation concrete),
 2026-06-02.

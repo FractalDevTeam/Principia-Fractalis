@@ -82,11 +82,11 @@ by `norm_num`.
     we do NOT prove `ζ(1/2 + i t_k) = 0` here. That is the standard
     Odlyzko numerical fact, the same oracle data the
     sub-decomposition file parameterises over.
-  * No new axioms. No new sorries.
+  * No new axioms. No new proof gaps.
 
 ## Build
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 Depends on:
   * `PF.RHSurjectivityConjecture` — `ScalingParameter`,
@@ -429,7 +429,7 @@ theorem kth_atom_nineteen_at_Odlyzko20 :
         spectral-realisation open content (Hilbert-Pólya / Connes).
       * Numerical ordinates t11..t20 are USED as positivity anchors;
         ζ(1/2 + i t_k) = 0 is the standard Odlyzko numerical fact.
-      * No new axioms. No new sorries. -/
+      * No new axioms. No new proof gaps. -/
 theorem cascade_extension_k10_to_k19_capstone :
     KthZetaZeroInEigenvalueImage α_unit eigenvalues_Odlyzko20
       odlyzko20_oracle 10 ∧

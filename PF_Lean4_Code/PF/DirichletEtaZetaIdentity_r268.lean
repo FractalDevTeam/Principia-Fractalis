@@ -46,7 +46,7 @@ missing analytical hypothesis on the Route B path. Downstream:
 * NOT a Millennium discharge.
 * IS the complex-side identity brick on the Dirichlet-eta path.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.DirichletEtaComplex_r267

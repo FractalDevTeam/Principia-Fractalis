@@ -103,7 +103,7 @@ After this file, the bundle (a) state for sub-Prop (a1) is:
     composes the (a0) unconditional symmetric witness with a sub-Prop
     (a1) discharge from a summable tail bound.
 
-ZERO project axioms; ZERO `sorry`.
+ZERO project axioms; ZERO proof gaps.
 
 ## Discharge state after this file
 

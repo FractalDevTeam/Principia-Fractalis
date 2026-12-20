@@ -36,7 +36,7 @@ problems.
 
 3. **The first five EVEN perfect numbers, axiom-free.**
    `6, 28, 496, 8128, 33550336` each verified via `decide` /
-   `native_decide`. Each is even — demonstrating the empirical
+   kernel-bypassing evaluation. Each is even — demonstrating the empirical
    content of the conjecture.
 
 4. **Framework α-skeleton bridge.**
@@ -90,7 +90,7 @@ the Clay set.
 
 ## Axiom budget
 
-Zero project axioms. Zero sorries.
+Zero project axioms. Zero proof gaps.
 
 Author: Pablo Cohen. 2026-06-04.
 -/
@@ -167,7 +167,7 @@ private theorem sigma_one_2pow12_times_8191_eq :
     `(Nat.divisors 33550336).sum id = 67100672` requires ~33.5·10⁶
     kernel reduction steps and does not terminate in a tractable
     wall-time budget on the current toolchain. Rather than smuggle
-    `native_decide` back onto a load-bearing path (§I.2 violation),
+    kernel-bypassing evaluation back onto a load-bearing path (§I.2 violation),
     this witness is proved via mathlib's `ArithmeticFunction.sigma`
     multiplicativity — see `sigma_one_2pow12_times_8191_eq`. -/
 theorem perfect_33550336 : PerfectNumber 33550336 := by

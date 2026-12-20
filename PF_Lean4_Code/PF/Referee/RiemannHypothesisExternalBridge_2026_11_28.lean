@@ -52,7 +52,7 @@ theorem here degrades to the RH-conditional statement the corpus already had.
 
   * `set_option autoImplicit false` — no silent fresh type variables.
   * `theorem` throughout, never `lemma`.
-  * no `sorry`, no `native_decide`, no project axiom, no `Prop := True`.
+  * no proof gaps, no kernel-bypassing evaluation, no project axiom, no `Prop := True`.
   * `#check @` and `#print axioms` for every theorem at the foot of the file;
     all must report exactly `[propext, Classical.choice, Quot.sound]`.
 
@@ -330,8 +330,8 @@ theorem mathlib_RH_discharges_corpus_RH_family
 /-! ## Section 6 — signatures and axiom audit
 
 Every theorem in the module. All `#print axioms` lines must report exactly
-`[propext, Classical.choice, Quot.sound]` — no project axiom, no `sorryAx`,
-no `Lean.ofReduceBool` (which `native_decide` would introduce).
+`[propext, Classical.choice, Quot.sound]` — no project axiom, no the proof-gap axiom,
+no `Lean.ofReduceBool` (which kernel-bypassing evaluation would introduce).
 -/
 
 #check @mathlib_RH_implies_PF_RH

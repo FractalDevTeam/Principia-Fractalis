@@ -90,7 +90,7 @@ honest framing without overclaiming.
 
 ## Build state
 
-ZERO project axioms. ZERO `sorry`.
+ZERO project axioms. ZERO proof gaps.
 -/
 
 import PF.SpectralBijection
@@ -392,7 +392,7 @@ target.
 
 ## Verification status
 
-ZERO project axioms. ZERO `sorry`. Structural extraction + composition
+ZERO project axioms. ZERO proof gaps. Structural extraction + composition
 only — same kind of contribution as `RHSurjectivityConjecture.lean`
 performed for the (d)-bundle.
 -/

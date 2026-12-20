@@ -56,7 +56,7 @@ co-incidence as a single typed theorem.
 
 ## Status
 
-Zero project axioms. Zero `sorry`. The cross-substrate identity is
+Zero project axioms. Zero proof gaps. The cross-substrate identity is
 formally definitional (literal `rfl`); the **referee-proof content** is
 that the framework's σ_c (Hodge, manuscript Ch 25) and the arxiv paper's
 CH₂ threshold (P/NP, FractalDevTeam/turing) are *the same Lean term*

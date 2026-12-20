@@ -15,8 +15,8 @@ on 5077a1. Triangle inequality only: `|F| ≤ 114·H⁴` (coefficient sum of
 HONEST SCOPE. One inequality for one curve; no canonical height, no rank
 statement.
 
-Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-07-28.
 -/

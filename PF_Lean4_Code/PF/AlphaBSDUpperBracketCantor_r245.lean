@@ -63,7 +63,7 @@ And on the negative side:
 * IS the third sharp substrate bracket, extending the r243/r244 Cantor-value
   bounding pattern to the third σ > 0 corpus pillar.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.AlphaBSDSigmaPositive_r228

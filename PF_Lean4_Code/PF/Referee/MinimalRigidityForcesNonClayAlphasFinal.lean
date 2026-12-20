@@ -21,7 +21,7 @@ for three more axes:
 After this file: FOURTEEN non-Clay α-values machine-checked as
 parametric consequences of the minimal-rigidity hypotheses.
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen. 2026-06-11.
 -/

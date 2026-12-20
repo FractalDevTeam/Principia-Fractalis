@@ -49,7 +49,7 @@ giving the FIRST all-`n` Galerkin-shadow result in the NS arc.
 This is a meaningful but bounded structural advance, NOT a Clay
 discharge.
 
-ZERO project axioms. ZERO `sorry`s. ZERO `admit`s.
+ZERO project axioms. ZERO proof gaps. ZERO `admit`s.
 
 Author: Pablo Cohen (formalization, Wave 33+ uniform-Hadamard discharge)
 Date: 2026-05-30

@@ -29,8 +29,8 @@ needs — so the lower bound really is free.
 HONEST SCOPE.  A height inequality.  No canonical-height statement (that is
 r149, which takes the limit), no rank claim.
 
-Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-07-28.
 -/

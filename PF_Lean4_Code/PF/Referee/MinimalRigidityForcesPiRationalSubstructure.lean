@@ -38,7 +38,7 @@ combined with substrate-rigidity gives parametric phase-deficit images:
 
 These rational phase deficits are substrate-forced consequences.
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen. 2026-06-11.
 -/

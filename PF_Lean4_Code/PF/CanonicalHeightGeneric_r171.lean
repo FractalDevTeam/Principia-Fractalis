@@ -31,8 +31,8 @@ quasi-parallelogram bounds.
 The existing r147 and r156 are left untouched: this file is additive, so nothing
 already verified is put at risk.  New curves should use it.
 
-Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-07-31.
 -/

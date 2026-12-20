@@ -75,7 +75,7 @@ What this file delivers, axiom-free:
   EXPLICITLY ASSEMBLED at the substrate and its residual gap is a
   named Lean Prop (`WaveFiftyThreeCResidualGap`).
 
-ZERO project axioms. ZERO `sorry`s. ZERO `admit`s.
+ZERO project axioms. ZERO proof gaps. ZERO `admit`s.
 
 Author: Pablo Cohen (formalization, Wave 53C Galerkin→PDE bridge)
 Date: 2026-05-31

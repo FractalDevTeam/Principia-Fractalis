@@ -34,7 +34,7 @@ This file builds the NP-class parallel infrastructure:
   `16·α_NP² − 24·α_NP − 11 = 0`).
 
 Input #6 (axiom-retirement attack) — NP-class parallel infrastructure.
-Built 2026-05-20. No sorries.
+Built 2026-05-20. No proof gaps.
 
 ## Structural status
 

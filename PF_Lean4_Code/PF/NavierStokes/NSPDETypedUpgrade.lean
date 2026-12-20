@@ -70,7 +70,7 @@ typed form to the legacy `:= True` placeholder (one-way, trivial).
 
 ## Status
 
-Axiom-free. Zero `axiom`, zero `sorry`, zero `admit`. The typed
+Axiom-free. Zero `axiom`, zero proof gaps, zero `admit`. The typed
 predicate `NavierStokesGlobalSmoothPredicateTyped` is a non-trivial
 Prop carrying the four named mathlib gaps as load-bearing structural
 hypotheses; the load-bearing PDE content (`time_global_existence`) is

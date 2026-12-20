@@ -72,7 +72,7 @@ of holding vacuously against `bookEvaluation` truncated to its
   see `PolyLogHankelIdentity.lean` for the heuristic and the Hankel
   modules for the partial infrastructure.
 
-This file does NOT introduce new axioms and does NOT use `sorry`.
+This file does NOT introduce new axioms and does NOT use proof gaps.
 -/
 
 import PF.Analytic.PolyLogContinuityAtZBook

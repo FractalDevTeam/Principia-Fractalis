@@ -50,8 +50,8 @@ rank claim.  In particular this does **not** prove the parallelogram law for
 `ĥ` on 5077a1, and it says nothing about the 3×3 independence step, which
 remains open.
 
-Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-07-30.
 -/

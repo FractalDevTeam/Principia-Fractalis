@@ -7,7 +7,7 @@ This file SHARPENS the named hypothesis
 equality at `z₀ = 1/2` to **pointwise agreement along a single
 sequence** accumulating at `1/2`.
 
-## What this file delivers (axiom-free, no `sorry`)
+## What this file delivers (axiom-free, no proof gaps)
 
 The key tool is mathlib's local identity theorem
 `AnalyticAt.frequently_eq_iff_eventually_eq`: for two functions both
@@ -193,7 +193,7 @@ theorem jonquieresFrequentAgreementAtHalf_of_sequence
 
 /-! ## Architecture summary
 
-**This file establishes (axiom-free, no `sorry`)**:
+**This file establishes (axiom-free, no proof gaps)**:
 
 * `polyLog_analyticAt_half` — `polyLog s` is analytic at `1/2`
   (unconditional for `0 ≤ Re s`).

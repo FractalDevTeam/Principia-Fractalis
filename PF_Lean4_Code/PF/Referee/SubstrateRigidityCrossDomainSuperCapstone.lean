@@ -25,7 +25,7 @@ hypotheses:
 This is the single most compact citation point for the framework's
 TOTAL machine-checked cross-domain reach.
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen. 2026-06-11.
 -/

@@ -57,7 +57,7 @@ The arithmetic on the RHS, with `u := log z`:
 ```
 since `jonquieresGammaTerm 0 z = Γ(1)·(−log z)^(−1) = −1/log z = −1/u`.
 
-## What this file delivers (axiom-free, no `sorry`)
+## What this file delivers (axiom-free, no proof gaps)
 
 1. **`BernoulliExpHasSumAtNegLogNhdsHalf`** — the SINGLE named open
    analytic Prop:
@@ -299,7 +299,7 @@ theorem jonquieresIdentityPointGermAtHalf_zero_of_bernoulli
 
 /-! ## Architecture summary
 
-**This file establishes (axiom-free, no `sorry`)**:
+**This file establishes (axiom-free, no proof gaps)**:
 
 * `BernoulliExpHasSumAtNegLogNhdsHalf` — the SHARPEST open analytic
   Prop on the `(s, z) = (0, 1/2)` closure path: the `HasSum` form of

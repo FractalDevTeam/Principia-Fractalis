@@ -46,8 +46,8 @@ The formulas, not yet the *estimates*.  r161–r163 turn `Sfnum`/`Prnum` into th
 quasi-parallelogram defect bound via content and size arguments; those are the
 r174/r175 analogues on this side and are the next stones.
 
-Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-08-01.
 -/

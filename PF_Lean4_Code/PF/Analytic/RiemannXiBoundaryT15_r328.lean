@@ -54,8 +54,8 @@ rectangle equals `∑ ρ, analyticOrderNatAt riemannXiEntire ρ`.  Combined
 with r324 (at least one such zero exists in `1 < t < 15`), a total-count
 = 1 evaluation would give: no off-line ζ-zeros below `t = 15`.
 
-Zero project axioms; ordinary foundations only.  No `sorry`, no
-`native_decide`, no `axiom`, no `Prop := True`.  No `α_RH`,
+Zero project axioms; ordinary foundations only.  No proof gaps, no
+kernel-bypassing evaluation, no `axiom`, no `Prop := True`.  No `α_RH`,
 no `StructuralLaws`, no empirical zero table.
 
 SPDX-License-Identifier: Apache-2.0

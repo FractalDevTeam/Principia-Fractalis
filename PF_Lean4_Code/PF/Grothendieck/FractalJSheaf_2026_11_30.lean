@@ -64,7 +64,7 @@ ternary site, nothing more. It says nothing about `T_infinity`, a topos, `A_k`,
 or the limit, and it does not claim `fractalJ` is provably identical to the
 appendix's `J_fractal` (see that file's own scope note).
 
-No `sorry`, no `native_decide`, no project axioms.
+No proof gaps, no kernel-bypassing evaluation, no project axioms.
 -/
 import PF.Grothendieck.FractalJ_2026_11_30
 import Mathlib.CategoryTheory.Sites.SheafOfTypes

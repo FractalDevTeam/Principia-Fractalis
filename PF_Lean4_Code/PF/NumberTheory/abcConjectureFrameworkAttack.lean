@@ -85,7 +85,7 @@ discharged. Axiom-free content delivered:
 
 ## Axiom budget
 
-Zero project axioms, zero sorries. All theorems below depend only
+Zero project axioms, zero proof gaps. All theorems below depend only
 on `[propext, Classical.choice, Quot.sound]`.
 
 Author: Pablo Cohen. 2026-06-03.

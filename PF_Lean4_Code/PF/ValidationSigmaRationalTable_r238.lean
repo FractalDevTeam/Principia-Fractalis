@@ -82,7 +82,7 @@ solution, it just adds more robustness to our claims." The rational-α
 
 Fifth validation landing after r233, r234, r236, r237.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.ValidationSigmaPentagonGolden_r237

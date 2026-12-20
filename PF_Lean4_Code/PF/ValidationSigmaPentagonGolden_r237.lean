@@ -63,7 +63,7 @@ solution, it just adds more robustness to our claims."
 Fourth validation landing after r233 (ζ abscissa), r234 (Cantor Hausdorff
 via ch22), r236 (σ(1/3) = Cantor Hausdorff via r212).
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.ValidationSigmaOneThirdCantor_r236

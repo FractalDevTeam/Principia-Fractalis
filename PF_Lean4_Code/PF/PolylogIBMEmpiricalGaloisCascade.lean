@@ -74,7 +74,7 @@ holds" is one citable theorem rather than a multi-file argument.
 
 ## Axiom budget
 
-ZERO project axioms, ZERO `sorry`. All theorems depend only on
+ZERO project axioms, ZERO proof gaps. All theorems depend only on
 `[propext, Classical.choice, Quot.sound]`.
 -/
 

@@ -49,7 +49,7 @@ values.  What is established is that they are **not jointly rigid**, and that
 
 ## Status
 
-Axiom-free.  No `sorry`.  `#print axioms` at the end.
+Axiom-free.  No proof gaps.  `#print axioms` at the end.
 -/
 
 import Mathlib.Analysis.SpecialFunctions.Pow.Real

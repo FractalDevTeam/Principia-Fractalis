@@ -27,7 +27,7 @@ with **no cancellation left to lose** — measured 1.0× up to `t = 11`, 1.2× a
 `t = 13`, against 36× for the `ξ′ = ((2s−1)Λ₀ + s(s−1)Λ₀′)/2` form whose best
 possible triangle bound is flat at `0.157–0.173`.
 
-No sorry, native_decide, axiom, Prop := True. autoImplicit off. Additive.
+No proof gaps, kernel-bypassing evaluation, axiom, Prop := True. autoImplicit off. Additive.
 
 SPDX-License-Identifier: Apache-2.0
 Author: Pablo Cohen. 2026-10-20.

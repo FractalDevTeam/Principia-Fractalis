@@ -42,7 +42,7 @@ what its own inline `h_eq` proofs establish and of what the definitions give.
 The factor proved here (`· 2`) is the one those proofs use, so the docstring is
 the defect, not the proofs.
 
-No sorry, native_decide, axiom, Prop := True. autoImplicit off. Additive.
+No proof gaps, kernel-bypassing evaluation, axiom, Prop := True. autoImplicit off. Additive.
 
 SPDX-License-Identifier: Apache-2.0
 Author: Pablo Cohen. 2026-10-19.

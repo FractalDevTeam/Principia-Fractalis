@@ -54,8 +54,8 @@ L-functions or analytic rank, and proves no part of BSD.  For orientation
 only, never used in a proof: 389a1's true regulator is ≈ 0.15246, consistent
 with the interval above.
 
-Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-07-30.
 -/

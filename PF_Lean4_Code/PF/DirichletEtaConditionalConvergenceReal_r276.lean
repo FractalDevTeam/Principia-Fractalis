@@ -105,7 +105,7 @@ complex-off-real portion named as a strictly-smaller residual.
   residual, together with a strictly-smaller named residual for the
   complex-off-real extension.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True` in the
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True` in the
 UNCONDITIONAL theorems (the `DirichletEta_ConditionalConvergence_ComplexOffReal`
 Prop is a genuine, precisely-stated named-published-mathematics residual).
 Kernel-only.

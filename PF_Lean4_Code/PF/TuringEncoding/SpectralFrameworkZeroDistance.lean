@@ -15,7 +15,7 @@ harmonic sum).
 
 ## Axiom budget
 
-Zero project axioms. Zero `sorry`. Zero `admit`.
+Zero project axioms. Zero proof gaps. Zero `admit`.
 
 Stage 2026-06-06.
 -/

@@ -71,7 +71,7 @@ Coates-Wiles, BSZ, Kolyvagin) can in principle target.
 
 ## §3 — Build
 
-ZERO project axioms. ZERO sorry/admit. Kernel-only `[propext,
+ZERO project axioms. ZERO proof gaps/admit. Kernel-only `[propext,
 Classical.choice, Quot.sound]`. The chord-and-tangent associativity
 is borrowed mathlib-side (no `MordellWeilAssociativityHypothesis`
 needed — `Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point`

@@ -40,7 +40,7 @@ This is the maximal open set on which:
   in the smaller region `|log z| < 2π`, the classical
   Erdélyi-Magnus-Oberhettinger-Tricomi region).
 
-## What this file delivers (axiom-free, no `sorry`)
+## What this file delivers (axiom-free, no proof gaps)
 
 1. **`JonquieresAnalyticDomain`** — the maximal analyticity domain
    `SlitPlane ∩ Complex.slitPlane`. Open, contained in `SlitPlane`,
@@ -419,7 +419,7 @@ def JonquieresGlobalIdentityHypothesisReduced (s : ℂ) : Prop :=
 
 /-! ## Architecture summary
 
-**This file establishes (axiom-free, no `sorry`)**:
+**This file establishes (axiom-free, no proof gaps)**:
 
 * `JonquieresAnalyticDomain` — the maximal analyticity domain
   `SlitPlane ∩ Complex.slitPlane = ℂ \ ((-∞, 0] ∪ [1, ∞))`.

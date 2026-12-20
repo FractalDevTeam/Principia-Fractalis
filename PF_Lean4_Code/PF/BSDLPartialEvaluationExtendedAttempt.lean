@@ -91,7 +91,7 @@ This file does NOT claim convergence to `L(E,1)`. It claims:
 
 ## Build
 
-ZERO project axioms. ZERO sorries. Rational arithmetic via `norm_num`,
+ZERO project axioms. ZERO proof gaps. Rational arithmetic via `norm_num`,
 point-counting via `decide` on `Finset.filter` over `ZMod p × ZMod p`
 (largest grid `97² = 9409` pairs, within `decide` reach).
 

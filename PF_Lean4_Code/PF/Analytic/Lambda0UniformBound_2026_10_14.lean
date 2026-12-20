@@ -22,7 +22,7 @@ Derivation (see `codex/LAMBDA0_UNIFORM_BOUND_STRATEGY_2026-10-14.md`):
 
 Pilot discharge: `re_xi_at_s` at σ=1, t=1/2 + `Complex.abs_re_le_abs`.
 
-No sorry, native_decide, axiom, Prop := True. autoImplicit off. Additive.
+No proof gaps, kernel-bypassing evaluation, axiom, Prop := True. autoImplicit off. Additive.
 
 SPDX-License-Identifier: Apache-2.0
 Author: Pablo Cohen. 2026-10-14.

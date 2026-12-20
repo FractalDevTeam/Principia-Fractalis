@@ -64,7 +64,7 @@ auditable as ONE single-implication theorem.
 
 ## Build
 
-ZERO project axioms. ZERO sorries. The cascade closes axiom-free
+ZERO project axioms. ZERO proof gaps. The cascade closes axiom-free
 modulo the encoded Wave 51G/52G hypotheses and the LMFDB anchors,
 with `ConvergenceOfPartialEulerProductAtSEquals1` as the SOLE
 named open Prop bridging `L_partial → L_full`.

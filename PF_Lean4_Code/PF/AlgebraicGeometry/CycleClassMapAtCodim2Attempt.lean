@@ -97,7 +97,7 @@ the Clay-level Hodge conjecture in codim ≥ 2 (Voisin 2007).
 
 ## Status
 
-Zero `sorry`. Zero project `axiom`. Only `propext`, `Classical.choice`,
+Zero proof gaps. Zero project `axiom`. Only `propext`, `Classical.choice`,
 `Quot.sound` (the Lean 4 standard kernel axioms).
 
 ## References

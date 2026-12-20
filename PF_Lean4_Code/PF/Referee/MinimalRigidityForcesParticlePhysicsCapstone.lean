@@ -27,7 +27,7 @@ The framework's substrate predicts particle-physics anomalies that
 are ALL substrate-forced. The substrate-as-TOE thesis reaches
 particle physics.
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen. 2026-06-11.
 -/

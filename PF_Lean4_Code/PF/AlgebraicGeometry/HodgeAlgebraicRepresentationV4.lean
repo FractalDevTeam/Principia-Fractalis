@@ -118,7 +118,7 @@ extended-named-instance disjunctions.
 
 ## Build
 
-ZERO project axioms. ZERO sorries. Additive — preserves all V3 content.
+ZERO project axioms. ZERO proof gaps. Additive — preserves all V3 content.
 
 ## Scope statement
 

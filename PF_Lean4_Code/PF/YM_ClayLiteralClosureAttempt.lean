@@ -113,7 +113,7 @@ does not.
 
 ## Build
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Wave 58+ LITERAL CLAY YM ATTACK (OS-reconstructed Wightman
 Hamiltonian on `𝓢'(ℝ⁴, ℝ)`), 2026-06-03.

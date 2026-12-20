@@ -55,7 +55,7 @@ Cantor function — and closes the LOWER bound, hence the exact value.
    was NOT needed: exact surjectivity of the staircase from `cantorSet` onto
    `Icc 0 1` is proved directly.
 
-4. No `sorry`, no `native_decide`, no project axioms.  All results reduce to
+4. No proof gaps, no kernel-bypassing evaluation, no project axioms.  All results reduce to
    `[propext, Classical.choice, Quot.sound]`.
 -/
 

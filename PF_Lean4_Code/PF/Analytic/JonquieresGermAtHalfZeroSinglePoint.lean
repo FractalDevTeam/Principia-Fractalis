@@ -31,7 +31,7 @@ This means the germ-side reduction at `s = 0` can be made
 unconditional in the analyticity hypothesis. The only remaining
 classical content is the value-side germ identity itself.
 
-## What this file delivers (axiom-free, no `sorry`)
+## What this file delivers (axiom-free, no proof gaps)
 
 1. **`jonquieresExpansion_analyticAt_half_zero_unconditional`** —
    UNCONDITIONAL `AnalyticAt ℂ (jonquieresExpansion 0) (1/2 : ℂ)`.
@@ -286,7 +286,7 @@ theorem polyLog_zero_at_half_eq_one : polyLog 0 (1/2 : ℂ) = 1 := by
 
 /-! ## Architecture summary
 
-**This file establishes (axiom-free, no `sorry`)**:
+**This file establishes (axiom-free, no proof gaps)**:
 
 * `jonquieresExpansion_analyticAt_half_zero_unconditional` — at
   `s = 0`, the Jonquières expansion is UNCONDITIONALLY analytic at

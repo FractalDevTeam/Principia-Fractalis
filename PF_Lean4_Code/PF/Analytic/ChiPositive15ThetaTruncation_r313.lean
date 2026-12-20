@@ -45,7 +45,7 @@ r314 (bound on `|R_{≥2}|`) and r315 (bound on `J_1`) will feed into.
 NOT a numerical discharge. Exact theta identity + definitional split + bridge,
 ready for the certified numerical enclosure in r314 (`|R_geq_2|` bound) and
 r315 (`J_1` lower bound). Standing rules absolute: no numerical approximation
-in this landing, no `sorry`, no `native_decide`, no floating-point-as-proof,
+in this landing, no proof gaps, no kernel-bypassing evaluation, no floating-point-as-proof,
 no hidden oracle, no assumed transcendental enclosure.
 
 The theta identity is established rigorously via mathlib's `HasSum` machinery;

@@ -55,7 +55,7 @@ witness discharges (a) and (b) after r260, kernel-clean.
 * IS the closure of the algebraic reduction stage of Route B, one
   brick above r259.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.HardyRouteGammaRHalfReal_r259

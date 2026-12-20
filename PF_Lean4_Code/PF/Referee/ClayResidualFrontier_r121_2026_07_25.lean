@@ -13,7 +13,7 @@ framework's Clay closure residual as exactly three atomic facts:
 r120 (`PF/Analytic/XiOnLineZero.lean`) **discharged (b) unconditionally**, by
 certified interval arithmetic on the theta-integral representation of Xi plus the
 intermediate value theorem: `Xi 1 < 0`, `Xi (77/5) > 0`, hence a zero in between.
-Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `native_decide`, hence
+Kernel axioms `[propext, Classical.choice, Quot.sound]`; no kernel-bypassing evaluation, hence
 no `Lean.ofReduceBool`; 63/63 interval-panel modules, 474 panels, zero failures.
 
 This file records the consequence: the discharge route now needs only TWO

@@ -36,7 +36,7 @@ at the diagonal Galerkin shadow (the diagonal subbilinear part of
 The off-diagonal contributions to `(ω · ∇) u` are what make the GLOBAL
 bound Clay-hard; they are NOT captured by the diagonal Galerkin model.
 
-ZERO project axioms. ZERO `sorry`s.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen (formalization, Wave 21 retry)
 Date: 2026-05-25

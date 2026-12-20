@@ -94,7 +94,7 @@ Composition layers:
 
 ## Build
 
-ZERO project axioms. ZERO sorries. Pure mathlib content for the typed
+ZERO project axioms. ZERO proof gaps. Pure mathlib content for the typed
 predicates (probability measure, Schwartz space, continuous linear
 equivalences, complete inner-product spaces).
 

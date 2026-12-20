@@ -34,7 +34,7 @@ Both consciousness chain constants — the Φ_threshold and the
 m_C/M_Planck ratio — are downstream consequences of the same
 NP fibre value forced by minimal-rigidity.
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen. 2026-06-11.
 -/

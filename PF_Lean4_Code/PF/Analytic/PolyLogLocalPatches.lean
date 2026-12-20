@@ -21,7 +21,7 @@ patch — but that identity (`polyLog_eq_jonquieresExpansion`) is OPEN in
 `PF/Analytic/Jonquieres.lean`, and the underlying ζ-series summability is
 also open (`JonquieresZetaSeriesSummable.lean`).
 
-## What this file delivers (PROVEN — axiom-free, no `sorry`)
+## What this file delivers (PROVEN — axiom-free, no proof gaps)
 
 ### Stage A — Topological infrastructure
 
@@ -342,7 +342,7 @@ theorem polyLog_extension_exists_of_off_disc_data
 
 /-! ## Status and roadmap
 
-**Discharged (this file, axiom-free, no `sorry`)**:
+**Discharged (this file, axiom-free, no proof gaps)**:
 
 * `ball_subset_SlitPlane` — the open unit ball lies in the slit plane.
 * `SlitPlane_inter_ball_eq_ball` — `SlitPlane ∩ ball 0 1 = ball 0 1`.

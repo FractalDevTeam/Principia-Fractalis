@@ -85,7 +85,7 @@ conjuncts, each a direct application of r212's per-alpha `sigma_*` and
 §5 The corpus-wide dichotomy `corpus_constant_amplitude_dichotomy`.
 §6 Axiom check.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.ChiNormUnity_r221

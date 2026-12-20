@@ -103,7 +103,7 @@ shows the typed conjunction follows from the natural decomposition.
     new mathematical claim. Each clause is either:
       - a re-statement of an already-discharged PF theorem (C1, C4, C5), OR
       - a new named sub-Prop isolating existing open content (C2, C3).
-  * No new axioms. No new sorries. The open content is preserved
+  * No new axioms. No new proof gaps. The open content is preserved
     (the typed Prop is logically equivalent to the inline Prop modulo
     the structural clauses).
   * The Hardy 1914 anchor `t₁ ≈ 14.134725...` is the standard reference
@@ -112,7 +112,7 @@ shows the typed conjunction follows from the natural decomposition.
 
 ## Build
 
-ZERO project axioms. ZERO sorries. Single-implication cascade per
+ZERO project axioms. ZERO proof gaps. Single-implication cascade per
 `PF/PolylogIBMEmpiricalGaloisCascade.lean`.
 
 Depends on:
@@ -506,7 +506,7 @@ theorem riemann_hypothesis_via_typed_and_inline_surjectivity
       arithmetic.
     * (C3) is `OnLineSurjectivityConjecture` from the Factorings file;
       comparable in depth to RH itself.
-    * No new axioms. No new sorries. The open content (C3) is
+    * No new axioms. No new proof gaps. The open content (C3) is
       preserved by direct re-export.
 
     **CONTRIBUTION**: Wave 58 is the first PF structural upgrade of

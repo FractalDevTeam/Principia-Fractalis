@@ -66,7 +66,7 @@ After consuming the wrapper, the remaining caller obligations are:
   * **Bundle (c)** unchanged: surjectivity (LOAD-BEARING open
     conjecture).
 
-ZERO project axioms; ZERO `sorry`.
+ZERO project axioms; ZERO proof gaps.
 
 ## Honest framing
 
@@ -258,7 +258,7 @@ noncomputable def T3_sym_spectralWitness_from_witnesses
     (c) (surjectivity, LOAD-BEARING open conjecture),
     yields `RiemannHypothesis`.
 
-    Build state: ZERO project axioms; ZERO `sorry`. -/
+    Build state: ZERO project axioms; ZERO proof gaps. -/
 theorem riemann_hypothesis_residual_after_witness_discharge
     -- Bundle (a) factored: CLM + tower + spectral extraction
     (T : LogWeightedL2 →L[ℂ] LogWeightedL2)

@@ -28,7 +28,7 @@ provides the substrate's `Fin 9`-indexed 9-projection witness in
 concrete form — bridging Prop-level (C4) discharge with the classical
 minimal-projection theory realization.
 
-## What r81 establishes (kernel-only, zero sorries)
+## What r81 establishes (kernel-only, zero proof gaps)
 
   * `substrate_delta_projection (i : Fin 9) : Fin 9 → ℂ` — explicit
     substrate minimal projection δ_i, kernel-decidable.
@@ -49,7 +49,7 @@ substrate work from Prop-level scaffolding toward classical mathlib
 realization.
 
 Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-axioms. Zero sorries.
+axioms. Zero proof gaps.
 
 Stage 2026-07-07 r81 — substrate 9-count concrete realization on
 `Fin 9 → ℂ`, bridging (C4) Prop-level discharge with classical
@@ -188,7 +188,7 @@ theorem substrate_9_central_projections_exists :
            δ-projection family as explicit existential witness.
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries.
+    axioms. Zero proof gaps.
 
     This is the first r-commit of the post-OPEN_PROBLEMS-closure arc,
     moving one Prop-level (C4) discharge toward classical

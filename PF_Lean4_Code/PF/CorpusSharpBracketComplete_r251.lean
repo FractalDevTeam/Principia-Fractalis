@@ -37,7 +37,7 @@ All ten canonical corpus pillars now have their σ position pinned or bracketed 
 * IS the complete framework-first sharp-bracket capstone across all
   six irrational corpus pillars.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.CorpusSharpBracketCapstone_r249

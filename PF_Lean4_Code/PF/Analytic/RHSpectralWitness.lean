@@ -70,7 +70,7 @@ After consuming the wrapper:
   * Bundle (b) unchanged: empirical non-degeneracy (Mayer 1991).
   * Bundle (c) unchanged: surjectivity (LOAD-BEARING open conjecture).
 
-ZERO project axioms; ZERO `sorry`.
+ZERO project axioms; ZERO proof gaps.
 -/
 import PF.Analytic.RHMaxDischarged
 
@@ -122,7 +122,7 @@ structure T3SymSpectralWitness where
       * bundle (c): surjectivity (`h_surjectivity` — THE load-bearing
         open mathematical conjecture).
 
-    Build state: ZERO project axioms; ZERO `sorry`. -/
+    Build state: ZERO project axioms; ZERO proof gaps. -/
 theorem riemann_hypothesis_residual_after_spectral_witness
     (W : T3SymSpectralWitness)
     -- Bundle (b): non-degeneracy

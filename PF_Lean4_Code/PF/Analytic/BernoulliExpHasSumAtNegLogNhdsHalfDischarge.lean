@@ -247,7 +247,7 @@ end AxiomAudit
 /-!
 ## Manifest
 
-This file delivers (axiom-free, no `sorry`):
+This file delivers (axiom-free, no proof gaps):
 
 * `BernoulliExpHasSumOnBallTwoPi` — the NEW SHARPEST open analytic
   Prop on the closure path. A single-variable disc-of-convergence

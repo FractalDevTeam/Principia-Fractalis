@@ -59,7 +59,7 @@ R1 ∧ R2 ∧ R3.** What is new and kernel-clean:
   `unknownIdentifier`; the source §4 was added after that build and the module
   was never re-elaborated. So R3's bridge here is derived directly from
   `re_xi_at_s`, not from r331c §4, and depends on nothing stale.
-* **No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`.** Every result
+* **No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`.** Every result
   is a proved identity, a proved reduction, or a proved sign at a point.
 * **`autoImplicit` is off** for this file.
 * **Additive.** Nothing existing is edited.

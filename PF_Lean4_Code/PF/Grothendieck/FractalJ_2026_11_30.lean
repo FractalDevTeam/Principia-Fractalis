@@ -53,7 +53,7 @@ the appendix actually pins down, and that is the honest claim -- the earlier
 
 Nothing here concerns `T_infinity`, a topos, `A_k`, or the limit.
 
-No `sorry`, no `native_decide`, no project axioms.
+No proof gaps, no kernel-bypassing evaluation, no project axioms.
 -/
 import PF.Grothendieck.FractalLevelSheaf_2026_11_29
 

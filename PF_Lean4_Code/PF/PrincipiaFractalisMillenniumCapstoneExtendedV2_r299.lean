@@ -42,7 +42,7 @@ as first-class layers of the total-position theorem.
 * IS the framework's total Millennium position at HEAD, including the
   dual-citation aggregate C'-layer route, as one referee-facing object.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True` in the
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True` in the
 capstone. Kernel-only.
 
 Book anchors: Ch 20 § 20.4, Ch 21 § 4.1-4.2 canonical pair + § 6-7

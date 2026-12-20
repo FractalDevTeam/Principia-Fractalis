@@ -32,8 +32,8 @@ next stone, after which the window feeds r171's generic canonical-height
 machinery to make bi-additivity — and hence the whole rank pipeline —
 coefficient-only.
 
-Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-08-04.
 -/

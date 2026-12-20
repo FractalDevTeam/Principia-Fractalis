@@ -95,7 +95,7 @@ to ONE named published-1934/1951 theorem.
 
 ## Status
 
-Axiom-free. Zero `axiom`, zero `sorry`, zero `admit`.
+Axiom-free. Zero `axiom`, zero proof gaps, zero `admit`.
 
 Author: Pablo Cohen (formalization, NS3DRegularitySolutionV4)
 Date: 2026-06-04

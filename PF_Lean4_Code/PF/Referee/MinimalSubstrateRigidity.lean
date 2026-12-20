@@ -53,7 +53,7 @@ subspace of a 5-codimension constraint set, intersected by the
 Perelman anchor at a single point. That is the sharpened
 substrate-rigidity statement.
 
-ZERO project axioms. ZERO sorries. Pure algebra over reals.
+ZERO project axioms. ZERO proof gaps. Pure algebra over reals.
 
 Author: Pablo Cohen. 2026-06-11.
 -/

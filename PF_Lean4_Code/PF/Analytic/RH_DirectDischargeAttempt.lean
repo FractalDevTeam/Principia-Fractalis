@@ -100,12 +100,12 @@ it ALSO encodes RH itself.
     the framework's cascade therefore reduces RH to itself via the
     spectral bijection, modulo the on-line surjectivity content
     (already discharged on the canonical witness by Wave 58).
-  * No new axioms. No new sorries. The obstruction is the SCPO
+  * No new axioms. No new proof gaps. The obstruction is the SCPO
     predicate — a named Prop, NOT an axiom.
 
 ## Build
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen. 2026-06-02. Wave 58 follow-up #5 (RH composition).
 -/

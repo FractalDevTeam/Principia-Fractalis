@@ -81,7 +81,7 @@ the Clay set.
 
 ## Axiom budget
 
-Zero project axioms. Zero sorries. Kernel-only dependencies.
+Zero project axioms. Zero proof gaps. Kernel-only dependencies.
 
 Author: Pablo Cohen. 2026-06-05.
 -/

@@ -31,7 +31,7 @@ axiom-free by the identity theorem; the maximal honest deliverable is
 **discharge restricted to the achievable subdomain**, plus an explicit
 structural decomposition showing the literal residual is unattainable.
 
-## What this file delivers (axiom-free, no `sorry`)
+## What this file delivers (axiom-free, no proof gaps)
 
 1. **`AgreementOnAchievable_0`** — the SHARPENED residual:
 

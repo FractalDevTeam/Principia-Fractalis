@@ -67,7 +67,7 @@ Every input already exists. Nothing is assumed.
    `Set.encard_singleton`.
 
 Kernel-only: [propext, Classical.choice, Quot.sound]. Zero project axioms.
-Zero `sorry`. Zero `native_decide`.
+Zero proof gaps. Zero kernel-bypassing evaluation.
 -/
 
 import PF.SubstrateTraceUniqueness

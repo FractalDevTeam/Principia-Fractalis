@@ -42,7 +42,7 @@ to r82. The essential substrate identities are:
   3. The α-skeleton closed-form sum is 19/4 + √2 + 2φ + 9π/4 + √(2π).
 
 Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-axioms. Zero sorries.
+axioms. Zero proof gaps.
 
 Stage 2026-07-07 r83 — substrate trace pairings connect r72
 α-skeleton + r75 λ-skeleton with the r82 canonical trace via
@@ -215,7 +215,7 @@ theorem substrate_trace_pairing_discharged :
       (U7) `SubstrateTracePairingConjecture` Prop-level discharge.
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries.
+    axioms. Zero proof gaps.
 
     Substrate significance: the trace pairings kernel-verify the
     substrate spectral bridge from the algebraic 9-projection

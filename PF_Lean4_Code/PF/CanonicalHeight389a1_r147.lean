@@ -28,8 +28,8 @@ no regulator, no rank statement. This stone is exactly: the limit exists,
 its doubling law, the window against the naive height, and the
 torsion ⟺ ĥ = 0 characterization via Northcott.
 
-Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-07-28.
 -/

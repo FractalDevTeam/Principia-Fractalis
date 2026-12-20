@@ -64,11 +64,11 @@ witness `(α_unit, eigenvalues_anchoredAt3 t1 t2 t3)`.
     anchors; we do NOT prove `ζ(1/2 + i t_k) = 0` here. That
     is the standard Hardy 1914 / Odlyzko numerical fact, the
     same oracle data the sub-decomposition file parameterises over.
-  * No new axioms. No new sorries.
+  * No new axioms. No new proof gaps.
 
 ## Build
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 Depends on:
   * `PF.RHSurjectivityConjecture` — `ScalingParameter`, `eigenvalueToT`.
@@ -318,7 +318,7 @@ theorem kth_cascade_to_finite
         sequence is the preserved spectral-realisation open content.
       * Numerical ordinates t1, t2, t3 are USED as positivity anchors;
         ζ(1/2 + i t_k) = 0 is the standard Hardy 1914 + Odlyzko fact.
-      * No new axioms. No new sorries. -/
+      * No new axioms. No new proof gaps. -/
 theorem cascade_extension_k1_k2_capstone :
     -- (C1) Triple-anchor inversion at k ∈ {0, 1, 2}
     (∀ (t1 t2 t3 : ℝ), 0 < t1 → 0 < t2 → 0 < t3 →

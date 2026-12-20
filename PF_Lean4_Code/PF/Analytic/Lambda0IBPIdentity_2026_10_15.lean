@@ -35,7 +35,7 @@ Foundations consumed, all landed: `OmegaDerivativeBounds_2026_10_15`
 (`completedRiemannZeta₀_eq_theta_integral`, `continuousOn_omega`,
 `integrableOn_cpow_smul_evenKernel_sub_one`).
 
-No sorry, native_decide, axiom, Prop := True. autoImplicit off. Additive.
+No proof gaps, kernel-bypassing evaluation, axiom, Prop := True. autoImplicit off. Additive.
 
 SPDX-License-Identifier: Apache-2.0
 Author: Pablo Cohen. 2026-10-15.
@@ -490,7 +490,7 @@ Every declaration below must report exactly
 `[propext, Classical.choice, Quot.sound]` — mathlib's own three foundations,
 which are unavoidable for any statement mentioning `ℝ` (mathlib builds `ℝ` as a
 quotient of Cauchy sequences, so `Quot.sound` is in the kernel path of every
-real-number fact). No project axiom, no `sorry`, no `native_decide`. -/
+real-number fact). No project axiom, no proof gaps, no kernel-bypassing evaluation. -/
 
 #print axioms exp_ofReal_cpow
 #print axioms norm_exp_mul_ofReal

@@ -40,8 +40,8 @@ generalize to three points.  A 3×3 Sylvester argument appears to need genuine
 bi-additivity of `⟨·,·⟩`, which the parallelogram law alone does not give.
 That obstruction is unchanged by this file.
 
-Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-07-30.
 -/

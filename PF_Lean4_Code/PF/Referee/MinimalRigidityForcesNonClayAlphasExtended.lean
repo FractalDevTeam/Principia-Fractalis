@@ -23,7 +23,7 @@ of the minimal-rigidity hypotheses. The framework's 23-problem reach
 claim is concretely substantiated at the α-table level for over half
 the non-Clay axes.
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen. 2026-06-11.
 -/

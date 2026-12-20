@@ -31,8 +31,8 @@ certify any point as non-torsion (B5), and does not touch `Module.rank`
 theorems about `WeierstrassCurve.Affine.Point` addition on the pin
 (mathlib eed770a4, Lean v4.24.0-rc1).
 
-Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-07-27.
 -/

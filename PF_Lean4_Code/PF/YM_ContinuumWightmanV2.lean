@@ -76,7 +76,7 @@ structure aligned with the Wightman/Bochner-Minlos shape.
 
 ## Build
 
-ZERO project axioms. ZERO sorries. Depends on:
+ZERO project axioms. ZERO proof gaps. Depends on:
   * `PF.YM_ContinuumMassGapInfDimWitness` — `L2RInf`, `H_infDim`,
     `concreteUnitVectorInf`, eigenvalue `3/2`.
   * `PF.YM_BochnerMinlosR4Witness` — `standardGaussianR4` on

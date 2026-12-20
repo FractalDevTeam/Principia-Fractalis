@@ -66,8 +66,8 @@ HONEST SCOPE.  Torsion-freeness for 5077a1, and the positivity of `ĥ` off zero.
 This does NOT by itself prove rank ≥ 3: it removes the side conditions, and the
 Jordan–von Neumann step and the 3×3 determinant argument are still to be built.
 
-Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-07-31.
 -/

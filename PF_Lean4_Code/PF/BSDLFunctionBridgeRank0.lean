@@ -120,7 +120,7 @@ BSD frontier via L-function bridge** since Wave 19 dormancy.
 
 ## Build
 
-ZERO project axioms in this file. ZERO sorries. Depends only on:
+ZERO project axioms in this file. ZERO proof gaps. Depends only on:
 
 * `PF.BSDRankBlindUniversalConcordance` (for `bsdInstance_rank_zero`,
   `BSDFrameworkInstance`, `universal_anchor_holds`),

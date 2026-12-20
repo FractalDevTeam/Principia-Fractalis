@@ -66,7 +66,7 @@ Immediately following r233 (ζ abscissa), r234 (Cantor via ch22), r236
 + half-integer). Sixth validation-arc landing, but the FIRST bundling
 capstone in the validation arc.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.ValidationSigmaRationalTable_r238

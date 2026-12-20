@@ -40,7 +40,7 @@ consuming certificate) would violate the r331 "no scaffolding-only
 commits" directive.  Building them in r331b/c keeps every producer
 directly proof-consumed.
 
-No `sorry`, no `native_decide`, no `axiom`.  Zero project axioms.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`.  Zero project axioms.
 
 SPDX-License-Identifier: Apache-2.0
 -/

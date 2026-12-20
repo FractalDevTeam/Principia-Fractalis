@@ -83,7 +83,7 @@ What this file delivers, axiom-free:
   AFTER (THIS FILE): **1.5 layers from Clay (narrowed — 1 of 2 Layer 2
   open Props now has a mathlib-grounded discharge half)**.
 
-ZERO project axioms. ZERO `sorry`s. ZERO `admit`s.
+ZERO project axioms. ZERO proof gaps. ZERO `admit`s.
 
 Author: Pablo Cohen (formalization, Wave 35+ mathlib-Sobolev attack)
 Date: 2026-05-30

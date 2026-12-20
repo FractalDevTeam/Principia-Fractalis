@@ -37,8 +37,8 @@ multiplier is only 8 monomials, so each identity closes with a single
 Every coefficient here was produced and re-verified by `codex/gen_r174.py`;
 nothing was transcribed by hand.
 
-Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-07-31.
 -/

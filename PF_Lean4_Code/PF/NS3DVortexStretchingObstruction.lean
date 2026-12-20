@@ -87,7 +87,7 @@ and isolates the ONE PDE Prop that closes the Clay gap.
 This is the cleanest restatement available at the framework's
 finite-dimensional Galerkin level.
 
-ZERO project axioms. ZERO `sorry`s.
+ZERO project axioms. ZERO proof gaps.
 
 **CORRECTED 2026-11-21**: `VortexStretchingBoundedHypothesis` is a THEOREM, proved for every `n` with `K = 1` by `vortex_stretching_bounded_all_n` (the Hadamard product is submultiplicative), and the bilinear bound is free at PDE level too by the operator-norm inequality. It is NOT the Clay bar. The Clay bar is the uniform-in-`T` vorticity bound — `NoBlowup3D`, slot 3.
 

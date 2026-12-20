@@ -29,7 +29,7 @@ The polylog side has DISAPPEARED. The remaining open content is
 ENTIRELY on the Jonquières-expansion side at the explicit value
 `s = 0`.
 
-## What this file delivers (axiom-free, no `sorry`)
+## What this file delivers (axiom-free, no proof gaps)
 
 1. **`JonquieresExpansionEqualsGeomFrequentlyAtHalf`** — the sharper
    named open Prop at `s = 0`:
@@ -250,7 +250,7 @@ theorem polyLog_zero_eq_jonquieresExpansion_at_half_of_value
 
 /-! ## Architecture summary
 
-**This file establishes (axiom-free, no `sorry`)**:
+**This file establishes (axiom-free, no proof gaps)**:
 
 * `JonquieresExpansionEqualsGeomFrequentlyAtHalf` — the sharper open
   Prop at `s = 0`: frequent agreement of the geometric closed form

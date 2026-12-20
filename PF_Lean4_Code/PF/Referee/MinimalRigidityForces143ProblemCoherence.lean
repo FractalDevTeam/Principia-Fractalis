@@ -24,7 +24,7 @@ PARAMETRIC consequence of substrate-rigidity: not just for the
 framework's specific α-values, but for ANY α-assignment forced by
 the same minimal hypothesis set.
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen. 2026-06-11.
 -/

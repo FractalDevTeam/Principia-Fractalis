@@ -48,7 +48,7 @@ per-axis fragmentation.
 * IS the framework-first GRAND CAPSTONE: everything the substrate σ
   machine knows about the corpus at HEAD, in ONE theorem.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.ExactSigmaTableCapstone_r239

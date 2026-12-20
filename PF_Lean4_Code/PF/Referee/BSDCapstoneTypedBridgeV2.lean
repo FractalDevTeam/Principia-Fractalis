@@ -66,7 +66,7 @@ over all rationals-defined Weierstrass curves.
 
 ## Build
 
-ZERO project axioms. ZERO sorries. Depends on:
+ZERO project axioms. ZERO proof gaps. Depends on:
   * `PF.BSD_RankWitnessTypedUpgrade` — typed Rank/L-value/Selmer Props.
   * `PF.Referee.BSDCapstoneTypedBridge` — V1, for backward-compat.
   * `PF.Referee.StandardClayStatements` — typed Clay contracts.

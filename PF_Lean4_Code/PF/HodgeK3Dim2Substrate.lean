@@ -57,7 +57,7 @@ What this file DOES achieve:
     K3-specific cohomology rank constraints (`b_2(K3) = 22`,
     `ρ(K3) ≤ 20`) are recorded.
 
-  * **No demotion, no axiom, no sorry**. The witnesses are concrete
+  * **No demotion, no axiom, no proof gaps**. The witnesses are concrete
     `Fin n → ℤ` vectors plus the Wave-6 anchors. The K3 ambient is
     honestly built from below.
 
@@ -83,7 +83,7 @@ definitionally.
 
 ## Status
 
-Zero `sorry`. Zero project `axiom`. Only `propext`, `Classical.choice`,
+Zero proof gaps. Zero project `axiom`. Only `propext`, `Classical.choice`,
 `Quot.sound` (the Lean 4 standard kernel axioms).
 
 ## Relation to `HodgeCurveDim1Substrate.lean`

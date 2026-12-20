@@ -90,7 +90,7 @@ mathlib-pointed extraction targets.
 
 ## Build state
 
-ZERO project axioms; ZERO `sorry`. Build clean against the same
+ZERO project axioms; ZERO proof gaps. Build clean against the same
 mathlib snapshot as `PF.Analytic.T3SymCompactWitness`.
 -/
 
@@ -221,7 +221,7 @@ theorem T3_sym_CLM_isSymmetric_from_inner_bridge
         `LogWeightedL2.inner = ⟪·, ·⟫_ℂ`,
     produces a `T3SymCLMSymmetricWitness`.
 
-    No project axioms; no `sorry`. -/
+    No project axioms; no proof gaps. -/
 theorem T3SymCLMSymmetricWitness_proved_via_linearStructure
     (hLin : T3SymLinearStructure)
     (hBridge : LogWeightedL2InnerBridge) :

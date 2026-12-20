@@ -100,7 +100,7 @@ etc) — these are surfaced into V3 via the V3 projection.
 
 ## Build
 
-ZERO project axioms. ZERO sorries. Additive over V2.
+ZERO project axioms. ZERO proof gaps. Additive over V2.
 -/
 
 import PF.Referee.BSDCapstoneTypedBridgeV2

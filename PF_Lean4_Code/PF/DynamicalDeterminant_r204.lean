@@ -36,8 +36,8 @@ convergence*; the interesting zeros live outside it, in a continuation that
 is not constructed here.  Nothing in this file concerns Selberg zeta
 functions, the Riemann zeta function, or the Riemann hypothesis.
 
-Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-08-05.
 -/

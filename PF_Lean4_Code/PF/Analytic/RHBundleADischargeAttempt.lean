@@ -37,7 +37,7 @@ The attempt explores the three paths laid out in the 2026-05-24 audit:
       path (C) reduces to the same sequential Banach-Alaoglu gap as
       path (A), so we cannot close it without the mathlib PR.
 
-## What this file delivers (axiom-free, sorry-free)
+## What this file delivers (axiom-free, proof gaps-free)
 
 1. **Path A topological lemma**: closed ball in any complete inner-product
    space `H` over `ℂ` is **topologically** weak-* compact via the Riesz
@@ -77,7 +77,7 @@ The attempt explores the three paths laid out in the 2026-05-24 audit:
 This reduces (W1) on every finite-dim substrate WITHOUT touching the
 infinite-dim mathlib gap.
 
-## Mathlib lemmas used (no project axioms, no sorry)
+## Mathlib lemmas used (no project axioms, no proof gaps)
 
   * `WeakDual.isCompact_closedBall` (Banach-Alaoglu topological)
   * `InnerProductSpace.toDual` (Riesz isomorphism, conjugate-linear)
@@ -90,7 +90,7 @@ infinite-dim mathlib gap.
 
 ## Build state
 
-ZERO project axioms. ZERO `sorry`. Builds against the same mathlib
+ZERO project axioms. ZERO proof gaps. Builds against the same mathlib
 snapshot as `CompactSelfAdjointDiscreteEnumerationDischarge`.
 -/
 
@@ -253,7 +253,7 @@ by the parent file `CompactSelfAdjointDiscreteEnumerationDischarge`.
 What this file adds:
 
   1. Bundle (a) is **proven** on every finite-dim Nontrivial complex
-     Hilbert space (axiom-free, no `sorry`).
+     Hilbert space (axiom-free, no proof gaps).
   2. The Riesz isomorphism path A topological building block is
      captured (`closedBall_isCompact_under_toDual`,
      `norm_toDual_eq`), ready to glue once the sequential

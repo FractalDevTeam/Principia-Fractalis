@@ -108,7 +108,7 @@ with `T = T(‖u₀‖) > 0`.
 
 ## Status
 
-Axiom-free. Zero `axiom`, zero `sorry`, zero `admit`. The conditional
+Axiom-free. Zero `axiom`, zero proof gaps, zero `admit`. The conditional
 discharges depend on TYPED HYPOTHESES (the published 1964 theorem
 named as a Prop, and the typed Stokes heat-semigroup), which are
 NAMED RESIDUALS — not introduced axioms.

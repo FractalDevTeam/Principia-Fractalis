@@ -24,7 +24,7 @@ On `u ∈ [3/2, 5]`:
   (required for the c=27/4 Gate-1 budget).
 
 Three-axiom bar: every top-level declaration prints exactly
-`[propext, Classical.choice, Quot.sound]`. No sorry, no native_decide,
+`[propext, Classical.choice, Quot.sound]`. No proof gaps, no kernel-bypassing evaluation,
 no `interval` tactic, no project axioms.
 
 Ported to c = 27/4 from the c = 13/2 module by codex/port_addons_c27_4.py

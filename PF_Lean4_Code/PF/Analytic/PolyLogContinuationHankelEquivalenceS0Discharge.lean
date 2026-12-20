@@ -2,7 +2,7 @@
 # `PolyLogContinuationHankelEquivalence 0` — First Concrete Discharge
 
 **STATUS (2026-11-22): BUILDS. Four name/shape errors repaired; no
-statement changed, nothing deleted, no `sorry` and no `axiom`.**
+statement changed, nothing deleted, no proof gaps and no `axiom`.**
 
 The 2026-05-24 audit recorded four hard errors. All four were
 *naming* defects in the proof scripts, not defects in the
@@ -51,7 +51,7 @@ specific `s`, namely `s = 0`, by composing:
    which give an UNCONDITIONAL pointwise identity on a small ball
    around `z = 1/2`.
 
-## What this file establishes (axiom-free, no `sorry`)
+## What this file establishes (axiom-free, no proof gaps)
 
 * `polyLogContinuationHankelEquivalence_zero_of_agreementResidual` —
   **CONDITIONAL DISCHARGE**: under the single named residual Prop
@@ -330,7 +330,7 @@ theorem polyLogContinuationHankelEquivalence_zero_full_under_residual
 
 /-! ## §4: Status summary
 
-**Discharged in this file (axiom-free, no `sorry`)**:
+**Discharged in this file (axiom-free, no proof gaps)**:
 
 * `polyLogContinuationHankelEquivalence_zero_of_agreementResidual` —
   CONDITIONAL: under the single residual

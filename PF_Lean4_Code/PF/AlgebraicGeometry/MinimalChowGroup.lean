@@ -55,7 +55,7 @@ map. This file provides a referee-readable Lean 4 skeleton with:
 
 ## Axiom status
 
-Zero `sorry`. Zero project `axiom`. The `cycleClass` map is provided
+Zero proof gaps. Zero project `axiom`. The `cycleClass` map is provided
 via a `class` (typeclass) instance parameter — a *hypothesis* on any
 theorem that uses it, exactly as `PolylogEigenvalueConjecture` is now
 a `def Prop` hypothesis rather than an axiom. Only `propext`,

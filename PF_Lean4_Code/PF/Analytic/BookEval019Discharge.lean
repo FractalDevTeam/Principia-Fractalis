@@ -36,7 +36,7 @@ at `s = 0.19` involves `0.405·π = π(1 − s)/2`. We build a new bracket at
 
   2π · 0.60 · 0.95 / 5.04 ≈ 0.71      vs target 0.222144147
 
-0 project axioms, 0 sorries, 0 `decide`/`native_decide` in this file.
+0 project axioms, 0 proof gaps, 0 `decide`/kernel-bypassing evaluation in this file.
 -/
 
 import PF.Analytic.BookEvalNumericalBounds
@@ -274,7 +274,7 @@ lemma shift_019_re_closed_form :
 
 /-! ## Section 3 — Final numerical inequality -/
 
-/-- **`BookEval019_ShiftBound` discharged** (axiom-free, no sorry). -/
+/-- **`BookEval019_ShiftBound` discharged** (axiom-free, no proof gaps). -/
 theorem bookEval019_ShiftBound_proved : BookEval019_ShiftBound := by
   unfold BookEval019_ShiftBound
   rw [shift_019_re_closed_form]

@@ -29,7 +29,7 @@ any existing lemma.
   `R1Neighborhood20261009.R1_on_neighborhood`; it is restated here as a one-line
   specialisation of the generic lemma so the three segment endpoints share a
   common proof shape.
-* No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. `autoImplicit`
+* No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. `autoImplicit`
   off. Additive — nothing existing is edited.
 
 ### Dependencies (olean verified 2026-10-13)

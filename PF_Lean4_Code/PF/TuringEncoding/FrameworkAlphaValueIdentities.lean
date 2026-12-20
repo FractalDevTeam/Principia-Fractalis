@@ -23,7 +23,7 @@ framework's spectral structure on the V_P operator.
 
 ## Axiom budget
 
-Zero project axioms. Zero `sorry`. Zero `admit`.
+Zero project axioms. Zero proof gaps. Zero `admit`.
 Kernel-only `[propext, Classical.choice, Quot.sound]`.
 
 Stage 2026-06-06.

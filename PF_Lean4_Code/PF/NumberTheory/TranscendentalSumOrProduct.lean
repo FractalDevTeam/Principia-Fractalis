@@ -45,7 +45,7 @@ is a reusable algebra theorem.
 
 ## Axiom budget
 
-Zero project axioms, zero sorries.  All theorems depend only on
+Zero project axioms, zero proof gaps.  All theorems depend only on
 `[propext, Classical.choice, Quot.sound]`.
 
 ## Non-goal (do not add)

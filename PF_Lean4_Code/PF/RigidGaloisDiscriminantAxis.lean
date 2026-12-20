@@ -75,7 +75,7 @@ Therefore `α - σα = √5` in both cases, and `disc = 5`.
 
 Axiom-free. `#print axioms` returns only
 `[propext, Classical.choice, Quot.sound]`. Zero `axiom`, zero
-`sorry`, zero `admit`.
+proof gaps, zero `admit`.
 -/
 
 import PF.RigidGaloisNormAxis

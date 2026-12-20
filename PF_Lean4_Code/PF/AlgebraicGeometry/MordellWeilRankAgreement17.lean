@@ -104,11 +104,11 @@ conditional cascades.
   * Does NOT discharge `UniversalBridge_MordellWeilRank_eq_
     algebraicRankV4` (the universal-quantifier bridge over ALL
     `WeierstrassCurve ℚ`).
-  * Does NOT add any new axioms or sorries.
+  * Does NOT add any new axioms or proof gaps.
 
 ## Build
 
-ZERO project axioms. ZERO sorries. Closure is fully typed.
+ZERO project axioms. ZERO proof gaps. Closure is fully typed.
 Kernel-only `[propext, Classical.choice, Quot.sound]`.
 
 ## Pattern reference (Ch 34A §7)

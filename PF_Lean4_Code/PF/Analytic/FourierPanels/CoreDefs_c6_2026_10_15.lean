@@ -25,7 +25,7 @@ what the per-panel bricks will directly enclose. The relationship
 left as a stated lemma body for M2.
 
 Three-axiom bar: every declaration below prints exactly
-`[propext, Classical.choice, Quot.sound]`. No sorry, no native_decide, no
+`[propext, Classical.choice, Quot.sound]`. No proof gaps, no kernel-bypassing evaluation, no
 `interval` tactic, no project axioms.
 
 SPDX-License-Identifier: Apache-2.0

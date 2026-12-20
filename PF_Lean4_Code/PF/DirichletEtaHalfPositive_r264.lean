@@ -43,7 +43,7 @@ eta entirely.
 * IS the first brick on a mathlib-adjacent formalization of Dirichlet
   eta, oriented toward Route B fact (a).
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import Mathlib.Analysis.SpecificLimits.Normed

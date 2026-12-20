@@ -37,7 +37,7 @@ and bounding `|cos|, |sin| ≤ 1` and `|exp(u/2) ± 1| ≤ exp(u/2) + 1`.
 ## Three-axiom bar
 
 Every top-level theorem below prints `[propext, Classical.choice, Quot.sound]`.
-No sorry, no native_decide, no `interval` tactic, no project axioms.
+No proof gaps, no kernel-bypassing evaluation, no `interval` tactic, no project axioms.
 
 Ported to c = 27/4 from the c = 13/2 module by codex/port_addons_c27_4.py
 (2026-10-19). `c` enters only through the phase, which every majorant

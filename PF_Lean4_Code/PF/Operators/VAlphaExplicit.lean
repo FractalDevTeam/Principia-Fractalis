@@ -55,7 +55,7 @@ PROVED (axiom-free):
   `π/(10·(φ+1/4)) > 0`, both expressed in the form predicted by
   `BCleanPhaseIdentity.lean`.
 
-NAMED OPEN INPUTS (no project axiom, no sorry; explicit `Prop` hypotheses):
+NAMED OPEN INPUTS (no project axiom, no proof gaps; explicit `Prop` hypotheses):
 * `KatoRellichInput α` — the relative-bound-0 statement from the arxiv
   paper's Kato-Rellich proof (`p_neq_np_spectral.tex`, §"Proof of
   Kato-Rellich Applicability"). Bringing in Kato-Rellich for unbounded
@@ -405,7 +405,7 @@ theorem groundStateValue_gap_positive :
   rw [groundStateValue_gap_eq_spectral_gap]
   exact spectral_gap_positive
 
-/-! ## Section 8 — Named open inputs (no project axioms, no sorries)
+/-! ## Section 8 — Named open inputs (no project axioms, no proof gaps)
 
 The two pieces of arxiv content that require mathlib infrastructure not
 yet present are isolated as **named `Prop`s**. Any future formalisation
@@ -578,7 +578,7 @@ under these explicit hypotheses, and `H_alpha_spectral_gap_positive`
 recovers the spectral-gap conclusion at the canonical α-values.
 
 **Axiom budget**: this file declares **zero project axioms**, **zero
-sorries**, and uses only mathlib + the existing axiom-free files
+proof gaps**, and uses only mathlib + the existing axiom-free files
 `PF.TuringEncoding.Basic`, `PF.TuringEncoding.DigitalSum`,
 `PF.Analytic.BCleanPhaseIdentity`, `PF.IntervalArithmetic`,
 `PF.SpectralGap`. Closure (`#print axioms`) is expected to be

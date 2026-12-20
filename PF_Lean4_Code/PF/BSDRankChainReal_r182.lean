@@ -52,8 +52,8 @@ all, so the analytic side cannot even be stated.  These are rank **lower
 bounds** — one side of one half.  That is a real result and a small one, and the
 distance to BSD is not hidden by calling it a "chain".
 
-Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-08-01.
 -/

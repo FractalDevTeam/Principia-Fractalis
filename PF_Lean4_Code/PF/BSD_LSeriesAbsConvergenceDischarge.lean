@@ -83,7 +83,7 @@ standalone parameterised result.
 
 ## Build
 
-ZERO project axioms. ZERO sorries. Pure mathlib `LSeries` content.
+ZERO project axioms. ZERO proof gaps. Pure mathlib `LSeries` content.
 
 Depends on:
   * `PF.BSD_LSeriesConvergenceScaffold` — for the Wave 57-BSD (A3)

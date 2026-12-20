@@ -102,7 +102,7 @@ genuine Clay statement.
 
 ## Status
 
-Axiom-free. Zero `axiom`, zero `sorry`, zero `admit`. The Clay
+Axiom-free. Zero `axiom`, zero proof gaps, zero `admit`. The Clay
 contract on `PF_NS3DEncoding_Full` is structurally discharged at
 substrate scope; the genuine PDE-level residual is precisely named.
 

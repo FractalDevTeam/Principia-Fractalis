@@ -26,8 +26,8 @@ HONEST SCOPE. Rank LOWER bound from one non-torsion point; the rank-3
 statement is the independence arc's target, NOT proven here. No exact
 rank, no L-functions, no BSD.
 
-Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-07-28.
 -/

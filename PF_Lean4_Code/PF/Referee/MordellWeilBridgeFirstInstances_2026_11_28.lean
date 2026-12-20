@@ -139,7 +139,7 @@ discharge the rank-≥1 anchors' upper bounds without touching BSD.
 | `..._under_remainingSixteen`                        | capstone under 16    |
 | `pf_mordellWeilBridgeFirstInstances_holds`          | bundle               |
 
-Build: ZERO `sorry`, ZERO `native_decide`, ZERO project axioms.
+Build: ZERO proof gaps, ZERO kernel-bypassing evaluation, ZERO project axioms.
 Every theorem reports exactly `[propext, Classical.choice, Quot.sound]`.
 
 Stage 2026-11-28.

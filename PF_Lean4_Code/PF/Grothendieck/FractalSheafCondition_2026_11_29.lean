@@ -46,7 +46,7 @@ this site.
   is proved here is a sheaf of **weights**. That is the structure the
   `3^(-k)`-weighted churn lives in, not the churn observable itself.
 
-No `sorry`, no `native_decide`, no project axioms.
+No proof gaps, no kernel-bypassing evaluation, no project axioms.
 -/
 import PF.Grothendieck.TernaryFractalSite_2026_11_29
 import Mathlib.CategoryTheory.Sites.IsSheafFor
@@ -275,7 +275,7 @@ def allPresheaf : TWordᵒᵖ ⥤ Type where
 the zero assignment and the root-indicator are amalgamations: they agree
 everywhere below the root and differ exactly at the root -- the one value
 additivity would have forced. So the appendix's coherence condition is the sheaf
-axiom for this site, not decoration. -/
+  axiom for this site, not decoration. -/
 theorem not_isSheafFor_allPresheaf (w : TWord) :
     ¬ Presieve.IsSheafFor allPresheaf (subdivision w) := by
   intro hsheaf

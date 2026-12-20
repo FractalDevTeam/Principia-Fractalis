@@ -150,7 +150,7 @@ This file DOES:
     mechanism (averaging or cluster re-identification) that the bare
     self-similarity does NOT provide.
 
-## Zero axioms, no sorries
+## Zero axioms, no proof gaps
 
 Every theorem `#print axioms`-checks to only
 `[propext, Classical.choice, Quot.sound]`. ZERO project axioms.

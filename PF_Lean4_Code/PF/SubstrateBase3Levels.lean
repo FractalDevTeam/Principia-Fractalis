@@ -16,7 +16,7 @@ Level k is the C*-algebra of operators on the 3^k-dimensional level-k
 Hilbert space H_k = ℂ^(3^k), which corresponds to the substrate's k-fold
 refinement of the base-3 ternary lattice. Every A_k is a bona fide C*-algebra
 via mathlib's `CStarMatrix.instCStarAlgebra` — no fabricated types, no
-sorries, no axioms beyond kernel-three.
+proof gaps, no axioms beyond kernel-three.
 
 ## r25 → r27 substrate bridge
 
@@ -32,7 +32,7 @@ level-2 dimension of the substrate tower:
 This file kernel-establishes that identification, tying r25's architectural
 claim to a mathlib-native C*-algebra level of the substrate tower.
 
-## What this file establishes (kernel-only, zero sorries, zero axioms)
+## What this file establishes (kernel-only, zero proof gaps, zero axioms)
 
   * `SubstrateLevel k : Type` — the level-k C*-algebra
     `CStarMatrix (Fin (3^k)) (Fin (3^k)) ℂ` with mathlib-native

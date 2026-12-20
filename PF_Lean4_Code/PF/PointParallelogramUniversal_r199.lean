@@ -32,8 +32,8 @@ Weierstrass curve with integer b-invariants and nonzero discriminant.  No
 canonical-height parallelogram (that is the limit, a later stone), no rank
 claim.
 
-Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-08-05.
 -/

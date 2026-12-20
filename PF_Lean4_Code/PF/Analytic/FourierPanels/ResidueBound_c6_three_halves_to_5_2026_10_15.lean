@@ -31,7 +31,7 @@ So `|f u| ≤ 22 · 3 / 279841 = 66/279841` on `[3/2, 5]`, giving
 Target: `≤ 1/10³`. Comfortable margin for Gate 1.
 
 Three-axiom bar: every top-level declaration prints exactly
-`[propext, Classical.choice, Quot.sound]`. No sorry, no native_decide,
+`[propext, Classical.choice, Quot.sound]`. No proof gaps, no kernel-bypassing evaluation,
 no `interval` tactic, no project axioms.
 
 SPDX-License-Identifier: Apache-2.0

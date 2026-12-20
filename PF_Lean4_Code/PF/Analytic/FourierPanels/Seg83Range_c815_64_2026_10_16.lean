@@ -33,7 +33,7 @@ generator emits `[L, U]` with `L < 0 < U` in that regime, and v3's
 critical-point enumeration is sound for arbitrary rational intervals.
 
 Three-axiom bar: every top-level declaration prints
-`[propext, Classical.choice, Quot.sound]`.  No sorry, no native_decide,
+`[propext, Classical.choice, Quot.sound]`.  No proof gaps, no kernel-bypassing evaluation,
 no `interval` tactic, no project axioms.
 
 SPDX-License-Identifier: Apache-2.0

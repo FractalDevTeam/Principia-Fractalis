@@ -79,7 +79,7 @@ nor identically false via a constant-encoding machine.
 
 ## Axiom budget
 
-Zero project axioms, zero sorries. All theorems depend only on
+Zero project axioms, zero proof gaps. All theorems depend only on
 `[propext, Classical.choice, Quot.sound]`.
 
 Stage Wave 58/59 V4 — `decide`-to-`encodeRun` linkage refactor of the

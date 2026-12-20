@@ -71,7 +71,7 @@ plus-low-degree polynomial system on ℝ⁹.
 
 ## Axiom budget
 
-Zero project axioms, zero sorries. Each clause re-exports an existing
+Zero project axioms, zero proof gaps. Each clause re-exports an existing
 axiom-free theorem from `PF.CrossMillenniumSharedInvariants` or
 `PF.CrossMillenniumMoreInvariants`.
 

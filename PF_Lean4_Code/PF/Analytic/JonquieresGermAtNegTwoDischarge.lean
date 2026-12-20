@@ -32,7 +32,7 @@ N=2 shifted Bernoulli-series tail with the algebraic correction
 `z·(1+z)/(1-z)^3 + 2/(log z)^3`. Mechanizing this is the second-derivative
 analog of the `s = 0` discharge.
 
-## What this file delivers (axiom-free, no `sorry`)
+## What this file delivers (axiom-free, no proof gaps)
 
 1. **`jonquieresGammaTerm_neg_two_eq`** — the Γ-term at `s = -2` has
    the closed form `-2 / (Complex.log z)^3` for `z ≠ 0, z ≠ 1` (using
@@ -293,7 +293,7 @@ end AxiomAudit
 /-!
 ## Manifest
 
-This file delivers (axiom-free, no `sorry`):
+This file delivers (axiom-free, no proof gaps):
 
 * `jonquieresGammaTerm_neg_two_eq` — closed form of the Γ-term at
   `s = -2`: `Γ(3) · (-log z)^(-3) = -2/(log z)^3`.

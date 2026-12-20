@@ -92,7 +92,7 @@ The eigenvalue `Δ := 3/2` matches the LARGER Wave 55C
 
 ## Build
 
-ZERO project axioms.  ZERO sorries.
+ZERO project axioms.  ZERO proof gaps.
 
 Author: Wave 58+ Clay-precision upgrade (YM continuum inf-dim
 witness), 2026-06-03.

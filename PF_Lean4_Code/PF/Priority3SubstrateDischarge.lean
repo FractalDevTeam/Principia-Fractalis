@@ -60,7 +60,7 @@ sub-Prop is independently forward-runnable and cites the substrate
 content it will inherit.
 
 Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-axioms. Zero sorries.
+axioms. Zero proof gaps.
 
 Stage 2026-07-07 r77 — Priority 3 substrate discharge via r72
 α-skeleton (3c) + explicit substrate candidate objects (3a, 3b).
@@ -216,7 +216,7 @@ theorem alpha_BSD_k_eq_four_discharged_via_substrate :
            via `substrate_k_BSD = 4` and the r72 α-skeleton.
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries. -/
+    axioms. Zero proof gaps. -/
 theorem r77_priority3_substrate_discharge_capstone :
     LambdaQCDCandidateSubstrateConjecture ∧
     L3OperatorSubstrateConjecture ∧
@@ -245,7 +245,7 @@ priorities are now substrate-discharged. -/
         (Problems 3a + 3b + 3c) via r77.
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries.
+    axioms. Zero proof gaps.
 
     Semantic scope: Prop-level substrate discharge across all
     Priorities 1, 2, and 3. Classical realization at the mathlib

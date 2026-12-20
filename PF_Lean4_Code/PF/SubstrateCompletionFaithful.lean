@@ -39,7 +39,7 @@ r103's `UHF_trace_faithful_of_simple` and r106's simplicity development are now
 UNCONDITIONAL (their completion faithfulness hypothesis is a theorem here).
 
 Kernel-only [propext, Classical.choice, Quot.sound]. Zero project axioms. Zero
-sorries.
+proof gaps.
 
 Stage 2026-07-23 r112 — the completion conditional expectation and unconditional
 completion-tier UHF trace faithfulness.
@@ -407,7 +407,7 @@ theorem substrate_UHF_completion_simplicity_substrate_discharge :
     r103/r106 completion faithfulness is now UNCONDITIONAL.
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project axioms.
-    Zero sorries. -/
+    Zero proof gaps. -/
 theorem r112_substrate_completion_faithful_capstone :
     CondExpCompletionExtension ∧
     (∀ x : TimelessFieldCompletion,

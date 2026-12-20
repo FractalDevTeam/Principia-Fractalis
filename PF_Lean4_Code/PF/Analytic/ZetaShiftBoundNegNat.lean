@@ -37,7 +37,7 @@ Concrete witnesses:
 (For `N = 0`, this collapses to the `s = 0` discharge with `A = π/6`,
 `d = 0`, `K = 1`; in particular this file SUBSUMES the `s = 0` case.)
 
-## What this file delivers (axiom-free, no `sorry`)
+## What this file delivers (axiom-free, no proof gaps)
 
 * `factorial_ratio_le_pow` — `(N+k)!/k! ≤ ((N+1)(k+1))^N`.
 * `zetaShiftPolyExpBound_neg_nat` — **the discharge**:
@@ -266,7 +266,7 @@ theorem zetaShiftPolyExpBound_neg_nat (N : ℕ) :
 
 /-! ## Step 3: unconditional capstones at every `s = -(N : ℂ)` -/
 
-/-- **HEADLINE CAPSTONE (axiom-free, no `sorry`)**: at every
+/-- **HEADLINE CAPSTONE (axiom-free, no proof gaps)**: at every
     `s = -(N : ℂ)` for `N : ℕ`, the Jonquières ζ-series is analytic
     on the convergence subdomain unconditionally. -/
 theorem jonquieresZetaSeries_analyticOnNhd_neg_nat_unconditional (N : ℕ) :
@@ -293,7 +293,7 @@ theorem JonquieresZetaSeriesAnalyticityHypothesis_neg_nat (N : ℕ) :
 
 /-! ## Architecture summary
 
-**This file establishes (axiom-free, no sorry)**:
+**This file establishes (axiom-free, no proof gaps)**:
 
 * `factorial_ratio_le_pow` — rising-factorial bound
   `(N+k)!/k! ≤ ((N+1)(k+1))^N` (induction on N).

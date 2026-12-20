@@ -38,7 +38,7 @@ So
 with `A := (π/6) · (2π)^(N+2)`. Witnesses: `A` as above, `d := 0`,
 `K := N + 3`.
 
-## What this file delivers (axiom-free, no `sorry`)
+## What this file delivers (axiom-free, no proof gaps)
 
 * `factorial_mono_real` — `j ≤ k ⇒ (j! : ℝ) ≤ (k! : ℝ)`.
 * `zetaShiftPolyExpBound_pos_nat` — **THE DISCHARGE**:
@@ -171,7 +171,7 @@ theorem zetaShiftPolyExpBound_pos_nat (N : ℕ) :
 
 /-! ## Step 3: unconditional capstones at every `s = ((N + 2 : ℕ) : ℂ)` -/
 
-/-- **HEADLINE CAPSTONE (axiom-free, no `sorry`)**: at every
+/-- **HEADLINE CAPSTONE (axiom-free, no proof gaps)**: at every
     `s = ((N + 2 : ℕ) : ℂ)` for `N : ℕ`, the Jonquières ζ-series is
     analytic on the convergence subdomain unconditionally.
 
@@ -320,7 +320,7 @@ theorem zetaShiftPolyExpBound_four : ZetaShiftPolyExpBound (4 : ℂ) := by
 
 /-! ## Architecture summary
 
-**This file establishes (axiom-free, no sorry)**:
+**This file establishes (axiom-free, no proof gaps)**:
 
 * `factorial_mono_real` — factorial monotonicity in `ℝ`.
 * `zetaShiftPolyExpBound_pos_nat` — **THE DISCHARGE**: for every

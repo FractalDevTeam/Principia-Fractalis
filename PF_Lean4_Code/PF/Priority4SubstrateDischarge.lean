@@ -57,7 +57,7 @@ modulus. Each sub-Prop is independently forward-runnable and cites
 the substrate content it will inherit.
 
 Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-axioms. Zero sorries.
+axioms. Zero proof gaps.
 
 Stage 2026-07-07 r78 — Priority 4 substrate discharge via substrate
 ansatz values (4a) + substrate-native prefactor 78π (4b).
@@ -196,7 +196,7 @@ theorem lambda_eff_mechanism_discharged_via_substrate :
            cosmological hierarchy mechanism function.
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries. -/
+    axioms. Zero proof gaps. -/
 theorem r78_priority4_substrate_discharge_capstone :
     DarkEnergyCPLSubstrateConjecture ∧
     LambdaEffMechanismSubstrateConjecture :=
@@ -226,7 +226,7 @@ priorities are now substrate-discharged.  -/
         (Problems 4a + 4b) via r78.
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries.
+    axioms. Zero proof gaps.
 
     Semantic scope: Prop-level substrate discharge across all
     Priorities 1, 2, 3, and 4. Classical realization at the mathlib

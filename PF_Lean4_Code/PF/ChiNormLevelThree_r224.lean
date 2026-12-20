@@ -102,7 +102,7 @@ Section 5 makes the second correspondence explicit as
    plus α_Poincaré and α_RH.
 §7 Disjointness with r221's `‖χ‖ = 1` level set.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.ChiNormUnity_r221

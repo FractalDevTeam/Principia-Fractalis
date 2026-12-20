@@ -42,7 +42,7 @@ Mathlib does NOT have:
 * Hankel-contour representation of the polylog;
 * Bernoulli growth bounds `|ζ(1-2k)| ~ (2k)!/(2π)^(2k)` packaged for series-sum applications.
 
-## What this file delivers (axiom-free, no `sorry`)
+## What this file delivers (axiom-free, no proof gaps)
 
 1. **`JonquieresExpansionAtHalfValueOne`** — the single-point identity
    ```
@@ -230,7 +230,7 @@ theorem jonquieresIdentityPointGermAtHalf_zero_of_tendstoPartial
 
 /-! ## Architecture summary
 
-**This file establishes (axiom-free, no `sorry`)**:
+**This file establishes (axiom-free, no proof gaps)**:
 
 * `JonquieresExpansionAtHalfValueOne` — the single-point identity
   `jonquieresExpansion 0 (1/2) = 1`. Strictly weaker than the germ

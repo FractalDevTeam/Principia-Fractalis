@@ -20,7 +20,7 @@ KERNEL-ONLY axiom-free constituents:
   (T5) Smale 18 Framework Attack — beyond-Clay structural reach
        across Smale 1998/2000's 18 problems for the 21st century
 
-ZERO project axioms. ZERO sorries. Every component verified to
+ZERO project axioms. ZERO proof gaps. Every component verified to
 depend ONLY on [propext, Classical.choice, Quot.sound] — the Lean
 kernel standard.
 

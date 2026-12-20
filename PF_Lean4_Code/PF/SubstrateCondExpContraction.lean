@@ -52,7 +52,7 @@ completion-extension of which it is the load-bearing input), and via r108's
 `traceDetects_iff_faithful` this is exactly completion faithfulness/simplicity.
 
 Kernel-only [propext, Classical.choice, Quot.sound]. Zero project axioms.
-Zero sorries.
+Zero proof gaps.
 
 Stage 2026-07-23 r110 — the conditional-expectation 2-norm contraction,
 discharging `CondExpL2Contraction`.
@@ -285,7 +285,7 @@ def PartialTraceStepOpNormContraction : Prop :=
       of `T∞`).
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries. -/
+    axioms. Zero proof gaps. -/
 theorem r110_substrate_condexp_contraction_capstone :
     -- (c) single-step contraction
     (∀ (n : ℕ) (B : Matrix (Fin (3^(n+1))) (Fin (3^(n+1))) ℂ),

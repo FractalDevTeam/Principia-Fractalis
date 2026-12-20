@@ -68,8 +68,8 @@ extracted below as the informative core.
 * It does not assert the three non-contained hypotheses are PROVED. They are
   open inputs; the point is only that they are not the conclusion.
 
-Axiom budget: `[propext, Classical.choice, Quot.sound]`. Zero sorries, zero
-project axioms, zero `native_decide`.
+Axiom budget: `[propext, Classical.choice, Quot.sound]`. Zero proof gaps, zero
+project axioms, zero kernel-bypassing evaluation.
 -/
 import PF.Analytic.UnifiedClayClosureDualCitationAggregate_r299
 
@@ -150,7 +150,7 @@ theorem rh_axis_needs_only_the_rh_field
     directly. It had been five conjunction projections that each skipped a
     leading RH conjunct; when that conjunct went away upstream the projections
     went off by one, the last two ran past the end of the chain, and the
-    resulting elaboration errors carried `sorryAx` into this theorem and into
+    resulting elaboration errors carried the proof-gap axiom into this theorem and into
     `bn51_audit_capstone`, failing the closure build. -/
 theorem five_axes_without_rh
     (h : ClayClosureBundleDualCitationAggregate) :

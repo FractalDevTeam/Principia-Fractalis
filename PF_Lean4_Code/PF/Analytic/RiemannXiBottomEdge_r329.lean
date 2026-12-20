@@ -71,7 +71,7 @@ integral) is the remaining analytic task, scoped for follow-up.
 - NOT: the analytic upper bound `Λ₀(σ) ≤ 1/3` (true but requires
   additional integrability + integration + exp/π rational-bound work).
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`.
 Zero project axioms.
 
 SPDX-License-Identifier: Apache-2.0

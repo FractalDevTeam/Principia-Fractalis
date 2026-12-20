@@ -49,7 +49,7 @@ invariant lies in `ℤ[1/3]`) while these relations live in `ℚ(√5)`, `ℚ(�
 the π-sector. The five structural laws remain to be derived; that is the open
 problem this cascade isolates.
 
-Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`, no project
+Kernel axioms `[propext, Classical.choice, Quot.sound]`; no proof gaps, no project
 axioms.
 -/
 import Mathlib.Analysis.SpecialFunctions.Sqrt

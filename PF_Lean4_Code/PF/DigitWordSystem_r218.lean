@@ -107,7 +107,7 @@ here and never varied.
 manuscript, unnamed"), which is where this stone was specified, and
 `codex/STEELMAN_2026-08-06.md`.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`.
 Axiom audit at the end of the file.
 -/
 

@@ -25,7 +25,7 @@ The qualitative ceiling is still `≈ 3.7`; reaching `c = 13` requires
 `|t|`-dependent decay (integration-by-parts in the Mellin representation),
 not a rational-numerics step.
 
-No sorry, native_decide, axiom, Prop := True. autoImplicit off. Additive.
+No proof gaps, kernel-bypassing evaluation, axiom, Prop := True. autoImplicit off. Additive.
 
 SPDX-License-Identifier: Apache-2.0
 Author: Pablo Cohen. 2026-10-14.

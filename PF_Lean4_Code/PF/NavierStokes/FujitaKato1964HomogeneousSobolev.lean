@@ -28,7 +28,7 @@ predicate* at the function-level (a Prop that asserts the bound
 (zero data has zero norm). This is the same pattern mathlib
 itself uses for `Memℒp` (Lp predicate on a function, not a quotient).
 
-Axiom-free. Zero `axiom`, zero `sorry`, zero `admit`.
+Axiom-free. Zero `axiom`, zero proof gaps, zero `admit`.
 
 Author: Pablo Cohen (formalization, 2026-06-06)
 -/

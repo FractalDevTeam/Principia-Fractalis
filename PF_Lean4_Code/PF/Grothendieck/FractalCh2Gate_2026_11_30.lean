@@ -90,7 +90,7 @@ whose own obstructions are recorded in the files named above; nothing here
 revives `0.95` as forced; and nothing here speaks to the clinical observable.
 The gate is expressible on the site; `ch_2` is not a section of it.
 
-No `sorry`, no `native_decide`, no project axioms.
+No proof gaps, no kernel-bypassing evaluation, no project axioms.
 -/
 import PF.Grothendieck.FractalPairChurn_2026_11_30
 import PF.Ch2ThresholdSelection

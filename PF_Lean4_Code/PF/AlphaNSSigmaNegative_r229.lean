@@ -94,7 +94,7 @@ consistent cosmology cannot be constant-amplitude at α_NS; needs
   pillar. IS a substrate consequence: envelope-decaying observable for
   α_NS, consistent with the book's suppression framings (shape, not rate).
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.SubstrateOscillator_r223

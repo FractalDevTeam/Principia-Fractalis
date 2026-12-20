@@ -23,8 +23,8 @@ This validates the design rather than the mathematics: the mathematics is
 r147/r156's.  What it establishes is that a third curve needs only its
 `lognh_dbl_window`, and gets the rest.
 
-Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-07-31.
 -/

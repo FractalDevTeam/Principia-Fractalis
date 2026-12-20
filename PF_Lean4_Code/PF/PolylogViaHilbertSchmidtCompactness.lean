@@ -114,7 +114,7 @@ explicit `arxivHalpha` operator.
 
 ## Axiom budget
 
-Zero project axioms, zero sorries. Depends only on
+Zero project axioms, zero proof gaps. Depends only on
 `[propext, Classical.choice, Quot.sound]`.
 
 Stage Wave 17 — two-vector superposition + HS obstruction + spectral-
@@ -535,7 +535,7 @@ interpretation.
 
 ## Axiom budget
 
-Zero project axioms, zero sorries. -/
+Zero project axioms, zero proof gaps. -/
 
 end PrincipiaTractalis.PolylogHSCompactness
 

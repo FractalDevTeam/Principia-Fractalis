@@ -54,7 +54,7 @@ holds on a hypothesis bundle whose RH fields are typed-Prop encodings
 of published open mathematics, not a structurally uninhabited literal
 spectral surjectivity at pinned numerical constants.
 
-ZERO project axioms. ZERO sorries. Composes existing axiom-free
+ZERO project axioms. ZERO proof gaps. Composes existing axiom-free
 content by exact name.
 -/
 

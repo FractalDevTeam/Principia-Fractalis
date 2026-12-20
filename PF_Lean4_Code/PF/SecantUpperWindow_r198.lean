@@ -31,8 +31,8 @@ to the pair (P+Q, P−Q), whose sum and difference are 2P and 2Q, and chain
 with the universal duplication window (r176/r179); then the log form and
 the limit into r171's generic canonical height.
 
-Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-08-05.
 -/

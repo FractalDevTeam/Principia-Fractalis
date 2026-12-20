@@ -57,7 +57,7 @@ The chapter's `L(E,1) = 0.8251329… ≠ 0` remains unreconciled with this
 rank bound and is an authorial item: analytic rank 0 would force algebraic
 rank 0, which this theorem now refutes.
 
-No sorry, native_decide, axiom, Prop := True. autoImplicit off. Additive.
+No proof gaps, kernel-bypassing evaluation, axiom, Prop := True. autoImplicit off. Additive.
 
 SPDX-License-Identifier: Apache-2.0
 Author: Pablo Cohen. 2026-10-15.

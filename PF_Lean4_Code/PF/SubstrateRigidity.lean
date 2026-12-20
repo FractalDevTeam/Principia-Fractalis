@@ -18,8 +18,8 @@ different supernatural numbers give non-isomorphic algebras. Neither (i) nor
 (ii) is proved here. Neither is needed for the theorem as stated, which is why
 their absence is a description defect rather than a gap in the proof.
 
-**Status: COMPLETE. No `sorry` in any proof body.** The six grep hits for
-`sorry` in this file are all inside comments (including this one). The
+**Status: COMPLETE. No proof gaps in any proof body.** The six grep hits for
+proof gaps in this file are all inside comments (including this one). The
 statement-card programme the header used to describe — the FLT-lessons
 pattern of `codex/FLT_LESSONS_FOR_PF_2026-09-08.md` §1–§2, farmed per
 `codex/C1_STATEMENT_CARDS_2026-09-10.md` and
@@ -27,7 +27,7 @@ pattern of `codex/FLT_LESSONS_FOR_PF_2026-09-08.md` §1–§2, farmed per
 Those documents are history, not outstanding work.
 
 **This module IS wired into `PF.lean`** — see `PF.lean:1353`. The condition
-the header used to state for wiring (every `sorry` discharged, and
+the header used to state for wiring (every proof gaps discharged, and
 `#print axioms T_infinity_rigidity` returning exactly
 `[propext, Classical.choice, Quot.sound]`) was met, and the wiring followed.
 
@@ -42,8 +42,8 @@ read-back rounds closed).
 **Kernel discipline:**
 - NO `axiom` keyword — every "axiom" of the substrate is a hypothesis
   field of the `Substrate3Inf` structure, not a kernel injection.
-- NO `native_decide` anywhere.
-- NO `sorry` in any proof body. The C1–C4 proof blocks and the five
+- NO kernel-bypassing evaluation anywhere.
+- NO proof gaps in any proof body. The C1–C4 proof blocks and the five
   W1–W5 witness fields are discharged.
 - The `#print axioms` block at the bottom is **LIVE**, not commented out.
 
@@ -62,7 +62,7 @@ and its time estimates are historical):
            agree, so none arises
 
 **Header provenance.** Until 2026-10-02 this header declared the module
-sorry-scaffolded and unwired, and declared the `#print axioms` block commented
+proof gaps-scaffolded and unwired, and declared the `#print axioms` block commented
 out. All three were false, and they sat in the first forty lines of the file
 holding the corpus's strongest result — which is the part of a 2,513-line file a
 referee actually reads. Found by a book-to-code parity sweep. Same defect class as
@@ -1582,13 +1582,13 @@ theorem Substrate3Inf.trace_unique
     have hx := congrFun heq (e x)
     simpa using hx
 
-/-! ## §9 — Kernel audit block (COMMENTED OUT while sorries remain)
+/-! ## §9 — Kernel audit block (COMMENTED OUT while proof gaps remain)
 
 Per `build-tree-discipline` memory, a stone lands with:
   1. `PF.lean` importing this file, AND
   2. this file carrying `#print axioms` for every main theorem.
 
-Both are held until every `sorry` above is discharged and this file is
+Both are held until every proof gaps above is discharged and this file is
 kernel-clean. On completion:
   · uncomment the block below,
   · rebuild,

@@ -100,7 +100,7 @@ fall in the SAME Galois-discriminant cell.
 
 ## Axiom budget
 
-ZERO project axioms, ZERO sorries. All theorems depend only on
+ZERO project axioms, ZERO proof gaps. All theorems depend only on
 `[propext, Classical.choice, Quot.sound]`.
 -/
 

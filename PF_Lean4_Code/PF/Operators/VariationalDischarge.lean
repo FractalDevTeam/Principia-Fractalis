@@ -76,7 +76,7 @@ a theorem.
 
 ## Axiom budget
 
-This file declares **zero project axioms**, **zero sorries**, and uses
+This file declares **zero project axioms**, **zero proof gaps**, and uses
 only `PF.Operators.VAlphaExplicit`. `#print axioms` is expected to be
 `[propext, Classical.choice, Quot.sound]`.
 

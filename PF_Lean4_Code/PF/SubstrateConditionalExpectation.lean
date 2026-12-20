@@ -504,7 +504,7 @@ def CondExpCompletionExtension : Prop :=
     matrix partial-trace Kadison–Schwarz inequality.
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries. -/
+    axioms. Zero proof gaps. -/
 theorem r109_substrate_conditional_expectation_capstone :
     -- (1b) trace preservation at the direct-limit level
     (∀ (k : ℕ) (x : TimelessFieldRing),

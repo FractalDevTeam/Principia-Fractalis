@@ -8,7 +8,7 @@ derived from the framework's stated postulates. ★
 Companion note: `codex/ALPHA_NP_DERIVATION_ATTEMPT_2026-07-26.md`.
 Prior audit:    `codex/ALPHA_NP_DERIVABILITY_2026-07-25.md`.
 
-## What this file establishes (all axiom-free, no `sorry`, no `Prop := True`)
+## What this file establishes (all axiom-free, no proof gaps, no `Prop := True`)
 
 **§1 — The universal coupling carries ZERO information about α.**
 `λ₀(α)·α = π/10` is satisfiable for EVERY nonzero α by choosing
@@ -73,7 +73,7 @@ over-determination and NO independent confirmation. Said plainly:
 **nothing here derives φ + 1/4 from operator theory; §6 proves that nothing
 in the stated postulate set can.**
 
-Axiom budget: zero project axioms, zero `sorry`, zero `admit`.
+Axiom budget: zero project axioms, zero proof gaps, zero `admit`.
 -/
 
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic

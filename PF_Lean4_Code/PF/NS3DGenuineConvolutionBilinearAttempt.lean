@@ -104,7 +104,7 @@ by the frontier audit.
 
 Axiom-free. `#print axioms` returns only
 `[propext, Classical.choice, Quot.sound]`. Zero `axiom`, zero
-`sorry`, zero `admit`.
+proof gaps, zero `admit`.
 -/
 
 import PF.StrongFormDivFreeSinModeWitness

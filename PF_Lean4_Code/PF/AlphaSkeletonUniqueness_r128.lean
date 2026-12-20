@@ -66,8 +66,8 @@ that M_{3^∞} does not force them: the substrate's K-theory is ℤ[1/3], purely
 3-adic, while these values are 2-adic and 5-adic. What is proved here is that
 the nine-tuple is rigid given the laws and ONE anchor — either end.
 
-Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`, no project
-axioms, no `native_decide`.
+Kernel axioms `[propext, Classical.choice, Quot.sound]`; no proof gaps, no project
+axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-07-27.
 -/

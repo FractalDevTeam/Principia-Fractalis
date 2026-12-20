@@ -20,7 +20,7 @@ are exactly the diagonal entries. The spectral gap is then |V(x_0,x_0) − V(x_1
 
 ## Axiom budget
 
-Zero project axioms. Zero `sorry`. Zero `admit`.
+Zero project axioms. Zero proof gaps. Zero `admit`.
 Kernel-only `[propext, Classical.choice, Quot.sound]`.
 
 Stage 2026-06-06.

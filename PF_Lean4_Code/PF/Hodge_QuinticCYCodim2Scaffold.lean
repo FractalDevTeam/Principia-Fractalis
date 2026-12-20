@@ -123,7 +123,7 @@ remaining open Prop on the general branch):
 
 ## Status
 
-Zero `sorry`. Zero project `axiom`. Only `propext`, `Classical.choice`,
+Zero proof gaps. Zero project `axiom`. Only `propext`, `Classical.choice`,
 `Quot.sound`. One single named open `Prop`
 `Voisin2007_general_quintic_open_subprop` on the general-quintic
 branch (the Dwork-pencil branch is discharged at the substrate level).

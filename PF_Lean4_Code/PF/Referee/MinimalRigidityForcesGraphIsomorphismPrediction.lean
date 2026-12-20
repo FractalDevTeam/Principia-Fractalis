@@ -31,7 +31,7 @@ This extends the framework's substrate-side empirical reach to the
 next-test problem, ensuring the prediction is anchored in the same
 minimal substrate that forces the entire 9-axis α-skeleton.
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen. 2026-06-11.
 -/

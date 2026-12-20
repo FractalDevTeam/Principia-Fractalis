@@ -22,7 +22,7 @@ Derivative-modulus chain at `|t| ≤ 81/20`:
    `= 1477.625/1727 ≈ 0.856 ≤ 1`,
 giving `‖deriv ξ‖ ≤ 0.856/2 ≈ 0.428 ≤ 1/2` ✓ (confirms `L = 1/2`).
 
-No sorry, native_decide, axiom, Prop := True. autoImplicit off. Additive.
+No proof gaps, kernel-bypassing evaluation, axiom, Prop := True. autoImplicit off. Additive.
 
 SPDX-License-Identifier: Apache-2.0
 Author: Pablo Cohen. 2026-10-15.

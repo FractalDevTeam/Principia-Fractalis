@@ -44,8 +44,8 @@ nothing about `L(E, s)`.  What is new is that the per-curve height towers
 universal chain r171–r202 carries them, and the per-curve files contribute
 only their certified determinants.
 
-Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-08-05.
 -/

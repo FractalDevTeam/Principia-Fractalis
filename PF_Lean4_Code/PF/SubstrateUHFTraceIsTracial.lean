@@ -48,7 +48,7 @@ r94 delivers:
   * r94 capstone bundling the three tracial identities.
 
 Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-axioms. Zero sorries.
+axioms. Zero proof gaps.
 
 Stage 2026-07-08 r94 — substrate UHF trace as a tracial state on
 `TimelessFieldCompletion`.
@@ -155,7 +155,7 @@ theorem UHF_trace_mul_comm (x y : TimelessFieldCompletion) :
            multiplication + `Completion.coe_mul` + `UHF_trace_coe` + T2.
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries.
+    axioms. Zero proof gaps.
 
     Substrate significance: r94 upgrades the substrate UHF trace on
     `TimelessFieldCompletion` from "additive + unital + 1-Lipschitz +

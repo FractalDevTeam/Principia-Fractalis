@@ -40,8 +40,8 @@ eight on-curve points in r176 and supplied per curve by mathlib's `Point.add`.
 Everything else — the constants, the Cauchy construction, the doubling law, the
 window, uniqueness — is now curve-independent.
 
-Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-08-01.
 -/

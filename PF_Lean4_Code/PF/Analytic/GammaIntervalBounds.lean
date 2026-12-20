@@ -88,7 +88,7 @@ requires either:
 
 All three are bounded formalization tasks, but each is multi-day.
 
-## Status: 0 axioms, 0 sorries (this file)
+## Status: 0 axioms, 0 proof gaps (this file)
 -/
 
 import Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup

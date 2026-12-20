@@ -38,7 +38,7 @@ Because:
 * NOT a Millennium discharge.
 * IS the two-sided sharp bracket for σ_QG, complementing r250's one-sided.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.AlphaQGSharpBracket_r250

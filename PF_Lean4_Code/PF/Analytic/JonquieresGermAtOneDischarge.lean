@@ -58,7 +58,7 @@ be discharged by any "Bernoulli closure" mirror of the `s = 0`
 template, because the two sides genuinely differ by a fixed nonzero
 additive constant.
 
-## What this file delivers (axiom-free, no `sorry`)
+## What this file delivers (axiom-free, no proof gaps)
 
 1. **`jonquieresGammaTerm_one_eq_zero`** — `jonquieresGammaTerm 1 z = 0`
    for every `z : ℂ`, via `Complex.Gamma_zero` and `cpow_zero`.
@@ -337,7 +337,7 @@ end AxiomAudit
 /-!
 ## Manifest
 
-This file delivers (axiom-free, no `sorry`):
+This file delivers (axiom-free, no proof gaps):
 
 * `jonquieresGammaTerm_one_eq_zero` — `Γ`-term at `s = 1` is `0`.
 * `jonquieresExpansion_one_eq_zetaSeries` — full expansion at `s = 1`

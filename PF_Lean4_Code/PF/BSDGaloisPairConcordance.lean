@@ -74,7 +74,7 @@ multiplicity*. Concordance ≠ derivation.
 
 ## Build
 
-ZERO project axioms in this file. ZERO sorries. Depends only on:
+ZERO project axioms in this file. ZERO proof gaps. Depends only on:
 * `PF.MillenniumSixReductions` (for `bsd_distinguished_eigenvalue`,
   `bsd_distinguished_eigenvalue_bracket`),
 * `PF.IBMPeaksGaloisPair` (for `alpha_RH`, `alpha_NP`, `P`,

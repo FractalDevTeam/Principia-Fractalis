@@ -17,7 +17,7 @@ for the adjacent-box pilot. Box `[97/16, 99/16] = [6.0625, 6.1875]`.
 * Gate-2 cross-multiplied inequality at `|t| ≤ 99/16`:
     `(1 + 2|t|) · 50 + (t² + |t|) · 50 ≤ 2 · 1727`, closed by `nlinarith`.
 
-### No sorry, native_decide, axiom, Prop := True. autoImplicit off.
+### No proof gaps, kernel-bypassing evaluation, axiom, Prop := True. autoImplicit off.
 
 SPDX-License-Identifier: Apache-2.0
 Author: Pablo Cohen. 2026-10-16.

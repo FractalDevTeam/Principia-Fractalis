@@ -55,7 +55,7 @@ external classical result.
 Third structural landing after r240 (symmetries) and r241 (upper bound).
 Bridges structural (r241) to corpus (r235). Framework-first.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.SigmaUpperBound_r241

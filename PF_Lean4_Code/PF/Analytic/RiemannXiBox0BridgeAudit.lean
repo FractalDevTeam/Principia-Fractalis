@@ -8,7 +8,7 @@ finite bounds, the `Ioc` rewrites, the Λ₀ bounds after one application of the
 unconditional top-edge theorem.
 
 Expected only: `[propext, Classical.choice, Quot.sound]` for every check.
-No project axioms.  No `sorry`.  No `native_decide`.
+No project axioms.  No proof gaps.  No kernel-bypassing evaluation.
 
 SPDX-License-Identifier: Apache-2.0
 -/

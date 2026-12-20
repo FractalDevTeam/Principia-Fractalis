@@ -91,7 +91,7 @@ omitting all primes `p > 31` and the bad prime `p = 2`.
 
 ## Build
 
-ZERO project axioms. ZERO sorries. The rational arithmetic is
+ZERO project axioms. ZERO proof gaps. The rational arithmetic is
 `decide`/`norm_num` discharged; the real bracket uses
 `Rat.cast_lt`-style coercion lemmas.
 

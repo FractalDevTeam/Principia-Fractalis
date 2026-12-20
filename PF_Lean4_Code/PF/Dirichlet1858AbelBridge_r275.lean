@@ -84,7 +84,7 @@ to deliver all six Clay axes as ONE bundle, independent of Route B.
   the remaining ingredients are named as one strictly-more-precise
   residual.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True` in the
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True` in the
 theorems (the refined residual is a genuine Prop about a specific
 Tendsto claim). Kernel-only.
 -/

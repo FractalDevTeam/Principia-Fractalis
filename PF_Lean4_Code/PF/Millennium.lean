@@ -208,7 +208,7 @@ Real anchor theorems (axiom-free, mechanized in Lean):
     (PF_Coq_Code/, 7 modules, build clean)
 
 Total Lean axioms: 1 (alpha_class_polylog_eigenvalue_conjecture)
-Total Lean sorries: 0
+Total Lean proof gaps: 0
 Total `lake build` jobs: 5626 (clean, 0 warnings)
 
 OPEN MATHEMATICAL PROBLEMS isolated by this framework — see

@@ -63,7 +63,7 @@ The level-2 spectrum is a 4-element multi-set of real numbers each in
 This is one more rung up the fractal-resonance ladder; the
 continuum limit `n → ∞` is the genuine open content (Perelman template).
 
-## Zero axioms, no sorries
+## Zero axioms, no proof gaps
 
 Every theorem in this file `#print axioms`-checks to only
 `[propext, Classical.choice, Quot.sound]`. ZERO project axioms.

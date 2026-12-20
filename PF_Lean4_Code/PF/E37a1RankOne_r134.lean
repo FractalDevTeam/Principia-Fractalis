@@ -39,8 +39,8 @@ compute the exact rank (upper bounds need Mordell–Weil finiteness + descent,
 absent from mathlib v4.24), says nothing about any other curve of the
 17-cohort, and proves no statement about L-functions or BSD.
 
-Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-07-27.
 -/

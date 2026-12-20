@@ -120,7 +120,7 @@ between the substrate scaffold and Clay's
 ## Status
 
 Axiom-free. `#print axioms` returns only
-`[propext, Classical.choice, Quot.sound]`. Zero `axiom`, zero `sorry`,
+`[propext, Classical.choice, Quot.sound]`. Zero `axiom`, zero proof gaps,
 zero `admit`. Clay distance UNCHANGED (still 1.0 layer with the named
 mathlib pair (P-MATH-1) + (P-MATH-2) precisely scoped).
 

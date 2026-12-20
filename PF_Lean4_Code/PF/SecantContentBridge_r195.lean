@@ -33,8 +33,8 @@ will give the universal secant content bound `gcd ∣ Δ`-power — that
 composition is the next stone (r196); it is bookkeeping on top of what is
 proved here, not new certificates.
 
-Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-08-04.
 -/

@@ -54,7 +54,7 @@ quotable bundle.
 
 ## Axiom budget
 
-Zero project axioms, zero sorries. All theorems depend only on
+Zero project axioms, zero proof gaps. All theorems depend only on
 `[propext, Classical.choice, Quot.sound]`.
 
 Stage Wave 22 — orthogonality bundle refactor.
@@ -185,7 +185,7 @@ which is logically equivalent to `ClassP ≠ ClassNP` (no-go).
 
 ## Axiom budget
 
-Zero project axioms, zero sorries. -/
+Zero project axioms, zero proof gaps. -/
 
 end PrincipiaTractalis.PolylogOrthogonality
 

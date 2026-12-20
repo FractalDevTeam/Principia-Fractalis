@@ -50,7 +50,7 @@ BOUND_IS_THE_GAP_2026-10-17.md`). The eight Prop-mirror files remain
 untouched; this file sits beside them and visibly subsumes them.
 
 Three-axiom bar: every bridge theorem kernel-clean
-`[propext, Classical.choice, Quot.sound]`. No sorry.
+`[propext, Classical.choice, Quot.sound]`. No proof gaps.
 
 SPDX-License-Identifier: Apache-2.0
 Author: Pablo Cohen. 2026-10-17.

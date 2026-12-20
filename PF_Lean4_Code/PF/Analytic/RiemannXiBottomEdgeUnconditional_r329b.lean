@@ -56,7 +56,7 @@ residual — plus the analogous simplified count identity.
 - `xi_T15_exact_zero_count_identity_top_only` — simplified r327 count
   identity requiring only H_TOP.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`.
 Zero project axioms.
 
 SPDX-License-Identifier: Apache-2.0

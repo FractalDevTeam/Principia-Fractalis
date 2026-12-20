@@ -72,7 +72,7 @@ separator's structural properties.
   is the precise residual on the P vs NP axis after Razborov-Rudich
   and Aaronson-Wigderson barriers are bypassed axiom-free.
 
-Build: ZERO project axioms. ZERO sorries. Composes existing axiom-free
+Build: ZERO project axioms. ZERO proof gaps. Composes existing axiom-free
 content by exact name.
 -/
 

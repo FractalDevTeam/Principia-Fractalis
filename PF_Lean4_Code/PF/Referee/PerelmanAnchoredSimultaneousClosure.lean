@@ -57,7 +57,7 @@ HONEST SCOPE (foregrounded):
     root input under the cross-Millennium invariants.
 
 Composes existing axiom-free content by exact name. ZERO project
-axioms. ZERO sorries. No `:= True` placeholders.
+axioms. ZERO proof gaps. No `:= True` placeholders.
 
 Author: Pablo Cohen. 2026-06-04.
 -/

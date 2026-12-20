@@ -152,7 +152,7 @@ Proof requires:
 This identity is the core of the polylog Hankel representation. Its
 proof requires building the contour-deformation machinery in Lean,
 which is the principal multi-month deliverable for the polylog-route
-axiom retirement.
+  axiom retirement.
 
 This file provides the **algebraic reduction**: assuming the contour
 collapse gives `2i sin(πs) · Γ(s)`, the identity follows from Euler

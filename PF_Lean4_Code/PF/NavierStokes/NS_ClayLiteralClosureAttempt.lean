@@ -104,7 +104,7 @@ the published BKM 1984 criterion, NOT about the gradient typing.
 
 ## Status
 
-Axiom-free. Zero `axiom`, zero `sorry`, zero `admit`. The conditional
+Axiom-free. Zero `axiom`, zero proof gaps, zero `admit`. The conditional
 literal-Clay closure depends on TYPED HYPOTHESES that name THREE
 published 60-90 year old theorems (Fujita-Kato 1964 + Leray 1934 +
 Hopf 1951 + BKM 1984), all four of which are PUBLISHED (none open).

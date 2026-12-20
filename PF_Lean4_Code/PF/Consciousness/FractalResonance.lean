@@ -44,7 +44,7 @@ convergence theorem. The connection between the two signatures (specialising
   α=3/2, complexity gap at α=√2, the universal π/10 factor) appears as
   Props, exactly mirroring the existing convention in
   `PF/MillenniumSixReductions.lean` for genuinely open mathematical
-  content. No `sorry`.
+  content. No proof gaps.
 
 ZERO project axioms in this file.
 -/
@@ -483,7 +483,7 @@ theorem chapter_three_headline (α : ℝ) :
 
 Every principal declaration in this file audits to the mathlib base
 `[propext, Classical.choice, Quot.sound]`. No project axioms, no
-`sorry`, no `native_decide`. This block is intentionally at the end of
+proof gaps, no kernel-bypassing evaluation. This block is intentionally at the end of
 the file so any regression of an upstream import that pulls in an
 unwanted axiom will surface immediately in `lake build` output.
 

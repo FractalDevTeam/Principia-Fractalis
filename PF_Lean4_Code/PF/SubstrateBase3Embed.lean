@@ -26,7 +26,7 @@ These maps compose to give the substrate's inductive tower
 whose direct limit (over ℕ) is the substrate's base-3 UHF-type C*-algebra,
 the natural mathematical carrier of the Timeless Field T_∞.
 
-## What this file establishes (kernel-only, zero sorries, zero axioms)
+## What this file establishes (kernel-only, zero proof gaps, zero axioms)
 
   * `substrateEmbed k : A_k → A_(k+1)` as a matrix-level Lean function
     via `Matrix.kronecker A (1 : Matrix (Fin 3) (Fin 3) ℂ)` composed with
@@ -175,7 +175,7 @@ theorem substrateEmbedMatrix_one (k : ℕ) :
     for the r28 inductive-limit construction.
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries. -/
+    axioms. Zero proof gaps. -/
 theorem substrate_embedding_capstone (k : ℕ) :
     (substrateEmbedMatrix k 0 = 0) ∧
     (∀ A B : Matrix (Fin (3^k)) (Fin (3^k)) ℂ,

@@ -100,7 +100,7 @@ below depends on it.
 The 31-file layer `PF/NavierStokes/FujitaKato1964/` contains genuine
 mathematics — Sobolev seminorms via Fourier, heat-semigroup operators, Gaussian
 derivative bounds, the Leray projector, Schwartz multiplication, integrability
-of Sobolev integrands. It has **zero `sorry`** and **zero `: True`** definitions
+of Sobolev integrands. It has **zero proof gaps** and **zero `: True`** definitions
 (the single `True` in that directory is a documented placeholder conjunct inside
 `BilinearScaffold.PicardFixedPointProp`, see P2/§6 below). The defect this file
 discloses is localized to two places:
@@ -124,7 +124,7 @@ operator — read at source").
 
 ## Discipline
 
-Zero `sorry`, zero `axiom`, zero `native_decide`, zero `Prop := True`, zero new
+Zero proof gaps, zero `axiom`, zero kernel-bypassing evaluation, zero `Prop := True`, zero new
 existentials of the author's own. Every theorem below is checked by
 `#print axioms` in §7; all are ⊆ `[propext, Classical.choice, Quot.sound]`.
 

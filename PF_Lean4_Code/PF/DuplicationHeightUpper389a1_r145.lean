@@ -22,8 +22,8 @@ reduced max IS the naive height (r133's `naiveHeight_div_int`).
 HONEST SCOPE.  One inequality for one curve.  No canonical height is
 constructed here (that is W3); no rank statement is made.
 
-Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-07-28.
 -/

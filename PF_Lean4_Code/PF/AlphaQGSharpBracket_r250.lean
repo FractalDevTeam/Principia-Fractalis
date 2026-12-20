@@ -65,7 +65,7 @@ now has a kernel-clean sharp algebraic (or Taylor) bracket:
 * IS the seventh sharp substrate bracket, closing 6/6 irrational corpus
   pillar sharp-bracket coverage.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.AlphaQGSigmaNegative_r230

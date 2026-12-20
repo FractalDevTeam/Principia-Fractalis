@@ -67,7 +67,7 @@ would decide which side of 1/2 — that is future substrate work.
 * IS the sharp SIGN characterisation of σ at the Hodge pillar. IS a
   substrate consequence: envelope-growing observable for α_Hodge.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.SubstrateOscillator_r223

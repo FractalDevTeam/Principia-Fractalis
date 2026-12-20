@@ -84,7 +84,7 @@ For a given `H : HodgeAmbient` and `class_idx : ℕ`:
 
 ## Build
 
-ZERO project axioms. ZERO sorries. Pure structural composition.
+ZERO project axioms. ZERO proof gaps. Pure structural composition.
 
 ## Scope statement
 

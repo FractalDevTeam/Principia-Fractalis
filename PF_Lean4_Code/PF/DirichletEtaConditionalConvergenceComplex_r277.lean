@@ -93,7 +93,7 @@ unchanged; all six Clay axes still ONE bundle.
 * IS full complex abscissa of conditional convergence for Dirichlet η,
   discharging ingredient (2) of the r271 Dirichlet 1858 residual.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`.
 Kernel-only.
 -/
 

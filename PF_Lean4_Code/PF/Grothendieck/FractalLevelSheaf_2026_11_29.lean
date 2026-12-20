@@ -46,7 +46,7 @@ rather than hidden inside the sheaf proof.
 * A sheaf of **weights**. Nothing about `ch_2`, the churn observable, `A_k`, the
   projective limit, or `T_infinity` being a topos.
 
-No `sorry`, no `native_decide`, no project axioms.
+No proof gaps, no kernel-bypassing evaluation, no project axioms.
 -/
 import PF.Grothendieck.FractalLevel_2026_11_29
 

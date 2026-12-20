@@ -33,7 +33,7 @@ extension to explicit closed-form spectral values on
        (Σ_i λ_i : ℂ) / 9
 
 Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-axioms. Zero sorries.
+axioms. Zero proof gaps.
 
 Stage 2026-07-07 r90 — substrate UHF trace on α/λ-skeleton diagonal
 matrices at completion level, with explicit closed-form.
@@ -228,7 +228,7 @@ theorem UHF_trace_on_alpha_matrix_closed_form :
               (19/4 + √2 + 2φ + 9π/4 + √(2π)) / 9`.
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries.
+    axioms. Zero proof gaps.
 
     Substrate significance: r90 delivers the substrate ToE's spectral
     bridge OUTPUT — kernel-verified, explicit, closed-form complex

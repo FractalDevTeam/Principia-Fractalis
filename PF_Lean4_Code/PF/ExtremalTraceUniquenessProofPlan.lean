@@ -59,11 +59,11 @@ the four-facet architectural claim to the full extremal-trace theorem.
 Every step is a named `def _ : Prop` sub-conjecture — the substrate's
 positive content on the operator-algebra side. The master conjecture
 decomposes into their conjunction by construction; the decomposition is
-a real theorem, not a sorry.
+a real theorem, not a proof gaps.
 
 The pattern extends the corpus's r20 zero-axioms milestone
 (`PolylogEigenvalueConjecture : Prop`): sub-conjectures are Props at
-kernel-checkable level, the corpus preserves zero-sorries + zero-project-
+kernel-checkable level, the corpus preserves zero-proof gaps + zero-project-
 axioms discipline, and operator algebraists get eight named targets to
 attack directly.
 
@@ -82,7 +82,7 @@ attack directly.
   * `r26_proof_plan_bundle` — full citable capstone.
 
 Kernel-only [propext, Classical.choice, Quot.sound]. Zero project axioms.
-Zero sorries.
+Zero proof gaps.
 
 Stage 2026-07-05 r26 — operator-algebra pathway from the substrate to
 Conjecture 8.X.2 fully formalized at Prop level, kernel-checked in shape.
@@ -187,7 +187,7 @@ def Conjecture_8_X_2_ExtremalTraceUniqueness : Prop :=
   C8_AlphaSkeletonBijection
 
 /-- **The decomposition theorem** — real proof (definitional equality),
-    zero sorries, zero project axioms. Establishes that the master
+    zero proof gaps, zero project axioms. Establishes that the master
     conjecture and the eight-way conjunction are one-and-the-same
     substrate content in Lean. -/
 theorem conjecture_8X2_decomposes :
@@ -336,7 +336,7 @@ theorem conjecture_8X2_discharged_via_r41_r60 :
            Conjecture 8.X.2 master statement discharged at Prop level.
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries. -/
+    axioms. Zero proof gaps. -/
 theorem r26_C1_substrate_discharge_capstone :
     C1_SubstrateNuclearCstarConstruction ∧
     (∃ (T : Type), Nonempty (CStarAlgebra T)) ∧
@@ -422,7 +422,7 @@ theorem substrate_period2_partition_preserved :
            kernel-verified 9-count, cited directly.
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries. -/
+    axioms. Zero proof gaps. -/
 theorem r26_C6_substrate_discharge_capstone :
     C6_Period2SubstrateCorrespondence ∧
     Nonempty ((Fin 3 × Fin 3) ≃ Fin 9) ∧
@@ -506,7 +506,7 @@ theorem substrate_C4_projection_partition :
            inherited from r25.
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries. -/
+    axioms. Zero proof gaps. -/
 theorem r26_C4_substrate_discharge_capstone :
     C4_FiniteDimensionalCenter9Projections ∧
     (Finset.univ : Finset (Fin 9)).card = 9 ∧
@@ -725,7 +725,7 @@ Priority 1a. -/
     conjecture at Prop level via chained substrate content.
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries.
+    axioms. Zero proof gaps.
 
     Semantic strength: this is Prop-level discharge, not literal
     operator-algebra realization; the substrate content (r25 four-facet

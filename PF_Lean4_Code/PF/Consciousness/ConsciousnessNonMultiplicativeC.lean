@@ -97,7 +97,7 @@ not by itself obstruct (P5). Combined with Path C
 (`P6_finite_cardinality_bound`), the residual open surface for
 the full Consciousness↔RH bridge is now narrowed to
 infinite-dim AND non-multiplicative — exactly the Hilbert–Pólya
-class. ZERO project axioms, ZERO sorries.
+class. ZERO project axioms, ZERO proof gaps.
 -/
 
 import PF.Consciousness.ConsciousnessRHBridge

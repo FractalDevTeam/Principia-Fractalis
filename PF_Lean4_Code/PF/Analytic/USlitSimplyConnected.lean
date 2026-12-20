@@ -8,7 +8,7 @@ polyLog's analytic continuation: a simply-connected open subset of ℂ
 that contains the punctured unit disc and on which polyLog is intended
 to be single-valued.
 
-## What this file delivers (PROVEN — no sorry, no axioms)
+## What this file delivers (PROVEN — no proof gaps, no axioms)
 
 1. **`SlitPlane := ℂ \ [1, ∞)`** — the principal slit plane (complex
    plane minus the branch cut, INCLUDING the origin). This is the

@@ -28,8 +28,8 @@ HONEST SCOPE.  The parallelogram law and its immediate corollaries.
 Bilinearity of the induced pairing over ℤ (`ĥ(mP+nQ)` as a quadratic form)
 is r151; the regulator computation is r152; the rank bound is r153.
 
-Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-07-28.
 -/

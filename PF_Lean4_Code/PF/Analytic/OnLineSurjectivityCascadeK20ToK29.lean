@@ -90,7 +90,7 @@ by `norm_num`.
     we do NOT prove `ζ(1/2 + i t_k) = 0` here. That is the standard
     Odlyzko numerical fact, the same oracle data the
     sub-decomposition file parameterises over.
-  * No new axioms. No new sorries.
+  * No new axioms. No new proof gaps.
 
 ## Dependencies
 
@@ -486,7 +486,7 @@ theorem kth_atom_twenty_nine_at_Odlyzko30 :
         spectral-realisation open content (Hilbert-Pólya / Connes).
       * Numerical ordinates t21..t30 are USED as positivity anchors;
         ζ(1/2 + i t_k) = 0 is the standard Odlyzko numerical fact.
-      * No new axioms. No new sorries. -/
+      * No new axioms. No new proof gaps. -/
 theorem cascade_extension_k20_to_k29_capstone :
     KthZetaZeroInEigenvalueImage α_unit eigenvalues_Odlyzko30
       odlyzko30_oracle 20 ∧

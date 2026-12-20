@@ -38,7 +38,7 @@ for analytic germs. The closest available facts are:
 
 Therefore we must take the monodromy step as a **named hypothesis**.
 
-## What this file delivers (PROVEN — no sorry, no axioms)
+## What this file delivers (PROVEN — no proof gaps, no axioms)
 
 1. **`PolyLogMonodromyHypothesis s`** — the cleanest possible monodromy
    hypothesis: there exists an analytic function `F : ℂ → ℂ` on

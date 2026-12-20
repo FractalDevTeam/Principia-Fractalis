@@ -84,7 +84,7 @@ closable.
 
 ## Build
 
-ZERO project axioms. ZERO sorries. Depends on:
+ZERO project axioms. ZERO proof gaps. Depends on:
   * `PF.SpectralBijection` — `riemann_hypothesis_via_T3_sym_framework`,
     `hsmul_left_LogWeightedL2`, `hsmul_right_LogWeightedL2`,
     `hpos_def_LogWeightedL2`, `α_star_empirical`, `RiemannHypothesis`.

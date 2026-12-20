@@ -43,7 +43,7 @@ biconditional).
 * NOT a Millennium discharge.
 * IS a structural equivalence sharpening the r255-r261 reductions.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.HardyRouteBAlgebraicLayerCapstone_r262

@@ -56,7 +56,7 @@ This file partially discharges **G2** by the same strategy:
 
 ## Build
 
-ZERO project axioms. ZERO sorries. Decidable Nat arithmetic only.
+ZERO project axioms. ZERO proof gaps. Decidable Nat arithmetic only.
 
 Depends on:
   * `PF.BSDLFunctionEvaluationAttempt` (for `ConductorGap`,

@@ -48,7 +48,7 @@ mathlib's `cantorSet`.
    is the intended entry point for all future Hausdorff-dimension LOWER bounds
    in this project.
 
-4. No `sorry`, no `native_decide`, no project axioms.  All results reduce to
+4. No proof gaps, no kernel-bypassing evaluation, no project axioms.  All results reduce to
    `[propext, Classical.choice, Quot.sound]`.
 -/
 

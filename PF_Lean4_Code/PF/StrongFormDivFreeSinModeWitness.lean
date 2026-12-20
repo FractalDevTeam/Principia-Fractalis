@@ -148,7 +148,7 @@ the full mathlib `SobolevSpace H^s` extraction-map discharge.
   witnesses (zero, constant-mode, cosine-mode, sin-mode). The mathlib
   extraction-map bridge remains the only OPEN content.
 
-ZERO project axioms. ZERO `sorry`s. ZERO `admit`s.
+ZERO project axioms. ZERO proof gaps. ZERO `admit`s.
 
 Author: Pablo Cohen (formalization, Wave 54B sin-mode residual-gap
         witness)

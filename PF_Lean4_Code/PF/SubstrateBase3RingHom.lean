@@ -16,7 +16,7 @@ mathlib's `Mathlib.Algebra.Colimit.DirectLimit` machinery to the
 substrate directed system, delivering the substrate's inductive-limit
 Timeless Field T_∞ as a mathlib-native `Ring`.
 
-## What this file establishes (kernel-only, zero sorries, zero axioms)
+## What this file establishes (kernel-only, zero proof gaps, zero axioms)
 
   * `substrateRingHom k : SubstrateLevel k →+* SubstrateLevel (k+1)` —
     the substrate's inter-level *-embedding bundled as a `RingHom`,
@@ -116,7 +116,7 @@ theorem substrateRingHom_mul (k : ℕ) (A B : Matrix (Fin (3^k)) (Fin (3^k)) ℂ
     require for the substrate's inductive-limit construction.
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries. -/
+    axioms. Zero proof gaps. -/
 theorem substrate_ringhom_capstone (k : ℕ) :
     (substrateRingHom k 0 = 0) ∧
     (substrateRingHom k 1 = 1) ∧

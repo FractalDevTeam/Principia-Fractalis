@@ -75,7 +75,7 @@ correspondence-level identities and the cross-substrate constants.
 
 ## Axiom status
 
-ZERO project axioms. ZERO `sorry`. ZERO `admit`. All numerical claims
+ZERO project axioms. ZERO proof gaps. ZERO `admit`. All numerical claims
 close via `norm_num`, `linarith`, or `nlinarith` using the existing
 mathlib-backed `phi_in_interval_10digit`, `sqrt5_in_interval_10digit`,
 and `Real.pi_gt_d6`/`pi_lt_d4` bounds.

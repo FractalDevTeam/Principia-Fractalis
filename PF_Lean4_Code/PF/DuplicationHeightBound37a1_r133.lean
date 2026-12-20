@@ -32,8 +32,8 @@ RATIONAL MAP of the one curve 37a1 and its transport along r132's group-law
 formula. It does not compute any concrete point (B5), does not certify any
 point as non-torsion, and does not touch `Module.rank` (r129).
 
-Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-07-27.
 -/

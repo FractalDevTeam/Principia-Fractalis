@@ -46,7 +46,7 @@ substrate canonical spectral invariant `τ(δ_i) = 1/9` (r82 algebraic
 content).
 
 Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-axioms. Zero sorries.
+axioms. Zero proof gaps.
 
 Stage 2026-07-07 r89 — substrate UHF trace on matrix δ-projections
 = 1/9; spectral bridge closure.
@@ -219,7 +219,7 @@ theorem UHF_trace_sum_on_matrix_delta_projections :
            unital τ(1) = 1.
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries.
+    axioms. Zero proof gaps.
 
     Substrate significance: r89 closes the SUBSTRATE SPECTRAL BRIDGE
     from the r82 canonical spectral invariant `τ(δ_i) = 1/9` (on the

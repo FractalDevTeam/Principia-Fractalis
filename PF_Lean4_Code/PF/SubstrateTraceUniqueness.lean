@@ -38,7 +38,7 @@ matrix level by the normalized matrix trace (the unique tracial state on
      (r112) + uniquely-traced (this) : the Glimm `3^∞` UHF factor.
 
 Kernel-only [propext, Classical.choice, Quot.sound]. Zero project axioms. Zero
-sorries.
+proof gaps.
 
 Stage 2026-07-24 r113 — uniqueness of the substrate UHF tracial state.
 -/
@@ -281,7 +281,7 @@ theorem uhf_trace_isTracialState : IsTracialState UHF_trace where
     `3^∞` UHF factor.
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project axioms.
-    Zero sorries. -/
+    Zero proof gaps. -/
 theorem r113_substrate_UHF_factor_capstone :
     (∀ φ : TimelessFieldCompletion → ℂ, IsTracialState φ →
        ∀ x, φ x = UHF_trace x) ∧

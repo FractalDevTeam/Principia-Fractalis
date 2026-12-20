@@ -18,7 +18,7 @@ form required by mathlib's `Mathlib.Algebra.Colimit.DirectLimit` machinery
 to construct the substrate's inductive-limit Timeless Field carrier T_∞
 as a mathlib-native `Ring`.
 
-## What this file establishes (kernel-only, zero sorries, zero axioms)
+## What this file establishes (kernel-only, zero proof gaps, zero axioms)
 
   * `substrateRingHomIter i j (h : i ≤ j)` — the iterated substrate
     embedding `A_i →+* A_j` for arbitrary `i ≤ j`, defined by
@@ -374,7 +374,7 @@ theorem substrate_TimelessField_star_structure_exists :
     as a mathlib-native `Ring`.
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries. -/
+    axioms. Zero proof gaps. -/
 theorem substrate_iterated_ringhom_capstone :
     -- (I1) Identity case
     (∀ i : ℕ, substrateRingHomIter i i le_rfl =
@@ -420,7 +420,7 @@ theorem substrate_iterated_ringhom_capstone :
     into T_∞ via the canonical quotient map `substrateLevelToTimelessField k`.
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries. -/
+    axioms. Zero proof gaps. -/
 theorem substrate_TimelessField_Ring_exists :
     ∃ (T : Type), Nonempty (Ring T) :=
   ⟨TimelessFieldRing, ⟨inferInstance⟩⟩

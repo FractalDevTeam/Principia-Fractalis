@@ -22,7 +22,7 @@ one citable theorem.
 
 TWENTY-THREE PROBLEM ATTACKS — all axiom-free at kernel level
 ([propext, Classical.choice, Quot.sound] for the structural-linkage
-core; the non-Clay capstones that use `decide` / `native_decide` for
+core; the non-Clay capstones that use `decide` / kernel-bypassing evaluation for
 their small-case witnesses additionally rely on the kernel facilities
 [Lean.ofReduceBool, Lean.trustCompiler] — standard Lean kernel
 infrastructure, ZERO PROJECT AXIOMS):
@@ -60,7 +60,7 @@ witnesses on small cases, α-skeleton bridge to the framework's
 α-table, framework 3^k substrate match, named published partial
 results.
 
-ZERO project axioms. ZERO sorries. Composes existing axiom-free
+ZERO project axioms. ZERO proof gaps. Composes existing axiom-free
 content by exact name.
 
 Author: Pablo Cohen. 2026-06-05.

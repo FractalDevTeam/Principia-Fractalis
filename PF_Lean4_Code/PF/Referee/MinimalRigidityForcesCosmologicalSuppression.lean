@@ -49,7 +49,7 @@ The substrate's reach is genuinely TOE-level: across number theory,
 group theory, set theory, hardware physics, consciousness, and
 cosmology.
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen. 2026-06-11.
 -/

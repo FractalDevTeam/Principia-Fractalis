@@ -95,7 +95,7 @@ predict rank from the bracket.
 
 ## Build
 
-ZERO project axioms in this file. ZERO sorries. Depends only on:
+ZERO project axioms in this file. ZERO proof gaps. Depends only on:
 * `PF.BSDRankBlindUniversalConcordance` (for the `BSDFrameworkInstance`
   structure, the four existing rank-{0,1,2,3} instances, and the
   Galois-pair separation theorems),

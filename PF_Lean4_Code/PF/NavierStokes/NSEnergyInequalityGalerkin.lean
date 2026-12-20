@@ -85,7 +85,7 @@ uniformity exposed as a precisely-named mathlib gap.
 
 ## Status
 
-Axiom-free. Zero `axiom`, zero `sorry`, zero `admit`.
+Axiom-free. Zero `axiom`, zero proof gaps, zero `admit`.
 
 Author: Pablo Cohen (formalization, Wave 58-NS energy/Galerkin extension)
 Date: 2026-06-03

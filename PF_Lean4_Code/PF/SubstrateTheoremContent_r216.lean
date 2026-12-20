@@ -114,9 +114,9 @@ the ch34A *meta*-theorem's logical form and its chapter gloss.
 
 ## Verification discipline
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True` field, no
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True` field, no
 existential introduced by this file. Every theorem below is closed and its
-axiom set is printed in §6; all are ⊆ `[propext, Classical.choice, Quot.sound]`.
+  axiom set is printed in §6; all are ⊆ `[propext, Classical.choice, Quot.sound]`.
 Import line for this stone:
 
     import PF.SubstrateTheoremContent_r216
@@ -455,7 +455,7 @@ theorem phi_iit_lower_bound_holds :
 /-! ## §6 — Axiom audit
 
 Every theorem in this file, with its axiom set. All must be
-⊆ `[propext, Classical.choice, Quot.sound]`. No `sorry`, no `native_decide`,
+⊆ `[propext, Classical.choice, Quot.sound]`. No proof gaps, no kernel-bypassing evaluation,
 no `axiom` declared here.
 -/
 

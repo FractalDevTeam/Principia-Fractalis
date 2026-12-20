@@ -42,7 +42,7 @@ analytic on the ball via standard mathlib `AnalyticOnNhd.div` /
 analyticity to `polyLog (-N)` using the pointwise equality on the
 ball as an EqOn (then upgraded to EventuallyEq locally).
 
-## What this file delivers (axiom-free, no `sorry`)
+## What this file delivers (axiom-free, no proof gaps)
 
 1. Four `rational_neg_N_analyticOnNhd_ball` lemmas — the rational
    closed forms `R_N` are analytic on `Metric.ball 0 1`.
@@ -446,7 +446,7 @@ theorem discAgreementReduced_at_neg_four_of_germ
 
 /-! ## Architecture summary
 
-**This file establishes (axiom-free, no `sorry`)**:
+**This file establishes (axiom-free, no proof gaps)**:
 
 * `one_sub_ne_zero_of_mem_ball` — `1 - z ≠ 0` for `z ∈ ball 0 1`.
 * `rational_neg_one_analyticOnNhd_ball` — `z/(1-z)^2` analytic on the ball.

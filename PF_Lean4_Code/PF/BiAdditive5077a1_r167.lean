@@ -35,8 +35,8 @@ does NOT yet give rank ≥ 3: what remains is the 3×3 Sylvester step — the
 analogue of r152's `regDet_eq_zero_of_relation` and r153's certified numerics,
 at 3×3 instead of 2×2.
 
-Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-07-31.
 -/

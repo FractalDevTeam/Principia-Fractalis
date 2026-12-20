@@ -46,8 +46,8 @@ locate at this pin; instead this is obtained from mathlib's
 irrational. Cheaper than proving reduced-form uniqueness by hand, and it is the
 same mathematics.
 
-Three-axiom bar: `[propext, Classical.choice, Quot.sound]`. No `sorry`,
-no `axiom`, no `native_decide`.
+Three-axiom bar: `[propext, Classical.choice, Quot.sound]`. No proof gaps,
+no `axiom`, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-10-17.
 -/

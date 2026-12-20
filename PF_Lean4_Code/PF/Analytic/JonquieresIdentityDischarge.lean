@@ -21,7 +21,7 @@ theorem for analytic functions on a preconnected open set), applied
 on the **open ball around the witness point** (which is preconnected
 because balls are convex).
 
-## What this file delivers (axiom-free, no `sorry`)
+## What this file delivers (axiom-free, no proof gaps)
 
 1. **`JonquieresIdentityLocalWitness s`** — a clean structural Prop
    bundling (a) a witness point `z₀ ∈ ball 0 1` with `‖z₀‖ < 1`,
@@ -410,7 +410,7 @@ theorem discAgreementReduced_of_sharper_and_reachability
 
 /-! ## Architecture summary
 
-**This file establishes (axiom-free, no `sorry`)**:
+**This file establishes (axiom-free, no proof gaps)**:
 
 * `ball_one_isPreconnected` — the open unit ball is preconnected.
 * `JonquieresExpansionAnalyticOnPuncturedBall s` — named hypothesis:

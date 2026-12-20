@@ -59,7 +59,7 @@ proof needed.
 Framework-first: no per-pillar per-α application; one universal statement
 covers every α. This is real substrate machinery, not validation.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.ExactSigmaTableCapstone_r239

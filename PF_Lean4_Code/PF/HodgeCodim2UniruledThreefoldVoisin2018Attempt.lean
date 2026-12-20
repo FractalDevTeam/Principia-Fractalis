@@ -111,7 +111,7 @@ non-CM / non-abelian substrate at codim 2 in dim ≥ 3.
 
 ## Status
 
-Zero `sorry`. Zero project `axiom`. Only `propext`, `Classical.choice`,
+Zero proof gaps. Zero project `axiom`. Only `propext`, `Classical.choice`,
 `Quot.sound`.
 
 ## References

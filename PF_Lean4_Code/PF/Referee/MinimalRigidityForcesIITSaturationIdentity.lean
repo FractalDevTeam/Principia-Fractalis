@@ -39,7 +39,7 @@ algebraic identity, not just an inequality bound. The two "20s"
 (IIT 20 from ch_2 = 19/20 + NP fibre 20 from Q(√5)) meet at the
 EXACT saturation point of the IIT bridge function.
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen. 2026-06-16.
 -/

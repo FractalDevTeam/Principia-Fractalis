@@ -62,7 +62,7 @@ real-valued integral inequality).
 
 ## Build state
 
-ZERO project axioms. ZERO `sorry`. Builds against the same mathlib
+ZERO project axioms. ZERO proof gaps. Builds against the same mathlib
 snapshot as `PF.Analytic.T3LinearStructureDischarge`.
 -/
 

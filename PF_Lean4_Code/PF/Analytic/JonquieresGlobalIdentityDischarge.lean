@@ -29,7 +29,7 @@ literal Props are **mathematically false** for the tsum-defined
   generically `-1/log z`, not the analytic continuation `polyLog 0 z =
   z/(1-z)`.
 
-## What this file delivers (axiom-free, no `sorry`)
+## What this file delivers (axiom-free, no proof gaps)
 
 The genuinely-new content this file contributes:
 

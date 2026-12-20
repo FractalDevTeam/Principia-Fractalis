@@ -33,7 +33,7 @@ Mathlib's `differentiableOn_tsum_of_summable_norm` then gives
 `DifferentiableOn.analyticOnNhd` from `Analysis.Complex.CauchyIntegral`)
 `AnalyticOnNhd` on the ball, hence `AnalyticAt` at `z₀`.
 
-## What this file delivers (axiom-free, no `sorry`)
+## What this file delivers (axiom-free, no proof gaps)
 
 1. **Per-term analyticity** `jonquieresZetaTerm_analyticOnNhd` —
    each fixed-k term is analytic on `Complex.slitPlane`. UNCONDITIONAL.
@@ -263,7 +263,7 @@ theorem jonquieresExpansion_analyticOnNhd_of_bridge
 
 /-! ## Architecture summary
 
-**This file establishes (axiom-free, no sorry)**:
+**This file establishes (axiom-free, no proof gaps)**:
 
 * `jonquieresZetaTerm_analyticOnNhd_complexSlitPlane` — UNCONDITIONAL,
   per-term analyticity on `Complex.slitPlane`.

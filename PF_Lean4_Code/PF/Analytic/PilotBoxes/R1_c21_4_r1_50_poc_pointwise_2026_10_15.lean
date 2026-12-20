@@ -19,7 +19,7 @@ Parameters:
 * Gate 1 squared: `c²(c²+1)·B² = 125960625/190881856` ≤ `(1 − 2·Mc_lb)² = 49/64`.
 * L=1 at |t| ≤ 527/100: `(1+2|t|)·B + (t²+|t|)·B ≤ 2` ✓.
 
-No sorry, native_decide, axiom, Prop := True. autoImplicit off. Additive.
+No proof gaps, kernel-bypassing evaluation, axiom, Prop := True. autoImplicit off. Additive.
 
 SPDX-License-Identifier: Apache-2.0
 Author: Pablo Cohen. 2026-10-15.

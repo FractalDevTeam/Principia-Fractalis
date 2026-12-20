@@ -38,7 +38,7 @@ This is **unconditional** (no named hypotheses).
 `A_3(1/2) = 1 + 2 + 1/4 = 13/4`. So
 `Li_{-3}(1/2) = (1/2)(13/4) / (1/2)^4 = (13/8) · 16 = 26`.
 
-## What this file delivers (axiom-free, no `sorry`)
+## What this file delivers (axiom-free, no proof gaps)
 
 1. **`polyLog_neg_three_eq_rational`** — the unconditional closed form:
    `polyLog (-3) z = z(1 + 4z + z^2) / (1 - z)^4` for `‖z‖ < 1`.
@@ -352,7 +352,7 @@ theorem polyLog_neg_three_eq_jonquieresExpansion_at_half_of_value
 
 /-! ## Architecture summary
 
-**This file establishes (axiom-free, no `sorry`)**:
+**This file establishes (axiom-free, no proof gaps)**:
 
 * `polyLog_neg_three_eq_rational` — unconditional closed form
   `polyLog (-3) z = z(1+4z+z²) / (1-z)^4` for `‖z‖ < 1`. The

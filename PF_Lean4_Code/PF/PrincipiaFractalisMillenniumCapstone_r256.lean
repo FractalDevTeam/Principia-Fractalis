@@ -55,7 +55,7 @@ exposes what the framework holds at HEAD as a single object.
 * NOT new mathematics — every layer already kernel-clean upstream.
 * IS the framework's total Millennium position at HEAD, as one object.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True` in the
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True` in the
 capstone. Kernel-only.
 -/
 

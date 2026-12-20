@@ -127,7 +127,7 @@ pair.
 Axiom-free. Builds under
 `lake env lean PF/YMInteractingHamiltonianEmpiricalAnchor.lean`.
 `#print axioms` returns only `[propext, Classical.choice, Quot.sound]`.
-Zero `axiom`, zero `sorry`, zero `admit`.
+Zero `axiom`, zero proof gaps, zero `admit`.
 -/
 
 import PF.YMInteractingHamiltonianAttempt

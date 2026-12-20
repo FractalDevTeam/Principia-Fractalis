@@ -28,7 +28,7 @@ is a downstream consequence of forcing α_Hodge = φ.
 The framework's golden-ratio rationalization mechanism — turning
 π/(10·φ) into π(√5−1)/20 via Q(√5) algebra — is substrate-forced.
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen. 2026-06-11.
 -/

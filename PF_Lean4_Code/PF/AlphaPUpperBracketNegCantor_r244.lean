@@ -70,7 +70,7 @@ from above and the P pillar from below.** Framework-first substrate result.
 
 Second sharp bracket landing.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.AlphaPSigmaNegative_r225

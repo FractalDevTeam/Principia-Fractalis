@@ -20,7 +20,7 @@ identity as `riemannZeta_neg_nat_eq_bernoulli`).
 This gives `|ζ(s − k) · (log z)^k / k!| ~ (|log z| / (2π))^k` for large
 `k`, summable iff `|log z| < 2π`.
 
-## What this file delivers (axiom-free, no `sorry`)
+## What this file delivers (axiom-free, no proof gaps)
 
 Mathlib does NOT contain the Bernoulli asymptotic
 `|B_{2m}| ~ 2 · (2m)! / (2π)^{2m}` (only the exact-value identities are
@@ -252,7 +252,7 @@ theorem jonquieresZetaSummable_at_one (s : ℂ) :
 
 /-! ## Architecture summary
 
-**This file establishes (axiom-free, no sorry)**:
+**This file establishes (axiom-free, no proof gaps)**:
 * `norm_jonquieresZetaTerm_eq` — termwise norm formula (re-export).
 * `JonquieresZetaGrowthHypothesis s z r M` — named clean Prop for the
   geometric majorant.

@@ -44,7 +44,7 @@ but line-count-heavy follow-up, independent of this file.
 ### Three-axiom bar
 
 Every top-level declaration prints `[propext, Classical.choice, Quot.sound]`.
-No sorry, no native_decide, no project axioms.
+No proof gaps, no kernel-bypassing evaluation, no project axioms.
 
 SPDX-License-Identifier: Apache-2.0
 Author: Pablo Cohen. 2026-10-19.

@@ -30,8 +30,8 @@ divide by the shared factor: `a³ - 4ac² + 2c³ = 0`, so
 `a³ = 2 · (2ac² - c³)`, hence `2 ∣ a³`. Since `2` is prime (in ℤ),
 `2 ∣ a`. But `b` is even and `gcd(a, b) = 1`, so `a` is odd. Contradiction.
 
-Three-axiom bar `[propext, Classical.choice, Quot.sound]`. No `sorry`,
-no `native_decide`.
+Three-axiom bar `[propext, Classical.choice, Quot.sound]`. No proof gaps,
+no kernel-bypassing evaluation.
 -/
 
 namespace PrincipiaTractalis.E37a1Selmer_NoRationalRoot_2026_11_18

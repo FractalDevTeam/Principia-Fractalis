@@ -84,7 +84,7 @@ contribution is to FOREGROUND the structural pairing through the
 
 ## Build
 
-ZERO project axioms. ZERO sorries. Additive over BSDCapstoneTypedBridgeV4
+ZERO project axioms. ZERO proof gaps. Additive over BSDCapstoneTypedBridgeV4
 and HodgeAlgebraicRepresentationV4.
 -/
 

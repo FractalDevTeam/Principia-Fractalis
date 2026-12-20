@@ -15,7 +15,7 @@ HONEST SCOPE.  Polynomial identities and their immediate gcd consequence
 only.  No height inequality, no parallelogram law, no rank statement.
 
 Kernel axioms `[propext, Classical.choice, Quot.sound]` (identities are
-axiom-lighter); no `sorry`, no project axioms, no `native_decide`.
+axiom-lighter); no proof gaps, no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-07-28.
 -/

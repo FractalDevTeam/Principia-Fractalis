@@ -72,7 +72,7 @@ on the level-`n` site, not on all of `C_FRO`. Extending it downward to a genuine
 global section is exactly what `isSheafFor_levelPresieve` already does, uniquely,
 and that is cited rather than redone. Still nothing here about `ch_2`.
 
-No `sorry`, no `native_decide`, no project axioms.
+No proof gaps, no kernel-bypassing evaluation, no project axioms.
 -/
 import PF.Grothendieck.FractalChurnGluing_2026_11_30
 

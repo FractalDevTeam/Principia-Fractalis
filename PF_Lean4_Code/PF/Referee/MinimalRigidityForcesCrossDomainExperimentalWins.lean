@@ -38,7 +38,7 @@ The framework's reach now extends to:
 Both predictions are downstream consequences of substrate-rigidity, NOT
 independent cross-domain predictions.
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen. 2026-06-11.
 -/

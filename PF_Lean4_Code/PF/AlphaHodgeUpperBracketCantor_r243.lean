@@ -69,7 +69,7 @@ existing substrate + mathlib toolkit.
 First sharp bracket landing after the r239 exact-table + r240/r241/r242
 structural arc.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.AlphaHodgeSigmaPositive_r226

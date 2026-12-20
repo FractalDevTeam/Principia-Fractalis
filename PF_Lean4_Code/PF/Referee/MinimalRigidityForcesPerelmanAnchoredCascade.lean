@@ -34,7 +34,7 @@ This is the substrate-side machine-checked realization of the "all
 Clay axes are projections of one substrate anchored at Perelman α=1"
 thesis.
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen. 2026-06-11.
 -/

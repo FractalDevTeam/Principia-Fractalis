@@ -33,8 +33,8 @@ Mestre–Nagao heuristic, measured (not proven) in the codex record.  The
 branch integers are only assumed ≥ 2 — primality plays no role in the trace
 formula itself.
 
-Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-08-04.
 -/

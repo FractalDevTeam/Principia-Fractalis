@@ -10,7 +10,7 @@ The full target is to construct a function `f : ℂ → ℂ` satisfying
 
   `f(z) = (Γ(1-s) / 2πi) · ∮_H (-t)^(s-1) / (e^t/z - 1) dt`.
 
-## What this file delivers (PROVEN — no sorry, no axioms)
+## What this file delivers (PROVEN — no proof gaps, no axioms)
 
 1. **`polyLog_hasDerivAt`** — derivative of the polyLog series for all
    `s` with `0 ≤ Re s` and `z` in the open unit disk. This is a
@@ -439,7 +439,7 @@ Proven via:
 3. Use the existing tsum-vs-Hankel identity for `z` in the disk.
 
 This file's contribution: the analytic-on-the-disk piece is fully
-mechanized, with no axioms and no sorries. The remaining work is
+mechanized, with no axioms and no proof gaps. The remaining work is
 the contour-integral construction (analytic-extension piece), which
 this file isolates as the single residual gap.
 

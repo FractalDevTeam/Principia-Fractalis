@@ -56,7 +56,7 @@ core Lean axioms `[propext, Classical.choice, Quot.sound]`.
 
 ## Status
 
-Zero project axioms. Zero `sorry`. Each field of the master structure
+Zero project axioms. Zero proof gaps. Each field of the master structure
 is supplied by exactly one already-existing axiom-free theorem.
 
 ## Honest framing
@@ -195,7 +195,7 @@ structure PrincipiaFractalisMetaEvidence : Prop where
     `#print axioms principia_fractalis_meta_evidence_certificate`
     returns only `[propext, Classical.choice, Quot.sound]` — the three
     core Lean axioms which Mathlib itself relies on. No project
-    axiom, no `sorry`, no hand-wave, no new mathematical content.
+    axiom, no proof gaps, no hand-wave, no new mathematical content.
 
     This capstone is the single Lean-checkable address where the
     framework's full referee-proof evidence corpus is bundled. -/
@@ -224,7 +224,7 @@ axioms used to construct the certificate itself — which are only the
 three core Lean axioms `[propext, Classical.choice, Quot.sound]`.
 
 This is the precise sense in which the conjunction of all four
-referee-proof axes is **axiom-free**: no project axiom, no `sorry`,
+referee-proof axes is **axiom-free**: no project axiom, no proof gaps,
 no manuscript-asserted constant pinned at face value. -/
 
 /-- **Axiom-freeness witness for the master meta-evidence

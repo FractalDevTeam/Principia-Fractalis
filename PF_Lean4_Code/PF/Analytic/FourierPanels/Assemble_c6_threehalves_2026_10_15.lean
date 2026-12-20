@@ -27,7 +27,7 @@ Composition is purely integration-additivity:
 We chain `intervalIntegral.integral_add_adjacent_intervals` 47 times.
 
 Three-axiom bar: every top-level declaration prints
-`[propext, Classical.choice, Quot.sound]`.  No sorry, no native_decide,
+`[propext, Classical.choice, Quot.sound]`.  No proof gaps, no kernel-bypassing evaluation,
 no `interval` tactic, no project axioms.
 
 SPDX-License-Identifier: Apache-2.0

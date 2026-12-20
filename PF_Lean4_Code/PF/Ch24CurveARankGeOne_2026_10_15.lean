@@ -63,7 +63,7 @@ own correction note reaches `rank ≥ 1` only by invoking Mazur's torsion bound,
 which is not formalized; this file replaces that appeal with a single named
 Lean hypothesis and the removal condition for it.
 
-No sorry, native_decide, axiom, Prop := True. autoImplicit off. Additive.
+No proof gaps, kernel-bypassing evaluation, axiom, Prop := True. autoImplicit off. Additive.
 
 SPDX-License-Identifier: Apache-2.0
 Author: Pablo Cohen. 2026-10-15.

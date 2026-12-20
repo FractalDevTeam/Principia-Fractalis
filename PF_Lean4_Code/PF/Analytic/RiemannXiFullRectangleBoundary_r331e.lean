@@ -28,7 +28,7 @@
 
 * IS: unconditional exact zero-count identity for `riemannXiEntire` on the
   full rectangle `[0,1] × [-15, 15]` in the critical strip.
-* IS: kernel-clean, no `sorry`, no `native_decide`, no `axiom`, no
+* IS: kernel-clean, no proof gaps, no kernel-bypassing evaluation, no `axiom`, no
   `Prop := True`.
 * NOT: an evaluation of the resulting contour integer.
 * NOT: a proof that the multiplicity sum equals the on-line count.

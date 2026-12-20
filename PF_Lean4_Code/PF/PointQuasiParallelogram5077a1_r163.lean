@@ -33,8 +33,8 @@ r150 analogue: apply this at `2ⁿP, 2ⁿQ`, divide by `4ⁿ`, let `n → ∞`. 
 canonical-height identity is proved here, and no rank claim.  The 3×3
 independence step remains open and untouched.
 
-Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-07-30.
 -/

@@ -91,7 +91,7 @@ What this file delivers, axiom-free:
   `SobolevHSScaleOnTorus3`) remains as a named gap; the single Wave
   35 Prop 1 layer is unchanged.
 
-ZERO project axioms. ZERO `sorry`s. ZERO `admit`s.
+ZERO project axioms. ZERO proof gaps. ZERO `admit`s.
 
 Author: Pablo Cohen (formalization, Wave 50C divergence-free Fourier
 density attack)

@@ -43,8 +43,8 @@ r171's `HeightWindow` wants the *logarithmic* form, `|log H(2R) − 4 log H(R)| 
 log κ`.  That is a direct consequence of the two bounds here with
 `κ = max(CU, CL)`, and is pure ℝ-arithmetic — no arithmetic geometry left.
 
-Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-08-01.
 -/

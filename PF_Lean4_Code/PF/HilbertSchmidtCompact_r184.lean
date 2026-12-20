@@ -23,8 +23,8 @@ theorem for an infinite-dimensional operator class in this corpus or (per the
    series ⟹ the truncations converge in operator norm.
 4. `isCompactOperator_of_tendsto` (mathlib) closes it.
 
-Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-08-03.
 -/

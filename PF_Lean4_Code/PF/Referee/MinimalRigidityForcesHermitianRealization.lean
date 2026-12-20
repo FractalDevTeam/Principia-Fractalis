@@ -32,7 +32,7 @@ that fix the α-skeleton. The Hermitian matrix is not an accident of
 the framework's specific α-values; it is a substrate-rigidity
 consequence.
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen. 2026-06-11.
 -/

@@ -78,7 +78,7 @@ which we name `interactingPropagatorMat t`. The key structural facts:
 
 Axiom-free. `#print axioms` returns only
 `[propext, Classical.choice, Quot.sound]`.
-Zero `axiom`, zero `sorry`, zero `admit`.
+Zero `axiom`, zero proof gaps, zero `admit`.
 
 NOT a Clay discharge. Finite-dim discharge of the Wave 56-YM
 OS-RP-compatible interacting H scaffold gap.

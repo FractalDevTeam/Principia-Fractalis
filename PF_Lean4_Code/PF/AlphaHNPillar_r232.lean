@@ -47,7 +47,7 @@ A downstream 10-pillar bundle can compose r223 + r231 + this file.
 * IS the extension of r223's 9-pillar corpus to 10 pillars, keeping the
   substrate machinery uniform.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.CorpusSigmaSignDichotomy_r231

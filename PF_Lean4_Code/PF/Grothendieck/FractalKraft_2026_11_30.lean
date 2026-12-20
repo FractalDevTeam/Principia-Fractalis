@@ -50,7 +50,7 @@ set whose cardinalities sum to the size of the whole set **is** the whole set --
 Kraft's inequality itself is never needed, which is why there is no induction on
 the depth here.
 
-No `sorry`, no `native_decide`, no project axioms.
+No proof gaps, no kernel-bypassing evaluation, no project axioms.
 -/
 import PF.Grothendieck.FractalJSheaf_2026_11_30
 import Mathlib.Data.Fintype.Vector

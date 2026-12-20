@@ -80,7 +80,7 @@ each remains an INDEPENDENT mathlib gap, but the 1D L² toy is
 genuinely closed and provides the analytic anchor for the upgrade
 chain.
 
-ZERO project axioms. ZERO `sorry`s. ZERO `admit`s.
+ZERO project axioms. ZERO proof gaps. ZERO `admit`s.
 
 Author: Pablo Cohen (formalization, Wave 48 Galerkin-density attempt)
 Date: 2026-05-30

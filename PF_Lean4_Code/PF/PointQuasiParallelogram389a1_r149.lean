@@ -26,8 +26,8 @@ HONEST SCOPE.  A height inequality on the group.  The *exact* parallelogram
 for `canheight` (r147) is the next stone (r150): apply this at `2ⁿP, 2ⁿQ`,
 divide by `4ⁿ`, let `n → ∞`.  No rank claim here.
 
-Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-07-28.
 -/

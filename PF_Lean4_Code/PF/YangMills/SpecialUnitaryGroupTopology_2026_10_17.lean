@@ -20,7 +20,7 @@ topological-group instances. The group structure is defined
   and bounded (unitarity ⇒ Frobenius norm `≤ √n`).
 
 Three-axiom bar: every declaration kernel-clean
-`[propext, Classical.choice, Quot.sound]`. No sorry.
+`[propext, Classical.choice, Quot.sound]`. No proof gaps.
 
 ### Deferred to a follow-up
 

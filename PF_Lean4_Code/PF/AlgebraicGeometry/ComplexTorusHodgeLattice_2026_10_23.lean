@@ -171,7 +171,7 @@ def w02 : Form 4 := fun x y => x 0 * y 2 - x 2 * y 0
 /-- The basis vectors used as the counterexample witnesses, pattern-matched so
 they reduce without `Fin`-index equalities. The first attempt defined them as
 `fun j => if j = i then 1 else 0`, and `simp` could not discharge the resulting
-`if 1 = 2` conditions -- the gate caught that as a `sorryAx`. -/
+`if 1 = 2` conditions -- the gate caught that as a the proof-gap axiom. -/
 def e0 : Fin 4 → ℚ
   | 0 => 1
   | 1 => 0

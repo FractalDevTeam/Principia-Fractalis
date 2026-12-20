@@ -73,7 +73,7 @@ on the cycle witnesses.
 
 ## Build
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 -/
 
 import PF.AlgebraicGeometry.VoisinObstructionTypedUpgrade

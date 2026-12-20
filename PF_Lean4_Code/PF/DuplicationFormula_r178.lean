@@ -35,8 +35,8 @@ r174 content → r175 size → r176 heights → r177 `HeightWindow` → r171 can
 height → r173 uniqueness, and now r178 supplies r177's `hx` from mathlib's group
 law rather than by hand.  Nothing in the chain is curve-specific any more.
 
-Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-08-01.
 -/

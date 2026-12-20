@@ -23,7 +23,7 @@
 Concludes the r314-series certified remainder theorem. Delivers the rational
 bound needed by r313's Xi_Positive_At_15_from_J_1_and_R_geq_2_bounds bridge.
 
-Standing rules absolute: no `sorry`, no `native_decide`, no floating-point-as-proof,
+Standing rules absolute: no proof gaps, no kernel-bypassing evaluation, no floating-point-as-proof,
 no hidden oracle, no assumed transcendental enclosure. Every ingredient is a
 mathlib primitive.
 

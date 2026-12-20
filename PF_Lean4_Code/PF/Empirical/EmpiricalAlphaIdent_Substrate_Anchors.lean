@@ -80,7 +80,7 @@ already pointed at.
 
 ## Axiom budget
 
-ZERO project axioms, ZERO sorries. All theorems depend only on
+ZERO project axioms, ZERO proof gaps. All theorems depend only on
 `[propext, Classical.choice, Quot.sound]`.
 
 ## References
@@ -382,7 +382,7 @@ theorem wave41B_opaque_pin_pnp_equivalent_referee_scope_holds :
          substrate contribution of this file does NOT weaken that
          reading.
 
-    Status: ZERO project axioms, ZERO sorries. -/
+    Status: ZERO project axioms, ZERO proof gaps. -/
 theorem empirical_alpha_ident_unified_substrate_discharge_capstone :
     -- (C1) Three typed substrate anchors inhabited
     (IBM9Way_AlphaPin_Anchor ∧

@@ -84,7 +84,7 @@ conjecture remains open.
 
 ## Axiom budget
 
-Zero project axioms. Zero sorries.
+Zero project axioms. Zero proof gaps.
 
 Author: Pablo Cohen. 2026-06-04.
 -/

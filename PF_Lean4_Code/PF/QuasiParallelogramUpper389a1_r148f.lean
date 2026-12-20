@@ -29,8 +29,8 @@ parallelogram in the limit) follows from this bound applied to the pair
 next stone (r148g) and requires point-level group manipulation, not just
 x-coordinate algebra.  No canonical-height or rank claim is made here.
 
-Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-07-28.
 -/

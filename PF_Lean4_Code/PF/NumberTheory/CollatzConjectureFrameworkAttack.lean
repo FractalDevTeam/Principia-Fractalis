@@ -30,7 +30,7 @@ direct: Collatz lives on the same ternary substrate as the TF carrier.
 
 3. **Twenty concrete reaches-1 witnesses, axiom-free** at
    `n ∈ {2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,27}`.
-   Each via `decide` (kernel-native; r317 removed `native_decide`).
+   Each via `decide` (kernel-native; r317 removed kernel-bypassing evaluation).
    `n=27` is the famous long-trajectory
    number with stopping time 111 (Lothar Collatz 1937 / Lagarias
    survey 1985 / OEIS A006577).
@@ -83,10 +83,10 @@ content.
 
 ## Axiom budget
 
-Zero project axioms, zero sorries. All theorems depend only on
+Zero project axioms, zero proof gaps. All theorems depend only on
 `[propext, Classical.choice, Quot.sound]` — kernel-native, no
 `Lean.ofReduceBool`. r317 (2026-08-24) removed the previous
-`native_decide` usage in the 20 concrete-trajectory witnesses; they
+kernel-bypassing evaluation usage in the 20 concrete-trajectory witnesses; they
 now use `decide`.
 
 Author: Pablo Cohen. 2026-06-03.

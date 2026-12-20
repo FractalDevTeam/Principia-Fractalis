@@ -46,8 +46,8 @@ this curve (that needs the 5077a1 quasi-parallelogram certificates, the
 analogue of r148a–g), hence no pairing, no regulator, and no rank-3
 statement.  Nothing here asserts a value for any canonical height.
 
-Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-07-30.
 -/

@@ -122,11 +122,11 @@ witness eigenvalue n for each k < N ≤ 10.
     (Hilbert-Pólya / Connes).
   * The discharge is PARTIAL: only N ≤ 10. The full SCPO is the
     N → ∞ colimit, which encodes RH.
-  * No new axioms. No new sorries.
+  * No new axioms. No new proof gaps.
 
 ## Build
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 Depends on:
   * `PF.RHSurjectivityConjecture` — `ScalingParameter`, `eigenvalueToZero`.
@@ -372,7 +372,7 @@ theorem full_SCPO_implies_Clay_RH
         the framework's canonical T₃^sym eigenvalue sequence is the
         preserved spectral-realisation open content
         (Hilbert-Pólya / Connes).
-      * No new axioms. No new sorries.
+      * No new axioms. No new proof gaps.
 
     **CONTRIBUTION**: First PF formal partial discharge of the named
     open residual `StripCompletePositiveOracleExists` from

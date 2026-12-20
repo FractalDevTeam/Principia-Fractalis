@@ -36,8 +36,8 @@ laws, on the point group of any rational Weierstrass curve with
 integer b-invariants, nonzero discriminant, and no rational
 2-torsion.  No Gram determinant is computed here; no rank claim.
 
-Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-08-05.
 -/

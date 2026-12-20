@@ -46,7 +46,7 @@ section over a depth-`n` word carries -- its whole subtree, not one value.
   either way here.
 * Nothing about `T_infinity`, a topos, `A_k`, `ch_2`, or the churn observable.
 
-No `sorry`, no `native_decide`, no project axioms.
+No proof gaps, no kernel-bypassing evaluation, no project axioms.
 -/
 import PF.Grothendieck.FractalSheafCondition_2026_11_29
 

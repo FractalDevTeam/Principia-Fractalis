@@ -45,8 +45,8 @@ HONEST SCOPE.  This file provides the machinery and proves nothing about
 389a1's generators; the instantiation and the flag are r154.  Nothing here
 asserts a value for any canonical height.
 
-Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-07-28.
 -/

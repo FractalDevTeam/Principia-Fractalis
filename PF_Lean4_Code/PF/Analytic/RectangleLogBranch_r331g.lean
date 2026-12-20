@@ -9,7 +9,7 @@
   `rectangleIntegral'_logDeriv_eq_of_right_edge_chain`,
   `hIntegral_logDeriv_eq_log_sub` and `log_neg_I_mul_sub_log` each returns
   exactly `[propext, Classical.choice, Quot.sound]` — **zero project axioms**,
-  no `sorry`, no `native_decide`. The design needed no tactic repair; it went
+  no proof gaps, no kernel-bypassing evaluation. The design needed no tactic repair; it went
   through on the first elaboration pass.
 
   This closes the blocker named in `codex/RH_BELOW_15_ROUTE_2026-10-01.md`:
@@ -81,7 +81,7 @@ their conjugate mirrors — exactly the route document's §6 table.
   instead.
 * **What is NOT here.** No discharge of any sign hypothesis. No numerics. No
   claim that the integer is `2` unconditionally — that is exactly what the
-  hypotheses buy. No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`.
+  hypotheses buy. No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`.
 
 ## mathlib dependencies, each verified to exist at the pin
 ### (`eed770a43495`, Lean v4.24.0-rc1)

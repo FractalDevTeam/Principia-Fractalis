@@ -5,7 +5,7 @@ This file PROVES the missing-from-mathlib classical monodromy theorem
 for ℂ stated as `MonodromyGluingLemma` in
 `PF/Analytic/PolyLogMonodromyExtension.lean`.
 
-## The theorem proved (axiom-free, no sorry)
+## The theorem proved (axiom-free, no proof gaps)
 
 ```
 monodromyGluingLemma_proven :
@@ -196,7 +196,7 @@ theorem polyLogMonodromyHypothesis_of_local_unconditional
 
 /-! ## Status
 
-**Discharged (this file, axiom-free, no sorry)**:
+**Discharged (this file, axiom-free, no proof gaps)**:
 
 * `gluedFunction` — the sheaf-gluing construction `F z := g z z`.
 * `MonodromyGluingLemma_proven` — THE classical monodromy theorem for ℂ,

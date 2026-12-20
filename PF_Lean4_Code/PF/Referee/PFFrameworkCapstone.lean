@@ -59,7 +59,7 @@ A referee can verify this via one `#print axioms` command. The
 output is the kernel-only triple `[propext, Classical.choice,
 Quot.sound]`.
 
-ZERO project axioms. ZERO sorries. The single citation point for
+ZERO project axioms. ZERO proof gaps. The single citation point for
 the framework's total machine-checked content.
 
 ## HONEST SCOPE (added 2026-12-02) — what a referee must read with (C1)

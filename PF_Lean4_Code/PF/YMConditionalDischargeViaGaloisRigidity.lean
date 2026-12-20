@@ -116,7 +116,7 @@ This is a **CONDITIONAL** reduction, NOT a discharge of YM.
 ## Status
 
 Axiom-free. `#print axioms YM_conditional_via_framework` returns only
-`[propext, Classical.choice, Quot.sound]`. Zero new axioms, zero `sorry`,
+`[propext, Classical.choice, Quot.sound]`. Zero new axioms, zero proof gaps,
 zero `admit`. Pure logical chaining + reuse of axiom-free content from
 Waves 26 / 29 / 30 / 39C / 42A / 43C and the existing
 `YMContinuumLiftAttempt.lean` infrastructure.

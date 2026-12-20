@@ -50,7 +50,7 @@ YM α-axis via squaring. Under substrate-rigidity, both α_QG and α_YM
 are forced from the same minimal hypothesis set, so this internal
 architectural relationship is substrate-forced.
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen. 2026-06-11.
 -/

@@ -60,7 +60,7 @@ any case). Case (3) is automatic. This is the HONEST mathematical scope.
 
 ## Status
 
-Zero `sorry`. Zero project `axiom`. Only `propext`, `Classical.choice`,
+Zero proof gaps. Zero project `axiom`. Only `propext`, `Classical.choice`,
 `Quot.sound` (the Lean 4 standard kernel axioms).
 
 ## Mathematical backing

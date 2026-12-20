@@ -84,7 +84,7 @@ formalized is the level-projection trace computation, which is the concrete
 content of that identification, plus the arithmetic exclusions.
 
 Kernel-only [propext, Classical.choice, Quot.sound]. Zero project axioms.
-Zero sorries.
+Zero proof gaps.
 
 Stage 2026-07-26 r123.
 -/

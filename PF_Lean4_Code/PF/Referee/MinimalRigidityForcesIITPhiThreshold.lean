@@ -42,7 +42,7 @@ The MEETING of the two 20s at the consciousness threshold is a
 substrate consequence, not a numerical coincidence. The framework
 predicts the IIT threshold in α_NP terms parametrically.
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen. 2026-06-11.
 -/

@@ -46,7 +46,7 @@ before numerical content on `ζ(1/2)` (classically negative) plus a
 * IS a concrete substrate advance nailing down the algebraic layer
   of Route B.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.HardyRouteXiZeroFactored_r258

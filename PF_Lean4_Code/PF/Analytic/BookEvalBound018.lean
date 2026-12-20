@@ -35,7 +35,7 @@ continuation (which would replace the divergent tsum with a finite
 value matching mpmath's `≈ -0.500 - 0.439·i`, recovering the python
 script's `≈ 0.213`).
 
-## What this file delivers (all axiom-free, no sorry)
+## What this file delivers (all axiom-free, no proof gaps)
 
 1. **`polyLog_series_at_z_book_018_not_summable`**: the polylog series
    at `(0.18, z_book)` is genuinely not summable — proven via

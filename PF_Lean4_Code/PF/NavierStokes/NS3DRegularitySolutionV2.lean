@@ -86,7 +86,7 @@ Both new sub-clauses are REAL typed content:
 
 ## Status
 
-Axiom-free. Zero `axiom`, zero `sorry`, zero `admit`.
+Axiom-free. Zero `axiom`, zero proof gaps, zero `admit`.
 
 Author: Pablo Cohen (formalization, NS3DRegularitySolutionV2)
 Date: 2026-06-04

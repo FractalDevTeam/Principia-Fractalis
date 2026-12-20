@@ -26,7 +26,7 @@ This file proves the EXPLICIT 2×2 determinant formula axiom-free.
 
 ## Axiom budget
 
-Zero project axioms. Zero `sorry`. Zero `admit`.
+Zero project axioms. Zero proof gaps. Zero `admit`.
 Kernel-only `[propext, Classical.choice, Quot.sound]`.
 
 Stage 2026-06-06.

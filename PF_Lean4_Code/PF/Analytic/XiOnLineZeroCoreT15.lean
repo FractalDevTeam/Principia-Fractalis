@@ -18,7 +18,7 @@ r120 machinery untouched):
 - `nodeR15_eq` — `nodeR15` IS the N = 3 truncated integrand at t = 15.
 - `nodeFold15`, `nodeFold15_mem`, `nodeSum15_split` — panel-sum plumbing.
 
-Zero project axioms, no `sorry`, no `native_decide`.
+Zero project axioms, no proof gaps, no kernel-bypassing evaluation.
 -/
 import PF.Analytic.XiOnLineZeroCore
 

@@ -40,7 +40,7 @@ TWO discharges yield `T3SymCLMSymmetricWitness` UNCONDITIONALLY.
 
 ## Build state
 
-ZERO project axioms. ZERO `sorry`.
+ZERO project axioms. ZERO proof gaps.
 -/
 
 import PF.Analytic.T3NormSquaredBoundDischarge
@@ -711,7 +711,7 @@ theorem T3AdjointLinearStructureFactored_proved : T3AdjointLinearStructureFactor
       * `T3NormSquaredBound_proved` (contracting half, `T3NormSquaredBoundDischarge.lean`),
       * `T3AdjointLinearStructureFactored_proved` (expanding half, THIS file).
     Both halves' analytic content is now discharged with ZERO project
-    axioms and ZERO `sorry`. -/
+    axioms and ZERO proof gaps. -/
 theorem T3SymCLMSymmetricWitness_proved_unconditional :
     T3SymCLMSymmetricWitness :=
   T3SymCLMSymmetricWitness_from_t3adjoint_only

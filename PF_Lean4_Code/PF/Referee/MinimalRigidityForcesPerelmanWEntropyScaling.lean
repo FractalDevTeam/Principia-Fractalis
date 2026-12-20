@@ -42,7 +42,7 @@ The unit/fractal/scalar character of the substrate is now explicit:
 ONE monotone functional, parameterised by α, with each Clay axis's
 W-entropy ceiling forced by the substrate's algebraic skeleton.
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen. 2026-06-11.
 -/

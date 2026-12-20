@@ -9,7 +9,7 @@ polylogarithm:
 for `s : ℂ` non-integer (avoiding Γ-poles) and `z` near `1` with
 `|log z| < 2π` (the convergence region).
 
-## What this file delivers (axiom-free, no `sorry`)
+## What this file delivers (axiom-free, no proof gaps)
 
 The full identity is the classical Erdélyi-Magnus-Oberhettinger-Tricomi
 theorem, traditionally proved via Hankel-contour integration and
@@ -271,7 +271,7 @@ theorem polyLog_eq_jonquieresExpansion_full
 
 /-! ## Architecture summary
 
-**This file establishes (axiom-free, no sorry)**:
+**This file establishes (axiom-free, no proof gaps)**:
 * `JonquieresNonIntegerS` — pole-avoidance predicate on `s`.
 * `JonquieresConvergenceZ` — convergence-region predicate on `z`.
 * `jonquieresZetaSummable` — ζ-series summability predicate.

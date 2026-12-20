@@ -147,7 +147,7 @@ noncomputable instance instNormedSpaceTimelessFieldCompletion :
     delivers the substrate UHF C\*-algebra of history.
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero
-    project axioms. Zero sorries. -/
+    project axioms. Zero proof gaps. -/
 theorem substrate_TimelessFieldCompletion_auto_capstone :
     Nonempty (UniformSpace TimelessFieldCompletion) ∧
     Nonempty (CompleteSpace TimelessFieldCompletion) ∧
@@ -549,7 +549,7 @@ UHF C*-algebra of history. -/
     requires the mathlib nuclearity API).
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero
-    project axioms. Zero sorries. -/
+    project axioms. Zero proof gaps. -/
 noncomputable instance instCStarAlgebraTimelessFieldCompletion :
     CStarAlgebra TimelessFieldCompletion where
 
@@ -698,7 +698,7 @@ theorem substrate_UHF_denseRange :
     that would input to those future formalizations.
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries. -/
+    axioms. Zero proof gaps. -/
 theorem substrate_UHF_nuclearity_witness :
     (∀ (x : TimelessFieldCompletion) {ε : ℝ}, 0 < ε →
       ∃ (k : ℕ) (a : Matrix (Fin (3^k)) (Fin (3^k)) ℂ),

@@ -64,8 +64,8 @@ mechanical edit, and not attempted here. This file instead makes the honest
 status *citable in one place*, so that no file needs rewriting for the
 correction to be available, and records the triage above.
 
-Three-axiom bar: `[propext, Classical.choice, Quot.sound]`. No `sorry`,
-no `axiom`, no `native_decide`.
+Three-axiom bar: `[propext, Classical.choice, Quot.sound]`. No proof gaps,
+no `axiom`, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-10-17.
 -/

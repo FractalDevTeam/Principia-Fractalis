@@ -61,7 +61,7 @@ with the matrix-coefficient condition restricted to basis vectors only.
 The truncated finite-dimensional approximations (this file) are the
 *bounded* sub-objects that approach H_α in the norm-resolvent topology.
 
-## What this file delivers (axiom-free, no sorry)
+## What this file delivers (axiom-free, no proof gaps)
 
 1. **`v_alpha_coeff_unbounded`** — explicit divergence of the diagonal
    coefficients along the subsequence `n = 2^k`.
@@ -90,7 +90,7 @@ from `PF.SpectralGap.spectral_gap_positive`, an algebraic identity on
 
 ## Axiom budget
 
-Zero project axioms, zero sorries. Uses only mathlib +
+Zero project axioms, zero proof gaps. Uses only mathlib +
 `PF.Operators.VAlphaExplicit`. `#print axioms` is expected to be
 `[propext, Classical.choice, Quot.sound]`.
 

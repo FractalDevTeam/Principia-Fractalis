@@ -113,7 +113,7 @@ this layer of the framework.
 
 ## Build
 
-ZERO project axioms. ZERO sorries. Pure typed projection.
+ZERO project axioms. ZERO proof gaps. Pure typed projection.
 
 Depends on:
   * `PF.Referee.StandardClayStatements` — for `StandardBSDEncoding`

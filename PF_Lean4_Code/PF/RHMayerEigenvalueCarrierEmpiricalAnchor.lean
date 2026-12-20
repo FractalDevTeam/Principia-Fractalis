@@ -101,7 +101,7 @@ It is **NOT** a Clay RH discharge:
 
 ## Axiom budget
 
-ZERO project axioms. ZERO `sorry`. ZERO `admit`. All theorems depend
+ZERO project axioms. ZERO proof gaps. ZERO `admit`. All theorems depend
 only on `[propext, Classical.choice, Quot.sound]`.
 
 Author: Pablo Cohen (Wave 55B-emp empirical-anchor cascade)

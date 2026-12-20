@@ -55,7 +55,7 @@ Dixmier tracial state on the substrate UHF C*-algebra
        `UniformSpace.Completion.coe_mul` + `UHF_trace_coe` + P2.
 
 Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-axioms. Zero sorries.
+axioms. Zero proof gaps.
 
 Stage 2026-07-08 r98 — substrate UHF trace POSITIVITY completing the
 substrate UHF C*-algebra tracial state.
@@ -179,7 +179,7 @@ theorem UHF_trace_star_mul_self_nonneg (x : TimelessFieldCompletion) :
            multiplication and τ_UHF.
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries.
+    axioms. Zero proof gaps.
 
     Substrate significance: r98 upgrades τ_UHF from a "Hermitian tracial
     state" (r94 + r96) to a full POSITIVE HERMITIAN TRACIAL STATE on

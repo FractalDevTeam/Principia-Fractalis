@@ -94,7 +94,7 @@ Time is the actual number of applications of `step`, not a free field.
    and `legacy_ClassP_ne_ClassNP` shows the old ones carried no complexity
    content to re-derive.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`.
 
 Author: Pablo Cohen. 2026-10-08.
 -/

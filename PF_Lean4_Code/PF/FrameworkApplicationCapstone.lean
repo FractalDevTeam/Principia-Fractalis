@@ -177,7 +177,7 @@ theorem lambda_0_Hodge_pos : 0 < lambda_0_Hodge := by
     trinification), `exp(-N · 0.95 · 1.1875) ≈ 10⁻¹²⁰`. The 78π is
     bracketed in (245, 246).
 
-    All proved axiom-free. ZERO project axioms. ZERO sorries. -/
+    All proved axiom-free. ZERO project axioms. ZERO proof gaps. -/
 theorem framework_application_capstone :
     -- All λ_0 values positive
     0 < lambda_0_Poincare ∧

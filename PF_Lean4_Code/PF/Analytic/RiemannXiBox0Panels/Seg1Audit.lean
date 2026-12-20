@@ -6,7 +6,7 @@ load-bearing theorem: per-panel chunks, raw segment sums, M certificate,
 midpoint scaling, and the four Stage-1 integral endpoints.
 
 Expected only: `[propext, Classical.choice, Quot.sound]` for every check.
-No project axioms.  No `sorry`.  No `native_decide`.
+No project axioms.  No proof gaps.  No kernel-bypassing evaluation.
 
 SPDX-License-Identifier: Apache-2.0
 -/

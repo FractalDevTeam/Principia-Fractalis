@@ -52,8 +52,8 @@ constant anywhere: `det(G) = 1/(4*phi^2) = (3 - sqrt 5)/8`.
 * Nothing here evaluates or constrains any operator in the framework's own
   spectral chain.
 
-Axiom budget: `[propext, Classical.choice, Quot.sound]`. Zero sorries, zero
-project axioms, zero `native_decide`.
+Axiom budget: `[propext, Classical.choice, Quot.sound]`. Zero proof gaps, zero
+project axioms, zero kernel-bypassing evaluation.
 -/
 import PF.H3CoxeterOrigin
 

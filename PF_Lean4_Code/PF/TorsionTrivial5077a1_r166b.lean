@@ -22,8 +22,8 @@ with `G3` odd, both are invariant under `(a,b) ↦ (−a,−b)` (r166a's `Fp_neg
 `Dp_neg`), so that common sign is irrelevant — which is what makes the
 second duplication step expressible on `(F/d, D/d)` directly.
 
-Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-07-31.
 -/

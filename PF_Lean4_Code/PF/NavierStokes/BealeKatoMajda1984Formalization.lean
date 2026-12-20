@@ -92,7 +92,7 @@ NOT a fluid-dynamics Clay discharge.
 
 ## Status
 
-Axiom-free. Zero `axiom`, zero `sorry`, zero `admit`. The general
+Axiom-free. Zero `axiom`, zero proof gaps, zero `admit`. The general
 case is a named typed Prop encoding the published 40-year-old
 Beale-Kato-Majda 1984 theorem. mathlib at HEAD does not formalise
 this implication; the residual is CONCRETELY about that one

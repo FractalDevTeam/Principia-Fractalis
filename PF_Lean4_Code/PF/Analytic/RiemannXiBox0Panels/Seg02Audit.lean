@@ -8,7 +8,7 @@ lower-bound node certificates, per-panel chunks, raw segment sums, midpoint
 scaling, and the four segment-2 integral endpoints.
 
 Expected only: `[propext, Classical.choice, Quot.sound]` for every check.
-No project axioms.  No `sorry`.  No `native_decide`.
+No project axioms.  No proof gaps.  No kernel-bypassing evaluation.
 
 SPDX-License-Identifier: Apache-2.0
 -/

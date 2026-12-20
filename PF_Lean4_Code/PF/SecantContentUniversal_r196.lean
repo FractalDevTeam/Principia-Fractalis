@@ -37,8 +37,8 @@ certificates, r175-style), the universal quasi-parallelogram window
 the limit passage into r171's generic canonical height = coefficient-only
 bi-additivity and the universal rank pipeline.
 
-Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-08-04.
 -/

@@ -28,7 +28,7 @@ functions in `nhds z₀`. For each negative integer `s = -N`:
    denominator `(1 - 1/2)^k = (1/2)^k ≠ 0`.
 4. By `AnalyticAt.congr`, `polyLog (-N)` inherits analyticity at `1/2`.
 
-## What this file delivers (axiom-free, no `sorry`)
+## What this file delivers (axiom-free, no proof gaps)
 
 1. **`polyLog_analyticAt_half_neg_one`** —
    `AnalyticAt ℂ (polyLog (-1)) (1/2 : ℂ)`.
@@ -207,7 +207,7 @@ theorem jonquieresIdentityPointGermAtHalf_neg_two_of_rational
 
 /-! ## Architecture summary
 
-**This file establishes (axiom-free, no `sorry`)**:
+**This file establishes (axiom-free, no proof gaps)**:
 
 * `rational_neg_one_analyticAt_half` — `fun z => z / (1 - z)^2` is
   analytic at `1/2 : ℂ`.

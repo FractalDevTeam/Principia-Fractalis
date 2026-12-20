@@ -61,8 +61,8 @@ Cramer certificates, and the resulting divisibility. NO level-2 control of
 `(R6,G3) = 2³·5077³`), so NO content bound by a power of 5077 yet, NO size
 bounds, NO secant bridge, NO parallelogram law, and NO rank-3 statement.
 
-Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-07-30.
 -/

@@ -48,7 +48,7 @@ This is a statement about logical form, and it is deliberately modest. It does
 *implication between them* carries no information, and that no choice of right
 hand side can repair that while the left hand side is a theorem.
 
-No `sorry`, no `native_decide`, no project axioms.
+No proof gaps, no kernel-bypassing evaluation, no project axioms.
 -/
 import PF.SubstrateTheoremContent_r216
 

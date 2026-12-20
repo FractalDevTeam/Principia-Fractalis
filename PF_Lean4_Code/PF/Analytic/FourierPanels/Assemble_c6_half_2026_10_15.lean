@@ -29,7 +29,7 @@ We do NOT use the Finset version `sum_integral_adjacent_intervals`; a
 simpler and reads linearly.
 
 Three-axiom bar: every top-level declaration prints
-`[propext, Classical.choice, Quot.sound]`.  No sorry, no native_decide,
+`[propext, Classical.choice, Quot.sound]`.  No proof gaps, no kernel-bypassing evaluation,
 no `interval` tactic, no project axioms.
 
 SPDX-License-Identifier: Apache-2.0

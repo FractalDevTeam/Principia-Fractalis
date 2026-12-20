@@ -63,7 +63,7 @@ delivers the structural upgrade in three pieces:
 
 ## Status
 
-Axiom-free. Zero `axiom`, zero `sorry`, zero `admit`. The conditional
+Axiom-free. Zero `axiom`, zero proof gaps, zero `admit`. The conditional
 discharge depends on the typed `FujitaKatoLocalExistenceHypothesis`,
 which is an introduced *hypothesis* (not an axiom) and is named
 explicitly. The cascade to the legacy clause is trivial.

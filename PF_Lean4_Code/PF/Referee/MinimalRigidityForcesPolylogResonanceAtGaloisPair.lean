@@ -31,7 +31,7 @@ identities for the sum and product of monodromy phase deficits. Under
 substrate-rigidity, the entire pair is forced, and the Q(√5)-rational
 algebraic structure at the pair is substrate-forced.
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen. 2026-06-11.
 -/

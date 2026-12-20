@@ -41,7 +41,7 @@ are now in the typed framework, no longer assumed away. The combined
 diagonal + off-diagonal bound matches the form of the BKM hypothesis
 (Wave 19 typed-Prop level).
 
-ZERO project axioms. ZERO `sorry`s.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen (formalization, Wave 24 off-diagonal extension)
 Date: 2026-05-25

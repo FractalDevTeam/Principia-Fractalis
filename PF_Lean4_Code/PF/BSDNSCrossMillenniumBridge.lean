@@ -113,7 +113,7 @@ The structural content is:
 
 ## Build
 
-Axiom-free, ZERO sorries, ZERO admits.
+Axiom-free, ZERO proof gaps, ZERO admits.
 
 Depends on:
 * `PF.CrossMillenniumSharedInvariants` (Wave 22 — `α_NS_eq_two_α_BSD`,

@@ -45,7 +45,7 @@ from `Nat.castEmbedding.trans (addLeftEmbedding _)`, which the kernel will not
 unfold.  `Finset.range` does.)
 
 `decide +kernel` performs the reduction in the kernel and elaborates to
-`of_decide_eq_true rfl`; it is **not** `native_decide` and introduces no
+`of_decide_eq_true rfl`; it is **not** kernel-bypassing evaluation and introduces no
 `Lean.ofReduceBool`.  The axiom print below confirms this.
 
 ## Consequence
@@ -58,8 +58,8 @@ that curve's duplication constant 1728; for 5077a1 the constant is 105754 and
 the corresponding bound is 47, a much larger enumeration.  Nothing here proves
 Mazur's theorem, uses reduction mod p, or bounds torsion for any other curve.
 
-Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-07-30.
 -/

@@ -75,7 +75,7 @@ and rank 1). The framework does NOT predict rank from the bracket.
 
 ## Build
 
-ZERO project axioms in this file. ZERO sorries. Depends only on:
+ZERO project axioms in this file. ZERO proof gaps. Depends only on:
 * `PF.BSDGaloisPairConcordance` (for the existing rank-0 / rank-1
   curve values and the joint Galois-pair separation theorems),
 * `PF.MillenniumSixReductions` (for `bsd_distinguished_eigenvalue`,

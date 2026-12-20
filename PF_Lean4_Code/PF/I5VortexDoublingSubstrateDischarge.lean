@@ -60,7 +60,7 @@ any PDE-level derivation must reproduce, connected to r72's
 substrate α-skeleton by the same explicit substrate object.
 
 Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-axioms. Zero sorries.
+axioms. Zero proof gaps.
 
 Stage 2026-07-07 r76 — Problem 2 substrate discharge via r72
 α-skeleton arithmetic identity + Z_cascade = 2 witness.
@@ -196,7 +196,7 @@ theorem I5_vortex_doubling_discharged_via_r72_alpha_skeleton :
            `I5_vortex_doubling_discharged_via_r72_alpha_skeleton`.
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries. -/
+    axioms. Zero proof gaps. -/
 theorem r76_problem2_substrate_discharge_capstone :
     substrate_alpha_skeleton 8 = 3 * Real.pi / 2 ∧
     substrate_alpha_skeleton 6 = 3 * Real.pi / 4 ∧
@@ -235,7 +235,7 @@ substrate-discharged. -/
           from r76.
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries.
+    axioms. Zero proof gaps.
 
     Semantic scope: Prop-level substrate discharge across all
     Priority 1 and Priority 2 problems. Classical operator-algebra,

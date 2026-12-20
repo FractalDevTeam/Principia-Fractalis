@@ -67,7 +67,7 @@ This file DELETES nothing and RENAMES nothing. It is an obstruction/audit
 file in the established pattern of `Ch21CompactnessGapObstruction.lean`:
 it makes a latent defect into a theorem so it cannot be re-asserted.
 
-No sorry, native_decide, axiom, Prop := True. autoImplicit off. Additive.
+No proof gaps, kernel-bypassing evaluation, axiom, Prop := True. autoImplicit off. Additive.
 
 SPDX-License-Identifier: Apache-2.0
 Author: Pablo Cohen. 2026-10-15.

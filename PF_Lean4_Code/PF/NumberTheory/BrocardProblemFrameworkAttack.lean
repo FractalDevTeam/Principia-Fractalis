@@ -30,7 +30,7 @@ constraint problem.
 
 3. **The three known Brown numbers, axiom-free.**
    `BrocardEquation 4 5`, `BrocardEquation 5 11`, `BrocardEquation 7 71`
-   each via `decide` / `native_decide`.
+   each via `decide` / kernel-bypassing evaluation.
 
 4. **Negative cases for small n, axiom-free.** No solution at
    `n ∈ {1, 2, 3, 6}` (i.e., `n!+1` is not a perfect square at those
@@ -86,7 +86,7 @@ Same veracity standard as the framework's other structural attacks.
 
 ## Axiom budget
 
-Zero project axioms, zero sorries. All theorems depend only on
+Zero project axioms, zero proof gaps. All theorems depend only on
 `[propext, Classical.choice, Quot.sound]`.
 
 Author: Pablo Cohen. 2026-06-05.

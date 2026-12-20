@@ -134,7 +134,7 @@ contribution work.
 
 ## Build state
 
-ZERO project axioms. ZERO `sorry`. Builds against the same mathlib
+ZERO project axioms. ZERO proof gaps. Builds against the same mathlib
 snapshot as `PF.Analytic.T3SymEigenvalueExtractionDischarge`.
 -/
 
@@ -325,7 +325,7 @@ theorem T3SymEigenvalueExtraction_of_W1_W2_and_witnesses
         numerical non-degeneracy),
       * `h_surjectivity` — bundle (c) (LOAD-BEARING open conjecture).
 
-    Build state: ZERO project axioms; ZERO `sorry`. -/
+    Build state: ZERO project axioms; ZERO proof gaps. -/
 theorem riemann_hypothesis_residual_after_T3SymCompactWitness_with_W1_W2
     -- The two sharper sub-Props
     (hW1 : CompactSelfAdjointDiscreteEigenvalueEnumeration LogWeightedL2)

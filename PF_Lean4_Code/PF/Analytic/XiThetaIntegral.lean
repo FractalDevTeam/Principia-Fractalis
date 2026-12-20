@@ -70,7 +70,7 @@ composite rule on `[1, T]` plus the tail bound proved here.
 
 ## Axiom budget
 
-Zero project axioms, zero sorries.  Theorems depend only on
+Zero project axioms, zero proof gaps.  Theorems depend only on
 `[propext, Classical.choice, Quot.sound]`.
 -/
 

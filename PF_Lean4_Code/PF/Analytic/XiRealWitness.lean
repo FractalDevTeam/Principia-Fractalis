@@ -56,7 +56,7 @@ mathlib gap and standalone upstream-PR material.
 
 ## Axiom budget
 
-Zero project axioms, zero sorries. Theorems depend only on
+Zero project axioms, zero proof gaps. Theorems depend only on
 `[propext, Classical.choice, Quot.sound]`.
 -/
 

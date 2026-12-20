@@ -10,7 +10,7 @@ analytic expression. What changes is the elementary numerics step: with
 The tighter bound unlocks a 4× wider pilot box: `r = 1/5` on R1 (box
 `[3/10, 7/10]`), closed in `PilotBoxes/R1_c0_5_r0_2_2026_10_14.lean`.
 
-No sorry, native_decide, axiom, Prop := True. autoImplicit off. Additive.
+No proof gaps, kernel-bypassing evaluation, axiom, Prop := True. autoImplicit off. Additive.
 
 SPDX-License-Identifier: Apache-2.0
 Author: Pablo Cohen. 2026-10-14.

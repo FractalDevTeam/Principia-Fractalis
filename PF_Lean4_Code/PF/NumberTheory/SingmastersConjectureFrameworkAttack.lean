@@ -72,7 +72,7 @@ NOT a discharge of Singmaster's conjecture. The bounded-multiplicity
 
 ## Axiom budget
 
-Zero project axioms. Zero sorries.
+Zero project axioms. Zero proof gaps.
 
 Author: Pablo Cohen. 2026-06-04.
 -/

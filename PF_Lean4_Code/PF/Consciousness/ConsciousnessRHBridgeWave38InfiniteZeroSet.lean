@@ -113,7 +113,7 @@ a **single substantive analytic problem**: choose `pos38` so that
 its restriction to `zeroSet38` is a bijection with the nontrivial
 ζ-zero set on the critical line. This is the genuine Hilbert–Pólya
 "matching" question. All finiteness/structural barriers have been
-removed at the substrate level. Zero project axioms, zero sorries.
+removed at the substrate level. Zero project axioms, zero proof gaps.
 -/
 
 import PF.Consciousness.ConsciousnessRHBridge

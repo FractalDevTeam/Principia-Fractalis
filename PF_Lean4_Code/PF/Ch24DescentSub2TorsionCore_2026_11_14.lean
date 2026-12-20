@@ -41,8 +41,8 @@ denominators:
 The hard infinite descent is **not** re-proved: it is
 `PF.not_fermat_42_sub`.
 
-Three-axiom bar: `[propext, Classical.choice, Quot.sound]`.  No `sorry`,
-no project axioms, no `native_decide`.
+Three-axiom bar: `[propext, Classical.choice, Quot.sound]`.  No proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Authors: Pablo Cohen. 2026-11-14.
 -/

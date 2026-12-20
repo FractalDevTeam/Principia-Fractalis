@@ -97,12 +97,12 @@ mathlib-tractable Prop that implies C3.
     and per-height strip).
   * SD3-SD4 are SUFFICIENT conditions (one-way implications). They
     isolate stronger-shape Props each of which implies C3.
-  * No new axioms. No new sorries. Each sub-Prop is either equivalent
+  * No new axioms. No new proof gaps. Each sub-Prop is either equivalent
     to C3 or strictly stronger; the open content (C3) is preserved.
 
 ## Build
 
-ZERO project axioms. ZERO sorries. Single-implication cascade per
+ZERO project axioms. ZERO proof gaps. Single-implication cascade per
 the Wave 58 + Wave 55F pattern.
 
 Depends on:

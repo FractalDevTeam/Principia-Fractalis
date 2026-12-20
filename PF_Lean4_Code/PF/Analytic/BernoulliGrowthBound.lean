@@ -256,7 +256,7 @@ theorem jonquieresZetaSummable_from_bridge_only
 
 /-! ## Architecture summary
 
-**This file establishes (axiom-free, no sorry)**:
+**This file establishes (axiom-free, no proof gaps)**:
 * `one_div_nat_pow_two_mul_le_sq` — termwise comparison `1/n^(2k) ≤ 1/n^2`.
 * `zeta_two_mul_nat_le_zeta_two` — `ζ(2k) ≤ π²/6` for `k ≥ 1` (via tsum comparison).
 * `zeta_two_mul_nat_nonneg` — `ζ(2k) ≥ 0` for `k ≥ 1`.

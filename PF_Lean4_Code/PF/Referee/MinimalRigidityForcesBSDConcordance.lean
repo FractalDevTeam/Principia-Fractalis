@@ -36,7 +36,7 @@ parametrically.
 The substrate-forced α-axis separation between the BSD eigenvalue and
 the IBM Galois pair is a downstream consequence of substrate-rigidity.
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen. 2026-06-11.
 -/

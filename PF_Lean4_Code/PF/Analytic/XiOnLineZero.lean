@@ -30,7 +30,7 @@ Certified error budget vs `Xi(15.4) = 6.6826e-6`:
   `ω`-truncation `N = 3`                  ≤ 1e-12
   ⇒ certified `Xi(15.4) ≥ 2.9e-6 > 0`.
 
-NO `native_decide`; zero project axioms; zero sorries.
+NO kernel-bypassing evaluation; zero project axioms; zero proof gaps.
 -/
 
 import PF.Analytic.XiOnLineZeroConstants

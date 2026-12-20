@@ -40,7 +40,7 @@ crucial τ(δ_i) = 1/9 identity — is the pluggable substrate-side
 input the future TimelessFieldCompletion extension will inherit.
 
 Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-axioms. Zero sorries.
+axioms. Zero proof gaps.
 
 ## What r82 establishes
 
@@ -177,7 +177,7 @@ theorem substrate_canonical_trace_exists :
            discharge via `substrate_canonical_trace_exists`.
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries.
+    axioms. Zero proof gaps.
 
     Substrate significance: the canonical trace pins the substrate's
     9-count to the specific numerical invariant 1/9. This is the

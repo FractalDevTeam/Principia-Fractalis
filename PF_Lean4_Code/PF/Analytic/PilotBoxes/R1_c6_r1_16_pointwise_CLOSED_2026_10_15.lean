@@ -38,7 +38,7 @@ UNCONDITIONAL `R1_box [95/16, 97/16]` using:
 (4) Apply the scaffold to produce the final `R1_box [95/16, 97/16]`.
 
 **Three-axiom bar:** every top-level theorem prints exactly
-`[propext, Classical.choice, Quot.sound]`.  No sorry, no `native_decide`,
+`[propext, Classical.choice, Quot.sound]`.  No proof gaps, no kernel-bypassing evaluation,
 no `interval` tactic, no project axioms.
 
 SPDX-License-Identifier: Apache-2.0

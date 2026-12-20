@@ -24,7 +24,7 @@ the range bricks + continuity-based integrability to produce
     (b_k - a_k) * L_k  ≤  ∫_[a_k, b_k] f du  ≤  (b_k - a_k) * U_k.
 
 Three-axiom bar: every top-level declaration prints
-`[propext, Classical.choice, Quot.sound]`.  No sorry, no native_decide,
+`[propext, Classical.choice, Quot.sound]`.  No proof gaps, no kernel-bypassing evaluation,
 no `interval` tactic, no project axioms.
 
 SPDX-License-Identifier: Apache-2.0

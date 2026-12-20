@@ -22,8 +22,8 @@ that program at its load-bearing point.
 Compactness (finite-rank truncation + norm limit) is the next stone (r184);
 the transfer-operator entry bounds instantiating this are r185.
 
-Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-08-03.
 -/

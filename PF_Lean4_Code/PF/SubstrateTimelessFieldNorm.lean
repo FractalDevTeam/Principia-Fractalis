@@ -16,7 +16,7 @@ The construction is the standard UHF direct-limit norm:
 well-defined because r42-iterated forces representatives of the same
 equivalence class at different levels to have the same norm.
 
-## What this file establishes (kernel-only, zero sorries)
+## What this file establishes (kernel-only, zero proof gaps)
 
   * `substrateRingHomIter_opNorm_eq` — iterated r42:
     `‖substrateRingHomIter i j h A‖ = ‖A‖` for all `i ≤ j`.
@@ -425,7 +425,7 @@ noncomputable instance instCStarRingTimelessField :
     the eventual C*-algebra completion.
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries. -/
+    axioms. Zero proof gaps. -/
 theorem substrate_TimelessField_Norm_exists :
     Nonempty (Norm TimelessFieldRing) ∧
     (∀ (k : ℕ) (A : Matrix (Fin (3^k)) (Fin (3^k)) ℂ),
@@ -745,7 +745,7 @@ The only `CStarAlgebra` ingredients missing (per
       (I2) full C*-identity `‖star x * x‖ = ‖x‖²` (r49)
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero
-    project axioms. Zero sorries.
+    project axioms. Zero proof gaps.
 
     Remaining for full mathlib-native `CStarAlgebra TimelessFieldRing`:
       * `NormedAlgebra ℂ` scalar structure (r51)

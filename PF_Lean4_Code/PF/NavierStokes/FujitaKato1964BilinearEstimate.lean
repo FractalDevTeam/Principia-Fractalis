@@ -26,7 +26,7 @@ This file provides:
        then `‖B(u,v)‖ ≤ ε/4`.
   §5 — Capstone.
 
-Axiom-free. Zero `axiom`, zero `sorry`, zero `admit`.
+Axiom-free. Zero `axiom`, zero proof gaps, zero `admit`.
 
 Author: Pablo Cohen (formalization, 2026-06-06)
 -/

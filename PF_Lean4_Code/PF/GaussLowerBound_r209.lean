@@ -101,7 +101,7 @@ the attractor, and surjective onto `[0,1]`.
    incompatible with `∑ p_j = 1` — and the statement FALSE.  The inf-Moran root
    itself is below the true dimension because `a_j` is the INFIMUM of `|φ_j'|`.
 
-6. No `sorry`, no `native_decide`, no project axioms.  All results reduce to
+6. No proof gaps, no kernel-bypassing evaluation, no project axioms.  All results reduce to
    `[propext, Classical.choice, Quot.sound]`.
 
 ## Relation to r207

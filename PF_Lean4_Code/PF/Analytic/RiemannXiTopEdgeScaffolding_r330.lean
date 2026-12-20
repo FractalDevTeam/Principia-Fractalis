@@ -105,7 +105,7 @@ Recorded here for future sync ledger.
 
 ## Policy
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`.
 Zero project axioms.
 
 SPDX-License-Identifier: Apache-2.0

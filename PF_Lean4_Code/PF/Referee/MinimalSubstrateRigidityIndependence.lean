@@ -48,7 +48,7 @@ Each counter-example is a small numerical perturbation of
 Each perturbation preserves the other invariants by construction and
 breaks only the targeted one.
 
-ZERO project axioms. ZERO sorries. Pure numerical algebra.
+ZERO project axioms. ZERO proof gaps. Pure numerical algebra.
 
 Author: Pablo Cohen. 2026-06-11.
 -/

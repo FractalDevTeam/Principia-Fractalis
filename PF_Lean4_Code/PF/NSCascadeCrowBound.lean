@@ -56,7 +56,7 @@ tightens the conditional reduction's hypothesis bundle.
 
 This is Path B of the 2026-05-25 NS strengthening dispatch.
 
-ZERO project axioms. ZERO `sorry`s.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen (formalization)
 Date: 2026-05-25

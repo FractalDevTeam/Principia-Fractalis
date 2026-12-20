@@ -30,7 +30,7 @@ the substrate-rigidity result is now COMPLETELY MINIMAL: every one
 of the 13 hypotheses (9 invariants + 1 anchor + 3 positivities) is
 strictly necessary for uniqueness.
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen. 2026-06-11.
 -/

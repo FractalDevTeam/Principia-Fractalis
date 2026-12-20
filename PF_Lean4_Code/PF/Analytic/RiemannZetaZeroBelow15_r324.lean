@@ -57,7 +57,7 @@ than r120's `(0, ∞)`, using only the r315-tightened right endpoint.
   see `codex/RH_FINITE_HEIGHT_FEASIBILITY_2026-08-24.md`).
 * NOT: dependent on α-skeleton, r128 StructuralLaws, I9, H_3, or T3.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.Analytic.XiOnLineZero

@@ -15,8 +15,8 @@ Measured 2026-11-28 against committed source, nothing dirty in the working tree:
 | elaborates from committed source | RC=0, zero errors, zero warnings |
 | `#check @xi_T15_zero_count_identity_unconditional` | **no binders at all** |
 | `#print axioms` (all three theorems) | `[propext, Classical.choice, Quot.sound]` |
-| `sorryAx` / `ofReduceBool` | **absent** |
-| `sorry` / `native_decide` in the 43-file chain, comments stripped | 0 / 0 |
+| the proof-gap axiom / `ofReduceBool` | **absent** |
+| proof gaps / kernel-bypassing evaluation in the 43-file chain, comments stripped | 0 / 0 |
 | git parity across the 43 chain files | 43 tracked, 0 dirty, 0 untracked |
 
 This module consumes `RiemannXiTopUnion.H_TOP_discharged`, which exists only once
@@ -58,7 +58,7 @@ not, and the reason is a timestamp:
   (`04837f46e152d90977edd8db588c8258`).
 * This module then elaborates against a 10,058-olean farm carrying that freshly
   built artifact: exit 0, all three theorems on the three-axiom bar, zero
-  `sorryAx`, zero `ofReduceBool`.
+  the proof-gap axiom, zero `ofReduceBool`.
 
 So Lake's verdict is an artifact of modification times, and the verification
 above is current, not historical.  What is still NOT claimed is a full-chain

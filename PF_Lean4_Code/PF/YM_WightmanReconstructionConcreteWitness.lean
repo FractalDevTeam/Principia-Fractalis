@@ -52,7 +52,7 @@ This file provides:
 
 ## Build
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Wave 58 STRENGTHENING (Wightman concrete), 2026-06-02.
 -/

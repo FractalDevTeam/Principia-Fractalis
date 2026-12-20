@@ -12,7 +12,7 @@ width 1/32) into two headline [0, 3/2]-integral enclosures.
     I_lb ≤ ∫ u in 0..(3/2), nodeR_fourier_minus_at_c13_2_N3 u ≤ I_ub
 
 Three-axiom bar: every top-level declaration prints
-`[propext, Classical.choice, Quot.sound]`.  No sorry, no native_decide,
+`[propext, Classical.choice, Quot.sound]`.  No proof gaps, no kernel-bypassing evaluation,
 no `interval` tactic, no project axioms.
 
 SPDX-License-Identifier: Apache-2.0

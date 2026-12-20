@@ -48,7 +48,7 @@ continued-fraction branch estimates.
    it needs higher-level cylinder estimates (or the transfer-operator method),
    which this file does not have.
 
-4. No `sorry`, no `native_decide`, no project axioms.  All results reduce to
+4. No proof gaps, no kernel-bypassing evaluation, no project axioms.  All results reduce to
    `[propext, Classical.choice, Quot.sound]`.
 
 ## Lipschitz convention used

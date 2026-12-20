@@ -96,7 +96,7 @@ hypothesis and derive the entire-function content downstream.
 
 ## Build
 
-ZERO project axioms. ZERO sorries. Pure mathlib `Differentiable ℂ`
+ZERO project axioms. ZERO proof gaps. Pure mathlib `Differentiable ℂ`
 content.
 
 Depends on:

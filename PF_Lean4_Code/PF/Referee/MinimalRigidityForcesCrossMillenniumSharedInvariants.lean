@@ -47,7 +47,7 @@ here is true, non-vacuous and axiom-free, but it is a COHERENCE result,
 not an independent derivation. No theorem or proof is changed by this
 note.
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen. 2026-06-11.
 -/

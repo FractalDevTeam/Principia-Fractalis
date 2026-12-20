@@ -82,7 +82,7 @@ This file formalizes the 2D "easy case" axiom-free. The 3D case is
 the Clay Millennium problem and is encoded in the framework at the
 Unit-typed placeholder level via `NavierStokesGlobalSmoothness_unitPlaceholder_SUPERSEDED`.
 
-ZERO project axioms. ZERO `sorry`s.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen (formalization)
 Date: 2026-05-25

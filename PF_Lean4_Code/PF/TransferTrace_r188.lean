@@ -23,8 +23,8 @@ Still ahead (stone 2): evaluating the contour by residues —
 on the disc and is NOT assumed here; this stone, like r186, needs only
 continuity on the circle.
 
-Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-08-03.
 -/

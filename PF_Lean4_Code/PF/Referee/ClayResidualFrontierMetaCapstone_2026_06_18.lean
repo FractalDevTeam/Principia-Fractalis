@@ -48,7 +48,7 @@ or a published conjecture awaiting analytic discharge.
 
 ## Axiom budget
 
-Zero project axioms, zero sorries. Composes existing axiom-free content.
+Zero project axioms, zero proof gaps. Composes existing axiom-free content.
 -/
 
 import PF.Referee.V3SubstrateForcedDischarge

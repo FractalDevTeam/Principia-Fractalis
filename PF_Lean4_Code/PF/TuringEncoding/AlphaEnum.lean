@@ -399,7 +399,7 @@ alternative bridge (typically the manuscript's spectral derivation).
 
 **Implication for referee review**: the algebraic content of the
 manuscript's α-value claims is verifiable independently of any project
-axiom (see `alpha_at_enum_self_adjointness_canonical` above). The
+  axiom (see `alpha_at_enum_self_adjointness_canonical` above). The
 single remaining set-level axiom encodes only the structural assertion
 that these algebraic values are the ones assigned to ClassP and ClassNP
 by the manuscript's spectral analysis. Retiring that axiom requires the

@@ -46,7 +46,7 @@ purely from the brackets.
 
 This keeps the file:
 
-* axiom-free (no `axiom`, no `sorry`),
+* axiom-free (no `axiom`, no proof gaps),
 * numerically faithful to the 80-digit mpmath audit,
 * honest about scope (the brackets are HYPOTHESES, conditioned on
   mpmath; the Lean theorem says: GIVEN those brackets, the manuscript

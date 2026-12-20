@@ -47,7 +47,7 @@ laws themselves remain to be derived.
 eleven-invariant web (solution variety of dimension 1) and the web fixes only
 `α_NS = 2·α_BSD`. The π-sector is one genuine remaining degree of freedom.
 
-Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`, no project
+Kernel axioms `[propext, Classical.choice, Quot.sound]`; no proof gaps, no project
 axioms.
 -/
 import Mathlib.Analysis.SpecialFunctions.Sqrt

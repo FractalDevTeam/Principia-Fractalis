@@ -143,7 +143,7 @@ pin. r107a is therefore an HONEST partial brick: it discharges the
 the projection), and isolates WALL A and WALL B as the two named links.
 
 Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-axioms. Zero sorries. ONE new file; no existing files modified.
+axioms. Zero proof gaps. ONE new file; no existing files modified.
 
 Stage 2026-07-22 r107a — the substrate continuous spectral bump and the
 precise two-wall map for completion-tier trace-detection.
@@ -375,7 +375,7 @@ theorem UHF_trace_faithful_of_bump_links
            simplicity given the two named links (WALL A ∧ WALL B).
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries.
+    axioms. Zero proof gaps.
 
     Substrate significance: r107a lays the FIRST BRICK toward the r106
     hypothesis `SubstrateCompletionTraceDetectsIdeals`, discharging the

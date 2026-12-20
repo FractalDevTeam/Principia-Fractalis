@@ -13,8 +13,8 @@ With r148b's content bound these give the upper half of
 `naiveHeight(x₃)·naiveHeight(x₄) ≍ H₁²H₂²`; the lower half (via the
 certificates) and the root bookkeeping complete r148.
 
-Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-07-28.
 -/

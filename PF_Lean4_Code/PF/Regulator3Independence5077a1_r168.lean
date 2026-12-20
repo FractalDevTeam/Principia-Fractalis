@@ -39,8 +39,8 @@ it into `3 ≤ rank E5077a1(ℚ)` needs certified numerics showing `regDet3 > 0`
 three explicit points — the r153 analogue, at 3×3.  No such computation is done
 here.
 
-Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-07-31.
 -/

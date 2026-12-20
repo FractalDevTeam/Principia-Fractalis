@@ -29,7 +29,7 @@ The polylog side has DISAPPEARED — replaced by an elementary
 analytic function. The remaining open content is ENTIRELY on the
 Jonquières-expansion side at the explicit value `s = 1`.
 
-## What this file delivers (axiom-free, no `sorry`)
+## What this file delivers (axiom-free, no proof gaps)
 
 1. **`JonquieresExpansionEqualsLogFrequentlyAtHalf`** — the sharper
    named open Prop at `s = 1`:
@@ -179,7 +179,7 @@ theorem polyLog_one_eq_jonquieresExpansion_at_half_of_value
 
 /-! ## Architecture summary
 
-**This file establishes (axiom-free, no `sorry`)**:
+**This file establishes (axiom-free, no proof gaps)**:
 
 * `JonquieresExpansionEqualsLogFrequentlyAtHalf` — the sharper open
   Prop at `s = 1`: frequent agreement of the Mercator closed form

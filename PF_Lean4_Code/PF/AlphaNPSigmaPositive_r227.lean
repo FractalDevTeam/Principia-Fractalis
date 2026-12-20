@@ -74,7 +74,7 @@ Sharp bracket (`σ ∈ (0.94, 0.95)` or similar) is future substrate work.
 §5 Elevated to r223: `SO_αNP_sigma_pos`.
 §6 Axiom check.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.AlphaHodgeSigmaPositive_r226

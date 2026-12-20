@@ -115,7 +115,7 @@ SHARP — discharging it is logically equivalent to Clay NS.
 
 ## Status
 
-Axiom-free. Zero `axiom`, zero `sorry`, zero `admit`. The conditional
+Axiom-free. Zero `axiom`, zero proof gaps, zero `admit`. The conditional
 discharges depend on TYPED HYPOTHESES (the published 1934/1951
 theorems named as Props, plus the open `LerayHopfSmoothnessConjecture`),
 which are NAMED RESIDUALS — not introduced axioms.

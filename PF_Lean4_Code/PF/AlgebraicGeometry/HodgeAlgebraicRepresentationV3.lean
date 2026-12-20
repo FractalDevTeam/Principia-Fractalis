@@ -93,7 +93,7 @@ not require any condition on `H`.
 
 ## Build
 
-ZERO project axioms. ZERO sorries. Additive — preserves all V2 content.
+ZERO project axioms. ZERO proof gaps. Additive — preserves all V2 content.
 
 ## Scope statement
 

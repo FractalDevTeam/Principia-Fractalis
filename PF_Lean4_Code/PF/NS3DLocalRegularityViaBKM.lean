@@ -92,7 +92,7 @@ picture:
     Formally: `(∀ T > 0, LocalVortexStretchingBound T)` is provable
     here; `VortexStretchingBoundedHypothesis` is NOT.
 
-ZERO project axioms. ZERO `sorry`s. The local-in-time content is
+ZERO project axioms. ZERO proof gaps. The local-in-time content is
 classical and is discharged unconditionally. The global content
 remains OPEN in the companion file, as it should.
 

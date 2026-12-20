@@ -15,7 +15,7 @@ The last row is the dangerous one: the bundle's source text is **byte-identical*
 in both files, and means two different things depending on which namespace reads
 it. `PF.TheoreticalPhysics_FrameworkBundle` did `open PrincipiaTractalis` and
 imported only `PF.GeneralRelativity`, so its conjunct (T1) resolved to the
-placeholder. Every axiom and `sorry` gate reported it clean and proved on
+placeholder. Every axiom and proof gaps gate reported it clean and proved on
 `[propext, Classical.choice, Quot.sound]`, because it *is* clean and proved ---
 it just says nothing. That conjunct is repointed (same commit); this file makes
 the emptiness impossible to re-hide.

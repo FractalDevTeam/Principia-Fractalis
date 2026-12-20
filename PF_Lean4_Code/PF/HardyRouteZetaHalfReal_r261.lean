@@ -39,7 +39,7 @@ r261 provides two orthogonal strengthenings:
 * NOT a Millennium discharge.
 * IS two further substrate advances on the r257-r260 chain.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.HardyRouteXiZeroSignReduction_r260

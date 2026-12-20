@@ -41,7 +41,7 @@ the same substrate as the algebraic α-table. The substrate doesn't
 distinguish "algebraic α-values" from "spectral content" — both are
 downstream consequences of the 13-condition minimal hypothesis set.
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen. 2026-06-11.
 -/

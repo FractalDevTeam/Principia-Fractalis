@@ -72,7 +72,7 @@ general acceptance are all still required -- which is why the kernel ledger
 carries it as `entry_rh_external` with register `.external`, never `.proved`.
 Nothing in this file is an anchor, and nothing here is this corpus's result.
 
-No `sorry`, no `native_decide`, no project axioms.
+No proof gaps, no kernel-bypassing evaluation, no project axioms.
 -/
 import PF.SpectralBijection
 import PF.Referee.StandardClayStatements

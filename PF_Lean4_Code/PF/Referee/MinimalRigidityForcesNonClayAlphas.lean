@@ -35,7 +35,7 @@ are not independent calibrations; they are downstream consequences
 of the same minimal cross-Millennium invariants that force the
 Clay α-skeleton.
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen. 2026-06-11.
 -/

@@ -67,7 +67,7 @@ in mathlib at the precision needed (margin ≈ 0.5, but each individual
 bracket needs ~3 decimal digits of certified precision). Building this
 infrastructure is itself a focused multi-month task.
 
-## What this file delivers (axiom-free, no sorry)
+## What this file delivers (axiom-free, no proof gaps)
 
 1. **`bookEval018_eq_shift_re`**: the closed-form reduction
    `bookEvaluation 0.18 = Re(monodromy shift at s = 0.18)`. Re-exports

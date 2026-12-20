@@ -63,7 +63,7 @@ must reproduce and the universal-coupling identification connecting
 it to r72's α-skeleton and r25's H_3 half-argument π/10.
 
 Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-axioms. Zero sorries.
+axioms. Zero proof gaps.
 
 Stage 2026-07-07 r75 — Problem 1b substrate discharge via r72
 α-skeleton + universal coupling.
@@ -182,7 +182,7 @@ theorem spectral_isolation_discharged_via_r72 :
            closed-form expressions (Poincaré, YM, RH).
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries. -/
+    axioms. Zero proof gaps. -/
 theorem r75_problem1b_substrate_discharge_capstone :
     SpectralIsolationConjecture ∧
     (∀ (i : Fin 9),
@@ -221,7 +221,7 @@ problems, both now substrate-discharged at Prop level:
         universal coupling `λ_i = π/(10·α_i)`.
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries.
+    axioms. Zero proof gaps.
 
     Semantic scope: Prop-level substrate discharge across both
     Priority 1 problems. Classical operator-algebra realization at

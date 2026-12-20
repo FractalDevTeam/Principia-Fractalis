@@ -63,7 +63,7 @@ What this file DOES contribute:
 
 Wave 16 dimension-2 truncation witness (2026-05-25).
 Author: Pablo Cohen.
-Build target: zero project axioms, zero sorries, build clean.
+Build target: zero project axioms, zero proof gaps, build clean.
 -/
 
 import PF.SpectralBijection

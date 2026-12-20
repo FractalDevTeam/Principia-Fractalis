@@ -34,7 +34,7 @@ The BSD bracket φ/e ∈ (0.595, 0.596) follows parametrically from
 substrate-rigidity (since u.sector2.a_Hodge is forced equal to φ, and
 the bracket comes from the existing framework theorems).
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen. 2026-06-11.
 -/

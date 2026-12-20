@@ -93,7 +93,7 @@ contribution is the SUBSTRATE-RIGIDITY claim made COMPLETELY MINIMAL
 and SUBSTANTIATED at 14 non-Clay α-values + IBM hardware anchor +
 consciousness chain.
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen. 2026-06-11.
 -/

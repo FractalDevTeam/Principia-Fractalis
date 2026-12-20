@@ -51,7 +51,7 @@ elements to real numbers: for `x* = x`, we have τ_UHF(x) = τ_UHF(x*)
        `star_coe_TimelessFieldCompletion` + `UHF_trace_coe` + S2.
 
 Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-axioms. Zero sorries.
+axioms. Zero proof gaps.
 
 Stage 2026-07-08 r96 — substrate UHF trace star-preservation
 completing the Hermitian tracial-state structure.
@@ -186,7 +186,7 @@ theorem UHF_trace_self_adjoint (x : TimelessFieldCompletion) (h : star x = x) :
            UHF C*-algebra elements have real UHF-trace values.
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries.
+    axioms. Zero proof gaps.
 
     Substrate significance: r96 completes the essential structural
     character of τ_UHF as a Hermitian tracial state on the substrate

@@ -142,7 +142,7 @@ attempt on both branches (O1) and (O2).
 
 ## Build
 
-ZERO project axioms in this file. ZERO sorries. Depends only on:
+ZERO project axioms in this file. ZERO proof gaps. Depends only on:
 
 * `PF.BSDLFunctionBridgeRank0` (for `L_E32a3_at_1`,
   `L_E32a3_at_1_ne_zero`, `L_prime_E37a1_at_1`,

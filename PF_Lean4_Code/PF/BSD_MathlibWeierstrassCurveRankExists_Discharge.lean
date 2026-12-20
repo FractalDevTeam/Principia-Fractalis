@@ -76,7 +76,7 @@ the tautology-scope visible to any referee at first read.
 
 ## Build
 
-ZERO project axioms. ZERO sorries. Pure typed construction.
+ZERO project axioms. ZERO proof gaps. Pure typed construction.
 
 Depends on:
   * `PF.BSD_DirectDischargeAttempt` — for `RankCertificate`,

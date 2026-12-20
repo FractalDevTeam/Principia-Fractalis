@@ -94,7 +94,7 @@ not touch the obstructions at requirements (3) and (4) -- those compare the site
 with `A_k` and with the substrate, which is a different question from which
 observables glue on the site.
 
-No `sorry`, no `native_decide`, no project axioms.
+No proof gaps, no kernel-bypassing evaluation, no project axioms.
 -/
 import PF.Grothendieck.FractalLimitObstruction_2026_11_30
 import PF.Consciousness.ChurnUHFScaling_2026_11_26

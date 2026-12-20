@@ -30,7 +30,7 @@ and the natural target HasSum is the analytic identity for
 present in mathlib as a `HasSum` lift (analogous gap to the s=0
 case at one higher derivative order).
 
-This file delivers (axiom-free, no `sorry`):
+This file delivers (axiom-free, no proof gaps):
 
 1. **`jonquieresZetaTerm_neg_one_eq_bernoulli_shift`** — the per-term
    algebraic identity, mirroring
@@ -402,7 +402,7 @@ end AxiomAudit
 /-!
 ## Manifest
 
-This file delivers (axiom-free, no `sorry`) the Path C factoring of
+This file delivers (axiom-free, no proof gaps) the Path C factoring of
 `JonquieresIdentityPointGermAtHalf (-1)`:
 
 * `jonquieresZetaTerm_neg_one_eq_bernoulli_shift` — per-term algebraic

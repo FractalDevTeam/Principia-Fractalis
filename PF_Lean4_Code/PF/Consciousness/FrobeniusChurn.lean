@@ -839,7 +839,7 @@ theorem churnFrobenius_digitAncillaLift_invariant (k : ℕ)
 
 Every principal declaration audits to a subset of
 `[propext, Classical.choice, Quot.sound]`. Zero project axioms, zero
-`sorry`, zero tactic-form `native_decide`.
+proof gaps, zero tactic-form kernel-bypassing evaluation.
 
 Charter reference: `codex/CHURN_CHI_K_CHARTER_2026-09-12.md` §3.5. -/
 

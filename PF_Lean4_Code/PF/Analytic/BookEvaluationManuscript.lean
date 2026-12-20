@@ -19,7 +19,7 @@ sheaf section is the canonical Grothendieck-Weil object: a holomorphic
 function on the slit plane `U_slit` that agrees with the tsum on the
 disc `|z| < 1` and extends analytically across the boundary.
 
-## What this file delivers (no sorry, axiom-free)
+## What this file delivers (no proof gaps, axiom-free)
 
 1. **`manuscriptPolyLogSection s : ℂ → ℂ`** — a `Classical.choice`
    extraction of the sheaf section when `PolyLogSheafSectionExists s`

@@ -41,7 +41,7 @@ This is the framework's substrate-side foundation for the
 Perelman-style entropy-flow attack on RH: the geometric bridge
 holds with substrate-forced normalization, machine-checked.
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen. 2026-06-11.
 -/

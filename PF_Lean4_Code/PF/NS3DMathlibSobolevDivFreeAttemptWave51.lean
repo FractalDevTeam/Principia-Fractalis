@@ -122,7 +122,7 @@ What this file delivers, axiom-free:
   PRECISELY scoped to `StrongFormDivFreeOnPDEVelocity` — the Fourier
   interpretation bridge for `PDEVelocityField`.
 
-ZERO project axioms. ZERO `sorry`s. ZERO `admit`s.
+ZERO project axioms. ZERO proof gaps. ZERO `admit`s.
 
 Author: Pablo Cohen (formalization, Wave 51B joint
         mathlib-Sobolev-div-free attack)

@@ -80,7 +80,7 @@ down.
 
 ## Build
 
-ZERO project axioms. ZERO sorries. All rational arithmetic via
+ZERO project axioms. ZERO proof gaps. All rational arithmetic via
 `norm_num`. Depends only on Wave 50F + Wave 51F (no new `decide`
 point-counting).
 

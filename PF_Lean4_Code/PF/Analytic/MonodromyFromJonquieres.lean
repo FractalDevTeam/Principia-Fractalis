@@ -3,7 +3,7 @@
 
 This file attacks the load-bearing hypothesis `PolyLogMonodromyHypothesis s`
 (from `PF/Analytic/PolyLogMonodromyExtension.lean`), reducing it — axiom
-free, no `sorry` — to a SINGLE named open hypothesis encoding the
+free, no proof gaps — to a SINGLE named open hypothesis encoding the
 classical Jonquières expansion as a global analytic extension of
 `polyLog s` on `SlitPlane`.
 
@@ -320,7 +320,7 @@ noncomputable def offDiscPatchData_of_pointwise_jonquieres
 
 /-! ## Status
 
-**Discharged (this file, axiom-free, no `sorry`)**:
+**Discharged (this file, axiom-free, no proof gaps)**:
 
 * `GlobalCandidateHypothesis s` — generic flexible substrate Prop.
 * `globalCandidateHypothesis_iff_monodromy` — definitional equivalence

@@ -34,7 +34,7 @@ theorem inhabiting the corrected Prop without any hypothesis on `α`.
 
 ## Axiom budget
 
-Zero project axioms, zero sorries. Uses only mathlib +
+Zero project axioms, zero proof gaps. Uses only mathlib +
 `PF.Operators.VAlphaPMapShape` + `PF.Operators.VAlphaExplicit`.
 -/
 

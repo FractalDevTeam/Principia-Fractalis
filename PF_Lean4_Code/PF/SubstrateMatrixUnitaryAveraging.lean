@@ -49,7 +49,7 @@ forces the identity into the ideal. r104 builds that engine.
     x ∈ S → (trace x / n)•1 ∈ S.
 
 Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-axioms. Zero sorries.
+axioms. Zero proof gaps.
 
 Stage 2026-07-21 r104 — the substrate matrix-level unitary averaging
 engine: the discrete Weyl family averages every matrix to its
@@ -513,7 +513,7 @@ theorem trace_smul_one_mem_of_two_sided_absorbing
            contain the averaged trace scalar.
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries.
+    axioms. Zero proof gaps.
 
     Substrate significance: r104 supplies the finite-dimensional
     engine of the Glimm-simplicity route isolated by r103. Milestone

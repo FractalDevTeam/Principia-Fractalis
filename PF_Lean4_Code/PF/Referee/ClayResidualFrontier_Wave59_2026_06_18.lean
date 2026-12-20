@@ -40,7 +40,7 @@ ONE complete citation showing:
 
 ## Axiom budget
 
-Zero project axioms, zero sorries. Composes existing axiom-free content
+Zero project axioms, zero proof gaps. Composes existing axiom-free content
 plus the new Wave 59 unconditional discharge.
 -/
 

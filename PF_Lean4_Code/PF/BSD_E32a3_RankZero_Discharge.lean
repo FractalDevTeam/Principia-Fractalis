@@ -104,7 +104,7 @@ A referee evaluating this would observe:
 
 Axiom-free. `#print axioms` returns only
 `[propext, Classical.choice, Quot.sound]`. Zero `axiom`,
-zero `sorry`, zero `admit`.
+zero proof gaps, zero `admit`.
 -/
 
 import PF.BSD_Wave56RankZeroActualDischargeAttempt

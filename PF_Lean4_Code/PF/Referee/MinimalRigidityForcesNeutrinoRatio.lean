@@ -32,7 +32,7 @@ eigenvalues (P-class and BSD).
 The substrate's reach now extends to neutrino physics: the substrate
 predicts the ratio as a downstream consequence of substrate-rigidity.
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen. 2026-06-11.
 -/

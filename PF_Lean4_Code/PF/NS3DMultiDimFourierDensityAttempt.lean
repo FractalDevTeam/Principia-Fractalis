@@ -96,7 +96,7 @@ What this file delivers, axiom-free:
   mathlib-grounded 3D-density discharge; two Wave 48D upgrade Props
   remain as named gaps; the single Wave 35 Prop 1 layer is unchanged.
 
-ZERO project axioms. ZERO `sorry`s. ZERO `admit`s.
+ZERO project axioms. ZERO proof gaps. ZERO `admit`s.
 
 Author: Pablo Cohen (formalization, Wave 48D+ multi-dim Fourier attack)
 Date: 2026-05-30

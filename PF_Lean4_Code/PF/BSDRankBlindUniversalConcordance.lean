@@ -61,7 +61,7 @@ the same uniform shape.
 
 ## Build
 
-ZERO project axioms in this file. ZERO sorries. Depends on:
+ZERO project axioms in this file. ZERO proof gaps. Depends on:
 * `PF.BSDGaloisPairConcordance` (`E_rank_zero`, `E_rank_one`,
   `alpha_RH_above_bsd_eigenvalue`, `alpha_NP_above_bsd_eigenvalue`),
 * `PF.BSDRankTwoCurveFramework` (`E_rank_two`),

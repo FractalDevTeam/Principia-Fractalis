@@ -47,7 +47,7 @@ This file provides:
 
 ## Build
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Wave 58 STRENGTHENING² (Bochner-Minlos R^4 concrete), 2026-06-02.
 -/

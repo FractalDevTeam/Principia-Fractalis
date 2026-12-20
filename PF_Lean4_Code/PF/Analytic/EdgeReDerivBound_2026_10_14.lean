@@ -17,7 +17,7 @@ Target `L = 2` is loose but sufficient for the pilot box with `r = 1/20`:
 `L·r = 1/10 < Mc_lb = 1/4`. Tighter `L` requires tighter `‖Λ₀‖, ‖deriv Λ₀‖`
 bounds (see codex strategy note for the full chain to `L = 1/10`).
 
-No sorry, native_decide, axiom, Prop := True. autoImplicit off. Additive.
+No proof gaps, kernel-bypassing evaluation, axiom, Prop := True. autoImplicit off. Additive.
 
 SPDX-License-Identifier: Apache-2.0
 Author: Pablo Cohen. 2026-10-14.

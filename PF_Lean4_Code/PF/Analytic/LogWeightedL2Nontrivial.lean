@@ -11,7 +11,7 @@ where `logWeightedMeasure = volume.withDensity (1/x)`. The space is
 `(1 : ℂ)` on the measurable, finite, nonnull subset
 `Ioo (1/2) 1 ⊆ Ioo 0 1` lifts to a nonzero `Lp` element distinct from `0`.
 
-ZERO axioms. ZERO sorries.
+ZERO axioms. ZERO proof gaps.
 -/
 
 import PF.TransferOperator

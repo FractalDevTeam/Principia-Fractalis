@@ -31,8 +31,8 @@ alone does not supply.  That obstruction is exactly where it was before r156 and
 is untouched by this stone.  What r165 does deliver is that every ingredient
 *other* than bi-additivity is now in place for 5077a1.
 
-Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-07-31.
 -/

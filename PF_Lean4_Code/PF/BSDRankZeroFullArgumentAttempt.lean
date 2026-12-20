@@ -65,7 +65,7 @@ yields the rank-zero conclusion `MordellWeilRankZeroOf E_rank_zero`.
 
 ## Build
 
-ZERO project axioms. ZERO sorries. All routing through `.elim` /
+ZERO project axioms. ZERO proof gaps. All routing through `.elim` /
 `.mp` and the encoded hypotheses from Wave 51G.
 
 Depends on:

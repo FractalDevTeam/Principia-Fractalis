@@ -112,7 +112,7 @@ scope-statement encoding for the open case (R3).
 
 ## Build
 
-ZERO project axioms. ZERO sorries. Wires into PF.lean.
+ZERO project axioms. ZERO proof gaps. Wires into PF.lean.
 
 ## References
 

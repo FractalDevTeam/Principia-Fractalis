@@ -29,8 +29,8 @@ heights on curves, or torsion. The connection of `F/D` to the actual
 duplication map on 37a1 is stone B2/B4, not this file.
 
 Kernel axioms `[propext, Classical.choice, Quot.sound]` (the `ring`
-identities are axiom-light); no `sorry`, no project axioms, no
-`native_decide`.
+identities are axiom-light); no proof gaps, no project axioms, no
+kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-07-27.
 -/

@@ -19,7 +19,7 @@ because `omega_N3_at_exp u ≤ omega (exp u)` (the N = 3 truncation is a
 partial sum of the nonneg `omega` series) and `|cos|, |sin| ≤ 1`.
 
 Three-axiom bar: every top-level declaration prints
-`[propext, Classical.choice, Quot.sound]`.  No sorry, no native_decide,
+`[propext, Classical.choice, Quot.sound]`.  No proof gaps, no kernel-bypassing evaluation,
 no `interval` tactic, no project axioms.
 
 Ported to c = 27/4 from the c = 13/2 module by codex/port_addons_c27_4.py

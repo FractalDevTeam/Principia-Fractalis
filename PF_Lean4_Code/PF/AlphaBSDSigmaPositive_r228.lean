@@ -60,7 +60,7 @@ r221/r224 are all misses (as documented in r224's corpus miss theorems).
 * IS the sharp SIGN characterisation of σ at the BSD pillar. IS a substrate
   consequence: envelope-growing observable for α_BSD.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.SubstrateOscillator_r223

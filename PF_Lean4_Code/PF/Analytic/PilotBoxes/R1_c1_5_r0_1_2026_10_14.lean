@@ -24,7 +24,7 @@ Derivative-modulus chain at `|t| ≤ 3/10`:
   `(1 + 2·|t|)·(2/21) + (t² + |t|)·(2/21) ≤ 199/1050`,
   giving `‖deriv ξ‖ ≤ 199/2100 ≪ 1`.
 
-No sorry, native_decide, axiom, Prop := True. autoImplicit off. Additive.
+No proof gaps, kernel-bypassing evaluation, axiom, Prop := True. autoImplicit off. Additive.
 
 SPDX-License-Identifier: Apache-2.0
 Author: Pablo Cohen. 2026-10-14.

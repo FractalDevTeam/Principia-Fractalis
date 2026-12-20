@@ -27,7 +27,7 @@ Derivative-modulus chain at `|t| ≤ 12/5`:
   `(1 + 2·|t|)·(1/33) + (t² + |t|)·(1/33) ≤ (349/25)·(1/33) = 349/825 < 2`,
   giving `‖deriv ξ‖ ≤ 349/1650 ≈ 0.21 ≤ 1`.
 
-No sorry, native_decide, axiom, Prop := True. autoImplicit off. Additive.
+No proof gaps, kernel-bypassing evaluation, axiom, Prop := True. autoImplicit off. Additive.
 
 SPDX-License-Identifier: Apache-2.0
 Author: Pablo Cohen. 2026-10-14.

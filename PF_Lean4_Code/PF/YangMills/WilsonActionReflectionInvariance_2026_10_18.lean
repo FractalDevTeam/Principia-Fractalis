@@ -37,7 +37,7 @@ Fubini sector split).
 ### Three-axiom bar
 
 Every declaration kernel-clean `[propext, Classical.choice, Quot.sound]`.
-No sorry, no native_decide, no project axioms.
+No proof gaps, no kernel-bypassing evaluation, no project axioms.
 
 SPDX-License-Identifier: Apache-2.0
 Author: Pablo Cohen. 2026-10-18.

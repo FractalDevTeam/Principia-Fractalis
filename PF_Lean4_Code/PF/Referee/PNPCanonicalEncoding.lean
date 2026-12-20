@@ -40,7 +40,7 @@ substrate's `StandardComplexityEncoding` through the canonical
 
 ## Scope statement
 
-ZERO project axioms. ZERO sorries. The canonical Clay-statement form
+ZERO project axioms. ZERO proof gaps. The canonical Clay-statement form
 remains conditional on `PolylogEigenvalueConjecture` — which is the
 genuine open content per the existing Wave 57 sharpness certificate.
 The canonical encoding is the literal mathlib-canonical form, not the

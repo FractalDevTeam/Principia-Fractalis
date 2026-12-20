@@ -479,7 +479,7 @@ def Wave55Lambda_FirstPrinciples_RefereeScope : Prop :=
 /-- The honest-scope marker is provable: `dim_E6 = 78` and the
 implication from "not everything is true" to `True` holds trivially.
 This theorem's value is that #print axioms shows it lives at the same
-axiom level as the rest of the file. -/
+  axiom level as the rest of the file. -/
 theorem wave55_lambda_first_principles_referee_scope_witness :
     Wave55Lambda_FirstPrinciples_RefereeScope := by
   refine ⟨rfl, ?_⟩

@@ -55,7 +55,7 @@ the substrate's algebraic coherence survives. The hypothesis chain is:
   Substrate algebra → substrate-natural prior enumeration →
   1-of-130 in-band neutrino match at 0.5σ → non-trivial coherence
 
-All theorems are kernel-only (zero project axioms, zero sorries on headlines).
+All theorems are kernel-only (zero project axioms, zero proof gaps on headlines).
 
 ## Axiom budget
 

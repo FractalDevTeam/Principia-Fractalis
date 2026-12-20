@@ -47,7 +47,7 @@ N=1 shifted Bernoulli-series tail with the algebraic correction
 `s = 0` discharge, with N-fold derivative content replacing the
 single Cauchy product.
 
-## What this file delivers (axiom-free, no `sorry`)
+## What this file delivers (axiom-free, no proof gaps)
 
 1. **`jonquieresGammaTerm_neg_one_eq`** — the Γ-term at `s = -1` has
    the closed form `1 / (Complex.log z)^2` for `z ≠ 0, z ≠ 1` (using
@@ -334,7 +334,7 @@ end AxiomAudit
 /-!
 ## Manifest
 
-This file delivers (axiom-free, no `sorry`):
+This file delivers (axiom-free, no proof gaps):
 
 * `jonquieresGammaTerm_neg_one_eq` — closed form of the Γ-term at
   `s = -1`: `Γ(2)·(-log z)^(-2) = 1/(log z)^2`.

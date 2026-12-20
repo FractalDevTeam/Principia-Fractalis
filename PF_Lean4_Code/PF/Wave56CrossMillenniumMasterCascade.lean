@@ -75,7 +75,7 @@ require changes to this cascade's interface.
 
 ## Axiom status
 
-ZERO project axioms. ZERO `sorry`. ZERO `admit`. All theorems depend
+ZERO project axioms. ZERO proof gaps. ZERO `admit`. All theorems depend
 only on `[propext, Classical.choice, Quot.sound]` (mathlib core).
 -/
 

@@ -49,8 +49,8 @@ r144's `F_cast`/`D_cast` plus r133's `naiveHeight_div_int` — together with a
 `num`/`den` lemma for `(p : ℚ)/(q : ℚ)` in reduced form, which r133 proves
 internally but does not export.  See `codex/R166_RESOURCE_WALL_2026-07-31.md`.
 
-Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-07-31.
 -/

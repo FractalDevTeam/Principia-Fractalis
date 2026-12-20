@@ -103,7 +103,7 @@ unchanged; all six Clay axes still ONE bundle.
   for η at every `s ≠ 1`, plus the named-residual reduction of the
   `s = 1` removability.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`.
 Kernel-only.
 -/
 

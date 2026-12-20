@@ -56,7 +56,7 @@ algebraic pipeline r257-r262 lets it discharge kernel-clean.
 * IS the Route B algebraic-layer capstone, framework-first, one
   referee-facing single-citation object.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.HardyRouteZetaHalfReal_r261

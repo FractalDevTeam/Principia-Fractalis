@@ -17,7 +17,7 @@ the strip `Ioi δ` for any `δ > 0`, using mathlib's
 This is the first ingredient of the IBP decay chain
 (`codex/LAMBDA0_IBP_DECAY_STRATEGY_2026-10-14.md`).
 
-No sorry, native_decide, axiom, Prop := True. autoImplicit off. Additive.
+No proof gaps, kernel-bypassing evaluation, axiom, Prop := True. autoImplicit off. Additive.
 
 SPDX-License-Identifier: Apache-2.0
 Author: Pablo Cohen. 2026-10-14.

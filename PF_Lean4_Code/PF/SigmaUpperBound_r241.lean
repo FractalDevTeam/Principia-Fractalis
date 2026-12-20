@@ -62,7 +62,7 @@ characterization of the maximum-envelope-growth tier.
 
 Second structural landing after r240 (period-2 + evenness).
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.SigmaSymmetries_r240

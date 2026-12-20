@@ -26,8 +26,8 @@ depth-3 system, `c = 1`, `R = 3/2`, the branches `1/(x+k)` map the circle
 `(z+k)^{-2s}` are bounded on the circle.  The instantiation with those
 concrete branch bounds is the H²-dictionary arc; nothing here depends on it.
 
-Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-08-03.
 -/

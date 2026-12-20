@@ -92,7 +92,7 @@ Following the task brief's (a)/(b)/(c) categories:
 
 ## Status
 
-Zero `sorry`. Zero project `axiom`. Only `propext`, `Classical.choice`,
+Zero proof gaps. Zero project `axiom`. Only `propext`, `Classical.choice`,
 `Quot.sound` (the Lean 4 standard kernel axioms).
 -/
 

@@ -31,7 +31,7 @@ Derivative-modulus chain at `|t| ≤ 1/10`:
   `(1 + 1/5)·(2/21) + (1/100 + 1/10)·(2/21) = (131/100)·(2/21) ≈ 0.125`,
   giving `‖deriv ξ‖ ≤ 131/4200 ≪ 1`.
 
-No sorry, native_decide, axiom, Prop := True. autoImplicit off. Additive.
+No proof gaps, kernel-bypassing evaluation, axiom, Prop := True. autoImplicit off. Additive.
 
 SPDX-License-Identifier: Apache-2.0
 Author: Pablo Cohen. 2026-10-14.

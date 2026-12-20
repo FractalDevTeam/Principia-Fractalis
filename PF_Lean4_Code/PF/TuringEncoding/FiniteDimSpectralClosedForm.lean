@@ -27,7 +27,7 @@ for the framework's V_P kernel at N=2.
 
 ## Axiom budget
 
-Zero project axioms. Zero `sorry`. Zero `admit`.
+Zero project axioms. Zero proof gaps. Zero `admit`.
 Kernel-only `[propext, Classical.choice, Quot.sound]`.
 
 Stage 2026-06-06.

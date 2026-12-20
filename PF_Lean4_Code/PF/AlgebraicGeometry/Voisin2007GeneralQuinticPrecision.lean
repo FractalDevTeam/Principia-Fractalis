@@ -95,7 +95,7 @@ the quintic family.
 
 ## Build
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 ## References
 

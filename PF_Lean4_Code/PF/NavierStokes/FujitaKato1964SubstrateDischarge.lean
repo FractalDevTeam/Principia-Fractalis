@@ -136,7 +136,7 @@ the Gaussian factor equals `1`, so `u(0, x) = u0.velocity(x)`.
 
 ## Status
 
-Axiom-free. Zero `axiom`, zero `sorry`, zero `admit`. All theorems
+Axiom-free. Zero `axiom`, zero proof gaps, zero `admit`. All theorems
 depend only on `[propext, Classical.choice, Quot.sound]`. The
 conditional discharges depend on the typed-Prop hypothesis
 `UniversalDecayBound`, which is a NAMED RESIDUAL (not an introduced

@@ -119,7 +119,7 @@ continuum limit and OS reconstruction at FULL mathlib content tier.
 
 ## Build
 
-ZERO project axioms.  ZERO sorries.  Additive only.
+ZERO project axioms.  ZERO proof gaps.  Additive only.
 
 Depends on:
   * `PF.YM_ContinuumWightmanV4` — V4 capstone + `pfV4ContinuumWitness`

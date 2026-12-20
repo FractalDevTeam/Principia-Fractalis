@@ -30,8 +30,8 @@ Scope: these are theorems about the framework's postulated equations.  They
 assert nothing about physical spacetime; the chapter ledgers' EMPIRICAL
 HYPOTHESIS classification of the physics is unchanged.
 
-Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-08-03.
 -/

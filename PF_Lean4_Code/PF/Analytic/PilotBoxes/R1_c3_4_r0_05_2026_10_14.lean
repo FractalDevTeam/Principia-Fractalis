@@ -16,7 +16,7 @@ After this pilot, R1 is kernel-clean on the full interval
 Derivative-modulus chain at `|t| ≤ 4/5`:
   `|deriv edgeRe x| ≤ 101/525 < 1`.
 
-No sorry, native_decide, axiom, Prop := True. autoImplicit off. Additive.
+No proof gaps, kernel-bypassing evaluation, axiom, Prop := True. autoImplicit off. Additive.
 
 SPDX-License-Identifier: Apache-2.0
 Author: Pablo Cohen. 2026-10-14.

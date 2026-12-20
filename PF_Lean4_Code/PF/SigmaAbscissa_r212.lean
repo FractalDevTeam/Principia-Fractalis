@@ -117,7 +117,7 @@ framework's nine α-values and proves the other six unreachable by this route.
 
 Cross-reference: `codex/AUDIT_RESPONSE_2026-08-06.md` §3.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`.
 -/
 
 import Mathlib.Data.Nat.Digits.Defs

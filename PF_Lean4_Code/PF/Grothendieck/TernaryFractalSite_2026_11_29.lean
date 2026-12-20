@@ -65,7 +65,7 @@ the churn observable to the gluing arrow". This file supplies that relation at
 the level of the weight, and only at that level: the quantity related is the
 weight, not the churn itself, and no sheaf of churn values is constructed.
 
-No `sorry`, no `native_decide`, no project axioms.
+No proof gaps, no kernel-bypassing evaluation, no project axioms.
 -/
 import Mathlib.CategoryTheory.Sites.Grothendieck
 import Mathlib.CategoryTheory.Category.Preorder

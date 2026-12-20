@@ -37,7 +37,7 @@ thing the caller must supply.
       (det/trace-formula completion, Manuscript Ch 20
       `rem:bijection-surjectivity`).
 
-ZERO project axioms; ZERO `sorry`.
+ZERO project axioms; ZERO proof gaps.
 -/
 import PF.SpectralBijection
 
@@ -62,7 +62,7 @@ open scoped InnerProductSpace
     `alpha_class_polylog_eigenvalue_conjecture`: the open content is
     surfaced explicitly; the discharged content is internalised.
 
-    Build state: ZERO project axioms; ZERO `sorry`. -/
+    Build state: ZERO project axioms; ZERO proof gaps. -/
 theorem riemann_hypothesis_residual_only
     -- Spectral-theorem witness (eigenvalue sequence with 1/n decay)
     (eigenvalues : ℕ → ℝ)

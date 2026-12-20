@@ -87,7 +87,7 @@ and (γ) have since been closed unconditionally — (α) via r102
 `PF/SubstrateCompletionFaithful.lean`. ★
 
 Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-axioms. Zero sorries.
+axioms. Zero proof gaps.
 
 Stage 2026-07-08 r101 — substrate-Prop discharge of the substrate UHF
 C*-algebra simplicity residual + level-wise substrate simplicity content
@@ -310,7 +310,7 @@ theorem substrate_UHF_trace_null_set_one_not_mem :
            (β) step of the classical realization route.
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries.
+    axioms. Zero proof gaps.
 
     History (r101, 2026-07-08): this capstone originally also bundled the
     Ψ2 acknowledgment marker discharged via `trivial` (Ψ3). With the

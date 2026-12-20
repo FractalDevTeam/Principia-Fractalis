@@ -85,7 +85,7 @@ Mercer rank-`n` decomposition + HS-tail bound). This file:
     matching the project's standard pattern of mechanical-reduction
     + isolated-named-conjecture.
 
-ZERO project axioms; ZERO `sorry`.
+ZERO project axioms; ZERO proof gaps.
 
 After this file, the bundle (a) state is:
 

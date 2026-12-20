@@ -37,7 +37,7 @@ operator is the truncated Galerkin shadow, not the full PDE-level
 What this DOES do: closes the gap between off-diagonal (Wave 24, n ≤ 1)
 and diagonal (Waves 22–23, n ≤ 3) coverage on the Galerkin shadow.
 
-ZERO project axioms. ZERO `sorry`s.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen (formalization, Wave 25 off-diagonal extension to n∈{2,3})
 Date: 2026-05-25

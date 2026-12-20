@@ -44,7 +44,7 @@ Even cleaner: take `A = 1 + π/6`, `d = 0`, `K = 2`. The bound at `k = 0`
 (ζ(0) = -1/2) and `k = 1` (ζ(-1) = -1/12) is trivial to handle if needed;
 here we just require `k ≥ K`.
 
-## What this file delivers (axiom-free, no `sorry`)
+## What this file delivers (axiom-free, no proof gaps)
 
 * `zeta_neg_nat_norm_le_bernoulli_quotient` — `‖ζ(-k)‖ ≤ |B_{k+1}|/(k+1)`
   as an exact equality from `riemannZeta_neg_nat_eq_bernoulli`.
@@ -239,7 +239,7 @@ theorem zetaShiftPolyExpBound_zero : ZetaShiftPolyExpBound 0 := by
 
 /-! ## Step 5: unconditional capstone -/
 
-/-- **HEADLINE CAPSTONE (axiom-free, no `sorry`)**: at `s = 0`, the
+/-- **HEADLINE CAPSTONE (axiom-free, no proof gaps)**: at `s = 0`, the
     Jonquières ζ-series is analytic on the convergence subdomain
     `JonquieresAnalyticDomain ∩ {z | ‖log z‖ < 2π}` **unconditionally**.
 
@@ -269,7 +269,7 @@ theorem JonquieresZetaSeriesAnalyticityHypothesis_zero :
 
 /-! ## Architecture summary
 
-**This file establishes (axiom-free, no sorry)**:
+**This file establishes (axiom-free, no proof gaps)**:
 
 * `zeta_neg_nat_norm_eq_bernoulli` — exact rewrite of `‖ζ(-k)‖` via
   the Bernoulli closed form `(-1)^k · B_{k+1}/(k+1)`.

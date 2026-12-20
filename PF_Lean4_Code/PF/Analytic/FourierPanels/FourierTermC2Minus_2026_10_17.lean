@@ -33,7 +33,7 @@ P/Q-only and do not depend on R (cos vs sin), so no genuine divergence.
 ### Three-axiom bar
 
 Every top-level declaration kernel-clean
-`[propext, Classical.choice, Quot.sound]`. No sorry.
+`[propext, Classical.choice, Quot.sound]`. No proof gaps.
 
 SPDX-License-Identifier: Apache-2.0
 Author: Pablo Cohen. 2026-10-17.

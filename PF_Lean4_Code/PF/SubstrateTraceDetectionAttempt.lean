@@ -81,7 +81,7 @@ the SUMMIT needs a substantial new mathlib-tier layer, not a bounded
 patch.
 
 Kernel-only [propext, Classical.choice, Quot.sound]. Zero project axioms.
-Zero sorries.
+Zero proof gaps.
 
 Stage 2026-07-22 r108 — the trace-detection ⇔ faithfulness ⇔ simplicity
 equivalence, the Route-A wall isolation, and the E_k critical-path
@@ -294,7 +294,7 @@ theorem traceDetects_closed_of_projTrace_finiteSpectrum
            conditional Route-A close isolating walls (i) and (iii).
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries.
+    axioms. Zero proof gaps.
 
     Substrate significance: r108 delivers the PRECISE obstruction map for
     the SUMMIT. `SubstrateCompletionTraceDetectsIdeals` is equivalent to

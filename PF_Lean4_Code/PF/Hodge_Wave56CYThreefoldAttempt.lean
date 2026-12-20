@@ -160,7 +160,7 @@ open Prop isolated as `hodge_codim2_quintic_CY3_voisin_known_case_subprop`.**
 
 ## Status
 
-Zero `sorry`. Zero project `axiom`. Only `propext`, `Classical.choice`,
+Zero proof gaps. Zero project `axiom`. Only `propext`, `Classical.choice`,
 `Quot.sound`. One single load-bearing named open `Prop`:
 `hodge_codim2_quintic_CY3_voisin_known_case_subprop`.
 -/

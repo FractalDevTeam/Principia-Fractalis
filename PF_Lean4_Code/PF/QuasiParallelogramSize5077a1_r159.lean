@@ -29,8 +29,8 @@ three 5077a1 forms have exactly five monomials; that keeps each bound to a
 HONEST SCOPE. Upper bounds only. NO lower bound, NO height inequality, NO
 secant bridge, NO parallelogram law, NO rank-3 statement.
 
-Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-07-30.
 -/

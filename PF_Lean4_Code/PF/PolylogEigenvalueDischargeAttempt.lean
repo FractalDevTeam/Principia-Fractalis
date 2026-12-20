@@ -124,7 +124,7 @@ Five concrete approaches to the spectral identification:
 
 ## Axiom budget
 
-Zero project axioms, zero sorries. All theorems below depend only on
+Zero project axioms, zero proof gaps. All theorems below depend only on
 `[propext, Classical.choice, Quot.sound]`.
 
 Stage Wave 13 — spectral identification discharge attempt.
@@ -470,7 +470,7 @@ What this file DOES is:
 
 ## Axiom budget
 
-Zero project axioms, zero sorries. All theorems below depend only on
+Zero project axioms, zero proof gaps. All theorems below depend only on
 `[propext, Classical.choice, Quot.sound]`. -/
 
 end PrincipiaTractalis.PolylogEigenvalueDischarge

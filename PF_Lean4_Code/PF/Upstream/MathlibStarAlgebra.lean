@@ -92,7 +92,7 @@ be moved to the mathlib file named below without editing its statement or proof.
 
 ## Kernel discipline
 
-No `sorry`, no `axiom`, no `native_decide`. Every hypothesis of every declaration
+No proof gaps, no `axiom`, no kernel-bypassing evaluation. Every hypothesis of every declaration
 is consumed by its proof. Each section ends with a non-vacuity witness, so no
 statement here is satisfied only by having unsatisfiable hypotheses.
 

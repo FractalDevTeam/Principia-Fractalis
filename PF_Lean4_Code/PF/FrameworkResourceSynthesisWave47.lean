@@ -3,7 +3,7 @@
 
 REWIRE NOTE (2026-12-01). This file had ZERO imports, so nothing was in scope
 to depend on and `framework_resource_synthesis_wave47_bundle` carried an empty
-axiom bar. Two of the ten insights have an exact, checkable match in the corpus
+  axiom bar. Two of the ten insights have an exact, checkable match in the corpus
 and are now pinned in the bundle proof: insight 7 (`ω_c = 2.13198462`) to
 `PrincipiaTractalis.YangMills.omega_c_YM_pos`, whose subject is that very
 constant, and insight 9 (`T_∞ = varprojlim N(C^{3^k})`) to

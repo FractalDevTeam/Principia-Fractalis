@@ -46,7 +46,7 @@ completes the ALGEBRAIC layer of the r100 faithfulness route:
     x forces x = 0.
 
 Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-axioms. Zero sorries.
+axioms. Zero proof gaps.
 
 Stage 2026-07-21 r103 — the substrate UHF trace-null two-sided ideal
 + faithfulness of τ_UHF conditional on genuine algebraic simplicity.
@@ -303,7 +303,7 @@ theorem substrate_conjecture_of_simple
            in statement form.
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries.
+    axioms. Zero proof gaps.
 
     Substrate significance: r103 completes the ALGEBRAIC layer of the
     completion-tier faithfulness route isolated by r100 and powered

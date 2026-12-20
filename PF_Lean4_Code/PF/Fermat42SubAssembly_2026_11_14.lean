@@ -9,8 +9,8 @@ Composes `fermat42Sub_caseA_reduces` + `fermat42Sub_caseB_descends`
 (and its parity mirror) with the discharged split sub-gaps and
 `fermat42Double_impossible_unconditional`.
 
-Three-axiom bar `[propext, Classical.choice, Quot.sound]`.  No `sorry`,
-no `native_decide`, no project axioms.
+Three-axiom bar `[propext, Classical.choice, Quot.sound]`.  No proof gaps,
+no kernel-bypassing evaluation, no project axioms.
 
 SPDX-License-Identifier: Apache-2.0
 Authors: Pablo Cohen. 2026-11-14.

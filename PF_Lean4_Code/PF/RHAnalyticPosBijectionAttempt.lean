@@ -97,7 +97,7 @@ contributions:
   algebraic resolvent of the `T_3^sym` operator. The bridge theorem
   (Section 3) re-expresses the open analytic content as the
   conjunction of two named conjectures, neither of which is closed.
-* No `axiom`, no `sorry`, no `admit`. `#print axioms` on the capstone
+* No `axiom`, no proof gaps, no `admit`. `#print axioms` on the capstone
   returns only `[propext, Classical.choice, Quot.sound]`.
 -/
 
@@ -444,7 +444,7 @@ What framework resources are INSUFFICIENT for a discharge:
   `RHSpectralSurjectivityConjecture` and
   `RHSpectralSurjectivityConjecture ∧ (parity of surjecting index)`.
 
-* No `axiom`, no `sorry`, no `admit`. All statements above are
+* No `axiom`, no proof gaps, no `admit`. All statements above are
   derived from existing axiom-free Lean theorems in the framework.
 
 What WOULD be needed to discharge `AnalyticPosBijectionToZetaZeros`:

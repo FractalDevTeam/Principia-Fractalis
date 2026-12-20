@@ -147,7 +147,7 @@ with proven (P5) iff exists. (P6) on the same substrate is BLOCKED
 simultaneously upgrade the zero-block to ℵ₀ many indices AND prove
 (P5) iff continues to hold uniformly.
 
-Zero project axioms, zero sorries. -/
+Zero project axioms, zero proof gaps. -/
 
 import PF.Consciousness.ConsciousnessRHBridge
 import PF.Consciousness.ConsciousnessRHBridgeWitnesses

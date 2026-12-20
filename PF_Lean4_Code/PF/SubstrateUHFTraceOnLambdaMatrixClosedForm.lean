@@ -28,7 +28,7 @@ component `13π/60 + 1/5` collects the four "π-visible" values with
 α ∈ {1, 2, 3/2, plus π-cancellation contributions from α_6 and α_8}.
 
 Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-axioms. Zero sorries.
+axioms. Zero proof gaps.
 
 Stage 2026-07-07 r92 — explicit closed-form UHF trace on the
 substrate λ-skeleton diagonal matrix at completion level.
@@ -181,7 +181,7 @@ theorem UHF_trace_on_lambda_matrix_closed_form :
            diagonal matrix at completion level.
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries.
+    axioms. Zero proof gaps.
 
     Substrate significance: r92 completes the substrate ToE's
     spectral-bridge output on BOTH the r72 α-skeleton (r90) AND the

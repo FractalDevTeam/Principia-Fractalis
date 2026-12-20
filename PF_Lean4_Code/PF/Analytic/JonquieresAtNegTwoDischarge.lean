@@ -27,7 +27,7 @@ Derivation: use `(n+1)^2 = (n+2)(n+1) - (n+1)`, then mathlib's
 
 This is **unconditional** (no named hypotheses).
 
-## What this file delivers (axiom-free, no `sorry`)
+## What this file delivers (axiom-free, no proof gaps)
 
 1. **`polyLog_neg_two_eq_rational`** — the unconditional closed form:
    `polyLog (-2) z = z(1 + z) / (1 - z)^3` for `‖z‖ < 1`.
@@ -287,7 +287,7 @@ theorem polyLog_neg_two_eq_jonquieresExpansion_at_half_of_value
 
 /-! ## Architecture summary
 
-**This file establishes (axiom-free, no `sorry`)**:
+**This file establishes (axiom-free, no proof gaps)**:
 
 * `polyLog_neg_two_eq_rational` — unconditional closed form
   `polyLog (-2) z = z(1+z) / (1-z)^3` for `‖z‖ < 1`.

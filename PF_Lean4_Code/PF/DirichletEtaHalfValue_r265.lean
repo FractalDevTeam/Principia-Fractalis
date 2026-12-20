@@ -38,7 +38,7 @@ via the classical identity `η(s) = (1 - 2^{1-s}) · ζ(s)`.
 * IS a packaging brick making `dirichletEtaHalf` a first-class real
   number in the corpus.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.DirichletEtaHalfPositive_r264

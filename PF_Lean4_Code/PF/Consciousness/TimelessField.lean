@@ -5,7 +5,7 @@ Formalization of Chapter 4 (`ch04_timeless_field.tex`) of Principia Fractalis.
 
 ## What this file provides
 
-A structural skeleton — Lean-form, axiom-free, sorry-free — for the
+A structural skeleton — Lean-form, axiom-free, proof gaps-free — for the
 **Timeless Field** `T_∞`:
 ```
   T_∞ = lim_{k ∈ ℕ} (N(H_k) ⊗_min F_α)        (ch04 Def 4.6)
@@ -23,7 +23,7 @@ The deep theorems (existence of the projective limit as a nuclear C*-algebra,
 K-theory `K_0 ≅ ℤ[1/3]`, Theorem of spacetime-from-automorphisms,
 Theorem of consciousness phase transition at `ch_2 > 0.95`) are stated as
 `Prop`-valued definitions, ready to be discharged by future work without
-introducing axioms or `sorry`.
+introducing axioms or proof gaps.
 
 What is **proved** here (axiom-free):
 * `TimelessFieldLevel k = EuclideanSpace ℂ (Fin (3^k))` is well-defined.

@@ -46,7 +46,7 @@ The conditional-on-boundary-nonvanishing form is Pabs's PART VIII: the
 boundary condition is exactly the remaining numerical dependency; the
 argument-principle theorem itself is what r327 removes as a corpus gap.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`.
 Zero project axioms.
 
 SPDX-License-Identifier: Apache-2.0

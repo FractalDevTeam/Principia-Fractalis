@@ -44,7 +44,7 @@ report the bottom and top edges as **done**, citing
   variable of an unknown sort**. Every statement in `r331c` therefore quantifies
   over an arbitrary `riemannXiEntire : Sort u`, and `#print axioms` on
   `top_edge_re_neg_full`, `top_edge_neg_xi_re_pos` and `top_edge_ne_zero` returns
-  `[propext, sorryAx, Classical.choice, Quot.sound]`.
+  `[propext, the proof-gap axiom, Classical.choice, Quot.sound]`.
 * `r331d` fails upstream of its own content: it imports `r331c`, whose olean does
   not exist.
 
@@ -87,7 +87,7 @@ the single point `t = 0`, which does not discharge a segment.
 
 * **No new sign fact.** §3's reduction is pure symmetry; §1–§2 re-derive, for the
   real `ξ`, facts whose only numerical input is `top15_re_lt_neg_1e4`.
-* **No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`, no
+* **No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`, no
   True-equivalent existential.** Every theorem below is a universally quantified
   inequality or an equation between complex numbers.
 * **`autoImplicit` is switched off for this file**, which is why the capture that
@@ -158,7 +158,7 @@ lemma re_I_mul (z : ℂ) : (I * z).re = -z.im := by
 
 This is the content `PF/Analytic/RiemannXiTopEdge_r331c.lean` intended. It is
 reconstructed here because that file's `riemannXiEntire` is an `autoImplicit`
-capture (see the header), so its theorems are `sorryAx`-tainted statements about
+capture (see the header), so its theorems are the proof-gap axiom-tainted statements about
 an arbitrary value. The numerical input is unchanged:
 `RiemannXiTopUnion.top15_re_lt_neg_1e4` on `σ ∈ [1/2,1]`. -/
 

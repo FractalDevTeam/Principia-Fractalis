@@ -49,7 +49,7 @@ explicit and pins concrete σ-values.
 * IS a framework-generic structural clarification of the substrate's
   degenerate branch on the reverse direction.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.SigmaSymmetries_r240

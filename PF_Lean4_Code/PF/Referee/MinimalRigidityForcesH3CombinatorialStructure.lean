@@ -50,7 +50,7 @@ by the substrate. The H₃ Coxeter number is forced to α_YM · α_HN.
 The icosahedral H₃ root system is a substrate-rigid object in the
 framework's algebraic skeleton.
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen. 2026-06-11.
 -/

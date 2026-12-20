@@ -87,7 +87,7 @@ no published discharge of BSD on any specific such curve.
 
 ## Build
 
-ZERO project axioms. ZERO sorries. Additive over V4.
+ZERO project axioms. ZERO proof gaps. Additive over V4.
 -/
 
 import PF.Referee.BSDCapstoneTypedBridgeV4

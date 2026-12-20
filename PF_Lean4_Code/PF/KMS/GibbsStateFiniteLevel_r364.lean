@@ -45,7 +45,7 @@ trivial, `Tr(X) = 0`, and the normalisation is undefined. Every substrate level
 ## Three-axiom bar
 
 Every top-level declaration prints `[propext, Classical.choice, Quot.sound]`.
-No sorry, no native_decide, no project axioms.
+No proof gaps, no kernel-bypassing evaluation, no project axioms.
 
 SPDX-License-Identifier: Apache-2.0
 Author: Pablo Cohen. 2026-10-28.

@@ -32,7 +32,7 @@ SINGLE remaining atomic fact: `PositiveOnLineZetaZeroOrdinatesNonempty`
 
 ## Axiom budget
 
-Zero project axioms, zero sorries. Theorems depend only on
+Zero project axioms, zero proof gaps. Theorems depend only on
 `[propext, Classical.choice, Quot.sound]`.
 -/
 

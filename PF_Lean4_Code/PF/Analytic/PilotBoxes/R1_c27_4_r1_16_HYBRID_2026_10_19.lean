@@ -39,7 +39,7 @@ Neither panel scheme closes Gate-1 at `c = 27/4` alone. All range-brick gives
 segments 1-2, range-brick on 3-6) gives `0.69289757`, passing by `0.05710`.
 See the assemble module for the structural reason the crossover exists.
 
-No sorry, native_decide, axiom, Prop := True. autoImplicit off. Additive.
+No proof gaps, kernel-bypassing evaluation, axiom, Prop := True. autoImplicit off. Additive.
 
 SPDX-License-Identifier: Apache-2.0
 Author: Pablo Cohen. 2026-10-19.

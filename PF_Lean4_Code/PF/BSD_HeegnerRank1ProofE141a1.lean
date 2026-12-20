@@ -140,7 +140,7 @@ delivers the per-curve content ready for that upgrade.
 
 Axiom-free. `#print axioms` returns only
 `[propext, Classical.choice, Quot.sound]`. Zero `axiom`,
-zero `sorry`, zero `admit`.
+zero proof gaps, zero `admit`.
 -/
 
 import PF.BSD_RankWitnessTypedUpgrade

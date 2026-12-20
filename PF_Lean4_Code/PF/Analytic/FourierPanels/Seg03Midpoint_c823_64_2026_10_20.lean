@@ -24,7 +24,7 @@ TIGHTER (midpoint error scales as `(b-a)³` vs the zeroth-order spread
 `(b-a) · (max − min)`) AND SHORTER per panel.
 
 Three-axiom bar: every top-level declaration prints
-`[propext, Classical.choice, Quot.sound]`. No sorry, no native_decide,
+`[propext, Classical.choice, Quot.sound]`. No proof gaps, no kernel-bypassing evaluation,
 no `interval` tactic, no project axioms.
 
 SPDX-License-Identifier: Apache-2.0

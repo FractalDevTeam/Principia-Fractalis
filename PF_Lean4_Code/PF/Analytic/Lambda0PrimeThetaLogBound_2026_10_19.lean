@@ -55,7 +55,7 @@ So the `c = 55/8` box passes with **2.9x headroom**, and Gate-2 never binds
 again up to `t ≈ 14.974`. (`t = 15`, R3's top, lands at `2.0052` — just over;
 see the note for the `Λ₀`-side follow-on that covers it.)
 
-No sorry, native_decide, axiom, Prop := True. autoImplicit off. Additive.
+No proof gaps, kernel-bypassing evaluation, axiom, Prop := True. autoImplicit off. Additive.
 
 SPDX-License-Identifier: Apache-2.0
 Author: Pablo Cohen. 2026-10-19.

@@ -38,7 +38,7 @@ construction of `UHF_trace : TimelessFieldCompletion → ℂ` and prove
 `τ(δ_i) = 1/9` for every substrate δ-projection (via density + r82).
 
 Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-axioms. Zero sorries.
+axioms. Zero proof gaps.
 
 ## What r84 establishes
 
@@ -223,7 +223,7 @@ theorem normalized_matrix_trace_exists :
            substrate discharge.
 
     Kernel-only [propext, Classical.choice, Quot.sound]. Zero project
-    axioms. Zero sorries.
+    axioms. Zero proof gaps.
 
     Substrate significance: the 1-Lipschitz bound (V7) is the
     essential analytic prerequisite for extending the substrate

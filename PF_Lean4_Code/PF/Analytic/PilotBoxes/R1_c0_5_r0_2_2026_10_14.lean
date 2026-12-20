@@ -15,7 +15,7 @@ Uses the tighter uniform bounds `‖Λ₀‖, ‖deriv Λ₀‖ ≤ 2/21` from
 Covers `t ∈ [3/10, 7/10]` of R1 — 4× wider than the first pilot box
 (`[9/20, 11/20]`, width 1/10).
 
-No sorry, native_decide, axiom, Prop := True. autoImplicit off. Additive.
+No proof gaps, kernel-bypassing evaluation, axiom, Prop := True. autoImplicit off. Additive.
 
 SPDX-License-Identifier: Apache-2.0
 Author: Pablo Cohen. 2026-10-14.

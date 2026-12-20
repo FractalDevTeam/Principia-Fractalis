@@ -40,7 +40,7 @@ the substrate-rigidity. This is a fourth substrate connection
 (after the IBM Galois pair, the IIT Φ threshold, and the
 consciousness mass bridge).
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen. 2026-06-11.
 -/

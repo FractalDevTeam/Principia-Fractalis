@@ -8,7 +8,7 @@ Date: November 22, 2026
 `PF/AxiomElimination_Definitions.lean` declares itself an axiom-elimination
 file -- "These are NOT true axioms - they're lazily axiomatized definitions!"
 -- and replaces six axioms with theorems. It has **0 `axiom`** and **0
-`sorry`**, so every grep-based gate in the repository reports it clean.
+proof gaps**, so every grep-based gate in the repository reports it clean.
 
 It has also never been compiled. Its module sat outside the `lean_lib PF`
 target, which until 2026-11-21 carried no `globs`, so only the root module's

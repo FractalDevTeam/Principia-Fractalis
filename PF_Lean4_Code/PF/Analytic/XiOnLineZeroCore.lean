@@ -3,8 +3,8 @@
 
 Core layer for milestone B5 (r120): analytic glue between the B4
 quadrature bricks (`PF.Analytic.XiQuadrature`) and the vendored
-kernel-verified interval engine.  Zero project axioms, zero sorries,
-no `native_decide`.
+kernel-verified interval engine.  Zero project axioms, zero proof gaps,
+no kernel-bypassing evaluation.
 -/
 
 import PF.Analytic.XiQuadrature

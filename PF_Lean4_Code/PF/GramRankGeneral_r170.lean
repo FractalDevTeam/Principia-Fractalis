@@ -30,8 +30,8 @@ bound, for any curve and any `n`.
 The bi-additivity hypothesis is exactly what r167 supplies via Jordan–von
 Neumann, and `symm` is immediate from the definition of the height pairing.
 
-Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-07-31.
 -/

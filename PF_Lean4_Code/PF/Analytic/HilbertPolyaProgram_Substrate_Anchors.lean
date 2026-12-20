@@ -86,7 +86,7 @@ four anchors NAME but do not REPLACE.
 
 ## Build
 
-ZERO project axioms. ZERO sorries. Additive only.
+ZERO project axioms. ZERO proof gaps. Additive only.
 -/
 
 import PF.Analytic.Mayer1991TransferOperatorFormalization

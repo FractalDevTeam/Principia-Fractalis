@@ -122,7 +122,7 @@ identifying `alpha_of_class ClassP = √2` and
 
 ## Axiom budget
 
-Zero project axioms, zero sorries. All theorems depend only on
+Zero project axioms, zero proof gaps. All theorems depend only on
 `[propext, Classical.choice, Quot.sound]`.
 -/
 

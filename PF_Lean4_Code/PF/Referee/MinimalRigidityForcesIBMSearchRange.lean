@@ -31,7 +31,7 @@ substrate-forced α-values all sit within the IBM hardware-detectable
 range (except NS, which is outside as a structural outlier). The IBM
 hardware can in principle measure 8 of the 9 substrate-forced α-values.
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen. 2026-06-11.
 -/

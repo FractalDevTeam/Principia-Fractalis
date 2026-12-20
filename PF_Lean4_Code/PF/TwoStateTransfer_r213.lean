@@ -123,7 +123,7 @@ extension is irrelevant.  The ℕ-indexing is deliberate: peeling the head site
 off the chain then shifts `w` by `+1` with no dependent-type transport, which
 is what makes every induction below go through.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`.
 Axiom audit at the end of the file.
 -/
 

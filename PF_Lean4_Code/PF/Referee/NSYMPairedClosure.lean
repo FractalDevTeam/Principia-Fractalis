@@ -124,7 +124,7 @@ Clay residuals named in the framework as algebraically linked through
 
 ## Build
 
-ZERO `axiom`, ZERO `sorry`, ZERO `admit`. Kernel-only
+ZERO `axiom`, ZERO proof gaps, ZERO `admit`. Kernel-only
 `[propext, Classical.choice, Quot.sound]`.
 
 Author: Pablo Cohen (formalization, paired-closure dispatch).

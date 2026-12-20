@@ -112,7 +112,7 @@ pattern but applied to the load-bearing surjectivity residual.
 
 ## Build
 
-ZERO project axioms. ZERO sorries. Composes existing axiom-free
+ZERO project axioms. ZERO proof gaps. Composes existing axiom-free
 content by exact name. Depends on:
   * `PF.Referee.RHCapstoneTypedBridgeV2` — V2 to re-export.
   * `PF.Analytic.HilbertPolyaIdentificationPrecise` — 4 typed HP

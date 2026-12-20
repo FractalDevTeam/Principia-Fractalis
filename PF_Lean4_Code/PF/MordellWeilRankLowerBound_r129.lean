@@ -31,8 +31,8 @@ which mathlib does not yet have (M. Stoll's height/descent pipeline is in
 progress upstream as of 2026). Stated for any `AddCommGroup` so it applies to
 `WeierstrassCurve.Affine.Point` over any field.
 
-Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`, no project
-axioms, no `native_decide`.
+Kernel axioms `[propext, Classical.choice, Quot.sound]`; no proof gaps, no project
+axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-07-27.
 -/

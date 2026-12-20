@@ -36,7 +36,7 @@ original 11 invariants must also survive these 17, and the entire
 α-table is a downstream consequence of the 13-condition substrate-rigidity
 hypothesis set.
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen. 2026-06-11.
 -/

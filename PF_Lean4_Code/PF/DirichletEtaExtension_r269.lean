@@ -47,7 +47,7 @@ Downstream:
 * IS the total-function bridge from r267's absolute-convergence
   `dirichletEta` to the value at s = 1/2 needed by r266.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.DirichletEtaZetaIdentity_r268

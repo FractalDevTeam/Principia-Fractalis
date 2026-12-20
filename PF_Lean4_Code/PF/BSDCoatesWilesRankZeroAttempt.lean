@@ -74,7 +74,7 @@ theorem**.
 
 ## Build
 
-ZERO project axioms. ZERO sorries. The conclusion uses only the encoded
+ZERO project axioms. ZERO proof gaps. The conclusion uses only the encoded
 hypotheses, applied via `.elim` / `.mp`. No `decide` on the BSD
 implication itself — only on the LMFDB-anchored conductor and CM tag.
 

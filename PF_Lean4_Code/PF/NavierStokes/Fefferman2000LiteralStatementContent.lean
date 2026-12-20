@@ -71,7 +71,7 @@ statement (B) is the **unforced** one.
 And it does not touch the 31-file `PF/NavierStokes/FujitaKato1964/` layer, which
 contains real mathematics — Leray-projector Fourier symbols and their
 idempotence, heat-semigroup multipliers, convective-derivative components,
-Schwartz and Sobolev machinery — with zero `sorry` and zero `: True`. The
+Schwartz and Sobolev machinery — with zero proof gaps and zero `: True`. The
 defect is localised to these four Props, and a reading that smeared that layer
 would itself be an error.
 

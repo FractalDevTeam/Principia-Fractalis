@@ -42,7 +42,7 @@ Two consequences for the substrate-as-TOE thesis:
    matched at 10⁻³ precision. The parametric version certifies this
    was not retrofit.
 
-ZERO project axioms. ZERO sorries.
+ZERO project axioms. ZERO proof gaps.
 
 Author: Pablo Cohen. 2026-06-11.
 -/

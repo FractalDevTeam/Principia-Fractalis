@@ -73,8 +73,8 @@ narrative with one citable constant.
   the same distinction `codex/LEAD_CH2_FROM_H3_2026-11-01.md` draws for
   `ch2 = 19/20`, and it is drawn the same way here deliberately.
 
-Axiom budget: `[propext, Classical.choice, Quot.sound]`. Zero sorries, zero
-project axioms, zero `native_decide`.
+Axiom budget: `[propext, Classical.choice, Quot.sound]`. Zero proof gaps, zero
+project axioms, zero kernel-bypassing evaluation.
 -/
 import PF.Analytic.BCleanPhaseIdentity
 import PF.H3CoxeterOrigin

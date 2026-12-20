@@ -77,7 +77,7 @@ That position is:
 Framework-first: no per-clause fragmentation, one theorem, one
 citation. Standard mathematical-citation pattern per doctrine.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True` (all four
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True` (all four
 conjuncts are actual substrate/mathlib content, not typed-open anchors).
 Kernel-only.
 -/

@@ -71,7 +71,7 @@ one; what is refuted is every comparison that goes through functions on points,
 which is the only comparison the sketch offers and the only one under which the
 two sides are comparable at all.
 
-No `sorry`, no `native_decide`, no project axioms.
+No proof gaps, no kernel-bypassing evaluation, no project axioms.
 -/
 import PF.Grothendieck.FractalLevelAlgebra_2026_11_30
 import PF.SubstrateNotCommutative_r217

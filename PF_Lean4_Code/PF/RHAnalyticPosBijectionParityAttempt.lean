@@ -134,7 +134,7 @@ A **parity-caveat discharge by substrate re-indexing**:
   even indices" property which we record explicitly
   (`pos47Parity_non_constant_on_even`).
 
-* No `axiom`, no `sorry`, no `admit`. `#print axioms` on the capstone
+* No `axiom`, no proof gaps, no `admit`. `#print axioms` on the capstone
   returns only `[propext, Classical.choice, Quot.sound]`.
 -/
 

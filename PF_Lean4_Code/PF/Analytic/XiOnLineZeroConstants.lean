@@ -3,7 +3,7 @@
 
 Kernel-certified transcendental constants for the r120 B5 certificate,
 via the vendored interval engine (`approx` + `Interval.approx_le` +
-`decide +kernel`).  NO `native_decide`.
+`decide +kernel`).  NO kernel-bypassing evaluation.
 -/
 
 import PF.Analytic.XiOnLineZeroCore

@@ -21,7 +21,7 @@ exactly in the pattern the spike validated:
   * `pi_lt_3_15`   : `π < 3.15`
   * `exp_one_gt_2_7` : `2.7 < Real.exp 1`
 
-## Corpus discipline — the `native_decide` ban
+## Corpus discipline — the kernel-bypassing evaluation ban
 
 Certification is via the `@[approx]` instrumentation (`by approx`) +
 the decidable-interval-order bridges `Interval.approx_lt` /
@@ -29,11 +29,11 @@ the decidable-interval-order bridges `Interval.approx_lt` /
 
 The library's convenience `interval` tactic
 (`Interval/Tactic/Interval.lean`) is BANNED in the corpus: it is
-documented to use `native_decide` (trust-the-compiler /
+documented to use kernel-bypassing evaluation (trust-the-compiler /
 `Lean.ofReduceBool`), which breaks the corpus axiom budget. It is NOT
 imported here; do not import it from any consumed corpus file.
 
-ZERO project axioms, ZERO sorries; both #print axioms outputs exactly
+ZERO project axioms, ZERO proof gaps; both #print axioms outputs exactly
 `[propext, Classical.choice, Quot.sound]`.
 -/
 
@@ -51,7 +51,7 @@ open scoped Real
 
 /-- Kernel-certified `π < 3.15` via the vendored interval engine:
 tight interval enclosure `Interval.pi`, decidable interval `<`
-discharged by `decide +kernel` (NO `native_decide`). -/
+discharged by `decide +kernel` (NO kernel-bypassing evaluation). -/
 theorem pi_lt_3_15 : (π : ℝ) < 3.15 := by
   refine Interval.approx_lt Interval.pi ((3.15 : Interval)) π 3.15
     Interval.approx_pi (by approx) ?_
@@ -61,7 +61,7 @@ theorem pi_lt_3_15 : (π : ℝ) < 3.15 := by
 
 /-- Kernel-certified `2.7 < Real.exp 1` via one interval `exp`
 evaluation (`exp_series_16`), again discharged by `decide +kernel`
-(NO `native_decide`). -/
+(NO kernel-bypassing evaluation). -/
 theorem exp_one_gt_2_7 : (2.7 : ℝ) < Real.exp 1 := by
   refine Interval.approx_lt ((2.7 : Interval)) ((1 : Interval).exp) 2.7 (Real.exp 1)
     (by approx) (Interval.mem_approx_exp (by approx)) ?_

@@ -127,13 +127,13 @@ by the existential quantification over `(α, eigenvalues)` in this file.
     up to conjugate symmetry). We DO NOT prove this here — it is the
     same oracle data the sub-decomposition file already parameterises
     over.
-  * No new axioms. No new sorries. Each discharge is constructive
+  * No new axioms. No new proof gaps. Each discharge is constructive
     (gives an explicit witness) and computable from the framework's
     pre-existing `eigenvalueToT` formula.
 
 ## Build
 
-ZERO project axioms. ZERO sorries. Constructive base-case discharge.
+ZERO project axioms. ZERO proof gaps. Constructive base-case discharge.
 
 Depends on:
   * `PF.RHSurjectivityConjecture` — for `ScalingParameter`,
@@ -430,7 +430,7 @@ theorem onLineSurjectivityClause_via_per_zero_cascade
       such an oracle (it is the standard Hardy 1914 + Riemann-Siegel
       fact). The discharge thus reduces C3 on the CONSTRUCTED WITNESS
       to the existence of a positive complete oracle for ζ-zeros.
-    * No new axioms. No new sorries.
+    * No new axioms. No new proof gaps.
 
     **CONTRIBUTION**: First PF CONCRETE-WITNESS axiom-free discharge of:
     * The k = 0 base case of the per-zero cascade

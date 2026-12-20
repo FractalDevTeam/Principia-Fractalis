@@ -19,8 +19,8 @@ the single-curve duplication argument on 37a1 and discharge
 HONEST SCOPE. Height API only. No elliptic curves appear; nothing here
 certifies any point as non-torsion.
 
-Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`, no
-project axioms, no `native_decide`.
+Kernel axioms `[propext, Classical.choice, Quot.sound]`; no proof gaps, no
+project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-07-27.
 -/

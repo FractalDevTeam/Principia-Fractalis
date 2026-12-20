@@ -86,7 +86,7 @@ What this file delivers, axiom-free:
   documentation. The gap is NARROWED in clarity, NOT in
   proof-content.
 
-ZERO project axioms. ZERO `sorry`s. ZERO `admit`s.
+ZERO project axioms. ZERO proof gaps. ZERO `admit`s.
 
 Author: Pablo Cohen (formalization, Wave 47C+ Layer 2.b skeleton)
 Date: 2026-05-30

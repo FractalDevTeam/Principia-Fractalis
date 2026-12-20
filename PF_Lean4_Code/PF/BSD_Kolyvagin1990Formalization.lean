@@ -156,7 +156,7 @@ precisely and bridges to the substrate-level rank-1 cascade.
 
 ## Status
 
-Axiom-free. Zero `axiom`, zero `sorry`, zero `admit`. The general
+Axiom-free. Zero `axiom`, zero proof gaps, zero `admit`. The general
 case is a named typed Prop encoding the published 35-year-old
 Kolyvagin Euler-systems theorem. Mathlib at HEAD does not formalise
 this; the residual is CONCRETELY about that one published theorem

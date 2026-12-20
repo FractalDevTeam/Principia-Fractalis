@@ -41,7 +41,7 @@ re-deriving it.
   the eleven invariants do not determine the offset. What changes is that the
   offset is no longer a bare number — it is fixed by one stated trace law.
 
-Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`, no project
+Kernel axioms `[propext, Classical.choice, Quot.sound]`; no proof gaps, no project
 axioms.
 -/
 import Mathlib.Analysis.SpecialFunctions.Sqrt

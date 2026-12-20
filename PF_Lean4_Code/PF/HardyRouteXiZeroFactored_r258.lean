@@ -45,7 +45,7 @@ r261 — sign of `Xi 0` reduces to sign of `(riemannZeta (1/2 : ℂ)).re`.
 * IS a concrete substrate advance on r257's Xi machine, threading
   mathlib's `Λ = Gammaℝ · ζ` into the Route B path.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.HardyRouteXiEvenness_r257

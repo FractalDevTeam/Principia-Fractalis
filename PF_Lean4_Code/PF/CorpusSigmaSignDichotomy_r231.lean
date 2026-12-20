@@ -47,7 +47,7 @@ the decay tier — a sign flip forced by the half-period translation
   "elevate equally from all pillars" — one theorem, nine pillars, all
   substrate signatures at once.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.AlphaPSigmaNegative_r225

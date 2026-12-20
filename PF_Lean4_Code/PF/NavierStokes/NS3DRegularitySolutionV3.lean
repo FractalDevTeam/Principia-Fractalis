@@ -87,7 +87,7 @@ axiom-free at substrate scope:
 
 ## Status
 
-Axiom-free. Zero `axiom`, zero `sorry`, zero `admit`.
+Axiom-free. Zero `axiom`, zero proof gaps, zero `admit`.
 
 Author: Pablo Cohen (formalization, NS3DRegularitySolutionV3)
 Date: 2026-06-04

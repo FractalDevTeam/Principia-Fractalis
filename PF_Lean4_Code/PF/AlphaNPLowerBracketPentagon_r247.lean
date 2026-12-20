@@ -70,7 +70,7 @@ corpus pillars sharp-bracketed against exact substrate values:
 * IS the fifth sharp substrate bracket, tying NP above the r237 pentagon-
   golden value.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.AlphaNPSigmaPositive_r227

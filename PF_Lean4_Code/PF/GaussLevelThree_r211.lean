@@ -44,7 +44,7 @@ Further, as in r209 and r210:
   false.
 * The bound is a BERNOULLI (i.i.d. product) weighting on three-digit cylinders,
   never the Gibbs / equilibrium state, hence never sharp.
-* No `sorry`, no `native_decide`, no project axioms.  All results reduce to
+* No proof gaps, no kernel-bypassing evaluation, no project axioms.  All results reduce to
   `[propext, Classical.choice, Quot.sound]`.
 
 ## The level-3 constants

@@ -44,8 +44,8 @@ to be integral, and verified by `expand() == 0`; see
 HONEST SCOPE.  Divisibility control only.  NO size bounds, NO height
 inequality, NO secant bridge, NO parallelogram law, NO rank-3 statement.
 
-Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-07-30.
 -/

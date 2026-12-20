@@ -86,7 +86,7 @@ eigenvalue of any specific operator.
 
 ## Axiom budget
 
-Zero project axioms, zero sorries. All theorems below depend only on
+Zero project axioms, zero proof gaps. All theorems below depend only on
 `[propext, Classical.choice, Quot.sound]`.
 
 Stage Wave 17 — reformulation pass (post-refutation closure).
@@ -366,7 +366,7 @@ content.
 
 ## Axiom budget
 
-Zero project axioms, zero sorries. -/
+Zero project axioms, zero proof gaps. -/
 
 end PrincipiaTractalis.PolylogReformulated
 

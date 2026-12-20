@@ -31,8 +31,8 @@ Connecting §1 to `E(ℚ)` for `E : y² = x³ - x` still needs the
 `Rat.num`/`Rat.den` bookkeeping, done in
 `Ch24DescentSub2TorsionRatBridge_2026_11_14` (to follow).
 
-Three-axiom bar: `[propext, Classical.choice, Quot.sound]`.  No `sorry`,
-no project axioms, no `native_decide`.
+Three-axiom bar: `[propext, Classical.choice, Quot.sound]`.  No proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Authors: Pablo Cohen. 2026-11-14.
 -/

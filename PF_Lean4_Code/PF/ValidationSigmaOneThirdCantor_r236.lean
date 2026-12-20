@@ -67,7 +67,7 @@ the r232 / r233 precedent (α_HN = 5 as 10th canonical pillar; α = 0 as
 ζ-validation instance). α = 1/3 is not a Millennium pillar; it is the
 Cantor-equivalent case where the substrate reproduces `log 2 / log 3`.
 
-No `sorry`, no `native_decide`, no `axiom`, no `Prop := True`. Kernel-only.
+No proof gaps, no kernel-bypassing evaluation, no `axiom`, no `Prop := True`. Kernel-only.
 -/
 
 import PF.ValidationCantorHausdorff_r234

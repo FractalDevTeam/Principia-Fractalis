@@ -32,8 +32,8 @@ Contents:
 * `trace_eq_residues` — **the trace formula**: chained with r188b,
   `Σ'_m A[m,m] = Σ_k w_k(x_k)/(1 − φ_k'(x_k))`.
 
-Kernel axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`,
-no project axioms, no `native_decide`.
+Kernel axioms `[propext, Classical.choice, Quot.sound]`; no proof gaps,
+no project axioms, no kernel-bypassing evaluation.
 
 Author: Pablo Cohen. 2026-08-03.
 -/

@@ -23,7 +23,7 @@ Derivation via the descending-factorial decomposition
 plus mathlib's `hasSum_choose_mul_geometric_of_norm_lt_one` at
 `k = 1, 2, 3, 4`.
 
-## What this file delivers (axiom-free, no `sorry`)
+## What this file delivers (axiom-free, no proof gaps)
 
 1. **`polyLog_neg_four_eq_rational`** — the unconditional closed form:
    `polyLog (-4) z = z(1 + 11z + 11z² + z³) / (1 - z)^5` for `‖z‖ < 1`.
@@ -431,7 +431,7 @@ theorem polyLog_neg_four_eq_jonquieresExpansion_at_half_of_value
 
 /-! ## Architecture summary
 
-**This file establishes (axiom-free, no `sorry`)**:
+**This file establishes (axiom-free, no proof gaps)**:
 
 * `polyLog_neg_four_eq_rational` — unconditional closed form
   `polyLog (-4) z = z(1+11z+11z²+z³) / (1-z)^5` for `‖z‖ < 1`. The

@@ -28,7 +28,7 @@ We instantiate it on SU(2), obtaining a left-invariant probability measure.
 * Translation to the Wilson lattice measure (step 2, next file).
 
 Three-axiom bar: every declaration kernel-clean
-`[propext, Classical.choice, Quot.sound]`. No sorry.
+`[propext, Classical.choice, Quot.sound]`. No proof gaps.
 
 SPDX-License-Identifier: Apache-2.0
 Author: Pablo Cohen. 2026-10-17.

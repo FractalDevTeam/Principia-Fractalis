@@ -69,7 +69,7 @@ shows that the typed predicate (vacuously) implies the original
 
 ## Build
 
-ZERO project axioms. ZERO sorries. Pure structural upgrade.
+ZERO project axioms. ZERO proof gaps. Pure structural upgrade.
 
 Depends on:
   * `PF.AlgebraicGeometry.CycleClassMapAtCodim2Attempt` —

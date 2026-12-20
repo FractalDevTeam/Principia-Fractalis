@@ -111,7 +111,7 @@ the framework. This file does NOT execute that reshaping — it
 documents WHY the current 6 do not collapse and what would have to
 change for them to.
 
-Status: NO sorry, NO project axiom. All discharged content provable
+Status: NO proof gaps, NO project axiom. All discharged content provable
 in the framework today.
 
 Stage L26 — Cross-problem equivalence attack (honest negative).
@@ -456,7 +456,7 @@ theorem universalSpectralConvergence_discharges_four_placeholders :
     (Polylog, RH-Surj) remain shape-distinct and constitute the
     framework's load-bearing open content.
 
-    Axiom-free; no `sorry`. -/
+    Axiom-free; no proof gaps. -/
 theorem cross_problem_equivalence_attack_final :
     -- (1) 4-collapse: the 4 placeholder Lean Props all hold,
     --     axiom-free, and are discharged by the universal placeholder.
