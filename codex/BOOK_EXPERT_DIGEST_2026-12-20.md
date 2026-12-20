@@ -2117,3 +2117,106 @@ Also lists ch²_crit = 0.95 and κ = 5e-6 without caveat.
   (all consciousness/XENON/fMRI); NOT PROVEN AND OPEN (RH, PvNP, NS,
   Hodge); REFUTED (CR lemma); SUPERSEDED (old Re_c values; the 11-24 scale
   note). Figures themselves not inspected by me (PNG).
+
+## Appendices I, J, M (Lean cross-reference, refinement pass, ToE diagram)
+
+### appI_lean_cross_reference.tex (772) — Lean Theorem Cross-Reference
+- One-row-per-chapter map claim → Lean theorem (+ Coq column), pinned to
+  HEAD 42990ea ("4030 jobs") with update paragraphs 08-04 (4,701), 08-05
+  (4,724 @13369b35), 09-12 (5,105 @36b75b1b; **substrate rigidity
+  `T_infinity_rigidity` = first Lean formalization of Glimm 1960 UHF
+  classification at 3^∞**; `fractalResonance_alpha_zero_eq_riemannZeta`;
+  α=0 analytic continuation with residue 1 — α≠0 continuation
+  deliberately NOT stated as Lean object, "genuine open research
+  problem"), 11-16 EOD (27 files, ToE meta-capstone 10-conjunct), 11-24
+  (corrections + re-pin: 10,862 modules / 9,497 compiled; substantive
+  5,955/5,956, only `Box900Bridge_t14p5` blocked on compute; **lakefile
+  had no `globs` until 11-22 so 1,438 modules had never compiled**;
+  citation gate 778 tokens / 428 PF theorems / 428 resident).
+- **11-24 corrections**: NS "substantively closed at Young" withdrawn;
+  `Clay_NavierStokes_Standard PF_NSEncodingSubstrate` is VACUOUS (carriers
+  Unit, isSchwartzDivFree := True, bound free by Hadamard
+  submultiplicativity) — `NavierStokesCapstoneDisclosure_2026_11_21`
+  proves ↔ True; faithful encoding ≡ Fefferman's statement, NOT
+  discharged. **Poincaré Clay-standard VACUOUS**: SmoothThreeManifold := ℝ,
+  isClosed a := 0<a, isSimplyConnected a := a=1, isDiffeomorphicToS3 :=
+  Σ(2/3)ⁿ = 3 — contract is "3 = 3 at a = 1"
+  (`poincare_contract_unfolds_to_series_identity`,
+  ToECapstoneVacuityDisclosure_2026_11_22; ledger "TRUE, and NOT the
+  Poincaré conjecture"); Perelman dates fixed 2002–03. Fermat: 4 genuine
+  (mathlib not_fermat_42 sum; PF not_fermat_42_sub difference — #46025
+  closed unmerged; fermatLastTheoremThree; 3|n ∨ 4|n via mono), typed
+  Standard contract VACUOUS (holds _ := True). P vs NP V2 `Literal_P_neq_
+  NP_V2` provably FALSE (`not_Literal_P_neq_NP_V2_under_True_placeholder`);
+  V4 pivot. YM "substantive core" was witnessable by (1/10ⁿ, Fin(n+1)) —
+  discharged trivially, pivot to DeepSubstantiveCore (ProbabilityMeasure ℝ
+  convergence, Wilson plaquette ⟨P⟩ ≈ 0.613 anchor). CI gate: 1,223 runs,
+  0 successes before 11-16 (cancel-in-progress on ref; 60-min timeout) —
+  fixed 402dd508 / f318b58c. Mathlib: #42093/#42095/#42100 open
+  mergeable unreviewed; #42101, #46025 closed.
+- ToE meta-capstone table (10 conjuncts): YM H₃ scaling
+  (α_YM = π/(10·(π/h(H₃))) + 1 — i.e. 1+1 = 2, **a π/10-shaped
+  tautology**); RH 4/5 Dirichlet-1858 (open: abscissa + universal-s); BSD
+  10-curve rank ≥ 1 bundle (+5 unbundled = 15); Hodge CY4 slices + quintic
+  4-fold (open: Voisin R2, dim ≥ 5); PvNP V4 position; YM three-tier; NS
+  disclosure; Poincaré disclosure; Fermat 4+1; nine α-identities. "Does
+  not claim to close the six open Clay axes."
+- Per-chapter tables: many rows "— (descriptive; no Lean module)" (ch05
+  Peixoto, ch14–19 spectral theory chapters, ch30, ch33, ch34, ch35).
+  Cosmology rows cite `naive_vs_observed_ratio_log` (log of a ratio of
+  two numerals), `hubble_framework_brackets_local_and_cmb` (67.4 < 69.8 <
+  73.0 — arithmetic), `darkEnergyDensity_in_bracket` — all arithmetic
+  tier. BSD bounded-encoding row (09-12): honest-rewrite charter;
+  `RankWitnessTyped E 1` ignores E; deprecated overclaim names retained.
+  Coq parity table "Y" on 13 rows — **ledger 08-02: Coq column is
+  structural-shape parity (`exact I`), not independent verification; real
+  Coq layer is PF_Real/ (110 theorems — ch34 says 141 Qed; count drift)**;
+  "A clean Lean elaboration does not upgrade scope; ch34 ledger governs;
+  this appendix is a map, not a certificate." Reproduction block still
+  says "4030 jobs" and `cd PF_Coq` (actual dir PF_Coq_Code) — stale.
+
+### appJ_refinement_pass_2026-06-07.tex (503) — Refinement Pass 2026-06-07
+- Session log (HEAD cb72460 → 6fc5225, 4186 → 8360 jobs). Bridges:
+  B1 RH substrate (PF_HPEncodingSubstrate, ev(k) = k+1; residual
+  `SubstrateEncodingMatchesMathlibZeta` "= RH at literal tier"; 9 theorems
+  not 14 — fixed 11-24); B2 NS Fujita–Kato via **Gaussian damping lift
+  u = e^{−t²}u₀ which is NOT an NS solution** (scope stated); B3 = BSD V4
+  (skipped); B4 Hodge rank-1 ℚ shadow of H^{2,2}, collapses Voisin by rfl
+  (lift gap G1–G3 open, "Fields-medal-grade"); B5 YM GaugeGroup Unit → SU(2)
+  mathlib type, 15-clause axioms, Δ = 3/2 preserved; B6 P vs NP no-go:
+  α-realization on canonical pair ⇔ ClassP ≠ ClassNP, `alpha_of_class`
+  opaque at Operators.lean:178 — "structural floor", no file. Headline
+  `unified_clay_closure_via_substrate_linkage` bundle 12 → 3 fields
+  (PF_RHEncodingV2, rh_surjectivity, pvsnp_polylog). NoTrueOnClayPath
+  audit 17 → 37 decls, `no_hidden_semantic_content` by decide.
+- α-rigidity `alpha_system_rigidity_extended`: nine values forced by
+  invariants + Perelman + positivity; **canonical statement**: "The
+  substrate does not derive the α-constants; L5 impossible through
+  substrate-ratio channel; … constants are explicit postulates." Table
+  lists "invariant 13: α_QG² = (8/3)α_BSD" — a 13th invariant not in
+  ch34A's 9/11 lists (unflagged count drift). Smale 18 problems file
+  (mkAllEighteenSmaleProblems, 22 fields; Smale 15 NS encoding-dependent
+  note 11-24). **Vedic–Cymatic bridge** (PF/Substrate/VedicCymaticBridge
+  .lean): 22 śruti as ℝ ratios, α_RH = śruti 14 (Pa), α_YM = octave,
+  α_P = √2 between tritones 45/32 and 64/45, 3³ = 27 ≥ 23 "with 4
+  dimensions of excess for Side B coupling (consciousness, ZPE)", temple
+  architecture (Sri Yantra, Khajuraho, Angkor Wat) as typed external
+  anchor — **numerology inside the Lean corpus; axiom-free arithmetic,
+  zero mathematical content about α**; unflagged by the 12-01 ledger.
+  Encoding upgrades: YM Unit → SU(2); NS trivial fifth conjunct → ∃ u,
+  u(0) = u₀ (constant-in-time witness — still not a PDE solution); BSD
+  Fin 6 → WeierstrassCurve ℚ with `manuscriptRankV5` case-split over 20
+  LMFDB curves, **both ranks the same function so BSD equality by rfl**
+  (same defect ch34A 08-02 names). Four of six carriers now mathlib types.
+  Ledger 12-01: scope accurate per bridge; closes no Clay problem.
+
+### appM_toe_diagram_2026-11-15.tex (82) — Full ToE Diagram
+- Wrapper embedding `figures/pf_toe_diagram_2026_11_15.pdf` (21 pp,
+  13 Mermaid sections, generated from codex/pf_toe_diagram.html at
+  842e8dca). Rigor labels PROVEN / CONDITIONAL REDUCTION / ASSERTED /
+  EMPIRICAL-UNTESTED / EXTERNAL ANCHOR. Coverage list says "three provers,
+  8,591 Lean files" (stale; and "three provers" contradicts the Coq
+  correction). Ledger 12-01: asserts no mathematics; labels are the
+  content; **embedded PDF predates all post-11-15 corrections (NS/Poincaré
+  vacuity 11-21/22, PvNP 12-03, GI refutation 11-29, substrate theorem
+  12-05) — removal condition: regenerate**. PDF content not read by me.
