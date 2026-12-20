@@ -2220,3 +2220,93 @@ Also lists ch²_crit = 0.95 and κ = 5e-6 without caveat.
   content; **embedded PDF predates all post-11-15 corrections (NS/Poincaré
   vacuity 11-21/22, PvNP 12-03, GI refutation 11-29, substrate theorem
   12-05) — removal condition: regenerate**. PDF content not read by me.
+
+### appK_residual_compaction_2026-06-15_16.tex (1054) — Residual Compaction Pass 2026-06-15/16
+- Session log, build 8648–8652 jobs, "106 commits", "~460 new theorems". Four
+  categories: (1) 17 `Iff.rfl` residual collapses (RH G1≡G2≡G3 carrier-
+  surjectivity; BSD RankWitnessTyped≡SelmerRankEquals byte-identical bodies;
+  YM OS-axiom Props collapsed, `0 < Delta_target` excluded; Hodge six
+  substrate classes bundled; 13 Heegner curves bundled; NS 2D BKM≡2D global
+  regularity; Mumford P1–P8 all `Prop := True` ↔ True; Heegner pair both
+  True). P vs NP got none (gaps Clay-equivalent, not synonyms). (2) IIT
+  saturation: (4α_NP−3)² = 20 = exp(Φ/2), 1−exp(−Φ/2) = 19/20 = ch₂,
+  Φ_threshold = 2 log 20 = log 400 — **algebra on asserted constants; ch₂ =
+  0.95 is itself ASSERTED (see ch32/appC)**. (3) α-skeleton 16 → 29
+  identities (`alpha_skeleton_full_29_identity_locus`), reciprocal/square/
+  cube/4th-power layers, log layer over {log2, log3, logπ, logφ},
+  Fibonacci tower α_Hodge^n = F_nφ + F_{n−1}, Q(φ) tower for α_NP, "Tower
+  of Power" 30-clause capstone (named after the band), moment sums
+  Σα ≈ 18.98, Σα² ≈ 49.40, Π₇ = 27π^{5/2}/4 ≈ 118.08, "fundamental
+  constants extracted" (π = α_QG²/α_YM etc. — circular: the α's are
+  defined from these constants). (4) 215 `_holds` theorems for
+  `Prop := True` tags across 35 Wave capstones.
+- **Closed-form "anchors" to treat with care**: Λ_eff/Λ₀ = 10⁻¹²⁰ "exactly"
+  (`exp_neg_cosmological_suppression_eq_ten_pow_neg_120` — by definition);
+  Λ exponent product 14079π/160 ∈ (276.44, 276.45) vs target 120·log10 =
+  276.31 — the 0.13 miss is attributed to Dirichlet truncation at N=200,000
+  (no evidence given); M₁ glueball = 2t₁Λ_QCD/π ∈ (1774.4, 1774.6) MeV vs
+  lattice 1710 (3.74% miss — first ζ-zero ordinate times a hand-picked
+  Λ_QCD = 197.2 MeV; the "deep connection" is numerology, not derivation;
+  this is the 1774 figure ch34A saturation quotes); Hubble H_eff ∈ (74.09,
+  74.12) "1.03σ above SH0ES" — **conflicts with ch27's 69.8 bracket**
+  (unflagged); XENON Γ/Γ_SM ∈ (1.2984, 1.2985); **spectral-gap identities
+  λ₀^P·√2 = π/10 = λ₀^NP·(φ+¼) — rest on the RETRACTED π/10 universal
+  coupling and on α_NP = φ+¼ (empirical calibration; GI refutation 11-29)**
+  — unflagged in this appendix. "IBM Galois pair" = AerSimulator.
+- "Substrate-rigidity forces X parametrically" throughout = the α-values
+  are hypotheses of `UnifiedMinimalInvariants`, so every "forced" identity
+  is a consequence of postulates (appJ's own wording). Six residuals after
+  session: RH Mayer surjectivity, PvNP `PolylogEigenvalueConjecture`, NS 3D
+  literal, YM continuum lift, BSD rank ≥ 2 outside 17 curves, Hodge literal
+  Chow surjectivity — "does not close any Clay-grade conjecture".
+- Ledger 11-24: citations clean, 14 clause counts verified by
+  `codex/check_clause_counts.py`, four BSD curve populations (10 / 13 / 15
+  / 17) all distinct and used correctly, scope unchanged. 12-09 module-name
+  note: all `MinimalRigidityForces*` modules present at HEAD — but §Wave 6
+  still ends "none resolves at HEAD. See the currency note" (**internal
+  contradiction left in text**).
+
+### appL_substrate_bundle_closure_2026-06-18_19.tex (650) — Substrate Bundle Closure 2026-06-18/19
+- Headline `framework_clay_closure_2026_06_18` (PF/Referee/ClayClosure_With_
+  BSD_NamedAnchors_2026_06_19.lean): clause 1 = three substrate-anchor facts,
+  **unconditional after O-CIRC repair 11-28** (the `FourPublishedHPProgram
+  Anchors_Disjunction` conjunct was the theorem's own hypothesis handed back
+  — removed, hypothesis removed, now no binders); clause 2 = six Clay-axis
+  substrate standards, **CONDITIONAL** on three Wave 56 capsules
+  (`PositiveOnLineZetaZeroOrdinatesNonempty`, `HilbertPolyaProgramConjecture_
+  Positive` — itself an implication HP-operator → RH, not RH —,
+  `EmpiricalAlphaIdentificationHypothesis`). "Closes no individual
+  Millennium Problem." O-CIRC auditor at codex/ocirc/.
+- Wave 59 countability discharge (PF/Analytic/PositiveOnLineZetaOrdinates
+  CountableDischarge.lean): zero set of ζ on ℂ∖{1} countable via analytic
+  identity theorem + hereditarily Lindelöf — **genuine mathlib-only result,
+  but trivial content** (countability of ζ-zeros). Name corrected 12-09
+  (`…ZetaZero…`).
+- Semantic-bridge audit trail: "six claims, not six bridges" — RH bridge
+  stands (`riemannZeta`, root namespace; names corrected 12-09); **P vs NP
+  bridge: cited declaration does not exist**; BSD Iff.rfl; NS SchwartzMap
+  carrier; YM `specialUnitaryGroup (Fin 2) ℂ`; **Hodge bridge: no literal
+  mathlib carrier, `ProjectiveSpace` not a mathlib declaration** (corrected
+  12-09). Yet the closing paragraph of that section still says "three
+  Iff.rfl bridges … three mathlib-carrier bridges" (stale sentence).
+- Extended invariants M1–M17 (two coincide with I1–I12; 15 independent)
+  — all algebra on postulated α's. **Named-anchor lattice: 52 anchors, 35
+  are `def … : Prop := True` bibliographic markers, 17 carry content (BSD
+  Mordell–Weil rank-agreement, conductor ≤ 37)** — the CLAUDE.md "appL
+  35/52" correction. 10 empirical anchors include Vedic 22-śruti, IIT
+  Φ = log 400, "IBM Quantum hardware" peaks, a 142/143-problem CSV panel,
+  LIGO phase residual — typed Props, not measurements. 47 "Cohen 2025
+  prior-work anchors" cite Pablo's own manuscripts (incl. "Hodge Conjecture
+  Complete (1800-line proof)", "Unified Solutions to the Millennium Prize
+  Problems") as typed Props — self-citation as anchor; marker-only.
+- Fefferman 2000 literal NS statement on SchwartzMap carrier; bridge
+  `Substrate_Forces_Literal_Clay_NS_Bridge` has five `Prop := True`
+  hypotheses so it is **equivalent to the Clay statement itself; neither
+  side asserted** (ClayAxisSubstratePositionMarker_Disclosure_2026_11_27).
+  Empty `#print axioms` bar = declaration states True (diagnostic, not
+  stronger). "Three-prover mirrored" language retained — Coq is shape-only.
+  Companion paper `Papers/principia_fractalis_clean_2026-06-23.tex`; the
+  "millennium_problems_2026-06-19" paper also named in the closing
+  paragraph (two companion papers named; bait paper retired to ARCHIVE).
+- Ledger 12-01: six axes conditional; empty axiom bar diagnostic; 52/17
+  honest; OPEN = every Clay statement quantified over.
