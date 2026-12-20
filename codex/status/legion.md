@@ -1,3 +1,158 @@
+# Legion status — 2026-12-20 (post-reboot recovery)
+
+## THE T=15 BUILD WAS KILLED BY WINDOWS UPDATE AND IS RUNNING AGAIN
+
+| | |
+|---|---|
+| died | **2026-12-20 02:58:18**, marker **9,514 / 10,483** |
+| cause | **Windows Update rebooted the host at 02:59:08** — `MoUsoCoreWorker.exe`, System event **ID 1074**, "on behalf of NT AUTHORITY\SYSTEM". Boot 03:00:13. |
+| done-marker | **absent** — it did NOT complete. An absent `exit=N` plus a short `uptime` is the signature of a host-side kill. |
+| gates at death | **0 errors, 0 `sorryAx`, 0 "declaration uses sorry"** |
+| relaunched | **04:25**, `bash ~/pflogs/relaunch-pfclosure-t15.sh`, pid 3327/3329, resumed at 9,511 |
+| now | **9,515+**, family `RiemannXiBox116Panels` — the **last numbered family**; only B900 follows |
+| remaining | 969 jobs ≈ 55 h at the measured ~17.5/h → **~2026-12-22 evening** |
+
+**It was dead for ~1.5 h and nothing noticed.** Lake replays completed work, so
+the reboot cost only the panel in flight — the real cost is the unsupervised
+gap. `~/.wslconfig` is still `memory=12GB`; restore to 22GB on green.
+
+### Reboot defense installed (per-user, not a policy change)
+
+`ActiveHoursStart=9 / ActiveHoursEnd=2`, so **02:00–09:00 is a free-reboot
+window every night** and this will recur before the pass finishes. Task
+Scheduler refused (`Access is denied`, no elevation), so the hook is a
+**Startup-folder entry** instead:
+
+    %APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\PF-T15-relaunch.cmd
+      -> wsl.exe -e bash -lc "bash ~/pflogs/boot-relaunch-t15.sh"
+
+Fires at **logon**, not boot. Guarded twice: the wrapper exits if
+`pfclosure-t15-20261209.done` exists (the relaunch script does an
+unconditional `rm -f $DONE`, so firing it after green would **erase `exit=0`**
+and start a pointless replay pass), and the relaunch script itself refuses if
+any `lake`/`lean` is running. Tested end-to-end at 04:37 — it refused correctly
+against the live build. Log: `~/pflogs/boot-relaunch.log`.
+
+**ON GREEN, DELETE `PF-T15-relaunch.cmd` from the Startup folder.**
+**Pausing Windows Update was NOT done** — it defers security patches and that
+call is Pablo's.
+
+## THE ON-GREEN PUSH WAS BROKEN AND IS REPAIRED
+
+Every prior entry says `origin/master` is `62a33e31d` and the push is "a clean
+fast-forward". **Both were stale.** Master had moved to **`700bfef46`**
+("docs: add CLAUDE.md agent orientation"), leaving
+`lean/ocirc-mechanical-2026-11-28` **1 behind / 2 ahead — diverged** — so
+`git push origin lean/ocirc-mechanical-2026-11-28:master` would have been
+**rejected as non-fast-forward on green, after a 13-day build.**
+
+Repaired by `git merge origin/master --no-edit` in `~/pf-push-20261120`
+(**never a checkout**). `700bfef46` is **CLAUDE.md-only (110 insertions)**, so
+it touches nothing the build certifies and could not conflict with the dirty
+tree; all 32 dirty entries survived. Now **0 behind / 3 ahead**, and
+`merge-base --is-ancestor origin/master HEAD` passes. Undo is
+`git reset --merge ORIG_HEAD` — never `--hard`, which would eat the 32 dirty files.
+
+**A git position is a MEASUREMENT, not a standing fact** — the worktree's own
+`origin/master` ref also still read `62a33e31d` until fetched. Re-run
+`git fetch` and the ancestor test **at** the push, not from a note.
+
+## THE 12-17 WORKING TREE IS REPAIRED — BUT COMMIT IT ONLY AFTER THE GREEN PUSH
+
+32 dirty entries in `~/pf-push-20261120`, mtimes 2026-12-17 15:37–16:20, with
+no handoff anywhere (this file's previous top entry was still 12-09). Two
+campaigns were mixed together; one was sound, one was broken and is now fixed.
+
+**Repaired 2026-12-20: 21 distinct citations across 8 files, in 29 edit
+operations over three passes, comments-only, 0 declarations renamed.** The
+passes overlap: 15 of the 18 orphan-bearing citations were also among the 8
+misattributed hints, and only 3 of the 8 had no orphan. Verification: every changed line carries a citation (diff against
+`.pre-orphanfix` / `.pre-hintfix` shows 0 non-citation lines); sorted
+`theorem|lemma|def|abbrev` name lists identical to `.pre-relabel`; mixed CRLF/LF
+endings preserved byte-for-byte. Sweep now reports **0 malformed, 28 `\ref`
+citations** all at or inside the environment they name, plus 2 verbatim
+historical line citations left exactly as written — 30 accounted for.
+
+### COMMIT ORDER — the constraint that binds
+
+**The warm/build tree `~/pf-legion-20261120` has ZERO `ref{`** — it is pre-12-17.
+The 13-day T=15 build is therefore certifying content this work diverges from.
+It is comments-only, so there is no proof risk — but **a record is exactly what
+those 13 days exist to produce.**
+
+1. T=15 reports green → push the 3 commits (`branch:master` refspec).
+2. **Then** commit this repaired 12-17 work as a follow-up.
+3. `git add` **by name, never `-A`** — 19+ `.pre-relabel` / `.pre-vacuityfix` /
+   `.pre-orphanfix` / `.pre-hintfix` backups sit untracked alongside it.
+
+### THREE MANUSCRIPT TREES EXIST AND THEY DISAGREE BY HUNDREDS OF LINES
+
+For `ch08_field_equations.tex`:
+
+| tree | lines | `thm:modified-einstein` | `prop:dark-energy` |
+|---|---|---|---|
+| `~/pf-rev2-20261213/chapters` ← **REV2, the submission** | 817 | **242** | **286** |
+| `~/pf-push-20261120/.../master_folder/chapters` | 976 | 459 | 480 |
+| published 2025-11-08 + `pf-worker` + `pf-rebuild` | 530–540 | 198 | 219 |
+
+The original Lean citations address the **published** tree; the campaign
+re-resolved them against **rev2** and was **correct** to do so.
+`codex/check_book_citation_drift.sh` defaults to `master_folder`, a **third**
+state — **always pass the rev2 chapters dir as `$2`**, or the gate reports
+nonsense. (I concluded "all 30 hints are stale" from the default once today.
+Check which tree before calling a citation wrong.)
+
+### What was broken
+
+**18 orphaned range ends.** Only the START of each range was converted; the END
+was stranded: `(ch08:198-207)` became
+`(ch08 \ref{thm:modified-einstein} (line ~242)-207)`. Deleted the orphan — the
+campaign's own well-formed outputs are singular `(line ~N)`, which is what the
+reverse-citation gate prescribes (*cite the `\label`, keep the line as a hint*).
+**Both dash characters occur**; a sweep for one misses the other. Scope sweeps
+with `--include='*.lean'` — `grep -r PF/` counts the `.pre-*` backups and will
+report the defect as still present after it is fixed.
+
+**8 hints pointed outside the environment their `\ref{}` named**, in three
+classes needing three different repairs — a mechanical re-pin would have
+repeated the resolver's error in reverse:
+
+- **label right, hint wrong → hint = the label's own line** (4): `parity-rule`
+  649→656, `modified-conservation` 151→139 and 169→139, `likelihood-ratio` 448→425.
+- **the named THEOREM was wrong; the containing SECTION is the anchor** (2):
+  `\begin{level2}[Why Four Dimensions?]` at ch04:561 carries no label of its own,
+  and both sentences cite the `dim M⁴ = dim Aut − dim Aut₀` computation there.
+  `thm:spacetime-emergence` runs **528–546** and `thm:force-emergence` starts
+  **578**, so 561 is inside **neither** — the `force-emergence` tag was wrong. It
+  IS inside `\subsection{Spacetime from Automorphisms}`, labelled
+  **`sec:spacetime-emergence` (526)**. Re-anchored there. A section label is a
+  legitimate stable anchor.
+- **verbatim historical record → must not be rewritten at all** (2): one
+  sentence lists four **original** citations as dated record and the campaign
+  converted only the fourth, leaving three raw; the other is a dated 2026-10-25
+  note about a subsection, *"Emergent Locality: The Local Net"*, which **does not
+  exist in rev2's ch04**. Restored verbatim (`ch04:521`, `ch04:492`).
+
+**Diagnosis: resolver SCATTER, not line drift.** Drift maps identical inputs
+identically and cannot give one label five different hints — `force-emergence`
+came out 561/576/578, `modified-conservation` 139/139/142/151/169. The resolver
+offset-mapped each old line independently, then tagged it with the **nearest
+preceding `\label{}`**, so content sitting near a theorem rather than in it was
+silently re-attributed. **A citation rewriter must be range-aware, label-aware,
+and must refuse to emit a `\ref{}` for unlabeled content.**
+
+### The sound half, and the untracked files
+
+The vacuity-scope pass — `SCOPE (2026-12-17, vacuity gate)` docstrings and
+`VACUITY BANNER` lines — is comments-only with no declaration renamed, so hard
+rule 3 is not in play. Also untracked and inspected rather than merely listed:
+`PF/TuringEncoding/BetaRealityForcesRationalAlpha_2026_12_16.lean` (247 lines,
+12 declarations, **not imported by `PF.lean`**, and its single `sorry` hit is
+the phrase "zero `sorry`" inside a docstring — the grep trap, not a real sorry)
+and `codex/status/claude_response_to_chatgpt_memo_2026-12-16.md` (240 lines).
+
+---
+
 # Legion status — 2026-12-09 (fourth pass)
 
 ## A MULTI-DAY LAKE BUILD IS RUNNING. DO NOT START ANOTHER.
