@@ -1700,3 +1700,113 @@ Also lists ch²_crit = 0.95 and κ = 5e-6 without caveat.
   150-digit precision" retained — STALE vs own ledger (which rereads it as
   "reproducibility of numbers, not proof"). "Chapter 31" next-steps refs
   = ch35. No ch₂ paragraph.
+
+### ch34A_substrate_theorem.tex (2536 lines) — The Principia Fractalis Substrate Theorem
+- Structure: 5 antecedents (A1 TF substrate inhabited; A2 α-rigidity
+  skeleton; A3 Perelman anchor α_Poinc=1; A4 "IBM 9-way" P≤10⁻¹⁵ under
+  NoiseModel9; A5 143-problem coherence α∈{√2, φ+¼}) → 25 consequences
+  C1–C25 (six Clay axes, Perelman, 11 invariants, cosmology C9–C12,
+  consciousness C13–C15 incl. ch₂=19/20 exact and Φ≥2log20, Weinstein-GU
+  C16–C17 H²=78, vortices C18, empirical C20–C21, unification capstones
+  C22–C25). Lean: PF/Referee/PrincipiaFractalisSubstrateTheorem.lean.
+  Build figures 4030 jobs @42990ea / 8516 @09e6336 — flagged STALE by the
+  chapter's own 11-27 note (PFClosure 5,596 jobs, 1,771 modules, 1,110 pp;
+  CLAUDE.md 11-24: 1,653 modules, 5,386 jobs — numbers differ again).
+- **The headline theorem is documentary only.** Correction 2026-12-05:
+  the implication Antecedents → Consequences is proved by
+  `intro _h_antecedents` (antecedent DISCARDED, line 392); companion
+  proves Consequences outright; SubstrateTheoremContent_r216 shows
+  consequences hold under any/unrelated hypothesis. Correction 12-03 in
+  "What the two forms mean": "the framework's headline is the
+  unconditional form alone." **Still-unrepaired prose**: §Motivation
+  keyidea and Chapter Summary still say "the substrate determines the
+  consequences" / "one unified claim"; chapterobjectives still promise
+  "the five antecedents … determine the twenty-five consequences".
+- Cascade two views (06-04 referee): View 1 = constraint-satisfaction on
+  hard-coded `def`s (rfl-style, `intro _h; norm_num` — per-axis
+  entailments "not literally deductive"); View 2 = parameterized
+  `AlphaAssignment`/`SatisfiesInvariants` (CrossMillenniumCascadeParameterized,
+  genuine linarith). BSD is a constitutive clause (`BSD_is_constitutive`),
+  not forced. Minimal rigidity (06-11): 9 invariants (M1–M9; three are
+  direct value assignments: α_BSD=3π/4, α_Hodge²=α_Hodge+1 style, α_QG²=2π)
+  + Perelman anchor + 3 positivity = 13 conditions; 10 unknowns, exactly
+  determined — 11-27 ledger: "no redundancy, hence no residual constraint
+  that could have failed, hence no predictive test the α-table passed";
+  strict independence via explicit counter-models. D1–D3 derived (text
+  says "two derived invariants" but lists three).
+- α reference table (post 09-25, amended): ONE external anchor (Poincaré);
+  **α_NS = 3π/2 ASSERTED, not anchored** (Clay NS Active; Córdoba–
+  Martínez-Zoroa / Buckmaster–Alpöge 08-22 / OpenAI 09-08
+  NavierStokesAndEuler cited "as context only", OpenAI declined prize —
+  (C)/(D) alternatives). Section title "Two-Anchor Cascade" and file names
+  `two_anchor_*` retained though body says "yields NO second external
+  anchor". 11-30: `perelman_only_cascade` (α_NS absent from type),
+  `bsd_from_ns_leg`, `bsd_free_without_ns_leg` — assertion exposure is one
+  dof at the α_BSD node only.
+- IBM Galois pair: α_RH, α_NP conjugate roots of 4a²−(9+2√5)a+(9+6√5)/2 in
+  ℚ(√5), fibres (4a−3)²∈{9,20}; "hardware then matched at 10⁻³ … not
+  retrofit" — **"IBM" = AerSimulator per CLAUDE.md; the chapter says "IBM
+  Quantum hardware" throughout (A4, C21, §IBM Galois, summary) — unflagged
+  here.** Ledger grades IBM 9-way EMPIRICAL UNTESTED / NOT INDEPENDENTLY
+  VALIDATED; coherence panel "142 problems" (A5 says 143) "not a solve
+  rate, no significance figure".
+- Non-Clay reach: 14 non-Clay α-values (Twin Prime 3/2, abc 5/4, Goldbach
+  1+1/√2, Hadwiger–Nelson 5, Smale 9/2 …) "forced" = restated as arithmetic
+  of forced values; "substantiated for over 60% of non-Clay axes" asserted.
+  IIT bridge: Φ≥2log20 = 2log((4α_NP−3)²) — "the two 20s are the same
+  substrate consequence, not coincidence" (numerology; the 20 in ch₂=19/20
+  is the chosen threshold). M6–M9: λ₀=π/(10α) spectral gap (depends on
+  **retracted π/10 chain**, RETRACTION_PI_TEN 11-01 — not flagged in this
+  chapter), H₃ Coxeter h=10, 120 = 2·α_YM·α_RH·(4α_NP−3)² (ledger:
+  PROVEN-as-arithmetic only). W-entropy W_α→3α "at every Clay axis".
+- Saturation (06-11 evening, 18 files): particle physics (W mass CDF II
+  84% match, XENON-127, neutrino hierarchy, g−2), Hubble H_eff≈74.11 (vs
+  ch27 69.8 and C11 — internal contradiction), glueball 1774 MeV,
+  Δ_QC≈0.054 → 18.5× ("corrects Ch 7 line 203"), ch₂ at 7 axes
+  (threshold iff α≥√2), **GI 144th prediction α_GI=φ+¼ REFUTED 2026-11-29**
+  (run 06-21: peak_alpha=1.0000 on all ten seeds, Δ=0.868 vs tolerance
+  10⁻⁴; both look-elsewhere scripts in Papers/Methods/ lose their
+  pre-registered support), π-rational substructure 1/15+2/15=1/5, 28
+  invariants, IBM search range (0.9,2.6) with α_NS=4.71 outlier.
+  Theorem "Substrate-as-TOE form" + Principle "Framework-first" + Chapter
+  Summary bullet still assert "The substrate is the answer; the Clay
+  projections follow" — then Correction 08-02 (ledger governs; YM on
+  ℓ²(ℝ), Hodge isAlgebraic trivialised, BSD V4 rank equality by rfl) and
+  **Second correction 12-03**: (4) P-vs-NP axis VACUOUS (legacy InClassP
+  trailing-input clause at empty input ⇒ ClassP = {∅, univ};
+  InClassPRepair_2026_10_08); (5) L5 α_NS=α_RH·π UNREACHABLE — π ∉ ratios
+  of ℤ[1/3] = trace range of K₀(𝒯_∞) (AlphaL5PiScalingObstruction_r332;
+  AlphaWebDegreesOfFreedom_r124: without L5 the system is a 1-parameter
+  family); (6) "parametrically" buys nothing — parameter ranges over a
+  single point.
+- Scoping warning (HEAD 2426833): RH/NS/BSD use mathlib entry types; YM on
+  L2RInf (not compact gauge group); Hodge quintic `AlgebraicCyclesOnQuintic`
+  ignores its variety argument, `c.rank_one` proves n = n·1 — relabelled
+  PROVEN-as-Lean-tautology (only) 2026-10-05; "17-LMFDB-curve agreement"
+  under `AllSeventeenMordellWeilRanksKnown` hypothesis; BSD V4
+  algebraicRankV4 = analyticRankV4 by rfl (same definition). V2 refactors
+  (06-05, HEAD 6d38b41/700bb29): PNP V2 `computability : True`, V3 TMConfig
+  wiring (V4 target); NS V2 BKM criterion; Hodge V2 three branches; BSD V2
+  WeierstrassCurve ℚ; YM Wightman V2; RH V2 two-parameter signature with
+  `surjectivity` residual.
+- **Ledger 2026-11-27** (authoritative): PROVEN = UHF substrate
+  (UHF_trace_faithful, substrate_completion_simple_unconditional,
+  substrate_tracial_state_space_singleton, CStarAlgebra instance) and
+  minimal rigidity (genuine 10 unknowns / 9 equations); PROVEN-as-arithmetic
+  = invariants incl. the 120 identity; CONDITIONAL REDUCTION documentary =
+  the Substrate Theorem itself ("Cite the unconditional one");
+  PROVEN-as-Lean-tautology = Voisin quintic, Dwork branch, α_Poinc=1 rfl,
+  BRST 78=48+26+4 (no BRST complex); ASSERTED = all α-values
+  (codex/DERIVATION_ANALYSIS_alpha_NP.md four gaps); EMPIRICAL UNTESTED =
+  IBM 9-way, coherence panel. **Three-joins addendum 12-03**
+  (ThreeJoinsVerdict_2026_12_03, `three_joins_settled`; H3Resolution
+  12-01 "informative edge requires unprovable antecedent"): J1 substrate→α
+  UNREACHABLE; J2 α→sector antecedent PROVABLE (94 statements; 64 via
+  opaque `alpha_of_class` ≡ P≠NP; 30 real α-values; inert); J3
+  encoding→Clay consequent PROVABLE. "No edge between the layers is in the
+  kernel today." `T_infinity_rigidity` untouched. Closing line: PROVEN
+  content independent of ch₂ / 0.95 / consciousness.
+- Reproduction box: `lake build PF` "4030 jobs" + `bash tools/audit.sh` +
+  `lean --run` — figures stale; `lake build PF` is the ~1,200-panel,
+  13+ GB target per CLAUDE.md, not what a reader should run (PFClosure).
+  No "ch₂ form this chapter uses" paragraph. Cross-refs via \ref (fine).
