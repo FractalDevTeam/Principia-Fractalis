@@ -2310,3 +2310,105 @@ Also lists ch²_crit = 0.95 and κ = 5e-6 without caveat.
   paragraph (two companion papers named; bait paper retired to ARCHIVE).
 - Ledger 12-01: six axes conditional; empty axiom bar diagnostic; 52/17
   honest; OPEN = every Clay statement quantified over.
+
+### appN_chapter_diagnostic_sheet.tex (403) — Chapter Diagnostic Sheet
+- Per-chapter audit checklist, written 11-16, re-based 11-27/11-28. Two
+  corpus-wide closures: (a) all 144 `manuscriptcorrection` blocks removed as
+  AI-authored content at `909a3b23` (11-07) — **closed by deletion, not
+  resolution; must not be reopened**; (b) per-chapter Lean gate 11-22
+  (`codex/CHAPTER_LEAN_GATE_2026-11-22.md`): 772 citations / 655 unique /
+  428 resolve to PF / 428 compile; one vacuity + one absence flag both
+  retracted. (c) ch₂-form class CLOSED 11-28: 12 chapters now declare which
+  of five forms — six entanglement form (ch7, 9, 11, 12, 14, 27), three
+  name form (ch13, 15, 19 — Chern–Weil, cannot carry a number), ch18 both
+  (open reconciliation: decoherence exponent on one form, entry condition on
+  other), ch4 own form void (no Haar measure on Aut(𝒯_∞)), **ch32 NONE of
+  the five** — EEG-derived observable; "clinical ≥ 0.95 findings are not
+  evidence about ch8's gate".
+- **HEAD 11-28: 30 of 36 at ✓.** Six open: ch1 (item names nonexistent
+  `max_D3_bound` — re-specify), ch10 (author call: d_f = 3 − ζ₂/2 ASSERTED
+  vs β-model D = 5 − 3ζ₂), ch23 (three-tier YM bundle `3d79fcd3` not
+  recorded; also `YangMillsExistenceAndMassGap` and
+  `fractalYMLevel1LiftsToContinuum` both proved ↔ True), ch29 (five-
+  prediction verdict from revision2_changes — n_s 0.86σ soft agreement,
+  three misses, one withdrawn — not stated in chapter), ch34 (corpus count:
+  10,889 `.lean` under PF/ at 11-27; raw 18,755 wrong — includes .lake),
+  ch35 (academia-128468852.pdf audit p.21 reproducible / p.20 not, not
+  recorded).
+- Other items: ch8 ch₂ count 46 → 64; ch10 91 → 95; ch32 39 → 11 ("cascade-
+  impact apex" ranking superseded); ch22 `fractalEmergenceNoBlowup` repointed
+  to `VorticityAPrioriBound`; ch24 `BSDConjecture` ↔ True so Millennium
+  capstone BSD conjunct trivial, V5 rank projection separates two curves
+  placeholder identifies; ch25 `HodgeAlgebraicRepresentation` constant by
+  rfl, Betti strengthening would make universal claim false; ch34A citation
+  audit 57/57 + 35/36 (`evV2` local field), 13 α-identities (9 + 4 at
+  `9a730282`).
+- Ledger 12-01: sheet asserts nothing; Lean gate checks book→Lean interface
+  only — **cannot see prose arithmetic**; "compiling is necessary, not
+  sufficient". My check: my own per-chapter "my check" items in this digest
+  are exactly the prose-arithmetic class this sheet says it cannot see.
+
+### appendix_grothendieck.tex (1066) — The Grothendieck Bridge: Topos Theory and Consciousness
+- Most speculative file in the book (its own words). Thesis: 𝒯_∞ is a
+  Grothendieck topos Sh(𝒞_FRO, J_fractal); consciousness is a sheaf 𝒞;
+  Φ = H¹(𝒞, ℝ); ch₂ = 0.95 is a paraconsistent → classical "logical phase
+  transition", "Grothendieck boundary" between material/non-material;
+  strata dim(𝒮_t) = 4 − (π/10)(0.95 − t)/0.05 (numerator corrected 10-07);
+  dimensional ladder table (d < 2 no consciousness … d > 4 hyper-conscious);
+  artistic analogues (Tarkovsky Stalker, Gehry, Kiefer); Zalamea; quotes
+  attributed to Grothendieck ("There is a threshold…", "Mathematics is not
+  a game… encounter with the divine") — **I could not verify these quotes
+  exist in Grothendieck's writings; the Letter to Ronald Brown 1982 epigraph
+  is real in substance**. π/10 "transition rate" — retracted constant,
+  unflagged here.
+- **Rev-2 Lean companion (PF/Grothendieck/, 11-29/11-30) — genuine, narrow
+  mathematics, carefully scoped**: `TernaryFractalSite_2026_11_29` (ternary
+  word poset, topology axioms discharged, non-vacuity three ways);
+  `FractalJ_2026_11_30` (iterated-subdivision topology `fractalJ`);
+  `FractalJIdentification_2026_11_30`: `fractalJ_eq_JFractal` — the book's
+  J_fractal **equals** fractalJ via Kraft equality (prefix-free weight-1
+  family = complete ternary prefix code), **but only after adding a non-
+  overlap clause to the theorem statement (correction 11-30); without it
+  `literal_reading_forces_trivial` shows J_fractal is the discrete topology
+  and the topos is trivial**; `FractalSheafCondition_2026_11_29` +
+  `FractalJSheaf_2026_11_30`: presheaf of coherent weights is a sheaf
+  (`isSheaf_fractalJ`), coherence-free presheaf fails
+  (`not_isSheaf_allPresheaf`); `coherent_eq_uniformWeight` picks 3^{−k}
+  uniquely; `psi_one_forced`.
+- **Requirements 3 and 4 settled NEGATIVELY**: `FractalLevelAlgebra_2026_11_30`
+  — level-k site function algebra (dim 3^k, commutative) vs A_k = M_{3^k}(ℂ)
+  (dim 9^k, noncommutative): not isomorphic for any k ≥ 1 (`no_linearEquiv`,
+  `no_algEquiv`); site is Gelfand dual of the **diagonal MASA**, not A_k.
+  `FractalLimitObstruction_2026_11_30` + r217 `SubstrateNotCommutative`
+  (Spec(𝒯_∞) = ∅): no commutative algebra isomorphic to substrate at any
+  level incl. k = 0. Text says this "does not refute" Theorem thm:timeless_
+  topos because it asserts an equivalence of categories and only the
+  functions-on-points route is closed — **my read: the only comparison
+  under which the two sides are comparable is refuted; the theorem remains
+  ASSERTED with no remaining proof route the appendix can name.**
+- Churn/ch₂ results: 3rc = 1 identity (`scaling_determines_psi`); substrate
+  weight r = 1/3 → c = 1; Frobenius churn r = 3 → c = 1/9 (churn is
+  quadratic); localized pair churn additive with no weight
+  (`churnBelow_additive`); `frobeniusSq_diagonal`;
+  `scalesBy_three_and_additive_forces_zero` (two readings cannot be
+  conflated). **ch₂ (entanglement form 1 − Tr ρ²): purity P is a section;
+  ch₂ = 1 − P is NOT — `ch2Below_defect` Σ ch₂(U_i) − ch₂(U) = 2 universally;
+  gate 0.95 ⇔ P ≤ 1/20 is a sublevel set of a section
+  (`gate_iff_purity_section`), crossed at relative depth 3 on 27 leaves
+  (uniform state); bipartite forces tower level ≥ 6.** "0.95 is not a free
+  parameter" WITHDRAWN as overstated — every threshold in (8/9, 26/27] has
+  the same first-crossing level. Clinical chapters compute none of the five
+  forms.
+- Zalamea attribution of a "complete proof" withdrawn (philosophy book,
+  defines nothing about 𝒯_∞). Correction 11-29: ch12 (8 theorem envs) and
+  ch22 (10) still have no canonical Verification status block (ch31's added
+  11-29) — **check against CLAUDE.md's "52 of 52 .tex files carry a
+  ledger" (11-24): this appendix says two chapters lack the canonical block
+  as of 11-29; the two statements use different criteria** (any dated scope
+  note vs per-claim ledger).
+- Ledger: ASSERTED (topos theorem; Φ = H¹ — "no formalisation"); STANDARD
+  MATHEMATICS (sheaf/topos exposition); EMPIRICAL UNTESTED (0.95 phase
+  transition, sheaf readings of GR/cosmology/BH); SCOPE (art sections).
+  Conclusion paragraph still says "FRO completes his vision by quantifying
+  the threshold, deriving the dimensions, and predicting the observable
+  signatures. The bridge is built." — contradicts its own ledger.
