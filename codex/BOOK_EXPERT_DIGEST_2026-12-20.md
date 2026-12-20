@@ -2412,3 +2412,265 @@ Also lists ch²_crit = 0.95 and κ = 5e-6 without caveat.
   Conclusion paragraph still says "FRO completes his vision by quantifying
   the threshold, deriving the dimensions, and predicting the observable
   signatures. The bridge is built." — contradicts its own ledger.
+
+## Frontmatter, continued (title, copyright, acknowledgments, revision2, version history, figures)
+
+### frontmatter/title.tex (50) — Title page
+- "PRINCIPIA FRACTALIS / Fractal Resonance Mathematics / A Complete Framework
+  from First Principles / Substrate-Level Meta-Theorem Edition", Pablo Cohen,
+  ORCID, Berklee College of Music. Prints both "First Edition 2026" and
+  "Second Edition — Version 2.8.6 (December 3, 2026), anchor 752f4df9".
+  **CLAUDE.md says the book is V2.6.1; the title page says V2.8.6 — the
+  CLAUDE.md line is stale.** Gate-sweep figure 12-04: **1221 of 1810 gated
+  modules pristine, 589 failing semantic criteria**, closure 1811 (root
+  aggregator not gateable); vs 10-07 baseline 909/1455: 69 repaired, none
+  regressed. This supersedes CLAUDE.md's "909/1455, no later sweep exists" —
+  **a later sweep (12-04) DOES exist and is cited here.** ξ-rectangle edge
+  results r331c–e: proved in source, oleans exist (corr. 11-28) but modules
+  are outside PF.lean closure so never gate-built; r331d build once died
+  EXIT=137 OOM. "Three-prover parity preserved on the substrate tier" (Coq is
+  shape-only). Correction 10-07: "six mathlib gaps filled" → one
+  (`Matrix.reindexStarAlgEquiv`); `Unitary.conjStarAlgAut` and
+  `coe_iSup_of_directed` already upstream; `IsTracialLinearFunctional` omits
+  positivity so is not the standard tracial state; root cause: absence
+  claims checked against stale pin not master. Two-anchor NS framing retired
+  10-21 (Córdoba–Martínez-Zoroa / Buckmaster–Alpöge / OpenAI Lean artifact
+  addresses (C)/(D) alternatives, correspondence disputed arXiv:2610.08144).
+  Dense single paragraph; reads as a changelog, not a title page.
+
+### frontmatter/copyright.tex (58)
+- © 2026 Pablo Cohen, "The Emergence Collective", contact pablo@xluxx.net
+  (author's public address). ISBN/LCCN "[To be assigned]". Code URL
+  github.com/fractal-resonance/textbook-code — **not the actual repo
+  (FractalDevTeam/Principia-Fractalis); same stale URL as howto.tex**.
+  "All rights reserved" vs CLAUDE.md "License CC BY-NC 4.0" — **license
+  statement inconsistent with repo license**. Citation uses the subtitle as
+  the title.
+
+### frontmatter/acknowledgments.tex (178)
+- Personal (mother, children, psilocybin — "This work emerged from those
+  revelations, then formalized with mathematics"); academic (Grothendieck —
+  "Chapter 7 is dedicated to your memory" — **ch07 is Universal Constants and
+  does carry the Grothendieck homage per version 0.06; OK**; Riemann, Connes,
+  Selberg, Einstein, Theise, Tononi, Witten, Weinstein, da Vinci,
+  Castaneda); musicians; Asimov, Shteyngart; tools; Berklee; "Financial
+  Reality" (unfunded, "7 years as Level III Master Technician"); "To Everyone
+  Who Doubted"; domestic-violence hotline resources; contact pablo@xluxx.net.
+  Markdown `**bold**` used throughout instead of \textbf — **renders as
+  literal asterisks in LaTeX** (unflagged typesetting defect). Signed
+  November 2025. No scientific claims; "Einstein... reality is deterministic
+  at the physical level, nondeterministic at the conscious level" is a
+  framework assertion in passing.
+
+### frontmatter/revision2_changes.tex (330) — "Revision 2 — What Changed, and What Is and Is Not Established"
+- Staged 10-09, current 10-27, HEAD fb59677d; moved to back matter 12-04.
+  Five-label ledger defined (PROVEN / CONDITIONAL REDUCTION / ASSERTED /
+  EMPIRICAL UNTESTED / REFUTED–WITHDRAWN). **"This book does not claim to
+  have solved any Clay Millennium Prize Problem."** PROVEN = substrate
+  rigidity (Glimm UHF 3^∞, "to our knowledge first in any proof assistant",
+  Lean 4 + Rocq — Rocq claim is shape-only per Corrections). CONDITIONAL:
+  PolylogEigenvalueConjecture (PvNP); NS Route A three-item chain after
+  `VortexStretchingBoundedHypothesis` discharged 11-10 — **superseded by
+  11-28 v2.8.2 "Route A is a category error; Clay bar is
+  VorticityAPrioriBound" — this page not updated**; HP + surjectivity (RH).
+  ASSERTED: nine α-values; **the one non-circular mechanism, base-3
+  abscissa σ(α) = log₃|1 + 2cos(πα)|, is EXCLUSIONARY: admits α ∈ {1, 3/2,
+  2}, PROVES EXCLUDED the other six incl. φ and φ+¼; second route (reality
+  condition α ∈ ℤ ∪ (±2/3 + 2ℤ)) agrees — "a negative result against the
+  framework's own table"**; ch₂ ≥ 0.95 and clinical figures EMPIRICAL
+  UNTESTED.
+- New results: emergent locality six-axiom net on ⊗M₃ (isotony, locality,
+  additivity, empty-region, finite completeness; covariance r375 for
+  Perm(ι) only; completeness on 𝒯_∞ r359 via r357–358 algebra iso 𝒩(k) ≃
+  M_{3^k}; **no spacetime produced; Out(𝒯_∞) open**); affine algebraic de
+  Rham d∘d = 0 for arbitrary commutative R-algebra (d₁ only; **no complex,
+  no cohomology, no d_n for n ≥ 2; does not touch Hodge**); BSD algebraic
+  ranks: two rank-0 (y² = x³ + x conductor 64 `Ecurve_rank_eq_zero`;
+  y² = x³ − x 32.a3 `Ecurve32a2_rank_eq_zero` via `not_fermat_42_sub`) +
+  five rank ≥ 1 (91.a1, 102.a1, 131.a1, 141.a1, 80.b) — **no analytic rank
+  anywhere; BSD equality untouched**; YM Wilson reflection positivity on
+  SU(2) finite even periodic lattices (continuous 10-29, L² 11-13) — first
+  OS axiom only, no continuum limit.
+- Negative results: YM Δ = 420.43 MeV refuted three ways, ceiling 62.3 MeV
+  over every α; **three of four ch11 experimental predictions fail**
+  (lithium 0.7016 vs 0.3053 required; muon g−2 one-parameter fit zero dof;
+  ANITA off by one base-3 rung; only Hubble survives at 1.03σ); NS not a
+  settled anchor (one anchor: Poincaré); fractal-audio paper p.20 system not
+  reproducible (p.21 scalar formula F(f,α) reproduced exactly; Table 4
+  benchmarks not reproduced; see codex/FRACTAL_AUDIO_P20_P21_REPRODUCTION_
+  2026-11-16.md).
+- Corpus number (stale vs title page): 8591 Lean files, 1477 in closure, 933
+  pass full gate / 537 fail semantic; zero sorry/native_decide/axiom.
+  "143-problem panel is a local-simulator run, not quantum-hardware
+  evidence." Appendix~L cited for PR #46025 "staged" — PR since closed
+  unmerged (Corrections).
+
+### frontmatter/version_history.tex (1655) — Version History (moved to back matter 12-04)
+- Newest first. **v2.8.6 (12-03 evening)**: claim-box-vs-ledger sweep (82
+  keyidea, 31 chapterobjectives → 18 candidates → 2 genuine: ch34A
+  "Framework-first" second correction items (4) PvNP vacuous (5) α
+  "unreachable" not merely underived (6) "parametrically" overstates;
+  ch34 tier "Rigorous Proof" → "Certified High Precision"); gate 1,148 pp.
+  **v2.8.5 (12-03)**: Three joins (J1 unreachable, J2 provable antecedent
+  — of 94 statements naming α and standard object, 64 through `opaque`;
+  J3 provable consequent); ch34A "Two Forms" box self-contradiction fixed
+  ("headline is the unconditional form alone"); ch21 ClassP = {∅, univ}
+  sharpening; new two-tape machine type proves P ⊆ NP, class proper subclass,
+  bridge to TMConfig missing. **v2.8.4 (12-01)**: ch6 heading "Rigorous
+  Derivation" → "Rigorous Consequences" (sufficiency theorem; 0.95 is input).
+  **v2.8.3 (11-29)**: universal coupling as H₃ theorem λ₀(α)·α = π/h(H₃),
+  1/5 = 2/h(H₃) (`PF/UniversalCouplingH3_2026_11_29.lean`; **the literal
+  spectral reading λ₀(H_α) = π/(10α) "is refuted (Wave 17)"** — so the
+  retained π/10 identities elsewhere rest on a refuted reading); ch21
+  10⁻⁴³ significance WITHDRAWN (no trial model; 0.95^142 ≈ 7×10⁻⁴; dataset
+  142 rows not 143; panel runs on pre-α-skeleton dimensions); O-CIRC capstone
+  routed around its own repairs (`(5:ℝ) = α_HN` by rfl); external-RH bridge
+  + BSD MW instances written but untracked, zero PF.lean imports;
+  Box900Bridge_t14p5 built → zero non-panel modules unbuilt; closure 1,777
+  modules / 495,371 lines. **v2.8.2 (11-28)**: EXTERNAL RH SETTLEMENT —
+  **11-20 a 175,187-file Lean 4 archive claiming RH + Dirichlet GRH released;
+  11-21 Lean/Mathlib communities, Lean FRO and Mathlib Initiative stated
+  full confidence in the classical-RH proof** (kernel ledger
+  `entry_rh_external`); four caveats: not Clay-certified, no human-readable
+  account, not merged into Mathlib, corpus RH predicate strip-restricted
+  (Mathlib's strictly stronger); anchor set unchanged. **I cannot verify
+  this external event from inside this container; treat as the book's
+  report.** ch23 `thm:ym-measure-exists` was unsupported (axiom
+  `bochner_minlos_existence` deleted 05-14) → restated conditional; ch22
+  "Clay bar is Route A" category error in five places; ch06/ch08
+  Chern–Weil ↔ entanglement join obstructed (matrix form constant −1/2 on
+  CW class); r331c "kernel-clean" removed. **v2.8.1 (11-28)**: O-CIRC
+  premise containment — 29 theorems returned own premise; Tier A 21 (r284–
+  r301 chain listed RH as output); Tier B 3 now unconditional; 5 left
+  standing with reasons; baseline codex/ocirc/BASELINE_2026-11-28.txt.
+  **v2.8.0 (11-14)** HEAD a2899107: two rank-0 curves, five rank ≥ 1, Fermat
+  n=4 difference form, PR #46025 "in flight", YM RP L²; "RH stays at
+  rh_below_15_conditional, Fourier march blocked at c = 829/64"; 284 → 182
+  True markers; book 1025 pp. **v2.7.2 (09-29 eve)**: NS anchor from H₃
+  exponent sum 1+5+9 = 15 → 3π/2 (`RealisesNS_forced`); gate stripper fix
+  (PRISTINE stamps before 2821d350 must be re-checked). **v2.7.1 (09-29)**:
+  6,336 modules zero axioms; Perelman anchor made load-bearing
+  (`RealisesPoincare(a) := 0 < a ∧ a² = 1`); two-anchor cascade over unknowns
+  r339; I6–I9, W22 remain premises ("numerical observations"); pristine gate
+  five criteria; **gate cannot detect prose overclaim** (H3CoxeterOrigin
+  passes while capstone docstring overclaims); 4,380 of 6,336 oleans stale
+  from mtime skew. **v2.7.0 (09-27)** HEAD 0d8ea1a4: five pillars — Ξ(15) > 0
+  r315 (certificate ≥ 1.38×10⁻⁶, actual 6.27×10⁻⁶; r324 excludes critical-
+  line zero below height 15); r217 substrate rigidity (still says "six
+  mathlib gaps filled" — corrected on title page to one); ch04:461 repair
+  r333–r336 (Aut₀ = Aut; Inn nontrivial; 𝓜⁴ = Out(𝒯_∞) open); ξ-rectangle
+  edges r325–r331c (**r331d landed but threading to
+  `riemannHypothesis_below_15` did NOT follow — needs right-edge R1–R3,
+  open; r327 gives argument principle identity with neither side
+  evaluated**); Brun B1 + Mertens M1–M5; two-anchor capstone b08036ea
+  (retired 10-21 — entry text still presents it as live, with later
+  correction only on title page/ch22); ch34A created 09-25; r337
+  PremiseAudit; O-CIRC sweep 213 targets 114 findings (r301 assumes RH four
+  ways; RH five routes = one modus ponens; four Hardy formulations one
+  definition without operator; BSD multi-CM batch rests on four false
+  hypotheses). "Submission stance: the book is the submission; no slice
+  paper." **v2.6.1 (06-23)**: polish, 913 pp, 4,362 PF + 4,108 L4L jobs.
+  **v2.6.0 (06-19)**: appL content; "three Iff.rfl bridges (RH / P vs NP /
+  BSD)" — stale vs appL 12-09 (PvNP bridge nonexistent). Companion paper
+  65 pp with "falsifiability dashboard (8 falsifiers)" (F1–F8 vacuous) and
+  "144th-problem generative prediction" (refuted 11-29). **v2.5.0 (06-07/08)**:
+  `alpha_rigidity_empirically_validated` "by rfl" (the tautology in
+  Corrections); Vedic bridge; Coq 184/184 (Coq 8.19 syntax fix). v2.4.0,
+  v2.3.0, v2.1.1 (RH V2 two-parameter; PNP V3 encodeRun), v2.1.0 (five V2
+  refactors), **v1.2.1 (06-03)**: four Wave 55 refutations annotated (ch7
+  R_f(1,2) = −π²/12 not 0.0234; ch11 anomaly ch₂ 6.05×10⁻⁴Φ₀ not 0.95Φ₀;
+  ch11 Prop 11.6 Gaussian √(5/(π+5)) ≈ 0.7837 not 0.95; appA table) —
+  macro removed 11-07 (909a3b23, "AI-authored"); 366 bib entries, 90
+  orphans. **v1.2.0 (06-03)**: Substrate Theorem landed, 25 consequences
+  incl. "six unsolved Clay axes", "ch₂ = 0.95", "BRST H² = 78 = dim E₆" —
+  all later downgraded; 4030 jobs. v1.1.0-rev3.4, **v1.0.0 (2025-11-05)**:
+  31 chapters, 632 pp, "Protocol C2: EEG 97.3% accuracy", "all major
+  results proven". v0.17.2 ch5/6 Chern–Weil "rigorous derivation" (heading
+  corrected 12-01). v0.17–0.00 (11-02 → 11-05-2025): **the entire 31-chapter
+  first draft was written in four days, 2025-11-02 to 11-05**. Trailing note
+  still says "see the Version 2.5.0 entry at the top" (stale pointer).
+- Numbering drift: v1.0.0 lists Part I = ch1–6, Part II = ch7–11, Millennium
+  = ch16–21, Consciousness = ch26–28, Computation = ch29–31; current book has
+  ch01–07 / ch08–15 / ch20–25 / ch30–32 / ch33–35. howto.tex paths still use
+  the OLD numbering (digest Frontmatter entry).
+
+### figures/ch01_*.tex (5 files, 255 lines)
+- ch01_timeline (number systems, "2025 Ternary — This Book"); ch01_bases
+  (27 in six bases — corrected 10-31: binary expansion was 29 not 27; "Most
+  Compact!" was false, replaced by "27 = 3³"); ch01_d3_pattern (D₃(n) n=1..27,
+  exact values); ch01_fractal_staircase (n=1..81 — corrected 10-31: previous
+  hand-rolled formula disagreed at 72 of 81 points; block maxima fixed to
+  6,7,8); ch01_scaling_law (D₃(3^k·n) = D₃(n), example n=5). All now
+  arithmetically correct on my check. Other figure dirs (consciousness,
+  geometric_unity, millennium_problems, omega_space, theoretical) hold
+  non-.tex assets plus pf_toe_diagram PDF — not read.
+
+---
+
+## Read-through complete — 2026-12-20
+
+Every `.tex` file under `Principia_Fractalis_master_folder/` has been read in
+full: main.tex, 10 frontmatter files, 37 chapter files (ch01–ch35 incl. ch34A),
+15 appendix files (A–N + lexicon + grothendieck), 4 backmatter files, 5
+figure sources. (Bibliography.bib and preamble.tex not read line-by-line.)
+
+### Top cross-file inconsistencies for Pablo (ranked by how often a reader
+### would hit them)
+1. **π/10 "universal coupling"** — retracted 11-01 for the fine-structure
+   chain and the literal spectral reading refuted (Wave 17, v2.8.3), yet
+   still presented unflagged as ✓ PROVEN or as a live constant in: lexicon,
+   notation.tex, appF (λ₀ = π/(10√2)), appG, appH, appK spectral-gap
+   identities, ch34A M6–M9, Grothendieck appendix ("transition rate"),
+   epilogue.
+2. **Clinical figures** — three incompatible sets: ch30 body (acc 97.3 /
+   sens 97.9 / spec 96.6 / PPV 96.8 / NPV 97.8), appC table (N=412, sens
+   97.3 / spec 95.8 / acc 96.6 — disowned by appC 11-24), author/prologue
+   11-01 relabel ("97.3 = sensitivity, 96.6 = accuracy"). CLAUDE.md's
+   corrected set is 97.9/96.6/96.8/97.8. Cohort is synthetic (100 patients).
+3. **Hubble**: ch27/C11 bracket 69.8 vs appK/ch34A saturation H_eff ≈ 74.11
+   ("1.03σ above SH0ES") — two different "framework predictions".
+4. **Mass gap**: ch23 420.43 MeV refuted, 62.3 MeV ceiling, appB 0.7329 GeV
+   ASSERTED, appK/ch34A glueball M₁ = 1774.5 MeV — four figures.
+5. **Build/corpus counts**: 4030 → 4186 → 8360 → 8648 → 4,362+4,108 → 6,336
+   modules → 8,591 files/1,477 closure → 10,774 → 10,862/9,497 → 10,889 →
+   1,777 closure → 1,810 gated/1,811 closure (12-04). git log governs.
+   CLAUDE.md "V2.6.1, no sweep after 10-07" is stale: title page is V2.8.6
+   with a 12-04 sweep (1221/1810).
+6. **Version/title mismatch**: title page V2.8.6 (12-03); CLAUDE.md V2.6.1;
+   version_history trailing pointer says "see 2.5.0 entry at the top".
+7. **Coq described as independent verification / "three-prover"** in appL,
+   appM, revision2 ("Rocq"), title page — Corrections: shape-only.
+8. **Repo/contact URLs**: github.com/fractal-resonance/textbook-code,
+   fractalresonance.org, Discord — not the actual repo; "All rights
+   reserved" vs CC BY-NC 4.0.
+9. **Substrate Theorem headline**: ch34A Summary/objectives still say
+   "substrate determines consequences" despite 12-03/12-05 corrections;
+   "Two-Anchor" naming retained after second anchor retired.
+10. **α_NP = φ + ¼** appears as "forced"/"Galois pair"/"IBM-measured" in
+    appJ, appK, appL, ch34A while it is an empirical calibration
+    (`alphaNP_unconstrained`), excluded by the σ(α) abscissa, and its GI
+    144th prediction refuted 11-29; "IBM" = AerSimulator throughout.
+11. **ch₂ = 0.95** — ASSERTED input everywhere it is examined (ch6 heading
+    fix 12-01; "not a free parameter" withdrawn in Grothendieck appendix;
+    `compute_ch2` cannot exceed 0.0067), yet lexicon marks "multiple
+    derivations ✓ PROVEN" and appK/Grothendieck treat it as a derived gate.
+12. **Grothendieck appendix conclusion** ("The bridge is built") and
+    **epilogue** contradict their own ledgers; both files' 12-01/10-31
+    corrections touch only a few bullets.
+
+### What is genuinely PROVEN (unconditional, three-axiom bar), per the book
+- UHF M_{3^∞} substrate: `T_infinity_rigidity`, `UHF_trace_faithful`,
+  simplicity, singleton tracial state space, K₀ ≅ ℤ[1/3], Spec = ∅ (r217).
+- r333–r336: Aut₀ = Aut, Inn nontrivial, quotient collapse.
+- Emergent-locality six-axiom net on ⊗M₃ (no spacetime).
+- Ξ(1/2 + 15i) > 0 (r315) and no critical-line zero below height 15 (r324);
+  ζ-zero countability (Wave 59).
+- BSD: two rank-0 and five rank-≥1 algebraic ranks; `not_fermat_42_sub`.
+- YM: Wilson reflection positivity on finite SU(2) lattices.
+- Grothendieck appendix: fractalJ = J_fractal (with non-overlap clause),
+  coherent-weight sheaf, level-algebra and limit obstructions.
+- Brun B1 sieve instance; Mertens M1–M5; `fractalResonance_alpha_zero_eq_
+  riemannZeta`; α=0 analytic continuation.
+- Negative theorems: σ(α) excludes six of nine α's; L5 unreachable from
+  substrate (J1); PvNP canonical encoding vacuous (J3); compute_ch2 bound.
+Everything Clay-shaped above this list is CONDITIONAL, ANALOGUE, or VACUOUS.
