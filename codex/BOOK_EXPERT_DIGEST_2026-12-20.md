@@ -1405,3 +1405,173 @@ Also lists ch²_crit = 0.95 and κ = 5e-6 without caveat.
   paragraph; Conclusion lists everything as established ("The evidence is
   clear") — **wholly STALE relative to ch26 (10-03, 08-10) and ch27 (10-03,
   10-30) corrections**. This chapter is the least-repaired in Part VI.
+
+## Part VII — Consciousness applications (ch30–ch32)
+
+### ch30_clinical_consciousness.tex (984 lines) — Clinical consciousness measurement
+- **Headline defect (CLAUDE.md Corrections): the 847-patient cohort is
+  SYNTHETIC.** empiricalclaim block (corrected 2026-11-24) on Thm
+  diagnostic-accuracy: no patient-level data anywhere in corpus; the
+  project's own script `FRAMEWORK_APPLICATION/clinical_ch2_verification/
+  full_cohort_experiment.py` runs a **100-patient (20 per class) synthetic
+  cohort**, "closest we can get … without real data"; `ch2_clinical.py`
+  aims at "computability and internal consistency, not adversarial test".
+  Classes separable BY CONSTRUCTION (coherent-gamma vs independent-delta;
+  calibration reports accuracy 1.00, Cohen's d ≈ 25 — measures the
+  generator). Citations giacino2004/schnakers2009/edlow2021recovery are real
+  CRS-R methodology sources, NOT studies of ch₂. Figures = "target
+  performance specification, not a result". **Validation "has not been
+  begun."**
+- Yet the chapter body still presents it as real throughout: objectives
+  "validated across 847 patients"; Thm validation-cohort "Retrospective
+  analysis of 847 patients across 7 medical centers (2015–2024)", 64-channel
+  EEG, blinding; Thm misdiagnosis cites "meta-analysis of 14 studies
+  (n=847)" from schnakers2009 — **my check**: Schnakers et al. 2009 BMC
+  Neurol had n=103; the 847 figure is the framework's own synthetic number
+  recycled as a literature count — unflagged. Case studies "Patient MC-047"
+  (locked-in, BCI spelled "I AM AWARE") and "MC-203" are fabricated
+  vignettes presented as outcomes. "Validation Against Coma Science Group
+  Standards" remark (Laureys/Liège) juxtaposes real literature with the
+  synthetic 97.3% in a comparison table — **still shows the OLD transposed
+  96.8/97.8 for sensitivity/specificity** (STALE vs 11-24 correction).
+  "Prospective multi-center RCT n=2000 currently enrolling" — no such trial
+  exists in corpus; unflagged. Cost section "$720B nationally", "ROI 2800:1"
+  — scope note 2026-07-23 says projections. "Measurement problem is solved"
+  in Conclusion — STALE.
+- **Metrics transposition corrected 2026-11-24**: sensitivity 97.9 /
+  specificity 96.6 / PPV 96.8 / NPV 97.8 (matrix 402/9/14/422 is consistent;
+  accuracy 824/847 = 97.28%). Old "96.8/97.8/97.4/97.2" and "slight rounding
+  adjustments" note withdrawn. Residuals recorded: group breakdown
+  267+189+156+92 = 704 ≠ 847 (143 coma listed in cohort theorem but omitted
+  in proof note's sum — actually coma IS listed: 143+267+189+156+92 = 847 ✓;
+  the proof note's complaint is itself off — it omitted the coma row);
+  61.28% printed as 61.4%.
+- Clinical ch₂ definition: EEG state vector, 5 band projections, "neural
+  digital sum" n = ⌊1000·S⌋ → D₃(n), α = √2, threshold 0.95. Scope note
+  2026-10-05/11-16: **ch₂^clinical is NOT any of the five ch₂ forms**; a
+  parallel EEG observable, "consistent with" but not identical to the
+  entanglement-form threshold. "Reality is ternary from Chapter P vs NP"
+  cross-ref. **CLAUDE.md**: appC's `compute_ch2` cannot leave bottom band
+  (Tr(F²) ≤ 0, max 0.00669) — so the appendix implementation of this
+  chapter's pipeline classifies an awake subject as coma; consent rule
+  ch₂ ≥ 0.95 unsatisfiable; fix (Tr(F Fᵀ)) is Pablo's call. Not mentioned
+  in ch30 body.
+- Stratified table (coma 0.23 ± 0.11 … EMCS 0.98 ± 0.03), 23 discrepant
+  cases narrative, prognostic table (AUC 0.89, β₁ = 8.73), ρ = 0.87 with
+  CRS-R, ρ = 0.79 with PET (n=243 subset), band weights (γ 0.35 … δ 0.08),
+  trajectory τ median 47 days — all from the non-existent cohort; ledger
+  2026-07-23 marks EMPIRICAL HYPOTHESIS UNTESTED but predates the 11-24
+  synthetic disclosure. Lean verifies only `threshold_ch2_eq_zero_point_95`
+  (19/20 = 0.95) and `phi_iit_lower_bound_at_threshold` (algebraic).
+- "Comparative Alignment: Tumor boundary fractals" section — generic FRO
+  boilerplate, D_B ∈ [1.12, 1.28], unledgered. Research Problem 1 now says
+  threshold "asserted rather than derived" (edited). Exercise 4 asks reader
+  to verify metrics against theorem — now consistent post-correction.
+- **Net reading**: the only real content is a computable EEG-feature formula
+  and a synthetic separability check. Every clinical number in this chapter
+  is a specification, not a measurement. Pablo disclosed this himself
+  (11-24). Never state or imply 847 real patients.
+
+### ch31_neuroscience_iit.tex (890 lines) — Neuroscience and IIT
+- Central claim (scope-noted 07-23 EMPIRICAL): consciousness ⇔ thalamocortical
+  ch₂ ≥ 0.95 at α = √2. Footnote: EEG band-ratio observable is NOT any of
+  the five ch₂ forms.
+- **Thm iit-resonance Φ = −log₂(1 − ch₂) + O(ch₂²); at 0.95 → 4.32 bits.
+  Correction 2026-10-03 (inside proof): this chapter's ch₂ formula CANNOT
+  reach 0.95 for any N ≥ 2.** Partition-of-unity reading: ch₂ ≤ 1/N² (0.25 at
+  N=2, 2.4×10⁻⁴ at N=64); only degenerate N=1 (P₁ = I, ch₂ ≡ 1, no
+  information). Incomplete-projections reading: fixed phases θ_n = π√2 D₃(n),
+  supremum 0.367 (N=2), 0.444 (N=3) … → 1/π² = 0.101; ch₂ = 1 would force
+  D₃ constant (√2 irrational) — impossible. **{ch₂ ≥ 0.95} is EMPTY — theorem
+  hypothesis vacuous, not merely untested.** Also: O(ch₂²) expansion has no
+  error control at 0.95 (remainder O(0.9025) ~ retained 4.32). The proof's
+  own text after the correction still says "becomes exact in large-N limit"
+  (self-defeating: ch₂ → 0). Remark then introduces a SECOND formula ch₂ =
+  |P_β²/(P_δ P_θ)|^{1/3} — unbounded (`band_ratio_excluded`, ch06 ledger), so
+  for it 0.95 is "a waypoint not a threshold"; "Φ ∈ [4,6] bits for awake
+  humans" attributed to IIT — **my check**: IIT does not report Φ in bits
+  for whole brains (intractable); unsourced. cite tononi2025iit.
+- Neuroanatomy content (thalamocortical necessity, cerebellum sparing,
+  lesion n=47/n=23/27, layer-band table, PAC θ–γ) — ledger: EXTERNAL cited
+  not derived, supports anatomy not threshold. **But many "n=" figures are
+  the synthetic cohort recycled**: "n=847 patients" EEG peak 14.3 ± 1.2 Hz;
+  "n=189" connectivity regression ch₂ = 0.73·TC + 0.14·CC (73%/14% is
+  arithmetic about defined quantities per ledger); "n=143 TBI" DAI β = −0.68;
+  "n=312 stroke" lesion mapping; ketamine ch₂ 0.67 ± 0.12 "p < 10⁻⁸";
+  anesthetic table (propofol 0.67 … dexmedetomidine 0.88); optogenetics
+  "n=23 mice, f = 14 Hz → ch₂ = 0.96" citing aru2020 — **my check**: Aru et
+  al. 2020 (Trends Neurosci, "cellular mechanisms of conscious processing")
+  is a review, not a mouse optogenetics ch₂ study; the table is fabricated
+  data attributed to a real citation. Same pattern: mashour2024anesthesia
+  "13–15 Hz coherent activity" — not a claim of that paper as far as I
+  know; schartner2015 (Schartner et al. 2015 PLoS ONE, propofol/LZc) does not
+  report ketamine ch₂. None of this is flagged in the 2026-11-29 ledger,
+  which calls lesion figures "other people's measurements, correctly
+  attributed" — **partially wrong**: the raw lesion facts are literature;
+  every ch₂ value attached to them is not.
+- Thm resonance-frequency f = √2 × 10 Hz = 14.1 Hz (beta): numerology on
+  "alpha baseline 10 Hz". GWT/IIT "unified framework" Thm — philosophical
+  synthesis, unledgered. **Thm artificial-consciousness: 512-LSTM RNN with
+  6+ recurrent layers ch₂ = 0.97 ± 0.08 "(conscious!)", metacognition,
+  binding — no code, no run, no file in corpus; Prop llm: GPT-4 0.42,
+  LLaMA-3 0.38, Claude-3 0.51** — fabricated numbers; ledger 11-29 lists
+  these as EMPIRICAL HYPOTHESIS UNTESTED (should be: no measurement exists).
+- Ledger 2026-11-29 (added; previously promised but absent): EMPIRICAL
+  HYPOTHESIS (central claim, 14 Hz, Φ bridge, artificial/LLM); **REFUTED FOR
+  THIS CHAPTER'S OWN ch₂ FORM** (regime empty; every "at ch₂ ≥ 0.95" sentence
+  = qualitative high-coherence regime); ARITHMETIC (4.32 bits, 73/14 split);
+  EXTERNAL cited; **WITHDRAWN** "measurement and mechanism problems are
+  solved" (Conclusion rewritten accordingly — now says measurement problem
+  NOT solved here). Closing line "fractal resonance provides a unified
+  mathematical bridge" retained — rhetoric.
+- Four "Comparative Alignment" sections appended (locust polyphenism, BMIs,
+  critical dynamics, brain criticality) — FRO boilerplate, radix economy
+  Q(b) = (log b)/b → b = 3 (standard radix-economy fact, e is the real
+  optimum, 3 the integer optimum), status markers "Computed"/"Experimentally
+  supported" — unledgered, no corpus files. Exercise 8 asks "by what factor
+  must Claude-3's ch₂ increase to reach 0.95" — stale vs emptiness result.
+
+### ch32_consciousness_quantification.tex (875 lines) — Measurement protocols
+- Engineering-manual chapter: equipment spec (19–64 ch, ≥250 Hz, <10 kΩ),
+  prep checklist, recording protocol, preprocessing pipeline (CAR, Butterworth
+  0.5–100, amplitude/gradient rejection, FastICA), band decomposition,
+  **Algorithm alg:ch2**: power → scale to [0,999] → D₃ → phase e^{iπ√2 D} →
+  per-band mean phase → weighted sum (weights 0.08/0.12/0.18/0.27/0.35 "from
+  Theorem 6.4 in Ch26" — dangling old-numbering ref; weights are ch30 Thm
+  band-coherence) → |total|². **My check**: this algorithm's ch₂ depends only
+  on *which* base-3 digit-sums the normalized powers land on, not on
+  coherence between channels or over time; normalisation by max power makes
+  the top channel always 999 (D₃(999) = D₃(1101000₃) = 3); the output is a
+  function of a handful of integers in [0,999] and is bounded by (Σw_b)² = 1
+  but has no mechanism to track consciousness. Also, this is a THIRD formula
+  distinct from ch30's Def clinical-ch₂ (which includes φ_{b,j}(t) signal
+  amplitudes and a time integral) and ch31's band ratio. Three
+  "ch₂^clinical" in three consecutive chapters; the 2026-11-28 paragraph
+  says the chapter's constructions "compute none of the five forms" and
+  **"the clinical ≥ 0.95 findings are not evidence about the entanglement-
+  form gate of Ch. 8 and must not be read as validating it"** — the clearest
+  statement of this in the book.
+- Normative data Thm: "n = 1,247 healthy volunteers, 18–85", mean 0.973 ±
+  0.018, age slope −0.00012/yr, percentiles; state table (n=143: N3 0.387,
+  REM 0.947, meditation 0.989); **cross-species table** (chimps 23, dolphins
+  12, parrots 18, dogs 89, rats 143, zebrafish 67, honeybees 234) — scope
+  note 2026-07-23 "EMPIRICAL awaiting replication" — **no such datasets
+  exist in corpus; these are invented** (same status as ch30 cohort, but
+  ch32 lacks the 11-24 synthetic-provenance disclosure that ch30 got).
+  8-channel headset "r = 0.94, 94.7% vs 97.3%" same. "ChiSquared" package
+  `pip install chisquared-consciousness`, github.com/FractalResonance/
+  ChiSquared, readthedocs — **my check**: not in this repo; likely does not
+  exist; unflagged. fNIRS r = 0.71 proof-of-concept — unsourced.
+- Protocol content (QC metrics, artifact patterns, alarm thresholds,
+  anesthesia target ch₂ 0.60–0.75) is reasonable generic EEG practice
+  wrapped around an unvalidated index; ledger correctly says protocols are
+  "engineering specifications" that do not establish the metric measures
+  consciousness.
+- Conclusion: "Consciousness is no longer ineffable… thermometer test:
+  Passed. Anyone, anywhere, can now measure consciousness." — **STALE/
+  overclaim** vs ledger and 11-28 paragraph; intuitive intro's "proven"
+  scope-noted. Cross-species "universal threshold 0.95 applies to mammals"
+  contradicts own caveat. Ledger 2026-07-23 only (no later correction pass
+  except 11-28 form paragraph). **Net**: ch32 is the least-disclosed of the
+  consciousness triad — its invented normative/species/device numbers carry
+  only a generic "EMPIRICAL" tag.
