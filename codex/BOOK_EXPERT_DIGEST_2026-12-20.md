@@ -1860,3 +1860,104 @@ Also lists ch²_crit = 0.95 and κ = 5e-6 without caveat.
   substrate (r102–r113); compute_ch2 classifications, clinical figures,
   α constants remain empirical/asserted. Scope note 07-23 added under
   Open-Source Imperative. No ch₂ paragraph.
+
+## Backmatter (lexicon, glossary, author, epilogue)
+
+### backmatter/appendix_lexicon.tex (334 lines) — Foundational Lexicon
+- Four-language format (math / computation / physics / consciousness) with
+  status markers ✓ PROVEN, ⊗ COMPUTED, ◇ PREDICTED, △ PROPOSED, × SPECULATIVE.
+  **Ledger 2026-12-01**: definitional; "four languages is a restatement,
+  not four derivations" (agreement built in by construction); markers
+  govern; "Sacred Geometry Resonance Values" are SPECULATIVE by its own
+  marker set.
+- 𝒯_∞ defined as projlim(𝒩(ℋ_k) ⊗_min F_α) with K₀ ≅ ℤ[1/3], K₁ = 0 —
+  marked ✓ PROVEN (construction rigorous; note ch34A/ch16 call the kernel
+  object the UHF M_{3^∞} completion form). Force unification via
+  Aut(𝒯_∞) subgroups (◇). ch₂(ω) = Tr(𝒞²ρ)/Tr(ρ) > 0.95 three-level scheme
+  (△) — yet another ch₂ expression.
+- D₃ entry: phase e^{iπαD₃(n)} — **repaired 2026-10-31**: previously said
+  it "produces spirals"; modulus is identically 1; for rational α=p/q
+  orbit finite (2q-th roots of unity), irrational dense. Caught only by
+  scanning the rendered PDF (backmatter outside the chapters/ sweep).
+- R_f entry: "Universal π/10 Factor" limit formula still present and
+  marked ✓ PROVEN — **STALE vs RETRACTION_PI_TEN 2026-11-01**; unflagged.
+  "150-digit precision achieved for 10,000 Riemann zeros" (⊗) —
+  unsubstantiated (ch34 R1 does 100). Spectral gaps Δ_P = 0.0891219046,
+  Δ_NP = 0.1337359842, separation 0.0446140796 — **Δ_P here is the P–NP
+  *difference* in ch21/ch34, not a P-gap; Δ_NP value appears nowhere else
+  I have read** — unflagged inconsistency.
+- ch₂ neural formula (Tr W² − (Tr W)²)/(2‖W‖_F²) — same as ch34 C1 (△).
+- κ = 5×10⁻⁶ "derivation" **withdrawn 2026-11-23**: exp(π²/12) was printed
+  as 707.1 (true 2.2761); neither value gives 5×10⁻⁶ (2.01×10⁻⁸ /
+  1.94×10⁻³); κ is `best_scaling` of 2025 universality sweep (N=20, mean
+  distance 8.50), MEASURED; eigenvalue–zero map t_n = 10/(π|λ_n|) "to nine
+  digits" on ten correspondences (ch20).
+- ch₂ = 0.95 "Multiple Derivations" (max-entropy 5% redundancy,
+  percolation, spectral) marked ✓ PROVEN (theoretical) — **no derivation
+  exists anywhere in the chapters I read; ch31/32 ledgers call 0.95
+  asserted** — STALE/unflagged. Summary table marks κ ✓ under Math.
+
+### backmatter/glossary.tex (185 lines)
+- Plain-language definitions. Header note 2026-10-31: no Millennium
+  problem solved; corrected entries record their old text: R_f ("solve
+  different problems" → "associated"; exactly-determined 10×10 system),
+  Hodge ("Solved through consciousness crystallization" → conditional
+  reduction, 100% figure withdrawn), Millennium Problems ("solves all
+  remaining six" → none), Navier–Stokes, P vs NP (Δ=0.0891219046 matches
+  no certified value; three gap routes disagree; validation is rfl), RH
+  (unconditional content = Hardy-type ≥1 zero on line + localisation
+  1<t<15), Sacred Geometry Points ("each solves" → assigned), Yang–Mills
+  (420.43 MeV withdrawn three ways; product evaluates to 132.148; what is
+  unconditional = Wilson lattice reflection positivity).
+- **Uncorrected entries still asserting**: BRST "78 resonance states emerge
+  from H²"; Chern character "quantifies consciousness"; Dark Matter "arises
+  from consciousness field fluctuations"; Geometric Unity "this framework
+  provides the missing quantum foundation that makes GU rigorous"; ΛCDM
+  "demonstrates ΛCDM's failures"; Omega-space "ch₂ can exceed 1"; Spectral
+  Gap "Δ = 0.0891219046 … difference in fractal dimensions" (contradicts
+  the corrected P vs NP entry two lines above); Vortex "can create energy,
+  violating classical conservation"; Transfer Operator "generate Riemann
+  zeros as eigenvalues"; Sacred geometry set {1.0, 1.5, 1.618, 2.0, π, e,
+  √10} differs from lexicon's α-table (√2, φ+¼, 3π/2, 3π/4). Parity claim
+  "n ≡ D₃(n) mod 2" is TRUE (3 ≡ 1 mod 2) — fine. Second block of entries
+  (Cantor set … Self-similarity) appended after the closing italic note —
+  layout oddity.
+
+### backmatter/author.tex (168 lines) — About the Author
+- Biography (Berklee; HBO Latin America; Hollywood audio; 2024 turning
+  point: autism diagnosis, end of 18-year marriage). Correction 2026-11-01:
+  "complete solutions to all six" → conditional reductions; "97.3%
+  accuracy" → 96.6% accuracy / 97.3% sensitivity "as the clinical appendix
+  tabulates" — **STALE vs ch30 11-24 correction (97.9 sens / 96.6 spec /
+  96.8 acc / 97.8 PPV per CLAUDE.md)**; cosmological constant "resolution"
+  → mechanism with both branches failing. Principle "Computation is proof"
+  → "Formalization is proof; computation is evidence" (11-01), citing no
+  sorry/admit/native_decide/ofReduceBool/axiom in import closure.
+- Still present: "machine-checked formal corpus addressing all seven Clay
+  problems"; "Modifications to Einstein's GR incorporating consciousness";
+  paper title "Consciousness Quantification … Reaching 96.6% Diagnostic
+  Accuracy"; GitHub `github.com/fractal-resonance` (actual:
+  FractalDevTeam/Principia-Fractalis); contact email pablo@xluxx.net
+  (author's own, published by choice); book title "Fractal Resonance
+  Mathematics: A Complete Framework from First Principles (2026)" ≠ this
+  book's title. Personal details are the author's and stand.
+
+### backmatter/epilogue.tex (291 lines)
+- Three bullets corrected 2026-10-31 (R_f "solves all six" → proposed
+  common structure; "Millennium Problems are solved" → approached, open;
+  "hard problem dissolves" → asserted interpretation, threshold
+  unsatisfiable under two of five forms). **Everything else is
+  uncorrected maximal prose**: "These are not speculations. They are
+  mathematical theorems, computationally verified"; "Computational
+  verification at 150+ digits is as rigorous as analytical proof"
+  (contradicts author.tex 11-01 principle and ch33/34 ledgers);
+  "Clinical applications achieve 97.3% accuracy"; "Audio processing
+  improves by 23%" (no source); "Energy conservation is not absolute";
+  Ω-space with ch² > 1, crystallization operator 𝒞(ω) = lim R_f(ω,α),
+  "fractal dimension of our universe D = 2.73 ± 0.01", Ω-leakage current
+  J = Γ·ch²·exp(−1/(1−ch²)), "ANITA events already observed", Ψ_RQG with
+  π/10 (retracted chain), anthropic selection of 0.95, "I didn't expect to
+  solve all the Millennium Problems … And we can prove it mathematically".
+  Signed Mesa, Arizona, June 2026. **This is the single most ledger-
+  discordant file in the book**; the 10-31 pass touched only three
+  bullets. Nothing here is PROVEN-tier; treat as SPECULATIVE throughout.
