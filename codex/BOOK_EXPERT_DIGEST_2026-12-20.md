@@ -1961,3 +1961,159 @@ Also lists ch²_crit = 0.95 and κ = 5e-6 without caveat.
   Signed Mesa, Arizona, June 2026. **This is the single most ledger-
   discordant file in the book**; the 10-31 pass touched only three
   bullets. Nothing here is PROVEN-tier; treat as SPECULATIVE throughout.
+
+## Appendices A–H
+
+### appA_zeros.tex (324) — "First 10000 Riemann Zeros"
+- Twenty zeros tabulated to 50 decimals (values CORRECT; t₁ matches all 51
+  chars). Ledger 12-01: count overstated (title + nine places say 10,000;
+  twenty printed); residual column 10⁻⁵¹ is below the method's own 10⁻⁴⁸
+  bound — not a measurement; "Re = 1/2 to machine precision" true by
+  construction (evaluates on the line; no Turing-method count); closing
+  "eigenvalues of H_ζ" ASSERTED and its one kernel instantiation REFUTED
+  (`not_PF_T3SymIsHilbertPolyaOperator`, PF/Analytic/PositiveCompleteOracle
+  Refutation.lean); sacred-geometry resonance table NOT A MATHEMATICAL
+  CLAIM. Corrections 10-31: GUE statistics table entirely replaced (old
+  2.54/0.72/2.27 and scalar "pair correlation" irreproducible; unfolded
+  observed moments deliberately left blank); four high-altitude ordinates
+  (n=1000/2000/5000/10000) were wrong by up to 1600 — recomputed with
+  mpmath.zetazero (1419.42…, 2515.29…, 5447.86…, 9877.78…). 11-23: S₃ table
+  column was n mod 3 / n mod 9, replaced by real S₃; parity law
+  S₃(n) ≡ n mod 2 holds. Data URLs principia-fractalis.org/data/* and
+  "2025: 10¹⁴ (verified) — This work" in history table: unsubstantiated,
+  unflagged. Hardware/14.3 h/150 digits vs 50-decimal table: inconsistent.
+
+### appB_brst.tex (379) — BRST Cohomology and Ghost Fields
+- Standard BRST textbook material (s-transformations, quartet mechanism,
+  ghost propagator, equivariant cohomology, Donaldson–Witten) — correct by
+  reference. Framework overlay: gluons on Sierpiński gasket, ghosts on dual
+  carpet, Δm = λ₁ = g²/√(2π)·R_f(√2) = 0.732864 GeV "= 0.7329 GeV", table
+  vs "Lattice 0.73±0.05 / glueball 0.71±0.08 — Perfect match!" (real
+  lattice 0⁺⁺ glueball ≈ 1.7 GeV; ch34A saturation item 2 itself quotes
+  1774 MeV — internal contradiction, unflagged). Ledger 11-24: chapter refs
+  "Chapter 20" → ch:yang-mills fixed; **0.7329 GeV is a THIRD figure
+  (vs refuted 420.43 MeV and 62.3 MeV ceiling), ASSERTED, must not be
+  quoted as the framework's mass gap** — removal condition: derive in a
+  form ch23 accepts or withdraw (awaiting Pablo; CLAUDE.md). Closing
+  sentence corrected 11-24 ("solution" → "construction"). Still present:
+  "The sacred geometry value √2 determines the gap!" and "Perfect match!".
+
+### appC_clinical.tex (632) — Clinical Consciousness Assessment Protocols
+- **SAFETY NOTICE 11-24 (boxed)**: nothing validated for clinical use;
+  `compute_ch2` ≤ 1/(1+e⁵) = 0.00669 because F_ij = (Λ_i−Λ_j)/(1+Λ_iΛ_j) is
+  antisymmetric ⇒ Tr(F²) = −‖F‖_F² ≤ 0; checked at 8/19/32/64 channels
+  (max 3.5×10⁻³); `codex/check_appC_pipeline_bound.py`. Fix is a sign
+  (Tr(FFᵀ)) — deliberately NOT applied (Pablo's call with clinical input;
+  bands/statistics would need re-derivation). Printed code also has a
+  dedent bug: `return ch2` at column 0 (SyntaxError) — unflagged.
+- Protocol content (inclusion/exclusion, 19-ch EEG, alpha-band coherence
+  W, bands 0.95/0.75/0.50/0.49, TBI threshold 0.85, 72 h CPC table, RASS
+  sedation correlations, ICCs 0.94/0.98/0.96, consent ≥0.95) — all
+  ASSERTED; "N = 412" validation table (sens 97.3 / spec 95.8 / PPV 96.4 /
+  NPV 96.9 / acc 96.6 vs CRS-R 84.2…) **disagrees with ch30 (N = 847; acc
+  97.3 / sens 97.9 / spec 96.6 / PPV 96.8 / NPV 97.8)** — 11-24 note: do not
+  quote appC's figures; no `\cite` in the appendix at all; cohort is
+  synthetic 100-patient per project scripts. **Note for author.tex**: its
+  11-01 relabel "97.3 = sensitivity, 96.6 = accuracy" took appC's table,
+  which appC itself now disowns — author.tex is stale on this. CPC table
+  bin edges (0.50/0.70/0.90) ≠ band edges (0.49/0.74/0.94). "Chapter 27"
+  ref = old numbering (ch30). Ledger 11-24: PROVED-AND-IT-IS-A-DEFECT /
+  NOT REPRODUCIBLE / ASSERTED / INCONSISTENT WITH appH / NOT A CLAIM ABOUT
+  CONSCIOUSNESS. Conclusion list split by the ledger insertion (items 3–4
+  orphaned after the ledger) — layout defect.
+
+### appD_software.tex (197) — Software API Quick Reference
+- `pip install principia-fractalis`, API stubs (find_zero, verify_zero,
+  compute_resonance, FractalOperator, sierpinski_gasket, compute_ch2,
+  process_eeg), CLI `pf-verify`/`pf-compute`, config, readthedocs/GitHub
+  pcohen URLs. Ledger 11-24: "reference material… nothing cited as evidence
+  elsewhere". **The package does not exist** (no PyPI package, no such tree
+  in repo) — the ledger does not say so; "Chapter 32" ref = old numbering
+  (ch35). compute_ch2 "Returns float in [0,1]" contradicts appC bound.
+  Example uses α_NP = π/3 again. Lowest-stakes appendix; treat as
+  aspirational spec.
+
+### appE_weinstein.tex (145) — Weinstein's Geometric Unity and Fractal Resonance
+- Ledger 11-24: NOT A RESULT ABOUT GU ("resolves the anomalies" withdrawn;
+  GU has no peer-reviewed formulation); every table entry ASSERTED
+  (d_f = 13.7329 observerse, Shiab operator essentially self-adjoint,
+  anomaly cancels via c₂·R_f(π/3) = 0.9901 "1% reduction exactly cancels",
+  predictions ~1% SO(10) deviation, 10¹⁶ GeV bosons, τ_p ~ 10³⁶ yr); NOT
+  INDEPENDENTLY ASSESSED. Mallett ring-laser frame-dragging alignment
+  (△ Proposed). **Conclusion still reads "Fractal resonance provides the
+  missing regularization needed to make Geometric Unity mathematically
+  consistent"** — contradicts the 11-24 withdrawal one page earlier. Note
+  d_f = 13.7329 numerically echoes appB's 0.7329 GeV — coincidence of the
+  same digits, unflagged. H² = 78 = dim E₆ claim lives in ch34A C17 /
+  ledger "arithmetic, no BRST complex", not here.
+
+### appF_solutions.tex (184) — Selected Exercise Solutions
+- Five solutions. Ledger 11-24: inherit status of quantities used; three
+  values spot-checked correct (λ₀⁽⁸⁾ = π/(10√2) = 0.2221441469 — **i.e. the
+  "computed" P ground state is exactly the π/10 closed form, which ch35
+  shows the code cannot produce and which rests on the retracted π/10
+  chain**; 0.95¹²² = 1.91549×10⁻³; ch₂ = 0.1000 requirement). Exercise
+  numbering is doubly stale ("Chapter 17: Riemann — Exercise 16.5",
+  "Chapter 18: P vs NP — Exercise 17.4", "Chapter 6: Consciousness —
+  Exercise 5.7", "Chapter 23: Cosmological Constant — Exercise 22.3").
+  RH exercise "proof" is circular (assumes RH to conclude no zeros off the
+  line) — unflagged. ch₂ random-matrix solution reproduces appC's
+  antisymmetric-F code and claims ≈0.12 ("mechanical") — by the appC bound
+  the printed code returns ≤ 0.0067, so the printed answer is wrong by its
+  own code; unflagged. Λ exercise: ch₂⁻¹²² amplifies rather than
+  suppresses; corrected sign buys 2.72 of 122 orders; closing 122 orders
+  needs ch₂ = 0.1000 — "mechanism and threshold pull in opposite
+  directions" (consistent with ch26 both-branches-fail). Online solutions
+  manual URL unsubstantiated.
+
+### appG_notation.tex (187) — Notation and Symbols
+- Symbol tables; ledger 11-24: seven constants correct; labels are
+  vocabulary not claims; PC "(solved)" correct as external input. π/10
+  still labelled "Universal coupling" and π/3 "Sacred geometry value" —
+  the former is a retracted chain (11-01), unflagged here. S₃ vs D₃
+  notation: appendices use S₃, chapters D₃ (notation.tex presumably
+  reconciles — check). Ω listed under Cosmology as "Ocean of Timeless
+  Existence".
+
+### appH_numerical_validation.tex (587) — Millennium Problems: Numerical Validation
+- Actually four `\chapter`s in one file (Numerical Validation; Weinstein GU
+  Experimental Validation; Clinical Detection and Theoretical Landscapes;
+  Master Research Corpus Inventory; Verification and Integrity) — 17 PNG
+  figures from JSON datasets (`complete_riemann_proof_results.json`,
+  `hodge_complete_results_20250614_025444.json`, `xenon_nt_anomaly_analysis
+  .json`, `cnt_results (3).json`, `omega_space_theory_results.json`, …).
+- RH: truncation real part → 0.5 at O(1/N) with t = 14.2267 fixed —
+  11-24 note: **14.2267 is not a zero (t₁ = 14.1347, 0.65% off)**; converges
+  to the line at a non-zero; no bearing on RH. P vs NP: Δ = 0.0891219046
+  ± 10⁻¹²; λ₀(H_P) = π/(10√2) "matches"; **λ₀(H_NP) closed form
+  π/(10(φ+¼)) = 0.1682 ≠ empirical 0.1330** (corrected 2026-05-18; Lean
+  `lambda_0_NP_target_closed_bracket_9digit` in MillenniumSixReductions) —
+  three-way λ_NP inconsistency per ch21 remark. Hodge: quintic "spectral
+  concentration" 0.99999985, "Success Rate 83.33%", K3 "mean 0.6299 /
+  max 0.99 — VALIDATED" (ch25 withdrew the 100% figure; these numbers are
+  from a different run; threshold 0.4696 vs 0.95 — inconsistent).
+  NS: Re_c = 10⁶ e^{−3.5/π} = 328,215.6 (two superseded values 2.13×10⁵,
+  1.0×10⁵); Consciousness Regularization Lemma inequality REFUTED (ch10
+  proves it fails for every flow with ∇u ≠ 0).
+- GU/XENON: Γ ratio 1 + (π/10)·0.95 ≈ 1.30 "exactly matches" XENON 1.3
+  enhancement; figure caption mixes XENON1T 2.5 keV excess with "¹²⁷Xe
+  9.4 keV transition"; g_X = 1.02×10⁻²³ — ASSERTED, depends on retracted
+  π/10. "Universal σ_c = 0.95 across all domains" table (CMB 0.60 ± 0.05
+  "→ 0.95 (corrected)"). CNT conductivity 7.7M → 9.34M S/m (21%), mass
+  1300 g → 1134 g — no provenance. Ω-space: universe "56.4% crystallized",
+  D_obs = 1.54 vs D_pred = 2.73 (epilogue quotes 2.73 ± 0.01 as *our*
+  dimension — inconsistent), CMB "187 anomaly peaks, 999.33 Mpc coherence,
+  >5σ", voids "3.00 ± 8.13 Mpc" (uncertainty > value), BEC Ω-boundary —
+  all ASSERTED/EMPIRICAL unreproduced. Clinical detection figures 0.1/0.3/
+  0.6/0.8/0.95: 11-24 logistic reconciliation vs appC bands (normal waking
+  → 0.7311 lands in "vegetative" band), then same-day supersession: appC's
+  pipeline cannot produce any of these; **both appendices' ch₂ figures
+  ASSERTED, no shared scale**. Vortex quantization Γ = nπ/10, core
+  1.6×10⁻¹⁹ m. SHA256 inventory (34 + 106 files, 16 MB dupes). Cross-ref
+  list uses old chapter numbers (10, 11, 20, 21, 25).
+- Ledger 11-01 (first ledger ever for this file; "twelve defects survived
+  here including claims that two Clay problems are proven"): NUMERICALLY
+  REPRODUCED (tables, Re_c, inventories; ≠ proved); ASSERTED/EMPIRICAL
+  (all consciousness/XENON/fMRI); NOT PROVEN AND OPEN (RH, PvNP, NS,
+  Hodge); REFUTED (CR lemma); SUPERSEDED (old Re_c values; the 11-24 scale
+  note). Figures themselves not inspected by me (PNG).
