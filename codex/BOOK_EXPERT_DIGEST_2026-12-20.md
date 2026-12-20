@@ -1575,3 +1575,128 @@ Also lists ch²_crit = 0.95 and κ = 5e-6 without caveat.
   except 11-28 form paragraph). **Net**: ch32 is the least-disclosed of the
   consciousness triad — its invented normative/species/device numbers carry
   only a generic "EMPIRICAL" tag.
+
+## Part VIII — Computational methods and verification (ch33–ch35)
+
+### ch33_numerical_methods.tex (500 lines) — High-precision numerical methods
+- Textbook numerical analysis (power method, inverse iteration, IRA/Arnoldi,
+  Euler–Maclaurin, Riemann–Siegel, Gauss–Kronrod, Filon, interval
+  arithmetic, Richardson) wrapped in "150-digit" rhetoric. Scope note
+  2026-07-23: precision shrinks coincidence risk, is not proof; only
+  machine-verified content is ch16 substrate. Ledger: PROVEN none of this
+  chapter's outputs; standard methodology correct by reference; every
+  framework-specific number EMPIRICAL/numerical.
+- Corrections 2026-10-03: (a) bits↔digits p/log 2 fixed to p·log₁₀2;
+  (b) **Euler–Maclaurin for ζ had three errors** (sign of N^{−s}/2, sign of
+  Bernoulli sum, binomial vs rising factorial) — old form converged to
+  ζ(3) = 1.2157 / ζ(2) = 1.7023 and *stayed* there as K grew; remainder
+  bound exponent and K-independent C also wrong; (c) ζ(3) direct-sum digits
+  6 → 12.4; (d) Richardson gain "10 digits" → factor 7.1 (0.85 digit) with
+  p = √2/2; definition's O(h^{p+1}) vs example's O(m^{−2p}) mismatch noted.
+  Body text at the Richardson example now reads "achieves less than one
+  additional decimal digit" (repaired).
+- Stale/unflagged items: intuitive "15 digits sufficient to locate zero,
+  150 to distinguish from artifacts… probability 10⁻¹⁵⁰" rhetoric;
+  "Chapter 17" / "Chapter 5" / "Chapter 30" / "Chapter 31" old-numbering
+  cross-refs throughout (H_P, H_NP "from Chapter 17" = ch21; "Chapter 30
+  provides verification protocols" = ch34; "Chapter 31 code" = ch35);
+  Remark "resonance function R_f(α,s) = Σ e^{iαn}/n^s" — **wrong
+  definition** (book's R_f uses e^{iπαD₃(n)}, not e^{iαn}; the e^{iαn}
+  version is the ordinary polylogarithm Li_s(e^{iα})), unflagged;
+  "Consciousness Ch₂ O(N⁴) ~1 day N=256 mesh" and "achieves 150-digit
+  ground state in ~1 hour on 1024 processors" — unsubstantiated; Summary
+  "All results in this book were computed to 150-digit precision" — false
+  as a blanket statement (ch34 shows double-precision scipy code).
+  Riemann–Siegel statement: remainder |R(t)| < C t^{−1/4} fine; "Sum runs
+  to n ≤ 1.5 so only n=1 term" correct. Thm distributed-Arnoldi "optimal
+  P ~ √N" asserted. No ch₂ paragraph; no new ledger since 07-23.
+
+### ch34_verification.tex (1219 lines) — Computational verification protocols
+- Six Python protocols: R1 (first 100 zeros, mpmath, standard), R2
+  (spectral operator Ĥ_ζ ground state λ₀ = 0.5 to 150 nines — calls
+  `construct_spectral_operator` "in Chapter 31 code repository": does not
+  exist; expected output asserted), P1 (Sierpiński level 16 H_P/H_NP,
+  Δ = 0.0891219046; code uses α_NP = π/3 not φ+¼ — scope note admits), P2
+  (polylog correlation 0.99987), C1 (neural ch₂ = (Tr W² − (Tr W)²)/(2‖W‖_F²)
+  — **my check**: this is a fourth ch₂ formula, differs from ch30/31/32 and
+  from appC's; "trained network 0.963" asserted, no training code), C2 (EEG
+  dataset "500 patients at github.com/pcohen/fractal-resonance-data",
+  97.3% / **96.8/97.8 — still the OLD transposed sensitivity/specificity**
+  (STALE vs ch30 11-24 fix); dataset does not exist; ch30 says cohort was
+  847 and synthetic — C2's "500 (250/250)" is a third inconsistent number).
+  Scope notes 07-23 on each: numerical illustration, not proof; constants
+  asserted; 97.3% empirical/untested. 2026-12-03: third tier renamed
+  "Rigorous Proof" → "Certified High Precision". Intuitive "At 150 digits,
+  numerical verification becomes mathematical proof" retained above its
+  own scope note — STALE.
+- **Resource table footnote (1), restored 2026-10-31**: level-16 dense
+  float64 operator needs **14.8 PB**, not 128 GB (factor > 115,000;
+  `level16_memory_exceeds_claim`, PF/Ch12Ch13Ch28Ch34PhysicsDefects.lean);
+  128 GB fits dimension 126,491 = level 10; level 12 needs 2.26 TB; sparse
+  alternative unavailable (cos kernel doesn't threshold); runtimes "not of
+  the right order". **The 2026-10-03 correction pass that fixed ch33/ch35
+  skipped ch34** — grep returns zero matches. Δ = 0.089 conclusion
+  "unaffected" per footnote, but reproduction budget is false and P1's
+  "Expected Output" convergence table (levels 8/12/16) therefore cannot
+  have been produced as described.
+- Repository section: `github.com/pcohen/principia-fractalis` with
+  `data/riemann_zeros_150digits.txt`, `eeg_consciousness_dataset.mat` —
+  actual remote is FractalDevTeam/Principia-Fractalis; zeros file ABSENT
+  (footnote (1) of audit table confirms); dataset nonexistent.
+- Lean4Lean section: 4 PF_L4L modules clean on three axioms (spectralGap,
+  pnpContract conditional on PolylogEigenvalueConjecture, flagship
+  SubstrateTheorem, Consequences_holds_unconditionally); 6 of 8 legacy L4L
+  modules gated on API drift (PF.RH_Equivalence etc. no longer exist);
+  **"partial third-prover certification", NOT Carneiro's lean4lean
+  external re-check**. Paths written without `PF_Lean4Lean/` prefix are
+  wrong (audit footnote). Audit table (2026-06-04 five reports): Lean axiom
+  CLEAN (re-measured 11-02: 1,479 of 9,492 in closure, 0 sorry stripped;
+  earlier 10-06: 1,452 of 6,373, 5,147 jobs — **two re-measurements with
+  different totals pasted into one footnote**; CLAUDE.md FINISH_LINE
+  11-24: 10,866 files, 1,653-module closure, 5,386 jobs — all three differ,
+  git log governs); **Coq: CLEAN for PF_Real/ (5 files, 141 Qed, 0 exact I),
+  VACUOUS for PF/ (761 .v, 9,866 Qed, 77.7% `exact I`, 5,447 `:= True`;
+  one explicit `Axiom P5_holds_LpNatSubstrate_is_open` as open-marker);
+  Coq README withdrew "cross-prover verification" 2026-07-26**; manuscript
+  review "8.7 → 10/10" self-graded; cross-ref audit 42 broken Lean
+  citations fixed; all five REFEREE_PROOF_*.md moved to
+  ARCHIVE/2026-06-08-cleanup/root_docs/ (table header "repository root"
+  wrong). Remark "report discrepancies to author" prints the author's
+  email in the book (fine for Pablo; note for PR hygiene — do not quote
+  externally).
+- Two-anchor cascade (2026-09-25): four Lean files, `five_way_falsifiability`
+  on three axioms; **Correction 2026-11-30**: module docstrings called
+  α_NS = 3π/2 a "settled external anchor" two months after the chapters
+  retired that framing (2026-09-29 / 10-21 audit) — docstrings fixed, no
+  theorem changed; dependence localized to the single α_BSD node (ledger
+  `ch34A-two-anchor-ns-leg-localized`, coverage gate 74 entries).
+- Ledgers: 07-23 (PROVEN = substrate only, "entire machine-verified scope"
+  as of that date; CONDITIONAL Millennium; ASSERTED constants; EMPIRICAL
+  consciousness); 08-04 (r183–r192 transfer-operator/Lefschetz arc —
+  Mayer trace 0.7711255236556589, Gauss traces closed-form; determinant/
+  Lidskii/Selberg open); 08-05 (r193–r203 universal rank pipeline
+  `rank_ge_universal`, Gram det ⇒ n ≤ rank, no 2-torsion hypothesis;
+  r205–r209 Hausdorff dimension: `dimH_cantorSet = log₃2` exact, Gauss
+  enclosures 0.54 ≤ E₃ ≤ 0.77 / 0.39 ≤ E₂ ≤ 0.58 — true values 0.7057 /
+  0.5313 inside, not closed); **10-21 "approach re-read" audit**: root
+  cause "practice ran on the layer above the verified layer"; falsified:
+  NS settled-anchor framing (Clay lists NS Active; arXiv:2610.08144
+  disputes the only Clay-aimed claim), committed≠deployed Riemann-march
+  pipeline (since repaired), "six mathlib gaps filled" → one, march figures
+  (232.5 h not 241; 1924 modules not 1860; c=13 margin 1.06× not 1.12×);
+  confirmed: boxes 1–20 valid, YM lattice chain, two BSD rank-0, substrate;
+  Poincaré sound anchor (Perelman; Lean formalizations Sept–Oct 2026
+  "claimed"); S-route refutation stands; two errors during repair (stale
+  gate-sweep title-page figure ~8 points flattering, 1 hour; wrong-spelling
+  grep "absent lemma"); 11-14 landings (YM RP continuous r385 + L² strong
+  11-13; NS `VortexStretchingBoundedHypothesis` discharged at every Galerkin
+  cutoff 11-10; BSD rank ≥ 1 on 91a1/102a1/131a1/141a1/80b; 32a3 rank 0;
+  Hodge closed negatively, PARKED; PR #46025 "staged" — **CLOSED per
+  CLAUDE.md, stale here too**). "What did not change": RH conditional on
+  R1–R3 (box march blocked at c = 829/64), P_neq_NP a real-number
+  inequality, Hodge parked, α_RH/α_NP from 2026-05-23 "IBM Quantum run"
+  (= AerSimulator per CLAUDE.md; chapter says "IBM Quantum").
+- Summary checklist and "Every claim is computationally verifiable to
+  150-digit precision" retained — STALE vs own ledger (which rereads it as
+  "reproducibility of numbers, not proof"). "Chapter 31" next-steps refs
+  = ch35. No ch₂ paragraph.
