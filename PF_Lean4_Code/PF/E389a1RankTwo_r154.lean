@@ -42,17 +42,37 @@ from which everything follows:
 on mathlib's *literal* Mordell–Weil group, with `#print axioms` reporting
 only `[propext, Classical.choice, Quot.sound]`.
 
-Point independence had not previously been formalized in any proof
-assistant, nor had a canonical height on an elliptic curve (r147).  The
-whole route is elementary: no descent, no formal groups, no Mazur, no
+PRIOR WORK (restated 2026-12-19; the earlier wording was wrong and is
+withdrawn).  To the best of our knowledge, after searching mathlib, the
+Coq/Rocq opam archive and the Isabelle AFP, no *canonical* (Néron–Tate)
+height on an elliptic curve had been formalized in any proof assistant when
+r147 was written in July 2026.  That is a statement about July 2026 and it
+has since been overtaken: a canonical height was formalized in Lean in
+September 2026 and in HOL Light in December 2026.  This note is
+non-exhaustive by construction.
+
+Two claims this file previously made should never have been made.  It said
+point independence "had not previously been formalized in any proof
+assistant"; that was **already false when written** — M. Stoll's
+`EllipticCurves` development formalized it on 2026-07-21.  Lean also already
+had elliptic-curve height infrastructure: Stoll's naive height and
+approximate parallelogram law predate this file and were upstreamed into
+mathlib in September 2026.  What was genuinely missing is any
+`NumberTheory/Height` directory in *this project's pinned* mathlib
+(2025-09-15), which is the reason the naive height was rebuilt here before
+the canonical one was put on top of it.
+
+The route is elementary: no descent, no formal groups, no Mazur, no
 Gross–Zagier — only explicit integer certificates, the dyadic chain, and one
 limit.
 
 HONEST SCOPE.  A rank **lower** bound for one curve.  It is *not* rank
-equality (that needs descent, absent from every prover), says nothing about
-L-functions or analytic rank, and proves no part of BSD.  For orientation
-only, never used in a proof: 389a1's true regulator is ≈ 0.15246, consistent
-with the interval above.
+equality, says nothing about L-functions or analytic rank, and proves no part
+of BSD.  The previous wording added that rank equality "needs descent, absent
+from every prover"; that was false when written and is withdrawn.  A concrete
+rank-≥2 certificate of this kind has since been formalized independently
+(November 2026).  For orientation only, never used in a proof: 389a1's true
+regulator is ≈ 0.15246, consistent with the interval above.
 
 Kernel axioms ⊆ `[propext, Classical.choice, Quot.sound]`; no proof gaps,
 no project axioms, no kernel-bypassing evaluation.
