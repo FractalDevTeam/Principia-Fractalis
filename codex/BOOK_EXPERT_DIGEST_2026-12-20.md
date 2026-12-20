@@ -1810,3 +1810,53 @@ Also lists ch²_crit = 0.95 and κ = 5e-6 without caveat.
   `lean --run` — figures stale; `lake build PF` is the ~1,200-panel,
   13+ GB target per CLAUDE.md, not what a reader should run (PFClosure).
   No "ch₂ form this chapter uses" paragraph. Cross-refs via \ref (fine).
+
+### ch35_software.tex (896 lines) — Software Architecture and Implementation
+- Python package `principia_fractalis/` (core/riemann/pvsnp/consciousness/
+  utils/tests), precision context manager, `SelfAdjointOperator` ABC with
+  dense `np.zeros((N,N))` double loop + `scipy eigsh`, `FractalOperator`
+  kernel cos(πα‖x−y‖), GPU/multiprocessing/sparse variants, Sphinx docs,
+  CONTRIBUTING, MIT license, CITATION.cff. **This package does not exist in
+  the repository** (no `principia_fractalis/` Python tree, no
+  `requirements.txt` with these pins, no `tests/test_riemann.py` — see
+  appD/ch34 digests; repo is `FractalDevTeam/Principia-Fractalis`, not
+  `github.com/pcohen/principia-fractalis`). readthedocs /
+  discuss.principia-fractalis.org / YouTube channel / "47 passed in
+  124.3s" / "90%+ coverage" / Jupyter tutorials — all unsubstantiated.
+  CITATION.cff ORCID is the placeholder `0000-0000-0000-0000` (real:
+  0009-0002-0734-5565 per CLAUDE.md); book BibTeX title "Fractal
+  Resonance Mathematics: The Definitive Textbook", 620 pp, "Self-published",
+  principia-fractalis.org — stale title/page count.
+- **Correction 2026-10-03 (strong, four points)**: dense float64 memory
+  ℓ=12 2,259 GB / ℓ=14 183 TB / ℓ=16 14.8 PB (128 GB ↔ N≈126,491);
+  sparsity threshold 1e-10 on a cosine kernel drops essentially nothing (4 GB
+  would need density 1.8×10⁻⁷); runtime "10 min level 12 / 4 h level 16"
+  wrong order for 2.8×10¹¹ interpreted iterations; precision is float64
+  ≈16 digits — `mp.dps` never consulted by the operator path — not 150.
+  **Consequence: the printed λ₀(H_P)=0.2221441469, λ₀(H_NP)=0.1330222423
+  cannot have been produced by this code**; "provenance addressed in the
+  spectral-unity chapter" (ch21/22?). Example 2 still prints them with
+  "531441 points" (level 12) — listing left as-is under the correction.
+  Example 2 uses α_NP = π/3 (vs φ+¼; same scope issue as ch34 P1).
+- Other 10-03 fixes: Example 3 consciousness classifier had two
+  incompatible rules → one three-way rule (≥0.95 Conscious, ≥0.50
+  Proto-conscious, else Mechanical); still prints "Trained network ch₂ =
+  0.968 Conscious" from `trained_mnist.pth` (asserted; and **appC's
+  compute_ch2 is bounded ≤ 0.00669** per CLAUDE.md, so 0.968 is
+  unreachable by the book's own function — unflagged here); W = W3@W2@W1
+  "effective weight" of a ReLU net is not meaningful (ReLU dropped) —
+  unflagged. Custom test: `expected = 0.732864...` SyntaxError fixed to
+  `mp.mpf('0.732864')` but assertion `< 1e-145` against a 6-digit
+  reference still cannot pass (correction note admits float can't carry
+  145 digits, then keeps the 1e-145 tolerance) — **my check**: still broken
+  as written. 0.732864 is appB's ASSERTED mass gap (CLAUDE.md: matches
+  neither ch23 value).
+- "Prerequisites: Chapters 29-30" and `\label{sec:summary-ch31}` — old
+  numbering (ch33/34). Example 1 "zeta(rho) = 3.14e-151" fine in mpmath.
+  "Verify 1000 zeros … on critical line" via find_zero/verify_zero is
+  circular (find_zero searches on the line).
+- Ledger 2026-07-23: infrastructure chapter; legitimate tooling as
+  described; reproducibility ≠ proof; only kernel layer is the UHF
+  substrate (r102–r113); compute_ch2 classifications, clinical figures,
+  α constants remain empirical/asserted. Scope note 07-23 added under
+  Open-Source Imperative. No ch₂ paragraph.
