@@ -234,7 +234,7 @@ structure PFSubstrateConsequences : Prop where
       PrincipiaTractalis.Cosmology.LambdaCDMRebuttal.lambdaCDMNaiveVacuumDensity
 
   /-- (C10) **Dark-energy density 0.7 in bracket [0.65, 0.75]**
-      (Planck 2018 Ω_Λ ≈ 0.69 cited at ch08:222). -/
+      (Planck 2018 Ω_Λ ≈ 0.69 cited at ch08 \ref{prop:dark-energy} (line ~289)). -/
   darkEnergyDensity_0_7 :
     0.65 < PrincipiaTractalis.Wave58.darkEnergyDensity ∧
     PrincipiaTractalis.Wave58.darkEnergyDensity < 0.75

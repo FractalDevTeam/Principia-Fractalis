@@ -5,19 +5,19 @@ Substrate-level (scalar-slice) encoding of Chapter 8's five headline
 claims about the consciousness-modified Einstein equation:
 
   1. `G_munu_modified` — scalar-slice identity for
-     `G_μν + Λ_eff g_μν = 8πG (T^μν + C^μν)` (ch08:198-207).
+     `G_μν + Λ_eff g_μν = 8πG (T^μν + C^μν)` (ch08 \ref{thm:modified-einstein} (line ~242)).
   2. `T_consciousness_density` — scalar density
      `ch_2 · 78π · 0.95 · 1.1875` saturating at `ch_2 = 19/20`
      (ch08:77-90).
   3. `ModifiedGeodesicEquation` — typed Prop for geodesic
-     deviation when consciousness is present (ch08:120-147).
+     deviation when consciousness is present (ch08 \ref{thm:modified-conservation} (line ~139)).
   4. `generalized_conservation` — positivity of the consciousness
-     stress-energy (scalar slice of ∇_μ(T_total + C) = J_C, ch08:108-118).
+     stress-energy (scalar slice of ∇_μ(T_total + C) = J_C, ch08 \ref{thm:modified-conservation} (line ~139)).
   5. `darkEnergyDensity = 0.7` with the bracket `0.65 < ρ_Λ < 0.75`
-     (Planck 2018 Ω_Λ ≈ 0.69 cited at ch08:222).
+     (Planck 2018 Ω_Λ ≈ 0.69 cited at ch08 \ref{prop:dark-energy} (line ~289)).
 
 Plus re-exports of `framework_strict_suppression`
-(`lambda_eff_from_field_equations`, ch08:219-247) and
+(`lambda_eff_from_field_equations`, ch08 \ref{prop:dark-energy} (line ~286)) and
 `qg_gr_alpha_difference_eq_inv_phi` from
 `QuantumGravityEntanglementResonance`, five computational witnesses,
 and a single-citation capstone.
@@ -69,7 +69,7 @@ consistent with the existing Λ_eff Chern-anchored decomposition
 noncomputable def ch2_saturation : ℝ := 19 / 20
 
 /-- The Ch 08 §3.2 `|R_f(√(2π), 1)| = 1.1875` modulus appearing
-    inside the Λ_eff kernel (ch08:205). Re-used from
+    inside the Λ_eff kernel (ch08 \ref{thm:modified-einstein} (line ~250)). Re-used from
     `LambdaEffTypedUpgrade.framework_Rf_modulus`. -/
 noncomputable def Rf_modulus : ℝ := 1.1875
 
@@ -190,7 +190,7 @@ theorem modified_geodesic_equation_holds : ModifiedGeodesicEquation :=
 
 /-! ## §4. Generalised conservation law
 
-The boxed conservation principle at ch08:111 reads:
+The boxed conservation principle at ch08 \ref{thm:modified-conservation} (line ~142) reads:
 
   `∇_μ (T^μν_matter + T^μν_field + C^μν) = J^ν_consciousness`
 
@@ -203,11 +203,11 @@ energy-information).
 /-- **Generalised conservation law, scalar slice.**
 
     `T_consciousness_density(0.95) ≥ 0`. This encodes the
-    scalar slice of the ch08:171-177 principle: consciousness
+    scalar slice of the ch08 \ref{princ:generalized-conservation} (line ~207) principle: consciousness
     contributes non-negatively to the total
     energy-information of the universe.
 
-    The boxed `∇_μ(T_total + C) = J_C` (ch08:111) at the
+    The boxed `∇_μ(T_total + C) = J_C` (ch08 \ref{thm:modified-conservation} (line ~142)) at the
     saturation threshold reduces, at the scalar slice, to
     the assertion that `C` itself is non-negative. -/
 theorem generalized_conservation :
@@ -224,7 +224,7 @@ theorem generalized_conservation :
 Re-export `LambdaEffTypedUpgrade.framework_strict_suppression`
 as `lambda_eff_from_field_equations`, citing it as the Ch 08
 §4.2 derivation of dark energy from the modified Einstein
-equation (ch08:219-247).
+equation (ch08 \ref{prop:dark-energy} (line ~286)).
 -/
 
 /-- **Λ_eff derived from the modified field equations.**
@@ -236,7 +236,7 @@ equation (ch08:219-247).
     Planck-scale value.
 
     This is the Ch 08 §4.2 boxed proposition
-    `prop:dark-energy` (ch08:219-225), proved axiom-free
+    `prop:dark-energy` (ch08 \ref{prop:dark-energy} (line ~286)), proved axiom-free
     via the typed Friedmann bridge. -/
 theorem lambda_eff_from_field_equations
     (Lambda_0 : ℝ) (h_pos : 0 < Lambda_0) :
@@ -247,7 +247,7 @@ theorem lambda_eff_from_field_equations
 
 /-! ## §6. Dark energy density prediction
 
-The Planck 2018 observational value (cited at ch08:222) is
+The Planck 2018 observational value (cited at ch08 \ref{prop:dark-energy} (line ~289)) is
 `Ω_Λ ≈ 0.69`. The framework's claim is that this arises from
 the consciousness suppression of `Λ_0`. We encode the
 numerical bracket `0.65 < ρ_Λ < 0.75` axiom-free.
@@ -255,13 +255,13 @@ numerical bracket `0.65 < ρ_Λ < 0.75` axiom-free.
 
 /-- **Framework's dark-energy density `Ω_Λ ≈ 0.7`.**
 
-    Numerical claim from ch08:222 (Planck 2018 observation,
+    Numerical claim from ch08 \ref{prop:dark-energy} (line ~289) (Planck 2018 observation,
     cited inside `prop:dark-energy`). -/
 def darkEnergyDensity : ℝ := 0.7
 
 /-- **Dark-energy density bracket.** `0.65 < ρ_Λ < 0.75`,
     containing the Planck 2018 observed value `Ω_Λ ≈ 0.69`
-    cited at ch08:222. Pure arithmetic via `norm_num`. -/
+    cited at ch08 \ref{prop:dark-energy} (line ~289). Pure arithmetic via `norm_num`. -/
 theorem darkEnergyDensity_in_bracket :
     0.65 < darkEnergyDensity ∧ darkEnergyDensity < 0.75 := by
   unfold darkEnergyDensity

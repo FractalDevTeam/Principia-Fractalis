@@ -150,7 +150,15 @@ theorem substrate_lambda_RH :
     The substrate's spectral-isolation content behind Problem 1b: the
     9 λ_i eigenvalue targets exist as an explicit `Fin 9 → ℝ` function
     satisfying the universal coupling `λ_i = π/(10·α_i)` against
-    r72's substrate α-skeleton. -/
+    r72's substrate α-skeleton. 
+    SCOPE (2026-12-17, vacuity gate). Shape (ii): `fun i => Real.pi / (10 *
+    substrate_alpha_skeleton i)` always exists, so the existential is witnessed by
+    construction. The discharge cites `substrate_lambda_universal_coupling`, which
+    is proved by `rfl` -- `substrate_lambda_skeleton` is DEFINED as that function,
+    so the "universal coupling `λ_i = π/(10·α_i)`" is the definition of the
+    λ-skeleton, not an identity between two independently given objects. No
+    spectral isolation of any operator is formalised here. -/
+-- VACUITY BANNER: typed citation carrier, no mathematical content.
 def SpectralIsolationConjecture : Prop :=
   ∃ (lam : Fin 9 → ℝ),
     ∀ (i : Fin 9), lam i = Real.pi / (10 * substrate_alpha_skeleton i)

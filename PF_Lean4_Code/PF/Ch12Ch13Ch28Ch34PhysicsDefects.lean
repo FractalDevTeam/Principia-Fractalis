@@ -66,7 +66,7 @@ corresponding to negative pressure" is self-contradictory on its own terms.
 suppression rate.
 
 So the chapter simultaneously asserts and withdraws the same mechanism. This is
-the same failure as `ch29:442` and `ch23`'s UV claim: the defect was diagnosed
+the same failure as `ch29 \ref{prop:likelihood-ratio} (line ~425)` and `ch23`'s UV claim: the defect was diagnosed
 correctly and the dependent sentence was left alone.
 
 ## ch28 — the inflationary Hubble scale

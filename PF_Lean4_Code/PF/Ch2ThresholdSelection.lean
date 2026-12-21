@@ -167,7 +167,7 @@ Which is intended is Pablo's decision and this file does not take it.
    affine in the density matrix, and affine functionals of states are exactly
    expectation values of operators — so a *spectral* threshold is the form that
    survives where a state-level one does not: replace `Θ(ch₂(state) − 0.95)·⟨T̂⟩`
-   by `⟨E T̂ E⟩` with `E := 1_{[0.95,∞)}(𝒞)`. `ch08:108–114` already uses a
+   by `⟨E T̂ E⟩` with `E := 1_{[0.95,∞)}(𝒞)`. `ch08 \ref{thm:modified-conservation} (line ~139)` already uses a
    projector inside `J^ν`, so the ingredient is in the book. **Blocker**: `𝒞` is
    `ch04`'s operator, void pending the missing Haar measure — this repair makes
    that decision load-bearing.

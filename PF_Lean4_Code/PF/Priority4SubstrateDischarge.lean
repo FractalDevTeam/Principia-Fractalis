@@ -107,7 +107,13 @@ theorem substrate_w_a_closed_form :
 
     The substrate content of Problem 4a at Prop level: there exist
     real numbers w_0 and w_a matching the substrate ansatz values
-    `w_0 = -φ/2` and `w_a = -1/φ`. -/
+    `w_0 = -φ/2` and `w_a = -1/φ`. 
+    SCOPE (2026-12-17, vacuity gate). Shape (i): both binders are pinned to their
+    own closed forms, so the `Prop` is closed by `⟨-(φ/2), -(1/φ), rfl, rfl⟩`. It
+    records the CPL ansatz values; it does not assert that the dark-energy
+    equation of state takes them, and no observational comparison is formalised
+    here. -/
+-- VACUITY BANNER: typed citation carrier, no mathematical content.
 def DarkEnergyCPLSubstrateConjecture : Prop :=
   ∃ (w0 wa : ℝ), w0 = -(Real.goldenRatio / 2) ∧ wa = -(1 / Real.goldenRatio)
 
@@ -163,7 +169,14 @@ theorem substrate_LambdaEff_mechanism_well_defined (f g : ℝ) :
     mechanism function of two variables producing `exp(-78π·f·g)`. The
     c_2-independent identification of specific `f, g` values is the
     OPEN piece; the substrate content at Prop level is the existence
-    of the substrate-native prefactor and the mechanism function. -/
+    of the substrate-native prefactor and the mechanism function. 
+    SCOPE (2026-12-17, vacuity gate). Shape (i), and the text above is already
+    honest about it: it states that "the c_2-independent identification of
+    specific `f, g` values is the OPEN piece". Recording the consequence: both
+    conjuncts are witnessed by their own closed forms, so this `Prop` asserts that
+    the prefactor `78·π` and a two-variable exponential CAN BE WRITTEN. It does
+    not produce the 10⁻¹²⁰ hierarchy and is not evidence about it. -/
+-- VACUITY BANNER: typed citation carrier, no mathematical content.
 def LambdaEffMechanismSubstrateConjecture : Prop :=
   (∃ (prefactor : ℝ), prefactor = 78 * Real.pi) ∧
   (∃ (mechanism : ℝ → ℝ → ℝ),

@@ -14,7 +14,7 @@ whole automorphism group. ★
     M⁴ = Aut(T∞) / Aut₀(T∞),   "where Aut₀(T∞) are gauge automorphisms
                                  preserving the trace τ."
 
-and `ch04:477-489` then computes `dim M⁴ = dim Aut − dim Aut₀`.
+and `ch04 \ref{sec:spacetime-emergence} (line ~561)` then computes `dim M⁴ = dim Aut − dim Aut₀`.
 
 This file proves, from kernel theorems already in the corpus, that **Aut₀ is not
 a proper subgroup**: the trace-preserving condition is satisfied by *every*

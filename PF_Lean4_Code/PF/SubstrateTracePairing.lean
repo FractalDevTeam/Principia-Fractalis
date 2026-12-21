@@ -176,7 +176,13 @@ theorem substrate_alpha_skeleton_complex_eq_projection_expansion
 
     The substrate content: there exist two substrate complex-valued
     trace-values, one for the α-skeleton and one for the λ-skeleton,
-    each equal to the respective skeleton sum divided by 9. -/
+    each equal to the respective skeleton sum divided by 9. 
+    SCOPE (2026-12-17, vacuity gate). Shape (i): both binders are pinned to their
+    own closed forms (`sum / 9` in each case), so the `Prop` is closed by handing
+    back those two values. It asserts that the two normalised traces can be
+    written down; it does not assert any pairing, duality, or relation BETWEEN
+    them, which is what the name suggests. -/
+-- VACUITY BANNER: typed citation carrier, no mathematical content.
 def SubstrateTracePairingConjecture : Prop :=
   ∃ (α_trace lambda_trace : ℂ),
     α_trace = (substrate_alpha_skeleton_sum : ℂ) / 9 ∧

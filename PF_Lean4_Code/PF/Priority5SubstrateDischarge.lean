@@ -132,7 +132,15 @@ theorem substrate_electron_offset_exceeds_abstract_claim :
     The substrate content of Problem 5a at Prop level: there exist
     three real per-generation offset values matching the substrate
     formula's PDG-match performance, with the electron offset
-    exceeding the abstract-level "≲1.3%" claim. -/
+    exceeding the abstract-level "≲1.3%" claim. 
+    SCOPE (2026-12-17, vacuity gate). Shape (iv): an HONEST-SCOPE carrier, working
+    as intended -- its purpose is to record that the electron offset `0.022`
+    EXCEEDS the abstract's "≲1.3%" claim, i.e. it carries a disclosure against the
+    framework, not a result for it. Recorded here only because the gate flags it:
+    the three binders are pinned to their own values, so `e_off > 0.013` is a true
+    comparison on a stipulated numeral and the `Prop` is trivially closed. The PDG
+    comparison itself is not formalised here. -/
+-- VACUITY BANNER: typed citation carrier, no mathematical content.
 def ChargedLeptonRefereeScopeSubstrateConjecture : Prop :=
   ∃ (e_off mu_off tau_off : ℝ),
     e_off = 0.022 ∧ mu_off = 0.006 ∧ tau_off = 0.013 ∧
@@ -179,7 +187,13 @@ theorem substrate_PF_Lean4Lean_referee_scope_holds :
 
     The substrate content of Problem 5b at Prop level: the honest-scope
     acknowledgment about PF_Lean4Lean's same-mathlib-rev separate-package
-    architecture holds at Prop level. -/
+    architecture holds at Prop level. 
+    SCOPE (2026-12-17, vacuity gate). Shape (iv): an HONEST-SCOPE carrier.
+    `substrate_PF_Lean4Lean_referee_scope` is discharged by `trivial`, so this
+    `Prop` records an acknowledgment about PF_Lean4Lean's package architecture and
+    proves nothing about it. That is what it is for; the name should not be read
+    as a mathematical claim. -/
+-- VACUITY BANNER: typed citation carrier, no mathematical content.
 def Lean4LeanRefereeScopeSubstrateConjecture : Prop :=
   substrate_PF_Lean4Lean_referee_scope
 

@@ -4,9 +4,9 @@
 ★ 2026-09-17 r336 — a second, independent internal contradiction in Chapter 4,
 found by reading Thm 4.19 against Thm 4.18.
 
-`ch04:743-751` (`thm:force-emergence`, Fundamental Forces from Subgroups)
+`ch04:862-751` (`thm:force-emergence`, Fundamental Forces from Subgroups)
 asserts
-`U(1), SU(2), SU(3) ⊂ Aut(T∞)`, and `ch04:765-769` (the worked
+`U(1), SU(2), SU(3) ⊂ Aut(T∞)`, and `ch04:884-769` (the worked
 `example[Electromagnetism from U(1)]`) spells out how they act:
 
     α_θ(a) = e^{iθQ} a e^{-iθQ}      (the U(1) / electromagnetism example)
@@ -59,7 +59,7 @@ alongside the line numbers. Prefer the labels.
   proved here. What is proved is conditional in the honest direction: **to the
   extent that such a subgroup acts by conjugation — which is the only action
   the chapter exhibits — it lies in `Aut₀`.**
-* Nothing about `Diff(T∞)` (the gravity line, `ch04:746` = `eq:gravity-diff`), which the chapter
+* Nothing about `Diff(T∞)` (the gravity line, `ch04:865` = `eq:gravity-diff`), which the chapter
   does not define.
 * No topology or continuity in the group parameter is used or needed, so
   nothing here depends on these being Lie groups.
@@ -83,7 +83,7 @@ open SubstrateInnerAutomorphismNontrivial
 /-! ## §1 — Conjugation-implemented families -/
 
 /-- **A gauge family implemented by conjugation**, indexed by any parameter type
-    `G`. This is the shape of `ch04:768`: `α_θ(a) = e^{iθQ} a e^{-iθQ}`, with
+    `G`. This is the shape of `ch04:887`: `α_θ(a) = e^{iθQ} a e^{-iθQ}`, with
     `g θ = e^{iθQ}` and `h θ = e^{-iθQ}`.
 
     No group structure, topology, or continuity in `θ` is imposed: the result
