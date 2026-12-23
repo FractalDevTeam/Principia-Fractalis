@@ -63,10 +63,20 @@ additive, unital, 1-Lipschitz, tracial, Hermitian, positive, and **faithful**:
 $$\tau_{\mathsf{UHF}}(x^{*}x)=0 \implies x=0 \quad \text{for every } x \in T_\infty.$$
 
 As a corollary, $T_\infty$ is **algebraically simple** — every two-sided ideal is
-$\bot$ or $\top$. To our knowledge this is the first formalization of Glimm's
+$\bot$ or $\top$. We believe this is the first formalization of Glimm's
 1960 simplicity theorem for a UHF algebra in any proof assistant, and the first
-machine-checked construction of a UHF algebra with a faithful tracial state in
-any proof assistant.
+machine-checked construction of a UHF algebra with a faithful tracial state.
+
+*Basis for that claim, and its limits — last checked 2026-12-23.* A name
+search of mathlib4 on that date returns no occurrence of `Glimm`, `UHF`,
+`hyperfinite`, or any tracial-state API, and a literature search surfaced no
+formalization of Glimm simplicity in Isabelle/AFP, Coq/Rocq, or Lean. **Neither
+check is an exhaustive library search**, so this is a statement about what we
+looked for and did not find, not a proof of absence. If earlier work exists the
+claim is wrong and we would rather have the citation: please open an issue.
+Priority claims in this repository carry the date they were last checked,
+because an unqualified “first” is true on the day it is written and
+decays silently afterwards.
 
 Summit theorem `r112_substrate_completion_faithful_capstone`, in
 [`PF_Lean4_Code/PF/SubstrateCompletionFaithful.lean`](PF_Lean4_Code/PF/SubstrateCompletionFaithful.lean).
