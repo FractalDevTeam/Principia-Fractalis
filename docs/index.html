@@ -42,10 +42,14 @@
 <a href="https://github.com/FractalDevTeam/Principia-Fractalis">github.com/FractalDevTeam/Principia-Fractalis</a></p>
 
 <div>
-  <span class="badge">Lean 4 · mathlib v4.24.0-rc1</span>
+  <span class="badge">Lean 4 v4.24.0-rc1 · mathlib pin eed770a4</span>
   <span class="badge">kernel axioms: propext · choice · Quot.sound</span>
   <span class="badge">0 sorries · 0 project axioms</span>
 </div>
+
+<p><a href="https://github.com/FractalDevTeam/Principia-Fractalis/actions/workflows/verify.yml"><img
+  src="https://github.com/FractalDevTeam/Principia-Fractalis/actions/workflows/verify.yml/badge.svg?branch=master"
+  alt="Verify (Lean 4 kernel-only axiom check)"></a></p>
 
 <h2>Headline result (kernel-verified, unconditional)</h2>
 
@@ -61,13 +65,17 @@ tracial, Hermitian, positive, and <strong>faithful</strong>:</p>
   &nbsp;&nbsp;<code>UHF_trace_faithful</code>
 </div>
 
-<p>As a corollary the formalization delivers the
-<strong>C*-simplicity of <em>T</em><sub>∞</sub></strong> — every two-sided ideal
-is trivial (Glimm 1960) — as <code>substrate_completion_simple_unconditional</code>.
-To the best of our knowledge (after searching mathlib, the Coq opam archive, and
-the Isabelle AFP), this is the first formalized simplicity theorem for an
-infinite-dimensional C*-algebra and the first machine-checked faithful tracial
-state on one; we welcome pointers to prior art.</p>
+<p>As a corollary, <em>T</em><sub>∞</sub> is <strong>algebraically simple</strong> —
+every two-sided ideal is ⊥ or ⊤ — as <code>substrate_completion_simple_unconditional</code>,
+whose Lean statement is literally
+<code>∀ I : TwoSidedIdeal TimelessFieldCompletion, I = ⊥ ∨ I = ⊤</code>.
+To our knowledge this is the first formalization of Glimm's 1960
+simplicity theorem for a UHF algebra in any proof assistant, and the first
+machine-checked construction of a UHF algebra with a faithful tracial state in any
+proof assistant; we welcome pointers to prior art.</p>
+
+<p class="sub">The two theorems above are bundled with the rest of the r112 arc in the
+capstone <code>r112_substrate_completion_faithful_capstone</code>, in the same file.</p>
 
 <p>The proof routes through a trace-preserving level-k expectation map
 (the tail partial trace), its 2-norm contraction (elementary Cauchy–Schwarz),
@@ -85,11 +93,61 @@ limit argument — development arc r102–r112, July 2026.</p>
 
 <h2>Verify it yourself</h2>
 <p>The result is reproducible from a clean checkout; the kernel — not the author — is the authority.</p>
-<pre><code>git clone https://github.com/FractalDevTeam/Principia-Fractalis.git
-cd Principia-Fractalis/PF_Lean4_Code
-lake build PF          # 4,471 jobs at HEAD d5ad2881
-# then #print axioms UHF_trace_faithful
-#   → [propext, Classical.choice, Quot.sound]</code></pre>
+<pre><code>git clone --depth 1 https://github.com/FractalDevTeam/Principia-Fractalis.git
+cd Principia-Fractalis
+./verify.sh</code></pre>
+<p><code>verify.sh</code> fetches the prebuilt mathlib cache, builds the
+<strong>AxiomCheck closure</strong> (501 modules), then runs <code>#print axioms</code>
+on the theorems those modules name and classifies every axiom token it finds. A clean
+run ends with a line of the form:</p>
+<pre><code>PASS: 2515 axiom-checked theorem(s) inspected, token by token</code></pre>
+<p><strong>Note what that gate does and does not reach.</strong> The AxiomCheck closure
+covers the α-skeleton, cosmology, RH-framework and Referee modules — it does
+<em>not</em> import the substrate-completion arc, so the UHF theorem this page leads with
+is <em>not</em> among the theorems <code>verify.sh</code> inspects, and the badge above does
+not certify it. It <em>is</em> inside the 1,811-module <code>PFClosure</code> —
+<code>PF.lean</code> imports <code>PF.SubstrateCompletionFaithful</code> directly — so the
+dedicated-hardware full-closure run recorded below does cover it, at 0 unbuilt modules with
+every axiom token inside the three-axiom bar. To check the headline theorem yourself,
+elaborate its module directly — the file carries its own <code>#print axioms</code>
+directives at the bottom:</p>
+<pre><code>cd PF_Lean4_Code
+lake exe cache get                             # prebuilt mathlib
+lake build PF.SubstrateCompletionFaithful      # that module and its imports only
+lake env lean PF/SubstrateCompletionFaithful.lean
+#   #print axioms UHF_trace_faithful
+#     → [propext, Classical.choice, Quot.sound]
+#   ... and the same bar for substrate_completion_simple_unconditional
+#       and r112_substrate_completion_faithful_capstone</code></pre>
+<p class="sub">That target pulls five <code>PF/Substrate*</code> modules and mathlib, and
+nothing else — the substrate-completion arc imports none of the numerical panel families,
+which are what make the full closure dedicated-hardware work.</p>
+<p>The gate self-tests its own classifier before anything expensive, so a classifier
+that has stopped working cannot report a pass, and an empty axiom log is reported
+INCONCLUSIVE rather than clean. Exit codes: <code>0</code> pass, <code>1</code> build or
+environment failure, <code>2</code> an axiom outside the contract, <code>3</code> inconclusive.</p>
+
+<div class="card">
+  <strong>The full closure, and where its evidence lives.</strong><br>
+  <span class="sub">The badge does not assert that all 1,811 modules of
+  <code>PFClosure</code> build. That larger claim is true and is kept with its evidence
+  rather than dropped:
+  <a href="https://github.com/FractalDevTeam/Principia-Fractalis/blob/master/codex/FULL_CLOSURE_BUILD_EVIDENCE_2026-12-07.txt"><code>codex/FULL_CLOSURE_BUILD_EVIDENCE_2026-12-07.txt</code></a>
+  records 1,811 modules, 0 unbuilt, exit 0, zero <code>sorryAx</code>, every axiom token
+  inside the three-axiom bar — run on dedicated hardware, because a free GitHub-hosted
+  runner cannot finish the full closure. A smaller badge that is honest about its scope is
+  worth more than one that cannot go green.</span>
+</div>
+
+<p class="sub"><strong>Do not run <code>lake build PF</code>.</strong> That target globs all
+10,928 modules under <code>PF/</code> — the 1,811-module closure plus 9,117 modules nothing in
+the book or the closure imports, of which 8,296 are standalone numerical panels. It does not
+finish on ordinary hardware and it is not what any gate here certifies. Even
+<code>lake build PFClosure</code> is dedicated-hardware work: the <code>XiPanels</code>
+quadrature chain inside the closure takes 8–10 GB resident per panel with two elaborating
+concurrently, so the floor is roughly 20 GB of RAM. Job counts are cache-dependent and are
+deliberately not quoted as expected output; the stable figures are the module counts and the
+verdicts.</p>
 
 <h2>Repository guide</h2>
 <table>
@@ -103,9 +161,15 @@ lake build PF          # 4,471 jobs at HEAD d5ad2881
   <tr><td><a href="https://github.com/FractalDevTeam/Principia-Fractalis/tree/master/Papers">Papers/</a></td>
       <td>The canonical paper (above) and prior-work archive.</td></tr>
   <tr><td><a href="https://github.com/FractalDevTeam/Principia-Fractalis/tree/master/Principia_Fractalis_master_folder">Principia_Fractalis_master_folder/</a></td>
-      <td>The book (919 pp), with a per-claim machine-verification ledger in Chapter 4.</td></tr>
+      <td>The book, revision 2 — LaTeX source and <code>main.pdf</code>, 1,163 pp. Its claims
+      are typed in the kernel by
+      <a href="https://github.com/FractalDevTeam/Principia-Fractalis/blob/master/PF_Lean4_Code/PF/Referee/BookClaimLedger_2026_11_21.lean"><code>PF/Referee/BookClaimLedger_2026_11_21.lean</code></a>
+      as faithful statement, conditional result, or analogue — and an analogue cannot be
+      recorded without exhibiting what it is equivalent to.</td></tr>
   <tr><td><a href="https://github.com/FractalDevTeam/Principia-Fractalis/blob/master/docs/REFEREE_QUICKSTART.md">REFEREE_QUICKSTART.md</a></td>
-      <td>Step-by-step independent verification procedure.</td></tr>
+      <td>Step-by-step independent verification procedure. Last updated 2026-09-08: its §1
+      predates <code>verify.sh</code> and still quotes the older <code>lake build</code> job
+      figures, so use <code>./verify.sh</code> above — not its §1 — as the current gate.</td></tr>
   <tr><td><a href="https://github.com/FractalDevTeam/Principia-Fractalis/blob/master/README.md">README.md</a></td>
       <td>Full project overview, including the broader research framework.</td></tr>
 </table>
@@ -119,8 +183,17 @@ and none constitutes a solution to any Millennium problem. The distinction
 between kernel-verified theorems and named open hypotheses is maintained
 throughout the corpus.</p>
 
+<p>On the other two prover layers you will find in the repository: the load-bearing
+verification is the Lean 4 layer, gated by <code>verify.sh</code>. The
+<code>PF_Coq_Code/</code> tree is a declaration-level structural-shape mirror, not an
+independent mathematical verification, and <code>PF_Lean4Lean/</code> is quarantined with
+zero build artifacts — re-verification there is <em>not</em> currently claimed. Full
+three-system re-verification is the target, not the present state, and the claim will be
+made when the coverage exists to support it.</p>
+
 <footer>
-  Principia Fractalis · CC BY-NC 4.0 · Updated 2026-07-23 at HEAD <code>d5ad2881</code>-series ·
+  Principia Fractalis · CC BY-NC 4.0 · Updated 2026-12-23, content verified against HEAD
+  <code>6a3ed518</code>-series ·
   <a href="https://github.com/FractalDevTeam/Principia-Fractalis">source</a>
 </footer>
 
