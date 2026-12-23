@@ -7,6 +7,18 @@ reviewer who wants to independently confirm what the Lean kernel
 actually verifies about the framework. No prior familiarity with
 the framework is required. Every command below is reproducible.
 
+> **Correction (2026-12-23).** The "10 minutes" above is withdrawn, and
+> §1 below has been rewritten rather than annotated. No build in this
+> document finishes in ten minutes on a laptop. The honest figure depends
+> on which target you pick, and §1 now names them. The rest of this
+> document — the `#print axioms` checks, the encoding inspections — is
+> fast once the right modules are built.
+>
+> Verified on 2026-12-23: every `grep` pattern and every theorem name
+> cited below resolves against the corpus at this commit, with the two
+> exceptions corrected in place (§4's Hodge carrier file, and the
+> "Related headline routes" bulletproof citation at the end).
+
 ---
 
 ## 0. Prerequisites
@@ -17,35 +29,98 @@ curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf 
 # After installation, ensure ~/.elan/bin is in your PATH.
 
 # Clone the repository
-git clone https://github.com/FractalDevTeam/Principia-Fractalis
-cd Principia-Fractalis/PF_Lean4_Code
+git clone --depth 1 https://github.com/FractalDevTeam/Principia-Fractalis
+cd Principia-Fractalis
 ```
+
+Step 1 starts at the repository root (shown above) and then moves into
+`PF_Lean4_Code/`. Steps 2--7 run from `PF_Lean4_Code/`, and step 8 `cd`s
+from there into `PF_Coq_Code/`. Each block below says where it runs.
 
 ---
 
-## 1. Build the entire project (one command, ~10 minutes first run)
+## 1. Run the gate, then build what the later steps need
+
+**From the repository root.** This is the same gate CI runs on every push
+to `master`:
 
 ```bash
-lake build
+./verify.sh
 ```
 
-**Expected output**: `Build completed successfully (N jobs).` where N is
-the current full-build job count. The corpus's `lake build PF` count at
-anchor commit `8901280` (current at the time of this quickstart's most
-recent revision) is **4,362 jobs**; the corpus's full historical job
-count peaked at **8,710 jobs** at HEAD `df0bd7e` and has consolidated
-since with the substrate-tier refactoring of mid-2026-06. The current
-job count is what `lake build` reports at `origin/master` HEAD; the
-exact integer may vary by ±a few hundred jobs between revisions as the
-substrate's typed-Prop layer is consolidated. Every Lean file in the
-project compiles; the kernel accepts every proof.
+It fetches the prebuilt mathlib cache, builds the **AxiomCheck closure**
+(501 modules), self-tests its own axiom classifier, then runs
+`#print axioms` on the theorems those modules name and inspects every
+token. A clean run ends with a line of the form:
 
-> **Correction (2026-08-04):** the job counts above are historical.
-> Current: `lake build PF` = **4,701 jobs** clean at r194 (2026-08-04).
+```
+PASS: 2515 axiom-checked theorem(s) inspected, token by token
+```
 
-If you see ANY `error:` line, the framework is broken at the
-referenced commit and the rest of this document is moot. The
-expected exit code is 0.
+Exit codes: `0` pass, `1` build or environment failure, `2` an axiom
+outside the contract, `3` inconclusive. An empty axiom log is reported
+INCONCLUSIVE, never as clean.
+
+**Then, for steps 2 and 7**, build their modules explicitly.
+`verify.sh`'s AxiomCheck closure does *not* already contain everything
+those steps import — checked 2026-12-23 by following imports from both
+sets, which turns up modules reached by step 2 and not by the gate
+(`PF.AlgebraicGeometry.Voisin2007GeneralQuinticPrecision`,
+`PF.Analytic.Mayer1991TransferOperatorFormalization` and others). So:
+
+```bash
+cd PF_Lean4_Code
+lake exe cache get
+lake build PF.Referee.PerelmanAnchoredSimultaneousClosure \
+           PF.Referee.UnifiedClayClosureLinkage \
+           PF.Referee.ClayMasterTheorem \
+           PF.CrossMillenniumDerivedConsequences \
+           PF.Referee.NoTrueOnClayPath
+```
+
+Neither that closure nor the AxiomCheck closure contains the `XiPanels` /
+`RiemannXiBox` families that make `PFClosure` dedicated-hardware work.
+For calibration, `verify.sh` was run on 2026-12-03 from a clean
+`--depth 1` clone on a 15 GB / 12-core laptop, with verbatim output
+committed at `codex/REFEREE_CLEAN_CLONE_EVIDENCE_2026-12-03.txt`; that
+file records the verdict but no elapsed time, so this document does not
+quote one.
+
+If you see any `error:` line, the framework is broken at the referenced
+commit and the rest of this document is moot. The expected exit code
+is 0.
+
+> **Correction (2026-12-23) — what this section used to say, and why it
+> was wrong.** It read "Build the entire project (one command, ~10
+> minutes first run)" over a bare `lake build`, with an expected output
+> of 4,362 jobs, a note that the historical peak was 8,710 at HEAD
+> `df0bd7e`, and a 2026-08-04 correction updating the figure to
+> "`lake build PF` = 4,701 jobs clean at r194". Three problems:
+>
+> 1. **`lake build` is not `lake build PF`.** `lakefile.toml` sets
+>    `defaultTargets = ["pf"]`, and `pf` is a `lean_exe` rooted at
+>    `Main.lean`, which is `import PF` plus a hello-world `main`. So bare
+>    `lake build` elaborates PF.lean's transitive closure — the
+>    1,811-module `PFClosure` — and then compiles and links native code
+>    for it. The `lake build PF` job figures quoted here described a
+>    different target: the `PF` `lean_lib`, whose `globs = ["PF.+"]`
+>    sweep all 10,928 modules under `PF/`.
+> 2. **Neither target finishes in ten minutes.** `PFClosure` contains the
+>    `XiPanels` quadrature chain at 8--10 GB resident per panel with two
+>    elaborating concurrently, so the floor is roughly 20 GB of RAM and
+>    the unit is hours. `lake build PF` does not finish on ordinary
+>    hardware at all.
+> 3. **Job counts were never a stable expected output.** They depend on
+>    cache state — the same `PFClosure` target was observed on 2026-12-03
+>    reporting a total that rose from 3,963 to 4,588 *during a single
+>    run*. The stable figures are module counts and verdicts, which is
+>    what this section now quotes.
+>
+> The 2026-08-04 correction annotated the figure but left the command in
+> place, so the trap stayed live for four and a half months. This
+> revision replaces the command instead. Full-closure evidence, run on
+> dedicated hardware, is committed at
+> `codex/FULL_CLOSURE_BUILD_EVIDENCE_2026-12-07.txt`.
 
 ---
 
@@ -62,6 +137,8 @@ The `#print axioms` command reports the axioms each theorem depends on.
 Lean's kernel standard is `[propext, Classical.choice, Quot.sound]`.
 Any other axiom would mean the framework has introduced an
 unverified assumption.
+
+Run from `PF_Lean4_Code/`, after the targeted build in §1:
 
 ```bash
 cat > /tmp/refcheck.lean <<'EOF'
@@ -158,8 +235,11 @@ grep -A 5 "def PF_BSDEncodingV4" \
   PF/Referee/BSDCapstoneTypedBridgeV4.lean
 
 # Hodge carrier: GeneralSmoothQuintic × RationalHodgeClassOnQuintic (Dwork-pencil substrate)
+# Corrected 2026-12-23: the definition lives in Voisin2007GeneralQuinticPrecision.lean
+# (line 496), not Hodge_ClayLiteralClosureAttempt.lean. The old path returned no
+# output rather than an error, so the step silently verified nothing.
 grep -A 6 "def PF_HodgeEncoding_FullGeneral" \
-  PF/AlgebraicGeometry/Hodge_ClayLiteralClosureAttempt.lean
+  PF/AlgebraicGeometry/Voisin2007GeneralQuinticPrecision.lean
 
 # P vs NP carrier: canonical Cook 1971 / Karp 1972 (literal ClassP, ClassNP)
 grep -A 5 "def PF_CanonicalComplexityEncoding" \
@@ -186,6 +266,19 @@ Our position per axis:
 ---
 
 ## 5. Inspect the rigidity theorem (9 of 9 α-values forced)
+
+> **Read "forced" precisely (note added 2026-12-23).** The theorem below
+> forces all nine values *relative to the postulated invariants of*
+> `ExtendedAbstractAlphaSystem`. Per the top-level `README.md`, those
+> laws "are explicit postulates of the framework, **not** consequences of
+> its substrate". In particular the α_NP component is not derived: the
+> kernel-verified `alphaNP_unconstrained`
+> (`PF/AlphaNPDerivationAttempt_r122.lean`, line 340) proves the
+> framework's invariants do **not** force α_NP, and the φ + 1/4 value is
+> an empirical calibration. §6 below retires the instruction that
+> presented it as a validated derivation. This section is sound as a
+> statement about the abstract system; it is not evidence that the
+> substrate derives the nine values.
 
 ```bash
 grep -A 30 "theorem alpha_system_rigidity_extended" \
@@ -225,7 +318,9 @@ grep -B 1 -A 20 "structure ExtendedAbstractAlphaSystem" \
 >
 > - The α_NP = φ + 1/4 pin is an **empirical calibration, not a
 >   derivation**. The kernel-verified theorem `alphaNP_unconstrained`
->   (same file) proves the framework's own invariants do NOT force
+>   (in `PF/AlphaNPDerivationAttempt_r122.lean`, line 340 — *not* this
+>   section's file; "same file" here was wrong, corrected 2026-12-23)
+>   proves the framework's own invariants do NOT force
 >   α_NP; the value is asserted, then matched against data that was
 >   used to choose it. The `rfl` proof below is a definitional
 >   tautology by construction — it cannot fail and validates nothing.
@@ -327,6 +422,9 @@ If steps 1--8 all pass, the Lean kernel has verified:
    constructions tested.) Theorem:
    `PrincipiaTractalis.AlphaSkeletonUniqueness.alpha_skeleton_unique`
    (`PF/AlphaSkeletonUniqueness_r128.lean`, 2026-07-27).
+   *(Note 2026-12-23: `PrincipiaTractalis` is not a typo in this document.
+   The namespace is misspelled in the Lean source itself, so this is the
+   name that resolves. Do not "fix" it here without renaming it there.)*
    This r128 proof operates on the full nine-tuple and derives
    α_BSD from the π-scaling law rather than assuming it.
    (The earlier `framework_alpha_unique_under_perelman_anchor` in
@@ -379,8 +477,8 @@ question distinct from what the Lean kernel has verified.
 
 ## Repository navigation
 
-- `Papers/principia_fractalis_clean_2026-06-23.{tex,pdf}` --- the substrate's exposition paper (8 pp). The longer hostile-referee-defended exhibition paper has been retired to `ARCHIVE/2026-06-24-bait-paper-retired/`.
-- `Principia_Fractalis_master_folder/` --- textbook source (LaTeX, V2.6.1, 915 pages)
+- `Papers/principia_fractalis_clean_2026-06-29.{tex,pdf}` --- the substrate's exposition paper (20 pp). The longer hostile-referee-defended exhibition paper has been retired to `ARCHIVE/2026-06-24-bait-paper-retired/`. *(Corrected 2026-12-23: this entry read `2026-06-23` and "8 pp". No file with that date exists; the file on disk is dated 06-29 and measures 20 pages, matching `README.md`.)*
+- `Principia_Fractalis_master_folder/` --- textbook source (LaTeX, revision 2, 1,163 pages) *(corrected 2026-12-23 from "V2.6.1, 915 pages"; measured on the committed `main.pdf`)*
 - `PF_Lean4_Code/PF/Referee/` --- the typed Clay-standard contracts and load-bearing capstones
 - `PF_Lean4_Code/PF/Referee/PrincipiaFractalisSubstrateTheorem.lean` --- the substrate-tier headline `PrincipiaFractalisSubstrateConsequences_holds_unconditionally` (25-field bundle, kernel-only)
 - `PF_Lean4_Code/PF/CrossMillenniumSharedInvariants.lean` --- the 12 algebraic invariants (note: the corpus has eleven cross-Millennium invariants here plus the `α_QG² = (8/3)·α_BSD` QG–BSD pin elsewhere, twelve total per the paper)
@@ -390,7 +488,18 @@ question distinct from what the Lean kernel has verified.
 
 ## Related headline routes
 
-This quickstart documents the **Perelman-anchored route**: from `α_Poincaré = 1` (Perelman 2003) + the 7-field `SimultaneousClayClosureBundle`, all six Clay-Standard discharges follow simultaneously. The companion paper additionally documents the **substrate-tier route**: `PrincipiaFractalisSubstrateConsequences_holds_unconditionally` (kernel-only, 25-field Prop) and the **V3 bulletproof route**: `framework_finishes_all_six_clay_axes_bulletproof` under the 3-field `ClayClosureBundleBulletproof` (conditional reduction on three named published open conjectures + four unconditional axis discharges). All three routes coexist in the corpus and verify; per-axis citation cards at `docs/CLAY_PER_AXIS_CITATION_CARDS.md` map between them. The current paper's sharpened per-axis literal-mathlib-form discharge is `clay_riemann_hypothesis_standard_framework_standard` on `Complex.riemannZeta` (conditional on Hardy 1914 + the published Hilbert--Pólya program conjecture).
+This quickstart documents the **Perelman-anchored route**: from `α_Poincaré = 1` (Perelman 2003) + the 7-field `SimultaneousClayClosureBundle`, all six Clay-Standard discharges follow simultaneously. The companion paper additionally documents the **substrate-tier route**: `PrincipiaFractalisSubstrateConsequences_holds_unconditionally` (kernel-only, 25-field Prop) and the **V3 bulletproof route**: `framework_finishes_all_six_clay_axes_bulletproof` under the 3-field `ClayClosureBundleBulletproof` (conditional reduction on three named published open conjectures + four unconditional axis discharges). All three routes coexist in the corpus and verify; per-axis citation cards at `docs/CLAY_PER_AXIS_CITATION_CARDS.md` map between them.
+
+> **Correction (2026-12-23).** The V3 bulletproof route no longer exists
+> under those names. Neither `framework_finishes_all_six_clay_axes_bulletproof`
+> nor `ClayClosureBundleBulletproof` is declared anywhere in
+> `PF_Lean4_Code/` at this commit; the only surviving trace of the term is
+> a disclosure note in
+> `PF/Referee/HodgeMarkerAndAnchorDisclosure_2026_11_23.lean` recording
+> that the "BULLETPROOF" banner was removed on 2026-12-06. So "all three
+> routes coexist in the corpus and verify" is false as written — two do.
+> Cite the Perelman-anchored route (§2) or the substrate-tier route, and
+> treat the bulletproof citation as retired pending a replacement name. The current paper's sharpened per-axis literal-mathlib-form discharge is `clay_riemann_hypothesis_standard_framework_standard` on `Complex.riemannZeta` (conditional on Hardy 1914 + the published Hilbert--Pólya program conjecture).
 
 ---
 
