@@ -12,6 +12,16 @@ Repository: <https://github.com/FractalDevTeam/Principia-Fractalis>
 
 One book, and the machine-checked proof layer that backs it.
 
+*Principia Fractalis* is a **substrate-level Theory of Everything**: a single
+structure proposed as the shared source of the six Clay Millennium axes, the
+Perelman Poincaré anchor, a quantum-gravity instance, and the physical and
+cosmological content downstream of them. That is the claim the whole corpus is
+organized around, and it is stated here rather than left to be inferred. What
+the claim amounts to *in Lean* — as opposed to in prose — is one citable
+theorem; see **ToE Meta-Capstone** below, and read it with the vacuity
+disclosure named there. What the claim does **not** assert is in
+[What is not claimed](#what-is-not-claimed).
+
 The book is over a thousand pages across 37 chapters and 15 appendices. It
 proposes a single structure and follows it the whole way: from an
 undifferentiated substrate, through distinguishability, to the
@@ -187,6 +197,8 @@ Ten kernel-clean conjuncts composed in one theorem:
 **What this theorem is not.** It is not a closure of the six open Clay problems. It is the explicit enumeration of what the substrate attack delivers today: the substantively closed parts, discharged kernel-clean against existing proven corpus content; the open parts, named at sub-ingredient granularity; and the α-skeleton identities that algebraically couple the axes.
 
 **What it is.** The single citation a formal-verification-trained referee can point at to see the full state of the Principia Fractalis substrate attack across all Clay axes + Fermat + α-unification in one place.
+
+**Cite it with its disclosure.** Four of the ten conjuncts are proved *vacuous in the kernel* — the Fermat contract (`↔ True`), the Poincaré carrier (`= ℝ`), and the YM, Hodge and RH structural tags (each closable on `Unit`) — by [`PF_Lean4_Code/PF/Referee/ToECapstoneVacuityDisclosure_2026_11_22.lean`](PF_Lean4_Code/PF/Referee/ToECapstoneVacuityDisclosure_2026_11_22.lean). The capstone's own docstring says so directly: "A reader citing this capstone should read that file alongside it." That instruction is repeated here so it travels with the citation instead of waiting to be found.
 
 See [`codex/WHATS_LEFT_2026-11-16.md`](codex/WHATS_LEFT_2026-11-16.md) for the open-sub-ingredient enumeration.
 
