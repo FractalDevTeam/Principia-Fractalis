@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Principia Fractalis — Machine-Checked UHF Algebra with a Faithful Trace</title>
+<title>Principia Fractalis — a book, and the machine-checked proof layer that backs it</title>
 <style>
   :root{
     --bg:#ffffff; --fg:#1a1a1e; --muted:#5b5b66; --accent:#0b5cad;
@@ -50,6 +50,35 @@
 <p><a href="https://github.com/FractalDevTeam/Principia-Fractalis/actions/workflows/verify.yml"><img
   src="https://github.com/FractalDevTeam/Principia-Fractalis/actions/workflows/verify.yml/badge.svg?branch=master"
   alt="Verify (Lean 4 kernel-only axiom check)"></a></p>
+
+<h2>What this is</h2>
+
+<p>One book, and the machine-checked proof layer that backs it.</p>
+
+<p>The book runs 1,163 pages. It proposes a single structure and follows it the whole
+way: from an undifferentiated substrate, through distinguishability, to the
+operator-algebraic limit <em>T</em><sub>∞</sub>, then to emergent locality, modified
+relativity, churn, consciousness, and Grothendieck gluing. The claim is not that these
+are separate results that happen to sit in one volume. The claim is that they are one
+chain, and that the chain is checkable.</p>
+
+<p>The companion code is not an illustration of the book. It is the reason the book can
+be audited at all:</p>
+
+<table>
+  <tr><th>Layer</th><th>Contents</th></tr>
+  <tr><td>Lean 4</td><td>10,928 modules under <code>PF/</code></td></tr>
+  <tr><td>Coq</td><td>766 files</td></tr>
+  <tr><td>Lean4Lean</td><td>41 modules</td></tr>
+</table>
+
+<p>Lean 4 carries the mathematics. What the other two layers do and do not establish is
+set out under <a href="#scope">Scope, honestly</a> — neither is currently claimed as
+re-verification.</p>
+
+<p>The theorem below is the strongest unconditional result in the corpus. It is also one
+theorem among ten thousand modules: the summit of the substrate arc, not the extent of
+the work.</p>
 
 <h2>Headline result (kernel-verified, unconditional)</h2>
 
@@ -175,7 +204,7 @@ verdicts.</p>
       <td>Full project overview, including the broader research framework.</td></tr>
 </table>
 
-<h2>Scope, honestly</h2>
+<h2 id="scope">Scope, honestly</h2>
 <p>The headline result above is a self-contained operator-algebra theorem, fully
 machine-checked. The repository also contains a broader research framework
 (substrate-level reductions relating to the Clay Millennium problems); those
