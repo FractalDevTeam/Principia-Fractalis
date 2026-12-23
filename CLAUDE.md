@@ -42,6 +42,7 @@ Defined in `frontmatter/howto.tex` and `frontmatter/prologue.tex`:
 | "What does the ToE amount to in Lean?" | `PF.PrincipiaFractalisToEMetaCapstone.principia_fractalis_ToE_substrate_attack_at_HEAD_2026_11_16_EOD` |
 | What is still open | `codex/WHATS_LEFT_2026-11-16.md`, `OPEN_PROBLEMS.md` |
 | Claim tiers, mechanically | `PF/Referee/BookClaimLedger_2026_11_21.lean` |
+| **Book questions — per-chapter expert digest (read before answering anything about a chapter)** | **`codex/BOOK_EXPERT_DIGEST_2026-12-20.md`** — every `.tex` file read in full 2026-12-20; per-file claims, ledger tiers, stale text, cross-file inconsistencies |
 
 > **`FINISH_LINE_2026-11-24.md` supersedes the README where they disagree, and they do disagree.** Every number in it was measured on 2026-11-24; several README figures predate it. When those conflict, FINISH_LINE wins and `git log` settles the rest.
 
