@@ -119,9 +119,10 @@ lake env lean PF/SubstrateCompletionFaithful.lean
 #     → [propext, Classical.choice, Quot.sound]
 #   ... and the same bar for substrate_completion_simple_unconditional
 #       and r112_substrate_completion_faithful_capstone</code></pre>
-<p class="sub">That target pulls five <code>PF/Substrate*</code> modules and mathlib, and
-nothing else — the substrate-completion arc imports none of the numerical panel families,
-which are what make the full closure dedicated-hardware work.</p>
+<p class="sub">That target's transitive closure is 34 <code>PF</code> modules plus mathlib —
+the substrate-completion arc, the three <code>PF/ForMathlib</code> files, and a handful of
+supporting modules. It imports none of the numerical panel families, which are what make the
+full closure dedicated-hardware work, so this one runs on ordinary hardware.</p>
 <p>The gate self-tests its own classifier before anything expensive, so a classifier
 that has stopped working cannot report a pass, and an empty axiom log is reported
 INCONCLUSIVE rather than clean. Exit codes: <code>0</code> pass, <code>1</code> build or
@@ -167,9 +168,9 @@ verdicts.</p>
       as faithful statement, conditional result, or analogue — and an analogue cannot be
       recorded without exhibiting what it is equivalent to.</td></tr>
   <tr><td><a href="https://github.com/FractalDevTeam/Principia-Fractalis/blob/master/docs/REFEREE_QUICKSTART.md">REFEREE_QUICKSTART.md</a></td>
-      <td>Step-by-step independent verification procedure. Last updated 2026-09-08: its §1
-      predates <code>verify.sh</code> and still quotes the older <code>lake build</code> job
-      figures, so use <code>./verify.sh</code> above — not its §1 — as the current gate.</td></tr>
+      <td>Step-by-step independent verification procedure, in ten numbered steps from a clean
+      clone: the gate, the <code>#print axioms</code> checks, and an inspection of each Clay
+      encoding. Carries its corrections inline and dated.</td></tr>
   <tr><td><a href="https://github.com/FractalDevTeam/Principia-Fractalis/blob/master/README.md">README.md</a></td>
       <td>Full project overview, including the broader research framework.</td></tr>
 </table>
