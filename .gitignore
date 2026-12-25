@@ -154,3 +154,14 @@ codex/status/legion.md.before-*
 
 # Pre-edit backups (local scratch, never published)
 *.before-*
+
+# 2026-12-25: the pattern above matches only a BARE date. Every backup that
+# actually reached the index carried a suffix after it --
+# .prefix_2026-10-07b, .prefix_2026-10-08-ibm, .prefix_2026-10-08-coq,
+# .prefix_2026-10-08-ns, .prefix_2026-10-09-collide -- so none of them was
+# ignored and fifteen were committed. Among them,
+# chapters/ch21_p_vs_np.tex.prefix_2026-10-08-ibm carried the withdrawn
+# "second proof that P != NP" wording into the published repository. The
+# fifteen are removed in this commit; their content remains in git history.
+# Widen the glob so a suffixed backup cannot slip through again.
+*.prefix_*
