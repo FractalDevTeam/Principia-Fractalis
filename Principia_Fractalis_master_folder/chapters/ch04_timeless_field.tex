@@ -271,6 +271,11 @@ Explicitly:
 Elements of $\mathcal{T}_\infty$ are \textit{consistent sequences} of operators across all scales.
 \end{defn}
 
+The Timeless Field was introduced as a projective limit of nuclear C*-algebras in
+\cite{cohen2025timeless} and developed in \cite{cohen2025addendum}. The form used
+here, with $\mathcal{H}_k = \mathbb{C}^{3^k}$ and the partial-trace morphisms of
+Definition~\ref{def:connecting-morphisms}, comes from \cite{cohen2025ontology}.
+
 \begin{remark}[Which $\mathcal{T}_\infty$ carries the proofs]
 \label{rem:two-carriers}
 The object boxed above is the \emph{projective} limit: consistent sequences
@@ -378,7 +383,7 @@ By general C*-algebra theory\cite{takesaki_theory_2002}, the projective limit ex
 \begin{equation}
 \tau((a_k)_k) = \lim_{k \to \infty} \frac{1}{3^k}\text{Tr}_{\mathcal{H}_k}(a_k)
 \end{equation}
-This limit exists due to compatibility and defines a trace. \textbf{Faithfulness of $\tau$ --- that $\tau(x^*x) = 0$ forces $x = 0$ --- is \emph{not} automatic}: earlier drafts of this chapter asserted it in passing, but it is in fact the deep part of the statement, equivalent to the $C^*$-simplicity of $\mathcal{T}_\infty$ (Glimm 1960). As of July 2026 both are \textbf{machine-verified, unconditional theorems} in the project's Lean~4 corpus: \texttt{UHF\_trace\_faithful} and \texttt{substrate\_completion\_simple\_unconditional} (development arc r102--r112), kernel-checked with zero project axioms. The proof constructs a trace-preserving conditional expectation $E_k: \mathcal{T}_\infty \to A_k$ (the tail partial trace), establishes its $\|\cdot\|_2$- and operator-norm contractivity, and concludes $\tau(x^*x)=0 \Rightarrow \forall k\, E_k x = 0 \Rightarrow x=0$. See the companion paper \emph{Formalizing a Faithful Tracial State on the UHF Algebra $M_{3^\infty}$} (\texttt{Papers/uhf\_faithful\_trace\_glimm\_2026-07-23}) for the full development.
+This limit exists due to compatibility and defines a trace. \textbf{Faithfulness of $\tau$ --- that $\tau(x^*x) = 0$ forces $x = 0$ --- is \emph{not} automatic}: earlier drafts of this chapter asserted it in passing, but it is in fact the deep part of the statement, equivalent to the $C^*$-simplicity of $\mathcal{T}_\infty$ (Glimm 1960). As of July 2026 both are \textbf{machine-verified, unconditional theorems} in the project's Lean~4 corpus: \texttt{UHF\_trace\_faithful} and \texttt{substrate\_completion\_simple\_unconditional} (development arc r102--r112), kernel-checked with zero project axioms. The proof constructs a trace-preserving conditional expectation $E_k: \mathcal{T}_\infty \to A_k$ (the tail partial trace), establishes its $\|\cdot\|_2$- and operator-norm contractivity, and concludes $\tau(x^*x)=0 \Rightarrow \forall k\, E_k x = 0 \Rightarrow x=0$. See the companion paper \emph{Formalizing a Faithful Tracial State on the UHF Algebra $M_{3^\infty}$} (\texttt{Papers/uhf\_faithful\_trace\_glimm\_2026-07-23}) for the full development, and the public preprint \cite{cohen2026uhf}.
 
 \textbf{Automorphisms}: Unitary conjugations and fractal scalings induce automorphisms. The full automorphism group $\text{Aut}(\mathcal{T}_\infty)$ is studied in Section \ref{sec:spacetime-emergence}.
 
