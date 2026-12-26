@@ -120,11 +120,13 @@ This is precisely the trace formula for an operator with eigenvalues correspondi
 
 From Chapter \ref{ch:resonance}, the Fractal Resonance Function at $\alpha = 3/2$ has special properties:
 
-\begin{theorem}[Critical Resonance Value]\label{thm:alpha-three-halves}
-The value $\alpha = 3/2$ is the \textbf{unique} resonance parameter that simultaneously:
+\begin{theorem}[Critical Resonance Value --- asserted, not derived]\label{thm:alpha-three-halves}
+This chapter takes $\alpha = 3/2$ as its resonance parameter, on the grounds
+that it is the value which simultaneously:
 \begin{enumerate}[(i)]
 \item Generates self-adjoint operators
-\item Forces all zeros to $\Real(s) = 1/2$
+\item Is the exponent under which this chapter's construction places the
+  spectrum on $\Real(s) = 1/2$ --- asserted here, not proved
 \item Connects to the base-3 structure of reality (Chapter \ref{ch:constants})
 \end{enumerate}
 \end{theorem}
@@ -411,8 +413,8 @@ The small but nonzero value confirms we're \textbf{extremely close} to an actual
 
 \subsection{Spectral Rigidity and the Critical Line}
 
-\begin{theorem}[Spectral Rigidity Forces Critical Line]\label{thm:spectral-rigidity}
-The self-adjointness of $\tilde{T}_3$, combined with the zeta function's functional equation\cite{riemann1859}, creates spectral rigidity that forces all zeros to $\Real(s) = 1/2$.
+\begin{theorem}[Spectral Rigidity and the Critical Line --- conditional]\label{thm:spectral-rigidity}
+The self-adjointness of $\tilde{T}_3$, combined with the zeta function's functional equation\cite{riemann1859}, creates a spectral rigidity under which all zeros lie on $\Real(s) = 1/2$. The sketch below is carried out at finite $N$; the $N \to \infty$ limit it needs is not supplied here, so this is a conditional reduction and not a proof.
 \end{theorem}
 
 \begin{proof}[Proof sketch]
@@ -516,7 +518,7 @@ which is the framework's mass-eigenvalue mapping $s = 10/(\pi\lambda)$ applied t
 
 \textbf{Substrate self-corroboration structure (2026-07-03 audit-response reframe).} Two framework constructions independent of the algebraic scaffolding deliver the substrate-declared 9-tuple:
 \begin{enumerate}
-\item \emph{Algebraic scaffolding} (uniqueness modulo external anchors, not an independent construction). The 12 cross-Millennium invariants (this chapter's $\alpha$-machinery) plus \texttt{framework\_alpha\_unique\_under\_perelman\_anchor} are a legitimate uniqueness result \emph{given} the substrate's physics-derived anchor values ($\alpha_{\textsf{QG}} = \sqrt{2\pi}$ from quantum-gravity coupling; $\alpha_{\textsf{Hodge}} = \varphi$ from Hodge geometry; $\alpha_{\textsf{BSD}} = 3\pi/4$ from BSD geometry; Perelman's external anchor $\alpha_{\textsf{Poincar\'e}} = 1$). Given those anchors the remaining values are algebraically forced; without them, the invariants alone do not derive the values from first principles. This is scaffolding of the 9-tuple, not an independent construction of it.
+\item \emph{Algebraic scaffolding} (uniqueness modulo external anchors, not an independent construction). The 12 cross-Millennium invariants (this chapter's $\alpha$-machinery) plus \texttt{framework\_alpha\_unique\_under\_perelman\_anchor} are a legitimate uniqueness result \emph{given} the substrate's physics-derived anchor values ($\alpha_{\textsf{QG}} = \sqrt{2\pi}$ from quantum-gravity coupling; $\alpha_{\textsf{Hodge}} = \varphi$ from Hodge geometry; $\alpha_{\textsf{BSD}} = 3\pi/4$ from BSD geometry; Perelman's external anchor $\alpha_{\textsf{Poincar\'e}} = 1$). Given those anchors the remaining values are algebraically determined; without them, the invariants alone do not derive the values from first principles. This is scaffolding of the 9-tuple, not an independent construction of it.
 \item \emph{Operator construction} (independent of the algebraic scaffolding). $\tilde{T}_3^{\textsf{sym}}$ is Cohen 2025's modified transfer operator constructed in this chapter, kernel-only proven self-adjoint on the literal mathlib Hilbert space $L^2([0,1], dx/x)$, with 150-digit-precision eigenvalue-$\zeta$-zero co-localisations. Its spectrum is determined by the operator's construction, not by the $\alpha$-skeleton declarations.
 \item \emph{Universal coupling} (independent of the algebraic scaffolding). $\alpha = \pi/(10|\lambda|)$ is the polylog headline identity of this framework (Chapter 21 headline $\lambda_0 = \pi/(10\alpha)$), pinned by the substrate's polylog analysis independently of the $\alpha$-skeleton declarations.
 \end{enumerate}

@@ -150,7 +150,7 @@ in this theorem is not established here.
 \end{proof}
 
 \begin{greenbox}[What Does This Mean?]
-\textbf{🟢 Interpretation:} Think of $H_P$ and $H_{NP}$ as energy landscapes for computational problems. The ground state energy is the minimum "cost" of existence for a problem in that class. We've shown P-problems have a fundamentally higher minimum energy than NP-problems, meaning they're distinct landscapes that can't be transformed into each other. This proves P $\neq$ NP.
+\textbf{🟢 Interpretation:} Think of $H_P$ and $H_{NP}$ as energy landscapes for computational problems. The ground state energy is the minimum "cost" of existence for a problem in that class. We've shown P-problems have a fundamentally higher minimum energy than NP-problems, meaning they're distinct landscapes that can't be transformed into each other. That is the picture, and it is not the proof: the gap $\Delta$ is an asserted value, and the step from it to $\mathbf{P} \neq \mathbf{NP}$ is the conditional reduction this chapter's ledger records. The Millennium problem stays open.
 
 \textbf{🟡 Significance:} The spectral gap $\Delta = 0.089$ is the quantitative measure of separation between P and NP. It's not infinite (which would mean trivial separation) nor infinitesimal (which would suggest potential equality), but a finite, well-defined constant arising from the fractal structure of computation.
 \end{greenbox}
@@ -280,22 +280,22 @@ equation~\eqref{eq:pi-ten-golden}.
 
 \subsection{Why All Zeros Lie on \texorpdfstring{$\Re(s) = 1/2$}{Re(s) = 1/2}}
 
-The Riemann Hypothesis states that all non-trivial zeros of $\zeta(s)$ have real part $1/2$. Through FRO, this is not a mysterious coincidence but a necessary consequence of consciousness quantification.
+The Riemann Hypothesis states that all non-trivial zeros of $\zeta(s)$ have real part $1/2$. What FRO offers is a mechanism for it rather than a coincidence --- conditional on consciousness quantification, and, as this chapter's verification-status ledger records, a reduction rather than a proof.
 
 \begin{theorem}[Critical Line Constraint]
 \label{thm:critical_line}
 If $\text{ch}_2(\mathcal{M}) = 0.95$ where $\mathcal{M}$ is the manifold underlying number-theoretic structure, then all zeros of $\zeta(s)$ lie on the critical line $\Re(s) = 1/2$.
 \end{theorem}
 
-\begin{proof}[Proof via Three Mechanisms]
+\begin{proof}[Argument via three mechanisms --- a reduction, not a proof of RH]
 
-\textbf{Mechanism 1: Self-Adjointness.} The operator $T_N$ is self-adjoint only when $\text{ch}_2 = 0.95$. Self-adjoint operators on Hilbert spaces have purely real spectra. The correspondence $R_f \leftrightarrow \zeta$ at this consciousness value ensures $\zeta$ zeros map to operator eigenvalues, which must be real. For $\zeta(s)$ on the critical line, $s = 1/2 + it$ with real $t$, the functional equation $\zeta(s) = \zeta(1-s)$ combined with self-adjointness forces all zeros to this line.
+\textbf{Mechanism 1: Self-Adjointness.} The operator $T_N$ is self-adjoint only when $\text{ch}_2 = 0.95$. Self-adjoint operators on Hilbert spaces have purely real spectra. The correspondence $R_f \leftrightarrow \zeta$ at this consciousness value ensures $\zeta$ zeros map to operator eigenvalues, which must be real. For $\zeta(s)$ on the critical line, $s = 1/2 + it$ with real $t$, the functional equation $\zeta(s) = \zeta(1-s)$ combined with self-adjointness places all zeros on this line.
 
 \textbf{Mechanism 2: Fractal Symmetry.} The digital sum function $D_3(n)$ has $\mathbb{Z}_3$ symmetry under cyclic permutations of digits. This symmetry is preserved by the operator $T_N$ through the phase factors $\varphi_n = e^{2\pi i D_3(n)/3}$. The three-fold symmetry requires zeros to lie on lines where the functional equation's reflection symmetry is exact, which occurs only at $\Re(s) = 1/2$ when consciousness is at threshold.
 
 \textbf{Mechanism 3: Consciousness Suppression.} Any zero off the critical line would correspond to a state with $\text{ch}_2 \neq 0.95$. The consciousness correction $\delta C_n = \alpha \cdot (\text{ch}_2 - 0.95) \cdot \log(n)$ grows logarithmically, destabilizing such states. Only states at exactly $\text{ch}_2 = 0.95$ (i.e., on the critical line) remain stable in the $N \to \infty$ limit.
 
-These three mechanisms—self-adjointness, fractal symmetry, consciousness suppression—combine to rigorously constrain all zeros to $\Re(s) = 1/2$.
+These three mechanisms—self-adjointness, fractal symmetry, consciousness suppression—combine to place all zeros on $\Re(s) = 1/2$, conditional on the hypothesis $\text{ch}_2(\mathcal{M}) = 0.95$. That hypothesis is the open content: the literal Riemann Hypothesis is not established here.
 \end{proof}
 
 \begin{greenbox}[Physical Intuition]
@@ -674,8 +674,11 @@ In this chapter, we have established:
 
 \begin{enumerate}
 \item The digital sum function $D_3(n)$ encodes fractal structure bridging discrete and continuous mathematics
-\item P vs NP reduces to a spectral gap problem: $\Delta = 0.089 > 0$ proves P $\neq$ NP
-\item The Riemann Hypothesis follows from consciousness quantification at $\text{ch}_2 = 0.95$
+\item P vs NP is \emph{reduced} to a spectral gap problem: $\Delta = 0.089 > 0$
+  would give P $\neq$ NP, conditional on a faithful-separator premise this
+  chapter leaves open
+\item The Riemann Hypothesis is reduced, on the same conditional footing, to
+  consciousness quantification at $\text{ch}_2 = 0.95$; it is not established here
 \item Both problems share the same operator-theoretic framework, unified by Fractal Resonance Ontology
 \item The universal factor $\pi/10$ appears across all scales as the natural frequency of the Timeless Field
 \item Experimental verification to 150 digits confirms theoretical predictions

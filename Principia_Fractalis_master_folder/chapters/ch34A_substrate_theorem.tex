@@ -2155,24 +2155,24 @@ open. (Chapter~\ref{ch:navier-stokes},
 \S\ref{sec:openai-2026-corroboration} carries the full analytic
 citation ledger.)
 
-\subsection{The Forced Values}
+\subsection{The Determined Values}
 
 \begin{keyidea}
 Under the one settled external anchor (Perelman), the framework's
 \emph{asserted} $\alpha_{\text{NS}}$, and the framework's structural
 identities, the remaining seven $\alpha$-values in the substrate
-are \emph{uniquely forced}:
+are \emph{uniquely determined}:
 \begin{align*}
 \alpha_{\text{Poincar\'e}} &= 1 &&\text{(anchored: Perelman 2003)} \\
 \alpha_{\text{NS}} &= 3\pi/2 &&\text{(\emph{asserted}, not anchored;} \\
   & &&\text{external chain cited as context --- Clay NS open)} \\
-\alpha_{\text{YM}} &= 2 &&\text{(forced by I7)} \\
-\alpha_{\text{RH}} &= 3/2 &&\text{(forced by I9 with $\alpha_{\text{YM}}=2$)} \\
-\alpha_{\text{BSD}} &= 3\pi/4 &&\text{(forced by I6)} \\
-\alpha_{\text{QG}} &= \sqrt{2\pi} &&\text{(forced by QG-bridge)} \\
-\alpha_{\text{Hodge}} &= \varphi = (1+\sqrt{5})/2 &&\text{(forced by I8 + positivity)} \\
-\alpha_P &= \sqrt{2} &&\text{(forced by Wave-22 + I7)} \\
-\alpha_{\text{NP}} &= \varphi + 1/4 &&\text{(forced by Hodge-NP link)}
+\alpha_{\text{YM}} &= 2 &&\text{(fixed by I7)} \\
+\alpha_{\text{RH}} &= 3/2 &&\text{(fixed by I9 with $\alpha_{\text{YM}}=2$)} \\
+\alpha_{\text{BSD}} &= 3\pi/4 &&\text{(fixed by I6)} \\
+\alpha_{\text{QG}} &= \sqrt{2\pi} &&\text{(fixed by QG-bridge)} \\
+\alpha_{\text{Hodge}} &= \varphi = (1+\sqrt{5})/2 &&\text{(fixed by I8 + positivity)} \\
+\alpha_P &= \sqrt{2} &&\text{(fixed by Wave-22 + I7)} \\
+\alpha_{\text{NP}} &= \varphi + 1/4 &&\text{(fixed by Hodge-NP link)}
 \end{align*}
 This is proved axiom-free in
 \texttt{PF/FiveWayFalsifiability.lean}, theorem
@@ -2458,8 +2458,9 @@ implication to carry nothing. That is why the absence of an edge here is a
 \item \textbf{What this does not say.} It does not withdraw a theorem. The UHF
 substrate and its operator-algebraic properties remain this chapter's
 load-bearing result, graded \textsc{proven} above and untouched; so does
-\texttt{T\_infinity\_rigidity}, which establishes that the substrate is forced
-rather than chosen. The negative results are themselves theorems. And no join
+\texttt{T\_infinity\_rigidity}, which establishes that the substrate is
+\emph{rigid} rather than chosen: conditional on \texttt{Substrate3Inf}, it is
+unique up to $*$-isomorphism. It gives uniqueness, not existence. The negative results are themselves theorems. And no join
 is shown \emph{impossible}: J1 is closed on one route, J2's bridge exists, and
 the P-vs-NP axis has a faithful carrier already built and now proved to be a
 proper subclass of the languages. What is settled is that no edge between the

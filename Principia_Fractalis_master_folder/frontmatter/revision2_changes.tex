@@ -52,10 +52,11 @@ and in Appendix~\ref{app:numerical-validation}.
 
 The load-bearing verified result is the \textbf{substrate rigidity theorem}: the
 Timeless Field $\mathcal{T}_\infty$ is the uniformly hyperfinite $C^\ast$-algebra
-of supernatural number $3^\infty$ --- \emph{forced}, not chosen. This is Glimm's
+of supernatural number $3^\infty$ --- \emph{rigid}, not chosen: conditional on the substrate hypothesis it is unique up to $*$-isomorphism. The theorem gives uniqueness, not existence. This is Glimm's
 1960 UHF classification specialised to $3^\infty$, formalised here, to our
-knowledge, for the first time in any proof assistant, and now carried in both
-Lean~4 and Rocq. The unique-trace condition is \emph{derived} as a consequence
+knowledge, for the first time in any proof assistant, and carried in Lean~4.
+Rocq/mathcomp has no $C^\ast$-algebra theory, so the completion-tier results
+are not mirrored there and are not claimed to be (Chapter~\ref{ch:verification}). The unique-trace condition is \emph{derived} as a consequence
 rather than assumed. The supporting operator-algebra results ($C^\ast$-simplicity,
 trace faithfulness, the block-diagonal amplification classification) are
 kernel-clean on the same footing.
