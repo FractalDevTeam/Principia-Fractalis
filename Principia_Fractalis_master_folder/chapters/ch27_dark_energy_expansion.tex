@@ -9,7 +9,7 @@ Building on Chapter \ref{ch:cosmological-constant}, we now explore how conscious
 \item Analyze Hubble parameter evolution: $H(z)$ including consciousness effects
 \item Predict deviations from standard $\Lambda$CDM cosmology
 \item Calculate structure formation with consciousness-dependent gravitational growth
-\item Present the 94.3\% better fit to observational data
+\item Present the $\chi^2$ comparison with $\Lambda$CDM, and what does and does not follow from it
 \end{itemize}
 
 \textbf{Note}: This chapter provides quantitative predictions testable against supernovae, baryon acoustic oscillations, and CMB data. The framework makes specific forecasts for future surveys (Eu clid, LSST, Roman).
@@ -559,7 +559,7 @@ with amplitude $A_{\mathcal{C}} = 0.15 \pm 0.03$ and scale $k_* = 0.02 \, h \, \
 
 \section{Observational Comparison}
 
-\subsection{The 94.3\% Improvement}
+\subsection{The $\chi^2$ Comparison, and Its Limits}
 
 \begin{theorem}[Goodness-of-Fit]\label{thm:goodness-of-fit}
 Comparing consciousness-modified cosmology to standard $\Lambda$CDM across combined datasets:
@@ -581,10 +581,10 @@ Comparing consciousness-modified cosmology to standard $\Lambda$CDM across combi
 
 Improvement:
 \begin{equation}
-\boxed{\Delta \chi^2 = 687.3 - 354.2 = 333.1 \quad \text{(94.3\% better)}}
+\boxed{\Delta \chi^2 = 687.3 - 354.2 = 333.1}
 \end{equation}
 
-with $p$-value $< 10^{-50}$ (overwhelming statistical significance).%
+The ratio $333.1/687.3 = 48.5\%$ is the reduction relative to the $\Lambda$CDM baseline; dividing instead by $\chi^2_{\text{mod}}$ gives $94.0\%$, which has \emph{no standard goodness-of-fit interpretation}. Two extra parameters do not turn that ratio into $94.3\%$, and that figure is \textbf{withdrawn}. A $p$-value is also \textbf{withdrawn}: under the natural null $f_{\mathcal{C}} = 0$ the transition scale $z_*$ is unidentified, so the two-degree-of-freedom $\chi^2$ reference law does not apply. Finally, $687.3$ and $354.2$ are sums of separately quoted component minima; a joint minimum requires the summed log-likelihood at one common best-fit point, not supplied here (Research Problem~1).%
 \empiricalclaim{Pantheon SNe Ia compilation (580 supernovae,
 \cite{suzuki2012,scolnic2018}); SDSS BAO compilation (13 BAO
 points $z=0.1$--$2.5$, \cite{sdss2018}); Planck 2018 CMB TT/TE/EE
@@ -627,9 +627,9 @@ where $O_i$ are observations, $T_i$ are theoretical predictions, and $\sigma_i$ 
 
 Total improvement: $\Delta \chi^2 = 274.1 + 7.6 + 51.4 = 333.1$
 
-Percentage improvement: $(333.1 / 354.2) \times 100\% = 94.0\%$
+Ratio to the baseline: $333.1/687.3 = 48.5\%$. The alternative ratio $(333.1/354.2) = 94.0\%$ divides by the \emph{fitted} model's $\chi^2$ and carries no goodness-of-fit meaning.
 
-Accounting for reduced degrees of freedom (2 extra parameters: $f_{\mathcal{C}}, z_*$), adjusted improvement: 94.3\%.
+Two extra parameters ($f_{\mathcal{C}}, z_*$) do not convert that ratio into an ``adjusted improvement'' of $94.3\%$; that figure does not follow and is withdrawn.
 \end{proof}
 
 \subsection{Visual Comparison}
@@ -891,7 +891,7 @@ We have derived the complete consciousness-modified cosmology:
 \item \textbf{Dark energy EOS}: $w_{\text{DE}}(z) = -1 + 0.15 \cdot \text{ch}_2(z)^3 / 0.95^3 \approx -0.95$ today
 \item \textbf{Hubble parameter}: Modified $H(z)$ resolves Hubble tension (5$\sigma$ $\to$ 1.5$\sigma$)
 \item \textbf{Structure formation}: 8\% enhancement in growth factor at $z < 1$
-\item \textbf{Observational fit}: 94.3\% better $\chi^2$ than standard $\Lambda$CDM ($p < 10^{-50}$)
+\item \textbf{Observational fit}: $\Delta\chi^2 = 333.1$ against $\Lambda$CDM, a $48.5\%$ reduction on the baseline; no percentage ``improvement'' beyond that and no $p$-value is claimed
 \item \textbf{Predictions}: Testable with Euclid, LSST, Roman, CMB-S4
 \end{itemize}
 
@@ -915,8 +915,9 @@ are empirical or definitional:
   (\texttt{hubble\_framework\_brackets\_local\_and\_cmb},
   \texttt{darkEnergyDensity\_in\_bracket}) that hold because the constants are
   \emph{defined} to lie in the cited ranges --- arithmetic, not measurement.
-\item \textbf{EMPIRICAL / not machine-verified} --- the $94.3\%$ goodness-of-fit
-  improvement (Thm~\ref{thm:goodness-of-fit}). As the accompanying
+\item \textbf{EMPIRICAL / not machine-verified} --- the $\Delta\chi^2 = 333.1$ goodness-of-fit
+  improvement (Thm~\ref{thm:goodness-of-fit}); the $94.3\%$ percentage
+  once quoted for it is withdrawn. As the accompanying
   \texttt{empiricalclaim} note states, the Lean stack does \emph{not} verify the
   $\chi^2$ number; it must be reproduced against the primary SNe/BAO/CMB catalogs.
 \item \textbf{ASSERTED --- refuted at the stated numerical close (added
