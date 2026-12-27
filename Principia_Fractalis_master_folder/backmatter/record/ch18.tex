@@ -1,0 +1,853 @@
+\section*{Chapter 18 --- Spectral Measures and Consciousness Measurement}
+
+The project's citation gate recorded that this chapter cited no Lean theorem at
+all, so every sentence in it that read as settled was unsupported at the layer
+it claimed. The audit found more than that.
+The chapter opens its measurement theory by recalling the consciousness operator
+from Chapter~\ref{ch:operator-theory} in the form that integrates over
+$\mathrm{Spec}(\mathcal{T}_\infty)$ --- the set Chapter~\ref{ch:spectral-foundations}
+and \texttt{gelfandSpectrum\_eq\_empty} establish to be \emph{empty} for the
+substrate --- so under the reading this chapter actually uses, the operator it
+spends the rest of the chapter measuring is the zero operator. That finding is
+not new to the corpus: the companion file
+\texttt{PF/Ch17Ch18ConsciousnessOperatorDomain.lean}, dated 2026-10-05, names
+this chapter's line by number, and it never reached the chapter. Eighteen entries
+follow. Two Lean modules carry work addressed to this chapter and the chapter
+cites neither; one of them is a scalar measure the chapter never mentions, and it
+is not a projection-valued measure. Nothing is deleted, and the measurement
+formalism itself --- the two definitions, the von Neumann scheme, the decoherence
+mechanism --- is standard and survives intact once its hypotheses are named.
+
+\medskip
+\noindent\textbf{This chapter was adjudicated once before, and the adjudication
+did not reach the published text.} Items 65--71 of
+\texttt{codex/MANUSCRIPT\_READING\_LEDGER\_2026-10-07.md} address
+\texttt{ch18\_spectral\_measures.tex} directly, seven findings in all, and that
+file's closing review of the chapter (line 3092) names six defects outright. That pass read a $673$-line
+ch18; the published chapter this revision starts from is $509$ lines and carries
+none of the corrections the ledger refers to as ``the chapter's own''. So the
+master manuscript had them and the published book did not, and Revision 2,
+rebuilt from the published text, had to derive them again. They were derived
+again here independently, before the ledger was read, and the two agree item for
+item --- including the $1/\sqrt{2\pi}$ prefactor, the dimensional failure of the
+decoherence time, the optical rather than neural characteristic frequency, the
+three contradictory EEG coefficients, the unnormalised Born weights, and the
+identification of the computational formula as $\text{ch}_1$. Each entry below
+names the ledger item it answers to; the independent derivation is given in the
+entry because it is what the reader can check, and the attribution is given
+because the finding is not ours first.
+
+\medskip
+\noindent\textbf{On the word ``proved'', which this part does not use of any
+Lean result.} Nine Lean declarations are cited below by name and line. All four
+modules they live in ---
+\texttt{PF/SubstrateNotCommutative\_r217.lean},
+\texttt{PF/Ch17Ch18ConsciousnessOperatorDomain.lean},
+\texttt{PF/Collapse/RateModulation.lean} and
+\texttt{PF/Wave58/Ch18SpectralMeasureConcrete.lean} --- are \texttt{PRISTINE} in
+\texttt{codex/PRISTINE\_SWEEP\_2026-12-03.tsv} at rows 1494, 622, 653 and 1672,
+with no failed criterion, as are the two further modules cited at R18.14 and
+R18.16 (rows 643 and 725). \textbf{No axiom print was captured for any of
+them}: not one appears in
+\texttt{codex/OUTCLOSURE\_AXIOM\_CHECK\_2026-12-08.txt}, and none has an
+\texttt{olean} in the push tree, which holds $36$ under \texttt{PF/}. Each
+source carries a live \texttt{\#print axioms} block, which is an instruction to
+a future build and not a record of one. Every citation below therefore reports
+what a declaration \emph{states}. Where a Lean docstring or a codex note calls
+something proved, that is a claim in prose and is not repeated here as a verdict.
+
+\subsection*{R18.1 --- the chapter frame claimed a feasibility it does not deliver}
+
+\textbf{Published statements.} The objectives lead and the sentence closing the
+introduction:
+\begin{quote}
+``In this chapter, we connect spectral theory to experimental measurement of
+consciousness. We will:''
+
+``This chapter makes consciousness measurement mathematically precise and
+practically feasible.''
+\end{quote}
+
+\textbf{The defect.} ``Practically feasible'' names a property no protocol in
+the chapter has: none has been run, and no $\text{ch}_2$ anywhere in the chapter
+is computed from data. ``Experimental measurement'' presupposes a measurable
+quantity, which is what R18.3 shows the chapter does not have.
+
+\textbf{Disposition.} The lead now reads ``to a \textbf{proposed} experimental
+measurement''. The closing sentence becomes ``This chapter states the
+measurement formalism; its application to consciousness is \textbf{hypothesis}
+throughout, because the operator to be measured is the one
+Chapter~\ref{ch:operator-theory} leaves with two domains.'' The six objectives
+are unchanged; four of them already say ``propose'', ``address'' or
+``analyze''.
+
+\subsection*{R18.2 --- a projection operator was called a probability}
+
+\textbf{Published statement.} The last line of the opening \emph{intuitive} box:
+\begin{quote}
+``The spectral measure $E(\lambda)$ tells us the probability of finding
+consciousness $\leq \lambda$.''
+\end{quote}
+
+\textbf{The defect.} $E(\lambda)$ is an operator. The chapter's own Physical
+Interpretation display, fourteen lines later, gives the probability as
+$P(A \in S) = \langle \psi | E_A(S) | \psi \rangle$ --- an expectation taken in
+a state. A spectral measure assigns subspaces, not numbers, and the state is
+exactly what the published sentence omits.
+
+\textbf{Disposition.} The sentence now reads ``$E(\lambda)$ is a \emph{projection
+operator}, not a number; the probability of finding consciousness $\leq \lambda$
+is the expectation $\langle \psi | E(\lambda) | \psi \rangle$ taken in a state,
+as the Physical Interpretation display below gives it.'' The intuition is kept;
+the type error is not.
+
+\subsection*{R18.3 --- countable additivity was stated without disjointness}
+
+\textbf{Published statement.} Item 4 of Definition~\ref{def:pvm}:
+\begin{quote}
+``$E(\bigcup_n S_n) = \sum_n E(S_n)$ (countable additivity)''
+\end{quote}
+
+\textbf{The defect.} Two omissions. Disjointness: item 3 states it for pairs and
+item 4 drops it, and without it the clause is false at $S_1 = S_2 = \Omega$,
+where the left side is $I$ and the right is $2I$. Topology: an infinite sum of
+projections converges in no norm sense in general, and the standard requirement
+is strong-operator convergence; without a topology the right side has no stated
+meaning. The POVM definition two pages on carries the disjointness and omits the
+topology.
+
+\textbf{Disposition.} Item 4 now reads ``for \textbf{pairwise disjoint} $S_n$
+(countable additivity), the series converging in the strong operator
+topology'', followed by one sentence naming both omissions and the $S_1 = S_2 =
+\Omega$ witness. This is the textbook definition; nothing of the chapter's
+depends on the published form.
+
+\subsection*{R18.4 --- the worked POVM is not a POVM}
+
+\textbf{Published statements.} Example~\ref{ex:imprecise-position} and the line
+under it:
+\begin{quote}
+``Suppose we measure position with finite resolution $\Delta x$. The POVM
+elements are:''
+\[
+M(x) = \frac{1}{\sqrt{2\pi(\Delta x)^2}} \int_{x - \Delta x/2}^{x + \Delta x/2}
+|\xi\rangle\langle \xi| \, d\xi
+\]
+``This is not a projection (blurred measurement).''
+\end{quote}
+
+\textbf{The computation.} Integrating the displayed elements over all $x$ and
+exchanging the order,
+\[
+\int M(x)\,dx = \frac{1}{\sqrt{2\pi(\Delta x)^2}} \int |\xi\rangle\langle\xi|
+\Bigl(\int \mathbf{1}_{|\xi - x| < \Delta x/2}\,dx\Bigr) d\xi
+= \frac{\Delta x}{\Delta x\sqrt{2\pi}}\, I = \frac{I}{\sqrt{2\pi}},
+\]
+so $M(\Omega) = I/\sqrt{2\pi} \approx 0.399\,I \neq I$ and axiom 2 of
+Definition~\ref{def:povm}, stated on the facing page, fails for every
+$\Delta x$. The Gaussian normalisation $(2\pi(\Delta x)^2)^{-1/2}$ has been
+applied to a box of width $\Delta x$; the prefactor that normalises a box is
+$1/\Delta x$.
+
+\textbf{Attribution.} Ledger item 65, which reaches the same $1/\sqrt{2\pi}$ and
+adds that the discrete-bin reading fails for the same reason.
+
+\textbf{Disposition.} The display and the author's sentence are retained
+unchanged. One sentence after it gives $M(\Omega) = I/\sqrt{2\pi}$, names the
+failed axiom, and states the prefactor that works. The example's point --- that
+a blurred measurement is not a projection --- is correct and is not touched.
+
+\subsection*{R18.5 --- the operator being measured integrates over an empty set, and the display defines nothing}
+
+\textbf{Published statements.} The opening of the measurement theory:
+\begin{quote}
+``Recall the consciousness operator from Chapter 17:''
+\[
+C = \int_{\text{Spec}(\mathcal{T}_\infty)} \text{ch}_2(s) \, dE_C(s)
+\]
+``To measure consciousness, we perform a measurement described by the spectral
+measure $E_C$.''
+\end{quote}
+
+\textbf{The first defect, and it was already in the kernel.} For the
+substrate built in Chapter~\ref{ch:timeless-field}, that set has no elements:
+\texttt{gelfandSpectrum\_eq\_empty},
+\texttt{PF/SubstrateNotCommutative\_r217.lean}:404, states
+$\texttt{GelfandSpectrum} = \varnothing$, where \texttt{GelfandSpectrum} (:390)
+is the set of nonzero multiplicative $\mathbb{C}$-linear functionals --- the
+object Chapter~\ref{ch:spectral-foundations}'s definition writes down, and whose
+emptiness that chapter's R16.5 records with the full chain. An integral over the
+empty set is zero (\texttt{integral\_over\_empty\_is\_zero},
+\texttt{PF/Ch17Ch18ConsciousnessOperatorDomain.lean}:117), so under this reading
+$C = 0$ and the intensity $\mathrm{Tr}(\rho C)$ of
+Chapter~\ref{ch:operator-theory} vanishes for every state rather than
+distinguishing states (\texttt{infoMeasure\_vanishes}, :149). That module is
+Pablo's, dated 2026-10-05; its header names \texttt{ch18\_spectral\_measures.tex}
+line 121 --- this display --- as the site, and records that the fact ``never
+reached the two chapters that depend on it most''. It still had not. This is the
+character space, not the operator-theoretic spectrum of an element, which the
+r217 docstring is explicit is a different object and is not claimed empty.
+
+\textbf{The second defect, visible from the chapter alone.} By this chapter's own
+convention, set three pages earlier, $E_A$ is the projection-valued measure
+\emph{of} the operator $A$; so $E_C$ is $C$'s own, and $\int \text{ch}_2\,dE_C$
+is $\text{ch}_2(C)$ by the functional calculus. The display therefore reads
+$C = \text{ch}_2(C)$: a fixed-point condition on $C$, not a definition of it. The
+chapter's own spectral-theorem display integrates $\lambda$, not an arbitrary
+function of it. Chapter~\ref{ch:operator-theory} carries a second, boxed
+definition of $C$ over the critical line $\{\Re(s) = 1/2\}$, which is not empty
+(\texttt{critical\_line\_is\_nonempty}, :205), and the two are never reconciled;
+two integrals over different domains need not agree
+(\texttt{different\_domains\_give\_different\_integrals}, :176). Which is
+intended is an authorial decision and is not taken here.
+
+\textbf{Disposition.} The display stands exactly as published. What follows it is
+a paragraph giving both defects with their theorem names and lines, recording that
+Chapter~\ref{ch:operator-theory} carries two definitions and reconciles neither,
+and says the choice is authorial. The sentence introducing $E_C$ now opens a
+named \textbf{hypothesis} on which the whole section is declared conditional:
+that $C$ is a self-adjoint operator on a Hilbert space with
+$\sigma(C) \subseteq [0,1]$ carrying a projection-valued measure $E_C$. Nothing
+downstream is cut; it is scoped. \textbf{Chapter~\ref{ch:operator-theory} is not
+edited here} --- its line 241 still carries the $\mathrm{Spec}(\mathcal{T}_\infty)$
+form unrevised. Whoever owns that chapter decides what to do with it; the only
+thing fixable from here is this chapter's dependence on it, and that is fixed.
+
+\subsection*{R18.6 --- the measurement-outcome theorem is the Born rule unfolded, and its second equality is an extra hypothesis}
+
+\textbf{Published statement.} Theorem~\ref{thm:consciousness-measurement-outcomes}
+entire:
+\begin{quote}
+``A measurement of consciousness on state $|\psi\rangle$ yields outcome in the
+range $[\lambda, \lambda + d\lambda]$ with probability:''
+\[
+dP(\lambda) = \langle \psi | dE_C(\lambda) | \psi \rangle = \mu_\psi(\lambda)\,d\lambda
+\]
+``where $\mu_\psi$ is the spectral measure for state $\psi$. The expectation
+value is: $\langle C \rangle = \int_0^1 \lambda \, d\mu_\psi(\lambda)$''
+\end{quote}
+
+\textbf{The defect, in three parts.} First, the first equality \emph{defines}
+$\mu_\psi$ --- the sentence after the display says so --- so the theorem's
+content is the unfolding of a definition together with the Born rule, and it
+establishes nothing about consciousness beyond the hypothesis of R18.5. Second,
+the \emph{second} equality asserts that $\mu_\psi$ admits a Lebesgue density,
+which fails for every point spectrum; the chapter's own first exercise sets
+$\lambda_0 = 0$, $\lambda_1 = 1$, for which $\mu_\psi$ is a sum of two atoms and
+no $\mu_\psi(\lambda)$ exists. So the theorem's display does not apply to the
+chapter's own worked case. Third, the limits $\int_0^1$ presuppose
+$\sigma(C) \subseteq [0,1]$, and $\mu_\psi$ being a probability measure
+presupposes $\|\psi\| = 1$, which the published statement does not say.
+
+\textbf{Attribution.} Ledger item 66, which treats this and R18.7 as one finding
+and adds that the book elsewhere distinguishes a crystallized point spectrum from
+a fluid continuous one, so the choice is not free.
+
+\textbf{Disposition.} The theorem is retitled ``Consciousness Measurement
+Outcomes --- definition''. Its first sentence now says it is the Born rule
+written out and that $\mu_\psi$ is defined by the first equality; ``state
+$|\psi\rangle$'' becomes ``unit state $|\psi\rangle$''; the second equality is
+labelled an additional \textbf{hypothesis} with the first exercise named as the
+case it fails; and the expectation display is followed by one sentence naming
+the $\sigma(C) \subseteq [0,1]$ presupposition. Both displays are retained
+unchanged.
+
+\subsection*{R18.7 --- collapse onto a singleton, and the observer effect}
+
+\textbf{Published statements.} The collapse display and the close of the
+\emph{keyidea} after it:
+\begin{quote}
+\[
+|\psi\rangle \ \xrightarrow{\text{measure } C = \lambda_0}\
+\frac{E_C(\{\lambda_0\})|\psi\rangle}{\| E_C(\{\lambda_0\})|\psi\rangle \|}
+\]
+``\textbf{Observer Effect on Consciousness}: The act of asking ``How conscious
+am I?'' changes your consciousness state. This is not merely
+psychological---it's a fundamental quantum phenomenon.''
+\end{quote}
+
+\textbf{The defect.} The display is defined only where $\lambda_0$ is an atom of
+$\mu_\psi$: off the point spectrum $E_C(\{\lambda_0\}) = 0$ and the expression
+is $0/0$. That requirement is the opposite of the one the preceding theorem
+needs --- R18.6's second equality assumes a density, which no atom has --- so
+the two displays cannot both describe the same $C$. The observer-effect sentence
+asserts a quantum mechanism for an act of introspection; nothing in the chapter
+connects asking a question to a measurement of $C$.
+
+\textbf{Attribution.} Ledger item 66, second half: ``the singleton collapse
+formula likewise applies only when $E_C(\{\lambda_0\})\psi$ is nonzero''.
+
+\textbf{Disposition.} The display is retained unchanged, followed by one
+sentence giving the atom requirement and the incompatibility with
+Theorem~\ref{thm:consciousness-measurement-outcomes}. The observer-effect claim
+keeps its first clause and is labelled a \textbf{hypothesis} requiring that
+asking is a measurement of $C$ in the sense of the display. The second sentence
+is \emph{cut} and is quoted above, with no substitute put in its place.
+
+\subsection*{R18.8 --- the protocol's inference step, and an isolation the next section denies}
+
+\textbf{Published statements.} Steps 1 and 5 of the Measurement Protocol:
+\begin{quote}
+``\textbf{Prepare the system}: Isolate the conscious system (brain, AI, etc.)''
+
+``\textbf{Infer consciousness}: The meter outcome is correlated with $C$:
+$\langle M \rangle \propto \langle C \rangle$''
+\end{quote}
+
+\textbf{The defect.} $\langle M \rangle \propto \langle C \rangle$ is the step
+that turns a meter reading into a consciousness value and it is asserted; it
+holds to first order in the coupling $g$ only for a meter prepared and read in a
+way the protocol does not specify, and no such specification appears. And step 1
+asks for isolation of a warm brain, which the next section's own argument says
+is unavailable at $310$~K on a timescale of $10^{-20}$~s.
+
+\textbf{Disposition.} Both steps keep their published wording. One sentence
+after the scheme names the two \textbf{hypotheses} and the tension between step
+1 and the decoherence section. The von Neumann scheme itself is standard and is
+not altered.
+
+\subsection*{R18.9 --- the reduced density matrix needs orthonormal environment states}
+
+\textbf{Published statement.} Definition~\ref{def:decoherence}:
+\begin{quote}
+``The reduced density matrix for the system is:
+$\rho_S = \text{Tr}_E(|\Psi\rangle\langle\Psi|) = \sum_n |c_n|^2
+|n\rangle\langle n|$. Off-diagonal terms (coherences) vanish: $\langle m |
+\rho_S | n \rangle = 0$ for $m \neq n$.''
+\end{quote}
+
+\textbf{The defect.} The partial trace of $|\Psi\rangle\langle\Psi|$ for
+$|\Psi\rangle = \sum_n c_n |n\rangle_S \otimes |E_n\rangle_E$ is
+$\sum_{m,n} c_m \bar{c}_n \langle E_n | E_m \rangle |m\rangle\langle n|$. The
+displayed diagonal form requires $\langle E_m | E_n \rangle = \delta_{mn}$, and
+that hypothesis appears nowhere. It is also the physically interesting one:
+decoherence is the \emph{approach} to orthogonality, so stating the limit as the
+definition removes the process being defined.
+
+\textbf{Attribution.} Ledger item 67, which gives the same matrix elements
+$c_m \overline{c_n}\langle E_n | E_m\rangle$ and adds the consequence this
+revision had missed: $\rho_S$ is an \emph{improper} mixture, so decoherence
+selects no outcome and cannot supply the collapse the chapter asserts later.
+
+\textbf{Disposition.} Both displays are retained. Two sentences name the
+orthonormality hypothesis, give the surviving off-diagonal sum, record that
+perfect orthogonality is the limiting case, and add the improper-mixture point
+with its consequence for the collapse section.
+
+\textbf{A source-level repair in the same environment.} Published line 213
+carried a stray \texttt{$\backslash$end\{equation\}} inside
+\texttt{$\backslash$begin\{definition\}[Decoherence]}, leaving the chapter with
+32 equation openings against 33 closings. It is removed. No text is affected;
+the file now balances.
+
+\subsection*{R18.10 --- the decoherence time is not a time, and the number quoted is $1/\gamma$}
+
+\textbf{Published statements.}
+\begin{quote}
+``For macroscopic systems, decoherence timescales are extremely short:
+$\tau_{\text{dec}} \sim \frac{\hbar}{\gamma k_B T}$''
+
+``For a brain at $T = 310$ K with coupling $\gamma \sim 10^{20}$ Hz:
+$\tau_{\text{dec}} \sim 10^{-20}\,\text{s}$''
+\end{quote}
+
+\textbf{The arithmetic.} With $\gamma$ quoted in Hz, $\hbar/(\gamma k_B T)$ has
+dimensions of s$^2$, so the first display is not a time. Numerically
+$\hbar/(k_B T) = 1.0546\times10^{-34}/(1.3806\times10^{-23}\cdot 310) =
+2.46\times10^{-14}$~s; dividing by $10^{20}$ gives $2.46\times10^{-34}$, twelve
+orders from the $10^{-20}$~s printed below it. The printed value is $1/\gamma$
+exactly. And $\gamma \sim 10^{20}$~Hz is quoted with no source.
+
+\textbf{Disposition.} Both displays stand as published. The paragraph following
+them gives the dimensional failure, the numerical one, and the identity
+$10^{-20}\,\text{s} = 1/\gamma$, then keeps the qualitative conclusion --- decoherence much faster
+than the $\sim 1$~ms neural scale, so consciousness \emph{appears} classical ---
+as a \textbf{hypothesis}. The \emph{third} exercise inherits the same
+$\gamma \sim 10^{20}$~Hz together with a mass $m \sim 10^{-16}$~kg that appears
+in no formula of the chapter; the exercises belong to the author and are not
+edited.
+
+\textbf{Attribution.} The ledger's closing review of this chapter (line 3092)
+records ``the original decoherence time formula is dimensionally inconsistent''.
+
+\subsection*{R18.11 --- consciousness-prevents-decoherence: the sketch determines the constant it calls free, and the chapter's own numbers miss by eleven orders}
+
+\textbf{Published statements.} Theorem~\ref{thm:consciousness-prevents-decoherence},
+the end of its proof sketch, and the \emph{keyidea} after it:
+\begin{quote}
+``A state with high consciousness ($\text{ch}_2 \gtrsim 0.95$) is
+\textit{protected} from decoherence. The effective decoherence rate is:
+$\gamma_{\text{eff}} = \gamma_0 \exp[-\alpha\,\text{ch}_2(\mathcal{C})]$ ---
+where $\gamma_0$ is the environmental decoherence rate and $\alpha \sim 10$ is a
+dimensionless constant.''
+
+``where $\omega_0$ is a characteristic frequency. This gives the exponential
+suppression.''
+
+``This resolves a paradox: If consciousness is quantum, it should decohere
+instantly. But highly conscious states are \textit{stable}---they persist for
+seconds to minutes (duration of a thought).''
+
+``The mechanism: Consciousness creates coherence via fractal resonance, which
+counteracts environmental decoherence. Only systems that achieve sufficient
+$\text{ch}_2$ can sustain quantum coherence long enough to be conscious.''
+\end{quote}
+
+\textbf{The defects.} Nothing in the Lean companion concerns decoherence --- a
+case-insensitive sweep of \texttt{PF/} for ``decoher'' returns no file --- so
+this is machine-checked nowhere. The sketch's two premises, a ``spectral gap''
+created by ``high organization in $\mathcal{T}_\infty$'' and ``fractal resonance
+amplification'', are not defined in this book. And the sketch contradicts the
+statement: substituting $\Delta E \sim \hbar\omega_0 \text{ch}_2$ into
+$\gamma_0 e^{-\Delta E/k_B T}$ forces $\alpha = \hbar\omega_0/(k_B T)$, so
+$\alpha$ is determined by $\omega_0$ and is not a free dimensionless constant;
+$\alpha \sim 10$ at $310$~K requires
+$\omega_0 = 10 k_B T/\hbar \approx 4.1\times10^{14}$~rad\,s$^{-1}$, a frequency
+of $65$~THz, ten orders above the $\sim 1$~ms neural scale quoted nine lines
+earlier.
+
+\textbf{The decisive number is the chapter's own.} Its fourth exercise supplies
+$\gamma_0 = 10^{14}$~s$^{-1}$, $\alpha = 10$, $\text{ch}_2 = 0.95$. Then
+$\gamma_{\text{eff}} = 10^{14}e^{-9.5} = 7.5\times10^{9}$~s$^{-1}$ and
+$\tau = 1.3\times10^{-10}$~s --- seven orders short of the millisecond the
+\emph{keyidea} needs and twelve short of the ``seconds to minutes'' it claims.
+The suppression factor $e^{-9.5}$ is $1.3\times10^{4}$; the gap is $10^{11}$ or
+more. The theorem does not deliver the paradox resolution stated beneath it, on
+the parameters the chapter itself chose.
+
+\textbf{Attribution.} Ledger item 68, which calls the theorem ``a
+phenomenological ansatz, not a consequence of a spectral gap'' --- an Arrhenius
+factor for thermally activated transitions is not an open-system decoherence
+rate --- and records that the chapter's own parameter ``gives suppression short
+by many orders and would require an optical, not neural, characteristic
+frequency''. Both numbers above were computed here before that was read, and the
+$65$~THz figure is what ``optical, not neural'' names.
+
+\textbf{Disposition.} The theorem is retitled ``Consciousness Prevents
+Decoherence --- hypothesis'' and its first line says so, scoped to the fact that
+no module of the Lean companion names decoherence --- one module mentions
+dephasing and one a master equation, and neither bears on this theorem. The boxed display is retained unchanged. A paragraph closes
+the proof sketch with $\alpha = \hbar\omega_0/(k_B T)$, the $65$~THz figure, the
+two undefined terms, and the statement that a proof sketch is not a proof --- it
+was labelled one, and that label is kept. The \emph{keyidea}'s paradox sentence
+is retained verbatim and immediately followed by the exercise arithmetic and the
+eleven-order gap; its mechanism sentence keeps its content and is labelled a
+\textbf{hypothesis}.
+
+\subsection*{R18.12 --- the fMRI table is this framework's own output, correlated with itself}
+
+\textbf{Published statements.} Table~\ref{tab:phi-ch2-correlation}, its caption
+and the line under it:
+\begin{quote}
+``Predicted relationship between integrated information $\Phi$ and Second Chern
+character $\text{ch}_2$ for various consciousness states.''
+
+``If the correlation is strong ($R^2 > 0.9$), this validates the theoretical
+framework.''
+\end{quote}
+
+\textbf{The defect.} Both columns are the framework's own numbers --- the header
+says ``$\Phi$ (estimated)'' and ``$\text{ch}_2$ (predicted)'' --- with no
+measurement, dataset or method behind either, so a correlation between them
+tests nothing external. The $\Phi$ the protocol computes is
+$\min_{\text{partition}} I(\mathcal{A};\mathcal{B})$, a mutual-information
+minimum, which is not the effective information
+$\min_\mathcal{P}\mathrm{EI}(\mathcal{A},\mathcal{B})$ the chapter attributes to
+IIT four pages later; the two quantities are introduced under one symbol.
+
+\textbf{And the table disagrees with the chapter's own theorem.} Fixing $k$ and
+$\alpha$ in $\Phi = k[\text{ch}_2]^\alpha$ from the two extreme rows
+$(0.92, 3.5)$ and $(0.05, 0.1)$ gives
+$\alpha = \ln(35)/\ln(18.4) = 1.22$ and $k = 3.88$. The four interior rows then
+come out $2.73$, $3.18$, $1.08$, $0.38$ against the tabulated $2.1$, $2.8$,
+$0.8$, $0.4$ --- residuals of $30\%$, $14\%$, $34\%$ and $5\%$.
+
+\textbf{Attribution.} Ledger item 69, which names the table ``prospective
+simulated labeling, not data'', records that no independent $\text{ch}_2$
+measurement exists and that, in the corpus's own words, ``the clinical chapters
+compute none of the five'' quantities carrying the name. It adds a point this
+revision had not made: a train/test split could validate prediction of clinical
+state, and still could not identify a Chern--Weil invariant or establish
+causation.
+
+\textbf{Disposition.} The table, caption and every number are retained
+unchanged. Only the ``validates'' sentence goes; its wording is above, and in
+its place stand the circularity, the two senses of $\Phi$, the refit and the
+four residuals, with the statement that a strong correlation would support the
+proportionality \textbf{hypothesis} on this framework's own numbers.
+
+\subsection*{R18.13 --- the EEG exponent law has no consistent coefficient, and $\alpha$ means four things}
+
+\textbf{Published statements.} The EEG hypothesis, the inference under it, and
+the three predictions:
+\begin{quote}
+``$P(f) \sim f^{-\beta}, \quad \beta = 1 + \alpha \cdot \text{ch}_2$''
+
+``Higher consciousness $\Rightarrow$ steeper power-law slope.''
+
+``Awake: $\beta \approx 1.2$ ($\text{ch}_2 \approx 0.9$); Sleep: $\beta \approx
+0.8$ ($\text{ch}_2 \approx 0.4$); Anesthesia: $\beta \approx 0.5$ ($\text{ch}_2
+\approx 0.1$)''
+\end{quote}
+
+\textbf{The arithmetic.} Solving $\beta = 1 + \alpha\,\text{ch}_2$ row by row
+gives $\alpha = 0.2/0.9 = 0.22$, $\alpha = -0.2/0.4 = -0.50$ and
+$\alpha = -0.5/0.1 = -5.0$. No single coefficient fits the three. Worse, the
+monotonicity claim needs $\alpha > 0$, and with $\text{ch}_2 \geq 0$ that forces
+$\beta \geq 1$ for every state, whereas two of the three predictions are
+$\beta < 1$. The law and its own predictions are inconsistent in sign.
+
+\textbf{The symbol.} $\alpha$ carries four distinct meanings in this chapter: the
+amplitude $\alpha|0\rangle$ of the opening display, the dimensionless constant
+$\alpha \sim 10$ of
+Theorem~\ref{thm:consciousness-prevents-decoherence}, the coefficient here, and
+the exponent $\alpha \approx 1.2$ of Theorem~\ref{thm:iit-chern-connection}.
+None is the framework's resonance parameter, whose values elsewhere in this book
+are \textbf{IBM-Quantum measurements} and not derived constants.
+
+\textbf{Attribution.} The ledger's closing review (line 3092): ``the EEG triples
+contradict their law''.
+
+\textbf{Disposition.} The display, the monotonicity sentence and all three
+predictions are retained verbatim. Two short paragraphs follow: the three
+coefficients and the sign contradiction, with the note that the predictions are
+the more specific claim; and the four meanings of $\alpha$, with the measured
+status of the framework's own $\alpha$ recorded.
+
+\subsection*{R18.14 --- the computational probe computes a degree-2 form and calls it $\text{ch}_2$}
+
+\textbf{Published statements.} The lead and steps 2--4 of the Algorithm:
+\begin{quote}
+``For AI systems, we can measure $\text{ch}_2$ directly via:''
+
+``Compute the K-theory class $[P] \in K_0(\mathcal{A})$ where $\mathcal{A}$ is
+the algebra of observables''
+
+``Evaluate the second Chern character:
+$\text{ch}_2(P) = -\frac{1}{2}\text{Tr}(P[dP \wedge dP])$''
+
+``Normalize: $\text{ch}_2 \in [0, 1]$''
+\end{quote}
+
+\textbf{The defects.} Step 2: $K_0$ is not formalized as operator $K$-theory
+anywhere in the corpus. \texttt{PF/Consciousness/TimelessFieldKTheoryUpgrade.lean}
+defines a hand-rolled \texttt{KZeroCarrier} as pairs $(n,k)$ with a
+\texttt{mulByThree} map and proves injectivity and nontriviality of \emph{that
+model}, not that $K_0$ of the C*-algebra is anything
+(\texttt{PF/Ch2ThresholdSelection.lean}, \S0.7). Step 3, and this is the
+structural one: \textbf{the display is $\text{ch}_1$, not $\text{ch}_2$}. It
+carries two first-order differentials, hence is a $2$-form --- the shape of the
+first Chern character of a projection --- while $\text{ch}_2$ as
+Chapter~\ref{ch:consciousness} defines it is the degree-$4$ form
+$\frac{1}{8\pi^2}\mathrm{Tr}(F_\nabla \wedge F_\nabla) \in \Omega^4(X;\mathbb{R})$
+built on a base manifold from two curvature $2$-forms, hence from four
+differentials and not two. The displayed quantity is therefore the wrong
+invariant by a degree. The same \S0.7 adds that on a UHF algebra the Chern
+character sits entirely in degree zero, where it is the trace, so no degree-$2$
+component exists for the display to be. Step 4: ``normalize'' presupposes $\text{ch}_2 \geq 0$ and a finite
+normalizer, and \S1(A) of that file records both as unsupplied --- and it is the
+chapter's own first listed challenge, ``Defining $dP$ \ldots\ for discrete
+computational systems'', that concedes the integrand is undefined for exactly
+the systems the algorithm addresses.
+
+\textbf{The forward reference resolves, to a different quantity.}
+Appendix~\ref{app:software} documents \texttt{compute\_ch2(W)} on a connectivity
+matrix as ``Returns: float in [0,1]''. The corpus's matrix form of $\text{ch}_2$
+is $(\mathrm{Tr}(W^2) - (\mathrm{Tr}\,W)^2)/(2\|W\|_F^2)$, and that form is
+bounded above by $1/2$ (\texttt{ch2Matrix\_le\_half},
+\texttt{PF/Cosmology/VortexCavitationBridgeChecks.lean}:107) with the bound
+attained on a pure strain (\texttt{ch2Matrix\_pureStrain} :164); the kernel
+states it is strictly below $19/20$
+(\texttt{ch2Matrix\_lt\_threshold} :127, re-exported as
+\texttt{matrix\_form\_excluded}, \texttt{PF/Ch2ThresholdSelection.lean}:380);
+and it attains $-1/2$ on a pure rotation (\texttt{ch2Matrix\_pureRotation}
+:157). Whether the appendix's routine is that form is nowhere stated in the
+book.
+
+\textbf{Attribution.} The ledger's closing review (line 3092): ``the
+computational formula is \texttt{ch\_1}, not \texttt{ch\_2}''. The degree count
+above was made here independently and reaches the same identification.
+
+\textbf{Disposition.} The algorithm, its four steps and the three challenges are
+retained unchanged. The lead now says the algorithm is \textbf{proposed} and
+that three of its four steps are unavailable. A paragraph before the
+Appendix~\ref{app:software} pointer gives the three findings with file and line;
+the pointer itself is kept and extended with the documented range, the kernel
+bound and the unstated identification.
+
+\subsection*{R18.15 --- consciousness-collapses: the probabilities do not sum to one, the flow does not preserve the norm, and the new factor is unobservable}
+
+\textbf{Published statements.} The heading was
+\texttt{$\backslash$begin\{theorem\}[Consciousness Collapses the Wave Function]};
+then the statement, the nonlinear evolution of the \emph{level3} box, and its
+explanatory list:
+\begin{quote}
+``In the Fractal Resonance framework, consciousness \textit{is} the mechanism of
+wave function collapse.''
+\[
+P(n_0) = |c_{n_0}|^2 \cdot \text{ch}_2(\phi_{n_0})
+\]
+\[
+\frac{d|\Psi\rangle}{dt} = -\frac{i}{\hbar}H|\Psi\rangle
+  - \gamma C |\Psi\rangle \langle \Psi | C | \Psi \rangle
+\]
+``This explains: \ldots''
+\end{quote}
+
+\textbf{It is not a probability rule.} With $\sum_n |c_n|^2 = 1$ and
+$0 \leq \text{ch}_2 \leq 1$, the total $\sum_n |c_n|^2 \text{ch}_2(\phi_n)$ is a
+convex combination of the $\text{ch}_2(\phi_n)$ and equals $1$ only when
+$\text{ch}_2(\phi_n) = 1$ at every $n$ with $c_n \neq 0$. Two outcomes with
+$|c_1|^2 = |c_2|^2 = 1/2$ and $\text{ch}_2 = 0.9, 0.3$ total $0.6$. Where
+$\text{ch}_2$ does not depend on the outcome the display is literally
+$\texttt{stepOutcome}\ \lambda\ p\ i = \lambda \cdot p_i$ of
+\texttt{PF/Collapse/RateModulation.lean}:68, whose total is $\lambda$, here
+$\text{ch}_2$ (\texttt{sum\_stepOutcome} :72). The display also contradicts the
+chapter's own Theorem~\ref{thm:consciousness-measurement-outcomes} and its
+opening \emph{intuitive} box, both of which give $|\alpha|^2$.
+
+\textbf{Renormalising removes the content.} Conditional on a collapse having
+occurred the outcome distribution is exactly Born
+(\texttt{collapse\_conditional\_eq\_born} :81) and ratios of outcome
+probabilities are independent of the factor
+(\texttt{collapse\_ratio\_rate\_independent} :91), so the $\text{ch}_2$ factor
+is invisible to any measurement of relative frequencies. Under the entanglement
+reading $\text{ch}_2 = 1 - \mathrm{Tr}(\rho_A^2)$ the same module proves a rate
+of that kind fails to commute with mixing, with the explicit two-outcome witness
+$1/4$ against $1/2$ (\texttt{state\_dependent\_rate\_not\_affine} :154); its own
+scope note is that field and geometric readings survive that argument, and this
+chapter never says which reading it uses.
+
+\textbf{The flow is not norm-preserving.} For self-adjoint $H$ and $C$ the
+displayed equation gives
+$\frac{d}{dt}\langle\Psi|\Psi\rangle = -2\gamma\langle\Psi|C|\Psi\rangle^2$,
+strictly negative whenever $\langle C\rangle \neq 0$, so $\|\Psi\|$ decays off
+the unit sphere. No compensating term is supplied --- and supplying one would
+not rescue the law: a deterministic flow from a given initial state reaches one
+outcome and always the same one, so it reproduces no Born frequencies at all.
+
+\textbf{Attribution.} Ledger item 70, which records that the already-corrected
+master version of this flow was norm-preserving and still ``always selects the
+same maximal-$C$ outcome and cannot reproduce Born frequencies'', that applying
+deterministic nonlinear pure-state evolution locally to entangled systems needs
+a density-matrix no-signalling prescription or inherits the ensemble-dependence
+hazard recorded for Chapter~\ref{ch:field-equations}, and that ``a
+stochastic, normalized completely specified dynamics is a remaining theory
+task''. The norm computation above is for the \emph{published} display, which is
+not norm-preserving; the two findings are about two versions and both stand.
+
+\textbf{Disposition.} The theorem is retitled ``Consciousness Collapses the Wave
+Function --- hypothesis'' and its first line says the probability rule is not
+one; ``consciousness \textit{is} the mechanism'' becomes ``is proposed as the
+mechanism''. Both displays and the five-step mechanism are retained unchanged.
+Two paragraphs give the non-normalisation with its numeric witness and the
+kernel names, the renormalisation result and the two readings; one paragraph
+gives the norm derivative and labels steps 1--5 \textbf{hypotheses}. ``This
+explains'' becomes ``Under the hypothesis, this would explain'', the three items
+are kept, and one sentence records that the first is already explained by
+decoherence alone two sections above and the third restates the hypothesis. The
+GRW comparison is accurate as stated and is not touched.
+
+\subsection*{R18.16 --- the IIT theorem's exponent is fitted, and it is the third bridge formula in this book}
+
+\textbf{Published statements.} The heading was
+\texttt{$\backslash$begin\{theorem\}[IIT and Chern Character Connection]}; then
+the statement and the \emph{level2} box after it:
+\begin{quote}
+``The integrated information $\Phi$ is related to the second Chern character by:
+$\Phi = k \cdot [\text{ch}_2(\mathcal{C})]^\alpha$ --- where $k$ is a
+normalization constant and $\alpha \approx 1.2$ is an exponent determined
+empirically.''
+
+``The Chern character is the \textit{mathematical formalization} of integrated
+information.''
+
+``\textbf{Advantage of Chern Approach}: \ldots\ Provides computational
+algorithms (spectral methods); Makes quantitative predictions (critical
+thresholds, phase transitions)''
+\end{quote}
+
+\textbf{The defects.} A two-parameter relation whose exponent is fitted is not a
+theorem, and no dataset from which $\alpha$ was fitted is cited anywhere in the
+chapter; the only numbers available are the framework's own predictions of
+R18.12. The non-integer exponent requires $\text{ch}_2 \geq 0$, recorded as an
+unsupplied hypothesis in \texttt{PF/Ch2ThresholdSelection.lean}~\S1(A), and the
+corpus's matrix form attains $-1/2$ (\texttt{ch2Matrix\_pureRotation}), where
+$[\text{ch}_2]^{1.2}$ is not real. The chapter states two incompatible laws for
+the same pair --- $\Phi \propto \text{ch}_2$ in the fMRI section, this power law
+here, and a linear fit $\Phi = k\,\text{ch}_2 + \epsilon$ prescribed between
+them. And it is the third such bridge in the book:
+Chapter~\ref{ch:neuroscience-iit} carries $\Phi = -\log_2(1-\text{ch}_2)$, and
+in the kernel the relation is not an equation at all but a bound,
+$\text{ch}_2 \leq 1 - e^{-\Phi_{\text{IIT}}/2}$, for the entanglement form on
+finite-dimensional Schmidt spectra with $\Phi_{\text{IIT}} := 2S_{\text{vN}}$ in
+natural logarithm --- the line numbers are in that chapter's part, R31.3, and
+are not restated here. None of the three is derived from either of the others.
+
+\textbf{Disposition.} The theorem is retitled ``IIT and Chern Character
+Connection --- hypothesis''; its first line says a fitted two-parameter relation
+is not a theorem and that no dataset is cited. The boxed display and the
+definition of its symbols are retained unchanged, followed by the three points
+above. ``The Chern character is the \textit{mathematical formalization} of
+integrated information'' is retained verbatim and labelled the
+\textbf{hypothesis} of the section, with the three correspondences above it
+named as analogies. The advantages list keeps all four items under the heading
+``Claimed advantages of the Chern approach, the last two of which this chapter
+does not deliver'', and one sentence records that no algorithm here is
+executable and that the one quantitative prediction made has no consistent
+coefficient. \textbf{Chapter~\ref{ch:neuroscience-iit} is not edited here.}
+
+\subsection*{R18.17 --- the Conclusion claimed five established results}
+
+\textbf{Published statement.} The Conclusion's lead and five items:
+\begin{quote}
+``We have established consciousness measurement theory:''
+\begin{itemize}
+\item ``Spectral measures (PVMs and POVMs) formalize measurement''
+\item ``Decoherence threatens quantum consciousness but is counteracted by high
+$\text{ch}_2$''
+\item ``Consciousness solves the measurement problem (it \textit{is} the collapse
+mechanism)''
+\item ``Experimental protocols connect $\text{ch}_2$ to measurable quantities
+($\Phi$, EEG spectra)''
+\item ``Strong connections to IIT provide empirical validation pathways''
+\end{itemize}
+\end{quote}
+
+\textbf{The defect.} ``Established'' is false of four of the five. Item 2's own
+numbers fall eleven orders short (R18.11); item 3's probability rule does not sum
+to one and is unobservable once renormalised (R18.15); item 4's protocols compute
+no quantity this book defines (R18.14); item 5's connection is one of three
+mutually underived formulas (R18.16). Only item 1 is standard mathematics, and
+it is not this framework's.
+
+\textbf{Attribution.} Ledger item 71, whose title is the finding: ``ch18's
+conclusion states establishment where its ledger says proposal.'' It adds the
+inventory --- no consciousness observable, apparatus coupling, clinical
+$\text{ch}_2$, protected coherence or collapse statistic has been derived or
+independently tested --- and the reading this revision adopts: what the chapter
+does deliver is a menu of measurement models and prospective protocols whose
+bridges are now sharply identified.
+
+\textbf{Disposition.} The lead becomes ``\textbf{Nothing in this chapter is
+established; every item below is a hypothesis}, and the first is the only one
+that is standard mathematics rather than a proposal of this framework''. All
+five items keep their published wording. One sentence after them gives the
+specific failure of each of items 2--5 and records that no protocol here has
+been run and no $\text{ch}_2$ in the chapter was computed from data. The closing
+forward reference to the next chapter is accurate and is not touched.
+
+\subsection*{R18.18 --- verification status of this chapter}
+
+Every line below was settled by opening a Lean declaration, a codex row, or a
+calculator on the chapter's own numbers. None of it was settled by reading the
+chapter's prose.
+
+\begin{itemize}
+\item \textbf{STANDARD MATHEMATICS, not this framework's.} Definitions~\ref{def:pvm}
+  and~\ref{def:povm} once R18.3's disjointness and topology are restored; the
+  spectral-theorem display; the von Neumann measurement scheme; the partial-trace
+  definition of decoherence once R18.9's orthonormality is named. This is the
+  chapter's real content and it is correct.
+
+\item \textbf{CONDITIONAL ON AN OPERATOR THE BOOK HAS NOT FIXED.} Everything
+  from Theorem~\ref{thm:consciousness-measurement-outcomes} onward. Under the
+  reading this chapter uses, $C$ is the zero operator
+  (\texttt{gelfandSpectrum\_eq\_empty} with
+  \texttt{integral\_over\_empty\_is\_zero}); under
+  Chapter~\ref{ch:operator-theory}'s boxed reading the domain is nonempty but
+  the ``location on critical line'' operator it needs is defined nowhere. The
+  named hypothesis inserted at R18.5 is what the rest of the chapter runs on.
+
+\item \textbf{HYPOTHESIS --- NOT DERIVED, NOT MACHINE-CHECKED, NOT TESTED.}
+  Theorems~\ref{thm:consciousness-prevents-decoherence},
+  \ref{thm:consciousness-collapses} and~\ref{thm:iit-chern-connection}; the
+  three experimental protocols; the observer effect. No file in \texttt{PF/}
+  mentions decoherence. No protocol in this chapter has been run.
+
+\item \textbf{ARITHMETICALLY FALSE AS PRINTED, and the corrections are in the
+  text.} $\hbar/(\gamma k_B T)$ is not a time and $10^{-20}$~s is $1/\gamma$
+  (R18.10); $M(\Omega) = I/\sqrt{2\pi}$, not $I$ (R18.4); no single $\alpha$
+  satisfies the three EEG predictions and two of them need $\alpha < 0$ against
+  the chapter's own monotonicity (R18.13); $\sum_n P(n) \neq 1$ (R18.15);
+  $\frac{d}{dt}\|\Psi\|^2 < 0$ (R18.15); the table misses the chapter's own
+  theorem by up to $34\%$ (R18.12); $\gamma_{\text{eff}}$ from the chapter's own
+  exercise gives $\tau = 1.3\times10^{-10}$~s against a millisecond (R18.11).
+
+\item \textbf{IN THE KERNEL, STATED NOT PROVED HERE.}
+  \texttt{gelfandSpectrum\_eq\_empty}
+  (\texttt{PF/SubstrateNotCommutative\_r217.lean}:404);
+  \texttt{integral\_over\_empty\_is\_zero} :117,
+  \texttt{infoMeasure\_vanishes} :149,
+  \texttt{different\_domains\_give\_different\_integrals} :176 and
+  \texttt{critical\_line\_is\_nonempty} :205
+  (\texttt{PF/Ch17Ch18ConsciousnessOperatorDomain.lean});
+  \texttt{sum\_stepOutcome} :72, \texttt{collapse\_conditional\_eq\_born} :81,
+  \texttt{collapse\_ratio\_rate\_independent} :91 and
+  \texttt{state\_dependent\_rate\_not\_affine} :154
+  (\texttt{PF/Collapse/RateModulation.lean}). All four modules
+  \texttt{PRISTINE}; no axiom print captured, per the note above.
+
+\item \textbf{TWO RESULTS THAT RESTATE THEIR OWN DEFINITIONS AND SO DECIDE
+  NOTHING.} Theorem~\ref{thm:consciousness-measurement-outcomes}, whose second
+  clause \emph{defines} the object its first clause is about (R18.6). And in the
+  kernel, \texttt{Mayer1991SpectralMeasureCorrespondenceHypothesis}
+  (\texttt{PF/Wave58/Ch18SpectralMeasureConcrete.lean}:377), a \texttt{Prop}
+  whose codomain is \texttt{True} and whose discharge
+  \texttt{mayer1991\_correspondence\_holds} (:387) is
+  \texttt{intro \_ \_ \_; trivial}. Two further fields of that file's capstone
+  bundle --- the finiteness field and the Wave 53 bridge field --- are declared
+  as \texttt{True} and carry nothing.
+
+\item \textbf{THE ONE LEAN MODULE WRITTEN FOR THIS CHAPTER IS NOT ITS $E_C$, and
+  the chapter must not cite it as one.}
+  \texttt{PF/Wave58/Ch18SpectralMeasureConcrete.lean} builds
+  $\mu = \delta_1 + \delta_2 + \delta_3$ on $\mathbb{R}$ and proves it finite,
+  concentrated on $\{1,2,3\}$ and positive at each atom
+  (\texttt{spectralMeasure\_univ} :156,
+  \texttt{spectralMeasure\_support\_in\_eigenvalues} :262). Its own header says
+  it is ``NOT a literal projection-valued measure'', is ``constructed by hand,
+  not derived from the framework's transfer operator'', and is a scalar measure on
+  $\mathbb{R}$ rather than an operator-valued one. Three further mismatches with this
+  chapter: its total mass is $3$, so it is not a probability measure and hence
+  is not the $\mu_\psi$ of any unit state, for which
+  $\mu_\psi(\mathbb{R}) = \|\psi\|^2 = 1$; its spectrum $\{1,2,3\}$ lies outside
+  the $[0,1]$ the chapter normalises to and carries no atom at the
+  $\lambda_0 = 0$ of the chapter's own exercise; and the eigenvalues are the
+  file's acknowledged ``illustrative choice'', not the Mayer 1991 \S3 spectrum,
+  which accumulates at $0$. It is a correct piece of measure theory about a
+  different object.
+
+\item \textbf{NOT CHECKED, because it is not in the read-only tree.}
+  \texttt{PF/LevelThreeImpliesSelfAdjoint\_2026\_12\_16.lean}, which bears on
+  whether $C$ is self-adjoint and so on whether the spectral theorem applies to
+  it at all, postdates the 2026-11-20 pin of the tree this audit read and is
+  absent from it. Self-adjointness of $C$ enters this chapter only as item 1 of
+  Chapter~\ref{ch:operator-theory}'s properties theorem, and is carried here as
+  part of R18.5's hypothesis.
+
+\item \textbf{ALREADY ADJUDICATED IN OCTOBER 2026, AND IT NEVER SHIPPED.} Items
+  65--71 and the closing review of
+  \texttt{codex/MANUSCRIPT\_READING\_LEDGER\_2026-10-07.md} cover seven of the
+  eighteen entries here. That pass read a $673$-line ch18 whose corrections the
+  $509$-line published chapter does not carry. The gap between the master
+  manuscript and the published book is the real defect behind R18.4, R18.6,
+  R18.7, R18.9, R18.10, R18.11, R18.12, R18.14, R18.15 and R18.17, and it is of
+  the same kind as the Lean file of R18.5 that named this chapter's line and was
+  never backported. Revision 2 rebuilds from the published text, so a correction
+  that lives only in the master is a correction the reader never sees.
+
+\item \textbf{NOT TOUCHED, DELIBERATELY.} The five exercises, the IIT primer and
+  Tononi's five axioms, the GRW comparison, and the three ``Challenges'' of the
+  computational probe. The axioms and the GRW contrast are cited literature,
+  attributed correctly; the challenges already concede the thing is unsolved;
+  and the exercises belong to the author, though the third and fourth inherit
+  the defects of R18.10 and R18.11 and a reader working them will reproduce the
+  numbers given there.
+\end{itemize}
+
+\noindent The chapter's mathematics is sound and its subject is missing. The two
+definitions, the von Neumann scheme and the decoherence mechanism all hold; none
+of them has an operator to act on, and that gap is inherited from
+Chapter~\ref{ch:operator-theory}'s two unreconciled domains rather than made
+here.

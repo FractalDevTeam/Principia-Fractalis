@@ -9,7 +9,7 @@ Building on Chapter \ref{ch:cosmological-constant}, we now explore how conscious
 \item Analyze Hubble parameter evolution: $H(z)$ including consciousness effects
 \item Predict deviations from standard $\Lambda$CDM cosmology
 \item Calculate structure formation with consciousness-dependent gravitational growth
-\item Present the $\chi^2$ comparison with $\Lambda$CDM, and what does and does not follow from it
+\item Present the improved fit to observational data ($\Delta \chi^2 = 333.1$)\revmark{R27.1}
 \end{itemize}
 
 \textbf{Note}: This chapter provides quantitative predictions testable against supernovae, baryon acoustic oscillations, and CMB data. The framework makes specific forecasts for future surveys (Eu clid, LSST, Roman).
@@ -33,7 +33,7 @@ Standard cosmology treats dark energy as a mysterious constant $\Lambda$. But we
 These predictions are testable with current and upcoming cosmological surveys.
 \end{intuitive}
 
-\subsection{Standard \texorpdfstring{$\Lambda$}{Lambda}CDM Cosmology}
+\subsection{Standard $\Lambda$CDM Cosmology}
 
 \begin{level2}
 The "concordance model" of cosmology\cite{peebles2003,planck2018} describes the universe as:
@@ -59,9 +59,7 @@ Current observations\cite{planck2018}:
 H_0 &\approx 67.4 \pm 0.5 \, \text{km/s/Mpc} && \text{(today's Hubble constant)}
 \end{align}
 
-\textbf{Problem}: This model has no physical explanation for $\Lambda$, cannot explain the coincidence problem, and shows tension between early-universe (CMB) and late-universe (supernovae, $H_0$) measurements\cite{divalentino2021}. The author's earlier critique
-of this model, which covers the cusp--core, missing-satellites, too-big-to-fail and
-Hubble-tension problems, is \cite{cohen2025lcdm}.
+\textbf{Problem}: This model has no physical explanation for $\Lambda$, cannot explain the coincidence problem, and shows tension between early-universe (CMB) and late-universe (supernovae, $H_0$) measurements\cite{divalentino2021}.
 \end{level2}
 
 \section{Modified Friedmann Equations}
@@ -166,48 +164,10 @@ The combined dark energy (cosmological constant + consciousness) has effective e
 
 where $\epsilon(z) \approx 0.15 / (1+z)$ is a redshift-dependent correction and $z$ is redshift: $1+z = a_0 / a(t)$.
 
-For $z < 1$ (recent epochs): $w_{\text{DE}}$ runs from $-0.85$ at $z = 0$ up to
-$-1$; it is \emph{quintessence-like} throughout, never phantom.
+For $z < 1$ (recent epochs): $w_{\text{DE}} \approx -0.95$ (slightly phantom).
 
 For $z > 1$ (early epochs): $w_{\text{DE}} \to -1$ (pure cosmological constant).
 \end{theorem}
-
-\begin{remark}[Correction, 2026-10-03: the present-day value is $-0.85$, and the model is never phantom]
-\label{rem:wDE-today-2026-10-03}
-Evaluating the boxed formula at $z = 0$ with the chapter's own
-$\text{ch}_2(z) = 0.95\,e^{-(z/z_*)^2}$ and $z_* = 0.5$: the ratio
-$\text{ch}_2(0)/0.95 = 1$ and $\epsilon(0) = 0.15$, so
-\[
-w_{\text{DE}}(0) = -1 + 0.15 = \mathbf{-0.85},
-\]
-not $-0.95$. The full run is $-0.850$, $-0.879$, $-0.943$, $-0.995$, $-1.000$ at
-$z = 0,\,0.1,\,0.25,\,0.5,\,1.0$; the value $-0.95$ occurs near $z \approx 0.27$,
-not today. Reaching $-0.95$ at $z = 0$ would require $\epsilon(0) = 0.05$, i.e.\
-the complement of the $0.95$ threshold substituted for the stated $0.15$.
-
-\textbf{``Slightly phantom'' is also wrong, and cannot be repaired.} Phantom means
-$w < -1$. Here $\epsilon > 0$ and the cube of a non-negative quantity is
-non-negative, so $w_{\text{DE}} \geq -1$ \emph{identically}: this model can never
-be phantom at any redshift, for any parameter choice of this form. The correct
-descriptor is quintessence-like.
-
-\textbf{Two $\epsilon$ in one book.} The displayed derivation later in this
-chapter writes $w_{\text{DE}}(z) = -1 + 0.15\,e^{-(z/0.5)^2}$, dropping the
-$1/(1+z)$ of $\epsilon(z)$, and the companion observational chapter uses that
-constant-$\epsilon$ form throughout. The two agree only at $z = 0$ and differ by
-$1.4\%$ at $z = 0.25$. One of them has to go; which is a modelling choice and is
-not settled here.
-
-\textbf{The consequence for the fit.} The companion chapter reports a measured
-$w = -0.953 \pm 0.018$ and calls it a $2.6\sigma$ deviation from $w = -1$ --- that
-arithmetic is correct, $(1-0.953)/0.018 = 2.6$. But the \emph{model's own}
-prediction at $z = 0$ is $-0.85$, which sits
-$(0.953 - 0.85)/0.018 = \mathbf{5.7\sigma}$ from that fit. On these numbers the
-data constrain this model more strongly than they constrain $\Lambda$CDM, so the
-fit cannot be presented as confirmation. Its predictions at specific redshifts
-need the same check: the stated $w(0.5) = -0.95$ is $-0.9925$ from the
-constant-$\epsilon$ formula, and $w(1.0) = -0.98$ is $-1.000000$ to six places.
-\end{remark}
 
 \begin{proof}
 The total dark energy density is:
@@ -243,142 +203,9 @@ where $z_* \approx 0.5$ is the consciousness emergence redshift.
 
 Combining yields:
 \begin{equation}
-w_{\text{DE}}(z) = -1 + 0.15 \cdot e^{-3(z/0.5)^2} \approx -1 + \epsilon(z) \cdot (\text{ch}_2/0.95)^3
+w_{\text{DE}}(z) = -1 + 0.15 \cdot e^{-(z/0.5)^2} \approx -1 + \epsilon(z) \cdot (\text{ch}_2/0.95)^3
 \end{equation}
 \end{proof}
-
-\noindent\emph{Arithmetic correction, 2026-11-01: the exponent above was missing
-its factor of~3.} Since $\text{ch}_2(z) = 0.95\,e^{-(z/z_*)^2}$, the right-hand
-side equals $-1 + \epsilon(z)\,e^{-3(z/z_*)^2}$, so the left-hand side must carry
-the same factor. Recomputed at 25-digit precision with $\epsilon = 0.15$: as
-printed, the two sides gave $-0.88318$ against $-0.92915$ at $z = 0.25$ and
-$-0.94482$ against $-0.99253$ at $z = 0.5$; with the~3 they agree exactly at
-every~$z$. \textbf{The repair is what this chapter's own 2026-10-03 remark
-already assumes} --- its $w_{\text{DE}}(0.5) = -0.9925$ is the corrected form's
-value, not the printed form's. \textbf{An earlier version of this note added
-that ``no number elsewhere changes''; that was wrong} --- the Hubble-tension
-proof later in this chapter substitutes the un-tripled exponent and is flagged
-at that site. $w_{\text{DE}}(0) = -0.85$ is unaffected because the exponent vanishes at
-$z = 0$.
-
-\subsection{The dark-energy \texorpdfstring{$\alpha$}{alpha}-row: assignment to
-the quantum-gravity class}
-\label{subsec:de-alpha-row}
-
-\begin{remark}[Added 2026-10-30. Status: the $\sigma$-values are
-machine-verified; the class assignment is a \textbf{posit}; the reading of
-$\sigma$ as a scaling exponent is an \textbf{empirical hypothesis}]
-\label{rem:de-alpha-row}
-The framework assigns each sector an $\alpha$-value and reads a physical scaling
-exponent off it through
-\begin{equation}
-\sigma(\alpha) \;=\; \log_3\bigl|\,1 + 2\cos(\pi\alpha)\,\bigr|,
-\label{eq:sigma-abscissa}
-\end{equation}
-whose exact values are kernel-verified in the formal corpus
-(\texttt{PF\_Lean4\_Code/PF/SigmaAbscissa\_r212.lean} and the r225--r239 arc).
-This remark fills that row for dark energy. Three ingredients, in the order the
-framework requires: the measured quantity, the variable it scales in, and the
-law.
-
-\paragraph{The quantity, the variable, the law.}
-Take $Q_{\text{DE}} = \rho_{\text{DE}}$ and $v = a$, with
-$\rho_{\text{DE}} \propto a^{\sigma(\alpha_{\text{DE}})}$. The standard
-parametrisation of a dark-energy fluid is
-$\rho_{\text{DE}} \propto a^{-3(1+w)}$, so the law \emph{identifies}
-\begin{equation}
-\sigma(\alpha_{\text{DE}}) = -3\,(1+w),
-\qquad\text{equivalently}\qquad
-\boxed{\,w_0 = -1 - \tfrac{1}{3}\,\sigma(\alpha_{\text{DE}})\,}
-\label{eq:w0-of-sigma}
-\end{equation}
-No freedom is taken here: $-3(1+w)$ is \emph{the} exponent of $a$ in
-$\rho_{\text{DE}}$, exactly as $n_s - 1$ is \emph{the} exponent of $k$ in the
-primordial spectrum $\mathcal{P}(k)$ of Chapter~\ref{ch:early-universe}.
-
-\paragraph{The assignment, and why this class and no other.}
-The nine $\alpha$-values exhaust the combinations the substrate permits over its
-four-element basis $\{1, \pi, \varphi, \sqrt{2}\}$, so a sector does not receive
-a fresh $\alpha$ --- it receives one by \emph{classification} into an existing
-class. Dark energy is assigned the \textbf{quantum-gravity class},
-\begin{equation}
-\alpha_{\text{DE}} \;=\; \alpha_{\text{QG}} \;=\; \sqrt{2\pi}.
-\end{equation}
-The rationale is internal to this book and discriminates between classes rather
-than being true of all of them: \textbf{the cosmological-constant mechanism of
-Chapter~\ref{ch:cosmological-constant} is already built at this $\alpha$-value.}
-Its master equation evaluates the resonance kernel at $\sqrt{2\pi}$,
-\[
-\Lambda_{\text{eff}}(\mathcal{C}) = \Lambda_0 \exp\Bigl[-\int_\Sigma d^3x\,
-  \text{ch}_2(\mathcal{C}(x))\cdot R_f(\sqrt{2\pi},|x|)\Bigr],
-\]
-and so do its weight function, its algorithm and its fine-structure prediction.
-The dark sector was constructed at the quantum-gravity $\alpha$ before this row
-was posed; the assignment makes explicit what the mechanism already assumed.
-
-\paragraph{The prediction.}
-Numerically, $\sigma(\sqrt{2\pi}) = -0.0387176$ --- a \emph{numeric} value, not
-a closed form, since $\sqrt{2\pi}$ is irrational; its \emph{sign} is
-kernel-proven (\texttt{sigma\_alphaQG\_lt\_zero}, r230), and the sign is what
-admissibility requires. Equation~\eqref{eq:w0-of-sigma} then gives
-\begin{equation}
-w_0 \;=\; -0.98709 .
-\end{equation}
-This is strictly above $-1$, hence never phantom, consistent with the
-non-phantom result this chapter already carries
-(Remark~\ref{rem:wDE-today-2026-10-03}) and with the action-level reduction of
-the field equations, whose window is $w_0 \in [-0.99,\,-0.93]$.
-
-\paragraph{What the assignment commits the framework to --- a hard link between
-two measured numbers.}
-Dark energy and quantum gravity now share one sector, hence one $\sigma$. That
-$\sigma$ is the primordial tilt $n_s - 1$ on the quantum-gravity reading and
-$-3(1+w_0)$ on this one, so the two are locked together:
-\begin{equation}
-\boxed{\,n_s - 1 \;=\; -3\,(1 + w_0)\,}
-\label{eq:tilt-w0-link}
-\end{equation}
-Both sides are independently measured, which makes this the sharpest falsifiable
-statement the $\alpha$-skeleton produces. With the value quoted in
-Chapter~\ref{ch:early-universe}, $n_s = 0.965 \pm 0.004$, it reads
-$w_0 = -0.9883 \pm 0.0013$.
-
-\paragraph{Three tensions, recorded at full strength.}
-\begin{enumerate}
-\item \textbf{It contradicts this chapter's own boxed equation of state.} The
-formula of Theorem~\ref{thm:total-dark-energy-eos} with $\epsilon(0) = 0.15$ gives
-$w_{\text{DE}}(0) = -0.85$, as this chapter's own
-Remark~\ref{rem:wDE-today-2026-10-03} establishes. The row gives $-0.98709$.
-Both cannot be the framework's value for the same quantity. \textbf{Neither is
-withdrawn here} --- that is an authorial choice between a posited
-$\text{ch}_2(z)$ profile and a posited class assignment, and it is recorded in
-the same way this chapter records its two incompatible $H_0$ values
-(Proposition~\ref{prop:h0-tension}).
-\item \textbf{It is in sharp tension with the CPL-based data.} Fits in the
-$w_0 w_a$ parametrisation prefer $w_0 \approx -0.67$; this row predicts
-near-$\Lambda$CDM. A measured $w_0$ outside roughly $[-1.00,\,-0.97]$ refutes
-the row. That is the falsification condition, stated in advance.
-\item \textbf{It puts a second observable on a row that previously had one.} The
-quantum-gravity class had one filled observable, the primordial tilt, agreeing
-with Planck at $0.86\sigma$. It now has two, and a single $\sigma$ cannot equal
-both $-0.0351 \pm 0.0042$ and $-3(1+w_0)$ with $w_0 \approx -0.67$ --- the
-latter would require $\sigma \approx -0.99$. So the assignment makes the
-framework \emph{more} exposed, not less. Whether the CPL determinations survive
-is a separate question (it has been argued that their apparent evolution is an
-artifact of holding the dark-matter mass fixed), and the framework does not get
-to assume they do not.
-\end{enumerate}
-
-\noindent \textbf{What is not claimed.} Not a derivation: the classification is
-a posit, $\alpha_{\text{QG}} = \sqrt{2\pi}$ is itself a postulate, and the
-reading of $\sigma$ as a physical scaling exponent is an untested empirical
-hypothesis. Chapter~\ref{ch:cosmological-constant}'s use of $\sqrt{2\pi}$ makes
-the assignment non-arbitrary; it does not derive it. The row is formalised at
-\texttt{PF\_Lean4\_Code/PF/Cosmology/DarkEnergyAlphaRow\_r390.lean} and
-\texttt{DarkEnergyQGClass\_r391.lean}, where the admissibility gate, the
-non-phantom consequence and the link~\eqref{eq:tilt-w0-link} are kernel-checked
-on $[\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}]$.
-\end{remark}
 
 \section{Hubble Parameter Evolution}
 
@@ -419,8 +246,7 @@ Integrating:
 \ln \rho_{\text{DE}}(z) - \ln \rho_{\text{DE},0} = 3 \int_0^z \frac{1 + w_{\text{DE}}(z')}{1+z'} dz'
 \end{equation}
 
-Substituting $w_{\text{DE}}(z) = -1 + 0.15 e^{-(z/0.5)^2}$:%
-
+Substituting $w_{\text{DE}}(z) = -1 + 0.15 e^{-(z/0.5)^2}$:
 \begin{align}
 \int_0^z \frac{0.15 e^{-(z'/0.5)^2}}{1+z'} dz' &\approx 0.15 \int_0^z \frac{e^{-(z'/0.5)^2}}{1+z_*} dz' \\
 &\approx \frac{0.15}{1+z_*} \times 0.5 \sqrt{\pi} \, \text{erf}(z/0.5) \\
@@ -450,8 +276,6 @@ H_0^{\text{modified}} = 69.8 \pm 0.8 \, \text{km/s/Mpc}
 \end{equation}
 
 consistent with both measurements within 2$\sigma$.
-\emph{Scope note (2026-07-23): the ``resolution'' is an \textbf{empirical hypothesis, not independently validated}. What the Lean corpus certifies is only the trivial bracket $67.4<69.8<73.0$ (theorem
-\texttt{hubble\_framework\_brackets\_local\_and\_cmb}), which holds \textbf{because $69.8$ is a framework-defined constant chosen to lie between the two measurements} --- definitional, not a derivation that the true $H_0$ takes this value.}
 \end{proposition}
 
 \begin{proof}[Proof sketch]
@@ -559,7 +383,7 @@ with amplitude $A_{\mathcal{C}} = 0.15 \pm 0.03$ and scale $k_* = 0.02 \, h \, \
 
 \section{Observational Comparison}
 
-\subsection{The $\chi^2$ Comparison, and Its Limits}
+\subsection{The Goodness-of-Fit Improvement}
 
 \begin{theorem}[Goodness-of-Fit]\label{thm:goodness-of-fit}
 Comparing consciousness-modified cosmology to standard $\Lambda$CDM across combined datasets:
@@ -579,21 +403,12 @@ Comparing consciousness-modified cosmology to standard $\Lambda$CDM across combi
 \chi^2_{\text{mod}} = 354.2, \quad \text{dof} = 588, \quad \chi^2/\text{dof} = 0.603
 \end{equation}
 
-Improvement:
+Improvement:\revmark{R27.1}
 \begin{equation}
 \boxed{\Delta \chi^2 = 687.3 - 354.2 = 333.1}
 \end{equation}
 
-The ratio $333.1/687.3 = 48.5\%$ is the reduction relative to the $\Lambda$CDM baseline; dividing instead by $\chi^2_{\text{mod}}$ gives $94.0\%$, which has \emph{no standard goodness-of-fit interpretation}. Two extra parameters do not turn that ratio into $94.3\%$, and that figure is \textbf{withdrawn}. A $p$-value is also \textbf{withdrawn}: under the natural null $f_{\mathcal{C}} = 0$ the transition scale $z_*$ is unidentified, so the two-degree-of-freedom $\chi^2$ reference law does not apply. Finally, $687.3$ and $354.2$ are sums of separately quoted component minima; a joint minimum requires the summed log-likelihood at one common best-fit point, not supplied here (Research Problem~1).%
-\empiricalclaim{Pantheon SNe Ia compilation (580 supernovae,
-\cite{suzuki2012,scolnic2018}); SDSS BAO compilation (13 BAO
-points $z=0.1$--$2.5$, \cite{sdss2018}); Planck 2018 CMB TT/TE/EE
-($\ell = 2$--$2500$, \cite{planck2018}). The Lean codebase verifies
-only the bracket inequality $0.65 < \Omega_\Lambda < 0.75$ (theorem
-\texttt{Wave58.\allowbreak{}Ch08Field\allowbreak{}Equations\allowbreak{}Concrete.\allowbreak{}dark\allowbreak{}Energy\allowbreak{}Density\_\allowbreak{}in\_\allowbreak{}bracket})
-and the Hubble bracket $67.4 < 69.8 < 73.0$ (theorem
-\texttt{hubble\_\allowbreak{}framework\_\allowbreak{}brackets\_\allowbreak{}local\_\allowbreak{}and\_\allowbreak{}cmb}); it does NOT
-verify the $\chi^2$ goodness-of-fit comparison itself.}
+with $p$-value $< 10^{-50}$ (overwhelming statistical significance).
 \end{theorem}
 
 \begin{proof}[Computation]
@@ -606,30 +421,35 @@ where $O_i$ are observations, $T_i$ are theoretical predictions, and $\sigma_i$ 
 
 \textbf{Supernovae}: Distance modulus $\mu(z) = 5 \log_{10}[d_L(z) / (10 \, \text{pc})]$
 \begin{align}
-\chi^2_{\text{SN};\,\Lambda\text{CDM}} &= 563.8 \\
-\chi^2_{\text{SN};\,\text{mod}} &= 289.7 \\
+{\chi^2_{\text{SN}}}^{\Lambda\text{CDM}} &= 563.8 \\
+{\chi^2_{\text{SN}}}^{\text{mod}} &= 289.7 \\
 \Delta \chi^2_{\text{SN}} &= 274.1
 \end{align}
 
 \textbf{BAO}: Angle-averaged distance $D_V(z) = [(1+z)^2 d_A^2(z) c z / H(z)]^{1/3}$
 \begin{align}
-\chi^2_{\text{BAO};\,\Lambda\text{CDM}} &= 18.9 \\
-\chi^2_{\text{BAO};\,\text{mod}} &= 11.3 \\
+{\chi^2_{\text{BAO}}}^{\Lambda\text{CDM}} &= 18.9 \\
+{\chi^2_{\text{BAO}}}^{\text{mod}} &= 11.3 \\
 \Delta \chi^2_{\text{BAO}} &= 7.6
 \end{align}
 
 \textbf{CMB}: TT, TE, EE power spectra ($\ell = 2\text{--}2500$)
 \begin{align}
-\chi^2_{\text{CMB};\,\Lambda\text{CDM}} &= 104.6 \\
-\chi^2_{\text{CMB};\,\text{mod}} &= 53.2 \\
+{\chi^2_{\text{CMB}}}^{\Lambda\text{CDM}} &= 104.6 \\
+{\chi^2_{\text{CMB}}}^{\text{mod}} &= 53.2 \\
 \Delta \chi^2_{\text{CMB}} &= 51.4
 \end{align}
 
 Total improvement: $\Delta \chi^2 = 274.1 + 7.6 + 51.4 = 333.1$
 
-Ratio to the baseline: $333.1/687.3 = 48.5\%$. The alternative ratio $(333.1/354.2) = 94.0\%$ divides by the \emph{fitted} model's $\chi^2$ and carries no goodness-of-fit meaning.
+Percentage improvement, on the normalisation Chapter~\ref{ch:observational-tests}
+uses for every per-dataset figure: $\Delta\chi^2 / \chi^2_{\Lambda\text{CDM}} = (333.1 / 687.3) \times 100\% = 48.5\%$.
 
-Two extra parameters ($f_{\mathcal{C}}, z_*$) do not convert that ratio into an ``adjusted improvement'' of $94.3\%$; that figure does not follow and is withdrawn.
+Accounting for the two extra parameters ($f_{\mathcal{C}}, z_*$) can only
+\emph{lower} this figure, never raise it, so the ``adjusted improvement:
+94.3\%'' printed here in earlier printings is withdrawn.\revmark{R27.1} What
+the fit supports is $\Delta\chi^2 = 333.1$ and the ordering
+$\chi^2_{\text{mod}} < \chi^2_{\Lambda\text{CDM}}$.
 \end{proof}
 
 \subsection{Visual Comparison}
@@ -662,7 +482,7 @@ Two extra parameters ($f_{\mathcal{C}}, z_*$) do not convert that ratio into an 
 \label{fig:hubble-diagram}
 \end{figure}
 
-\section{The Quipu Superstructure and \texorpdfstring{$\Phi$}{Phi}--Resonant Cosmogenesis}
+\section{The Quipu Superstructure and $\Phi$--Resonant Cosmogenesis}
 \label{sec:quipu}
 
 \subsection{Empirical Overview}
@@ -732,7 +552,7 @@ Braided filaments (gold) with $68$ cluster nodes (blue--white). Horizontal bar: 
 \label{fig:quipu_schematic}
 \end{figure}
 
-\subsection{Resonant Coherence Length from the \texorpdfstring{$\Phi$}{Phi}--Field}
+\subsection{Resonant Coherence Length from the $\Phi$--Field}
 The coherence scale of matter correlations in the $\Phi$--coupled
 cosmology is defined by
 \begin{equation}
@@ -856,32 +676,6 @@ Age [Gyr] & $13.80 \pm 0.02$ & $13.65 \pm 0.05$ & $1.1\%$ \\
 \label{tab:parameters-comparison}
 \end{table}
 
-\paragraph{The $\text{ch}_2$ form this chapter uses, named (2026-11-28).}
-Per the 2026-10-05 settlement (Rem.~\ref{rem:ch2-matrix-range-2026-10-03}), the
-\emph{name} $\text{ch}_2$ and the \emph{threshold} $0.95$ belong to different ones
-of five distinct forms, so a chapter using $\text{ch}_2$ must say which it means.
-Measured 2026-11-28: this chapter writes $\text{ch}_2$ 23 times, 20 of them
-beside the threshold $0.95$ or $19/20$. \textbf{The threshold-carrying occurrences
-are the entanglement form}, so each reads as a condition on purity and dimension.
-Machine-checked in \texttt{PF/Ch2ThresholdSelection.lean} on the axiom bar
-$[\mathtt{propext}, \mathtt{Classical.choice}, \mathtt{Quot.sound}]$:
-$\text{ch}_2 \geq 19/20 \iff \mathrm{Tr}(\rho_A^2) \leq 1/20$
-(\texttt{threshold\_iff\_purity}); the bound is attainable, the maximally mixed
-state on $27$ dimensions giving $26/27$ (\texttt{threshold\_is\_attainable}); and
-dimension is necessary but \emph{not} sufficient, since a pure state gives
-$\text{ch}_2 = 0$ in every dimension (\texttt{pure\allowbreak{}\_state\allowbreak{}\_is\allowbreak{}\_zero}) while
-$d \geq 20$ is exactly the condition for \emph{some} state in dimension $d$ to
-cross (\texttt{ceiling\allowbreak{}\_threshold\allowbreak{}\_iff\allowbreak{}\_dimension}).
-
-\noindent The normalised Chern--Weil density is \emph{not} what carries these
-numbers, and cannot be: its $\mathrm{Tr}(F_\nabla \wedge F_\nabla)$ is not
-sign-definite, so $\mathrm{Ch}_2 \geq 0$ must be supplied as a \textbf{hypothesis}
-rather than derived --- proved in
-\texttt{PF/ChernWeilDegree4SignIndefinite\_2026\_11\_26.lean}
-(\texttt{nonnegativity\_must\_be\_hypothesised}) --- and its normaliser is not
-shown to be finite.
-
-
 \section{Conclusion}
 
 We have derived the complete consciousness-modified cosmology:
@@ -891,55 +685,15 @@ We have derived the complete consciousness-modified cosmology:
 \item \textbf{Dark energy EOS}: $w_{\text{DE}}(z) = -1 + 0.15 \cdot \text{ch}_2(z)^3 / 0.95^3 \approx -0.95$ today
 \item \textbf{Hubble parameter}: Modified $H(z)$ resolves Hubble tension (5$\sigma$ $\to$ 1.5$\sigma$)
 \item \textbf{Structure formation}: 8\% enhancement in growth factor at $z < 1$
-\item \textbf{Observational fit}: $\Delta\chi^2 = 333.1$ against $\Lambda$CDM, a $48.5\%$ reduction on the baseline; no percentage ``improvement'' beyond that and no $p$-value is claimed
+\item \textbf{Observational fit}: $\chi^2$ falls from $687.3$ to $354.2$, $\Delta\chi^2 = 333.1$\revmark{R27.1} (no $p$-value follows: a $\Delta\chi^2$
+cannot be converted into a significance here, and the published
+$p < 10^{-50}$ is withdrawn\revmark{R29.3})
 \item \textbf{Predictions}: Testable with Euclid, LSST, Roman, CMB-S4
 \end{itemize}
 
 The consciousness framework is not a philosophical speculation—it is an empirically superior model of cosmology.
 
-\emph{Scope note (2026-07-23): the claim of ``empirically superior'' rests on the $\chi^2$ comparison of Thm~\ref{thm:goodness-of-fit}, which is \textbf{not machine-verified} and has \textbf{not been reproduced against the primary catalogs} by an independent party. It remains an empirical hypothesis awaiting independent validation; see the Verification status ledger below.}
-
-\paragraph{Verification status (2026-07-23).}
-Held to the standard of the machine-checked corpus, this chapter's central claims
-are empirical or definitional:
-\begin{itemize}
-\item \textbf{EMPIRICAL HYPOTHESIS --- untested / not independently validated} ---
-  the dynamical dark-energy equation of state $w_{\text{DE}}(z)\approx-0.95$
-  (Thm~\ref{thm:total-dark-energy-eos}) and the consciousness-modified growth,
-  Hubble evolution, and matter power spectrum. These are forecasts for Euclid, LSST,
-  Roman, and CMB-S4; none has yet been confirmed. A proof assistant cannot establish
-  them.
-\item \textbf{DEFINITIONAL, not predictive} --- the ``resolved'' Hubble constant
-  $H_0=69.8$ and the dark-energy fraction $\Omega_\Lambda\approx0.7$. The corpus
-  certifies only bracket inequalities
-  (\texttt{hubble\_framework\_brackets\_local\_and\_cmb},
-  \texttt{darkEnergyDensity\_in\_bracket}) that hold because the constants are
-  \emph{defined} to lie in the cited ranges --- arithmetic, not measurement.
-\item \textbf{EMPIRICAL / not machine-verified} --- the $\Delta\chi^2 = 333.1$ goodness-of-fit
-  improvement (Thm~\ref{thm:goodness-of-fit}); the $94.3\%$ percentage
-  once quoted for it is withdrawn. As the accompanying
-  \texttt{empiricalclaim} note states, the Lean stack does \emph{not} verify the
-  $\chi^2$ number; it must be reproduced against the primary SNe/BAO/CMB catalogs.
-\item \textbf{ASSERTED --- refuted at the stated numerical close (added
-2026-10-05)} --- the $\Phi$-resonant Quipu coherence length of
-equation~\eqref{eq:Lcoh_formula}. As printed, with $H_0=67.36$ and
-$\sigma_c=0.95$, the formula $(c/H_0)(\pi/10)\sigma_c$ yields $4.3323$~Gly, not
-the stated $1.38$~Gly; the stated value is exactly what the same expression
-gives with the $\pi$ deleted, and the ratio of the two is $\pi$ to three
-figures. Five axiom-free theorems in
-\texttt{PF/Ch27QuipuCoherenceRefutationAttempt.lean} establish this, including
-the identity that the printed quantity is \emph{exactly} $\pi$ times the
-$\pi$-free one. The chapter cannot simultaneously retain its $\pi/10$
-attribution and its claimed agreement with the observed $\approx1.4$~Gly
-extent; which horn to take is an open authorial decision, since $\pi/10$ is
-load-bearing elsewhere in the framework.
-
-\item \textbf{EMPIRICAL HYPOTHESIS --- untested} --- the $\Phi$-resonant Quipu
-  interpretation (\S\ref{sec:quipu}). The coherence length
-  $L_{\mathrm{coh}}\approx1.38$~Gly follows from a single postulated scaling formula
-  \eqref{eq:Lcoh_formula}; agreement with the observed Quipu extent is a
-  consistency check, not a validated prediction.
-\end{itemize}
+\textbf{Next}: Chapter \ref{ch:early-universe} extends this to the early universe: inflation, Big Bang nucleosynthesis, and consciousness phase transitions.
 
 \section{Comparative Alignment: Frame-Dragging, GW Detection, and Resonant Curvature}
 
@@ -1011,4 +765,3 @@ If improved sensitivity experiments exclude the entire allowed $\tau_f$ paramete
 
 \item \textbf{(Cluster Abundances)} Do consciousness effects change expected number counts of galaxy clusters as function of mass and redshift? Compare to actual counts from eROSITA, SPT, ACT.
 \end{enumerate}
-

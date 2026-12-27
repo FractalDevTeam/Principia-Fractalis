@@ -1,0 +1,1211 @@
+\section*{Chapter 7 --- Universal Constants and Emergent Principles}
+
+This chapter asserts more than any other in the book, and four of its central
+numbers do not survive their own arithmetic. Each finding below was checked
+against the chapter's own formulas and against the machine-checked corpus; the
+overlay blocks this edition inherited are reproduced in full at the end, and
+where one of them is wrong (R7.14) the entry says so.
+
+\subsection*{R7.1 --- the $\pi/10$ derivation is false in form, and the ``10'' is not decimal}
+
+\textbf{Published argument.} ``The $\pi/10$ factor emerges rigorously from
+polylogarithm theory'': from $\text{Li}_1(e^{i\pi p/q}) = -\log(1 - e^{i\pi
+p/q})$, ``the Taylor expansion around rational points yields
+$\text{Li}_1(e^{i\pi p/q}) \approx (\pi p/q)\cdot\tfrac{1}{10} +
+O((p/q)^2)$'', with the $1/10$ said to arise ``from the decimal expansion
+structure of the logarithm when averaged over rational denominators''. A
+companion passage adds that ``the optimal discretization (maximizing Shannon
+entropy) for values in $[0,1]$ is the decimal system, giving exactly 10 bins''.
+
+\textbf{What is wrong.} The closed form displayed immediately above the claimed
+expansion forbids it. As $x \to 0$, $1 - e^{i\pi x} \to 0$, so
+$|\text{Li}_1(e^{i\pi x})| \to \infty$: the computed values are $0.858$,
+$1.830$, $3.794$, $5.973$, $8.217$ at $x = 0.5, 10^{-1}, 10^{-2}, 10^{-3},
+10^{-4}$, against the claimed $0.157$, $0.031$, $0.003$, $0.0003$, $0.00003$.
+A logarithmic singularity sits exactly where the claimed Taylor form vanishes.
+The decimal-bin argument fails separately and for a reason internal to the book:
+Theorem~\ref{thm:base-3-optimal}, in this same chapter, proves base $3$ beats
+base $10$ in radix economy, so deriving the chapter's central constant from the
+optimality of decimal bins contradicts the chapter's own theorem. Maximum-entropy
+discretisation of $[0,1]$ also favours more bins without limit; ten of them is
+a convention.
+
+\textbf{What survives.} The $\pi$ is derived --- it is the chain rule on
+$e^{i\pi\alpha D_3(n)}$. The $10$ is structural, and the corpus carries it as
+the icosahedral Coxeter number $h(H_3) = 10$ with $\tfrac15 = 2/h(H_3)$,
+$h(H_3)$ built from mathlib's \texttt{CoxeterMatrix.H3}
+(\texttt{PF/UniversalCouplingH3\_2026\_11\_29.lean},
+\texttt{H3CoxeterDiagramDerivation.lean}). That is a reparametrisation, not a
+derivation: no theorem forces the analytic normalisation to be the icosahedral
+one, and the literal spectral reading $\lambda_0(H_\alpha) = \pi/(10\alpha)$ was
+refuted (\texttt{spectral\_reading\_refuted\_at\_sqrt2}).
+
+\subsection*{R7.2 --- the $\pi/10$ ``physical interpretations'' are asserted}
+
+Four readings were offered as meanings of the factor --- a quantum of action
+$\hbar\cdot(\pi/10)$, an information-transfer rate of ``$\pi/10$ bits per Planck
+time'', a discrete-continuous coupling strength, and a role in probability
+normalisation. None is derived here or in the corpus. They are retained as
+labelled hypotheses.
+
+\subsection*{R7.3 --- the chapter uses two different values of $\Delta$, four lines apart}
+
+\textbf{Published statements.} The boxed theorem reads $\Delta =
+\lambda_1^{\mathbf{NP}} - \lambda_1^{\mathbf{P}} = 0.0539677287\ldots$, and the
+section title carries the same number. Four lines below, ``the factor $1/\Delta
+\approx 11.22$ is the maximum speedup quantum superposition can provide''.
+
+\textbf{What is wrong.} $1/0.0539677287 = 18.5296$. The printed $11.22$ is
+$1/0.0891219046 = 11.2206$ --- a different quantity. In the corpus the two are
+distinct objects: $0.0539677287$ is \texttt{spectral\_gap\_value}
+(\texttt{PF/SpectralGap.lean}, line~33), which certifies
+$|\texttt{spectral\_gap} - 0.0539677287| < 10^{-8}$ for a \emph{defined}
+quantity, while $0.0891219046$ is recorded in
+\texttt{PF/TuringEncoding/SpectralGapInconsistencyAnalysis.lean}, line~43, as
+``the empirical IBM-hardware spectral gap measurement''.
+
+\textbf{Disposition.} The certified statement stands; it is about a defined
+quantity and does not depend on the chapter's calculation. The speedup claim is
+withdrawn: no argument in the chapter bounds a speedup by either value.
+
+\textbf{And the discrepancy has a documented history, found 2026-12-15.} The
+transfer-operator derivation in this chapter --- $\lambda_1 = \tfrac13
+\sum_{k=0}^{2} e^{i\pi\alpha k}$, its eigenvalue pair, and the gap
+$0.0891219046$ --- was \textbf{superseded by the project's November 2025
+errata}, which made $\lambda_0(\alpha) = \pi/(10\alpha)$ canonical; that
+derivation reproduces the certified $0.0539677287$ and matches the measured
+ground-state energies exactly. This chapter was not updated then, which is the
+whole of the clerical part.
+
+The superseded figure is not arbitrary. $0.0891219046$ is the
+\textbf{IBM-hardware measured} gap, and the corpus records an open three-way
+inconsistency between it, a golden-modulation algebraic estimate
+$\Delta_{\text{gm}} \approx 0.131$, and the closed form
+$\Delta_{\text{lcf}} \approx 0.054$:
+\texttt{PF/TuringEncoding/SpectralGapInconsistencyAnalysis.lean} (r303,
+obstruction O2) proves rigorous bounds establishing that all three are distinct
+real numbers and deliberately does \emph{not} discharge the inconsistency.
+\textbf{Which gap is the physical one is an open question of this framework},
+and this record does not close it. Chapter~\ref{ch:spectral_unity}'s R9.9
+records the same clash from the other side, including the common additive offset
+$0.2997674$ between the two eigenvalue pairs and the opposite subtraction order.
+
+\subsection*{R7.4 --- the eigenvalue calculation does not produce either value}
+
+\textbf{Published calculation.} $\lambda_1^{\mathbf{P}} = \tfrac13\sum_{k=0}^{2}
+e^{i\pi\sqrt{2}k} \approx 0.4327896$, $\lambda_1^{\mathbf{NP}} =
+\tfrac13\sum_{k=0}^{2} e^{i\pi(\varphi + 1/4)k} \approx 0.5219115$, and
+``$\Delta = 0.5219115\ldots - 0.4327896\ldots = 0.0539677287\ldots$'', said to be
+universal.
+
+\textbf{Two independent failures.} Neither quantity is in question:
+$0.0539677287$ is the certified \texttt{spectral\_gap\_value} and
+$0.0891219046$ is the IBM-hardware measured gap $\Delta_{\text{emp}}$. What
+fails is the derivation offered for either. The printed subtraction gives
+$0.5219115 - 0.4327896 = 0.0891219000$, not $0.0539677287$ --- so the
+calculation, taken at face value, produces the \emph{other} number of R7.3. And
+the displayed formula does not produce the printed eigenvalues: evaluated, it
+gives $-0.0414905 - 0.1502047i$ at $\alpha = \sqrt{2}$ and
+$0.8635915 - 0.3800592i$ at $\alpha = \varphi + 1/4$, complex, with moduli
+$0.1558298$ and $0.9435228$. Neither real parts nor moduli come within $0.2$ of
+$0.4327896$ or $0.5219115$. The claim of universality rested on the derivation
+and is withdrawn with it.
+
+\subsection*{R7.5 --- $\Delta > 0$ is not a proof of $\mathbf{P} \neq \mathbf{NP}$}
+
+The published item read: ``Because $\Delta > 0$, there is an irreducible energy
+barrier between deterministic and nondeterministic computation\ldots See
+Chapter~\ref{ch:p-vs-np} for the complete proof.'' Positivity of a defined
+spectral quantity separates complexity classes only through a faithful encoding,
+and this corpus's encoding of $\mathbf{P}$ is not faithful:
+\texttt{legacy\_ClassP\_eq\_pair} proves \texttt{ClassP = \{$\emptyset$, univ\}}
+(\texttt{PF/TuringEncoding/InClassPRepair\_2026\_10\_08.lean}, line~152), a
+two-element set, with \texttt{legacy\_InClassP\_trivial} proving every member is
+$\emptyset$ or \texttt{univ}. A separation statement about that set is a theorem
+about a specification defect. $\mathbf{P}$ versus $\mathbf{NP}$ is open.
+
+\subsection*{R7.6 --- ``sacred'' values: necessity asserted, descriptions supplied}
+
+Theorem~\ref{thm:sacred-necessity} stated that $\{\sqrt{2}, \varphi, \pi, e\}$
+``are not chosen but \emph{emerge necessarily}'', and then gave four
+descriptions: $\sqrt{2}$ as ``minimum irrational for discrete-continuous
+bridge'', $\varphi$ as ``optimal self-reference ratio'', $\pi$ as ``fundamental
+period of rotation'', $e$ as ``natural base for exponential growth''. Each
+characterises its constant; none derives the assignment of a constant to a
+sector. The $\alpha$-values are postulates of the framework, and the chapter's
+own verification ledger classifies them as asserted. Restated as a hypothesis.
+
+\subsection*{R7.7 --- base-3 optimality: true arithmetic, false surroundings}
+
+$Q(b) = (\log b)/b$ is maximised at $b = e$ and, among integers, at $b = 3$:
+$Q(3) \approx 0.366$ against $Q(2) \approx 0.347$ and $Q(10) \approx 0.230$
+(and $Q(4) = Q(2)$ exactly). That is elementary calculus and it is true; the
+chapter's ledger classifies it \textsc{proven-as-arithmetic (only)}.
+
+Around it stood: ``this is not philosophical preference---it's mathematical
+necessity. Nature knows this: DNA uses 4 bases (close to $e$), neurons have
+roughly 3 states, and the Timeless Field's nuclear C*-algebra structure requires
+base-3 for unique tensor products.'' The last is false --- unique tensor
+products follow from \emph{nuclearity}, which holds for every UHF algebra at
+every supernatural number, and has nothing to do with base $3$. The first two are
+analogy, and $4$ is not close to $e$ in any sense the argument uses.
+
+What the substrate does satisfy is a different statement from the one
+withdrawn: \texttt{T\_infinity\_rigidity} (\texttt{PF/SubstrateRigidity.lean})
+proves that any C*-algebra satisfying \texttt{Substrate3Inf} is
+$*$-isomorphic to the Timeless Field completion, on the three-axiom bar. That is
+a conditional rigidity theorem about an algebra --- uniqueness up to
+$*$-isomorphism given a witness --- not a claim that representation cost selects
+the base of physics, and not a claim that the base is forced. See R7.23.
+
+\emph{Note on provenance.} The overlay deleted this chapter's entire
+[L1]/[L2]/[L3] block rather than repairing it. Revision 2 keeps the block and
+corrects it, because the arithmetic in it is sound and the chapter needs it.
+
+\subsection*{R7.8 --- ``50\%'' against the chapter's own 58.5\%}
+
+Theorem~\ref{thm:ternary-quantum} read ``$S_3 = \log 3 > S_2 = \log 2$ (50\%
+more entanglement capacity)''. Its own expansion computes
+$\log 3/\log 2 \approx 1.585$ and says ``58.5\%'', and the research problem at
+the end of the chapter says ``58\%''. $1.5849625$ is correct; the theorem
+statement was the outlier. Also withdrawn: that the larger entropy makes qutrits
+``fundamentally more powerful\ldots for consciousness encoding'', and that
+``nature prefers qutrits''.
+
+\subsection*{R7.9 --- the four derivations of $\mathrm{ch}_2 = 0.95$: three assume it}
+
+\textbf{Published claim.} ``The threshold $\text{ch}_2 = 0.95$ emerges from four
+completely independent approaches, all converging on the same value.''
+
+\textbf{Route 1, information theory.} ``Shannon's noisy channel theorem tells us
+the maximum reliable information rate is $R = H(1 - P_e)$\ldots the minimum
+redundancy for reliable operation is approximately 5\%, giving $P_e = 0.05$ and
+thus $\text{ch}_2 = 1 - P_e = 0.95$.'' The $5\%$ is asserted, so $0.95$ is the
+input. And the theorem is misstated: for a binary symmetric channel the capacity
+is $1 - h(P_e)$ with $h$ the binary entropy, and $h(0.05) = 0.286397$, giving
+$0.713603$. Nothing in Shannon's theorem selects $19/20$.
+
+\textbf{Route 2, percolation.} The summary item asserted ``$p_c = 0.95$ (for
+consciousness graph geometry)''. The chapter's own expansion computes
+$p_c = \langle k\rangle/(\langle k^2\rangle - \langle k\rangle) =
+1000/49000 = 0.0204082$, says in those words ``Wait---this gives $p_c \approx
+0.02$, not $0.95$! What's going on?'', and then writes
+``$p_{\text{coherence}} = 1 - p_c \approx 1 - 0.05 = 0.95$'' --- substituting
+$0.05$ for the $0.0204082$ derived two lines above, a factor of $2.45$, with no
+remark. The model's own figure is $1 - p_c = 0.9795918$. The accompanying gloss
+is also wrong: a graph percolates when $p > p_c$, so $1 - p_c$ is not ``the
+probability that the system is NOT in the percolation regime'' and is not a
+probability of anything in this model.
+
+\textbf{Route 3, spectral gap.} ``$\det(\mathcal{L}_{\text{consciousness}} -
+\lambda I) = 0$ changes character at $\lambda = 0.95$.''
+$\mathcal{L}_{\text{consciousness}}$ is defined nowhere in the book and the
+claim is expanded nowhere. Withdrawn.
+
+\textbf{Route 4, EEG.} ``EEG coherence measurements during conscious states
+average $0.95 \pm 0.02$ across subjects. See Appendix~\ref{app:clinical}.'' The
+figure comes from the external literature the project drew on, not from this
+framework; Appendix~C as printed carries no citations for it. The sources belong
+in that appendix. This is the one route that is evidence rather than assumption,
+and it is the one whose reference is missing.
+
+\textbf{Disposition.} The threshold's external corroboration is untouched by any
+of this. What is withdrawn is the claim that this chapter derives it, and the
+word ``independent''.
+
+\subsection*{R7.10 --- the emergence-point energy is not zero}
+
+The energy density is defined as $\mathcal{E} = \tfrac12|\nabla\mathcal{V}^+|^2
++ \tfrac12|\nabla\mathcal{V}^-|^2 + V(|\mathcal{V}^+ + \mathcal{V}^-|^2)$, and
+the published proof then set $\mathcal{E} = 0 + 0 + V(0) = 0$ at the emergence
+point. The next equation of the same proof gives
+$\mathcal{I} = |\nabla\mathcal{V}^+|^2 + |\nabla\mathcal{V}^-|^2 =
+2|\Gamma/2\pi r|^2$, finite and nonzero. A quantity cannot be zero in one line
+and nonzero in the next. Cancelling order parameters cancels the \emph{potential}
+term; $\mathcal{E}(r_0) = \tfrac12\mathcal{I}(r_0) \neq 0$. The theorem's
+enumerated conclusions (``total energy at emergence point: $E = 0$'', ``new
+physics emerges from the zero-energy state'') and Exercise~5, which asked the
+reader to verify ``$E = 0$ but $\mathcal{I} > 0$'', are corrected with it. In the
+kernel, \texttt{counter\_rotation\_energy\_pos}
+(\texttt{PF/Cosmology/VortexCavitationBridgeChecks.lean}, line~195) proves that
+two counter-rotating bodies with nonzero angular velocity have strictly positive
+total kinetic energy, for every pair of positive moments of inertia. The
+structural point --- a potential minimum carrying finite information density ---
+survives in the corrected form.
+
+\subsection*{R7.11 --- the fine-structure identity is refuted, and the stated value is not what the series returns}
+
+\textbf{Published claim.} $\alpha_{\text{EM}} = R_f(1,2)\cdot\pi/10$, with
+``$R_f(1,2) \approx 0.0233812\ldots$'' obtained ``using computational methods'',
+giving $0.00734580 \approx 1/136.1$, ``within 0.7\% of the experimental value'',
+the residual attributed to renormalisation-group running.
+
+\textbf{What the series is.} $D_3(n) \equiv n \pmod 2$
+(Theorem~\ref{thm:parity-rule}: a base-$b$ digit sum is congruent to $n$ modulo
+$b-1$, and $b - 1 = 2$ here), so at $\alpha = 1$ the phase is exactly $(-1)^n$
+and $R_f(1,s) = -\eta(s) = -(1 - 2^{1-s})\zeta(s)$. Hence
+$R_f(1,2) = -\pi^2/12 = -0.8224670334\ldots$, machine-checked as
+\texttt{dirichletEtaExt\_at\_two}
+(\texttt{PF/DirichletEtaExtAtTwo\_2026\_11\_18.lean}, three-axiom bar). Summing
+the exercise's own truncation, $n = 1\ldots10^4$, gives $-0.822467028$.
+Therefore $R_f(1,2)\cdot\pi/10 = -\pi^3/120 = -0.258385639$: negative, where
+$\alpha_{\text{EM}} = +0.007297353$, and larger in magnitude by a factor of
+$35.41$. The sign is decisive. This is settled against, not awaiting data.
+
+\textbf{What the published figure coincides with.}
+$\alpha_{\text{EM}}/(\pi/10) = 0.0232282$ and $(1/137)/(\pi/10) = 0.0232343$,
+so the figure agrees with the target divided by the coefficient to within the
+same $0.7\%$ the chapter attributed to renormalisation-group running. Recorded
+as a coincidence of values, not as a finding about how the figure arose: its
+origin is not documented in this book, and this record does not infer it. What
+is established is that the series does not return it.
+
+\textbf{A second, independent defect in the same passage.} The decomposition
+$R_f(1,2) = \sum_{D=0,1,2} e^{i\pi D}\sum_{D_3(n)=D} n^{-2}$ restricts the outer
+sum to $D \in \{0,1,2\}$, but $D_3$ is unbounded ---
+$\max_{n \leq 3^k} D_3(n) = 2k$ --- so the outer sum must run over all
+$D \geq 0$. As written it discards all but a density-zero set of terms. This
+error would survive any correction to the value alone.
+
+\textbf{What the correction reaches.} The ``Fine Structure Running'' prediction
+targeted $-0.258385639$ and is refuted, not pending; the LEP ``historical
+confirmation'' at $1/128$ was consistency with the retracted value and is
+withdrawn; Exercise~2, which asked the reader to ``account for the discrepancy
+using renormalization group ideas'', asked for an explanation of a refutation,
+and now asks for the computation that settles it. Chapter~\ref{ch:field-equations}
+had already distinguished ``the Lean-proved $R_f(1,2) = -\pi^2/12$'' from ``this
+chapter's heuristic $0.0233812$'' and computed from the former; the two chapters
+were never reconciled until the 2026-11-20 correction reproduced below.
+
+\textbf{What it does not reach.} The substrate layer is untouched:
+$\mathcal{T}_\infty$'s rigidity and the $K$-theoretic obstruction are statements
+about a C*-algebra and its $K_0$ group and pass through $R_f$ at no point.
+
+\subsection*{R7.12 --- ``Unique Mathematical Reality'' and its four-case proof}
+
+Theorem~\ref{thm:unique-reality} asserted that the observed constants are ``the
+\emph{only values} compatible with'' five conditions, proved ``by showing that
+alternative values lead to contradictions''. Case~1 is false: it claimed that
+replacing $\pi/10$ by $\pi/8$ would make ``the fractal resonance function fail
+to converge for irrational $\alpha$''. It cannot. $\pi/10$ enters as a
+multiplicative prefactor, and multiplying a Dirichlet series by a nonzero
+constant leaves its abscissa of convergence unchanged; that abscissa is
+$\sigma(\alpha) = \log_3|1 + 2\cos(\pi\alpha)|$, computed in
+\texttt{PF/SigmaAbscissa\_r212.lean} from $|1 + 2\cos(\pi\alpha)|$ alone, with no
+dependence on the normalisation. Cases~2--4 argue from consequences the authors
+find unacceptable (``the universe would be mechanical''; thermostats would be
+conscious; consciousness would be ``unstable and ephemeral''), which is not a
+derivation. Restated as a hypothesis, with the closing claim --- ``the universe
+has no free parameters---only mathematical necessity'' --- withdrawn, together
+with the conclusion's ``emerge necessarily'' and the claim that the Millennium
+Problems, consciousness and quantum gravity ``all dissolve''.
+
+\subsection*{R7.13 --- the Navier--Stokes row: a measurement, and a correction of mine that reversed it}
+
+\textbf{What an earlier pass of this revision did, and why it was wrong.}
+Following Chapter~\ref{ch:resonance}'s 2026-05-18 table correction, this pass
+changed the Navier--Stokes row from $5/3$ to the canonical $3\pi/2$.
+\textbf{$5/3$ was the measured value.} The September 2025 experimental run over
+$142$ problems --- drawn from DARPA (2008), Smale (1998), the Clay Institute
+(2000), Hodge (1950) and others --- records a measured peak $\alpha$ per
+problem, and Navier--Stokes measures $1.667 = 5/3$. Substituting $3\pi/2 =
+4.712$ replaced a measurement with a theoretical assignment, off by $3.045$.
+Reversed; the row now carries both, each labelled.
+
+\textbf{And the comparison is a result in its own right.} Measured against
+canonical, across the sectors:
+\begin{center}
+\begin{tabular}{lrlr}
+\hline
+problem & measured & canonical & value \\
+\hline
+Riemann Hypothesis & $3/2$ & $3/2$ & agree \\
+$\mathbf{P}$ vs $\mathbf{NP}$ & $1.868$ & $\varphi+\tfrac14$ & $3.4\times10^{-5}$ \\
+Poincar\'e & $3/2$ & $3/2$ & agree \\
+Navier--Stokes & $5/3$ & $3\pi/2$ & $4.712$ \\
+Birch--Swinnerton-Dyer & $31/20$ & $3\pi/4$ & $2.356$ \\
+Yang--Mills & $43/20$ & $2$ & $2.000$ \\
+Hodge & $21/10$ & $\varphi$ & $1.618$ \\
+\hline
+\end{tabular}
+\end{center}
+
+The two agree \emph{exactly} on two rows, the Riemann Hypothesis and
+Poincar\'e, both at $3/2$ (R7.20); $\mathbf{P}$ versus $\mathbf{NP}$ agrees to
+$3.4\times10^{-5}$, not exactly, and the two $\alpha$-values independently
+recovered by spectral inversion and by the IBM Galois pair are $\sqrt2$ and
+$\varphi+\tfrac14$, which is a separate finding (see the provenance section at
+the head of this record). Elsewhere the columns differ for a structural reason:
+the search's peak law $\alpha = \alpha_0 + k/4$ is a rational grid (R7.19), and
+$3\pi/2$, $3\pi/4$, $\varphi$ and $\sqrt{2\pi}$ are irrational, hence
+unreachable at any dimension or frequency. Every measured peak is a grid
+rational. That is why
+no amount of tuning would have made those four rows agree, and why the agreement
+on the other three is not a tuning artefact either.
+
+The overlay block recording the 2026-05-18 canonical correction is reproduced
+below; it remains the right account of the \emph{canonical} column.
+
+\subsection*{R7.14 --- correcting the overlay: the two ``comparative alignment'' sections}
+
+The verification block reproduced below states that ``the Hubble-tension and
+quasicrystal \emph{comparative alignments} rested on the retracted value and are
+withdrawn with it''. \textbf{That is not correct.} Neither section cites
+$R_f(1,2)$ or $\alpha_{\text{EM}}$: the Hubble section deforms the fractal
+measure by a local dimension $d_f = 3 - \varepsilon$ and the quasicrystal section
+fixes $\arg R_f(\alpha,s_k)$ on momentum shells. They do not depend on the
+retracted value and are not withdrawn.
+
+Their actual defects are smaller and different. Each carries a free parameter
+fitted rather than predicted --- $\varepsilon \approx 3.5\times10^{-3}$ ``best
+fit'' in the first, and an inflation factor $\lambda$ said to ``emerge from
+$\alpha$-controlled resonance'' but never evaluated in the second --- so each is
+a fit, with its stated falsification condition carrying the content. The Hubble
+section also cites ``the resonance equation in Eq.~(7.42)'', a hardcoded number
+rather than a cross-reference, which resolves to no equation in the chapter. Both
+sections keep their status markers, \emph{Predicted} and \emph{Proposed}.
+
+\subsection*{R7.15 --- the gravitational relation is an identity, and $\tau_{\mathcal{C}}$ was not a time}
+
+Proposition~\ref{prop:gravity-consciousness} read $G = (c^3/m_P^2)\cdot
+\tau_{\mathcal{C}}$ with ``$\tau_{\mathcal{C}} = \hbar/c^2$\ldots the time scale
+for consciousness to interact with spacetime curvature''. The product is
+$\hbar c/m_P^2$, which is $G$ --- but by definition, since
+$m_P := \sqrt{\hbar c/G}$. The proposition is the definition of the Planck mass
+rearranged, and $\tau_{\mathcal{C}}$ as corrected is the Planck time, itself
+defined from $G$. No step involves consciousness.
+
+Separately, $\hbar/c^2$ has dimension $\text{kg}\,\text{s}$, not seconds, with
+value $1.17\times10^{-51}\,\text{kg}\,\text{s}$ --- while the ``Why Gravity is
+Weak'' box calls the same $\tau_{\mathcal{C}}$ ``$\sim 10^{-43}$ seconds (the
+Planck time)''. The chapter's two statements of $\tau_{\mathcal{C}}$ disagree in
+dimension and by eight orders of magnitude. The text now carries
+$\tau_{\mathcal{C}} = \hbar/(m_P c^2) = \sqrt{\hbar G/c^5}$ with coefficient
+$c^3/m_P$, which is the Planck time and keeps the product equal to $G$.
+
+\subsection*{R7.16 --- $\alpha = 2$ is the $\alpha = 0$ basepoint}
+
+$D_3(n)$ is an integer, so $e^{i\pi\alpha D_3(n)}$ depends on $\alpha$ only
+modulo $2$. Hence $R_f(0,s) = \zeta(s)$, $R_f(1,s) = -\eta(s)$ and
+$R_f(2,s) = \zeta(s)$: at every integer resonance value $R_f$ returns a classical
+function with no fractal content, and the Yang--Mills assignment $\alpha = 2$ in
+Table~\ref{tab:sacred-alpha} is literally the same function as the basepoint.
+Chapter~\ref{ch:yang-mills} already uses $R_f(2,s) = \zeta(s)$ to refute its own
+confinement argument. Whatever $R_f$ contributes comes from the irrational
+$\alpha$, which this chapter's ledger classifies as asserted rather than derived.
+Recorded in the text beneath the table.
+
+\subsection*{R7.18 --- ``Grothendieck-Adequate'' was a theorem about a definition}
+
+\textbf{Published statement.} Theorem~\ref{thm:grothendieck-adequate}: ``the
+framework of Fractal Resonance theory\ldots is Grothendieck-adequate for: all
+seven Millennium Prize Problems; consciousness quantification; quantum gravity
+unification; the origin of physical constants.'' The proof sketch gave four
+steps --- natural formulation, solutions that ``emerge'' rather than being
+``forced'', one framework across mathematics, physics and consciousness, and
+``the framework is not constructed but \emph{discovered}---it exists
+necessarily'' --- and closed ``the detailed proofs constitute
+Chapters~\ref{ch:riemann-hypothesis}--\ref{ch:navier-stokes}''.
+
+\textbf{Three defects.} The four proof steps are the four criteria of
+Definition~\ref{def:grothendieck-adequacy} restated; restating a definition does
+not verify it. Criterion~4 is that the framework ``exists of mathematical
+necessity'', and nothing in this chapter establishes necessity for anything in it
+--- Theorem~\ref{thm:unique-reality} is now a hypothesis with a refuted Case~1
+(R7.12). And the scope contradicts this revision's own
+Chapter~\ref{ch:resonance}, whose summary states that the association of an
+$\alpha$ with a problem is an assignment rather than a derivation and that no
+chapter of this book discharges any of the Millennium statements. Of the seven,
+the Poincar\'e conjecture was awarded by the Clay Institute to Perelman in 2010
+and nothing here bears on it, and the Riemann Hypothesis was settled externally
+in 2026, not by this corpus.
+
+\textbf{Disposition.} Restated as a programme. Two further sites carried the
+same claim and were corrected with it: the intuitive box ``when a constant
+appears \emph{magically}, you're seeing mathematical necessity'', and the proof
+sketch. Grothendieck's own philosophy, and the memorial that opens the chapter,
+are untouched --- they are not claims about what this book proves.
+
+\subsection*{R7.19 --- the peak law of the search, and how many sacred-geometry points its grid can reach}
+
+\textbf{Withdrawn wording, three sites.} The chapter read: ``The peak law of the
+search is $\alpha = 2Dk/(D+\text{freq})$, a \emph{rational} lattice, so the
+irrational canonical targets $3\pi/2$, $3\pi/4$, $\varphi$ and $\sqrt{2\pi}$ can
+never be hit exactly at any integer $D$ or frequency, while every measured peak
+above is a lattice rational.'' R7.13 of this record carried the same law: ``the
+search's peak law $\alpha = 2Dk/(D+\text{freq})$ is a rational lattice, and
+$3\pi/2$, $3\pi/4$, $\varphi$ and $\sqrt{2\pi}$ are irrational, hence unreachable
+at any integer $D$ or frequency. Every measured peak is a lattice rational.''
+And the provenance section at the head of this record read ``only $23$ of the
+$142$ problems have any sacred-geometry point reachable on their grid at all''.
+
+\textbf{The measurement.} Checked row by row against
+\texttt{143\_problems\_IBM\_results.csv}, the law $\alpha = 2Dk/(D+\text{freq})$
+reproduces $0$ of the $142$ measured peaks --- $3$ of $142$ if $D$ is held at
+$3$. The law the notebook actually implements reproduces $142$ of $142$. The
+sweep is \texttt{np.linspace(max(0.5, $\alpha_0$ $-$ 0.5), $\alpha_0$ $+$ 0.5,
+5)}, so the grid is $\alpha = \alpha_0 + k/4$ for $k \in \{-2,\ldots,2\}$ with
+$\alpha_0$ the problem's stored fractal dimension. That is the law the
+provenance section of this record already stated from the instrument; the
+chapter and R7.13 stated a different one, and it is the chapter and R7.13 that
+were wrong.
+
+\textbf{The conclusion survives unchanged.} Every stored $\alpha_0$ in the
+dataset is a finite decimal, so every point of every grid is rational, and
+$3\pi/2$, $3\pi/4$, $\varphi$ and $\sqrt{2\pi}$ are unreachable on the
+quarter-grid exactly as they were unreachable on the lattice that was printed.
+No measured peak could have agreed with those four canonical targets and no
+tuning would have made it. What is repaired is the justification, not the
+result.
+
+\textbf{Reachability: $23$ mathematically, $17$ registrable.} The count of $23$
+is correct in exact rational arithmetic. The code cannot register more than
+$17$ of them, because \texttt{np.linspace} returns grid points that miss the
+coincidence by one unit in the last place ($2.22\times10^{-16}$) for six
+problems: \emph{P vs NP}, \emph{Anosov Diffeomorphisms} and \emph{Computational
+Duality} at $k = 0$, and \emph{Limits of Intelligence}, \emph{Beyond Turing} and
+\emph{Quantum Gravity Framework} at $k = -2$. The provenance section now states
+both numbers. The mathematical count is the right one for what the grid
+\emph{contains}; the registrable count is the right one for what this run could
+ever have \emph{reported}, and a claim resting on the run must use the second.
+
+\subsection*{R7.20 --- $\mathbf{P}$ versus $\mathbf{NP}$ does not coincide exactly, and the eleven and twelve decimal places belong to the other route}
+
+\textbf{Withdrawn wording, three sites.} The chapter read ``The two columns
+coincide for the Riemann Hypothesis ($3/2$), for $\mathbf{P}$ versus
+$\mathbf{NP}$ ($\varphi + \tfrac14$) and for Poincar\'e ($3/2$) --- and differ
+everywhere else'', under the lead ``Two different tables, and they agree on
+exactly the two sectors the framework rests on''. R7.13's comparison table
+carried the row ``$\mathbf{P}$ vs $\mathbf{NP}$ \& $\varphi+\tfrac14$ \&
+$\varphi+\tfrac14$ \& agree'', and its text read ``The two agree on exactly the
+three sectors where the framework rests its weight --- and those are the same two
+$\alpha$-values independently recovered by spectral inversion and by the IBM
+Galois pair''. And the provenance section read, in full:
+\begin{quote}
+Two of the measured peaks coincide with their canonical assignments to eleven
+and twelve decimal places; the remaining five do not, and cannot, because the
+search's peak law is a rational lattice while those canonical targets are
+irrational (R7.13).
+\end{quote}
+
+\textbf{What the dataset says.} Two rows of the $142$ coincide with their
+canonical assignment \emph{exactly}: the Riemann Hypothesis and the Poincar\'e
+Conjecture, both at $\alpha = 3/2$, each with the run's own distance-to-target
+column \texttt{sg\_corr} equal to $0$. $\mathbf{P}$ versus $\mathbf{NP}$ is not
+one of them. Its measured peak is $1.8680000000000003$ against
+$\varphi + \tfrac14 = 1.868033988749895$, a difference of
+$3.3989\times10^{-5}$ --- which is exactly $\varphi - 1.618$. That is not a
+coincidence and it is visible in the instrument: the notebook's own problem
+table assigns \texttt{"P vs NP": \{"fractal\_dimension": 1.618, \ldots\}}
+(\texttt{provenance/160\_problems\_colab\_export.py}, line~22), so the stored
+$\alpha_0$ is the golden ratio rounded to three decimals and the measured peak
+is that rounding plus $1/4$ on the grid of R7.19. The agreement is with a
+rounding of $\varphi$, to four decimal places, and not with $\varphi$. The same
+file fixes the targets the run compares against,
+\texttt{sacred\_geometry\_points = [1.0, 1.5, 1.618, 1.7, 2.0, math.pi, math.e,
+math.sqrt(10)]} (line~192), which is why \texttt{sg\_corr} is $0$ for the two
+rows at $3/2$ and $0.132$ for $\mathbf{P}$ versus $\mathbf{NP}$ --- whose
+nearest listed target is $2.0$, not $\varphi+\tfrac14$, a value the list does
+not contain at all.
+
+\textbf{Where the eleven and twelve decimal places do belong.} To Route~1 of the
+provenance section, which is a different measurement: the ground-state energies
+$\lambda_0(H_P) = 0.2221441469$ and $\lambda_0(H_{NP}) = 0.168176418230$
+inverted through $\lambda_0 = \pi/(10\alpha)$, agreeing with $\sqrt2$ and
+$\varphi+\tfrac14$ to $5.041\times10^{-11}$ and $5.222\times10^{-12}$. That
+result stands and is not weakened here. What is corrected is the attribution:
+those precisions were stated of the \emph{swept peaks}, and the sweep resolves
+$\alpha$ only to $\pm0.25$.
+
+\textbf{Disposition.} $\mathbf{P}$ versus $\mathbf{NP}$ is struck from the
+agreeing row, in the chapter and in R7.13's table, and its actual distance
+recorded in its place. The two leads are rewritten to describe the surviving
+set: two rows agree exactly, both at $3/2$, and neither is one of the two
+$\alpha$-values recovered by spectral inversion. That is a sharper statement
+than the one withdrawn, because the exact agreements and the high-precision
+inversions are now two independent findings rather than one finding counted
+twice.
+
+\subsection*{R7.22 --- the sacred-values theorem named the wrong Galois pair}
+
+\textbf{Published statement.} The corrected preamble to
+Theorem~\ref{thm:sacred-necessity} offered, as the second of two independent
+routes to the measured constants, that $\sqrt2$ and $\varphi+\tfrac14$ are
+recovered ``independently as IBM-Quantum hardware peaks that are Galois
+conjugates over $\mathbb{Q}(\sqrt5)$''.
+
+\textbf{Defect.} Two defects in one clause, both already settled elsewhere in
+this record and neither applied here. The pair is wrong: $\alpha_P = \sqrt2$ is
+not a root of the $\mathbb{Q}(\sqrt5)$ quadratic, and the pair the kernel treats
+is $(\alpha_{RH}, \alpha_{NP}) = (3/2,\ \varphi+\tfrac14)$ --- R9.20. And
+``Galois conjugates'' is wrong of that pair too, since both of its members lie
+in $\mathbb{Q}(\sqrt5)$, so the quadratic splits there and no non-trivial
+automorphism moves either root --- R9.17.
+
+\textbf{Disposition.} The clause now states what the kernel establishes: that
+$\alpha_{NP} = \varphi+\tfrac14$ satisfies $16a^2-24a-11 = 0$, the same equation
+Chapter~\ref{ch:spectral_unity} reaches from self-adjointness, and that
+$\alpha_P = \sqrt2$ is not part of that algebraic fact. The measurement claim
+for both constants, which rests on Route~1 --- spectral inversion from
+ground-state energies, agreeing to $5\times10^{-11}$ --- is untouched, and the
+sentence's conclusion that the values ``are not postulates'' stands on that
+route alone.
+
+\subsection*{R7.23 --- ``forced'' overstates the rigidity theorem, and R16 already said so}
+
+\textbf{Published statement.} ``The real statement about the substrate is
+stronger than the one withdrawn, and it is proved:
+\texttt{T\_infinity\_rigidity} (\texttt{PF/SubstrateRigidity.lean}) shows that
+any C*-algebra satisfying \texttt{Substrate3Inf} is $*$-isomorphic to the
+Timeless Field completion --- the $3^{\infty}$ substrate is forced rather than
+chosen, on the three-axiom bar.''
+
+\textbf{Defect.} Two words of that do not survive contact with the declaration,
+and this record already says so elsewhere: R16's verification block rules
+``\textbf{RIGID, NOT FORCED}'', and states in terms that the theorem ``is not an
+existence result and nothing here says the substrate is forced''. Two entries of
+one record cannot rule opposite ways on one theorem. The declaration takes
+\texttt{(A : Type*)}, an instance \texttt{[CStarAlgebra A]} and a witness
+\texttt{(h : Substrate3Inf A)}, and concludes
+$\texttt{Nonempty}\,(A \simeq_{\star} \texttt{TimelessFieldCompletion})$. Three
+consequences follow. It is \emph{conditional}: everything rests on a
+\texttt{Substrate3Inf} witness. It is \emph{uniqueness, not existence}: nothing
+in the corpus has the form $\exists A,\ \texttt{Substrate3Inf}\ A$, and the class
+is inhabited by a hand-built exemplar ---
+\texttt{substrate3Inf\_TimelessFieldCompletion} is a \texttt{def} certifying that
+the metric completion of an explicitly constructed direct limit belongs to the
+class, not a theorem that something must. And it does \emph{not} select base
+$3$: the literal $3$ sits inside the \emph{type} of the \texttt{tower\_matrix}
+field, so the ternary tower is part of the hypothesis; substituting any other
+base would leave every proof in the file valid verbatim. ``Forced rather than
+chosen'' asserts precisely the three things the theorem does not give.
+
+``Stronger than the one withdrawn'' also does not hold. The withdrawn claim was
+that nuclear C*-algebra structure \emph{requires} base $3$ for unique tensor
+products, which is false at every supernatural number. The rigidity theorem is a
+different statement about a different question, not a stronger version of that
+one.
+
+\textbf{Disposition.} The passage now states the theorem at its real strength:
+conditional uniqueness up to $\mathbb{C}$-linear $*$-isomorphism, given a
+witness, with the base assumed rather than derived. Nothing about the theorem's
+standing changes --- it is proved, on the three-axiom bar, and it remains the
+chapter's answer to the withdrawn base-$3$ argument. What changes is the claim
+made for it. See R16's verification block, which this entry now matches.
+
+\subsection*{R7.21 --- withdrawn passages of this chapter, reproduced in full}
+
+This revision is governed by the rule that nothing is deleted: withdrawn
+material is reproduced at the back and marked in the text. An audit of this
+chapter against its published bytes found 25 lines of published text, in the 22
+passages below, withdrawn during earlier passes of this revision and surviving
+nowhere --- neither in the revised chapter nor in this record. The revision introduced that loss; the published text did not. All are reproduced verbatim, each
+followed by a note of what the revision found wrong with the passage, citing
+the entry that adjudicated it. Nothing below is a new claim and nothing withdrawn comes back; the passages are kept so that a reader collating this edition against the previous one can still find the wording that was there. Where a passage opened a
+theorem, proof, section or display environment, that delimiter is shown as
+literal text or as unnumbered display math rather than reproduced live, so
+quoting it here neither duplicates a label nor creates a second numbered
+theorem; every line of prose and every formula is byte-identical to the
+published source.
+
+\begin{quote}
+\verb|\begin{thm}[Fractal Resonance is Grothendieck-Adequate]|
+
+\verb|\label{thm:grothendieck-adequate}|
+
+The framework of Fractal Resonance theory (base-3, digital sum $D_3(n)$, resonance function $R_f(\alpha,s)$, Timeless Field $\mathcal{T}_\infty$) is Grothendieck-adequate for:
+\begin{itemize}
+\item All seven Millennium Prize Problems
+\item Consciousness quantification
+\item Quantum gravity unification
+\item The origin of physical constants
+\end{itemize}
+
+\verb|\end{thm}|
+
+\verb|\begin{proof}[Proof Sketch]|
+
+Throughout this book, we demonstrate that:
+\begin{enumerate}
+\item Each problem has a \textit{natural} formulation in fractal resonance
+\item Solutions ``emerge'' rather than being ``forced''
+\item The same framework solves problems across mathematics, physics, and consciousness
+\item The framework is not constructed but \textit{discovered}---it exists necessarily
+\end{enumerate}
+The detailed proofs constitute Chapters \ref{ch:riemann-hypothesis}--\ref{ch:navier-stokes}.
+
+\verb|\end{proof}|
+\end{quote}
+
+\noindent\emph{Theorem~\ref{thm:grothendieck-adequate} and its proof sketch, as
+published. R7.18 records the three counts on which the claim was withdrawn: the
+four proof steps are the four criteria of
+Definition~\ref{def:grothendieck-adequacy} restated, and restating a definition
+does not verify it; criterion~4 is that the framework ``exists of mathematical
+necessity'', and nothing in the chapter establishes necessity for anything in
+it; and the scope is contradicted by this revision's own
+Chapter~\ref{ch:resonance}, which states that the association of an $\alpha$
+with a problem is an assignment rather than a derivation and that no chapter of
+this book discharges any of the Millennium statements.}
+
+\medskip
+
+\begin{quote}
+\verb|\begin{thm}[P vs NP Spectral Gap]|
+
+\verb|\label{thm:p-np-gap}|
+
+The spectral gap between deterministic and nondeterministic computation is:
+\[
+\boxed{\Delta = \lambda_1^{\mathbf{NP}} - \lambda_1^{\mathbf{P}} = 0.0539677287...}
+\]
+where $\lambda_1$ denotes the first non-zero eigenvalue of the respective transfer operators.
+
+\verb|\end{thm}|
+\end{quote}
+
+\noindent\emph{The published statement of the spectral-gap theorem. R7.4 records that
+the reading of $\Delta$ as a difference of first non-zero eigenvalues of
+transfer operators is not established: the printed subtraction gives
+$0.5219115 - 0.4327896 = 0.0891219000$, not $0.0539677287$, and the displayed
+formula does not return the printed eigenvalues --- evaluated, it gives
+$-0.0414905 - 0.1502047i$ at $\alpha = \sqrt{2}$ and $0.8635915 - 0.3800592i$
+at $\alpha = \varphi + 1/4$. The certified statement about the \emph{defined}
+quantity is unaffected and is retained in the chapter.}
+
+\medskip
+
+\begin{quote}
+The difference is:
+\[
+\Delta = 0.5219115... - 0.4327896... = 0.0539677287...
+\]
+This value is \textit{universal}---it does not depend on the specific problem in $\mathbf{NP}$, only on the fundamental structure of computation itself.
+\end{quote}
+
+\noindent\emph{The universality claim attached to that subtraction. R7.4 withdraws it
+with the derivation it rested on.}
+
+\medskip
+
+\begin{quote}
+\verb|\begin{thm}[Necessity of Sacred Geometry]|
+
+\verb|\label{thm:sacred-necessity}|
+
+The values $\{\sqrt{2}, \phi, \pi, e\}$ are not chosen but \textit{emerge necessarily} from:
+\begin{enumerate}
+\item \textbf{$\sqrt{2}$}: Minimum irrational for discrete-continuous bridge
+\item \textbf{$\phi$}: Optimal self-reference ratio satisfying $\phi = 1 + 1/\phi$
+\item \textbf{$\pi$}: Fundamental period of rotation in $\mathbb{C}$
+\item \textbf{$e$}: Natural base for exponential growth processes
+\end{enumerate}
+
+\verb|\end{thm}|
+\end{quote}
+
+\noindent\emph{The published statement of Theorem~\ref{thm:sacred-necessity}. R7.6
+records that each of the four descriptions characterises its constant and none
+derives the assignment of a constant to a sector, so ``emerge necessarily'' is
+restated as a hypothesis. The revised theorem is also wider than the withdrawn
+one in one respect: $\sqrt2$ and $\varphi+\tfrac14$ are measured, not
+postulated.}
+
+\medskip
+
+\begin{quote}
+\verb|\begin{intuitive}[The Goldilocks Base]|
+
+Binary (base-2) is too simple---you need many digits to represent numbers. Decimal (base-10) is too complex---each digit requires too many symbols. Base-3 is ``just right'': it balances expressiveness with economy.
+
+Nature knows this: genetic code uses 4 bases (close to $e$), neurons have roughly ternary states (hyperpolarized, resting, firing), and quantum systems are often qutrits (3-state systems) rather than qubits (2-state).
+
+\verb|\end{intuitive}|
+\end{quote}
+
+\noindent\emph{The second paragraph of the Goldilocks-base box. R7.7 records that
+these analogies are illustrations rather than evidence, that $4$ is not close
+to $e$ in any sense the argument uses, and that qutrit hardware is an
+engineering choice rather than something nature ``prefers''. The radix-economy
+arithmetic the box stands on is true and is retained.}
+
+\medskip
+
+\begin{quote}
+\begin{itemize}
+\item \textbf{Percolation Theory}: The critical density for infinite cluster formation in consciousness network topology:
+\[
+p_c = 0.95 \quad \text{(for consciousness graph geometry)}
+\]
+\end{itemize}
+\end{quote}
+
+\noindent\emph{The percolation item of the four-derivations list. R7.9 records that
+the chapter's own expansion computes $p_c = \langle k\rangle/(\langle
+k^2\rangle - \langle k\rangle) = 1000/49000 = 0.0204082$, so the asserted
+$p_c = 0.95$ contradicts the calculation the chapter itself gives.}
+
+\medskip
+
+\begin{quote}
+The key is that $p_c$ is the \textit{minimum} probability for connectivity. Consciousness requires not just connectivity but \textit{coherence}. The coherence threshold is:
+\[
+p_{\text{coherence}} = 1 - p_c \approx 1 - 0.05 = 0.95
+\]
+This is the probability that the system is NOT in the percolation regime---i.e., it's fully connected and coherent.
+\end{quote}
+
+\noindent\emph{The step that closed the gap, and its gloss. R7.9 records that $0.05$
+was substituted for the $0.0204082$ derived two lines above --- a factor of
+$2.45$ --- so that the model's own figure is $1 - p_c = 0.9795918$; and that
+the gloss is wrong, since a graph percolates when $p > p_c$, so $1 - p_c$ is
+not the probability that the system is outside the percolation regime and is
+not a probability of anything in this model.}
+
+\medskip
+
+\begin{quote}
+From a category-theoretic perspective, vortex pairs are \textit{morphisms} in the category of field configurations, and emergence points are \textit{identity morphisms} (zero energy, zero topology, maximum information).
+\end{quote}
+
+\noindent\emph{The closing gloss of the topological-interpretation box. The
+``zero energy'' half of its parenthesis is refuted by R7.10: the energy density
+is defined as $\tfrac12|\nabla\mathcal{V}^+|^2 +
+\tfrac12|\nabla\mathcal{V}^-|^2 + V(\cdot)$, so at the emergence point
+$\mathcal{E}(r_0) = \tfrac12\mathcal{I}(r_0) \neq 0$, and
+\texttt{counter\_rotation\_energy\_pos} proves strict positivity in the kernel.
+For the category-theoretic framing itself no finding is recorded in this
+revision; the wording is preserved here without one. The cancellation of the
+winding numbers, which the surrounding passage also states, is retained in the
+chapter.}
+
+\medskip
+
+\begin{quote}
+\verb|\begin{thm}[Fine Structure from Resonance]|
+
+\verb|\label{thm:fine-structure}|
+
+The fine structure constant emerges from fractal resonance:
+\[
+\alpha_{\text{EM}} = R_f(1, 2) \cdot \frac{\pi}{10}
+\]
+where $R_f(1,2)$ is the resonance function evaluated at linear resonance ($\alpha=1$) and dimension $s=2$.
+
+\verb|\end{thm}|
+\end{quote}
+
+\noindent\emph{The published statement of the fine-structure identity. R7.11 records
+that it is refuted: $D_3(n) \equiv n \pmod 2$, so $R_f(1,2) = -\eta(2) =
+-\pi^2/12 = -0.8224670334\ldots$, machine-checked as
+\texttt{dirichletEtaExt\_at\_two} on the three-axiom bar, whence
+$R_f(1,2)\cdot\pi/10 = -\pi^3/120 = -0.258385639$ --- negative where
+$\alpha_{\text{EM}} = +0.007297353$, and larger in magnitude by a factor of
+$35.41$. The sign is decisive; this is settled against, not awaiting data.}
+
+\medskip
+
+\begin{quote}
+Multiplying by $\pi/10$:
+\[
+\alpha_{\text{EM}} \approx 0.0233812 \times 0.314159 \approx 0.00734580 \approx \frac{1}{136.1}
+\]
+This is within 0.7\% of the experimental value $1/137.036$. The small discrepancy is due to renormalization group running---the value $1/137$ is measured at low energies, while our formula gives the high-energy (bare) value.
+\end{quote}
+
+\noindent\emph{The numerical verification of that identity. R7.11 records that summing
+the series to the chapter's own truncation $n = 1\ldots10^4$ gives
+$-0.822467028$, so the printed figure is wrong in sign and by a factor of
+$35.2$ in magnitude; and that since the true value is negative there is no
+$0.7\%$ residual for renormalisation-group running to explain.}
+
+\medskip
+
+\begin{quote}
+\verb|\begin{thm}[Unique Mathematical Reality]|
+
+\verb|\label{thm:unique-reality}|
+
+The constants we observe ($\pi/10$, $\Delta$, 0.95, $\alpha_{\text{EM}}$, $G$, ...) are the \textit{only values} compatible with:
+\begin{enumerate}
+\item Self-consistent mathematical structure
+\item Consciousness emergence possibility  
+\item Fractal scale invariance
+\item Vortex-mediated singularity prevention
+\item Information conservation across scales
+\end{enumerate}
+Any deviation destroys mathematical coherence.
+
+\verb|\end{thm}|
+\end{quote}
+
+\noindent\emph{The published statement of Theorem~\ref{thm:unique-reality}. R7.12
+retains it as a hypothesis of the framework: Case~1 of its argument is false,
+and Cases~2--4 argue from consequences the authors find unacceptable, which is
+not a derivation.}
+
+\medskip
+
+\begin{quote}
+\verb|\begin{proof}[Argument by Necessity]|
+
+We prove by showing that alternative values lead to contradictions:
+
+\textbf{Case 1}: Suppose $\pi/10$ were replaced by $\pi/8$. Then the decimal-ternary correspondence breaks down: base-3 digital sums no longer resonate with complex circle geometry. The fractal resonance function fails to converge for irrational $\alpha$.
+\end{quote}
+
+\noindent\emph{Case~1 of that argument. R7.12 records that it cannot hold: $\pi/10$
+enters as a multiplicative prefactor, and multiplying a Dirichlet series by a
+nonzero constant leaves its abscissa of convergence unchanged --- that abscissa
+is $\sigma(\alpha) = \log_3|1 + 2\cos(\pi\alpha)|$, computed in
+\texttt{PF/SigmaAbscissa\_r212.lean} from $|1 + 2\cos(\pi\alpha)|$ alone, with
+no dependence on the normalisation.}
+
+\medskip
+
+\begin{quote}
+\begin{itemize}
+\item \textbf{Fine Structure Running}: The fine structure constant $\alpha_{\text{EM}}(E)$ should approach $R_f(1,2) \cdot (\pi/10)$ at high energies ($E \to \infty$).
+
+\textit{Status}: Consistent with particle accelerator data. Next generation colliders will provide stronger tests.
+\end{itemize}
+\end{quote}
+
+\noindent\emph{The ``Fine Structure Running'' prediction and its status line. R7.11
+records that the prediction targeted $-0.258385639$ and is refuted rather than
+awaiting data, so no running of a positive coupling approaches it; the LEP
+``historical confirmation'' at $1/128$ was consistency with the retracted value
+and is withdrawn with it.}
+
+\medskip
+
+\begin{quote}
+\begin{itemize}
+\item Physical constants ($\alpha_{\text{EM}}, G$) are manifestations of these mathematical necessities
+\end{itemize}
+
+Together, these form a complete and self-consistent framework. The universe is not a collection of arbitrary parameters but a \textbf{mathematical symphony}, where every note is determined by the shape of the instrument.
+\end{quote}
+
+\noindent\emph{The closing bullet of the conclusion and the sentence that followed the
+list. R7.12 withdraws the necessity claim both rest on, together with ``the
+universe has no free parameters---only mathematical necessity''. The revised
+conclusion states instead that these items do not together form a complete
+framework and that the chapter does not show them self-consistent: two of its
+constants are reached by substitution and one of its identities is refuted by
+the corpus's own kernel.}
+
+\medskip
+
+\begin{quote}
+\begin{enumerate}
+\item \textbf{(Consciousness Threshold)} If the threshold were $\text{ch}_2 = 0.8$ instead of $0.95$, what systems would falsely appear conscious? Why is $0.95$ the right value?
+\end{enumerate}
+\end{quote}
+
+\noindent\emph{Exercise~4 as published. It asks why $0.95$ is ``the right value'';
+R7.9 records that three of the four routes offered for it assume it, and the
+exercise now asks the reader to identify which.}
+
+\medskip
+
+\begin{quote}
+\begin{enumerate}
+\item \textbf{(Vortex Energy)} Verify that at the emergence point of counter-rotating vortices, $\mathcal{V}^+ + \mathcal{V}^- = 0$ implies $E = 0$ but $\mathcal{I} = |\nabla\mathcal{V}^+|^2 + |\nabla\mathcal{V}^-|^2 > 0$.
+\end{enumerate}
+\end{quote}
+
+\noindent\emph{Exercise~5 as published. R7.10 records that it asked the reader to
+verify a contradiction: $\mathcal{E}$ is defined as $\tfrac12\mathcal{I}$ plus
+the potential term, so $E = 0$ and $\mathcal{I} > 0$ cannot both hold at the
+emergence point.}
+
+\medskip
+
+\begin{quote}
+\begin{enumerate}
+\item \textbf{(Renormalization Group)} Derive the running of $\alpha_{\text{EM}}(E)$ from fractal resonance theory. Does $R_f(1,2)$ encode the beta function?
+\end{enumerate}
+\end{quote}
+
+\noindent\emph{Research Problem~3 as published. R7.11 records that
+$R_f(1,2) = -\pi^2/12$ exactly, so it encodes no free content to which a beta
+function could be fitted.}
+
+\medskip
+
+\begin{quote}
+\verb|\begin{level2}[Derivation from Polylogarithms]|
+
+The $\pi/10$ factor emerges rigorously from polylogarithm theory. Recall the polylogarithm:
+\[
+\text{Li}_s(z) = \sum_{n=1}^\infty \frac{z^n}{n^s}
+\]
+
+For $z = e^{i\pi\alpha}$ near rational values $\alpha = p/q$:
+\[
+\text{Li}_1(e^{i\pi p/q}) = -\log(1 - e^{i\pi p/q})
+\]
+
+The Taylor expansion around rational points yields:
+\[
+\text{Li}_1(e^{i\pi p/q}) \approx \frac{\pi p}{q} \cdot \frac{1}{10} + O((p/q)^2)
+\]
+
+The factor $1/10$ arises from the decimal expansion structure of the logarithm when averaged over rational denominators. This is not numerology---it's a deep property of how rational numbers are distributed on the unit circle in the complex plane.
+
+\verb|\end{level2}|
+\end{quote}
+
+\noindent\emph{The polylogarithm derivation of $\pi/10$ as published, opening
+line to closing claim. R7.1 withdrew it because the closed form displayed two
+lines above the Taylor step forbids that step: $|\mathrm{Li}_1(e^{i\pi x})|$
+diverges as $x \to 0$, exactly where the claimed expansion vanishes. The chapter
+now prints the computed values against the claimed ones and keeps what survives
+--- the $\pi$, which is the chain rule on $e^{i\pi\alpha D_3(n)}$, and the $10$
+as the icosahedral Coxeter number.}
+
+\medskip
+
+\begin{quote}
+\verb|\subsection{Physical Interpretations}|
+
+The $\pi/10$ factor has multiple physical meanings:
+
+\begin{enumerate}
+\item \textbf{Quantum of Action}: In consciousness-mediated processes, the minimum transferable action is quantized in units of $\hbar \cdot (\pi/10)$.
+
+\item \textbf{Information Transfer}: The rate at which information flows between fractal scales is governed by $\pi/10$ bits per Planck time.
+
+\item \textbf{Coupling Constant}: The strength of coupling between discrete (base-3) and continuous (complex) structures is exactly $\pi/10$.
+
+\item \textbf{Probability Conservation}: Quantum mechanical probabilities remain normalized precisely because of the $\pi/10$ normalization factor in the resonance function.
+\end{enumerate}
+\end{quote}
+
+\noindent\emph{The four physical readings of the factor, under the heading that
+introduced them. R7.2 found that none of the four is derived in this chapter or
+anywhere in the corpus, and they are kept as labelled hypotheses rather than as
+meanings the factor has been shown to carry.}
+
+\medskip
+
+\begin{quote}
+\verb|\subsection{Four Independent Derivations}|
+
+The threshold $\text{ch}_2 = 0.95$ emerges from four completely independent approaches, all converging on the same value:
+\begin{enumerate}
+\item \textbf{Information Theory}: Maximum entropy systems require 5\% redundancy for error correction:
+\[
+H_{\text{conscious}} = H_{\max}(1 - \epsilon), \quad \epsilon = 0.05
+\]
+
+\item \textbf{Percolation Theory}: The critical density for infinite cluster formation in consciousness network topology:
+\[
+p_c = 0.95 \quad \text{(for consciousness graph geometry)}
+\]
+
+\item \textbf{Spectral Gap Analysis}: Qualitative change in eigenvalue structure:
+\[
+\det(\mathcal{L}_{\text{consciousness}} - \lambda I) = 0 \text{ changes character at } \lambda = 0.95
+\]
+
+\item \textbf{Empirical Validation}: EEG coherence measurements during conscious states average $0.95 \pm 0.02$ across subjects. See Appendix \ref{app:clinical}.
+\end{enumerate}
+\end{quote}
+
+\noindent\emph{The four derivations as published, with the spectral-gap route as
+its third item. R7.9 withdraws that route outright ---
+$\mathcal{L}_{\text{consciousness}}$ is defined nowhere in the book and the
+determinant claim is expanded nowhere --- and records that the first two take
+$0.95$ as an input rather than producing it, which leaves the EEG measurement as
+the only one of the four that is evidence. The word ``independent'' went with
+them.}
+
+\medskip
+
+\begin{quote}
+\verb|\begin{thm}[No-Singularity Principle]\label{thm:no-singularity}|
+
+For any field $\psi(x,t)$ governed by a self-consistent field equation:
+\begin{enumerate}
+\item Vortex pairs form when $|\nabla\psi|^2 > \psi_c^2$ (gradient exceeds critical value)
+\item Total energy at emergence point: $E(\mathcal{E}) = 0$
+\item Information density remains finite: $\mathcal{I}(\mathcal{E}) < \infty$
+\item New physics emerges from the zero-energy state
+\end{enumerate}
+
+\verb|\end{thm}|
+\end{quote}
+
+\noindent\emph{The No-Singularity Principle as published, carrying the
+zero-energy conclusion at its second item. R7.10 records that the energy density
+is \emph{defined} as $\tfrac12\mathcal{I}$ plus the potential term, so
+cancelling the order parameters cancels only the potential and leaves
+$\mathcal{E}(r_0) = \tfrac12\mathcal{I}(r_0) \neq 0$; the fourth item's ``new
+physics from the zero-energy state'' falls with the second.}
+
+\medskip
+
+\begin{quote}
+\verb|\begin{proposition}[Gravity from Consciousness Time]|
+
+\verb|\label{prop:gravity-consciousness}|
+
+The gravitational constant relates to the consciousness time constant:
+\[
+G = \frac{c^3}{m_P^2} \cdot \tau_{\mathcal{C}}
+\]
+where $\tau_{\mathcal{C}} = \hbar/c^2$ is the time scale for consciousness to interact with spacetime curvature.
+
+\verb|\end{proposition}|
+\end{quote}
+
+\noindent\emph{The gravity proposition as published. R7.15 records that
+$m_P := \sqrt{\hbar c/G}$ makes the stated product equal to $G$ by definition,
+so the proposition is the definition of the Planck mass rearranged and no step
+in it involves consciousness; separately, $\hbar/c^2$ carries dimension
+$\mathrm{kg}\,\mathrm{s}$, not seconds.}
+
+\medskip
+
+\subsection*{R7.17 --- verification status of this chapter}
+
+The overlay's status block is reproduced verbatim below. Two corrections to it,
+established above: its spectral-gap item cites $\Delta = 0.0891219046$ where the
+chapter's theorem and title carry the certified $0.0539677287$ (R7.3), and its
+claim that the two comparative-alignment sections rested on the retracted
+fine-structure value is wrong (R7.14).
+
+\medskip
+\noindent\textbf{Withdrawn and corrected material, reproduced in full.}
+
+\begin{quote}
+\noindent\textbf{Correction to Table~\ref{tab:sacred-alpha} (2026-10-07).} Corrected 2026-10-07. The Navier--Stokes row read $5/3$ (``Kolmogorov cascade''); the canonical value is $3\pi/2$. Chapter~\ref{ch:resonance}'s Table~\ref{tab:resonance-values} states verbatim that ``prior NS$=5/3$, BSD$=\phi+1/3$, Hodge$=\pi/2$ did not match the canonical values'' and was corrected on 2026-05-18; this table was not updated at that time. Note also that the \emph{Circle Constant} ($\pi$), \emph{Growth Constant} ($e$) and \emph{Golden Mean} ($\varphi$) rows list constants of structural interest and the chapters where they arise; they are not $\alpha$-assignments for those chapters. The canonical assignments are $\alpha_{NS} = 3\pi/2$, $\alpha_{YM} = 2$ and $\alpha_{\text{Hodge}} = \varphi$.
+\end{quote}
+
+\begin{quote}
+\begin{remark}[Correction, 2026-10-03: the energy is not zero]
+\label{rem:emergence-energy-2026-10-03}
+Earlier printings set this quantity to $0 + 0 + V(0) = 0$. That is inconsistent
+with the very next equation of this proof, which gives the same two gradient
+terms as $\mathcal{I} = |\nabla\mathcal{V}^+|^2 + |\nabla\mathcal{V}^-|^2
+= 2|\Gamma/2\pi r|^2$, finite and nonzero. The two statements cannot both hold:
+a quantity cannot be zero in one line and nonzero in the next.
+
+What is actually special at an emergence point is therefore \emph{not} vanishing
+energy but a vanishing \emph{potential} term carrying finite gradient energy ---
+which is the weaker and correct form of the ``finite information at zero energy''
+reading, and is what the rest of this section needs. The claim that total energy
+vanishes is withdrawn as an arithmetic error, not as a change of position; the
+structural point (a potential minimum coexisting with finite information density)
+survives in the corrected form above.
+
+This is independently confirmed in the Lean corpus:
+\texttt{counter\_rotation\_energy\_pos} in
+\texttt{PF/Cosmology/VortexCavitationBridgeChecks.lean} proves that two
+counter-rotating bodies with nonzero angular velocity have \emph{strictly
+positive} total kinetic energy, for every pair of positive moments of inertia.
+Counter-rotation cancels no energy.
+\end{remark}
+\end{quote}
+
+\begin{quote}
+\noindent\emph{Correction (2026-11-20), propagated from
+Chapter~\ref{ch:field-equations}.} This chapter long carried
+$R_f(1,2) \approx 0.0233812$, obtained ``using computational methods'', and
+multiplied it by $\pi/10$ to reach $0.00734580 \approx 1/136.1$, within
+$0.7\%$ of $\alpha_{\text{EM}} = 1/137.036$, attributing the residual to
+renormalisation-group running. That chain does not hold, and the corpus
+already knew: Chapter~\ref{ch:field-equations} distinguishes ``the
+Lean-proved $R_f(1,2) = -\pi^2/12$'' from ``Chapter~\ref{ch:constants}'s
+heuristic $0.0233812$'' and computes its own consequences from the former.
+The two chapters were never reconciled. They are reconciled here.
+
+\medskip
+\noindent\textbf{The correct value, and why.} At $\alpha = 1$,
+\begin{equation}
+e^{i\pi \cdot 1 \cdot D_3(n)} \;=\; (-1)^{D_3(n)} \;=\; (-1)^{n},
+\end{equation}
+the second equality being Theorem~\ref{thm:parity-rule} of
+Chapter~\ref{ch:numbers}: a base-$b$ digit sum is congruent to $n$ modulo
+$b-1$, and $b-1 = 2$ here, so $n \equiv D_3(n) \pmod 2$. The $\alpha = 1$
+twist therefore carries no fractal content at all --- it is plain
+alternation --- and
+\begin{equation}
+R_f(1, s) \;=\; \sum_{n \geq 1} \frac{(-1)^{n}}{n^{s}}
+          \;=\; -\,\eta(s) \;=\; -\bigl(1 - 2^{1-s}\bigr)\zeta(s).
+\end{equation}
+At $s = 2$ this gives $R_f(1,2) = -\eta(2) = -\pi^2/12 = -0.8224670334\ldots$,
+machine-checked in the corpus as
+\texttt{dirichletEtaExt\_at\_two} (\texttt{PF/DirichletEtaExtAtTwo\_2026\_11\_18.lean},
+$\eta(2) = \pi^2/12$, three-axiom bar). Hence
+$R_f(1,2)\cdot\pi/10 = -0.2583856\ldots$ --- negative, and larger than
+$\alpha_{\text{EM}}$ in magnitude by a factor of $35.4$. (The sign is the
+decisive point; the magnitude ratio is stated exactly rather than rounded to
+``two orders''.) There is no $0.7\%$ residual for
+renormalisation-group running to explain, and that explanation is withdrawn
+with the identity.
+
+\medskip
+\noindent\textbf{A second, independent defect in the superseded passage.}
+The decomposition displayed there,
+\begin{equation*}
+R_f(1,2) \;=\; \sum_{D = 0,1,2} e^{i\pi D}
+               \sum_{\substack{n \geq 1 \\ D_3(n) = D}} \frac{1}{n^{2}},
+\end{equation*}
+restricts the outer sum to $D \in \{0,1,2\}$. But $D_3$ is unbounded ---
+$\max_{n \leq 3^{k}} D_3(n) = 2k$, Section~\ref{sec:digital-sum-patterns} ---
+so the outer sum must run over all $D \geq 0$. As written it discards all but
+a density-zero set of terms. This error is independent of the numerical one
+and would survive any correction to the value alone.
+
+\medskip
+\noindent\textbf{What the correction reaches.} The downstream consequence is
+already recorded where it bites: Chapter~\ref{ch:field-equations}'s
+fine-structure-variation signature (Proposition~\ref{prop:lab-tests}) is
+filed there as \textsc{refuted by existing measurement}, using
+$k = 0.258386$ from the correct value rather than $k = 0.007345$ from the
+heuristic. Nothing further downstream depends on the $0.0233812$ figure.
+
+\medskip
+\noindent\textbf{What it does not reach.} The substrate layer is untouched:
+$\mathcal{T}_\infty$'s rigidity and the $K$-theoretic obstruction are
+statements about a C*-algebra and its $K_0$ group and pass through $R_f$ at
+no point. Likewise Chapter~\ref{ch:yang-mills}'s lattice reflection
+positivity and Chapter~\ref{ch:birch-swinnerton-dyer}'s rank results.
+
+\medskip
+\noindent\textbf{Structural consequence, recorded because it follows from the
+same observation.} Since $D_3(n) \in \mathbb{Z}$, the phase
+$e^{i\pi\alpha D_3(n)}$ depends on $\alpha$ only modulo $2$. Therefore
+$R_f(0,s) = \zeta(s)$, $R_f(1,s) = -\eta(s)$, and $R_f(2,s) = \zeta(s)$: every
+integer resonance value returns a classical function with no fractal content,
+and $\alpha = 2$ --- the Yang--Mills assignment --- is literally the same
+function as the $\alpha = 0$ basepoint. Chapter~\ref{ch:yang-mills} already
+uses $R_f(2,s) = \zeta(s)$ to refute its own confinement argument. Whatever
+$R_f$ contributes to this framework therefore comes from the irrational
+$\alpha$, which this chapter's verification-status ledger already classifies
+as \textsc{asserted} rather than derived.
+\end{quote}
+
+\begin{quote}
+\par\medskip\noindent \textbf{Verification status (2026-07-23).}
+Per the per-chapter verification protocol, the status of this chapter's principal claims:
+\begin{itemize}
+\item \textbf{ASSERTED (not derived)} --- the universal factor $\pi/10$ (Theorem~\ref{thm:pi-ten-scaling}) and the ``sacred'' resonance values $\alpha_P=\sqrt{2}$, $\alpha_{NP}=\varphi+\tfrac14$, $\alpha=3/2$, etc.\ (Theorem~\ref{thm:sacred-necessity}, Table~\ref{tab:sacred-alpha}). These are \emph{chosen/definitional} constants of the framework, not consequences of first principles; the former polylogarithm derivation is not merely heuristic but \emph{false in
+form}, and was withdrawn on 2026-11-01: the expansion it rested on cannot hold,
+because $\text{Li}_1$ carries a logarithmic singularity at the expansion point
+where the claimed Taylor form tends to zero (see
+equation~\texttt{eq:li1-closed-form}). What \emph{is} derived in
+Theorem~\ref{thm:pi-ten-scaling} is the factor $\pi$, by the chain rule on
+$e^{i\pi\alpha D_3(n)}$; only the ``$10$'' remains structural, being the
+icosahedral Coxeter number $h(H_3) = 10$. The necessity arguments remain
+heuristic. See \texttt{codex/DERIVATION\_ANALYSIS\_alpha\_NP.md}: the value $\varphi+1/4$ is a conjecture supported by numerics, with four named derivation gaps still open.
+\item \textbf{ASSERTED (not derived)} --- the spectral gap $\Delta = 0.0891219046\ldots$ (Theorem~\ref{thm:p-np-gap}). It is arithmetic about the two asserted values $\alpha_P,\alpha_{NP}$; it does \emph{not} establish $\mathbf{P}\neq\mathbf{NP}$, which remains an open Millennium problem (the identification of $\Delta$ with a complexity separation is a conditional reduction; see Ch~\ref{ch:spectral_unity}).
+\item \textbf{PROVEN-as-arithmetic (only)} --- base-3 radix optimality (Theorem~\ref{thm:base-3-optimal}): $Q[b]=(\ln b)/b$ is maximised at $b=e$ and, among integers, at $b=3$. This is an elementary calculus fact and is true. It is \emph{not} a proof that physical reality is ternary; that reading is framework-internal.
+\item \textbf{EMPIRICAL HYPOTHESIS --- UNTESTED / NOT INDEPENDENTLY VALIDATED} --- the consciousness threshold $\text{ch}_2=0.95$ and its ``four independent derivations.'' The percolation route is admitted in-text to require a sign reinterpretation, the information-theoretic and spectral routes assume the conclusion, and the EEG figure awaits independent replication. No proof assistant can settle this.
+\item \textbf{WITHDRAWN --- REFUTED BY THIS CORPUS'S OWN KERNEL} --- the fine-structure identity $\alpha_{\text{EM}}=R_f(1,2)\cdot\pi/10$ (Theorem~\ref{thm:fine-structure}, superseded; the operative text is the correction of 2026-11-20 above). The series value is $R_f(1,2)=-\eta(2)=-\pi^{2}/12$, machine-checked as \texttt{dirichletEtaExt\_at\_two} on the three-axiom bar, so $R_f(1,2)\cdot\pi/10=-0.2583856\ldots$ --- negative, and larger than $\alpha_{\text{EM}}$ in magnitude by a factor of $35.4$. This claim is therefore not awaiting data; it is settled against. The Hubble-tension and quasicrystal ``comparative alignments'' rested on the retracted value and are withdrawn with it.
+\end{itemize}
+\emph{None of the constants in this chapter are kernel-verified physics; the only machine-checked scientific content in the corpus is the operator-algebra substrate underlying $\mathcal{T}_\infty$ (Ch~\ref{ch:timeless-field}).}
+\end{quote}

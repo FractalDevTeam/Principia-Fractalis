@@ -1,108 +1,190 @@
-% (Chapter declared by main.tex; see main.tex \chapter*{Preface} + \addcontentsline)
-\markboth{Preface}{Preface}
+\chapter*{Preface}
+\addcontentsline{toc}{chapter}{Preface}
 
-% Relax line-breaking tolerance for the preface to absorb a few mild
-% overfull-hbox warnings on em-dashed prose without altering content.
-\begingroup
-\sloppy
+This book develops a mathematical framework built on the base-3 digital sum
+$D_3$ and the fractal resonance function $R_f(\alpha,s)$ it generates, and
+carries that framework from elementary number theory through operator algebras
+to consequences in spectral theory, cosmology, and the quantification of
+conscious states. It is accompanied by a formal companion in Lean~4, and the
+two are meant to be read together: where a claim is machine-checked this text
+says so and names the theorem, and where it is not, it says that
+instead.\revmark{RF0.1}
 
-This book represents the culmination of intensive work beginning in September 2024, with the first written mathematical documents appearing in May 2025. It presents a mathematical framework that unifies seemingly disparate areas of mathematics and physics through the lens of fractal resonance.
+This is the second revision. It differs from the first principally in what it
+no longer asserts. Every change is recorded, with the published wording quoted
+verbatim beside it, in the Record of Revisions at the back; a marker of the
+form \textsuperscript{[R\emph{n}.\emph{k}]} points from the sentence it
+follows to the entry that governs it.\revmark{RF0.8}
 
-\section*{How This Work Came to Be}
+\section*{Scope: what is and is not established}
 
-I am autistic. I have dyslexia. I have ADHD and executive dysfunction. These are not limitations—they are features that allow me to see patterns that neurotypical minds often miss. Where others see isolated mathematical results, I see recurring structures. Where others accept "that's just how it is," I ask "but why?"
+The framework is addressed to problems ordinarily treated as unrelated: the six
+Clay Millennium Problems, the cosmological constant discrepancy, the
+dimensional selection argument for $3+1$ spacetime, and a measure of integrated
+information for conscious states. \textbf{It closes none of the Millennium
+Problems.} The claim argued for is weaker and more specific --- that these are
+manifestations of a single underlying structure, the Timeless Field
+$\mathcal{T}_\infty$, with consciousness crystallization at the hypothesised
+threshold $\mathrm{ch}_2 = 0.95$. That is a hypothesis, and no theorem in the
+Lean companion establishes it.\revmark{RF0.2}
 
-Diagnosed with autism at age 48 just a few months ago, I finally understood why I see mathematics the way I do. Patterns that had haunted me for decades suddenly crystallized into coherent form.
+Three recurring quantities motivate the framework. Each is stated here at its
+actual strength.
 
-\section*{A Note on Style}
+\emph{A recurring coupling factor.} The factor $\pi/10$ appears in the P-vs-NP
+ground state $\lambda_0 = \pi/(10\sqrt2)$, in the spectral gap
+$\Delta = \pi(4-\sqrt5)/(30\sqrt2)$, in the coupling of $\Lambda_{\text{eff}}$
+to the consciousness field, and in the Yang--Mills normalisation. The $\pi$ is
+derived; the $10$ is not, and carrying it as the icosahedral Coxeter number
+$h(H_3) = 10$ is a reparametrisation rather than a derivation.\revmark{R7.1}
+Further, $\lambda_0(\alpha) = \pi/(10\alpha)$ is a definition rather than a
+computed spectrum, and its literal spectral reading is refuted in the kernel at
+both values used here.\revmark{R9.7}
 
-You will find this textbook unusual in several ways:
+\emph{A recurring threshold.} The value $\mathrm{ch}_2 = 0.95$ recurs in the
+clinical consciousness data, in the critical-line structure, in cosmological
+structure formation, and at the Hodge algebraicity transition. Of the four
+derivations offered for it, three assume it; the first edition called these
+four occurrences \emph{independent}, and that word is withdrawn.\revmark{R7.9}
 
-\textbf{First}, it is written to be accessible. Mathematical textbooks are often deliberately obscure, as if clarity were somehow less rigorous. This is nonsense. Clear explanation and rigorous proof are not opposed—they are complementary.
+\emph{Computational agreement across domains.} The first $10{,}000$ Riemann
+zeros are computed to 50-digit precision, and the correspondence between those
+zeros and the operator's eigenvalues is this book's open problem rather than a
+result of it.\revmark{R20.1} The 143 problems of the hardware sweep are
+measured at the stated fractal coherence; this does not separate P from NP, and
+no theorem in the companion states the Clay separation.\revmark{R21.4} The
+cosmological fit improves on $\Lambda$CDM by $\Delta\chi^2 = 333.1$, which on
+this book's own convention is a 48.5\% improvement and not the 94\% the first
+edition reported.\revmark{R29.1}
 
-\textbf{Second}, it integrates three levels of exposition simultaneously. A high school student can read the green sections and understand the core ideas. A graduate student can read the yellow sections and see complete proofs. A researcher can read the red sections and verify everything computationally.
+The framework is \textbf{data-first}: a hardware sweep located the resonance
+peaks, and the theory was constructed to account for them. What the agreements
+constitute is therefore measurement meeting prior theory --- a real thing, and
+a different thing from prediction. The first edition described them as
+predictions made before computation, offered cross-domain success as
+validation, and placed the probability of coincidence below $10^{-50}$. There
+is no trial model in this book from which such a figure can be computed, and no
+$p$-value is quoted now.\revmark{RF0.3}
 
-\textbf{Third}, it shows the process of discovery. Most mathematics papers present results as if they emerged fully formed from the author's mind. This book shows you how patterns emerged from computation, how intuition guided formalization, how wrong paths were abandoned and right paths pursued.
+\section*{The formal companion}
 
-\textbf{Fourth}, it treats consciousness as fundamental rather than emergent. This follows a philosophical lineage from Schopenhauer through William James to Bernardo Kastrup's contemporary Analytic Idealism, which asserts that consciousness, not matter, is the ground of being. But this book goes further: it provides the \textit{mathematical formalization} that such idealism has always lacked. Consciousness has an objective, measurable mathematical structure: the second Chern character of the consciousness sheaf. Where Kastrup provides ontological vision, this work provides calculational machinery.
+The Lean~4 corpus is the part of this work that can be checked without trusting
+its author. It is at
+\url{https://github.com/FractalDevTeam/Principia-Fractalis} and is described in
+Appendix~\ref{app:lean}; the first edition gave a different
+address.\revmark{R35.10}
 
-\section*{On Neurodivergence and Mathematics}
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\hline
+project page & \url{https://fractaldevteam.github.io/Principia-Fractalis/} \\
+build notes and guides & \url{https://github.com/FractalDevTeam/Principia-Fractalis/wiki} \\
+verification summary & \texttt{VERIFICATION.md}, at the repository root \\
+toolchain & \texttt{leanprover/lean4:v4.24.0-rc1} \\
+\hline
+\end{tabular}
+\end{center}
 
-I want to speak directly to neurodivergent readers, particularly those on the autism spectrum.
+\noindent To reproduce the verification, with \texttt{elan} installed:
 
-Your brain is not broken. It is not "less than." It is \textit{different}, and that difference is valuable.
+\begin{verbatim}
+  git clone https://github.com/FractalDevTeam/Principia-Fractalis
+  cd Principia-Fractalis
+  ./verify.sh
+\end{verbatim}
 
-Yes, we struggle with things neurotypical people find easy. Social interaction is exhausting. Executive function is challenging. Sensory overload is real. Organization is hard.
+\noindent \texttt{verify.sh} fetches the prebuilt \textsc{Mathlib} cache,
+builds the \texttt{AxiomCheck} closure, runs \texttt{\#print axioms} on the
+load-bearing theorems, and classifies every axiom token it reports. It exits
+\texttt{0} on success, \texttt{1} on a build or environment failure,
+\texttt{2} if an axiom outside the contract appears, and \texttt{3} if the
+result is inconclusive. An empty axiom log is never reported as clean, and the
+gate self-tests its classifier first, so a classifier that has stopped working
+cannot report a pass. To build the larger closure of \texttt{PF.lean}
+directly:
 
-But we see patterns. We see structures. We see connections that others miss. We question assumptions that others accept. We persist on problems that others abandon.
+\begin{verbatim}
+  cd PF_Lean4_Code && lake build PFClosure
+\end{verbatim}
 
-Mathematics needs neurodivergent minds. Some of the greatest mathematicians in history—Turing, Dirac, Einstein—were almost certainly autistic. Their "deficits" were inseparable from their genius.
+\noindent The admissible axioms are exactly \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}: Lean's standard classical
+foundation, and the floor for any development over $\mathbb{R}$. In code the
+corpus contains no \texttt{axiom} declarations, no incomplete proofs, no
+admitted goals and no kernel-bypassing evaluation; \texttt{VERIFICATION.md}
+gives the measured counts and the single command that reproduces them.
 
-If you struggle with executive function, do what I do: build systems. Use AI to help organize your thoughts. Create checklists. Break big tasks into small ones. It's not cheating—it's accommodation.
+That property is real, and it is narrower than it sounds. What stands in place
+of axioms and gaps are \textbf{named conditional hypotheses carried as
+binders}: several headline theorems are conditional, and ``no axioms'' is not
+the same claim as ``unconditional''. The full-corpus build is in flight and
+unfinished. Nothing here asserts that the verification is
+complete.\revmark{RF0.1}
 
-If you struggle with social rejection, do what I do: let the mathematics speak for itself. Truth doesn't care about social skills. Rigorous proof is rigorous proof, regardless of who proves it.
+Four results the first edition presented as established now stand as follows.
 
-If you struggle with traditional education, do what I do: learn on your terms. This book has three levels because different minds need different approaches. Find what works for you.
-
-\section*{What This Book Is Not}
-
-This is not a manifesto. This is not speculation. This is not pop science.
-
-\noindent\emph{The per-chapter Verification-status ledgers govern what has what status. Machine-verified content is labelled PROVEN; framework proposals are labelled ASSERTED or CONDITIONAL REDUCTION; empirical results are labelled EMPIRICAL. Read the ledgers as authoritative; this preface states the author's conviction, not the formal record.}
-
-This is a mathematics textbook. It contains:
 \begin{itemize}
-\item Formal definitions
-\item Complete proofs
-\item Computational verification
-\item Testable predictions
-\item Complete source code
+\item P $\neq$ NP via the spectral gap $\Delta = 0.0539677287$: \textbf{not
+  established}. The gap is a defined quantity, the corpus's encoding of P is
+  not faithful, and no theorem states the Clay separation.\revmark{R21.4}
+\item Base-3 radix economy optimality, $Q(3) = 0.3662040962$: \textbf{true
+  arithmetic}; the necessity claims that surrounded it are
+  withdrawn.\revmark{R7.7}
+\item The consciousness threshold $\mathrm{ch}_2 \geq 0.95$: a
+  \textbf{hypothesis}; the theorem above it proves only that the threshold
+  suffices.\revmark{R6.3}
+\item $SU(2)\times U(1)$ emergence with boson masses matching experiment:
+  \textbf{no chapter claims this as a verified result}, and this edition
+  withdraws it.\revmark{RF0.1}
 \end{itemize}
 
-It follows the standards of mathematical rigor. It cites its sources. It shows its work. It invites verification.
+\section*{Method and provenance}
 
-If you find an error, tell me. If you can't reproduce a result, tell me. If something is unclear, tell me. Mathematics advances through correction, not through authority.
+The order of work was computational before theoretical. A sweep over 143
+published problems produced the resonance peaks; the algebraic structure was
+identified in that data, and the framework was built to account for it.
+Numerical results are carried at 50-digit precision where the text says so, and
+the scripts that produce them are in the repository.
 
-\section*{A Warning on Misuse: Historical Echoes}
+The formalisation was carried out with machine assistance, principally
+Anthropic's Claude Code, with other systems used for independent numerical
+checking. This is disclosed because provenance should be, not because it bears
+on validity: a Lean proof is checked by Lean's kernel, and the kernel is
+indifferent to who or what wrote the term. Where this book asks to be believed,
+it asks on the evidence of the artifacts --- the theorem statements, the axiom
+audit, and the commands above --- and nowhere else. The first edition's account
+of the formalisation quoted five figures (33 theorems, 0 sorries, 894 lines, a
+successful build, dated 8 November 2025) and concluded that the framework was
+formally proven mathematics. Those figures describe a single six-file artifact
+of that date and not this corpus, and that conclusion does not
+hold.\revmark{RF0.1}
 
-The early 20th century witnessed the catastrophic misapplication of genetics and statistics to justify coercive eugenics policies. Heredity and statistical correlation were weaponized to construct hierarchies of human worth, leading to forced sterilizations, genocides, and immeasurable suffering.
+\section*{On misuse}
 
-\textbf{Principia Fractalis} explicitly and unconditionally rejects any form of biological essentialism or ranking of human value based on measured quantities.
+The twentieth century supplies a sufficient warning about what follows when
+measured quantities touching biology and mind are read as rankings of human
+worth. This framework rejects that reading unconditionally.
 
-The consciousness measure ch$_2$ and resonance parameters describe \textit{informational dynamics}—they quantify patterns of information integration and processing. They do \textit{not} measure worth, rights, moral standing, or human value.
+The consciousness measure $\mathrm{ch}_2$ and the resonance parameters quantify
+\emph{informational dynamics}: patterns of integration and processing. They do
+not measure worth, rights, moral standing, or human value. A person in a
+vegetative state at $\mathrm{ch}_2 = 0.20$ has precisely the dignity of a
+person at $\mathrm{ch}_2 = 0.98$. The measure describes a neurological state
+and not a moral one, and mapping it onto fitness, desirability, or policy is a
+category error.
 
-Any attempt to map ch$_2$ or other framework measures onto concepts of "fitness," "desirability," social hierarchy, or policy decisions is a \textbf{category error of the most dangerous kind}. A person in a vegetative state with ch$_2 = 0.20$ has the same intrinsic human dignity as a person in full consciousness with ch$_2 = 0.98$. The measure describes a neurological state, not a moral status.
+\section*{Corrections}
 
-This warning is not hypothetical. History teaches that mathematical frameworks—especially those touching on biology and mind—can be perverted to justify the unjustifiable. We must guard against such misuse with absolute vigilance.
-
-\section*{What I Hope You Learn}
-
-I hope you learn mathematics, of course. But more than that, I hope you learn this:
-
-\textbf{Reality is stranger than we imagine.} Consciousness is not a byproduct—it is fundamental. The universe is not made of particles—it is made of information. Mathematics is not invented—it is discovered.
-
-\textbf{Your mind is valuable.} If you see patterns others don't, that's not wrong—that's perception. Trust your intuition, then formalize it. Question everything, even "well-established" results.
-
-\textbf{Collaboration matters.} I stand on the shoulders of giants: Riemann, Euler, Gauss, Grothendieck, Connes, and thousands more. We build on each other.
-
-\textbf{The work continues.} This book solves some problems, but opens a hundred more. That's what good mathematics does. The Millennium Problems are addressed—now we face bigger questions about the nature of the Timeless Field, the structure of consciousness, the meaning of existence itself.
-
-\section*{Invitation}
-
-Mathematics is not a spectator sport. This book gives you tools—use them. This book solves problems—find new ones. This book opens doors—walk through them.
-
-The fractal resonance framework is young. It needs development, testing, refinement, extension. It needs critical examination. It needs new minds bringing fresh perspectives.
-
-It needs you.
-
-Welcome to the adventure.
+Errors remain. The procedure that produced this revision --- adversarial
+re-reading of every claim against the formal corpus and the published numerics
+--- is still finding them, and the rate at which it does is the honest measure
+of this work's maturity. Corrections, failed reproductions, and unclear
+passages are welcome through the repository's issue tracker.
 
 \vspace{1cm}
 
 \begin{flushright}
 \textit{Pablo Cohen}\\
 \textit{The Villages, Florida}\\
-\textit{November 2025}
+\textit{First edition 8 November 2025; second revision 2026}
 \end{flushright}
-
-\endgroup

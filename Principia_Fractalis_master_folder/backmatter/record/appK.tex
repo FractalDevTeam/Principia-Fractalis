@@ -1,0 +1,36 @@
+\section*{Appendix K --- Lean theorem cross-reference}
+
+This appendix is new in Revision 2 as a \emph{restoration}: it was written for
+the companion manuscript and was not carried into this one when the revision
+was rebuilt from the published edition. One entry follows.
+
+\subsection*{RK.1 --- the concordance was missing, and four Millennium chapters had no route into the corpus}
+
+\textbf{Published wording.} The appendix did not appear in this manuscript.
+
+\textbf{Defect.} This book tells its reader that its claims are machine-checked
+and points at a companion corpus. Measured across the chapters, \textbf{17 of
+36} name a Lean module or file path. The chapters at zero include four of the
+six Millennium chapters --- the Riemann Hypothesis, Navier--Stokes, Yang--Mills
+and Hodge --- and Chapter~\ref{ch:hodge-conjecture} does not contain the word
+``Lean'' anywhere. A reader who accepted the invitation to check those four
+chapters against the corpus had no entry point.
+
+The appendix is not a duplicate of Appendix~\ref{app:lean}, which
+audits six legacy modules line by line. This one is a one-row-per-chapter map
+over the whole book, with the cross-prover parity table, the ToE meta-capstone
+conjunct table, the upstream mathlib status, and a build-reproduction recipe.
+The two files carried the same letter in their source trees and nothing else.
+
+\textbf{Revised to.} Restored as Appendix~\ref{app:lean-cross-reference}, with
+two changes on the way in. Its reader-facing reproduction step printed
+``Expected: 4030 jobs clean'' --- the oldest figure in its own series of five
+dated build measurements, the same defect R34.16 repaired in the
+substrate-theorem chapter --- and now states the invariant instead: exit $0$,
+zero \texttt{sorryAx}, zero project axioms, with the current count left to that
+chapter's currency note. A paragraph at the head separates what is current in
+the appendix (the theorem names and module paths, spot-checked 2026-12-26) from
+what is historical (the commit pin and the job counts). A closing sentence
+states what completing the recipe does and does not establish: that the cited
+theorems elaborate on the three-axiom bar, not that each says what the chapter
+citing it claims.

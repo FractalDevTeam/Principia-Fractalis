@@ -1,0 +1,221 @@
+\section*{Appendix E --- Weinstein's Geometric Unity and Fractal Resonance}
+
+Four pages of this appendix rest on claims about work that is not this book's,
+by two authors who are alive and can read it. That is the whole of the problem
+here, and it is the one kind of error a later printing cannot undo: a withdrawn
+theorem can be withdrawn, but a sentence that put a position in someone else's
+mouth has already done its damage by the time anyone notices. Six entries
+follow. The published text carried no citation at all; it now carries four, and
+in every place where it is reading rather than reporting it says so. The
+regularization proposal, the measure substitution, the comparison table, the
+four physical predictions and Pablo's status glyph are all kept.
+
+\subsection*{RE.1 --- three defects of Geometric Unity, attributed to nobody and read as fact}
+
+\textbf{Published statements.} The framework line, which carried no citation,
+and the list, reproduced in full:
+\begin{quote}
+``\textbf{Key Idea:} Physics emerges from gauge theory on 14-dimensional observerse $\mathcal{O}^{14}$ fibered over 4D spacetime.''
+
+``\textbf{Problems:}''
+\begin{enumerate}
+\item ``Shiab operator $\mathcal{D}$ is not self-adjoint (anomaly at dimension
+14)''
+\item ``Chimeric bundle has topological obstructions''
+\item ``Field equations admit ghost modes''
+\end{enumerate}
+\end{quote}
+
+\textbf{The defect.} The appendix is named for a living author and this list is
+the premise of everything that follows it. No source is given for any of the
+three. ``Shiab operator'' and ``chimeric bundle'' are Eric Weinstein's own terms,
+so a reader reaches this list already inside his vocabulary and has no way to
+tell that the three failures are the book's and not his. The published section
+also gives his framework --- the $14$-dimensional observerse, the fibration over
+spacetime --- without a citation, so the whole section reads as report where
+half of it is reading.
+
+\textbf{Disposition.} The list is kept entire, and nothing is cut. The Key Idea
+now cites \cite{weinstein2021}, which is the presentation being read. A sentence
+after the list states that the three are \textbf{this book's reading} of
+Geometric Unity and are the \textbf{hypotheses} the appendix proceeds from, that
+no source is cited for any of them, and that none of them is attributed here to
+Weinstein. \textbf{The correction makes no claim about what he has or has not
+said}, in either direction: this revision has not examined his presentation, and
+a sentence asserting that he never made these claims would be the same error
+with the sign flipped. What it asserts is only what can be checked from inside
+the book --- that no source is cited, and that the reading is the author's.
+
+\subsection*{RE.2 --- the self-adjointness is a hypothesis, and the dimension it turns on is posited}
+
+\textbf{Published statements.} Two sites:
+\begin{quote}
+``Fractal dimension: $d_f = 13.7329$ (not exactly 14!)''
+
+``Boundary terms vanish when $d_f < 14$ (fractal cutoff). Result:
+$\mathcal{D}$ becomes essentially self-adjoint on fractal domain.''
+\end{quote}
+
+\textbf{The defect.} The two-line computation above the result produces
+``$+$ boundary terms'' and then disposes of them by fiat; no boundary term is
+evaluated, no operator domain is named, and essential self-adjointness has a
+precise criterion --- deficiency indices, or equivalently a dense range for
+$\mathcal{D} \pm i$ --- which is not checked. ``Result'' states a theorem. In the
+Lean companion the matching object is a typed proposition,
+\texttt{ShiabOperatorRegularized}, and
+\texttt{PF/Consciousness/WeinsteinGUResonantRescue.lean}'s own scope note
+records that ``we do NOT formalise the bounded-operator-norm bound
+$\|S_{\text{RQG}}\| \leq C \cdot e^{\pi/10}$ \ldots the typed Prop captures only
+the existence of a positive bound''. The value $d_f = 13.7329$ on which the whole
+argument depends is computed nowhere and occurs nowhere else in the book: a
+sweep of every \texttt{.tex} in the tree for $13.7329$, $13.73$, $13.7$ and the
+complement $0.2671$ returns this appendix only, twice, the second time as the
+rounded $13.73$ in the comparison table. The same sweep turns up something that
+is worth recording and that this revision does not explain: $13.7329 = 13 +
+0.7329$, and $0.7329$ is the Yang--Mills mass gap in GeV asserted three times in
+Appendix~\ref{app:brst} (RB.4). A dimensionless fractal dimension and a mass in
+GeV share four digits, neither is derived, and no passage in the book connects
+them. That is a coincidence with a hard-coded look; locating its origin is owed
+and is not attempted here.
+
+\textbf{Disposition.} Both displays and the numbers are kept. The dimension line
+now says the value is posited and that no computation of it appears in this
+appendix or anywhere else in the book, which is an absence this revision
+measured rather than assumed. The Result line now says it is a hypothesis,
+names the three things not done, and cites the companion's own scope note for
+the bound that is not formalized.
+
+\subsection*{RE.3 --- the anomaly cancellation cancels against a quantity that is never evaluated}
+
+\textbf{Published statements.} The claim, and the column it fills:
+\begin{quote}
+``This $1\%$ reduction exactly cancels the dimensional anomaly!''
+
+Table ``Geometric Unity: Standard vs Fractal'', Fractal GU column: ``Shiab
+operator: Essentially self-adjoint''; ``Anomaly: Canceled''; ``Ghost modes:
+Projected out''; ``Consistency: Resolved''.
+\end{quote}
+
+\textbf{The defect.} $\text{Anom} = c_2(F^{10}) - \text{ch}_2(\mathcal{O}^{14})$
+is displayed and then never evaluated, so there is no number for a $1\%$
+reduction to cancel. $R_f(\pi/3) = 0.9901$ is asserted. ``Exactly'' claims an
+arithmetic that is not performed, and the appendix never says what would count
+as cancellation. The table's right-hand column then presents four hypotheses in
+the grammar of results, which is worse than the sentence: a reader skimming the
+appendix reads the table and not the derivation. Ghost-mode projection, the
+third row, is asserted nowhere else in the appendix at all --- no projector is
+constructed.
+
+\textbf{Disposition.} The claim display, the $0.9901$ and the table are all
+kept. The exclamation is \emph{withdrawn}, quoted above, and replaced by a
+sentence saying that both the factor and the cancellation are asserted, that the
+anomaly is never evaluated so no quantity is on hand to cancel against, and that
+``exactly'' is doing no arithmetic. A sentence after the table states that the
+Fractal GU column records the appendix's hypotheses and not its results, and
+names all three.
+
+\subsection*{RE.4 --- a prediction put into Ronald Mallett's mouth}
+
+\textbf{Published statements.} The External Claim, and the mapping beneath it:
+\begin{quote}
+``Ronald Mallett's ring-laser model predicts microscopic frame-dragging effects
+producing closed timelike curves in a rotating metric.''
+
+``Within $T_\infty$, a torsion-like fractal curvature term $\tau_f$ modifies the Sagnac phase, introducing an additional timelike twist analogous to Mallett's prediction.''
+\end{quote}
+
+\textbf{The defect.} The section is headed ``External Claim'' and names a living
+physicist, and it cites nothing. Two papers of his sit in this book's own
+bibliography and neither is referenced here: \cite{mallett2000laserring} is
+``Weak gravitational field of the electromagnetic radiation in a ring laser'',
+\emph{Physics Letters A} \textbf{269} (2000) 214--217, and
+\cite{mallett2003timeloop} is ``The gravitational field of a circulating light
+beam'', \emph{Foundations of Physics} \textbf{33} (2003) 1307--1314. The titles
+are what those papers compute. The sentence as published compresses a
+weak-field computation and a closed-timelike-curve consequence into one
+attributed prediction and assigns the compound to ``Mallett's ring-laser
+model''. A second, smaller defect sits in the mapping: $\tau_f$ is introduced as
+``a torsion-like fractal curvature term'' and is defined nowhere in this book,
+which is why the predicted observable can only be stated as a proportionality.
+
+\textbf{Disposition.} The External Claim sentence is \emph{withdrawn} and quoted
+above. What replaces it names both papers by what they compute and cites them,
+says that the frame-dragging field of those papers is what the alignment is
+compared against, and states that the closed-timelike-curve consequence is given
+\textbf{without quotation from either paper} and that this appendix does not
+establish where in his work it is or is not asserted. \textbf{The repair is
+deliberately two-sided.} An earlier draft of this entry said the consequence was
+the appendix's own compression of Mallett's work; that would have been the same
+defect with the sign reversed --- taking a claim a living author may well hold
+and crediting it to this book. This revision has not read either paper, so it
+asserts neither direction and says only what it can see: there is no quotation
+and there was no citation. The mapping sentence now refers to the frame-dragging term
+those papers compute rather than to ``Mallett's prediction'', and says that
+$\tau_f$ is undefined in this book. The mechanism, the predicted observable, the
+falsification test and Pablo's ``$\triangle$ \emph{Proposed}'' status glyph are
+untouched --- that section is the honest part of the appendix and it is the
+model for the rest of it.
+
+\subsection*{RE.5 --- the conclusion declared Geometric Unity made consistent}
+
+\textbf{Published statements.} Both sentences of the Conclusion:
+\begin{quote}
+``Fractal resonance provides the missing regularization needed to make
+Geometric Unity mathematically consistent while preserving its core physical
+insights.''
+
+``The framework also provides a natural setting for exploring Mallett's frame-dragging predictions through fractal torsion effects.''
+\end{quote}
+
+\textbf{The defect.} It asserts the result of the whole appendix and the
+appendix does not reach it. The self-adjointness is a hypothesis (RE.2), the
+anomaly cancellation is asserted against an unevaluated quantity (RE.3), the
+ghost projection has no projector, and the fractal dimension the argument turns
+on is posited. ``The missing regularization'' also presupposes RE.1 --- that
+something was missing --- which is the book's reading and not a cited defect.
+
+\textbf{Disposition.} The sentence is \emph{withdrawn} and quoted above. The
+Conclusion now opens by saying that nothing in the appendix establishes that
+Geometric Unity is made mathematically consistent, names the three hypotheses
+and the posited dimension, and records that the three defects the appendix sets
+out to repair are this book's reading rather than claims cited to anyone. It
+then states what is offered --- a regularization \emph{proposal} and the shape
+of the consistency argument it would have to supply. The second sentence is
+kept, with two words changed and quoted above: ``a natural setting'' becomes
+``a setting'', since naturality is the thing in dispute, and ``Mallett's
+frame-dragging predictions'' becomes a citation to the two papers.
+
+\subsection*{RE.6 --- verification status of this appendix}
+
+Dated 2026-12-18.
+
+\begin{itemize}
+\item \textbf{NOT FORMALIZED.} The Shiab operator regularization. The companion
+  carries \texttt{ShiabOperatorRegularized} as a typed Prop conditional on RQG
+  inhabitation, and its file states that the operator-norm bound is not
+  formalized (\texttt{PF/Consciousness/WeinsteinGUResonantRescue.lean}).
+\item \textbf{POSITED.} $d_f = 13.7329$; $R_f(\pi/3) = 0.9901$; the $1\%$
+  figure. Measured absence: $13.7329$ occurs in no other \texttt{.tex} file in
+  this book.
+\item \textbf{ASSERTED.} Essential self-adjointness on the fractal domain;
+  the anomaly cancellation; the projection of ghost modes; the consistency of
+  the modified framework.
+\item \textbf{THE BOOK'S READING, now labelled as such.} The three defects of
+  Geometric Unity (RE.1), and the closed-timelike-curve consequence of the
+  ring-laser field (RE.4). Both are attribution repairs, and both are stated
+  with \emph{no} counter-claim about what either author holds --- the only
+  defensible form, since this revision read neither Weinstein's presentation nor
+  Mallett's papers.
+\item \textbf{PREDICTIONS, not derivations.} The $\sim 1\%$ deviation from
+  $SO(10)$, heavy gauge bosons at $10^{16}$ GeV, $\tau_p \sim 10^{36}$ years,
+  and the see-saw plus fractal correction for neutrino masses. The section
+  already calls them predictions; none is derived in the appendix and none
+  carries an error bar.
+\item \textbf{UNDEFINED SYMBOL.} $\tau_f$, on which the ring-laser alignment and
+  its falsification bound $|\tau_f| < 10^{-18}$ both depend.
+\item \textbf{CITATIONS, where there were none.} Four added:
+  \cite{weinstein2021} for the framework being read, and
+  \cite{mallett2000laserring} and \cite{mallett2003timeloop} for the ring-laser
+  field, twice. No citation was invented for a claim this revision could not
+  place.
+\end{itemize}

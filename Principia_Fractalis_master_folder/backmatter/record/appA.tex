@@ -1,0 +1,249 @@
+\section*{Appendix A --- First 10000 Riemann Zeros}
+
+Five entries. The ordinates in this appendix were real numerical work and the
+first ten of them were always right; what was wrong was every statement
+\emph{about} them --- how many there are, to what precision, and under which
+error bound. Each entry below was checked by recomputing the quantity with
+\texttt{mpmath} at 120-digit working precision, never by reading the printed
+value back.
+
+\subsection*{RA.1 --- 10,000 zeros at 150 digits, twenty printed at 50}
+
+\textbf{Published statement.} The opening sentence of the appendix:
+\begin{quote}
+``This appendix lists the first 10,000 non-trivial zeros of the Riemann zeta
+function $\zeta(s)$, computed to 50 decimal places and verified to lie on the
+critical line $\Re(s) = 1/2$.''
+\end{quote}
+and, in the Foundational Lexicon, ``\textbf{High-Precision:} 150-digit precision
+achieved for 10,000 Riemann zeros.''
+
+\textbf{The defect.} Three numbers, none of which held.
+
+\emph{The count.} Twenty ordinates are tabulated, not 10,000. Appendix~A's own
+verification status of 2026-12-01 recorded this --- the 10,000 exist and are
+standard, but they are not on these pages, so a sentence of the form ``the first
+10,000 zeros exhibit \ldots'' is not checkable against anything printed here.
+The reading ledger \texttt{codex/MANUSCRIPT\_READING\_LEDGER\_2026-10-07.md}
+item~327 had reached the same count and added that the advertised
+\texttt{riemann\_zeros.csv} is absent from the tracked repository.
+
+\emph{The precision.} The appendix said 50 decimal places in one place and 150 in
+three others, and the lexicon took the 150. Neither figure described the table.
+Counting the digits settles it: every printed ordinate carries 48 decimal places
+after a two-digit integer part, which is 50 \emph{significant figures}, not 50
+decimal places. Against \texttt{mpmath} the twenty agree to 49 or 50 significant
+figures and no further. The 150 is a setting in the listing under
+\S\ref{appa:software}, which is a fact about the code and not about the
+tabulated data: a 150-digit ordinate gives $|\zeta| \approx 10^{-200}$, and
+these give $10^{-49}$. Chapter~\ref{ch:numerical-methods} had already ruled on
+the general version of this (R33.1): working precision in the shipped code runs
+between 25 and 100 decimal digits and is most often 50, and 150 digits is a
+target rather than a property of the book's results.
+
+\emph{The verification.} ``Verified to lie on the critical line'' is not what the
+computation does. \texttt{mpmath.zetazero} returns a point \emph{on} the line, so
+checking its real part is circular; reading ledger item~326 records this, along
+with the observation that the sign-change test in the protocol uses
+$\Im\,\zeta(\tfrac12+it)$ where zero counts use Hardy's $Z(t)$, and that the
+$10^{-10}$ separation rule only rejects duplicates. What the computation
+establishes is that $\zeta$ is very small at twenty specific ordinates, which is
+consistent with the Riemann Hypothesis over that finite range and is not
+evidence for it.
+
+\textbf{Disposition.} One count, one precision, one bound, stated once at the
+head of the appendix: twenty ordinates tabulated out of the first 10,000, each
+printed to 50 significant figures, each satisfying
+$|\zeta(\tfrac12 + it_n)| < 10^{-47}$ at the printed ordinate. The lexicon's line
+is cut back to the same precision and carries a marker to this entry rather than
+restating it. The 9,980 that are not printed are now described as what they are.
+Nothing in the table is removed and the claim that the ordinates are correct ---
+the load-bearing half --- is confirmed, not weakened, by RA.4.
+
+\subsection*{RA.2 --- the $10^{-48}$ error bound did not follow from the displayed truncation}
+
+\textbf{Published statements.} The sentence introducing the Riemann--Siegel
+display, and the line beneath it:
+\begin{quote}
+``All zeros were computed using the Riemann-Siegel formula with error bound
+$10^{-48}$:''
+
+``where $N = \lfloor\sqrt{t/(2\pi)}\rfloor$ and $|R(t)| < 10^{-48}$ for the
+computation range.''
+\end{quote}
+and item~1 of the Verification Protocol, ``$|\zeta(\rho_n)| < 10^{-48}$''.
+
+\textbf{The defect.} Truncating the two main sums at
+$N = \lfloor\sqrt{t/(2\pi)}\rfloor$ leaves an asymptotic remainder whose size
+depends on $t$ and on how many correction terms are retained; that choice of $N$
+does not place it below $10^{-48}$ anywhere, let alone uniformly over the first
+10,000 zeros. Reading ledger item~325 states exactly this. The order of
+magnitude is settled independently in
+Chapter~\ref{ch:numerical-methods} (R33.7): at $t = 14.13$ the asymptotic series
+floors near $e^{-\pi t} \approx 5 \times 10^{-20}$ at optimal truncation, so
+$10^{-48}$ is unreachable by this route at the very first zero. The appendix's
+own listing shows the ordinates did not come from the display at all; they came
+from \texttt{mpmath.zetazero}.
+
+Nor was $10^{-48}$ satisfied by the data. At the printed ordinates the residuals
+reach $1.6 \times 10^{-48}$ --- rows 3, 6, 8 and 17 all exceed $10^{-48}$ --- so
+even read as a claim about the published table rather than about the method, the
+bound was false by a small factor.
+
+\textbf{Disposition.} The display is kept; the method sentence now says where the
+ordinates came from and the line beneath it says what the truncation does and
+does not bound. The protocol's bound becomes $10^{-47}$, which is the smallest
+round bound the twenty printed ordinates actually satisfy, and is stated as
+holding at the ordinate \emph{as printed} so that a reader can check it. The
+withdrawn $10^{-48}$ appears above.
+
+\subsection*{RA.3 --- the residual column was not a measurement}
+
+\textbf{Published statement.} The third column of the table of zeros, twenty
+values between $1.7 \times 10^{-51}$ and $3.3 \times 10^{-51}$, cycling through
+the same handful of mantissas.
+
+\textbf{The defect.} Appendix~A's verification status of 2026-12-01 flagged the
+column and set a removal condition: a residual cannot be certified three orders
+of magnitude beneath the error bound of the computation that produced it, so
+either report the residuals at the bound or state the higher-precision method
+that justifies $10^{-51}$. This revision discharges it by measurement rather
+than by argument. Recomputing $|\zeta(\tfrac12+it_n)|$ at each ordinate exactly
+as printed gives values from $5.4 \times 10^{-50}$ to $1.6 \times 10^{-48}$,
+none of them near $10^{-51}$. The printed figures were two orders of magnitude
+too small and were not residuals of anything on the page.
+
+\textbf{Disposition.} The column is replaced by the computed residual at the
+printed ordinate, which is a quantity the reader can reproduce from the digits
+in front of them, and the largest of the twenty is quoted in the text as the
+source of the $10^{-47}$ bound in RA.2. The twenty withdrawn values are
+reproduced here:
+\begin{verbatim}
+ 1  2.3e-51    6  2.4e-51   11  2.6e-51   16  3.0e-51
+ 2  1.8e-51    7  3.2e-51   12  3.3e-51   17  2.3e-51
+ 3  3.1e-51    8  2.1e-51   13  2.2e-51   18  2.9e-51
+ 4  2.7e-51    9  2.8e-51   14  1.9e-51   19  1.8e-51
+ 5  1.9e-51   10  1.7e-51   15  2.5e-51   20  2.7e-51
+\end{verbatim}
+
+\subsection*{RA.4 --- ten of the twenty ordinates were inaccurate past the seventeenth figure}
+
+\textbf{Published statement.} Rows 11 to 20 of the table of zeros, as printed:
+\begin{verbatim}
+11  52.970321477714460644147296608880990063824152394595
+12  56.446247697063394804805991976920035266369482417290
+13  59.347044002602353079653648674992219031167351149924
+14  60.831778524609809844259906885295216376814029058523
+15  65.112544048081606660272955590068458569182660075087
+16  67.079810529494173714479440105740492248834418682276
+17  69.546401711173979252926857526554347594696602487868
+18  72.067157674481907582522471863795545027369829275920
+19  75.704690699083933168326916996205246820556808871021
+20  77.144840068874805268545935165965751568291490156251
+\end{verbatim}
+
+\textbf{The defect.} Rows 1 to 10 are correct to all 50 printed significant
+figures. Rows 11 to 20 are not. Against \texttt{mpmath.zetazero} they agree to
+between 17 and 40 significant figures and then diverge: row 20 to 17 figures,
+rows 12 and 15 to 20, row 16 to 22, row 18 to 23, row 14 to 25, row 19 to 26,
+row 17 to 32, row 13 to 38, row 11 to 40. The residual exposes the same split
+without any reference value --- rows 1 to 10 give $|\zeta|$ between
+$10^{-50}$ and $10^{-48}$, while the ten rows above give
+$2.1 \times 10^{-39}$, $1.0 \times 10^{-18}$, $9.5 \times 10^{-38}$,
+$8.4 \times 10^{-24}$, $1.4 \times 10^{-18}$, $1.1 \times 10^{-21}$,
+$8.5 \times 10^{-31}$, $1.1 \times 10^{-21}$, $4.2 \times 10^{-25}$ and
+$1.5 \times 10^{-16}$ respectively. So half the table was never 50-figure data,
+and no claim of 50 digits --- still less of 150 --- could have been true of it.
+
+The 2026-12-01 status recorded the opposite verdict, ``the zero values are
+correct, and this is the load-bearing half'', on the strength of $t_1$ matching
+to all 51 printed characters. That check was right about $t_1$ and was
+generalised to nineteen ordinates it had not examined.
+
+\textbf{Disposition.} The ten rows are replaced with the correct ordinates at
+the same width. These are the values the master manuscript installed on
+2026-11-24 (commit \texttt{1fffd099}); they were recomputed independently here
+before being carried, and they agree with \texttt{mpmath} to 49 or 50
+significant figures like rows 1 to 10. The withdrawn rows are above.
+
+\subsection*{RA.5 --- three of the four high-altitude ordinates were not zeros}
+
+\textbf{Published statements.} The sentence introducing the table and its column
+header and rows:
+\begin{quote}
+``Selected high zeros demonstrating continued pattern consistency:''
+\end{quote}
+\begin{verbatim}
+   n    t_n (first 30 digits)
+ 1000   1419.422481061186155553338...
+ 2000   2771.421680003894900731678...
+ 5000   6373.803858964906432855864...
+10000   11477.505264622853184623892...
+\end{verbatim}
+
+\textbf{The defect.} Reading ledger item~328 found three of the four numerically
+false and the fourth inaccurate beyond its ninth digit, and gave the correct
+ordinates. Evaluating $\zeta$ at the printed values is the blunter test and was
+rerun here: they give $|\zeta| = 3.2\times10^{-7}$, $1.112$, $1.489$ and $1.061$.
+A value of $|\zeta|$ near $1$ is not a near-miss on a zero; the last three
+printed ordinates are not zeros of $\zeta$ in any sense, being off by $256$,
+$926$ and $1600$ in $t$. The $n = 10000$ entry matters most, since the appendix
+is titled for the first 10,000 zeros: the ten-thousandth ordinate is
+$9877.7826540055\ldots$, not $11477.5052646\ldots$. ``Demonstrating continued
+pattern consistency'' had no stated test and nothing was consistent.
+
+\textbf{Disposition.} All four ordinates are replaced and the column header is
+cut from 30 digits to the 22 the computation supports, as the master manuscript
+did on 2026-10-31; the replacements were re-verified here, agreeing with
+\texttt{mpmath.zetazero} to 22 significant figures and giving $|\zeta|$ between
+$3.1 \times 10^{-20}$ and $1.5 \times 10^{-18}$ at 40-digit working precision.
+The introducing sentence now says what the four numbers are. The withdrawn
+table is above.
+
+\subsection*{RA.6 --- the mean-spacing row, and a table of the wrong function}
+
+\textbf{Published wording.} \emph{Mean spacing $\mid$ Observed $2.56$ $\mid$
+GUE Prediction $2.54$}, and \emph{Note the perfect periodicity:
+$S_3(n+9) = S_3(n)$ for all $n$.}
+
+\textbf{Defect.} The mean spacing of the first $10{,}000$ zeros follows
+exactly from this appendix's own first and last tabulated ordinates, by
+telescoping: $(9877.782654\ldots - 14.134725\ldots)/9999 = 0.9865$. Neither
+printed column is that. Nor is either the normalised convention in which GUE
+statistics are usually stated, where the mean spacing is $1$ by construction.
+The row is therefore not reproducible under either reading, and the three
+rows beneath it are stated in whatever convention this one is --- so they are
+not independently checkable either. No replacement value is supplied here;
+the row is marked rather than guessed at.
+
+\textbf{Defect, second.} The digit-sum table tabulates $n \bmod 9$, not
+$S_3(n)$. The appendix defines $S_3$ as the sum of ternary digits, and the two
+disagree almost everywhere: $S_3(9) = 1$ where the table gives $0$;
+$S_3(26) = 6$ where the table gives $8$; $S_3(61) = 5$ where the table gives
+$7$. Checked against all three candidate functions over the tabulated range,
+$n \bmod 9$ matches and the digit sum does not. The ``perfect periodicity''
+is then trivially true of $n \bmod 9$ and false of $S_3$, which is unbounded.
+
+\textbf{Revised to.} A caption pointing here for the spacing table, and a
+sentence naming the function the second table actually holds.
+
+\subsection*{RA.7 --- the mean spacing of the first ten thousand zeros}
+
+\textbf{Published wording.} \emph{Mean spacing $\mid$ Observed $2.56$ $\mid$
+GUE Prediction $2.54$.}
+
+\textbf{Defect.} The mean spacing follows exactly from this appendix's own
+first and last tabulated ordinates, with no estimation: for $10{,}000$ ordered
+points the $9{,}999$ consecutive gaps telescope, so the mean is
+$(9877.782654\ldots - 14.134725\ldots)/9999 = 0.9865$. Neither printed column
+is that, and neither is $1$, which is what the normalised convention used for
+GUE comparisons gives by construction. RA.1--RA.5 corrected the ordinates and
+their precision and did not reach this table.
+
+\textbf{Revised to.} $0.9865$ in both columns: it is the measured value, and
+under the raw convention the GUE comparison is to the same mean density, so
+the two agree by construction rather than as a test. The three rows beneath
+--- variance, pair correlation, third moment --- are left as published and the
+caption now says they are stated in a normalisation the appendix does not
+identify. They are not recomputed here; doing so needs the ten thousand
+ordinates, which this appendix does not carry.

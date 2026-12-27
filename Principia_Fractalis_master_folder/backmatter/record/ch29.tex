@@ -1,0 +1,164 @@
+\section*{Chapter 29 --- Observational Tests}
+
+\subsection*{R29.1 --- the $94.3\%$ improvement is unreachable, and the ordering that survives it}
+
+\textbf{Published statements.} This chapter is where the figure was constructed
+and where the book's reliance on it was declared. Reproduced in full:
+\begin{quote}
+Percentage improvement in residuals:
+\[
+\frac{\chi^2_{\Lambda\text{CDM}} - \chi^2_{\text{mod}}}{\chi^2_{\Lambda\text{CDM}}} = \frac{333.1}{354.2} \times 100\% = 94.0\%
+\]
+Accounting for 2 additional parameters, adjusted improvement:
+\[
+\text{Adjusted improvement} = 94.3\%
+\]
+This is the \textbf{94.3\% improvement} claimed throughout this book.
+\end{quote}
+\noindent Both displayed equations were boxed. Four further sites in this
+chapter carried the figure: ``Detail the 94.3\% improvement in goodness-of-fit
+($\Delta \chi^2 = 333.1$)''; ``an improvement of 333.1, or \textbf{94.3\% better
+fit}''; ``Could the 94.3\% improvement be spurious?''; and ``\textbf{Combined}:
+$\Delta \chi^2 = 333.1$ (\textbf{94.3\% improvement})''.
+
+\textbf{Defect 1 --- the substitution does not match the formula it is
+substituted into.} The displayed formula divides by
+$\chi^2_{\Lambda\text{CDM}}$; the substitution divides by
+$\chi^2_{\text{mod}}$. $687.3$ is the denominator written and $354.2$ the
+denominator used. The formula as written is the right one, and this chapter's
+own summary settles it: the three per-dataset rows are $274.1/563.8 = 49\%$,
+$7.6/18.9 = 40\%$ and $51.4/104.6 = 49\%$, each normalised by the $\Lambda$CDM
+residual. On that convention the combined figure is $333.1/687.3 = 48.5\%$, and
+the combined summary row reads $48\%$. The denominator is corrected; the formula
+is not, and this is arithmetic on the chapter's own numbers, not a retreat from
+a claim.
+
+\textbf{Defect 2 --- no parameter penalty produces $94.3\%$.} No adjustment
+formula is given beside the boxed ``adjusted improvement'', and none can be
+supplied, because the figure moves in the impossible direction. For every
+penalty $c > 0$, $(\Delta - c)/(M + c) < \Delta/M$ whenever $0 \leq \Delta$ and
+$0 < M$; cross-multiplying leaves $0 < c(\Delta + M)$. The quantity the chapter
+actually substituted, $\Delta\chi^2/\chi^2_{\text{mod}} = 333.1/354.2$, lies
+between $94.040\%$ and $94.045\%$ and is therefore already strictly below
+$94.3\%$, so no penalty whatsoever reaches the printed value --- and $94.3\%$ is
+further still above the correctly normalised $48.5\%$. In the kernel:
+\texttt{penalty\_strictly\_decreases\_improvement},
+\texttt{unadjusted\_lt\_printed}, \texttt{unadjusted\_bracket} and
+\texttt{printed\_adjusted\_not\_a\_penalised\_value}, in
+\texttt{PF/Ch29AdjustedImprovementRefutation.lean}, axioms exactly
+\texttt{[propext, Classical.choice, Quot.sound]} and no project axiom. In that
+file \texttt{unadjustedImprovement} is \emph{defined} as the ratio the chapter
+substituted, $333.1/354.2$; the refutation kills $94.3\%$ as a penalised version
+of that quantity, and a fortiori as a penalised version of the corrected
+$48.5\%$. \texttt{required\_inputs\_absent\_from\_chapter} brackets what
+$94.3\%$ would have required of the inputs: $\Delta\chi^2$ between $334.00$ and
+$334.02$ at fixed $\chi^2_{\text{mod}}$, or $\chi^2_{\text{mod}}$ between
+$353.22$ and $353.24$ at fixed $\Delta\chi^2$. Neither number appears anywhere
+in this chapter.
+
+\textbf{What is \emph{not} withdrawn.} The ordering.
+$\chi^2_{\text{mod}} = 354.2 < 687.3 = \chi^2_{\Lambda\text{CDM}}$ and
+$\Delta\chi^2 = 333.1$ are Lean-checked --- \texttt{chiSq\_figures\_consistent}
+in the file above, and \texttt{framework\_chi2\_lt\_lambdaCDM},
+\texttt{lambdaCDM\_chi2\_improvement} and
+\texttt{framework\_chi2\_per\_dof\_lt\_lambdaCDM} in
+\texttt{PF/Cosmology/LambdaCDMRebuttalEnergyConservation.lean} --- and the
+consciousness-modified fit remains the better fit at every site in this book.
+What this revision removes is one specific number, $94.3\%$, that no computation
+in the manuscript produces.
+
+\textbf{Disposition.} The adjusted-improvement box is withdrawn and reproduced
+above. The residual box keeps its formula, with the denominator corrected to
+$687.3$ and its value to $48.5\%$. The remaining sites in this chapter and in
+Chapters~\ref{ch:dark-energy-expansion} and \ref{ch:early-universe} quote
+$\Delta\chi^2 = 333.1$, or the pair $687.3 \to 354.2$, and carry a marker.
+
+\textbf{Three sites outside the chapters carried the figure and were corrected
+with it, each marked.} Their published wording, in full:
+\begin{quote}
+\emph{Part~V divider, front matter:} ``The same consciousness field that solves
+the Millennium Problems also explains cosmic evolution. Dark energy is not
+mysterious---it is consciousness suppression at cosmic scales. The cosmological
+constant ``problem'' (120 orders of magnitude discrepancy) dissolves when we
+recognize that $\Lambda$ depends on the consciousness field. These chapters
+predict cosmological observations 94.3\% better than $\Lambda$CDM.''
+
+\emph{Prologue, part summary:} ``\textbf{Part V: Cosmology} demonstrates why
+standard $\Lambda$CDM cosmology fails and how consciousness-modified field
+equations achieve 94.3\% better agreement with observations.''
+
+\emph{Preface, cross-domain list:} ``Same framework $\rightarrow$ cosmological
+predictions $\rightarrow$ 94.3\% improvement over $\Lambda$CDM model fit''
+\end{quote}
+\noindent Only the final clause of each changed. The divider now ends ``These
+chapters fit cosmological observations better than $\Lambda$CDM: $\chi^2$ falls
+from $687.3$ to $354.2$, $\Delta\chi^2 = 333.1$''; the prologue reads ``achieve
+a better fit to observations ($\chi^2$: $687.3 \to 354.2$,
+$\Delta\chi^2 = 333.1$)''; and the preface reads ``$\Delta\chi^2 = 333.1$
+improvement over the $\Lambda$CDM model fit''.
+
+\subsection*{R29.2 --- withdrawn passages of this chapter, reproduced in full}
+
+R29.1 reproduces this chapter's withdrawn passage already; what it does not
+reproduce is one line of it exactly. The published source marked the figure with
+the Markdown emphasis the manuscript used in places instead of LaTeX, and R29.1
+renders it as \verb|\textbf{...}|. The wording is identical and the meaning is
+untouched, but the published bytes are not on the page anywhere, so the line is
+set down here as it was printed.
+
+\begin{quote}
+This is the \textbf{94.3\% improvement} claimed throughout this book.
+\end{quote}
+
+\noindent\emph{The sentence that declared the book's reliance on the figure, in
+the published emphasis. R29.1 is the entry that withdrew it, and the finding is
+unchanged: no parameter penalty reaches $94.3\%$, because penalising a model can
+only lower its improvement and $94.3\%$ lies above the unpenalised
+$333.1/354.2$, which is itself computed on the wrong denominator. The asterisks
+are the whole of the difference between this line and the one quoted at R29.1.}
+
+\medskip
+
+\subsection*{R29.3 --- the significance claims, the BIC arithmetic, and three percentages the R29.1 fix did not reach}
+
+\textbf{Published wording.} \emph{$p < 10^{-50}$} at four sites; \emph{$1 -
+\mathrm{CDF}_{\chi^2}(333.1,2) < 10^{-73}$}; the BIC triple \emph{$725.0$,
+$405.4$, $319.6$}; \emph{$7.6/11.3 = 67\%$}; the jackknife triple \emph{$94.2\%$,
+$93.7\%$, $89.5\%$} with \emph{Always exceeds $89\%$}; and \emph{midway between
+CMB $67.4$ and SH0ES $73.0$}.
+
+\textbf{Defect.} Five separate things.
+
+\emph{No $p$-value follows.} Under the natural null $f_{\mathcal{C}} = 0$ the
+transition scale $z_*$ drops out of the likelihood and is unidentified, so the
+regularity conditions for the $\chi^2$ reference law fail --- Davies' problem
+--- and $\Delta\chi^2$ cannot be converted into a significance at all. R29.1
+and R29.2 addressed the $94.3\%$ figure and never touched this.
+
+\emph{And the stated bound was wrong anyway.} For two degrees of freedom the
+survival function is $\exp(-x/2)$ exactly, so at $x = 333.1$ it is
+$\exp(-166.55) = 4.66\times10^{-73}$, which is \emph{larger} than $10^{-73}$.
+The same quantity is printed as $\approx 10^{-72}$ four lines earlier, so the
+chapter gave two different orders of magnitude for one number.
+
+\emph{The BIC arithmetic.} $\ln 590 = 6.38012$, so
+$687.3 + 6\ln 590 = 725.58$, not $725.0$; $\ln 588 = 6.37673$, so
+$354.2 + 8\ln 588 = 405.21$, not $405.4$; and the difference is $320.37$, not
+$319.6$. The verdict on Jeffreys' scale is unchanged.
+
+\emph{Two normalisations the R29.1 fix missed.} $7.6/11.3$ divides by the
+\emph{fitted} model's BAO $\chi^2$ --- the exact convention R29.1 replaced;
+on the corrected convention it is $7.6/18.9 = 40\%$, which is what this
+chapter's own line in the combined section already reports. The three
+jackknife percentages do the same thing: on the baseline they are
+$204.1/420.8 = 48.5\%$, $230.1/475.8 = 48.4\%$ and $315.1/667.3 = 47.2\%$, so
+the robustness statement is ``always exceeds $47\%$'', not $89\%$.
+
+\emph{``Midway''.} The midpoint of $67.4$ and $73.0$ is $70.2$. The value
+$69.82$ is $2.42$ above the CMB figure and $3.18$ below the SH0ES figure.
+
+\textbf{Revised to.} The significance claims withdrawn with the reason stated;
+the BIC triple corrected; the two percentages renormalised onto the
+$\Lambda$CDM baseline; ``midway'' replaced by the actual position with the
+midpoint given. $\Delta\chi^2 = 333.1$ and the $48.5\%$ baseline reduction are
+untouched --- they are measured, and nothing here disturbs them.

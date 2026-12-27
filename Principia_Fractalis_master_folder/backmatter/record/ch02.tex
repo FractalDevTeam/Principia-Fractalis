@@ -1,0 +1,233 @@
+\section*{Chapter 2 --- Complex Analysis Foundations}
+
+Chapter 2 is classical complex analysis, and the corrections below are
+corrections of \emph{mathematics}, not of framing. Each was recomputed
+independently before the chapter text was changed; the numerical checks are
+reproduced here so a reader can repeat them.
+
+\subsection*{R2.1 --- the binomial series had no convergence hypothesis}
+
+\textbf{Published statement.} \emph{Let $s \in \C \setminus \Z$ and
+$w \in \C \setminus (-\infty, 0]$. Under analytic continuation corresponding to
+$w \mapsto w + 2\pi i m$ (where $m \in \Z$), the fractional power transforms as
+$w^{s-1} \mapsto (w + 2\pi i m)^{s-1} = \sum_{k=0}^{\infty} \binom{s-1}{k}
+(2\pi i m)^k w^{s-1-k}$ \ldots\ This is a genuinely nonlinear dependence on $m$:
+all powers $m^k$ appear for $k \geq 0$.}
+
+\textbf{Defect.} The expansion is in powers of $2\pi i m / w$ and so requires
+$|w| > 2\pi|m|$; no hypothesis was given. Recomputed at $m = 1$: the ratio
+$|2\pi i/w|$ is $6.28$ at $w = 1$, $62.8$ at $w = 0.1$, and $6283$ at
+$w = 10^{-3}$. The series therefore \emph{diverges} throughout the regime
+$w \to 0$ that Corollary~\ref{cor:Li-monodromy} takes --- it was unavailable
+exactly where it was being used. The closed form $(w + 2\pi i m)^{s-1}$ needs no
+such restriction.
+
+\textbf{Revised to.} The hypothesis $|w| > 2\pi |m|$ is stated, the closed form
+separated from the series, and the lemma's hypothesis weakened from
+$s \notin \Z$ to the $s \notin \Z_{\geq 1}$ that the argument actually needs
+(see R2.2). \textbf{The overlay's scope remark is reproduced here in full:}
+
+\begin{quote}
+\begin{remark}[Scope of the series, 2026-10-03]
+\label{rem:frac-nonlinear-scope-2026-10-03}
+The hypothesis $|w| > 2\pi|m|$ is what makes the binomial series converge, since
+the expansion is in powers of $2\pi i m/w$; earlier printings omitted it. The
+\emph{closed form} $(w + 2\pi i m)^{s-1}$ needs no such restriction --- only the
+series does, and with it the reading ``all powers $m^k$ appear''.
+
+This matters because the regime of interest near $z = 1$ is $w \to 0$ with
+$m = 1$, where $|2\pi i/w| \to \infty$ and the series \emph{diverges}. The series
+form of this lemma is therefore \textbf{not available} in the limit that
+Corollary~\ref{cor:Li-monodromy} takes, and that corollary no longer invokes it
+--- see Remark~\ref{rem:monodromy-correction-2026-10-03}.
+\end{remark}
+\end{quote}
+
+\subsection*{R2.2 --- ``if $s \in \Z$'' should be $s \in \Z_{\geq 1}$}
+
+\textbf{Published wording.} \emph{If $s \in \Z$, then $\binom{s-1}{k} = 0$ for
+$k \geq s$, so the binomial series truncates. The dependence on $m$ becomes a
+polynomial of degree $s-1$, not an infinite series. This is why $s \notin \Z$ is
+crucial for the P vs NP argument.}
+
+\textbf{Defect.} False for $s \leq 0$. Recomputed, $\binom{s-1}{k}$ for
+$k = 0,\ldots,5$: at $s = 3$, $(1, 2, 1, 0, 0, 0)$ --- truncates; at $s = 1$,
+$(1, 0, 0, 0, 0, 0)$ --- truncates; at $s = 0$, $(1, -1, 1, -1, 1, -1)$ ---
+never vanishes; at $s = -1$, $(1, -2, 3, -4, 5, -6)$ --- never vanishes.
+Vanishing requires $s-1$ to be a \emph{non-negative} integer. ``Polynomial of
+degree $s-1$'' is meaningless for $s \leq 0$.
+
+\textbf{Revised to.} $s \in \Z_{\geq 1}$, with the two counterexample
+coefficient families stated, and the needed hypothesis given as
+$s \notin \Z_{\geq 1}$ --- which is also the hypothesis of
+Theorem~\ref{thm:Li-expansion}, so the chapter is now internally consistent.
+$s \notin \Z$ was stronger than necessary.
+
+\subsection*{R2.3 --- the monodromy about $z = 1$ was the wrong monodromy}
+
+This is the substantive error in the chapter.
+
+\textbf{Published statement.} \emph{Continuing once positively around $z = 1$
+corresponds to $w \mapsto w + 2\pi i$. By Lemma~\ref{lem:frac-nonlinear}, the
+jump of $\Li_s$ across the cut involves the full binomial series in $(2\pi i)$
+when $s \notin \Z$: $\Delta \Li_s(e^{-w}) = \Gamma(1-s)[(w + 2\pi i)^{s-1} -
+w^{s-1}]$. This is nonlinear in the winding number, which is the basis for
+distinguishing P from NP complexity classes.}
+
+\textbf{Defect, first step.} $w \mapsto w + 2\pi i$ is the monodromy of $\Log$
+about $z = \mathbf{0}$. At $z = 1$ the function $\Log$ is holomorphic and
+single-valued; what happens there is that $w = -\Log z$ has a \emph{simple
+zero}. Verified numerically: at $z = 1.001$, $-\Log z = -0.00099950$ against
+$(1-z) + (1-z)^2/2 = -0.00099950$; at $z = 1.01$, $-0.00995033$ against
+$-0.00995000$. A positive loop of $z$ about $1$ therefore carries $w$ once about
+$0$, advancing $\arg w$ by $2\pi$.
+
+\textbf{Defect, second step.} The consequence is that $w^{s-1}$ is multiplied by
+$e^{2\pi i (s-1)}$ --- a \emph{pure phase}. At $s = 1/2$, $m = 1$ the factor is
+exactly $-1$. The jump is not a binomial series in $2\pi i$, and the series the
+corollary invoked diverges in this limit anyway (R2.1).
+
+\textbf{Cost to the programme, stated plainly.} The qualitative input survives:
+the monodromy is nontrivial precisely for $s \notin \Z$, so a non-integer
+resonance exponent does distinguish continuations in a way an integer one
+cannot. What does \emph{not} survive is the stronger reading --- that the
+winding number enters through ``all powers $m^k$''. It enters as the phase
+$e^{2\pi i m(s-1)}$. Any downstream argument requiring polynomial or
+higher-order dependence on $m$ is not supported by this corollary. The corollary
+is corrected, not withdrawn.
+
+\textbf{The overlay's correction remark is reproduced here in full:}
+
+\begin{quote}
+\begin{remark}[Correction, 2026-10-03: the monodromy is multiplicative]
+\label{rem:monodromy-correction-2026-10-03}
+Earlier printings asserted that a loop around $z = 1$ corresponds to
+$w \mapsto w + 2\pi i$ and concluded, via
+Lemma~\ref{lem:frac-nonlinear}, that the jump ``involves the full binomial
+series in $(2\pi i)$''. Both steps fail.
+
+\textbf{Why $w \mapsto w + 2\pi i$ is the wrong substitution.}
+$w \mapsto w + 2\pi i$ is the monodromy of $\Log$ about $z = \mathbf{0}$, where
+$\Log$ is multivalued. At $z = 1$ the function $\Log$ is \emph{holomorphic and
+single-valued}; what happens there is that $w = -\Log z$ has a \textbf{simple
+zero},
+\begin{equation}
+w = (1-z) + \tfrac{1}{2}(1-z)^2 + \cdots,
+\end{equation}
+so a positive loop of $z$ about $1$ carries $w$ once around $0$ and advances
+$\arg w$ by $2\pi$. A fractional power then picks up the factor
+$e^{2\pi i (s-1)}$, which is what Equation~\texttt{eq:Li-monodromy-corrected}
+records. The regular series of Theorem~\ref{thm:Li-expansion} is a power series
+in $w$ and so returns to itself.
+
+\textbf{Consistency check.} For real $x > 1$ the classical discontinuity is
+$\Li_s(x + i0) - \Li_s(x - i0) = 2\pi i (\ln x)^{s-1}/\Gamma(s)$, which agrees
+with the second form of \texttt{eq:Li-monodromy-corrected} up to the branch
+determination of $(-1)^{s-1}$ --- the two differ only in how $\arg w$ is assigned
+on the negative real axis, and we do not rely on that choice below.
+
+\textbf{What this costs the P vs NP argument.} The qualitative input survives:
+the monodromy about $z = 1$ is nontrivial exactly for $s \notin \Z$, so a
+non-integer resonance exponent does distinguish continuations in a way an integer
+one cannot. What does \emph{not} survive is the stronger reading --- that the
+winding number enters through ``all powers $m^k$'' of a binomial series. It does
+not; it enters as the phase $e^{2\pi i m(s-1)}$. Any downstream argument that
+needs genuine polynomial or higher-order dependence on $m$, rather than a phase,
+is not supported by this corollary, and
+Remark~\ref{rem:frac-nonlinear-scope-2026-10-03} records that the series it
+appealed to diverges in this limit anyway. The corollary is corrected, not
+withdrawn.
+\end{remark}
+\end{quote}
+
+\subsection*{R2.4 --- the logarithmic singularity was a power, not a product}
+
+\textbf{Published wording.} \emph{When $s \in \mathbb{N}$, the term
+$\Gamma(1-s)$ has a pole, and the expansion includes logarithmic terms:
+$\Li_s(e^{-w}) = \frac{(-1)^{s-1}}{(s-1)!}(\log w)^{s-1} +
+\text{(regular terms)}$. This is why the nonlinearity argument requires
+$s \notin \Z$.}
+
+\textbf{Defect.} The singularity is $w^{\,n-1}\log w$ --- a product --- not
+$(\log w)^{n-1}$. Recomputed at $n = 2$, $w = 10^{-3}$: the true value, from the
+defining series $\Li_2(x) = \sum x^k/k^2$ at $x = e^{-w}$, is
+$\Li_2(e^{-w}) = 1.6370260616$; the corrected expansion
+\eqref{eq:Li-integer} gives $1.6370260616$, agreeing to ten digits; the printed
+form gives $(\log w)^1$ with sign, i.e.\ $6.9077552790$ --- wrong by $5.27$, and
+divergent as $w \to 0$ where the true value is finite at $\zeta(2) = 1.6449$.
+At $n = 1$ the printed form degenerates to $(\log w)^0 = 1$, against the true
+$\Li_1(e^{-w}) = -\log(1 - e^{-w}) = 6.908255$ at the same $w$.
+
+\textbf{Revised to.} The Wood/Zagier expansion \eqref{eq:Li-integer} with the
+harmonic number $H_{n-1}$, and the observation that it is at the \emph{positive}
+integers that $\Gamma(1-s)$ has its poles --- which is the reason the chapter's
+hypothesis is $s \notin \Z_{\geq 1}$ throughout.
+
+\subsection*{R2.5 --- ``the mathematical reason why'' $P \neq NP$}
+
+\textbf{Published wording.} \emph{The key insight: nonlinearity under winding
+(Lemma~\ref{lem:frac-nonlinear}) is not a technical detail---it is the
+mathematical reason why nondeterministic computation cannot be efficiently
+simulated by deterministic algorithms.}
+
+\textbf{Defect.} Not established in this chapter, nor anywhere in the corpus.
+The lemmas are true; the bridge from ``fractional powers are nonlinear under
+winding'' to a statement about computation is the open content of
+Chapter~\ref{ch:p-vs-np}. After R2.3 the available dependence on the winding
+number is a phase, which is weaker than such an argument would require.
+
+\textbf{Revised to.} Stated as the framework's programme, with the word
+\emph{hypothesis} in the sentence and the phase-versus-polynomial point made
+explicit.
+
+\subsection*{R2.6 --- the same claim, re-asserted in the chapter's framing}
+
+Corrections R2.1--R2.5 repaired the body. Three further passages asserted the
+\emph{uncorrected} versions in the chapter's framing furniture, where a reader
+meets them \emph{before} reaching any correction. This is the pattern the whole
+revision exists to remove, and it is why corrections belong in the text rather
+than in a note underneath it.
+
+\textbf{Opening objectives box.} Published: \emph{``The key insight:
+nonlinearity under winding ($w \mapsto w + 2\pi i m$ for $s \notin \Z$) is what
+distinguishes P from NP.''} One sentence carrying three corrected defects --- the
+substitution belongs to $z = 0$ not $z = 1$ (R2.3), the hypothesis should be
+$s \notin \Z_{\geq 1}$ (R2.2), and the complexity conclusion is the overclaim of
+R2.5. Revised to state Corollary~\ref{cor:Li-monodromy}'s actual content, with
+the complexity reading named as a hypothesis of
+Chapter~\ref{ch:p-vs-np}.
+
+\textbf{Section introduction (Analytic Continuation and Monodromy).} Published:
+\emph{``essential for understanding the nonlinearity that separates P from
+NP.''} Same overclaim. Revised to point at the monodromy results the section
+actually supports.
+
+\textbf{Summary and Looking Ahead, item 4.} Published: \emph{``Winding action
+$w \mapsto w + 2\pi i m$ induces \textbf{nonlinear} monodromy for $s \notin \Z$
+(Lemma~\ref{lem:frac-nonlinear}).''} Not flatly false --- that \emph{is} the
+winding action on $\Log$ about $z = 0$ --- but it merges the two monodromies the
+chapter now distinguishes, drops the convergence hypothesis, and uses the
+superseded $s \notin \Z$. A summary is where a referee skims. Split into two
+bullets: the winding action and its nonlinear series on one, and the $z = 1$
+monodromy as a \emph{phase} on the other.
+
+\subsection*{R2.7 --- verification status of this chapter}
+
+Every theorem in Chapter 2 is classical complex analysis --- Cauchy--Goursat,
+the Cauchy integral formula, Morera, Liouville, Schwarz, the identity and
+monodromy theorems, the winding action on $\Log$, the polylogarithm expansion
+and its monodromy, Abel's theorem --- proved in the text or cited. None is part
+of this project's Lean~4 corpus, and none needs to be. The sole non-classical
+content is the interpretive bridge to complexity, which is R2.5. The status
+block the first revision pass bolted into the chapter body is reproduced here in
+full, unaltered:
+
+\begin{quote}
+\par\medskip\noindent \textbf{Verification status (2026-07-23).}
+To hold this chapter to the standard of the machine-checked corpus:
+\begin{itemize}
+\item \textbf{STANDARD MATHEMATICS} --- every theorem in this chapter (Cauchy--Goursat, the Cauchy integral formula, Morera, Liouville, Schwarz, the identity and monodromy theorems, the winding action $\Log z \mapsto \Log z + 2\pi i m$, the nonlinearity of $w^{s-1}$ under winding for $s\notin\Z$ (Lemma~\ref{lem:frac-nonlinear}), the polylogarithm singular expansion (Theorem~\ref{thm:Li-expansion}) and its monodromy (Corollary~\ref{cor:Li-monodromy}), and Abel's theorem) is classical complex analysis. These are correct, standard results proved or cited by reference; none is part of --- nor needs to be part of --- the project's Lean~4 kernel corpus.
+\item \textbf{CONDITIONAL REDUCTION / ASSERTED} --- the interpretive claim that this analytic nonlinearity ``is the mathematical reason'' that $P\neq NP$ is \emph{not} established in this chapter and does not follow from these lemmas alone. The lemmas are true; the bridge from ``fractional powers are nonlinear under winding'' to ``nondeterministic computation cannot be efficiently simulated'' is the open content of Chapter~\ref{ch:p-vs-np}, where it rests on unproven framework hypotheses. Treat the winding/complexity link as an asserted programme, not a proof.
+\end{itemize}
+\end{quote}
+

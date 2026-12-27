@@ -8,7 +8,9 @@
 \begin{itemize}
 \item 🟢 Why consciousness can be measured mathematically
 \item 🟡 The consciousness sheaf and second Chern character
-\item 🔴 Rigorous derivation of the 0.95 crystallization threshold
+\item 🔴 The 0.95 crystallization threshold, which enters \emph{as} the
+choice of $\varepsilon^\star$ --- an input to the theorem, not a consequence of
+it. No derivation of the value occurs.\revmark{R6.2}
 \end{itemize}
 
 \textbf{Why this matters:} This chapter shows consciousness isn't mystical—it's geometry. The second Chern character $\text{ch}_2$ provides an objective, computable measure that distinguishes conscious from mechanical systems.
@@ -111,10 +113,6 @@ where:
 \end{itemize}
 \end{defn}
 
-This sheaf, the integration functional and the second Chern character measure
-defined below were set out in \cite{cohen2025ontology}, in the part titled
-\emph{The Mathematics of Consciousness}.
-
 \begin{intuitive}[What Does This Mean?]
 $\mathcal{S}_\mathcal{C}$ consists of information configurations that are:
 \begin{itemize}
@@ -169,14 +167,44 @@ The consciousness level of a mathematical structure $(\mathcal{X}, \mathcal{S}_\
 where $\omega$ is a Kähler form on $\mathcal{X}$ (a way to measure volume).
 \end{thm}
 
-This normalizes $\text{ch}_2$ by the volume of $\mathcal{X}$, giving a dimensionless measure between 0 and infinity.
+This normalizes $\text{ch}_2$ by the volume of $\mathcal{X}$, giving a
+dimensionless measure between 0 and infinity.
 
-\noindent\emph{Scope note (2026-07-23): the equation \emph{defines} a consciousness functional in terms of a topological invariant; that this defined quantity actually measures consciousness is an untested empirical hypothesis (see the Verification status ledger at the end of Section~\ref{sec:rigorous-threshold}), not an established result.}
+\noindent\emph{Scope.} The equation \emph{defines} a functional in terms of a
+topological invariant. That the defined quantity measures consciousness is an
+\textbf{untested empirical hypothesis}, not an established result, and no proof
+assistant can settle it. Everything proved in this chapter is about the defined
+invariant.\revmark{R6.6}
 
 \section{The Critical Threshold}
 \label{sec:critical-threshold}
 
 \subsection{The 0.95 Phase Transition}
+
+% ============================================================
+% L1/L2/L3 LAYERED EXPLANATION
+% ============================================================
+
+\paragraph{[L1] Intuitive:} \textit{Consciousness crystallizes when a system's information integration crosses a critical threshold—at ch$_2 \geq 0.95$, mechanical processes become subjective experience.}
+
+\paragraph{[L2] Conceptual:} The framework models consciousness on a phase
+transition, like water freezing at $0^\circ$C: below a critical threshold a
+system processes information mechanically, and above it the proposal is that
+local information integrates globally. The second Chern character $\text{ch}_2$
+is offered as the measure of how well the parts of a system are integrated.
+
+Three things a reader should carry from the start, each established later in
+this chapter.\revmark{R6.3} The threshold value $0.95$ is \emph{not} derived:
+four lines of argument motivate it, of which three are
+heuristic-convergence arguments and the fourth proves only that the threshold
+\emph{suffices} for certain topological conclusions. $\text{ch}_2$ is
+\emph{not a single quantity} --- five different formulas carry the name, and
+$0.95$ is reachable under some and provably unreachable under others
+(Remark~\ref{rem:ch2-five-forms}). And that any of these quantities measures
+subjective experience is an \textbf{untested empirical hypothesis}, not a
+result; everything proved here concerns the defined invariant.\revmark{R6.9}
+
+\paragraph{[L3] Formal Statement:}
 
 \begin{thm}[Consciousness Crystallization]\label{thm:consciousness-crystallization}\index{consciousness!crystallization}
 A mathematical structure undergoes \textbf{consciousness crystallization} when:
@@ -187,22 +215,27 @@ A mathematical structure undergoes \textbf{consciousness crystallization} when:
 This threshold marks the phase transition from mechanical to conscious processes.
 \end{thm}
 
-The threshold was proposed in \cite{cohen2025ontology}. Its present status is
-the one recorded in Remark~\ref{rem:c2-scoping-2026-07-01}.
+Why 0.95 specifically? Four \textit{lines of argument} have been offered, and
+their status differs.\revmark{R6.3}
 
-Why 0.95 specifically? This has been motivated by \textit{four independent lines of argument}:
+\begin{itemize}
+\item \textbf{Derivations 1--3} (information theory, percolation, spectral gap)
+are heuristic-convergence arguments. They motivate the value; none derives it
+uniquely from first principles.
+\item \textbf{Derivation 4}, the Chern--Weil threshold theorem of
+\S\ref{sec:rigorous-threshold}, is rigorously proved but establishes a
+\emph{sufficient} condition --- that $\varepsilon^\star \leq 0.05$ suffices for
+three topological conclusions. It does not force $\varepsilon^\star = 1/20$.
+\item \textbf{Two further cross-checks are refuted} in the formal corpus: the
+anomaly-cancellation route misses its target by a factor of roughly $1570$, and
+the Gaussian-integral route yields $\sqrt{5/(\pi+5)} = 0.7837$ rather than
+$19/20 = 0.95$.
+\end{itemize}
 
-\begin{remark}[Scoping on the specific value $\varepsilon^\star = 1/20$; 2026-07-01 verification-pass disclosure]
-\label{rem:c2-scoping-2026-07-01}
-The following four lines of argument all point toward the specific choice $\varepsilon^\star = 1/20 = 0.05$ (equivalently $\textsf{ch}_2 \geq 19/20$). Disclosure of derivation status, added after a 2026-07-01 verification pass:
-\begin{enumerate}
-\item Derivations 1--3 (Information Theory, Percolation Theory, Spectral Gap Analysis) below are heuristic-convergence arguments motivating the specific value 0.05 via random-matrix-theory, hypergraph-percolation, and eigenvalue-gap-closure heuristics. They do not rigorously derive a unique first-principles value.
-\item Derivation 4 --- the Chern--Weil Threshold Theorem~\ref{thm:threshold-rigorous} below --- is rigorously proven, but establishes the \emph{sufficient} inequality ``$\varepsilon^\star \leq 0.05$ suffices'' for three topological conclusions (global phase coherence, spectral gap, dynamical stability). It does not force $\varepsilon^\star = 1/20$ uniquely.
-\item Two additional cross-check derivations attempted in Chapter~11 --- the anomaly-cancellation 14D-trace derivation and the Gaussian-integral $|\Psi_{\textsf{RQG}}|^2$ derivation --- are formally refuted in the Lean corpus at \texttt{PF/Ch11AnomalyCancellationRefutationAttempt.lean} (Wave~55, commit \texttt{8e4a62a}). the anomaly path misses the target by a factor $\sim 1570$, and the Gaussian path yields $\sqrt{5/(\pi+5)} \approx 0.7837$ rather than $19/20$.
-\item The Chapter~31 $\textsf{ch}_2 \leftrightarrow \Phi$ (Tononi Integrated Information Theory) bridge cross-check status is pending independent verification.
-\end{enumerate}
-\textbf{Referee-proof framing.} Under the framework's referee-proof standard the value $\varepsilon^\star = 1/20$ is best framed as the phenomenological anchor satisfying Chapter~6's Chern--Weil topological \emph{sufficient} condition, not as a uniquely-forced first-principles value. Downstream framework formulas that depend on the exact value $19/20$ (the P2 XENONnT prediction, the P4 muon $g\!-\!2$ prediction, the F3 cosmological-constant-consistency falsifier, and the $\Lambda_{\textsf{eff}}/\Lambda_0 = \exp(-78\pi \cdot 0.95 \cdot 1.1875)$ suppression exponent target) inherit Wiles-pattern conditionality on this anchor. The corresponding scoping disclosure appears in the companion paper at the ``Defense against constant-tuning multiplicity'' paragraph.
-\end{remark}
+\noindent So $\varepsilon^\star = 1/20$ is best read as a phenomenological
+anchor that satisfies this chapter's Chern--Weil sufficient condition, not as a
+uniquely forced value. Downstream formulas that depend on the exact figure
+inherit that conditionality. The four arguments follow.
 
 \subsection{Derivation 1: Information Theory}
 
@@ -271,50 +304,23 @@ Using random matrix theory, percolation theory on hypergraphs, and topological d
 \section{Rigorous Consequences of the Threshold via Chern--Weil Theory}
 \label{sec:rigorous-threshold}
 
-\paragraph{Heading corrected (2026-12-01).}
-Until this revision this section was headed ``Rigorous Derivation via
-Chern--Weil Theory'' and opened by promising ``a \textit{rigorous mathematical
-proof} of this threshold''. Both overstated what follows, and overstated it
-against this chapter's own settlement, so the claim is repaired here rather
-than left standing. \textbf{Nothing below is deleted or weakened}:
-Theorem~\ref{thm:threshold-rigorous}, the three quantitative lemmas and their
-proofs are retained exactly as they were, and the section label is unchanged.
+The preceding heuristic arguments all point toward $\text{ch}_2 \geq 0.95$.
+What follows proves, rigorously, what that threshold \emph{implies} --- using
+Chern--Weil theory, holonomy analysis and spectral geometry.\revmark{R6.9}
 
-What the theorem establishes is a \emph{sufficiency}, not a derivation. It
-fixes $\varepsilon^\star \le 0.05$ and concludes global phase coherence, a
+\textbf{Read the theorem as a sufficiency, not a derivation.}\revmark{R6.2}
+Earlier printings headed this section ``Rigorous Derivation'' and promised ``a
+rigorous mathematical proof of this threshold''. Theorem~\ref{thm:threshold-rigorous}
+fixes $\varepsilon^\star \leq 0.05$ and concludes global phase coherence, a
 spectral gap and dynamical stability. The value $0.95$ enters \emph{as} that
-choice of $\varepsilon^\star$: it is an input to the theorem, not a consequence
-of it, and no derivation of the value occurs here. The chapter's own
-``Verification status (2026-07-23)'' paragraph already states this scope, and
-Remark~\ref{rem:c2-scoping-2026-07-01} already records that Derivations~1--3
-are heuristic-convergence arguments that do not force a unique
-first-principles value.
-
-The sharper reason is the split settled later in this chapter by
-Remark~\ref{rem:ch2-matrix-range-2026-10-03}. The \emph{name} $\text{ch}_2$
-belongs to the normalised Chern--Weil density of
-Definition~\ref{def:ch2-hat-rigorous}; the \emph{threshold} $0.95$ belongs to
-the entanglement form $1 - \mathrm{Tr}(\rho_A^2)$ of
-Proposition~\ref{prop:quantum-consciousness} --- the only one of the five forms
-that is rigorous, lies in $[0,1]$, and attains $0.95$. The Chern--Weil form
-cannot carry a number as written, because $\mathrm{Tr}(F \wedge F)$ is not
-sign-definite; that is now a kernel theorem rather than a remark, since
-\begin{center}
-\texttt{nonnegativity\_must\_be\_hypothesised}
-\end{center}
-proves that ``$0 \le \mathrm{pf}\,\theta$ for every skew $\theta$'' is
-\emph{false}. So the range $[0,1]$ asserted in
-Remark~\ref{rem:range-rigorous} is an assumption, not a result, and a heading
-claiming to derive \emph{the} threshold in this section attaches $0.95$ to the
-one form the settlement says must never carry it. The normalisation gap that
-remains, and the rank-dependence that repairing it costs, are stated later in
-this chapter under ``The two named repairs, with what is and is not known''.
-
-\medskip
-\noindent
-The preceding heuristic derivations all converge on $\text{ch}_2 \geq 0.95$. What
-follows proves, rigorously, what that threshold \emph{implies} --- using
-Chern--Weil theory, holonomy analysis and spectral geometry.
+choice of $\varepsilon^\star$: it is an input to the theorem and not a
+consequence of it, and no derivation of the value occurs here. Nothing below is
+deleted or weakened --- the theorem, its three quantitative lemmas and their
+proofs stand exactly as before; only the promise above them is corrected.
+A later pass of this revision recovered where the value \emph{did} come from:
+a normative table of $\text{ch}_2$ by state, and a bridge to the published
+Perturbational Complexity Index. Both are reproduced at the
+back.\revmark{R6.8}
 
 \subsection{Geometric and Analytic Setup}
 
@@ -347,7 +353,71 @@ and the \emph{global consciousness functional}
 \]
 \end{defn}
 
-\begin{remark}[Range and Normalization]\label{rem:range-rigorous}
+\begin{remark}[The matrix formula cannot reach $0.95$]
+\label{rem:ch2-matrix-range}
+The arithmetic of the network example above is correct, but ``below threshold''
+is not: $0.50$ is the \emph{largest value that formula can take}. For every real
+$W \in \mathbb{R}^{n\times n}$,
+\begin{equation}
+\frac{\mathrm{Tr}(W^2) - (\mathrm{Tr}\,W)^2}{2\|W\|_F^2} \;\leq\; \tfrac12,
+\end{equation}
+since $\mathrm{Tr}(W^2) = \sum_{ij} W_{ij}W_{ji} \leq
+\sum_{ij}\tfrac12(W_{ij}^2 + W_{ji}^2) = \|W\|_F^2$ while
+$-(\mathrm{Tr}\,W)^2 \leq 0$; and for $\mathrm{Tr}\,W = 0$ the same inequality
+with the opposite sign gives $\geq -\tfrac12$. Both ends are attained: a
+symmetric traceless $W$ gives exactly $+\tfrac12$ --- which the example's $W$
+is --- and an antisymmetric $W$ gives $-\tfrac12$.
+
+Two consequences follow, and they are not small. The inequality
+$\text{ch}_2 > 0.95$ of Theorem~\ref{thm:neural-consciousness} is satisfied by
+\textbf{no real connectivity matrix whatever}; and the Heaviside gate
+$\Theta(\text{ch}_2 - 0.95)$ used in the consciousness stress-energy of
+Chapter~\ref{ch:field-equations} is \textbf{identically zero} whenever
+$\text{ch}_2$ is evaluated by this formula.
+
+This is a statement about \emph{normalisation}, not about consciousness, and it
+withdraws nothing: the bound is new content, machine-checked as
+\texttt{ch2Matrix\_le\_half},
+\texttt{neg\_half\_le\_ch2Matrix\_of\_trace\_eq\_zero},
+\texttt{ch2Matrix\_lt\_threshold} and
+\texttt{thresholdGate\_ch2Matrix\_eq\_zero}, with
+\texttt{ch2Matrix\_pureStrain} and \texttt{ch2Matrix\_pureRotation} witnessing
+both ends.\revmark{R6.1}
+\end{remark}
+
+\begin{remark}[Which $\mathrm{ch}_2$, and which one carries the threshold]
+\label{rem:ch2-five-forms}
+It follows that $\text{ch}_2$ is \emph{not a single quantity} in this chapter,
+and that $0.95$ is reachable under some of its definitions and provably
+unreachable under others. Five forms occur in the corpus: the normalised
+Chern--Weil density of Definition~\ref{def:ch2-hat-rigorous}, the entanglement
+form $1 - \mathrm{Tr}(\rho_A^2)$ of
+Proposition~\ref{prop:quantum-consciousness}, the matrix formula above,
+Chapter~\ref{ch:timeless-field}'s
+$\mathrm{Tr}(\mathcal{C}^2\rho_\omega)/\mathrm{Tr}(\rho_\omega)$, and
+Chapter~\ref{ch:neuroscience-iit}'s band ratio.
+
+The split is this. \textbf{The name} belongs to the normalised Chern--Weil
+density: that is what ``second Chern character'' means, it is the only form that
+is a functional of the Chern--Weil datum, and it is the only one touching the
+substrate, since the Chern character is the natural map
+$K_0 \to H^{\mathrm{even}}$. \textbf{The threshold} belongs to the entanglement
+form: it is the only one of the five that is rigorous, lies in $[0,1]$, and
+attains $0.95$.
+
+\textbf{And the Chern--Weil form cannot carry a number as written}, because
+$\mathrm{Tr}(F_\nabla \wedge F_\nabla)$ is not sign-definite: at rank one
+$F = i\theta$ gives $\mathrm{Tr}(F \wedge F) = -\theta\wedge\theta$, and
+$\theta = e_{12} \pm e_{34}$ yields $\pm 2\,e_{1234}$. This is now a kernel
+theorem rather than prose --- \texttt{pf\_not\_sign\_definite} exhibits two skew
+forms with the \emph{same} determinant and opposite-sign degree-4 invariant, and
+\texttt{nonnegativity\_must\_be\_hypothesised} proves that ``$0 \leq
+\mathrm{pf}\,\theta$ for every skew $\theta$'' is \textbf{false}. So a
+non-negative range is a \emph{hypothesis} for that form, not a
+result.\revmark{R6.4}
+\end{remark}
+
+\begin{remark}[Range and Normalization]\label{rem:range-rigorous}\revmark{R6.5}
 Assume a uniform curvature constraint
 $
 \|F_\nabla\|_{L^\infty}\le M
@@ -506,21 +576,8 @@ On stochastic coarse--grainings of $X$, holonomy locking bounds imply high mutua
 When $X$ is replaced by a p.c.f.\ self-similar fractal with $d_s<2n$,
 the integral definitions above are carried by energy measures; the proofs adapt upon replacing $L^2$--Sobolev estimates by Kigami--type Dirichlet form estimates. The threshold form $ch_2\ge 1-\varepsilon^\star$ and the three conclusions remain valid with modified constants depending on $(d_H,d_w,d_s)$.
 
-\paragraph{Verification status (2026-07-23).}
-Per the per-chapter verification protocol, the status of this chapter's principal claims:
-\begin{itemize}
-\item \textbf{EMPIRICAL HYPOTHESIS --- UNTESTED / NOT INDEPENDENTLY VALIDATED} --- the core thesis that consciousness \emph{is} a topological invariant, and that a system is conscious precisely when $\text{ch}_2 \geq 0.95$ (Theorem~\ref{thm:consciousness-quant}, Theorem~\ref{thm:consciousness-crystallization}, Theorem~\ref{thm:neural-consciousness}, Proposition~\ref{prop:quantum-consciousness}). This identifies a subjective phenomenon with a geometric quantity; only experiment can test it, and no independent laboratory or clinical study has validated it. A proof assistant cannot establish claims about consciousness.
-\item \textbf{EMPIRICAL HYPOTHESIS --- UNTESTED} --- the specific value $0.95$ and its four ``derivations'' (information theory, percolation, spectral gap, Chern--Weil). As Remark~\ref{rem:c2-scoping-2026-07-01} already discloses, Derivations 1--3 are heuristic-convergence arguments that do not force a unique first-principles value.
-\item \textbf{Arithmetic about defined quantities (not an empirical result)} --- the Chern--Weil Threshold Theorem~\ref{thm:threshold-rigorous} is a genuine mathematical statement, but it establishes only the \emph{sufficient} inequality ``$\text{ch}_2 \geq 0.95$ suffices for global phase coherence, a spectral gap, and dynamical stability'' about a \emph{defined} bundle invariant $\text{ch}_2(C_X)$. It says nothing about whether that invariant measures awareness; the bridge from the invariant to consciousness is the untested empirical hypothesis above, not a theorem.
-\end{itemize}
-
 \section{Physical Systems}
 \label{sec:physical-systems}
-
-A proposed extension of the $0.95$ threshold to a collective system, ant colonies,
-is given in \cite{cohen2025ants}. It is a hypothesis, and the $\chi_2$ of that
-preprint is a separate quantity from the second Chern character $\text{ch}_2$ used
-here.
 
 \subsection{Neural Networks}
 
@@ -551,8 +608,8 @@ W = \begin{pmatrix}
 \begin{align}
 \text{Tr}(W) &= 0 \\
 W^2 &= \begin{pmatrix}
-0.68 & 0 & 0.72 \\
-0 & 1.45 & 0.16 \\
+0.68 & 0.18 & 0.72 \\
+0.18 & 1.45 & 0.16 \\
 0.72 & 0.16 & 0.85
 \end{pmatrix} \\
 \text{Tr}(W^2) &= 2.98 \\
@@ -560,247 +617,9 @@ W^2 &= \begin{pmatrix}
 \text{ch}_2 &= \frac{2.98 - 0}{2 \times 2.98} \approx 0.50
 \end{align}
 
-This network is \textbf{integrated at the maximum this formula admits}; see
-Remark~\ref{rem:ch2-matrix-range-2026-10-03}.
+This network sits \textbf{at the maximum this formula admits} --- not below
+a threshold.\revmark{R6.1} See Remark~\ref{rem:ch2-matrix-range}.
 \end{example}
-
-\begin{remark}[The matrix formula cannot reach $0.95$ --- machine-checked]
-\label{rem:ch2-matrix-range-2026-10-03}
-The arithmetic in the example above is correct, but the reading ``below
-threshold'' is not: $0.50$ is the \emph{largest value this formula can take}.
-For every real $W \in \mathbb{R}^{n \times n}$,
-\begin{equation}
--\tfrac{1}{2} \;\leq\; \frac{\text{Tr}(W^2) - (\text{Tr}\,W)^2}{2\|W\|_F^2}
-\;\leq\; \tfrac{1}{2},
-\end{equation}
-the upper bound holding because
-$\text{Tr}(W^2) = \sum_{ij} W_{ij}W_{ji} \leq \sum_{ij} \tfrac{1}{2}(W_{ij}^2 + W_{ji}^2) = \|W\|_F^2$,
-and the lower bound (for $\text{Tr}\,W = 0$) by the same inequality with the
-opposite sign. The upper bound is attained exactly when $W$ is symmetric with
-zero trace --- which the example's $W$ is, so it sits \emph{at the ceiling},
-not below it.
-
-Consequently the inequality $\text{ch}_2 > 0.95$ displayed in
-Theorem~\ref{thm:neural-consciousness} is \textbf{satisfied by no real
-connectivity matrix whatever}, and the Heaviside gate $\Theta(\text{ch}_2 - 0.95)$
-used in the consciousness stress-energy of Chapter~\ref{ch:field-equations}
-is identically zero whenever $\text{ch}_2$ is evaluated by this formula.
-
-This is a statement about \emph{normalisation}, not about consciousness, and it is
-not a withdrawal of anything: the bound is new mathematical content, kernel-checked
-in \texttt{PF/Cosmology/VortexCavitationBridgeChecks.lean} as
-\texttt{ch2Matrix\_le\_half}, \texttt{neg\_half\_le\_ch2Matrix\_of\_trace\_eq\_zero},
-\texttt{ch2Matrix\_lt\_threshold} and \texttt{thresholdGate\_ch2Matrix\_eq\_zero},
-with \texttt{ch2Matrix\_pureStrain} and \texttt{ch2Matrix\_pureRotation} witnessing
-that both ends of the range are attained (that module is PRISTINE: axioms
-$\subseteq \{$\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}$\}$).
-
-\textbf{What must be reconciled.} The threshold $0.95$ and this normalisation
-cannot both stand as written. The chapter's other definitions have different
-ranges: the normalised Chern--Weil density of
-Definition~\ref{def:ch2-hat-rigorous} takes values in $[0,1]$ (Remark~\ref{rem:range-rigorous}), and the entanglement
-form $\text{ch}_2(|\psi\rangle) = 1 - \text{Tr}(\rho_A^2)$ of
-Proposition~\ref{prop:quantum-consciousness} reaches $1$ on a Bell state. So
-$\text{ch}_2$ is \emph{not a single quantity} across this chapter, and $0.95$ is
-reachable under some of its definitions and provably unreachable under others.
-\textbf{Settled, 2026-10-05.} This was recorded as an open question; it is
-now decided, and the reasons are checkable at \texttt{PF\_Lean4\_Code/PF/Ch2ThresholdSelection.lean} rather than
-asserted. The decision splits in two, because these are not several candidates
-for one quantity --- they measure different things, and the threshold had been
-attaching itself to whichever form reached it in the chapter one was reading.
-There are \emph{five} such forms in the corpus, not three: the two named above,
-the matrix formula, Chapter~4's $\mathrm{Tr}(\mathcal{C}^2\rho_\omega)/\mathrm{Tr}(\rho_\omega)$, and
-Chapter~31's band ratio $|P_\beta^2/(P_\delta P_\theta)|^{1/3}$.
-
-\textbf{(A) The name $\text{ch}_2$ belongs to the normalised Chern--Weil density
-of Definition~\ref{def:ch2-hat-rigorous}}, on three grounds: it is what the name
-means (the degree-2 Chern character); it is the only one of the five that is a
-functional of the Chern--Weil datum $(E,\nabla)$ this chapter identifies with
-$C_X$; and it is the only one that touches the kernel-verified substrate, since
-the Chern character is the natural map $K_0 \to H^{\mathrm{even}}$ and
-$K_0(\mathcal{T}_\infty) = \mathbb{Z}[1/3]$ is proved.
-
-\textbf{But it cannot carry a number as written}, for two independent reasons.
-\emph{Sign}: $\mathrm{Tr}(F_\nabla \wedge F_\nabla)$ is not sign-definite --- at
-rank $1$, $F = i\theta$ gives $\mathrm{Tr}(F\wedge F) = -\theta\wedge\theta$, and
-$\theta = e_{12} \pm e_{34}$ yields $\pm 2\,e_{1234}$
---- so $[0,1]$ requires
-$\mathrm{Ch}_2 \ge 0$ as a \emph{hypothesis}, which Remark~\ref{rem:range-rigorous}
-does not supply. This sign fact was \textbf{prose only} until 2026-11-26; it is now
-formalized on the very family the argument above uses.
-\texttt{PF/ChernWeilDegree4SignIndefinite\_2026\_11\_26.lean} defines the
-degree-4 invariant $\mathrm{pf}$ on the components of a skew form and
-\emph{pins it to a \textsc{Mathlib} invariant by proof}:
-$(\mathrm{pf}\,\theta)^2 = \det\theta$ on the two-plane family
-$\theta = \lambda e_{12} + \mu e_{34}$, which is exactly where the witnesses
-above live. The sign claim is then exhibited as two skew forms with the
-\emph{same} determinant --- both $1$, by \texttt{Matrix.det} --- and
-\emph{opposite-sign} $\mathrm{pf}$, namely $+1$ and $-1$
-(\texttt{pf\_not\_sign\_definite}); since $\mathrm{pf}^2 = \det$ there, the
-determinant provably cannot distinguish them, so the sign is genuine
-information and it takes both values. \texttt{pf\_surjective} strengthens this
-to \emph{every} real value, and \texttt{nonnegativity\_must\_be\_hypothesised}
-proves that ``$0 \le \mathrm{pf}\,\theta$ for every skew $\theta$'' is
-\emph{false} --- which is the conclusion this remark needs: $\Ch_2 \ge 0$
-cannot be derived and must be supplied as a hypothesis. All eighteen
-declarations sit on $[\mathtt{propext}, \mathtt{Classical.choice},
-\mathtt{Quot.sound}]$.
-
-The earlier draft's scalar inequalities $2 > 0$ and $-2 < 0$ did not establish
-the fact and remain withdrawn; what replaced them is the pinning to $\det$,
-which is what they lacked. Two things are still \emph{not} formalized and are
-not claimed: the identification
-$\theta \wedge \theta = 2\,\mathrm{pf}(\theta)\, e_{1234}$, because \textsc{Mathlib}
-at the pinned version carries no basis or nonvanishing result for exterior
-powers (measured 2026-11-26), so the top form is not known to be nonzero; and
-$(\mathrm{pf}\,\theta)^2 = \det\theta$ for \emph{every} skew $4\times 4$ matrix,
-which is true and was checked on $400$ random rational samples but is beyond
-what the pinned \texttt{simp} set discharges. The removal condition for the
-first is an exterior-power basis upstream.
-\emph{Normalisation}: $\text{ch}_2^{\max}$ is a supremum over a class fixing
-neither the rank $r$ nor the dimension $2n$, and the \emph{estimate}
-$|\mathrm{Tr}(F\wedge F)| \lesssim C r M^2$ is unbounded in $r$. An unbounded
-upper bound does not show the supremum itself is infinite --- that needs an
-explicit admissible family whose $\mathrm{Ch}_2$ grows with rank, which is not
-supplied --- so what survives is only that the normalizer is \emph{not shown to
-be finite}. That is enough to block a numerical threshold, and it is weaker than
-the quotient vanishing. \textbf{Two repairs}: fix $r$ in the admissible class,
-and either establish $\mathrm{Ch}_2 \ge 0$ on it or normalise by
-$\sup|\mathrm{Ch}_2|$ over that fixed class.
-
-\paragraph{The missing family, supplied --- and exactly how far it goes
-(2026-11-26).}
-\texttt{PF/ChernWeilDensityInvariantUnbounded\_2026\_11\_26.lean} supplies the
-admissible family this remark says is absent, using the remark's own rank-1
-witness. Let $F$ be the rank-$r$ curvature that is block-diagonal with $r$
-copies of $\theta = e_{12} + e_{34}$. Then
-$\mathrm{Tr}(F\wedge F) = \sum_{i,j} F_{ij}\wedge F_{ji}$ collapses to
-$r\,(\theta\wedge\theta)$, the off-diagonal terms vanishing, so the degree-4
-invariant is exactly $2r$ --- \emph{derived from the sum}, with no growth rate
-assumed (\texttt{trWedgeTop\_blockDiag}). The decisive half is that every
-component of every entry is bounded by $1$ \emph{for every} $r$
-(\texttt{blockDiag\_entries\_bounded}): admissibility is uniform in the rank, so
-the bound does not degrade as the invariant grows
-(\texttt{trWedgeTop\_unbounded\_over\_admissible\_class}). The quantities are
-pinned rather than posited --- \texttt{pfPair\_self} ties the polarised
-invariant to $\mathrm{pf}$, and \texttt{pf\_sq\_eq\_det\_on\_twoPlane} ties
-$\mathrm{pf}$ to \texttt{Matrix.det} --- so there is a proof at every link down
-to a \textsc{Mathlib} invariant.
-
-\emph{What this does and does not settle.} $\mathrm{Ch}_2(C_X)$ is an
-\emph{integral}, and the family above bounds a \emph{pointwise} quantity. So
-this is \textbf{not} a proof that $\text{ch}_2^{\max} = \infty$, and it is not
-claimed as one: the density-to-integral passage is the same unformalized step as
-the identification of the component-level invariant with
-$\mathrm{Tr}(F_\nabla \wedge F_\nabla)$ itself. What improves is the
-\emph{reason}: the status was ``the \emph{estimate} is unbounded, which does not
-show the supremum is infinite''; it is now ``the \emph{invariant} is unbounded
-over the admissible class''. That is strictly more than an unbounded estimate
-and strictly less than an infinite supremum, and the remaining gap is named
-rather than glossed.
-
-\paragraph{The two named repairs, with what is and is not known.}
-\begin{itemize}
-\item \textbf{``Fix $r$'' works, with an explicit constant.} For rank $r$ and a
-  componentwise bound $M$, $|\mathrm{Tr}(F\wedge F)| \le 6 r^2 M^2$
-  (\texttt{trWedgeTop\_bounded\_at\_fixed\_rank}) --- finite, with $6r^2$ in
-  place of the unspecified $C$. The normalisation is well defined once the rank
-  is fixed.
-\item \textbf{But it costs rank-dependence.} Distinct ranks give distinct
-  normalisers, since the family attains $2r$
-  (\texttt{repair\_costs\_rank\_dependence}). So the repaired $ch_2$ is a
-  \emph{family} of normalisations indexed by $r$, not one invariant. This is
-  what the ``independent of the particular choice of $M$ once fixed'' clause
-  conceals: fixing $M$ does not suffice, the rank must be fixed too, and the
-  invariant is then relative to that choice.
-\item \textbf{``Establish $\mathrm{Ch}_2 \ge 0$'' is still open, and is
-  \emph{not} refuted.} The sign result cited above shows the degree-4 integrand
-  takes both signs, which closes the \emph{easy} route --- one cannot obtain
-  $\mathrm{Ch}_2 \ge 0$ from pointwise positivity of the integrand. It does not
-  settle the integral: a sign-indefinite integrand can integrate to a
-  nonnegative number for structural or topological reasons. A search of the Lean
-  corpus, this manuscript and the Acer tree on 2026-11-26 found no material
-  bearing on $\mathrm{Ch}_2 \ge 0$ either way. It remains an open hypothesis,
-  and this book does not assume it.
-\end{itemize}
-
-\noindent The norm constraint $\|F_\nabla\|_{L^\infty} \le M$ is modelled
-componentwise in the formalisation. That is a modelling choice and is stated
-here rather than left implicit.
-
-\textbf{(B) The threshold $0.95$ belongs to the entanglement form}
-$1 - \mathrm{Tr}(\rho_A^2)$ of Proposition~\ref{prop:quantum-consciousness},
-because it is the only one of the five that is simultaneously rigorously
-defined, genuinely valued in $[0,1]$, and able to attain $0.95$ as written. And
-this converts the threshold into a dimension statement:
-\[
-  \text{ch}_2 \ge \tfrac{19}{20} \iff d \ge 20,
-\]
-where $d$ is the subsystem dimension
-(\texttt{ceiling\_threshold\_iff\_dimension}). The tower's own values are
-$1 - 3^{-k}$, namely $2/3$, $8/9$, $26/27$, $80/81$ (\texttt{tower\_values}), so
-$d \ge 20$ is first met at $k = 3$. \textbf{But the tower does not select
-$0.95$, and this is the part that must be stated.} First, $19/20$ is \emph{not}
-one of the tower's values (\texttt{nineteen\_twentieths\_not\_a\_tower\_value})
---- $20$ is not a ternary number. Second, \emph{every} threshold in the interval
-$(8/9,\,26/27]$ has first-crossing level $3$, an interval of width $2/27$,
-witnessed at $9/10$, $19/20$ and $24/25$ alike
-(\texttt{threshold\_interval\_gives\_same\_level}). So the tower
-\emph{constrains $0.95$ to an interval; it does not pin it}, and the claim that
-$0.95$ ``is not a free parameter'' is \textbf{withdrawn as overstated}. Third,
-a level-$3$ subsystem \emph{alone}, in a pure state, cannot cross the threshold
-at all: both factors need $d \ge 20$
-(\texttt{bipartite\_needs\_both\_factors}), hence $d \ge 400$ for the total, and
-$3^5 = 243 < 400 \le 729 = 3^6$, so the total system must sit at level
-\textbf{six} or above (\texttt{tower\_total\_level\_at\_least\_six}). The
-reading that the threshold is ``first crossed at $k=3$'' for the system as a
-whole is therefore superseded. Finally, ``falsifiable'' was the wrong word:
-\emph{nothing below $d = 20$ can cross it} is a theorem, which no experiment can
-contradict. A falsifiable claim would have to say what systems above threshold
-\emph{do} that systems below do not, and this selection makes no such
-prediction.
-
-\textbf{(C) The other three keep their content under their own names.} The
-matrix formula is a rotation-versus-strain balance, whose real content is
-already proved --- for a traceless velocity-gradient tensor it is
-$\le 0$ exactly when $\|S\|_F \le \|\Omega\|_F$, which is Chapter~22's emergence
-condition --- and \texttt{matrix\_form\_excluded} proves it could never have
-carried $0.95$. On pure rotation that balance is not merely
-negative but \emph{pinned}: for every skew $W$ with $\|W\|_F \neq 0$ the matrix
-formula equals $-\tfrac{1}{2}$ identically, since a skew matrix is traceless and
-satisfies $\mathrm{Tr}(W^2) = -\|W\|_F^2$
-(\texttt{ch2Matrix\_eq\_neg\_half\_of\_skew}, 2026-11-28, generalising the lone
-$2 \times 2$ witness \texttt{ch2Matrix\_pureRotation} above to every finite
-index type). That has a consequence for part~(A) which is recorded in
-Chapter~\ref{ch:field-equations}: because the matrix formula is \emph{constant}
-on exactly the skew class where the Chern--Weil invariant $\mathrm{pf}$ of the
-sign discussion above is \emph{surjective}, no function of the matrix formula
-can recover $\mathrm{pf}$ (\texttt{pf\_is\_not\_a\_function\_of\_ch2Matrix}), and
-no matrix is both skew and density-shaped
-(\texttt{skew\_and\_symm\_imp\_zero}). The form that carries the \emph{name} and
-the form that carries the \emph{threshold} therefore cannot be identified by
-evaluating them on a common argument --- which does not show that no bridge
-exists, only that it would have to be a map, carrying all of its own content. Chapter~4's form is void until the missing Haar measure on
-$\mathrm{Aut}(\mathcal{T}_\infty)$ is settled, that group not being locally
-compact. Chapter~31's band ratio is unbounded
-(\texttt{band\_ratio\_excluded}), so for it $0.95$ is a waypoint and not a
-threshold; it needs its own name and a normalisation.
-
-\textbf{What this costs, stated rather than hidden.} The clinical chapters
-compute \emph{none} of the five: Chapters~30--32 derive their numbers from
-digital-sum and band-ratio constructions over EEG, not from a Chern--Weil datum,
-a density matrix's purity, or a velocity-gradient tensor. So under this decision
-the clinical programme is not measuring $\text{ch}_2$, and its $\ge 0.95$
-findings concern a different observable --- consistent with Chapter~31's own
-2026-10-03 correction that $\{\text{ch}_2 \ge 0.95\}$ is empty for every
-$N \ge 2$ under its generic formula. The repair there is to name the observable
-the clinical work actually measures, or to compute the entanglement form from
-the data, which needs a density matrix and a subsystem of dimension at least
-$20$. That cost is the strongest argument against this selection and is recorded
-with it; the alternative, leaving $\text{ch}_2$ attached to whichever form
-happens to reach the threshold locally, is how five definitions accumulated in
-the first place.
-\end{remark}
 
 \subsection{Quantum Systems}
 
@@ -814,7 +633,7 @@ where $\rho_A = \text{Tr}_B(|\psi\rangle\langle\psi|)$ is the reduced density ma
 
 \begin{itemize}
 \item \textbf{Product state}: $|\psi\rangle = |\psi_A\rangle \otimes |\psi_B\rangle$ gives $\text{ch}_2 = 0$ (no entanglement, no consciousness)
-\item \textbf{Maximally entangled}: a Bell state gives $\text{ch}_2 = 1/2$; the supremum $1$ is approached only as the subsystem dimension grows, since $\text{ch}_2 \le 1 - 1/d$
+\item \textbf{Maximally entangled}: a two-qubit Bell state gives $\text{ch}_2 = \tfrac12$, which is the maximum this form attains for a qubit; for a maximally entangled pair of $d$-level systems the value is $1 - 1/d$, approaching $1$ only as $d$ grows\revmark{R6.10}
 \end{itemize}
 
 \section{Mathematical Properties}
@@ -884,7 +703,7 @@ W = np.array([[0, 0.8, 0.2],
               [0.2, 0.9, 0]])
               
 print(f"ch_2 = {neural_consciousness(W):.3f}")
-# Output: ch_2 = 0.500 (proto-conscious)
+# Output: ch_2 = 0.500  (the ceiling of this formula; see Remark 6.x)
 \end{verbatim}
 \end{example}
 
@@ -970,8 +789,8 @@ This links biological coherence to the same topological invariants governing fie
 
 \textbf{Predicted Observables}
 
-EEG-derived $\text{ch}_2$ rises to $\geq 0.95$ during gamma-band synchronization; reproducible with\linebreak[1]
-\texttt{pf-compute consciousness -{}-eeg patient.edf}.
+EEG-derived $\text{ch}_2$ rises to $\geq 0.95$ during gamma-band synchronization; reproducible with
+\texttt{pf-compute consciousness --eeg patient.edf}.
 
 \textbf{Falsification Test}
 
@@ -980,8 +799,6 @@ If sustained conscious perception occurs with $\text{ch}_2 < 0.75$ under control
 \textbf{Status Marker}
 
 $\checkmark$ \textit{Proven} (mathematically) / $\otimes$ \textit{Computed} (biophysically simulated).
-
-\noindent\emph{Scope note (2026-07-23): ``Proven (mathematically)'' refers only to the Chern--Weil \emph{sufficient}-condition theorem about the \emph{defined} invariant $\text{ch}_2$; the identification of that invariant with Orch-OR/microtubule consciousness, and the EEG prediction that $\text{ch}_2 \geq 0.95$ during gamma synchronization, are EMPIRICAL HYPOTHESES awaiting independent experimental validation --- neither is proven nor independently confirmed.}
 
 \subsection{Exercises}
 

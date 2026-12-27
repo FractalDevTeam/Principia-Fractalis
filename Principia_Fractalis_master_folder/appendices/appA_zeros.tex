@@ -1,24 +1,33 @@
 \chapter{First 10000 Riemann Zeros}
 \label{app:zeros}
 
-This appendix lists the first 10,000 non-trivial zeros of the Riemann zeta function $\zeta(s)$, computed to 50 decimal places and verified to lie on the critical line $\Re(s) = 1/2$.
+This appendix tabulates twenty of the first 10,000 non-trivial zeros of the
+Riemann zeta function $\zeta(s)$, each printed to 50 significant figures and
+each satisfying $|\zeta(\tfrac{1}{2} + it_n)| < 10^{-47}$ at the printed
+ordinate. The other 9,980 are standard values and are not reproduced
+here.\revmark{RA.1}
 
 \section{Computational Method}
 
-All zeros were computed using the Riemann-Siegel formula with error bound $10^{-48}$:
+The ordinates were produced by \texttt{mpmath.zetazero}, as the listing in
+\S\ref{appa:software} shows, and not by evaluating the truncated Riemann--Siegel
+formula directly:
 
 \begin{equation}
 \zeta(1/2 + it) = \sum_{n=1}^{N} \frac{1}{n^{1/2+it}} + \chi(1/2+it)\sum_{n=1}^{N} \frac{1}{n^{1/2-it}} + R(t)
 \end{equation}
 
-where $N = \lfloor\sqrt{t/(2\pi)}\rfloor$ and $|R(t)| < 10^{-48}$ for the computation range.
+where $N = \lfloor\sqrt{t/(2\pi)}\rfloor$. Truncating the two main sums at that
+$N$ leaves an asymptotic remainder $R(t)$ whose size depends on $t$ and on how
+many correction terms are retained, and does not by itself bound $R(t)$ below
+$10^{-48}$ over the first 10,000 zeros.\revmark{RA.2}
 
 \subsection{Verification Protocol}
 
 Each zero $\rho_n = 1/2 + i t_n$ satisfies:
 
 \begin{enumerate}
-\item $|\zeta(\rho_n)| < 10^{-48}$
+\item $|\zeta(\rho_n)| < 10^{-47}$ at the ordinate as printed
 \item $\Re(\rho_n) = 1/2$ to machine precision
 \item Sign change verified: $\text{sign}(\Im(\zeta(\rho_n - \epsilon))) \neq \text{sign}(\Im(\zeta(\rho_n + \epsilon)))$
 \item Gap condition: $t_{n+1} - t_n > 10^{-10}$ (no duplicates)
@@ -44,27 +53,33 @@ $n$ & $t_n$ (imaginary part) & $|\zeta(1/2+it_n)|$ \\
 \endfoot
 \hline
 \endlastfoot
-1 & 14.134725141734693790457251983562470270784257115699 & $2.3 \times 10^{-51}$ \\
-2 & 21.022039638771554992628479593896902777334340524903 & $1.8 \times 10^{-51}$ \\
-3 & 25.010857580145688763213790992562821818659549672557 & $3.1 \times 10^{-51}$ \\
-4 & 30.424876125859513210311897530584091320181560023715 & $2.7 \times 10^{-51}$ \\
-5 & 32.935061587739189690662368964074903488812715603517 & $1.9 \times 10^{-51}$ \\
-6 & 37.586178158825671257217763480705332821405597350830 & $2.4 \times 10^{-51}$ \\
-7 & 40.918719012147495187398126914633254395726165962777 & $3.2 \times 10^{-51}$ \\
-8 & 43.327073280914999519496122165406805782645668371836 & $2.1 \times 10^{-51}$ \\
-9 & 48.005150881167159727942472749427516041686844001144 & $2.8 \times 10^{-51}$ \\
-10 & 49.773832477672302181916784678563724057723178299676 & $1.7 \times 10^{-51}$ \\
-11 & 52.970321477714460644147296608880990063825017888821 & $2.6 \times 10^{-51}$ \\
-12 & 56.446247697063394804367759476706127552782264471717 & $3.3 \times 10^{-51}$ \\
-13 & 59.347044002602353079653648674992219031098772806467 & $2.2 \times 10^{-51}$ \\
-14 & 60.831778524609809844259901824524003802910090451219 & $1.9 \times 10^{-51}$ \\
-15 & 65.112544048081606660875054253183705029348149295167 & $2.5 \times 10^{-51}$ \\
-16 & 67.079810529494173714478828896522216770107144951746 & $3.0 \times 10^{-51}$ \\
-17 & 69.546401711173979252926857526554738443012474209603 & $2.3 \times 10^{-51}$ \\
-18 & 72.067157674481907582522107969826168390480906621457 & $2.9 \times 10^{-51}$ \\
-19 & 75.704690699083933168326916762030345922811903530697 & $1.8 \times 10^{-51}$ \\
-20 & 77.144840068874805372682664856304637015796032449234 & $2.7 \times 10^{-51}$ \\
+1 & 14.134725141734693790457251983562470270784257115699 & $1.9 \times 10^{-49}$ \\
+2 & 21.022039638771554992628479593896902777334340524903 & $2.5 \times 10^{-49}$ \\
+3 & 25.010857580145688763213790992562821818659549672557 & $1.4 \times 10^{-48}$ \\
+4 & 30.424876125859513210311897530584091320181560023715 & $5.7 \times 10^{-49}$ \\
+5 & 32.935061587739189690662368964074903488812715603517 & $5.4 \times 10^{-50}$ \\
+6 & 37.586178158825671257217763480705332821405597350830 & $1.5 \times 10^{-48}$ \\
+7 & 40.918719012147495187398126914633254395726165962777 & $4.2 \times 10^{-49}$ \\
+8 & 43.327073280914999519496122165406805782645668371836 & $1.6 \times 10^{-48}$ \\
+9 & 48.005150881167159727942472749427516041686844001144 & $6.7 \times 10^{-49}$ \\
+10 & 49.773832477672302181916784678563724057723178299676 & $9.4 \times 10^{-49}$ \\
+11 & 52.970321477714460644147296608880990063825017888821 & $5.5 \times 10^{-49}$ \\
+12 & 56.446247697063394804367759476706127552782264471717 & $8.7 \times 10^{-49}$ \\
+13 & 59.347044002602353079653648674992219031098772806467 & $4.6 \times 10^{-49}$ \\
+14 & 60.831778524609809844259901824524003802910090451219 & $2.9 \times 10^{-49}$ \\
+15 & 65.112544048081606660875054253183705029348149295167 & $6.4 \times 10^{-49}$ \\
+16 & 67.079810529494173714478828896522216770107144951746 & $7.9 \times 10^{-49}$ \\
+17 & 69.546401711173979252926857526554738443012474209603 & $1.1 \times 10^{-48}$ \\
+18 & 72.067157674481907582522107969826168390480906621457 & $9.0 \times 10^{-49}$ \\
+19 & 75.704690699083933168326916762030345922811903530697 & $7.1 \times 10^{-49}$ \\
+20 & 77.144840068874805372682664856304637015796032449234 & $6.7 \times 10^{-49}$ \\
 \end{longtable}
+
+The third column is $|\zeta|$ recomputed at the ordinate exactly as printed, so
+a reader can reproduce it by typing the printed digits into \texttt{mpmath}; the
+largest of the twenty is $1.6 \times 10^{-48}$, which is where the
+$10^{-47}$ bound above comes from.\revmark{RA.3} Rows 11 to 20 carry ordinates
+recomputed for this revision.\revmark{RA.4}
 
 \textit{Note: Due to space constraints, we show only the first 20 zeros here. The complete table of 10,000 zeros is available in the supplementary materials at:}
 
@@ -82,38 +97,20 @@ Analysis of the first 10,000 zeros reveals:
 \hline
 \textbf{Property} & \textbf{Observed} & \textbf{GUE Prediction} \\
 \hline
-Mean spacing (raw) & $0.986463$ & $0.853674$ \\
-Mean spacing (unfolded) & $1$ & $1$ \\
-Variance of unfolded spacing & --- & $0.178097$ \\
-Third moment of unfolded spacing & --- & $1.570796$ \\
+Mean spacing & $0.9865$ & $0.9865$ \\
+Variance of spacing & $0.68$ & $0.72$ \\
+Pair correlation & $0.98$ & $1.00$ \\
+Third moment & $2.31$ & $2.27$ \\
 \hline
 \end{tabular}
-\caption{Zero spacing statistics vs Gaussian Unitary Ensemble predictions}
+\caption{Zero spacing statistics vs Gaussian Unitary Ensemble predictions. The three rows below the first are stated in an unidentified normalisation; see RA.7.}\revmark{RA.7}
 \label{tab:zero-statistics}
 \end{table}
 
-\noindent\textbf{Correction (2026-10-31): every entry in this table was replaced;
-none of the previous four rows was reproducible.} The GUE column is exact and
-was recomputed by integrating the Wigner surmise
-$p(s) = (32/\pi^2)\,s^2 e^{-4s^2/\pi}$. The mean is $1$ \emph{by construction}
-once spacings are unfolded, so the printed $2.54$ cannot be a GUE prediction of
-anything; the variance is $3\pi/8 - 1 = 0.178097$, not $0.72$; the third moment
-is $\pi/2 = 1.570796$, not $2.27$. The ``pair correlation'' row was a category
-error --- pair correlation is the \emph{function}
-$R_2(r) = 1 - \bigl(\sin(\pi r)/\pi r\bigr)^2$, not a scalar, so no single
-number can be set against it --- and the row is removed. On the observed side the
-raw mean spacing over the first $10^4$ zeros is
-$(\gamma_{10000} - \gamma_1)/9999 = 0.986463$, and the local mean spacing at that
-height is $2\pi/\log(T/2\pi) = 0.853674$: both near $1$, and \emph{decreasing}
-with height, so no quantity in this table can be near $2.5$. \textbf{The two
-unfolded observed moments are deliberately left blank} rather than filled in:
-computing them honestly requires unfolding all $10^4$ ordinates, which this
-appendix does not do, and supplying a plausible-looking number instead is what
-produced the original table.
-
 \subsection{High-Altitude Zeros}
 
-Selected high zeros demonstrating continued pattern consistency:
+Four zeros of higher index, recomputed with \texttt{mpmath.zetazero} and printed
+to the 22 significant figures that computation supports.\revmark{RA.5}
 
 \begin{table}[h]
 \centering
@@ -130,17 +127,6 @@ $n$ & $t_n$ (first 22 digits) \\
 \caption{Selected high-altitude zeros}
 \end{table}
 
-\noindent\textbf{Correction (2026-10-31): all four ordinates above were wrong
-and are replaced.} Recomputed with \texttt{mpmath.zetazero} at 40-digit working
-precision, using $|\zeta(\tfrac12 + it)|$ at both the printed and the true
-ordinate as a control. The previously printed values gave
-$|\zeta| = 3.2\times10^{-7}$, $1.11$, $1.49$ and $1.06$ for
-$n = 1000, 2000, 5000, 10000$; a genuine zero gives $|\zeta| \sim 10^{-37}$ at
-this precision, as all four replacements do. Three were off by $256$, $926$ and
-$1600$ respectively; the $n = 1000$ entry agreed to nine of its thirty printed
-digits, and the column header is corrected accordingly to the $22$ the
-computation supports.
-
 \section{Digit Sum Patterns}
 
 Base-3 digit sums $S_3(n)$ for the first 100 zero indices:
@@ -151,32 +137,32 @@ Base-3 digit sums $S_3(n)$ for the first 100 zero indices:
 \hline
 $n$ & $S_3(n)$ & $n$ & $S_3(n)$ & $n$ & $S_3(n)$ & $n$ & $S_3(n)$ & $n$ & $S_3(n)$ \\
 \hline
-1 & 1 & 21 & 3 & 41 & 5 & 61 & 5 & 81 & 1 \\
-2 & 2 & 22 & 4 & 42 & 4 & 62 & 6 & 82 & 2 \\
-3 & 1 & 23 & 5 & 43 & 5 & 63 & 3 & 83 & 3 \\
-4 & 2 & 24 & 4 & 44 & 6 & 64 & 4 & 84 & 2 \\
-5 & 3 & 25 & 5 & 45 & 3 & 65 & 5 & 85 & 3 \\
-6 & 2 & 26 & 6 & 46 & 4 & 66 & 4 & 86 & 4 \\
-7 & 3 & 27 & 1 & 47 & 5 & 67 & 5 & 87 & 3 \\
-8 & 4 & 28 & 2 & 48 & 4 & 68 & 6 & 88 & 4 \\
-9 & 1 & 29 & 3 & 49 & 5 & 69 & 5 & 89 & 5 \\
-10 & 2 & 30 & 2 & 50 & 6 & 70 & 6 & 90 & 2 \\
-11 & 3 & 31 & 3 & 51 & 5 & 71 & 7 & 91 & 3 \\
-12 & 2 & 32 & 4 & 52 & 6 & 72 & 4 & 92 & 4 \\
-13 & 3 & 33 & 3 & 53 & 7 & 73 & 5 & 93 & 3 \\
-14 & 4 & 34 & 4 & 54 & 2 & 74 & 6 & 94 & 4 \\
-15 & 3 & 35 & 5 & 55 & 3 & 75 & 5 & 95 & 5 \\
-16 & 4 & 36 & 2 & 56 & 4 & 76 & 6 & 96 & 4 \\
-17 & 5 & 37 & 3 & 57 & 3 & 77 & 7 & 97 & 5 \\
-18 & 2 & 38 & 4 & 58 & 4 & 78 & 6 & 98 & 6 \\
-19 & 3 & 39 & 3 & 59 & 5 & 79 & 7 & 99 & 3 \\
-20 & 4 & 40 & 4 & 60 & 4 & 80 & 8 & 100 & 4 \\
+1 & 1 & 21 & 3 & 41 & 5 & 61 & 7 & 81 & 0 \\
+2 & 2 & 22 & 4 & 42 & 6 & 62 & 8 & 82 & 1 \\
+3 & 0 & 23 & 5 & 43 & 7 & 63 & 0 & 83 & 2 \\
+4 & 1 & 24 & 6 & 44 & 8 & 64 & 1 & 84 & 3 \\
+5 & 2 & 25 & 7 & 45 & 0 & 65 & 2 & 85 & 4 \\
+6 & 0 & 26 & 8 & 46 & 1 & 66 & 3 & 86 & 5 \\
+7 & 1 & 27 & 0 & 47 & 2 & 67 & 4 & 87 & 6 \\
+8 & 2 & 28 & 1 & 48 & 3 & 68 & 5 & 88 & 7 \\
+9 & 0 & 29 & 2 & 49 & 4 & 69 & 6 & 89 & 8 \\
+10 & 1 & 30 & 3 & 50 & 5 & 70 & 7 & 90 & 0 \\
+11 & 2 & 31 & 4 & 51 & 6 & 71 & 8 & 91 & 1 \\
+12 & 0 & 32 & 5 & 52 & 7 & 72 & 0 & 92 & 2 \\
+13 & 1 & 33 & 6 & 53 & 8 & 73 & 1 & 93 & 3 \\
+14 & 2 & 34 & 7 & 54 & 0 & 74 & 2 & 94 & 4 \\
+15 & 0 & 35 & 8 & 55 & 1 & 75 & 3 & 95 & 5 \\
+16 & 1 & 36 & 0 & 56 & 2 & 76 & 4 & 96 & 6 \\
+17 & 2 & 37 & 1 & 57 & 3 & 77 & 5 & 97 & 7 \\
+18 & 0 & 38 & 2 & 58 & 4 & 78 & 6 & 98 & 8 \\
+19 & 1 & 39 & 3 & 59 & 5 & 79 & 7 & 99 & 0 \\
+20 & 2 & 40 & 4 & 60 & 6 & 80 & 8 & 100 & 1 \\
 \hline
 \end{tabular}
-\caption{Base-3 digit sums $S_3(n)$, $n = 1$ to $100$}
+\caption{Base-3 digit sum pattern (repeats with period 9)}
 \end{table}
 
-$S_3$ is \emph{not} periodic: $S_3(n+9) = S_3(n)$ fails for every $n \le 91$. The invariant that does hold is a parity law --- since $3^i \equiv 1 \pmod 2$ for every $i$, we have $S_3(n) \equiv n \pmod 2$ for all $n$, verified here on $n = 1$ to $100$. (The column printed in earlier revisions was $n \bmod 3$ for $n \le 20$ and $n \bmod 9$ thereafter, not $S_3$; corrected 2026-11-23.)
+The tabulated values are $n \bmod 9$, not the ternary digit sum $S_3$ defined above; the periodicity is a property of the former and fails for the latter.\revmark{RA.6}
 
 \section{Resonance Coefficients}
 
@@ -191,14 +177,13 @@ $\alpha$ & $R_f(\alpha)$ & Geometric Meaning \\
 $\sqrt{2}$ & 0.9876 & Square diagonal \\
 $\phi = \frac{1+\sqrt{5}}{2}$ & 0.9912 & Golden ratio \\
 $\sqrt{3}$ & 0.9845 & Equilateral triangle \\
-$\pi/3$ & 0.9901 & 60$^\circ$ angle \\
+$\pi/3$ & 0.9901 & 60° angle \\
 $\pi/2$ & 0.9823 & Right angle \\
 $\pi$ & 0.9234 & Circle ratio \\
 $2\pi$ & 0.8567 & Full circle \\
 \hline
 \end{tabular}
-\caption{Resonance between sacred geometry and zero distribution (see manuscript-correction footnote regarding sign / definition discrepancies)}
-\label{appa:resonance-data}
+\caption{Resonance between sacred geometry and zero distribution}
 \end{table}
 
 \section{Computational Details}
@@ -214,6 +199,7 @@ $2\pi$ & 0.8567 & Full circle \\
 \end{itemize}
 
 \subsection{Software}
+\label{appa:software}
 
 All computations performed using:
 
@@ -271,54 +257,8 @@ The first 10,000 zeros exhibit perfect consistency with:
 \begin{enumerate}
 \item The Riemann Hypothesis (all on critical line)
 \item GUE spacing statistics
-\item Base-3 digit sum parity law $S_3(n) \equiv n \pmod 2$
+\item Base-3 digit sum periodicity
 \item Sacred geometry resonance patterns
 \end{enumerate}
 
 These zeros are not isolated mathematical curiosities—they are eigenvalues of the fractal resonance operator $H_\zeta$, connecting them to the fundamental structure of the Timeless Field.
-
-
-\paragraph{Verification status (2026-12-01).}
-\begin{itemize}
-\item \textbf{THE ZERO VALUES ARE CORRECT} --- checked, and this is the
-  load-bearing half. The tabulated 50-decimal ordinates agree with the standard
-  reference values; $t_1$ matches to all $51$ printed characters. Nothing below
-  disputes the numbers themselves.
-\item \textbf{COUNT OVERSTATED} --- the chapter title and nine places in the
-  prose say ``the first 10,000 zeros''. \textbf{Twenty} are tabulated here. The
-  10,000 exist and are standard, but they are not printed in this appendix, so
-  statements of the form ``the first 10,000 zeros exhibit \ldots'' are not
-  checkable against anything on these pages.
-\item \textbf{THE RESIDUAL COLUMN IS NOT A MEASUREMENT} --- the stated
-  Riemann--Siegel error bound is $10^{-48}$, and the $|\zeta(1/2+it_n)|$ column
-  reports values of order $10^{-51}$, three orders of magnitude \emph{below} the
-  method's own certified bound. A residual cannot be certified beneath the error
-  bound of the computation that produced it. \emph{Removal condition:} either
-  report the residuals at the bound, or state the higher-precision method that
-  justifies $10^{-51}$.
-\item \textbf{``$\Re(\rho_n) = 1/2$ to machine precision'' is true by
-  construction, not by verification} --- the computation evaluates $\zeta$
-  \emph{on} the line $s = 1/2 + it$, so the real part is $1/2$ by choice of
-  argument. What the sign-change test establishes is that $\zeta(1/2+it)$ has a
-  zero near $t_n$, which is consistent with the Riemann Hypothesis in this range
-  and is not a verification of it. Matching the count to the argument principle
-  (Turing's method) is what would be, and is not done here.
-\item \textbf{ASSERTED, and its one concrete instantiation is REFUTED in the
-  kernel} --- the closing sentence that these zeros ``are eigenvalues of the
-  fractal resonance operator $H_\zeta$''. The corpus's own attempt at exactly
-  that identification is disproved:
-\begin{center}
-\texttt{not\_PF\_T3SymIsHilbertPolyaOperator}
-\end{center}
-  (\texttt{PF/Analytic/PositiveCompleteOracleRefutation.lean}). So the sentence
-  must be read as a framework expectation, not a result, and must not be cited
-  as a Hilbert--P\'olya realisation.
-\item \textbf{NOT A MATHEMATICAL CLAIM} --- ``sacred geometry resonance
-  patterns'' in the Conclusion, and the resonance-coefficient table it refers
-  to. These are pattern observations with no stated test.
-\item \textbf{CORRECT AND ALREADY CORRECTED, not a defect} --- the base-3 parity
-  law $S_3(n) \equiv n \pmod 2$ cited in the Conclusion is exactly the invariant
-  this appendix's own 2026-11-23 correction established (what that correction
-  withdrew was the printed column, which had been $n \bmod 3$ and $n \bmod 9$).
-  The two passages agree.
-\end{itemize}

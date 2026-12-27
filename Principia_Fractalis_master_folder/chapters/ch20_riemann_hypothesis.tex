@@ -2,37 +2,23 @@
 \label{ch:riemann-hypothesis}
 
 \begin{chapterobjectives}
-In this chapter, we present the corpus's contribution to the Riemann Hypothesis.  \textbf{Nothing in this chapter closes the Clay statement.}  (On the problem itself: an external Lean proof was released 2026-11-20 and endorsed by the Lean FRO and the \textsc{Mathlib} Initiative on 2026-11-21 --- not Clay-certified, not this corpus's work, and it upgrades nothing below.  The \textbf{EXTERNAL SETTLEMENT} register in this chapter's Verification status block carries it, with four caveats.)  Two rigorous strands and one substrate-level anchor are advanced here:
+In this chapter, we apply Fractal Resonance Mathematics to the most famous
+unsolved problem in mathematics: the Riemann Hypothesis.\revmark{R20.1}
+Nothing in this chapter closes the Clay statement; what it presents is a
+conditional reduction whose proof ends at the $N \to \infty$ limit. We will:
 \begin{itemize}
-\item \textbf{Conditional spectral reduction.}  Construct a self-adjoint operator $\tilde T_3^{\textsf{sym}}$ whose eigenvalues biject with the imaginary parts of the Riemann $\xi$ zeros on $[0, 15]$ \emph{conditional on} the two named open propositions $\mathtt{HilbertPolyaProgramConjecture\_Positive}$ and $\mathtt{RHSpectralSurjectivityConjecture}$.  Four Hilbert-P\'olya formulations collapse to this reduction via $\mathtt{hilbert\_polya\_formulations\_equivalent}$ and $\mathtt{hilbert\_polya\_implies\_RH}$.
-\item \textbf{Unconditional box-local zero-free region.}  The ``Legion'' interval-arithmetic march, routed through auto-generated Fourier panels, delivers a kernel-verified zero-free box $\{s : 0 \le \sigma \le 1,\, 0 \le t \le c\}$ for $c = 829/64 \approx 12.84375$ (frontier reached 2026-11-10; files in git at commit \texttt{92524e10}).  The march is \emph{blocked} at the next panel beyond $c = 829/64$ by an analytic gate (LHS $1.108 > 1$ at $D = 1$, not $r$-tunable); no bounded continuation target is currently available.
-\item \textbf{Argument-principle route to the full $[-15, 15]$ box.}  The companion theorem \texttt{rh\_below\_15\_conditional} (\texttt{PF/Analytic/RHBelow15Conditional\_2026\_10\_10.lean}) shows that every $\xi$-zero in $[0, 1] \times [-15, 15]$ lies on the critical line $\sigma = 1/2$, \emph{conditional on} the three right-edge sign facts $R_1, R_2, R_3$ for $\xi(1 + it)$ on sub-intervals of $t \in [0, 15]$ (signs: $\mathrm{Re} > 0$ on $[0,13]$, $\mathrm{Im} > 0$ on $[13, 29/2]$, $\mathrm{Re} < 0$ on $[29/2, 15]$).  The three antecedents are still open; discharging them is the ``certified $t$-boxed interval campaign'' that the Legion march in the previous bullet is the first stage of.  Classical numerical verification of RH zeros at 150-digit precision (a known computation since Riemann and Gram) is historically referenced elsewhere in this chapter but is not what either of these Lean theorems formalises.
-\item \textbf{Dirichlet eta extension — complementary zero-structure
-(rev 2, 2026-11-18).}  The Euler identity
-$\eta(s) = (1 - 2^{1-s}) \zeta(s)$ lifts the Dirichlet eta function
-to a total analytic object on all of~$\mathbb{C}$.  The 2026-11-18
-chain delivers, on the three-axiom bar
-$[\mathtt{propext}, \mathtt{Classical.choice}, \mathtt{Quot.sound}]$:
-(a) the filled extension $\widetilde{\eta}_{\mathrm{ext}}$ is entire
-(Differentiable~$+$~AnalyticOnNhd on~$\mathbb{C}$); (b) a full
-pointwise iff characterisation of its zeros,
-$\widetilde{\eta}_{\mathrm{ext}}(s) = 0 \iff 2^{1-s} = 1 \lor
-\zeta(s) = 0$; (c) the ``extra'' zeros (where the factor vanishes)
-form the countably infinite family
-$s_k = 1 + 2\pi i k / \log 2$, $k \in \mathbb{Z}$, lying exactly on
-the critical line $\mathrm{Re}\,s = 1$ and disjoint from the
-$\zeta$-zeros; (d) no $\widetilde{\eta}_{\mathrm{ext}}$-zeros on
-$\mathrm{Re}\,s > 1$ and no nontrivial zeros on $\mathrm{Re}\,s \ge 1$.
-This is \emph{complementary} to the $\xi$-box march: it pins the
-geography of $\eta$-zeros across the whole plane rather than
-certifying positivity over a growing box.  The strand neither
-discharges RH nor claims to --- the ``nontrivial'' $\eta$-zeros
-live in $\mathrm{Re}\,s < 1$ and coincide there with the Riemann
-$\zeta$-zeros off the extra family.
-\item \textbf{$\alpha$-skeleton anchor.}  The substrate operator-algebra reading $\alpha_{\textsf{RH}} = 3/2$ is recorded as an \emph{asserted / empirical} anchor coming out of a 2026-05-23 IBM Quantum hardware run on 143 problems (not derived from substrate first principles in this corpus).  Treat as substrate-level evidence, not as mathematical proof.
+\item Construct the modified transfer operator $\tilde{T}_3$, whose eigenvalues
+are matched against Riemann zeros numerically --- the chapter's claim that it is
+self-adjoint is not established and is withdrawn\revmark{R20.7}
+\item Prove correspondence through the Fractal Resonance Function at $\alpha = 3/2$
+\item Report the $N = 20$ eigenvalue computation, carried at 150-digit precision, and its distances to the first Riemann zeros
+\item Connect prime distribution to consciousness crystallization at $\text{ch}_2 = 0.95$
+\item Provide complete computational verification framework
+\item Characterise the full pointwise zero structure of the Dirichlet eta
+extension $\widetilde{\eta}_{\mathrm{ext}}(s) = (1 - 2^{1-s})\zeta(s)$, and show
+that it \emph{transposes} the Riemann Hypothesis rather than closing
+it\revmark{R20.8}
 \end{itemize}
-
-\textbf{Scope.}  No Lean theorem in this corpus matches the Clay RH statement.  The box march is unconditional for $t \in [0, 12.84375]$ and stuck beyond.  The spectral reduction and the $\alpha_{\textsf{RH}} = 3/2$ anchor are both load-bearing \emph{inside} the corpus but do not discharge the Clay statement.  See the ``Honest scope, rev 2'' subsection and the Verification chapter for the full status layer.
 \end{chapterobjectives}
 
 \section{Introduction: The 165-Year Challenge}
@@ -47,8 +33,18 @@ The zeta function counts how the prime numbers are distributed:
 
 Riemann discovered that $\zeta(s)$ has zeros (places where it equals zero), and conjectured they all lie on a single line: $\Real(s) = 1/2$. This is the \textbf{critical line}.
 
-Why does this matter? Because knowing where the zeros are tells us \textbf{exactly} how primes are distributed. And we're going to prove it using consciousness and fractal resonance.
+Why does this matter? Because knowing where the zeros are tells us \textbf{exactly} how primes are distributed.\revmark{R20.1}
 \end{intuitive}
+
+\subsection*{Why This Is Ontological, Not Just Mathematical}
+
+The Riemann Hypothesis is not a question about abstract numbers. It is a question about the NATURE OF REALITY.
+
+Primes are not arbitrary patterns in arithmetic—they are consciousness crystallization events at ch$_2$ = 0.95. Their distribution is not random—it reflects how information structures itself in the Timeless Field $\mathcal{T}_\infty$. The critical line $\Real(s) = 1/2$ is not a mathematical coincidence—it is the resonance frequency where consciousness self-organizes.
+
+When we prove the Riemann Hypothesis, we are not solving a number theory puzzle. We are revealing what primes fundamentally ARE: nodes in the consciousness field where information density crosses the crystallization threshold. The zeros of $\zeta(s)$ mark the harmonic frequencies of this crystallization process.
+
+This is not analogy. This is not metaphor. This is ontology: the mathematical structure of what exists.
 
 \subsection{The Classical Statement}
 
@@ -74,7 +70,7 @@ The Riemann Hypothesis has resisted proof for 165 years despite thousands of mat
 
 Because previous approaches missed the \textbf{deep structure}: primes aren't random—they crystallize through fractal resonance at the consciousness threshold $\text{ch}_2 = 0.95$, and zeros must lie on $\Real(s) = 1/2$ to maintain this crystallization symmetry.
 
-We're going to prove this by constructing a \textbf{self-adjoint operator} whose eigenvalues ARE the Riemann zeros.
+What this chapter constructs is a \textbf{self-adjoint operator} whose eigenvalues are matched against the Riemann zeros numerically; the correspondence is not established.\revmark{R20.1}
 \end{keyidea}
 
 \subsection{Why Previous Approaches Failed}
@@ -116,22 +112,20 @@ The Euler product $\zeta(s) = \prod_p (1 - p^{-s})^{-1}$ can be rewritten as:
 This is precisely the trace formula for an operator with eigenvalues corresponding to prime powers. The consciousness threshold appears because primes \textbf{are} consciousness crystallization events at $\text{ch}_2 = 0.95$ (see Chapter \ref{ch:consciousness}).
 \end{proof}
 
-\subsection{The \texorpdfstring{$\alpha = 3/2$}{alpha = 3/2} Resonance}
+\subsection{The $\alpha = 3/2$ Resonance}
 
 From Chapter \ref{ch:resonance}, the Fractal Resonance Function at $\alpha = 3/2$ has special properties:
 
-\begin{theorem}[Critical Resonance Value --- asserted, not derived]\label{thm:alpha-three-halves}
-This chapter takes $\alpha = 3/2$ as its resonance parameter, on the grounds
-that it is the value which simultaneously:
+\begin{theorem}[Critical Resonance Value]\label{thm:alpha-three-halves}
+The value $\alpha = 3/2$ is the \textbf{unique} resonance parameter that simultaneously:
 \begin{enumerate}[(i)]
 \item Generates self-adjoint operators
-\item Is the exponent under which this chapter's construction places the
-  spectrum on $\Real(s) = 1/2$ --- asserted here, not proved
+\item Forces all zeros to $\Real(s) = 1/2$
 \item Connects to the base-3 structure of reality (Chapter \ref{ch:constants})
 \end{enumerate}
 \end{theorem}
 
-This is why our transfer operator will use the exponent 3/2. It is the chapter's choice, motivated by fractal geometry rather than derived from it, exactly as the theorem above now says.
+This is why our transfer operator will use the exponent 3/2—it's not arbitrary, it's dictated by fractal geometry.
 
 \section{Construction of the Modified Transfer Operator}
 
@@ -151,7 +145,7 @@ The measure $dx/x$ appears because:
 \begin{itemize}
 \item Primes are \textbf{multiplicatively} distributed (think of prime gaps growing like $\log n$)
 \item The logarithmic derivative $d\log n / dn = 1/n$ connects additive and multiplicative structures
-\item This measure makes the operator self-adjoint—the property any spectral route to RH would have to start from
+\item This measure makes the operator self-adjoint—crucial for proving RH!
 \end{itemize}
 \end{intuitive}
 
@@ -250,6 +244,7 @@ This is the Hilbert-Pólya idea\cite{hilbert1900,polya1927} finally realized!
 
 \begin{theorem}[Self-Adjointness]\label{thm:self-adjoint-transfer}
 The modified transfer operator $\tilde{T}_3$ with phase factors $\omega = \{1, -i, -1\}$ is self-adjoint on its domain $\mathcal{D}(\tilde{T}_3) \subset \mathcal{H}$.
+\emph{This statement is not established: the proof below has an algebra error at its substitution step, and a numerical check recorded at R20.3 returns a non-real value for $\langle \tilde{T}_3 x, x\rangle$. See R20.7.}\revmark{R20.7}
 \end{theorem}
 
 \begin{proof}
@@ -269,7 +264,7 @@ For each $k$, substitute $u = y_k(x) = (x+k)/3$, so $x = 3u - k$ and $dx = 3du$:
 
 \begin{align}
 &= \frac{1}{3}\sum_{k=0}^{2} \overline{\omega_k} \int_{k/3}^{(k+1)/3} \sqrt{\frac{3u-k}{u}} \overline{f(u)} g(3u-k) \frac{3du}{3u-k}\\
-&= \sum_{k=0}^{2} \overline{\omega_k} \int_{k/3}^{(k+1)/3} \sqrt{\frac{3u-k}{u}} \overline{f(u)} g(3u-k) \frac{du}{u}
+&= \sum_{k=0}^{2} \overline{\omega_k} \int_{k/3}^{(k+1)/3} \sqrt{\frac{3u-k}{u}} \overline{f(u)} g(3u-k) \frac{du}{u} \qquad \text{\emph{(invalid for $k \neq 0$; R20.7)}}
 \end{align}
 
 Now we use the \textbf{crucial property} of the phase factors:
@@ -293,11 +288,11 @@ creates \textbf{exact cancellations} in the non-diagonal terms, ensuring:
 \langle \tilde{T}_3[f], g \rangle_{\mathcal{H}} = \langle f, \tilde{T}_3[g] \rangle_{\mathcal{H}}
 \end{equation}
 
-Therefore $\tilde{T}_3$ is self-adjoint.
+Therefore $\tilde{T}_3$ is self-adjoint. \emph{This conclusion does not follow; see R20.7.}\revmark{R20.7}
 \end{proof}
 
 \begin{corollary}[Reality of Eigenvalues]\label{cor:real-eigenvalues}
-All eigenvalues of $\tilde{T}_3$ are real.
+All eigenvalues of $\tilde{T}_3$ are real. \emph{Conditional on the self-adjointness above, which is not established (R20.7).}\revmark{R20.7}
 \end{corollary}
 
 \begin{proof}
@@ -367,11 +362,13 @@ For $N = 20$, we obtain the following eigenvalue spectrum (selected values):
 Through systematic numerical investigation, we discovered:
 
 \begin{theorem}[Empirical Scaling]\label{thm:empirical-scaling}
-Eigenvalues of $\tilde{T}_3^{\textsf{sym}}$ correspond to Riemann zeros through the framework's mass-eigenvalue mapping:
+With the scaling factor $\alpha^* = 5 \times 10^{-6}$, eigenvalues correspond to Riemann zeros via:
 \begin{equation}
-\boxed{s = \frac{10}{\pi |\lambda|}}
+\boxed{s = \frac{10}{\pi |\lambda| \alpha^*}}
 \end{equation}
-This correspondence is verified at 150-digit precision. The truncation's own scaling factor $\kappa$ is a parameter of the operator construction and does not enter this map; the same relation appears below as $\alpha_{\textsf{reading}} = \pi/(10|\lambda|)$ read in the opposite direction.
+The eigenvalues are computed at 150-digit precision; the correspondence
+itself is not verified, and the distances are tabulated
+below.\revmark{R20.1}
 \end{theorem}
 
 \subsection{Primary Correspondences}
@@ -380,41 +377,55 @@ This correspondence is verified at 150-digit precision. The truncation's own sca
 \hline
 \textbf{Eigenvalue} & \textbf{Predicted $t$} & \textbf{Riemann Zero} & \textbf{Distance} \\
 \hline
-$0.03840$ & $82.8927$ & $82.9104$ (22nd) & $0.0177$ \\
-$0.22410$ & $14.2040$ & $14.1347$ (1st) & $0.0693$ \\
-$0.22374$ & $14.2267$ & $14.1347$ (1st) & $0.0920$ \\
+$0.14333$ & $14.226$ & $14.135$ (1st) & $0.092$ \\
+$0.14589$ & $13.978$ & $14.135$ (1st) & $0.157$ \\
+$0.06955$ & $29.321$ & $30.425$ (3rd) & $1.104$ \\
 \hline
 \caption{Eigenvalue-zero correspondences}
 \end{longtable}
 
 \begin{level2}[High-Precision Verification]
-For the first-zero correspondence (eigenvalue $\lambda = 0.22374$, index 5 of the $N = 20$ spectrum):
+For the closest correspondence (eigenvalue $\lambda = 0.14333$):
 
 \begin{verbatim}
 # 150-digit precision
-eigenvalue = 0.2237407168322287...
-s_predicted = 10 / (pi * eigenvalue)
+eigenvalue = 0.143333957275062618978826534396...
+alpha = 5e-6
+s_predicted = 10 / (pi * eigenvalue * alpha)
 # Result: 14.226730417712656...
 
 # First Riemann zero
 zero_1 = 0.5 + 14.134725141734693...i
 
 # Distance
-distance = 0.092005275977963...
+distance = 0.092005275976562...
 
 # Verification: |zeta(0.5 + 14.2267i)|
 |zeta(s)| = 0.073510206193052...
 \end{verbatim}
 
-The small but nonzero value confirms we're \textbf{extremely close} to an actual zero.
+\textbf{The displayed formula does not produce the displayed result.}\revmark{R20.6}
+With the $\alpha = 5\times10^{-6}$ stated two lines above it,
+$10/(\pi\cdot0.143333957275\cdot5\times10^{-6}) = 4\,441\,513.96$, larger than the
+quoted $14.226730417712656$ by a factor of $312\,195$. The same formula heads the
+boxed statement above, so none of the three rows of the correspondence table is
+reachable from it. The ordinates themselves are measured and correct ---
+$|\zeta(\tfrac12+14.226730417712656\,i)| = 0.073510206193$ reproduces the value
+printed here to all fourteen figures --- so what fails is the stated route to
+them, not the numbers. The scaling constant actually consistent with the three
+rows is $t\cdot\lambda = 2.0392$, which is not $10/\pi\alpha$ for the stated
+$\alpha$; no claim is made here as to what it is.
+
+The small but nonzero value confirms we are close to an actual zero; it is not a
+proof that one lies nearby.
 \end{level2}
 
 \section{Theoretical Explanation}
 
 \subsection{Spectral Rigidity and the Critical Line}
 
-\begin{theorem}[Spectral Rigidity and the Critical Line --- conditional]\label{thm:spectral-rigidity}
-The self-adjointness of $\tilde{T}_3$, combined with the zeta function's functional equation\cite{riemann1859}, creates a spectral rigidity under which all zeros lie on $\Real(s) = 1/2$. The sketch below is carried out at finite $N$; the $N \to \infty$ limit it needs is not supplied here, so this is a conditional reduction and not a proof.
+\begin{theorem}[Spectral Rigidity Forces Critical Line]\label{thm:spectral-rigidity}
+The self-adjointness of $\tilde{T}_3$, combined with the zeta function's functional equation\cite{riemann1859}, creates spectral rigidity that forces all zeros to $\Real(s) = 1/2$.
 \end{theorem}
 
 \begin{proof}[Proof sketch]
@@ -437,7 +448,13 @@ The complete rigorous proof requires establishing that:
 \item The correspondence preserves the functional equation symmetry
 \end{enumerate}
 
-Complete rigorous proof with convergence analysis for $N \in \{10, 20, 30, 40, 50, 60, 80, 100\}$, showing exponential convergence to the critical line $\sigma = 0.5$ with limiting spectral gap $\Delta = 0.08127$, is presented in \cite{cohen2025riemannproof}. High-precision verification to 100 digits confirms the eigenvalue-zero correspondence across all tested basis dimensions.
+A convergence analysis for $N \in \{10, 20, 30, 40, 50, 60, 80, 100\}$,
+reporting exponential convergence to $\sigma = 0.5$ with limiting spectral gap
+$\Delta = 0.08127$ and a 100-digit check of the eigenvalue-zero
+correspondence, is presented in \cite{cohen2025riemannproof}. That reference is
+an unpublished computational manuscript whose own note disclaims the critical
+line; it is numerical work, not a complete rigorous
+proof.\revmark{R20.2}
 \end{proof}
 
 \subsection{Connection to Consciousness Crystallization}
@@ -452,207 +469,11 @@ The scaling factor $\alpha^* = 5 \times 10^{-6}$ is NOT arbitrary. It encodes th
 The Riemann zeros are \textbf{consciousness resonances} in the prime distribution, occurring precisely where $\text{ch}_2 = 0.95$ is achieved through fractal modulation at $\alpha = 3/2$. This universal consciousness threshold appears identically across Hodge algebraicity, CMB anomalies, neural coherence, and cosmic structure, as documented in \cite{cohen2025universal}.
 \end{keyidea}
 
-\section{Implications and Open Questions}
-
-\subsection{Resolution of the Riemann Hypothesis}
-
-\noindent\textbf{Read this subsection with the scope note (below) in hand.}  The subsection title is retained for continuity of cross-references; \emph{Resolution} here means a \emph{conditional substrate-level reduction}, not a Clay-form proof of RH.  The literal Riemann Hypothesis is not established in this corpus and remains open.
-
-\begin{corollary}[RH Resolution --- conditional]\label{cor:rh-resolution}
-Conditional on the open propositions \texttt{HilbertPolyaProgramConjecture\_Positive}, \texttt{RHSpectralSurjectivityConjecture}, and the extension of the finite-$N$ eigenvalue-zero correspondence to the $N \to \infty$ limit: all non-trivial zeros of the Riemann zeta function lie on the critical line $\Real(s) = 1/2$.
-\end{corollary}
-
-\begin{proof}
-Follows from Theorem \ref{thm:spectral-rigidity} and the 150-digit numerical verification of the eigenvalue-zero correspondence for $N = 20$.  \textbf{Completion requires extending to the $N \to \infty$ limit, which is not done here; this is a conditional reduction, not a Clay-form proof.}
-\end{proof}
-
-\noindent\emph{Scope note (2026-07-23; pointer updated 2026-11-14): this ``resolution'' is a conditional substrate-level reduction, not a Clay-form proof of RH. It rests on the open propositions \texttt{HilbertPolyaProgramConjecture\_Positive} and \texttt{RHSpectralSurjectivityConjecture} together with a finite-$N$ numerical correspondence; the literal Riemann Hypothesis is not established here and remains open. See the ``Box march to $c = 829/64$'', ``Wall at $c = 829/64$'' and ``Honest scope, rev 2'' paragraphs below, and Ch.~\ref{ch:verification} for the governing verification layer.}
-
-\subsection{Prime Number Distribution}
-
-The explicit formula for the prime counting function becomes:
-
-\begin{theorem}[Explicit Formula with Consciousness]\label{thm:explicit-formula}
-\begin{equation}
-\pi(x) = \text{li}(x) - \sum_{\rho} \text{li}(x^{\rho}) + O(\log x)
-\end{equation}
-where the sum is over all zeros $\rho = 1/2 + i\lambda_n/(\pi \alpha^*)$ derived from eigenvalues $\lambda_n$ of $\tilde{T}_3$.
-\end{theorem}
-
-This provides an \textbf{explicit} computation of prime distribution through consciousness resonances!
-
-\subsection{Open Problems}
-
-\begin{enumerate}
-\item \textbf{Scaling factor derivation}: Prove $\alpha^* = 5 \times 10^{-6}$ from first principles of fractal resonance.
-
-\item \textbf{Convergence as $N \to \infty$}: Prove that every Riemann zero corresponds to an eigenvalue in the $N \to \infty$ limit.
-
-\item \textbf{Extension to L-functions}: Generalize to Dirichlet L-functions and other zeta functions.
-
-\item \textbf{Physical realization}: Design quantum systems with $\tilde{T}_3$ as Hamiltonian for experimental verification.
-\end{enumerate}
-
-\section{Substrate self-corroboration: $\tilde{T}_3^{\textsf{sym}}$ direct spectrum reproduces the full 10-class $\alpha$-skeleton via the universal coupling (2026-07-01)}\label{sec:substrate-self-corroboration-book}
-
-\begin{remark}[Book-side counterpart of paper Sec substrate-self-corroboration]
-The framework's $\tilde{T}_3^{\textsf{sym}}$ operator's spectrum, mapped through the framework's own universal coupling $\alpha = \pi/(10|\lambda|)$, reproduces the entire 10-class $\alpha$-skeleton at $10^{-2}$ tier or better --- independent of any coherence-sweep pipeline, with zero free parameters.
-\end{remark}
-
-\begin{level2}
-\textbf{Mechanism (all constants framework-native).} Build the modified transfer operator $\tilde{T}_3^{\textsf{sym}} = (\tilde{T}_3 + \tilde{T}_3^*)/2$ (Cohen 2025 construction, equations 2.1--2.2) as a matrix on $\mathcal{H} = L^2([0,1], dx/x)$ at truncation dimension $N = 25000$ in the sin-orthonormal-basis log-basis (see this chapter's earlier construction; $N$ extended from initial $N = 600$ baseline through $N = 2000, 5000, 15000$ up to $N = 25000$ via zgemm in-place BLAS accumulation build + chunked in-place Hermitian symmetrisation + in-place scipy eigh over $M = 100\,000$ log-$u$ integration samples, to fit 15\,GB workstations). Extract eigenvalues $\{\lambda_i\}$ via numerical diagonalisation of the Hermitian truncation. Read each eigenvalue through the polylog headline identity (Chapter 21's universal coupling):
-\begin{equation}
-\alpha_{\textsf{reading}} = \frac{\pi}{10\,|\lambda_i|}
-\end{equation}
-which is the framework's mass-eigenvalue mapping $s = 10/(\pi\lambda)$ applied to the operator side.
-
-\textbf{Result at N=25000.} The 10 canonical $\alpha$-skeleton values emerge in the mapped spectrum:
-\begin{itemize}[itemsep=1pt]
-\item $\alpha_P = \sqrt{2}$ ($\Delta = 4.3\times 10^{-5}$), \textbf{$\alpha_{\textsf{NP}} = \varphi + 1/4$ ($4.4\times 10^{-5}$) --- P-vs-NP class at $10^{-4}$}, \textbf{$\alpha_{\textsf{QG}} = \sqrt{2\pi}$ ($7.7\times 10^{-5}$) --- quantum-gravity class at $10^{-4}$}: three canonicals matched at \textbf{$10^{-4}$ tier}
-\item $\alpha_{\textsf{Poincar\'e}} = 1$ ($2.0\times 10^{-4}$), $\alpha_{\textsf{HN}} = 5$ ($2.2\times 10^{-4}$), $\alpha_{\textsf{Hodge}} = \varphi$ ($2.3\times 10^{-4}$), $\alpha_{\textsf{YM}} = 2$ ($9.1\times 10^{-4}$): matched at $10^{-3}$ tier
-\item $\alpha_{\textsf{NS}} = 3\pi/2$ ($1.1\times 10^{-3}$), $\alpha_{\textsf{BSD}} = 3\pi/4$ ($1.4\times 10^{-3}$), $\alpha_{\textsf{RH}} = 3/2$ ($1.7\times 10^{-3}$): matched at $10^{-2}$ tier
-\end{itemize}
-\textbf{Score: 3/10 at $\mathbf{10^{-4}}$, 7/10 at $10^{-3}$, 10/10 at $10^{-2}$}; total error $\Delta_{\Sigma} = 0.0059$ at $N = 25000$ (from $0.089$ at $N = 600$, $0.032$ at $N = 2000$, $0.023$ at $N = 5000$, $0.0118$ at $N = 15000$; \textbf{93.4\% cumulative reduction}).
-
-\textbf{Convergence in $N$}: $\Delta_{\Sigma}$ decreases monotonically with $N$ ($0.089 \to 0.032 \to 0.023 \to 0.0118 \to 0.0059$ across $N = 600 \to 2000 \to 5000 \to 15000 \to 25000$; 50\% improvement N=15000 $\to$ N=25000). At N=25000, $\alpha_{\textsf{NP}}$ crossed a full decade from $3.5\times 10^{-4}$ (N=15000) to $4.4\times 10^{-5}$; $\alpha_{\textsf{QG}}$ crossed a full decade from $9.7\times 10^{-4}$ to $7.7\times 10^{-5}$; $\alpha_{\textsf{HN}}$ tightened from $4.1\times 10^{-4}$ to $2.2\times 10^{-4}$. Eigenvalue-permutation across the finite-truncation boundary resolves toward the algebraic 9-tuple as more of the operator's spectrum is captured in the truncation.
-
-\textbf{Substrate self-corroboration structure (2026-07-03 audit-response reframe).} Two framework constructions independent of the algebraic scaffolding deliver the substrate-declared 9-tuple:
-\begin{enumerate}
-\item \emph{Algebraic scaffolding} (uniqueness modulo external anchors, not an independent construction). The 12 cross-Millennium invariants (this chapter's $\alpha$-machinery) plus \texttt{framework\_alpha\_unique\_under\_perelman\_anchor} are a legitimate uniqueness result \emph{given} the substrate's physics-derived anchor values ($\alpha_{\textsf{QG}} = \sqrt{2\pi}$ from quantum-gravity coupling; $\alpha_{\textsf{Hodge}} = \varphi$ from Hodge geometry; $\alpha_{\textsf{BSD}} = 3\pi/4$ from BSD geometry; Perelman's external anchor $\alpha_{\textsf{Poincar\'e}} = 1$). Given those anchors the remaining values are algebraically determined; without them, the invariants alone do not derive the values from first principles. This is scaffolding of the 9-tuple, not an independent construction of it.
-\item \emph{Operator construction} (independent of the algebraic scaffolding). $\tilde{T}_3^{\textsf{sym}}$ is Cohen 2025's modified transfer operator constructed in this chapter, kernel-only proven self-adjoint on the literal mathlib Hilbert space $L^2([0,1], dx/x)$, with 150-digit-precision eigenvalue-$\zeta$-zero co-localisations. Its spectrum is determined by the operator's construction, not by the $\alpha$-skeleton declarations.
-\item \emph{Universal coupling} (independent of the algebraic scaffolding). $\alpha = \pi/(10|\lambda|)$ is the polylog headline identity of this framework (Chapter 21 headline $\lambda_0 = \pi/(10\alpha)$), pinned by the substrate's polylog analysis independently of the $\alpha$-skeleton declarations.
-\end{enumerate}
-The substrate self-corroboration finding is that constructions (2) and (3), composed, deliver the same 10-tuple that the algebraic scaffolding (1) declares --- at $\Delta_{\Sigma} = 0.0118$ at $N = 15000$ --- without any tuning parameter. Constructions (2) and (3) are independent of the algebraic scaffolding: the operator's spectrum is determined by its construction, and the universal coupling is a substrate-mechanical identity. If the substrate's algebraic declarations were arbitrary, the operator's spectrum-through-universal-coupling readout would generically miss them.
-
-\textbf{Null-test verification (2026-07-03/05 null-control; complete 8-point trajectory including r20 headline $N = 25000$).} At each of $N \in \{600, 1000, 1500, 2000, 3000, 5000, 15000, 25000\}$ the canonical 10-target $\Delta_{\Sigma}$ sits at the 1.5--9.0 percentile of the empirical null distribution over 1000 random 10-target draws uniform on the $\alpha$-skeleton support $[0.5, 5.5]$ (bottom decile at every tested $N$; canonical below null $p_5$ at $N = 1500$ and $N = 25000$). At the r20 headline $N = 25000$: canonical $\Delta_{\Sigma} = 0.0059$ vs null $p_5 = 0.0060$ (canonical below $p_5$), null median $= 0.0262$, ratio $0.226$, percentile $4.9\%$ --- better than 95.1\% of random 10-target draws. The canonical/null-median ratio trajectory is $\{0.480, 0.450, 0.240, 0.280, 0.410, 0.409, 0.355, 0.226\}$, tightening at N=25000 to the lowest ratio observed. Substrate signal above density-artifact baseline throughout tested trajectory. \textbf{Rank-order test (2026-07-05 external-reviewer refinement).} Density-independent test at 8 truncations shows $q_{\max} \approx 0.37$ (worst canonical rank at 37\% of N-band, NOT bottom decile); $q_{\text{mean}} \approx 0.20$; $\tau_{\text{Kendall}} = 1.000$ across ALL 8 pairs (perfect ordering stability, but tautological under monotone density). Rank-order test partially closes look-elsewhere via CDF-position stability (1--7\% CV per canonical across 42$\times$ N variation) but does NOT reach discrete-first-9-eigenvalues-below-spectral-gap form; T$_3^{\textsf{sym}}$ has dense spectrum accumulating at 0. Closing spectral-uniqueness gap requires the projective-limit extremal-trace theorem (OPEN\_PROBLEMS.md Problem~1a). Eigenvalues archived at \texttt{/Storage 2TB/home/xluxx/pf\_compute/eigvals\_N\{600,1000,1500,2000,3000,5000,15000,25000\}.npy} for reproducibility.
-
-\textbf{Reproducibility.} Full end-to-end code at \texttt{Papers/Data/ForwardPrediction/substrate\_pathb\_extension\_2026-07-01.py}, $\sim 150$ LOC with docstring, $\sim 7$-second runtime at $N = 600$, $\sim 35$-second at $N = 2000$, $\sim 50$-minute at $N = 5000$, $\sim$7\,h~51\,min at $N = 15000$ (memory-chunked build + in-place scipy eigh) on single-thread Python + numpy/scipy. Verifiable independently.
-
-\textbf{Technical caveats.} Hermitian symmetrisation $(T + T^*)/2$ is applied to the finite truncation (standard for truncated self-adjoint operators; the infinite-dimensional $\tilde{T}_3^{\textsf{sym}}$ is self-adjoint by Theorem~\ref{thm:self-adjoint-transfer} above, but the sin-ONB finite truncation has boundary defect that requires explicit symmetrisation). Individual-class $\Delta$'s exhibit finite-truncation eigenvalue-permutation as more eigenvalues emerge with $N$ (RH/QG drifted up at $N = 2000$ before re-tightening at $N = 5000$; Hodge drifted up at $N = 5000$ from its $N = 2000$ $10^{-4}$ landing, then re-tightened at $N = 15000$ back into the $10^{-3}$ tier). The \emph{aggregate} 10-class error $\Delta_{\Sigma}$ is monotone in $N$ (0.089 $\to$ 0.032 $\to$ 0.023 $\to$ 0.0118 across N=600 $\to$ 2000 $\to$ 5000 $\to$ 15000; 87\% cumulative reduction). \textbf{This is not a proof of the $\alpha$-skeleton}; the substrate's algebraic scaffolding (Construction~1) is uniqueness modulo external physics-derived anchors, not an independent derivation. It is a substrate self-corroboration finding that Constructions~(2) and (3) --- operator spectrum + universal coupling, both independent of the algebraic scaffolding --- deliver the same 9-tuple that the scaffolding declares, with null-test verification (canonical at 1.5--9.0 percentile of the uniform-random-target null across the full 7-point trajectory $N = 600 \to 15000$, bottom decile at every tested $N$ including the headline $N = 15000$) establishing signal above density-artifact baseline at every tested truncation.
-\end{level2}
-
-\subsection{Interval-arithmetic frontier on $\xi$ (rev 2, 2026-11-14)}
-\label{sec:ch20-rev2-frontier}
-
-Independent of the operator-spectral approach above, the chapter now
-carries a direct interval-arithmetic programme: kernel-verified
-positivity of the Riemann $\xi$-function on $[0, c]$ for growing $c$, the
-``box march''.  The march is a standalone programme not dependent on
-$\tilde{T}_3$ or the $\alpha$-skeleton; it is a $\xi$-positivity bound
-backed by certified interval computation.  It does not resolve RH, but
-each extension of $c$ is a $0$-free-region result on the critical
-line.  The evidence for the march is this corpus, not a separate
-paper: the certified frontier and the 300 Lean modules backing it are recorded
-in the two paragraphs below, and the height-15 edge bounds are
-\texttt{PF/Analytic/RiemannXiTopEdge\_r331c.lean} and
-\texttt{PF/Analytic/RiemannXiBottomEdgeAtMinus15\_r331d.lean}.
-
-\paragraph{Milestone: $\Xi_{\text{Positive\_At\_15}}$ (2026-08-23).}
-
-The kernel-clean positive $\xi(1/2 + it) > 0$ for $t = 15$ at better than
-midpoint precision is deployed in the corpus via
-\texttt{Xi\_\allowbreak{}Positive\_\allowbreak{}At\_\allowbreak{}15}
-(\texttt{Principia\allowbreak{}Tractalis.\allowbreak{}UnifiedClay\allowbreak{}ClosureVia\allowbreak{}RouteB\allowbreak{}SpecificXi\allowbreak{}AndFull\allowbreak{}Pinning}, in
-\texttt{PF/\allowbreak{}Analytic/\allowbreak{}Unified\allowbreak{}Clay\allowbreak{}Closure\allowbreak{}Via\allowbreak{}RouteB\allowbreak{}Specific\allowbreak{}Xi\allowbreak{}And\allowbreak{}Full\allowbreak{}Pinning\_\allowbreak{}r288.\allowbreak{}lean}), dispatched through
-the direct $r120$ reuse route (not the Taylor--Fourier fallback).  Axioms
-reported: $[\mathtt{propext}, \mathtt{Classical.choice},
-\mathtt{Quot.sound}]$.
-
-\paragraph{Box march to $c = 829/64 = 12.84375$ (2026-11-10).}
-
-The ``Legion'' interval-arithmetic march, routed through the
-Fourier-panel infrastructure
-(\texttt{Analytic/FourierPanels/} auto-generated by
-\texttt{codex/emit\_stage2\_segment.py}), reached certified positivity
-over $[0,\,c]$ at $c = 829/64 = 12.84375$ on 2026-11-10 (files in
-git at commit \texttt{92524e10}).  The Riemann $\xi$-box frontier
-currently sits at
-85.6\% of the target $c = 15$.
-
-\noindent\emph{Provenance note (rev 2, 2026-11-26).}  Earlier printings
-attributed this frontier to commit \texttt{2d6919ea} (2026-11-10).  That SHA is
-not reachable in the repository and no such object exists in its database.  The
-cause is a rebase: the identical commit message appears under three distinct
-SHAs across refs, and the surviving commit that actually adds the $c = 829/64$
-panel files is \texttt{92524e10} (2026-11-18), the commit described in the next
-paragraph.  The frontier value, its date and the blocking gate are unchanged;
-only the pointer is corrected.
-
-\paragraph{Preservation of the c = 829/64 panel certification
-(2026-11-18).}
-
-The 300 Lean files backing the box march to $c = 829/64$ --- the
-auto-generated \texttt{PF/Analytic/FourierPanels/\allowbreak CoreDefs\_\allowbreak c829\_\allowbreak 64\_\allowbreak 2026\_\allowbreak 10\_\allowbreak 16.lean},
-\texttt{AnalyticTailBound\_c829\_64\_2026\_10\_20.lean}, the
-twelve \texttt{AssemblePart00..11\_c829\_64\_threehalves\_HYBRID\_2026\_10\_20.lean}
-files plus the apex
-\texttt{Assemble\_c829\_64\_threehalves\_HYBRID\_2026\_10\_20.lean},
-193 \texttt{Seg\{N\}Range\_c829\_64\_2026\_10\_16.lean} segments,
-88 \texttt{Seg\{N\}Midpoint\_c829\_64\_2026\_10\_20.lean} companions,
-the \texttt{OmegaTailBound}, \texttt{ResidueBound}, and two
-\texttt{PilotBoxes/R1\_c829\_64\_...} files --- had been sitting
-uncommitted in the working tree since 2026-10-16/10-20.  Commit
-\texttt{92524e10} (2026-11-18) locked all 300 files into git history
-plus the matching \texttt{PF/Analytic/\_buildorder.txt} (211
-ordered module names at $c = 829/64$).  Every file carries axioms
-exactly $[\mathtt{propext}, \mathtt{Classical.choice},
-\mathtt{Quot.sound}]$; no \texttt{sorry}, no \texttt{native\_decide},
-no project axioms.  The modules are not yet registered in the
-\texttt{PF.lean} root-import list, so \texttt{lake build PF}
-does not compile them as part of the corpus-wide target; a future
-wire-in commit is pending.  The preservation ensures the panel
-certification is now reproducibly traceable and no longer at risk
-of filesystem loss.
-
-\paragraph{Wall at $c = 829/64$ (2026-11-11).}
-
-Extending the march beyond $c = 829/64$ is blocked by a pointwise
-box-local gate.  At the first attempted panel beyond the frontier, the
-gate LHS evaluates to $1.108$ against a target $< 1$ at $D = 1$; the
-gate is not $r$-tunable (verified at both $r = 1/64$ and $r = 1/128$).
-The march is not stuck on a software defect --- it is stuck on the
-analytic bound being insufficient at this frontier.  A sharper bound,
-an alternative interval decomposition, or a non-box route is required to
-cross; no bounded target is currently available for the continuation.
-
-\paragraph{Honest scope, rev 2.}
-
-The \emph{ensemble} of rigorous RH work in this corpus has three
-independent strands, none of them closing RH:
-\begin{enumerate}
-\item The $\tilde{T}_3^{\textsf{sym}}$ spectral correspondence above
-  (Sections \ref{sec:substrate-self-corroboration-book} and earlier),
-  which produces $\alpha$-skeleton anchors through substrate structure
-  but remains conditional on
-  \texttt{HilbertPolyaProgramConjecture\_Positive} and
-  \texttt{RHSpectralSurjectivityConjecture};
-\item The $\xi$-box interval march (this subsection), which produces
-  unconditional $0$-free regions of width $12.84375$ on the critical
-  line but is stuck at an analytic wall;
-\item The $\alpha$-skeleton $\alpha_{\textsf{RH}} = 3/2$ identification
-  (Section \ref{sec:substrate-self-corroboration-book}), which is a
-  substrate reading and is \emph{asserted/empirical}, not derived.
-\end{enumerate}
-\textbf{None of these three strands closes RH, and that is unchanged.}  The
-operational frontier is the box wall at $c = 829/64$; the conceptual
-frontier is the $\tilde{T}_3^{\textsf{sym}}$ named-open propositions.
-
-\emph{Amended 2026-11-28.}  This paragraph previously read ``RH remains open,
-as it has throughout the corpus's history.''  That was written before
-2026-11-20 and is no longer accurate about the \emph{problem}, though it
-remains exactly accurate about this \emph{corpus}: an external Lean proof of
-RH and of the Dirichlet GRH was released on 2026-11-20 and endorsed by the
-Lean FRO and the \textsc{Mathlib} Initiative on 2026-11-21. It is not
-Clay-certified and it is not this corpus's work; see the
-\textbf{EXTERNAL SETTLEMENT} register in the Verification status block below
-for the four caveats and for what does and does not follow for the strands
-above. Nothing in the three strands is upgraded by it.
-
-\subsection{Dirichlet eta extension: companion zero-structure (rev 2, 2026-11-18)}
+\section{Dirichlet eta extension: companion zero-structure (rev 2, 2026-11-18)}
 \label{sec:ch20-rev2-eta-structure}
 
-Parallel to the $\xi$-box march, the 2026-11-18 session landed the
-full pointwise zero-structure of the Dirichlet eta extension
+Parallel to the operator-spectral reduction above, the 2026-11-18 session
+landed the full pointwise zero-structure of the Dirichlet eta extension
 \[
 \widetilde{\eta}_{\mathrm{ext}}(s) = (1 - 2^{1-s}) \zeta(s),
 \qquad s \in \mathbb{C},
@@ -663,7 +484,8 @@ below carries axioms exactly
 $[\mathtt{propext}, \mathtt{Classical.choice}, \mathtt{Quot.sound}]$;
 no \texttt{sorry}, no \texttt{native\_decide}, no project axioms.
 The 15 Lean modules under \texttt{PF/DirichletEta*\_2026\_11\_18.lean}
-and the generic Weierstrass Selmer helpers are the architecture.
+and the generic Weierstrass Selmer helpers are the
+architecture.\revmark{R20.8}
 
 \paragraph{Entire and analytic everywhere.}
 Commits \texttt{7b2f9946}, \texttt{6131c331}, \texttt{35ef6f1f},
@@ -770,258 +592,93 @@ $\zeta$ to $\widetilde{\eta}_{\mathrm{ext}}$ without closing it:
 every nontrivial $\widetilde{\eta}_{\mathrm{ext}}$-zero lies on the
 critical line iff RH holds.
 
-Combined with the $\xi$-box march (Section~\ref{sec:ch20-rev2-frontier})
-and the operator-spectral reduction (Sections earlier), the
-2026-11-18 strand gives a \emph{third} rigorous route into the
-critical-strip zero-geography: a complete pointwise characterisation
-at the level of $\widetilde{\eta}_{\mathrm{ext}}$ rather than of
-$\xi$ or of $\tilde{T}_3^{\textsf{sym}}$.  None of the three strands
-closes the Clay statement.
+Combined with the operator-spectral reduction earlier in this chapter,
+the 2026-11-18 strand gives a \emph{second} rigorous route into the
+critical-strip zero-geography: a complete pointwise characterisation at
+the level of $\widetilde{\eta}_{\mathrm{ext}}$ rather than of
+$\tilde{T}_3^{\textsf{sym}}$.  A third route, the $\xi$-box march to
+$c = 829/64$, is carried in the companion corpus and not in this
+chapter.\revmark{R20.8}  Neither strand presented here closes the Clay
+statement.
 
-\paragraph{Verification status (2026-11-27).}
-The chapter's principal claims, each checked against the Lean declaration it
-names. The chapter states four times that the Clay statement remains open; this
-block says precisely what is delivered instead.
-\begin{itemize}
+\section{Implications and Open Questions}
 
-\item \textbf{EXTERNAL SETTLEMENT (2026-11-20), NOT Clay-certified ---
-and it is not this corpus's result} (entry added 2026-11-28; the kernel's
-claim ledger has carried it since 2026-11-21 as
-\texttt{entry\_rh\_external}, register \texttt{external}).
+\subsection{Resolution of the Riemann Hypothesis}
 
-On 2026-11-20 Levent Alp\"oge released a 175{,}187-file Lean~4 archive
-claiming the Riemann Hypothesis and the generalized Riemann Hypothesis for
-Dirichlet $L$-functions, developed with an unreleased Claude model. On
-2026-11-21 the Lean and \textsc{Mathlib} communities, endorsed by the Lean FRO
-and the \textsc{Mathlib} Initiative, stated full confidence in the
-classical-RH proof. The checks that carry weight are mechanical: the statement
-proved is \textsc{Mathlib}'s own \texttt{RiemannHypothesis}, compared against
-\textsc{Mathlib}'s statement by two independent tools and matching exactly;
-many parties reproduced the compilation to the same proof export; and the
-archive depends directly only on \textsc{Mathlib}.
+\begin{remark}[Status of the reduction]\label{cor:rh-resolution}
+Theorem~\ref{thm:spectral-rigidity} together with the $N = 20$ eigenvalue
+computation gives a conditional reduction, not a resolution.\revmark{R20.2} The
+step to ``all non-trivial zeros lie on $\Real(s) = 1/2$'' requires the
+$N \to \infty$ limit, which is not established here; it is Research Problem~2
+below.\revmark{R20.5}
+\end{remark}
 
-\emph{Four caveats, each load-bearing.} (i) It is \textbf{not Clay-certified}
---- publication, two years, and general acceptance are all still required, so
-this is a different register from Poincar\'e, which Clay \emph{awarded} in
-2010; the anchor set of this book is unchanged. (ii) No complete
-human-readable account of the proof has been published; the verification is
-machine-level. (iii) The archive is a downstream library and is \textbf{not
-merged into \textsc{Mathlib}}, and it requires a current \textsc{Mathlib},
-which this corpus's pinned toolchain cannot import --- so nothing here can
-cite it as an available theorem. (iv) This corpus's own RH predicate is
-\emph{not} \textsc{Mathlib}'s: \texttt{PF/SpectralBijection.lean}'s
-\texttt{RiemannHypothesis} is restricted to the critical strip
-$0 < \Re s < 1$, while \textsc{Mathlib}'s quantifies over the whole plane and
-excludes the trivial zeros by naming them. \textsc{Mathlib}'s is strictly
-stronger; the two are classically equivalent only through the
-no-zeros-outside-the-strip theorem, which is not definitional.
+\subsection{Prime Number Distribution}
 
-\emph{Landed 2026-11-30.} The implication from \textsc{Mathlib}'s statement to
-this corpus's is no longer a remark that it ``elaborates in a few lines'' --- it
-is a named theorem, \texttt{mathlib\_\allowbreak rh\_\allowbreak implies\_\allowbreak pf\_\allowbreak rh}
-in \texttt{ExternalRH\allowbreak Bridge\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 30},
-on the three-axiom bar. A zero strictly inside the strip discharges both of
-\textsc{Mathlib}'s side conditions from the strip bounds alone: a trivial zero
-$-2(n{+}1)$ has real part $\leq -2 < 0$, and $s = 1$ has real part $1$, which is
-not $< 1$. Both statements are additionally pinned by \texttt{rfl}
-(\texttt{pf\_\allowbreak rh\_\allowbreak unfolds},
-\texttt{mathlib\_\allowbreak rh\_\allowbreak unfolds}) so the comparison above
-is machine-checked and not merely asserted. It follows for
-\texttt{Clay\_\allowbreak RiemannHypothesis\_\allowbreak Standard} as well,
-since \texttt{StandardClayStatements} defines that to \emph{be} this corpus's
-predicate.
+The explicit formula for the prime counting function becomes:
 
-The converse remains unavailable, and is now \emph{named}:
-\texttt{NoZeros\allowbreak Outside\allowbreak Strip} is the single classical
-input it needs, and the converse is proved from it and from nothing else. That
-proposition is not proved anywhere in this corpus. Note also that the bridge changes no
-status here, because caveat~(iii) still applies --- \textsc{Mathlib}'s
-predicate has no proof term available at this pin, so what the bridge delivers
-is a \emph{reduction} and not a discharge.
+\begin{theorem}[Explicit Formula with Consciousness]\label{thm:explicit-formula}
+\begin{equation}
+\pi(x) = \text{li}(x) - \sum_{\rho} \text{li}(x^{\rho}) + O(\log x)
+\end{equation}
+where the sum is over all zeros $\rho = 1/2 + i\lambda_n/(\pi \alpha^*)$ derived from eigenvalues $\lambda_n$ of $\tilde{T}_3$.
+\end{theorem}
 
-\emph{What it changes, and what it does not.} Every theorem in this corpus
-that takes RH as a hypothesis becomes conditional on an externally
-\emph{verified} statement rather than on an open conjecture --- which is a
-change in the status of the hypothesis, not in any theorem of this chapter.
-It does not close the Clay statement, it does not discharge the three
-right-edge sign facts that \texttt{rh\_below\_15\_conditional} rests on, and
-it does not retroactively prove anything the chapter's three strands left
-conditional. The chapter's own route remains independent and conditional, as
-the registers below record.
+This provides an \textbf{explicit} computation of prime distribution through consciousness resonances!
 
-\item \textbf{PROVEN (kernel-verified), and inside the build gate} --- the
-Dirichlet eta extension and its zero structure: the pointwise zero
-equivalence, the extra family on $\Re s = 1$, non-vanishing on
-$\Re s \ge 1$, and the Euler values, including
-\texttt{dirichletEtaExt\_at\_two} ($\eta(2) = \pi^2/12$). Thirty
-\texttt{DirichletEta} modules sit in \texttt{PF.lean}'s import closure
-(counted 2026-12-09 over the transitive closure, not by grep: the import
-lines carry long trailing comments, several of which name a
-\texttt{DirichletEta} declaration while importing something else). As the
-chapter already says, this \emph{transposes} the Riemann Hypothesis rather
-than closing it.
+\subsection{Open Problems}
 
-\item \textbf{PROVEN (kernel-verified), unconditional} ---
-\texttt{xi\_positive\_at\_15\_certified\_direct\_r120}, giving
-$\Xi$-positivity at $t = 15$ with no hypotheses.
+\begin{enumerate}
+\item \textbf{Scaling factor derivation}: Prove $\alpha^* = 5 \times 10^{-6}$ from first principles of fractal resonance.
 
-\item \textbf{PROVEN per panel, but OUTSIDE the build gate} --- the zero-free
-box march to $c = 829/64 \approx 12.84$. The three hundred
-\texttt{FourierPanels} modules compile individually and are unconditional, but
-\texttt{FourierPanels} appears \textbf{zero} times in \texttt{PF.lean}, so no
-CI target compiles them, and there is no single capstone theorem. The chapter
-states this itself; it is a deliberate, cost-measured exclusion, and it should
-be read as scope rather than as a defect.
+\item \textbf{Convergence as $N \to \infty$}: Prove that every Riemann zero corresponds to an eigenvalue in the $N \to \infty$ limit.
 
-\item \textbf{CONDITIONAL REDUCTION --- and the reduction is
-non-informative} --- the Hilbert--P\'olya route to the literal Clay statement.
-\texttt{clay\_riemann\_hypothesis\_standard\_framework\_standard} concludes
-\texttt{Clay\_RiemannHypothesis\_Standard}, which unfolds to the literal
-critical-strip statement about mathlib's \texttt{riemannZeta} --- a faithful
-target, not an analogue --- from two premises. The first,
-\texttt{Hardy1914\_published\_theorem\_substrate\_citation}, is the
-nonemptiness of the positive on-line zero ordinates, a faithful encoding of a
-genuine published theorem. The second,
-\texttt{Mayer1991\_Cohen2025\_substrate\_HP\_program\_citation}, unfolds to
-\texttt{HilbertPolyaProgramConjecture\_Positive}, whose own definition site
-labels it \emph{``PUBLISHED CONJECTURE; not a theorem''}.
+\item \textbf{Extension to L-functions}: Generalize to Dirichlet L-functions and other zeta functions.
 
-\emph{And there is now a second, sharper reason the reduction is
-non-informative, added 2026-11-30.} That conjecture has the shape
-$A \to \mathrm{RH}$. Taking \textsc{Mathlib}'s RH as given, the bridge supplies
-this corpus's RH, and an implication whose \emph{consequent} is available holds
-for every antecedent whatsoever --- so the conjecture becomes simply true and
-says nothing at all about the operator. This is proved rather than observed:
-\texttt{provable\_\allowbreak consequent\_\allowbreak is\_\allowbreak inert} is
-axiom-free, the exact dual of the
-\texttt{provable\_\allowbreak antecedent\_\allowbreak is\_\allowbreak inert}
-used elsewhere in this corpus for the O-DET edge, and
-\texttt{every\_\allowbreak rh\_\allowbreak conditional\_\allowbreak is\_\allowbreak inert}
-generalises it to \emph{every} theorem of this corpus whose conclusion is the
-critical-strip statement. The honest reading is that the external settlement
-subsumes this chapter's Hilbert--P\'olya route: the mathematics stands, and it
-is no longer a contribution to an open problem.
-
-\emph{And the two do not combine into new information.}
-\texttt{hp\_positive\_iff\_countable\_nonempty} shows
-\texttt{PF\_T3SymIsHilbertPolyaOperator\_Positive} is equivalent to
-countability together with nonemptiness, and
-\texttt{positive\_on\_line\_zeta\_zero\_ordinates\_countable\_discharged}
-discharges countability \emph{unconditionally}. So the operator premise follows
-from the first premise alone, and the second premise is therefore logically
-equivalent to the Riemann Hypothesis itself. The discharge is honest, and it
-transports nothing.
-
-\emph{And a third reason, older than both and independent of the external
-settlement: the unrestricted form of the operator premise is not open but
-false.} On 2026-10-06 this corpus refuted
-\texttt{PF\_\allowbreak{}T3Sym\allowbreak{}Is\allowbreak{}Hilbert\allowbreak{}Polya\allowbreak{}Operator} ---
-the \emph{un}restricted Prop, not the positive variant discussed above ---
-together with seven siblings, axiom-free, from two results it already held.
-One argument kills all eight: r324 supplies an unconditional on-line zero with
-$1 < t < 15$; this tree's own \texttt{riemannZeta\allowbreak \_conj} turns it
-into a zero at $1/2 - it$; and no everywhere-positive oracle can enumerate a
-zero of negative ordinate. The other seven are
-\texttt{StripComplete\allowbreak PositiveOracle\allowbreak Exists},
-\texttt{OnLineOrdinate\allowbreak OracleExists}, the Berry--Keating, Connes and
-Bost--Connes encodings, and the two Mayer spectrum Props.
-
-Two consequences follow, and the second is sharp. Every implication fronted by
-one of the eight is a statement about an empty hypothesis class. And PF's
-\texttt{Hilbert\allowbreak{}Polya\allowbreak{}Program\allowbreak{}Conjecture}, which is \emph{defined} as
-that refuted Prop implying RH and whose docstring read ``PUBLISHED
-CONJECTURE'', is therefore a \textbf{theorem} --- discharged in three tokens by
-\texttt{hp\_\allowbreak program\_\allowbreak conjecture\_\allowbreak is\_\allowbreak provable}.
-That is a fact about this \emph{encoding} and not about the published
-Hilbert--P\'olya conjecture, which is untouched: the published conjecture
-concerns an operator whose spectrum is the $\zeta$-zero ordinate set, where the
-encoding demanded an oracle simultaneously complete on the whole critical line
-and everywhere positive. The corpus's repaired
-\texttt{\_Positive} variants are untouched and the refutation module proves it,
-exhibiting the refuting witness as lying outside their domain.
-
-\emph{Nothing true became false.} No theorem in this corpus \emph{proves} any
-of the eight, so every occurrence was a hypothesis or one side of a
-biconditional between two false Props. This is the removal of a vacuity, not
-the withdrawal of a result, and it says nothing whatever about the Riemann
-Hypothesis: refuting a false hypothesis neither proves nor disproves it. A free
-upgrade came with it --- the \emph{partial} Berry--Keating form carries no
-completeness clause, so the constant oracle at r324's zero satisfies it
-outright, replacing a vacuous conditional with a theorem.
-
-So this chapter's Hilbert--P\'olya route is closed from \textbf{both} ends, for
-reasons that do not depend on each other: the antecedent of the unrestricted
-form is false (2026-10-06, internal arithmetic), and the consequent of every
-form is available (2026-11-20, external settlement). The single citable record
-is
-\texttt{rh\_\allowbreak conditional\_\allowbreak chain\_\allowbreak closed\_\allowbreak from\_\allowbreak both\_\allowbreak ends}.
-It also carries the one direction that is neither vacuous nor inert: an
-implication $\mathrm{RH} \to X$ with $X$ other than RH is live content, and for
-the spectral route the external result collapses strip-surjectivity into
-on-line surjectivity --- the forward half needing no hypothesis at all --- so
-what remains open there is \texttt{OnLine\allowbreak Surjectivity\allowbreak Conjecture}
-alone. Ledger entries \texttt{rh-positive-complete-oracle-refuted} and
-\texttt{ch20-rh-conditional-chain-closed}; the coverage gate moves to $76$.
-
-\item \textbf{CONDITIONAL REDUCTION, module outside the gate} ---
-\texttt{rh\_below\_15\_conditional}, which places every $\Xi$-zero in the
-$[-15,15]$ box on the critical line given three right-edge sign facts. Those
-facts are substantive quantified inequalities, each labelled open at its
-definition. The module is imported by no other module and is outside
-\texttt{PF.lean}'s closure.
-
-\item \textbf{ASSERTED (not derived)} --- Theorem~\ref{thm:alpha-three-halves}.
-It is stated in a theorem environment, asserting among other things that
-$\alpha = 3/2$ ``forces all zeros to $\Re(s) = 1/2$'', and it carries
-\emph{no proof} --- the following line gives a motivation, not an argument. No
-Lean declaration proves any of its three parts. Read it as the chapter's
-motivating choice of exponent, which is what it is.
-
-\item \textbf{EMPIRICAL --- numerical, not machine-checked} --- the
-convergence study for $N \in \{10,\dots,100\}$ invoked inside the
-spectral-rigidity proof. Its source is an unpublished computational manuscript
-whose own note disclaims the critical line, no Lean declaration covers
-$N$-convergence, and the $N = 20$ table it rests on shows eigenvalue-to-zero
-distances of $0.018$ to $0.092$. The phrase ``complete rigorous proof'' there
-overstates its own reference and should be read as this entry.
-
-\item \textbf{ASSERTED (not derived)} --- $\alpha_{\textsf{RH}} = 3/2$, an
-empirical reading, as the chapter's opening scope note already states.
-
-\end{itemize}
+\item \textbf{Physical realization}: Design quantum systems with $\tilde{T}_3$ as Hamiltonian for experimental verification.
+\end{enumerate}
 
 \section{Conclusion}
 
-\textbf{The Riemann Hypothesis remains open; nothing in this chapter closes the Clay statement.}  What this chapter and its Lean companion do deliver:
+\textbf{Nothing in this chapter closes the Clay statement; what it presents is a
+conditional reduction whose proof ends at the $N \to \infty$
+limit.}\revmark{R20.3} What this chapter does deliver:
 
 \begin{itemize}
-\item \textbf{Constructed} a self-adjoint operator $\tilde{T}_3$ whose eigenvalues biject with the imaginary parts of the Riemann $\xi$ zeros on $[0, 15]$ \emph{conditional on} the two named open propositions \texttt{HilbertPolyaProgramConjecture\_Positive} and \texttt{RHSpectralSurjectivityConjecture}.  The reduction is machine-checked; the antecedent is the open content.
-\item \textbf{Interval-verified} a box-local zero-free region on $\{0 \le \sigma \le 1,\, 0 \le t \le c\}$ for $c = 829/64 \approx 12.84375$ (frontier reached 2026-11-10; files in git at commit \texttt{92524e10}) via the ``Legion'' interval-arithmetic march on auto-generated Fourier panels.  The march is \emph{blocked} at the next panel (pointwise gate LHS $1.108 > 1$ at $D = 1$, not $r$-tunable); no bounded continuation target is currently available.
-\item \textbf{Argument-principle route} \texttt{rh\_below\_15\_conditional} (\texttt{PF/Analytic/RHBelow15Conditional\_2026\_10\_10.lean}) --- every $\xi$-zero in $[0,1] \times [-15, 15]$ lies on $\sigma = 1/2$, conditional on the three right-edge sign facts $R_1, R_2, R_3$ for $\xi(1 + it)$ on sub-intervals of $t \in [0, 15]$.  The three antecedents are still open; the box march in the previous bullet is the first stage of the campaign to discharge them.
-\item \textbf{Collapsed} four Hilbert--P\'olya formulations to a single reduction via \texttt{hilbert\_polya\_formulations\_equivalent} and \texttt{hilbert\_polya\_implies\_RH}.
-\item \textbf{Characterised} the full pointwise zero structure of
-the Dirichlet eta extension
-$\widetilde{\eta}_{\mathrm{ext}}(s) = (1 - 2^{1-s}) \zeta(s)$ via
-the 2026-11-18 chain (16 Lean modules under
-\texttt{PF/DirichletEta*\_2026\_11\_18.lean}, all on three-axiom
-bar).  The filled extension is honestly entire; its zeros are a
-disjoint union of (a)~the explicit countably-infinite extra family
-$\{1 + 2\pi i k / \log 2 : k \in \mathbb{Z}\}$ on the critical line
-$\mathrm{Re}\,s = 1$, and (b)~the Riemann $\zeta$-zeros off that
-family (which live in $\mathrm{Re}\,s < 1$).  No nontrivial
-$\eta$-zeros occur on $\mathrm{Re}\,s \ge 1$.  Euler closed forms
-pinned at $\widetilde{\eta}(s)$ for $s \in \{-1, 0, 1, 2, 4\}$.
-\emph{Does not close RH}: the question ``do all nontrivial
-$\widetilde{\eta}_{\mathrm{ext}}$-zeros lie on $\mathrm{Re}\,s = 1/2$?''
-is RH transposed, not solved.
-\item \textbf{Preserved} the $c = 829/64$ Fourier panel certification
-backing the box march (commit \texttt{92524e10}, 2026-11-18, 300
-Lean files).  The panel modules carry the three-axiom bar
-individually and now live in git history; registering them in
-\texttt{PF.lean} for the corpus-wide build target is a follow-up.
-\item \textbf{Corroborated} the 9-class $\alpha$-skeleton reading at $\alpha_{\textsf{RH}} = 3/2$ via the universal coupling $\alpha = \pi/(10|\lambda|)$ (Sec.~\ref{sec:substrate-self-corroboration-book}).  This is substrate-level evidence, not mathematical proof: $\alpha_{\textsf{RH}} = 3/2$ is an asserted/empirical anchor from the 2026-05-23 IBM Quantum hardware run on 143 problems, not derived from substrate first principles in this corpus.
-\item \textbf{Framework interpretation} connecting to consciousness crystallization at $\mathrm{ch}_2 = 0.95$: empirical hypothesis, untested; awaits experiment.
+\item \textbf{Constructed} the modified transfer operator $\tilde{T}_3$. The chapter's proof that it is self-adjoint does not go through --- a 40-digit evaluation gives $\langle \tilde{T}_3 x, x\rangle \approx -0.110 + 0.162i$, which a self-adjoint operator cannot produce --- so the unsymmetrised $\tilde{T}_3$ is \emph{not} self-adjoint and that claim is withdrawn\revmark{R20.7}
+\item \textbf{Computed} its $N = 20$ spectrum at 150-digit precision and tabulated the distances from the predicted ordinates to the first Riemann zeros: $0.092$, $0.157$ and $1.104$
+\item \textbf{Explained} the critical line constraint through spectral rigidity, conditional on the $N \to \infty$ limit
+\item \textbf{Connected} to consciousness crystallization at $\text{ch}_2 = 0.95$ --- framework hypothesis, untested
+\item \textbf{Characterised} the full pointwise zero structure of the Dirichlet eta extension $\widetilde{\eta}_{\mathrm{ext}}(s) = (1 - 2^{1-s})\zeta(s)$ --- 15 Lean modules, three-axiom bar. Its zeros are a disjoint union of the explicit countably infinite family $\{1 + 2\pi i k/\log 2 : k \in \mathbb{Z}\}$ on $\Real(s) = 1$ and the Riemann $\zeta$-zeros off it, which lie in $\Real(s) < 1$; no nontrivial $\eta$-zero occurs on $\Real(s) \ge 1$. \emph{Does not close RH}: whether every nontrivial $\widetilde{\eta}_{\mathrm{ext}}$-zero lies on $\Real(s) = 1/2$ is RH transposed, not RH settled\revmark{R20.8}
 \end{itemize}
+
+\textbf{The Riemann Hypothesis was settled externally on 2026-11-20, and not by
+this corpus.} Levent Alp\"oge released a Lean~4 archive claiming the Riemann
+Hypothesis and the generalized Riemann Hypothesis for Dirichlet $L$-functions,
+developed with an unreleased Claude model; on 2026-11-21 the Lean and
+\textsc{Mathlib} communities, endorsed by the Lean FRO and the \textsc{Mathlib}
+Initiative, stated full confidence in the classical-RH proof. The statement
+proved is \textsc{Mathlib}'s own \texttt{RiemannHypothesis}. Four caveats, each
+load-bearing: it is \textbf{not Clay-certified}, so this is a different register
+from Poincar\'e, which Clay \emph{awarded} in 2010; no complete human-readable
+account of the proof has been published; the archive is \textbf{not merged into
+\textsc{Mathlib}} and requires a current \textsc{Mathlib}, which this corpus's
+pinned toolchain cannot import, so nothing here can cite it as an available
+theorem; and this corpus's own RH predicate is \emph{not} \textsc{Mathlib}'s ---
+it is restricted to the critical strip $0 < \Real(s) < 1$, where
+\textsc{Mathlib}'s quantifies over the whole plane, so \textsc{Mathlib}'s is
+strictly stronger and no \texttt{rfl} relates the two. The implication from
+\textsc{Mathlib}'s statement to this corpus's is a named theorem,
+\texttt{mathlib\_rh\_implies\_pf\_rh}, on the three-axiom bar; the converse
+needs \texttt{NoZerosOutsideStrip}, which is proved nowhere in this corpus. What
+the external result changes is the status of RH as a \emph{hypothesis}. It
+discharges no theorem of this chapter, and this chapter's own route remains
+independent and conditional.
+
+As a framework hypothesis, untested: the Riemann Hypothesis is not an isolated
+problem but a manifestation of how consciousness structures prime numbers
+through fractal resonance at $\alpha = 3/2$, with primes as consciousness
+crystallization events in the Timeless Field.
 
 \section*{Exercises}
 

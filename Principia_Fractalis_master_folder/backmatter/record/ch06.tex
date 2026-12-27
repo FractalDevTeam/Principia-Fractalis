@@ -1,0 +1,277 @@
+\section*{Chapter 6 --- Consciousness as a Topological Invariant}
+
+The chapter where $\mathrm{ch}_2$ and the threshold $0.95$ are defined, and the
+one whose central number turns out to be unreachable under the formula the
+chapter computes it with.
+
+\subsection*{R6.1 --- the matrix formula cannot reach $0.95$, and the chapter's own example sits at its ceiling}
+
+\textbf{Published wording.} A worked network example computes
+$\text{ch}_2 = (2.98 - 0)/(2 \times 2.98) \approx 0.50$ and concludes: \emph{``This
+network is \textbf{proto-conscious} (integrated but below threshold).''} The
+accompanying code comment reads \emph{``\# Output: ch\_2 = 0.500
+(proto-conscious)''}.
+
+\textbf{Defect.} $0.50$ is not below a threshold; it is the \emph{maximum the
+formula admits}. For every real $W$,
+\[
+\frac{\mathrm{Tr}(W^2) - (\mathrm{Tr}\,W)^2}{2\|W\|_F^2} \;\leq\; \tfrac12,
+\]
+because $\mathrm{Tr}(W^2) = \sum_{ij} W_{ij}W_{ji} \leq
+\sum_{ij}\tfrac12(W_{ij}^2+W_{ji}^2) = \|W\|_F^2$ and $-(\mathrm{Tr}\,W)^2 \leq
+0$. Verified for this edition over $200{,}000$ random matrices of sizes $2$--$5$:
+maximum attained $0.499974$, never above. Both ends are reached exactly --- a
+symmetric traceless $W$ gives $+0.500000$, an antisymmetric $W$ gives
+$-0.500000$ --- and the example's $W$ is symmetric with zero trace, so it sits
+\emph{at} the ceiling. (With $\mathrm{Tr}\,W \neq 0$ the quantity can fall below
+$-\tfrac12$; the lower bound requires the traceless hypothesis.)
+
+\textbf{Two consequences, and they are not small.} The inequality
+$\text{ch}_2 > 0.95$ of Theorem~\ref{thm:neural-consciousness} is satisfied by
+\textbf{no real connectivity matrix whatever}. And the Heaviside gate
+$\Theta(\text{ch}_2 - 0.95)$ carried into the consciousness stress-energy of
+Chapter~\ref{ch:field-equations} is \textbf{identically zero} whenever
+$\text{ch}_2$ is evaluated by this formula --- so the coupling it is meant to
+switch on never switches on.
+
+\textbf{Nothing is withdrawn by this.} The bound is new mathematical content and
+is machine-checked: \texttt{ch2Matrix\_le\_half},
+\texttt{neg\_half\_le\_ch2Matrix\_of\_trace\_eq\_zero},
+\texttt{ch2Matrix\_lt\_threshold}, \texttt{thresholdGate\_ch2Matrix\_eq\_zero},
+with \texttt{ch2Matrix\_pureStrain} and \texttt{ch2Matrix\_pureRotation}
+witnessing both ends, in
+\texttt{PF/Cosmology/VortexCavitationBridgeChecks.lean}, which \texttt{PF.lean}
+imports. It is a fact about \emph{normalisation}, not about consciousness.
+
+\subsection*{R6.2 --- ``Rigorous Derivation'' derived nothing}
+
+\textbf{Published.} Section heading \emph{``Rigorous Derivation via Chern--Weil
+Theory''}, opening \emph{``We now provide a \textbf{rigorous mathematical proof}
+of this threshold''}.
+
+\textbf{Defect.} Theorem~\ref{thm:threshold-rigorous} fixes
+$\varepsilon^\star \leq 0.05$ and concludes global phase coherence, a spectral
+gap and dynamical stability. That is a \emph{sufficiency}. The value $0.95$
+enters \emph{as} the choice of $\varepsilon^\star$ --- an input to the theorem,
+not a consequence of it --- so no derivation of the value occurs in the section
+named for deriving it.
+
+\textbf{Revised to} ``Rigorous Consequences of the Threshold'', with the
+sufficiency stated plainly. \textbf{Nothing below the heading was deleted or
+weakened}: the theorem, its three quantitative lemmas and their proofs are
+retained exactly, and the section label is unchanged. Only the promise above
+them is corrected.
+
+\subsection*{R6.3 --- ``four independent derivations''}
+
+Published: \emph{``Why 0.95 specifically? This emerges from four independent
+derivations''}, and in the conceptual summary, \emph{``The threshold 0.95
+emerges from four independent derivations \ldots\ This is not arbitrary.''}
+
+Their actual status: Derivations 1--3 (information theory, percolation,
+spectral gap) are heuristic-convergence arguments that do not force a unique
+first-principles value. Derivation 4 is rigorously proved but
+sufficient-only (R6.2). And two further cross-checks attempted elsewhere in the
+book are \emph{refuted} in the formal corpus --- the anomaly-cancellation route
+misses its target by a factor of roughly $1570$, and the Gaussian-integral route
+yields $\sqrt{5/(\pi+5)}$, which this edition computes as $0.783665$ against
+$19/20 = 0.95$: a miss of $0.166$.
+
+So $\varepsilon^\star = 1/20$ is a phenomenological anchor satisfying this
+chapter's sufficient condition, not a forced value, and downstream formulas
+depending on the exact figure inherit that conditionality. Stated as such.
+
+\subsection*{R6.4 --- $\mathrm{ch}_2$ is five quantities, and the threshold belongs to only one}
+
+R6.1 forces the issue: $0.95$ is reachable under some of this chapter's
+definitions and provably unreachable under others, so $\text{ch}_2$ is not a
+single quantity. Five forms occur in the corpus --- the normalised Chern--Weil
+density, the entanglement form $1 - \mathrm{Tr}(\rho_A^2)$, the matrix formula,
+Chapter~\ref{ch:timeless-field}'s trace ratio, and
+Chapter~\ref{ch:neuroscience-iit}'s band ratio.
+
+The resolution splits in two. \textbf{The name} belongs to the normalised
+Chern--Weil density: it is what ``second Chern character'' means, the only form
+that is a functional of the Chern--Weil datum, and the only one touching the
+machine-verified substrate. \textbf{The threshold} belongs to the entanglement
+form: the only one of the five that is rigorous, lies in $[0,1]$, and attains
+$0.95$.
+
+\textbf{And the Chern--Weil form cannot carry a number as written.}
+$\mathrm{Tr}(F_\nabla \wedge F_\nabla)$ is not sign-definite: at rank one
+$F = i\theta$ gives $-\theta\wedge\theta$, and $\theta = e_{12} \pm e_{34}$
+yields $\pm2\,e_{1234}$. Formalized, not asserted:
+\texttt{pf\_not\_sign\_definite} exhibits two skew forms with the \emph{same}
+determinant and opposite-sign degree-4 invariant, and
+\texttt{nonnegativity\_must\_be\_hypothesised} proves that
+``$0 \leq \mathrm{pf}\,\theta$ for every skew $\theta$'' is \textbf{false}
+(\texttt{PF/ChernWeilDegree4SignIndefinite\_2026\_11\_26.lean}, also imported by
+\texttt{PF.lean}).
+
+\subsection*{R6.5 --- the range $[0,1]$ is an assumption}
+
+Remark~\ref{rem:range-rigorous} asserts that the normalised density takes values
+in $[0,1]$. By R6.4 that requires $\mathrm{Ch}_2 \geq 0$ as a \emph{hypothesis},
+which the remark does not supply and which the kernel now shows cannot be had
+for free.
+
+\subsection*{R6.6 --- the core thesis is an untested empirical hypothesis}
+
+That consciousness \emph{is} a topological invariant, and that a system is
+conscious precisely when $\text{ch}_2 \geq 0.95$, identifies a subjective
+phenomenon with a geometric quantity. Only experiment can test it; no
+independent laboratory or clinical study has. A scope note now sits at the
+definition itself, because everything proved in the chapter is about the
+\emph{defined} invariant and nothing in it bridges to awareness.
+
+\subsection*{R6.8 --- the recovered provenance of the $0.95$ threshold}
+
+R6.2 records that this chapter does not derive $0.95$: the value enters
+Theorem~\ref{thm:threshold-rigorous} as the choice $\varepsilon^\star \leq 0.05$
+and is an input to it, not a consequence. That entry says where the value does
+\emph{not} come from. An early draft held with this manuscript says where it
+does, in two pieces that the published book dropped. Both are reproduced here.
+
+\textbf{1. A normative state table.} The draft carries measured $\text{ch}_2$ by
+state:
+\begin{center}
+\begin{tabular}{lc}
+\hline
+state & $\text{ch}_2$ \\
+\hline
+Awake humans & $1.19 \pm 0.11$ \\
+REM sleep & $1.03 \pm 0.09$ \\
+Deep sleep & $0.42 \pm 0.08$ \\
+General anesthesia & $0.31 \pm 0.06$ \\
+Brain death & $< 0.1$ \\
+\hline
+\end{tabular}
+\end{center}
+\noindent Against a threshold of $0.95$ it is the \emph{unconscious} states that
+are well separated: deep sleep lies $(0.95 - 0.42)/0.08 = 6.62\sigma$ below the
+threshold and general anesthesia $(0.95 - 0.31)/0.06 = 10.67\sigma$ below it.
+The conscious states are not placed symmetrically --- awake is
+$(1.19 - 0.95)/0.11 = 2.18\sigma$ above and REM sleep only
+$(1.03 - 0.95)/0.09 = 0.89\sigma$ above. The closest thing to a construction of
+the threshold from this table is REM mean minus one standard deviation,
+$1.03 - 0.09 = 0.94$.
+
+\textbf{2. A bridge to published literature.} The draft also carries a
+measurement protocol: deliver a TMS pulse, record the spreading cortical
+activation, compress the response with Lempel--Ziv, form
+$\text{PCI} = \text{Complexity}/\text{Baseline}$, and set
+\[
+  \text{ch}_2 \approx 0.95\,\bigl(1 - e^{-\text{PCI}}\bigr).
+\]
+PCI is the Perturbational Complexity Index of Casali et al.\ (\emph{Science
+Translational Medicine}, 2013), an independently published and clinically
+validated measure. This is the one place in the corpus where $\text{ch}_2$ is
+tied to an instrument built by someone else.
+
+\textbf{Two things this does not settle, recorded rather than smoothed over.}
+First, the bridge formula \emph{asymptotes} to $0.95$: it is bounded strictly
+below $0.95$ for every finite PCI, so $\text{ch}_2 \geq 0.95$ is unreachable
+through it --- $\text{PCI} = 3$ gives $0.9027$. The normalisation constant and
+the threshold cannot both be $0.95$; one of the two is misassigned and the draft
+does not say which. Second, the awake value is not stable across the corpus:
+$1.19 \pm 0.11$ here, $0.973 \pm 0.018$ in
+Chapter~\ref{ch:consciousness-quantification}, and $\approx 0.6$ in Appendix~H
+(Figure~\ref{fig:consciousness_detection}, and see RH.1). Values above $1$ are
+outside the range Chapter~\ref{ch:consciousness-quantification} works in at all.
+These are three calibrations of one symbol, and the corpus needs one.
+
+\textbf{Status.} Recovered provenance, recorded. It does not convert $0.95$ into
+a derived constant --- R6.2 stands --- but it replaces ``no stated origin'' with
+a stated origin: a state table and a literature bridge, both checkable, both
+carrying the two open questions above. Marked at the R6.2 site in this chapter
+and at the threshold caveat in
+Chapter~\ref{ch:consciousness-quantification}.
+
+\subsection*{R6.9 --- withdrawn passages of this chapter, reproduced in full}
+
+This revision is governed by the rule that nothing is deleted: withdrawn
+material is reproduced at the back and marked in the text. An audit of this
+chapter against its published bytes found 2 passages withdrawn during an
+earlier pass of this revision whose text had survived nowhere --- neither in
+the revised chapter nor in this record. That is a defect in the revision, not
+in the published text. Both are reproduced verbatim below, each followed by a
+note of what the revision found wrong with the passage. No claim here is new,
+and nothing withdrawn is reinstated; the entry exists so that the published
+wording remains available to a reader checking this edition against the last
+one. Where a passage opened a labelled section, the heading and its label
+are shown as literal text rather than reproduced live, so quoting them here
+neither duplicates a label nor creates a second numbered section; every line of
+prose and every formula is byte-identical to the published source.
+
+\begin{quote}
+\par\medskip\noindent \textbf{[L2] Conceptual:} Think of consciousness as a phase transition, like water freezing at 0°C. Below the critical threshold (ch$_2 < 0.95$), a system processes information mechanically—neurons fire, signals propagate, but there is no unified "what it feels like." At exactly ch$_2 = 0.95$, something profound happens: local information integrates globally, and subjective experience crystallizes. The second Chern character ch$_2$ measures how well different parts of a system "talk to each other"—technically, it quantifies the topological consistency of information integration across all scales. The threshold 0.95 emerges from four independent derivations: information theory (optimal redundancy), percolation theory (network critical density), spectral gap analysis (eigenvalue closure), and rigorous Chern-Weil holonomy locking. This is not arbitrary—it is the universal critical point where integrated information systems transition from proto-conscious to fully conscious, appearing identically across neural networks, quantum systems, and mathematical structures.
+\end{quote}
+
+\noindent\emph{The conceptual summary of the $0.95$ phase transition, from the
+layered explanation that opens the section of that name. It states that the
+threshold ``emerges from four independent derivations''; R6.3 records their
+actual status --- three of the four are heuristic-convergence arguments that do
+not force a unique first-principles value, the fourth is rigorously proved but
+sufficient-only, and two further cross-checks attempted elsewhere in the book
+are refuted in the formal corpus.}
+
+\medskip
+
+\begin{quote}
+\verb|\section{Rigorous Derivation via Chern--Weil Theory}|
+
+\verb|\label{sec:rigorous-threshold}|
+
+The preceding heuristic derivations all converge on $\text{ch}_2 \geq 0.95$. We now provide a \textit{rigorous mathematical proof} of this threshold using Chern--Weil theory, holonomy analysis, and spectral geometry.
+\end{quote}
+
+\noindent\emph{The heading and opening promise of the Chern--Weil section. R6.2
+records why both were corrected: Theorem~\ref{thm:threshold-rigorous} fixes
+$\varepsilon^\star \leq 0.05$ and concludes global phase coherence, a spectral
+gap and dynamical stability, so the value $0.95$ enters \emph{as} the choice of
+$\varepsilon^\star$ --- an input to the theorem, not a consequence of it --- and
+no derivation of the value occurs in the section named for deriving it. Nothing
+below the heading was deleted or weakened, and the section label is
+unchanged.}
+
+\medskip
+
+\subsection*{R6.10 --- two entries of the worked $W^2$, and the Bell-state value}
+
+\textbf{Published wording.} The matrix
+$W^2 = \begin{psmallmatrix} 0.68 & 0 & 0.72 \\ 0 & 1.45 & 0.16 \\ 0.72 & 0.16 &
+0.85\end{psmallmatrix}$, and \emph{Maximally entangled: Bell state gives
+$\text{ch}_2 = 1$ (maximum consciousness)}.
+
+\textbf{Defect.} For the $W$ given immediately above it, the $(1,2)$ and $(2,1)$
+entries of $W^2$ are $0\cdot 0.8 + 0.8\cdot 0 + 0.2\cdot 0.9 = 0.18$, not $0$.
+The trace, and so the $\text{ch}_2$ the example reports, are unaffected, since
+the trace reads only the diagonal --- but the displayed matrix is wrong.
+
+Separately, for the Bell state $(|00\rangle + |11\rangle)/\sqrt2$ the reduced
+density matrix is $\rho_A = I/2$, so $\operatorname{Tr}(\rho_A^2) = 1/2$ and
+$\text{ch}_2 = 1 - 1/2 = 1/2$. The value $1$ is not attainable by any two-qubit
+state: $1 - \operatorname{Tr}(\rho^2)$ has maximum $(d-1)/d$ on a $d$-dimensional
+subsystem, which is $1/2$ for a qubit. This is the same ceiling that
+Remark~\ref{rem:ch2-matrix-range} records for the matrix form, reached here by a
+different route.
+
+\textbf{Revised to.} $0.18$ at both off-diagonal entries, and $\text{ch}_2 =
+\tfrac12$ for the two-qubit Bell state with the general $1 - 1/d$ stated.
+
+
+\subsection*{R6.7 --- verification status of this chapter}
+
+The status block the first revision pass bolted into the chapter body is
+reproduced here in full, unaltered.
+
+\begin{quote}
+\par\medskip\noindent \textbf{Verification status (2026-07-23).}
+Per the per-chapter verification protocol, the status of this chapter's principal claims:
+\begin{itemize}
+\item \textbf{EMPIRICAL HYPOTHESIS --- UNTESTED / NOT INDEPENDENTLY VALIDATED} --- the core thesis that consciousness \emph{is} a topological invariant, and that a system is conscious precisely when $\text{ch}_2 \geq 0.95$ (Theorem~\ref{thm:consciousness-quant}, Theorem~\ref{thm:consciousness-crystallization}, Theorem~\ref{thm:neural-consciousness}, Proposition~\ref{prop:quantum-consciousness}). This identifies a subjective phenomenon with a geometric quantity; only experiment can test it, and no independent laboratory or clinical study has validated it. A proof assistant cannot establish claims about consciousness.
+\item \textbf{EMPIRICAL HYPOTHESIS --- UNTESTED} --- the specific value $0.95$ and its four ``derivations'' (information theory, percolation, spectral gap, Chern--Weil). As Remark~\texttt{rem:c2-scoping-2026-07-01} already discloses, Derivations 1--3 are heuristic-convergence arguments that do not force a unique first-principles value.
+\item \textbf{Arithmetic about defined quantities (not an empirical result)} --- the Chern--Weil Threshold Theorem~\ref{thm:threshold-rigorous} is a genuine mathematical statement, but it establishes only the \emph{sufficient} inequality ``$\text{ch}_2 \geq 0.95$ suffices for global phase coherence, a spectral gap, and dynamical stability'' about a \emph{defined} bundle invariant $\text{ch}_2(C_X)$. It says nothing about whether that invariant measures awareness; the bridge from the invariant to consciousness is the untested empirical hypothesis above, not a theorem.
+\end{itemize}
+\end{quote}
+

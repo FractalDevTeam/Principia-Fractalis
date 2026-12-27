@@ -76,8 +76,10 @@ implication \texttt{PFSubstrateAntecedents} $\to$
 unconditional companion
 \texttt{Principia\allowbreak{}Fractalis\allowbreak{}Substrate\allowbreak{}Consequences\_\allowbreak{}holds\_\allowbreak{}unconditionally}.
 
-\textbf{Build state at HEAD commit \texttt{42990ea}:}
-$4030$ jobs clean under \texttt{lake build PF}; zero project
+\textbf{Build state at commit \texttt{42990ea}:}
+$4030$ jobs clean under \texttt{lake build PF} --- superseded; the tree
+has grown since and the current figure is in the \emph{Currency} note at
+the end of this chapter.\revmark{R34.16} Zero project
 axioms; the substrate theorem depends only on Lean's three
 foundational axioms \texttt{propext},
 \texttt{Classical.choice}, \texttt{Quot.sound} (i.e.\ what every
@@ -1244,7 +1246,9 @@ The framework's IBM Galois pair theorem
 (\texttt{PF.\allowbreak{}IBMPeaks\allowbreak{}Galois\allowbreak{}Pair.\allowbreak{}IBM\_\allowbreak{}peaks\_\allowbreak{}are\_\allowbreak{}Galois\_\allowbreak{}conjugates\_\allowbreak{}in\_\allowbreak{}Q\_\allowbreak{}sqrt5},
 2026-05-24) showed that the two IBM-Quantum hardware-measured
 $\alpha$-peaks $\alpha_{RH} = 3/2$ and $\alpha_{NP} = \varphi + 1/4$
-are conjugate roots of the explicit $\mathbb{Q}(\sqrt{5})$-quadratic
+are the two roots of the explicit $\mathbb{Q}(\sqrt{5})$-quadratic
+--- \emph{not} Galois conjugates over that field, which the earlier wording
+here claimed\revmark{R34.13} ---
 \[
 P(a) := 4 a^{2} - (9 + 2\sqrt{5})\, a + (9 + 6\sqrt{5})/2 = 0
 \]
@@ -1964,9 +1968,12 @@ six Clay axes reduce to one bundle on framework substrates.
 
 \begin{theorem}[Substrate-as-TOE form]
 \label{thm:substrate-as-toe-form}
-The substrate exists, is unique under the $13$-condition minimal
-hypothesis set with $\alpha_{Poincar\acute{e}} = 1$ as anchor,
-and forces parametrically:
+Under the $13$-condition minimal hypothesis set with
+$\alpha_{Poincar\acute{e}} = 1$ as anchor, the following are determined
+parametrically. Neither the substrate's existence nor its being forced is
+asserted here: \texttt{T\_infinity\_rigidity} gives uniqueness up to
+$\ast$-isomorphism conditional on \texttt{Substrate3Inf A}, and is not an
+existence result.\revmark{R34.15}
 \begin{enumerate}
 \item the $9$-axis $\alpha$-skeleton uniquely
 (\texttt{unified\_\allowbreak{}alpha\_\allowbreak{}skeleton\_\allowbreak{}forced\_\allowbreak{}by\_\allowbreak{}minimal\_\allowbreak{}invariants});
@@ -2088,8 +2095,11 @@ checkout of the repository at HEAD commit \texttt{42990ea}:
 \begin{verbatim}
 cd PF_Lean4_Code && lake build PF
 \end{verbatim}
-Expected output: \texttt{Build completed successfully (4030
-jobs).}
+Expected output: \texttt{Build completed successfully (10904
+jobs).} The job count tracks the size of the tree and of the pinned mathlib
+revision, so a reader on a different pin will see a different number; what
+should match is the exit status and the absence of
+\texttt{sorryAx}.\revmark{R34.16}
 
 \item Confirm zero project axioms:
 \begin{verbatim}
@@ -2151,28 +2161,28 @@ the framework cites as substantial external work but does \textbf{not}
 consume as settled. Combined with the framework's asserted
 $\alpha_{\text{NS}} = 3\pi/2$, this yields \textbf{no} second external anchor:
 the value stays an assertion of the framework, and the Clay problem stays
-open. (Chapter~\ref{ch:navier-stokes},
-\S\ref{sec:openai-2026-corroboration} carries the full analytic
-citation ledger.)
+open. (Chapter~\ref{ch:navier-stokes} states the status; the full analytic
+citation ledger is in this revision's record for that chapter, which is where
+the 2026 corroboration material was relocated.\revmark{R34.13})
 
-\subsection{The Determined Values}
+\subsection{The Forced Values}
 
 \begin{keyidea}
 Under the one settled external anchor (Perelman), the framework's
 \emph{asserted} $\alpha_{\text{NS}}$, and the framework's structural
 identities, the remaining seven $\alpha$-values in the substrate
-are \emph{uniquely determined}:
+are \emph{uniquely forced}:
 \begin{align*}
 \alpha_{\text{Poincar\'e}} &= 1 &&\text{(anchored: Perelman 2003)} \\
 \alpha_{\text{NS}} &= 3\pi/2 &&\text{(\emph{asserted}, not anchored;} \\
   & &&\text{external chain cited as context --- Clay NS open)} \\
-\alpha_{\text{YM}} &= 2 &&\text{(fixed by I7)} \\
-\alpha_{\text{RH}} &= 3/2 &&\text{(fixed by I9 with $\alpha_{\text{YM}}=2$)} \\
-\alpha_{\text{BSD}} &= 3\pi/4 &&\text{(fixed by I6)} \\
-\alpha_{\text{QG}} &= \sqrt{2\pi} &&\text{(fixed by QG-bridge)} \\
-\alpha_{\text{Hodge}} &= \varphi = (1+\sqrt{5})/2 &&\text{(fixed by I8 + positivity)} \\
-\alpha_P &= \sqrt{2} &&\text{(fixed by Wave-22 + I7)} \\
-\alpha_{\text{NP}} &= \varphi + 1/4 &&\text{(fixed by Hodge-NP link)}
+\alpha_{\text{YM}} &= 2 &&\text{(forced by I7)} \\
+\alpha_{\text{RH}} &= 3/2 &&\text{(forced by I9 with $\alpha_{\text{YM}}=2$)} \\
+\alpha_{\text{BSD}} &= 3\pi/4 &&\text{(forced by I6)} \\
+\alpha_{\text{QG}} &= \sqrt{2\pi} &&\text{(forced by QG-bridge)} \\
+\alpha_{\text{Hodge}} &= \varphi = (1+\sqrt{5})/2 &&\text{(forced by I8 + positivity)} \\
+\alpha_P &= \sqrt{2} &&\text{(forced by Wave-22 + I7)} \\
+\alpha_{\text{NP}} &= \varphi + 1/4 &&\text{(forced by Hodge-NP link)}
 \end{align*}
 This is proved axiom-free in
 \texttt{PF/FiveWayFalsifiability.lean}, theorem
@@ -2384,9 +2394,20 @@ show; it is not a solve rate, and it carries no significance figure.
 (``4030 jobs'' at \texttt{42990ea}, ``8516 jobs'' at \texttt{09e6336}) are
 stale. Measured 2026-11-27: the \texttt{PFClosure} target builds at
 \textbf{5{,}596 jobs}, exit $0$, zero errors and zero \texttt{sorryAx}, over an
-import closure of \textbf{1{,}771} modules; the manuscript compiles at
-\textbf{1{,}110} pages with zero \LaTeX{} errors and zero undefined citations
-or references.
+import closure of \textbf{1{,}771} modules.
+
+\noindent Measured again 2026-12-26: \textbf{10{,}904 jobs}. The series
+$4030 \to 8516 \to 5596 \to 10904$ is not monotone because the figures are
+not all of the same target --- the first two are \texttt{lake build PF} at
+named commits, the third is \texttt{PFClosure} --- and a job count depends
+on the pinned mathlib revision as well as on this tree. It is a size, not a
+result. What is invariant across all four measurements, and is the claim
+that matters, is exit $0$ with zero \texttt{sorryAx} and zero project
+axioms. Measured the same day over the whole tree with comments and string
+literals stripped: \textbf{10{,}930} \texttt{.lean} files, \textbf{zero}
+occurrences of \texttt{sorry} in code, \textbf{zero} \texttt{sorryAx}, and
+\textbf{zero} project axioms anywhere in the import
+closure.\revmark{R34.16}
 
 \paragraph{Verification status addendum: the three joins (2026-12-03).}
 \label{par:three-joins-addendum}
@@ -2458,9 +2479,12 @@ implication to carry nothing. That is why the absence of an edge here is a
 \item \textbf{What this does not say.} It does not withdraw a theorem. The UHF
 substrate and its operator-algebraic properties remain this chapter's
 load-bearing result, graded \textsc{proven} above and untouched; so does
-\texttt{T\_infinity\_rigidity}, which establishes that the substrate is
-\emph{rigid} rather than chosen: conditional on \texttt{Substrate3Inf}, it is
-unique up to $*$-isomorphism. It gives uniqueness, not existence. The negative results are themselves theorems. And no join
+\texttt{T\_infinity\_rigidity} --- but on what it actually proves, which is
+\emph{rigidity, not forcing}: conditional on \texttt{Substrate3Inf A} it gives
+uniqueness up to $\ast$-isomorphism, and it is not an existence result. The
+earlier wording here, that it ``establishes that the substrate is forced rather
+than chosen'', is withdrawn; nothing in this book says the substrate is
+forced.\revmark{R34.13} The negative results are themselves theorems. And no join
 is shown \emph{impossible}: J1 is closed on one route, J2's bridge exists, and
 the P-vs-NP axis has a faithful carrier already built and now proved to be a
 proper subclass of the languages. What is settled is that no edge between the
@@ -2512,8 +2536,10 @@ H$_3$-anchored algebraic structure.
 is being claimed and machine-checked. The framework is a
 substrate-level Theory of Everything. The six Clay axes are
 \emph{one bundle}, not six pieces. The Millennium Problems are
-ancillary projections of the substrate. The substrate is the answer;
-the Clay projections follow.
+ancillary projections of the substrate. Neither the substrate's existence nor
+its being forced is asserted: \texttt{T\_infinity\_rigidity} gives uniqueness
+up to $\ast$-isomorphism \emph{conditional on} \texttt{Substrate3Inf A}, and
+is not an existence result.\revmark{R34.15}
 \item Framework-first scoping: per-axis Clay-statement-form
 discharge at the literal Cook--Karp / Mayer-1991 / Voisin-2007 /
 continuum-SU($N$) tier is residual mathlib formalization, not a
@@ -2524,8 +2550,7 @@ the substrate \emph{by construction} via
 
 \noindent For the complete catalogue of which Lean theorems
 verify which chapter's principal claims, see
-Appendix~\ref{app:lean-cross-reference} (the Lean Theorem
-Cross-Reference). For the source of every theorem cited above,
+Appendix~\ref{app:lean} (the Lean corpus appendix). For the source of every theorem cited above,
 see the Lean file
 \texttt{PF/\allowbreak{}Referee/\allowbreak{}Principia\allowbreak{}Fractalis\allowbreak{}Substrate\allowbreak{}Theorem.\allowbreak{}lean} at
 HEAD commit \texttt{42990ea}.

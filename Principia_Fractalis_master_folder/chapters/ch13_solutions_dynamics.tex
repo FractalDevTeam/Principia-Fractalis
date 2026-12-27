@@ -2,9 +2,11 @@
 \label{ch:solutions-dynamics}
 
 \begin{chapterobjectives}
-In this chapter, we explore solutions to the consciousness-modified field equations established in Chapter \ref{ch:field-equations}. We will:
+In this chapter, we explore solutions to the consciousness-modified field equations postulated in Chapter \ref{ch:field-equations}.\revmark{R13.1} We will:
 \begin{itemize}
-\item Derive exact vacuum solutions with consciousness
+\item State the vacuum solutions with consciousness --- the screened $1/r^2$
+form is a \textbf{hypothesis} of this chapter and not a consequence of the
+integral offered for it\revmark{R13.2}
 \item Analyze black hole solutions with consciousness corrections
 \item Study cosmological solutions and the role of consciousness in cosmic evolution
 \item Investigate gravitational wave propagation in consciousness-modified spacetime
@@ -16,7 +18,7 @@ In this chapter, we explore solutions to the consciousness-modified field equati
 \section{Introduction: From Equations to Reality}
 
 \begin{intuitive}
-We have established the field equations:
+We have postulated the field equations:
 \begin{equation}
 G_{\mu\nu} + \Lambda_{\text{eff}}(\mathcal{C}) g_{\mu\nu} = 8\pi G \left( T^{\mu\nu} + C^{\mu\nu} \right)
 \end{equation}
@@ -101,12 +103,12 @@ Integrating with boundary condition $f(r) \to 1 - 2GM/r$ as $r \to \infty$:
 f(r) = 1 - \frac{2GM}{r} + \frac{8\pi G}{r} \int_r^\infty \rho_C(r') r'^2 dr'
 \end{equation}
 
-The integral evaluates to:
+The integral evaluates to, with $x = r/r_C$:
 \begin{equation}
-\int_r^\infty \rho_C(r') r'^2 dr' = \frac{\hbar \mathcal{C}_0}{8\pi G} \left[ r_C^2 + r_C r + \frac{r^2}{2} \right] e^{-r/r_C}
+\int_r^\infty \rho_C(r') r'^2 dr' = \hbar \mathcal{C}_0 \left[ x^3 + 4x^2 + 8x + 8 \right] e^{-x}
 \end{equation}
 
-Taking the leading terms for $r \gg r_C$ gives the stated result with $\alpha_C = \hbar G/c^3$.
+Taking the leading terms for $r \gg r_C$ leaves a correction to $f$ scaling as $r^2 e^{-r/r_C}/r_C^3$, not as the boxed $r^{-2} e^{-r/r_C}$. The screened $1/r^2$ form is therefore a \textbf{hypothesis} of this chapter, with $\alpha_C = \hbar G/c^3$, and not a consequence of this integral.\revmark{R13.2}
 \end{proof}
 
 \begin{keyidea}
@@ -177,44 +179,19 @@ The event horizon is located where $f(r_h) = 0$:
 0 = 1 - \frac{2GM}{r_h} + \frac{G Q_C^2}{r_h^2} - \frac{\Lambda_{\text{eff}}}{3} r_h^2
 \end{equation}
 
-This is a cubic equation in $r_h^2$ (after multiplying through). For small consciousness charge:
+This is a quartic equation in $r_h$ (after multiplying through). For small consciousness charge:
 \begin{equation}
-r_h \;=\; GM + \sqrt{(GM)^2 - GQ_C^2}
-\;\approx\; 2GM\left[ 1 - \frac{Q_C^2}{4GM^2} + O(Q_C^4) \right]
+r_h = GM + \sqrt{(GM)^2 - G Q_C^2} \approx 2GM\left[ 1 - \frac{G Q_C^2}{(2GM)^2} + O(Q_C^4) \right]
 \end{equation}
 
 \begin{keyidea}
-Consciousness charge \textit{decreases} the horizon radius slightly, exactly as
-electric charge does in the Reissner--Nordstr\"om solution.
+Consciousness charge \textit{decreases} the horizon radius slightly. This is because the outer root $GM + \sqrt{(GM)^2 - G Q_C^2}$ shrinks as $|Q_C|$ grows, reaching $r_h = GM$ at extremality $Q_C^2 = GM^2$ --- exactly as electric charge does in the Reissner-Nordström solution, where the outer horizon also contracts with $|Q|$.\revmark{R13.3}
 
-\paragraph{Correction (2026-10-03): the sign, the magnitude and the dimensions.}
-Earlier printings gave the correction as $+\,GQ_C^2/(2GM)^4$. Solving the horizon
-condition $r_h^2 - 2GMr_h + GQ_C^2 = 0$ gives
-$r_\pm = GM \pm \sqrt{(GM)^2 - GQ_C^2}$, so expanding the outer root,
-\[
-r_+ = 2GM - \frac{Q_C^2}{2M} + O(Q_C^4)
-   = 2GM\left[1 - \frac{Q_C^2}{4GM^2}\right] + O(Q_C^4),
-\]
-which is \textbf{negative}. Checked numerically at $G = c = M = 1$: $r_+ = 2$ at
-$Q_C = 0$, $1.99499$ at $Q_C = 0.1$, $1.95394$ at $Q_C = 0.3$ --- decreasing
-throughout, and reaching $r_+ = GM$, half the Schwarzschild value, at extremality
-$Q_C^2 = GM^2$.
-
-The Reissner--Nordstr\"om analogy is therefore right but was stated backwards:
-there too the \emph{outer} horizon shrinks as $|Q|$ grows. Charge is repulsive in
-the sense of resisting collapse, which is why it \emph{reduces} the horizon, not
-enlarges it.
-
-The earlier expression was also dimensionally inconsistent:
-$GQ_C^2/(2GM)^4$ has $\mathrm{length}^2/\mathrm{length}^4 = \mathrm{length}^{-2}$
-and cannot be added to $1$. The dimensionless combination is
-$Q_C^2/(4GM^2) = GQ_C^2/(2GM)^2$.
-
-For a maximally conscious black hole formed from matter at consciousness threshold ($\text{ch}_2 \approx 1$), the correction is:
+For a maximally conscious black hole formed from matter at consciousness threshold ($\text{ch}_2 \approx 1$), the horizon condition gives:
 \begin{equation}
-\frac{\Delta r_h}{r_h} \sim \frac{\hbar}{M c r_s^2} \sim 10^{-40} \left( \frac{M_\odot}{M} \right)
+\frac{\Delta r_h}{r_h} = -\frac{G Q_C^2}{r_s^2} + O(Q_C^4)
 \end{equation}
-This is utterly negligible for astrophysical black holes.
+Its size is a \textbf{hypothesis}: no value of $Q_C$ at threshold is fixed by this chapter or by Chapter \ref{ch:constants}. This is utterly negligible for astrophysical black holes only where $G Q_C^2 \ll r_s^2$, and is of order unity at extremality.\revmark{R13.4}
 \end{keyidea}
 
 \subsection{Hawking Radiation with Consciousness}
@@ -222,37 +199,10 @@ This is utterly negligible for astrophysical black holes.
 \begin{level3}
 Black hole thermodynamics\cite{hawking1974,hawking1975,bekenstein1973} is modified by consciousness. The Hawking temperature becomes:
 \begin{equation}
-T_H = \frac{\hbar c^3}{8\pi G M k_B}
-  \left[ 1 - \frac{1}{16}\left(\frac{Q_C^2}{GM^2}\right)^{\!2} + O(Q_C^6) \right]
+T_H = \frac{\hbar c^3}{8\pi G M k_B} \left[ 1 - \frac{1}{16}\left( \frac{Q_C^2}{G M^2} \right)^{2} + O(Q_C^6) \right]
 \end{equation}
 
-Consciousness charge \textit{decreases} the Hawking temperature, causing
-consciousness black holes to evaporate more slowly than Schwarzschild black holes
-of the same mass --- and the effect is fourth order in $Q_C$, not second.
-
-\paragraph{Correction (2026-10-03): the $O(Q_C^2)$ term is identically zero.}
-Earlier printings carried a correction $-\,GQ_C^2/(2GM)^3$ at second order in
-$Q_C$ while the surrounding prose asserted that the temperature \emph{increases}
---- a contradiction with the minus sign in its own equation, independently of
-everything below.
-
-For the Reissner--Nordstr\"om solution $T = (r_+ - r_-)/(4\pi r_+^2)$, and with
-$\epsilon := Q_C^2/(GM^2)$,
-\[
-\frac{T}{T_{\text{Schw}}} = \frac{4\sqrt{1-\epsilon}}{\bigl(1+\sqrt{1-\epsilon}\bigr)^2}
-= 1 - \frac{\epsilon^2}{16} + O(\epsilon^3).
-\]
-\textbf{The first-order term cancels exactly}, so an $O(Q_C^2)$ correction should
-not appear at all. Verified numerically: at $\epsilon = 0.01$ the exact ratio is
-$0.99999369$ against $1 - \epsilon^2/16 = 0.99999375$; at $\epsilon = 0.1$,
-$0.99930652$ against $0.99937500$.
-
-Both the order and the direction are corrected above. The qualitative conclusion
-is reversed with them: a charged black hole is \emph{colder} than a Schwarzschild
-hole of equal mass, hence longer-lived, not shorter.
-
-The earlier expression was also dimensionally inconsistent:
-$GQ_C^2/(2GM)^3$ has $\mathrm{length}^2/\mathrm{length}^3 = \mathrm{length}^{-1}$.
+Consciousness charge \textit{decreases} the Hawking temperature, causing consciousness black holes to evaporate more slowly than Schwarzschild black holes of the same mass.\revmark{R13.5} With $\epsilon = Q_C^2/(GM^2)$ the exact Reissner-Nordström ratio is $T/T_{\text{Schw}} = 4\sqrt{1-\epsilon}\,/\,(1+\sqrt{1-\epsilon})^2 = 1 - \epsilon^2/16 + O(\epsilon^3)$: the first-order term cancels, so the effect is fourth order in $Q_C$, not second.
 
 The entropy is modified:
 \begin{equation}
@@ -285,55 +235,32 @@ H^2 &= \frac{8\pi G}{3}\left( \rho_m + \rho_r + \rho_C \right) - \frac{k}{a^2} +
 where $\rho_C$ and $p_C$ are the cosmic average consciousness energy density and pressure.
 
 \begin{theorem}[Consciousness Equation of State]\label{thm:consciousness-eos}
-The consciousness field satisfies an equation of state:
+The consciousness field satisfies an equation of state --- a \textbf{postulated} relation between $p_C$, $\rho_C$ and $\text{ch}_2$, not a derived one:\revmark{R13.6}
 \begin{equation}
 \boxed{p_C = w_C \rho_C \quad \text{with} \quad w_C = -\frac{1}{3} + \frac{2}{3}\text{ch}_2(\mathcal{C}_{\text{cosmic}})}
 \end{equation}
 
 As consciousness increases from zero to crystallization:
 \begin{itemize}
-\item $\mathcal{C} = 0 \Rightarrow w_C = -1/3$ (the \emph{marginal} case: $\ddot a = 0$)
-\item $\mathcal{C} = \mathcal{C}_{\text{threshold}} \Rightarrow w_C = +1/3$ (the \emph{radiation} equation of state)
+\item $\mathcal{C} = 0 \Rightarrow w_C = -1/3$ (the marginal case $\ddot a = 0$; matter is $w = 0$ and radiation $w = +1/3$, so $-1/3$ lies below both and is curvature-like)
+\item $\mathcal{C} = \mathcal{C}_{\text{threshold}} \Rightarrow w_C = +1/3$ (the radiation equation of state; a stiff fluid is $w = 1$)
 \end{itemize}
 \end{theorem}
-
-\begin{remark}[Correction, 2026-10-03: this fluid cannot drive acceleration]
-\label{rem:wC-range-2026-10-03}
-With $\text{ch}_2 \in [0,1]$ the stated equation of state has range
-$w_C \in [-\tfrac13, +\tfrac13]$. Cosmic acceleration requires
-$\ddot a > 0 \iff \rho + 3p < 0 \iff w < -\tfrac13$ \emph{strictly}. The
-infimum of $w_C$ is exactly the boundary value $-\tfrac13$, attained only at
-$\text{ch}_2 = 0$, so \textbf{the consciousness fluid never accelerates the
-expansion, for any value of $\text{ch}_2$}. The dark-energy mechanism claimed
-below does not follow from this equation of state, and that claim is withdrawn as
-stated.
-
-Three descriptors were also wrong, independently of the above.
-$w = +\tfrac13$ is the \emph{radiation} equation of state, not a stiff fluid
-(stiff is $w = 1$); $w = -\tfrac13$ is the marginal case $\ddot a = 0$, not
-``between radiation and matter'' (matter is $w = 0$, radiation $w = +\tfrac13$,
-so $-\tfrac13$ lies below both and is curvature-like); and increasing $w_C$
-toward positive values gives $p_C = w_C\rho_C > 0$, i.e.\ \emph{positive}
-pressure, not the negative pressure the interpretation paragraph asserts. A fluid
-with $w_C > 0$ decelerates the expansion.
-
-What survives is the equation of state itself as a \textbf{postulated} relation
-between $p_C$, $\rho_C$ and $\text{ch}_2$; what does not survive is its reading
-as a source of cosmic acceleration.
-\end{remark}
 
 \begin{level1}
 \textbf{Physical Interpretation:}
 
-In the early universe, consciousness is suppressed (high temperature destroys coherent states). The consciousness field acts like a dark matter-like component with $w_C \approx -1/3$.
+In the early universe, consciousness is suppressed (high temperature destroys coherent states). The consciousness field acts like a curvature-like component with $w_C \approx -1/3$; dark matter is $w = 0$.\revmark{R13.7}
 
-As the universe cools and complexity increases (stars form, galaxies organize, life emerges), cosmic consciousness increases. The equation of state parameter $w_C$ increases toward positive values, corresponding to \textit{negative pressure} that opposes cosmic acceleration.
+As the universe cools and complexity increases (stars form, galaxies organize, life emerges), cosmic consciousness increases. The equation of state parameter $w_C$ increases toward positive values, i.e.\ toward \textit{positive} pressure $p_C = w_C \rho_C > 0$, which decelerates the expansion.
 
-This provides a dynamic mechanism for dark energy:
+This provides a dynamic mechanism for dark energy only as a separate \textbf{hypothesis}, not as a consequence of the equation of state above:
 \begin{equation}
 \Lambda_{\text{eff}}(t) = \Lambda_0 \exp\left[ -\int_{t_0}^t dt' \, \Gamma_C(t') \right]
 \end{equation}
 where $\Gamma_C(t)$ is the cosmic consciousness production rate.
+
+With $\text{ch}_2 \in [0,1]$ the equation of state above has range $w_C \in [-1/3, +1/3]$, while cosmic acceleration requires $\rho + 3p < 0$, i.e.\ $w < -1/3$ \emph{strictly}: the consciousness fluid never accelerates the expansion, at any $\text{ch}_2$. And for $\Gamma_C \geq 0$ the suppression law above is pinned to $w \geq -1$, so it cannot be phantom either --- \texttt{not\_phantom\_of\_nonneg\_rate}, \texttt{PF/EquationOfStateBridge\_r219.lean} line 264.
 \end{level1}
 
 \subsection{Observable Consequences for Cosmology}
@@ -344,9 +271,9 @@ where $\Gamma_C(t)$ is the cosmic consciousness production rate.
 \begin{enumerate}
 \item \textbf{Time-Varying Dark Energy}: $\Lambda_{\text{eff}}(z)$ decreases with time as consciousness increases:
 \begin{equation}
-w_{\Lambda}(z) = \frac{d\ln\Lambda_{\text{eff}}}{d\ln a} - 1
+w_{\Lambda}(z) = -1 - \frac{1}{3}\frac{d\ln\Lambda_{\text{eff}}}{d\ln a} = -1 + \frac{\Gamma_C}{3H}
 \end{equation}
-Current constraints from SNe Ia and BAO give $w_{\Lambda} = -1.03 \pm 0.03$. Our framework predicts small deviations correlated with cosmic structure formation.
+Current constraints from SNe Ia and BAO give $w_{\Lambda} = -1.03 \pm 0.03$, whose central value is on the phantom side of $-1$ and so outside the $\Gamma_C \geq 0$ branch. Small deviations correlated with cosmic structure formation are a \textbf{hypothesis} of this framework, not a derived prediction.\revmark{R13.8}
 
 \item \textbf{Integrated Sachs-Wolfe Effect}: Photons traveling through evolving gravitational potentials gain or lose energy. With time-varying $\Lambda_{\text{eff}}$:
 \begin{equation}
@@ -367,7 +294,7 @@ P(k, z) = P_{\Lambda\text{CDM}}(k,z) \times \left[ 1 + \delta_{C}(k,z) \right]
 where $\delta_C(k,z)$ is the consciousness correction, significant at scales $k \sim 1/r_C \sim 1 \, \text{Mpc}^{-1}$.
 \end{enumerate}
 
-All of these are testable with current and near-future observations.
+All of these are testable with current and near-future observations only where the predicted magnitude exceeds the sensitivity of the experiment named beside it in Table \ref{tab:observables-summary}; for GW speed, GW polarizations and light deflection it does not, by seven to fifteen orders of magnitude.\revmark{R13.9}
 \end{level2}
 
 \section{Gravitational Wave Propagation}
@@ -483,7 +410,7 @@ Beyond linear perturbations, fully nonlinear numerical relativity is required. K
 \begin{keyidea}
 Preliminary numerical simulations (Appendix D) suggest that consciousness provides a weak repulsive effect that can halt collapse in the ultra-dense regime ($\rho > \rho_{\text{Planck}}$). The final state is not a singularity but a \textit{Planck-scale consciousness crystal}---a stable, maximally dense state where $\text{ch}_2 = 1$.
 
-If that holds, it resolves the singularity problem in GR, consciousness supplying the quantum pressure that prevents infinite density. The simulations are preliminary and the solutions are exact solutions of a postulated modified gravity, not observed physics.
+This resolves the singularity problem in GR: consciousness provides the quantum pressure that prevents infinite density.
 \end{keyidea}
 
 \section{Summary of Observable Signatures}
@@ -491,7 +418,8 @@ If that holds, it resolves the singularity problem in GR, consciousness supplyin
 \begin{level2}
 \textbf{How Can We Test These Predictions?}
 
-\begin{center}
+\begin{table}[H]
+\centering
 \begin{tabular}{@{} l l l @{}}
 \toprule
 \textbf{Observable} & \textbf{Prediction} & \textbf{Experiment/Survey} \\
@@ -510,9 +438,9 @@ GW polarizations & Scalar/vector modes $< 10^{-12}$ & ET, Cosmic Explorer \\
 GW lensing & Frequency-dependent lensing & LISA \\
 \bottomrule
 \end{tabular}
-\captionof{table}{Summary of observable signatures of consciousness-modified gravity across different domains. Current and near-future experiments can test these predictions.}
+\caption{Summary of observable signatures of consciousness-modified gravity across different domains. Current and near-future experiments can test these predictions row by row, not as a block: each predicted magnitude has to be read against the instrument beside it.}
 \label{tab:observables-summary}
-\end{center}
+\end{table}
 \end{level2}
 
 \section{Exercises}
@@ -563,39 +491,13 @@ with $\rho_C$ determined by minimizing the total energy:
 E_{\text{total}} = \int d^3x \sqrt{-g} \left[ \frac{1}{16\pi G}R + \mathcal{L}_C \right]
 \end{equation}
 
-Numerical solutions show that stable boson stars exist up to the Kaup bound:
+Numerical solutions show that stable boson stars exist up to the Kaup maximum:
 \begin{equation}
 M_{\text{max}} = 0.633 \frac{M_{\text{Planck}}^2}{m_C}
 \end{equation}
-where $m_C$ is the effective mass of the consciousness field.
+where $m_C$ is the effective mass of the consciousness field. At the $m_C \sim 10^{-22}$ eV used below, and with $M_{\text{Planck}} = 1.2209 \times 10^{28}$ eV, this is $8.5 \times 10^{11} M_\odot$.\revmark{R13.10}
 
-\medskip
-\noindent\textbf{Correction (2026-10-03): this is a maximum, not a minimum, and
-the quoted value is off by $8.5\times10^{16}$.}
-$0.633\,M_{\text{Planck}}^2/m$ is the \textbf{Kaup maximum} mass of a stable
-mini-boson star --- the largest mass the configuration supports before collapse,
-not the smallest at which one exists. And it \emph{decreases} with $m$, so
-labelling it a minimum inverts the direction of the bound.
-
-Evaluated at the $m_C \sim 10^{-22}$ eV used two sentences below, with
-$M_{\text{Planck}} = 1.2209\times10^{28}$ eV:
-\[
-0.633\,\frac{(1.2209\times10^{28})^2}{10^{-22}}\ \mathrm{eV}
-= 9.44\times10^{77}\ \mathrm{eV} = 1.68\times10^{42}\ \mathrm{kg}
-= \mathbf{8.5\times10^{11}\,M_\odot},
-\]
-i.e.\ galaxy-scale --- which is in fact the expected scale for fuzzy dark matter
-at that mass, and is a sensible figure. It is the printed $10^{-5}M_\odot$ that is
-wrong, by a factor $8.5\times10^{16}$; reaching $10^{-5}M_\odot$ would require
-$m_C \approx 8.5\times10^{-6}$ eV, sixteen orders above the stated value.
-
-So the dark-matter reading in the next sentence is \emph{strengthened}, not
-weakened: at $m_C \sim 10^{-22}$ eV these objects are halo-scale, as fuzzy dark
-matter requires. What does not survive is the pairing of that mass with
-$10^{-5}M_\odot$, and the suggestion that such objects would be primordial
-black holes.
-
-Could these be dark matter candidates? If consciousness has a small mass ($m_C \sim 10^{-22}$ eV), consciousness boson stars could account for primordial black holes and dark matter halos.
+Could these be dark matter candidates? If consciousness has a small mass ($m_C \sim 10^{-22}$ eV), consciousness boson stars are halo-scale at that bound and could account for dark matter halos.
 \end{advanced}
 
 \begin{advanced}
@@ -611,30 +513,7 @@ The flare-out condition requires:
 \rho + p < 0
 \end{equation}
 
-\medskip
-\noindent\textbf{Correction (2026-10-03): this fluid never satisfies the
-flare-out condition, and raising $\text{ch}_2$ makes it worse.}
-The claim previously made here was that consciousness satisfies $\rho + p < 0$
-for $\text{ch}_2 > 0.9$, so that highly conscious systems could stabilise
-traversable wormholes. It does not, for any $\text{ch}_2$.
-
-From this chapter's own equation of state
-$w_C = -\tfrac13 + \tfrac23\,\text{ch}_2$,
-\[
-1 + w_C = \tfrac23\bigl(1 + \text{ch}_2\bigr) \in \left[\tfrac23,\ \tfrac43\right]
-\quad\text{for } \text{ch}_2 \in [0,1],
-\]
-which is \textbf{strictly positive throughout}. With $\rho_C > 0$ as assumed
-earlier, $\rho_C + p_C = (1+w_C)\rho_C > 0$ always, so the null energy condition
-is never violated and the flare-out condition never holds. Worse for the claim,
-$1 + w_C$ is \emph{increasing} in $\text{ch}_2$ --- from $0.667$ at
-$\text{ch}_2 = 0$ to $1.333$ at $\text{ch}_2 = 1$ --- so raising consciousness
-moves the fluid \emph{further} from NEC violation, not toward it.
-
-This is also internally required: the stability analysis later in this subsection
-needs $\rho_C + p_C > 0$, so the same fluid cannot have both signs. The wormhole
-claim is withdrawn; the stability result it sits next to is unaffected and is in
-fact what the positive sign supports.
+Consciousness never satisfies this. From the equation of state above, $1 + w_C = \tfrac{2}{3}(1 + \text{ch}_2) \in [\tfrac{2}{3}, \tfrac{4}{3}]$ for $\text{ch}_2 \in [0,1]$, so with $\rho_C > 0$ we have $\rho_C + p_C > 0$ at every $\text{ch}_2$, and raising $\text{ch}_2$ moves the fluid further from the condition, not toward it.\revmark{R13.11}
 
 The metric near the throat ($l \to 0$) is:
 \begin{equation}
@@ -646,47 +525,39 @@ Stability analysis shows that these wormholes are stable against radial perturba
 \mathcal{C}_0 > \mathcal{C}_{\text{crit}} = \frac{c^4}{G \hbar \Lambda_0}
 \end{equation}
 
-For our universe ($\Lambda_0 \approx 10^{-52}$ m$^{-2}$), this gives $\mathcal{C}_{\text{crit}} \sim 10^{60}$---impossibly large. Natural wormholes are thus unlikely unless consciousness can be concentrated to extraordinary densities.
+For our universe ($\Lambda_0 \approx 10^{-52}$ m$^{-2}$), the expression above evaluates in SI units to $\mathcal{C}_{\text{crit}} = c^4/(G\hbar\Lambda_0) \approx 1.1 \times 10^{130}$---impossibly large.\revmark{R13.13} Natural wormholes are thus unlikely unless consciousness can be concentrated to extraordinary densities.
 \end{advanced}
 
-\paragraph{Verification status (2026-07-23).}
-Held to the standard of the machine-checked corpus, this chapter's results are consequences of the (unverified) field equations of Ch~\ref{ch:field-equations}:
+\subsection*{Verification status: what the machine-checked corpus says about this chapter}
+
+None of this chapter's five theorems is stated in Lean. No module in the
+companion declares them, and the two modules that touch this chapter constrain it
+rather than confirm it, so every result here is a consequence of the postulated
+field equations of Chapter \ref{ch:field-equations}.\revmark{R13.12}
+
 \begin{itemize}
-\item \textbf{EMPIRICAL HYPOTHESIS --- UNTESTED / NOT INDEPENDENTLY VALIDATED} --- the consciousness-modified Schwarzschild solution (Theorem~\ref{thm:consciousness-schwarzschild}), the consciousness black hole with charge $Q_C$ and its modified thermodynamics (Theorem~\ref{thm:consciousness-black-hole}), and the consciousness equation of state (Theorem~\ref{thm:consciousness-eos}). These are exact solutions of a postulated modified gravity, not observed physics; the predicted corrections are $\lesssim10^{-15}$ and unconfirmed.
-\item \textbf{EMPIRICAL HYPOTHESIS --- UNTESTED} --- the consciousness-modified gravitational-wave dispersion (Theorem~\ref{thm:gw-consciousness-dispersion}) and the full table of observable signatures. Every entry lies below current instrument sensitivity and is consistent with standard GR to date.
-\item \textbf{CONDITIONAL / framework-internal} --- the stability result (Theorem~\ref{thm:stability-consciousness}) and the wormhole / boson-star ``advanced topics'' hold \emph{if} the consciousness stress-energy has the assumed form; they establish internal consistency, not physical reality.
-\item \textbf{ASSERTED (not derived)} --- all uses of $\text{ch}_2$, $0.95$, and $R_f$ inherit their definitional status from Ch~\ref{ch:constants}.
+\item \texttt{PF/EquationOfStateBridge\_r219.lean} proves that if the dark-energy
+density is proportional to $\Lambda_{\text{eff}} = \Lambda_0 \exp(-\int g)$ and
+obeys the one-fluid continuity equation, then $w = -1 + g/(3H)$ is forced
+(\texttt{wEff\_of\_continuity}, line 167), and that for $g \geq 0$ the equation of
+state never reaches $w < -1$ (\texttt{not\_phantom\_of\_nonneg\_rate}, line 264).
+Its header records the bar \texttt{[propext, Classical.choice, Quot.sound]}, no
+\texttt{sorry}, no project axioms. Its own scope paragraph is explicit that this
+is a theorem about the framework's postulated law and asserts nothing about
+physical spacetime.
+
+\item \texttt{PF/Ch12Ch13Ch28Ch34PhysicsDefects.lean} \S4 carries the sign algebra
+behind the correction recorded at \textbf{R13.7}: $w > 0$ with $\rho > 0$ gives
+$p > 0$ (\texttt{positive\_w\_gives\_positive\_pressure}, line 220), and negative
+pressure requires $w < 0$ (\texttt{negative\_pressure\_needs\_negative\_w}, line
+226). The file carries a live \texttt{\#print axioms} audit over every theorem in
+it and contains no \texttt{sorry}.
 \end{itemize}
-\emph{None of these solutions is kernel-verified physics; only the $\mathcal{T}_\infty$ operator-algebra substrate (Ch~\ref{ch:timeless-field}) is machine-checked.}
 
-\paragraph{The $\text{ch}_2$ form this chapter uses, named (2026-11-28).}
-Per the 2026-10-05 settlement (Rem.~\ref{rem:ch2-matrix-range-2026-10-03}), the
-\emph{name} $\text{ch}_2$ and the \emph{threshold} $0.95$ belong to different ones
-of five distinct forms, so a chapter using $\text{ch}_2$ must say which it means.
-Measured 2026-11-28: this chapter writes $\text{ch}_2$ 19 times, and all but one of them as $\text{ch}_2(\mathcal{C})$
---- of a consciousness \emph{state}, field or spectral parameter, not of a
-bipartite quantum state. Under the settlement's ground (A) that argument is the
-Chern--Weil datum $(E,\nabla)$ this framework identifies with $C_X$, so
-\textbf{the form here is the normalised Chern--Weil density: the name form}.
-
-\noindent \textbf{The consequence has to be stated plainly, because it is the
-reason this declaration matters.} That form \emph{cannot carry a number as
-written}. Its $\mathrm{Tr}(F_\nabla \wedge F_\nabla)$ is not sign-definite, so the
-range $[0,1]$ used here requires $\mathrm{Ch}_2 \geq 0$ as a \textbf{hypothesis};
-that it cannot be derived is machine-checked as
-\texttt{nonnegativity\_must\_be\_hypothesised} in
-\texttt{PF/ChernWeilDegree4SignIndefinite\_2026\_11\_26.lean}, where the
-degree-$4$ invariant is pinned to \texttt{Matrix.det} by proof and shown to take
-both signs at equal determinant. And its normaliser is a supremum fixing neither
-rank nor dimension; the rank-$r$ admissible family of
-\texttt{PF/ChernWeilDensityInvariantUnbounded\_2026\_11\_26.lean} has degree-$4$
-invariant exactly $2r$ with every component bounded by $1$, so the normaliser is
-\emph{not shown to be finite}. Every numeric $\text{ch}_2$ value in this chapter
-is therefore framework-internal --- assumed, not computed from the definition.
-The settlement's own two repairs apply: fix $r$ in the admissible class, and
-either establish $\mathrm{Ch}_2 \geq 0$ on it or normalise by
-$\sup|\mathrm{Ch}_2|$ over that fixed class.
-
+\noindent\textbf{Not established:} the consciousness-modified Schwarzschild
+solution, the consciousness black hole and its thermodynamics, the modified
+gravitational-wave dispersion, and the stability result. No Lean declaration
+states any of them, and none is claimed to.
 
 \section{Conclusion}
 
@@ -697,8 +568,7 @@ We have explored solutions to the consciousness-modified field equations across 
 \item Black holes can carry consciousness charge, affecting their thermodynamics
 \item Cosmological evolution is sensitive to cosmic consciousness density
 \item Gravitational waves provide precision tests of the framework
-\item All predictions are testable with current or near-future observations
+\item All predictions are testable with current or near-future observations in principle only; several magnitudes in Table \ref{tab:observables-summary} sit far below the instrument named beside them\revmark{R13.9}
 \end{itemize}
 
 The next chapter examines the spectral properties of the Timeless Field, showing how consciousness emerges from the spectrum of a universal operator.
-

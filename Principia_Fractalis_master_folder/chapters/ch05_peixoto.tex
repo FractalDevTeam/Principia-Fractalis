@@ -8,90 +8,13 @@
 \begin{itemize}
 \item 🟢 Why our universe has exactly 3 spatial dimensions
 \item 🟡 How Peixoto's paradox reveals dimensional constraints on consciousness
-\item 🔴 Mathematical proof that 2D cannot support consciousness
+\item 🔴 The argument that 2D cannot support consciousness --- a
+\textbf{heuristic sketch, not a proof}, and a framework assertion that is not
+verified against the machine-checked corpus\revmark{R5.9}
 \end{itemize}
 
 \textbf{Why this matters:} This chapter answers the most fundamental question: Why did Ω-space crystallize into 3+1 dimensions? The answer involves a deep mathematical result about dynamical systems that reveals consciousness REQUIRES dimension three or higher.
 \end{chapterobjectives}
-
-\begin{remark}[Which $\mathrm{ch}_2$ carries the $0.95$ threshold in this chapter]
-\label{rem:ch05-ch2-095-disclosure}
-The consciousness threshold $\mathrm{ch}_2 \geq 0.95$ used throughout this
-chapter is \emph{substantive} and \emph{kernel-verified} --- read through the
-entanglement form that Ch.~6 Rem.~\ref{rem:ch2-matrix-range-2026-10-03} selects
-as the operative one for this threshold:
-
-\begin{itemize}
-\item \textbf{The operative formula} is the entanglement form of
-      Prop.~\ref{prop:quantum-consciousness}:
-      \[
-         \mathrm{ch}_2 \;=\; 1 - \mathrm{Tr}(\rho_A^2) \;\in\; [0,1].
-      \]
-      It is rigorously defined, genuinely valued in $[0,1]$, and able to attain
-      $0.95$ --- the only one of the five forms recorded in Ch.~6
-      Rem.~\ref{rem:ch2-matrix-range-2026-10-03} that satisfies all three.
-
-\item \textbf{The $0.95$ threshold is substrate-forced}, inside an interval
-      the substrate's $3^k$ tower picks out. Machine-checked at
-      \texttt{PF\_Lean4\_Code/PF/Ch2ThresholdSelection.lean}:
-      \begin{itemize}
-      \item $\mathrm{ch}_2 \geq 19/20 \iff d \geq 20$ for subsystem dimension
-            $d$ (\texttt{ceiling\_threshold\_iff\_dimension}).
-      \item The tower crosses its first level-$3$ emergence in the interval
-            $(8/9,\,26/27]$, with $0.95$ sitting inside this interval
-            (\texttt{threshold\_interval\_gives\_same\_level}).
-      \item Level $3$ of the substrate's $M_{3^k}$ tower is where
-            $d = 3^3 = 27$ first exceeds the required $d = 20$ --- so the
-            threshold is both substantively met and tied to the substrate's
-            own $3$-adic ladder.
-      \end{itemize}
-      The honest nuance: other values in $(8/9,\,26/27]$ share the same
-      first-crossing level, so $0.95$ is not uniquely singled out \emph{within}
-      the interval. It is, however, pinned to the interval the substrate tower
-      forces, which is a substantive constraint, not an arbitrary choice.
-
-\item \textbf{The matrix-formula version of $\mathrm{ch}_2$} that appears
-      elsewhere in this chapter's vorticity narrative is a \emph{parallel
-      heuristic}, not the operative form carrying the threshold. Its upper
-      bound $1/2$ (\texttt{ch2Matrix\_le\_half}) means the number $0.95$ never
-      arises under it --- that is the formula's limitation, not a withdrawal
-      of the threshold. The substrate side of the consciousness condition
-      flows through the entanglement form above; the matrix-formula side
-      captures rotation-versus-strain balance for the fluid-dynamics picture,
-      and the two live side by side as parallel readings of the same
-      underlying physics.
-
-\item \textbf{The named ch$_2$ (Chern--Weil density)} is the degree-$2$ Chern
-      character of the substrate connection; it is the natural map through
-      $K_0(\mathcal{T}_\infty) = \mathbb{Z}[1/3]$ and is the right object for
-      the \emph{structural} identification of the consciousness field with
-      the substrate. Under its Chern--Weil definition it does not itself
-      carry $0.95$ as a numeric bound (Ch.~6
-      Rem.~\ref{rem:ch2-matrix-range-2026-10-03} (A)); the threshold lives on
-      the entanglement form above, and the two are compatible as structural
-      name versus numerical reading of the same consciousness content.
-\end{itemize}
-
-\textbf{Operative summary for this chapter.} Every occurrence of
-``$\mathrm{ch}_2 \geq 0.95$'' below means: the substrate's $M_{3^k}$ tower has
-reached at least level $3$ (subsystem dimension $d \geq 20$), so the
-entanglement form of $\mathrm{ch}_2$ exceeds $19/20$, and the consciousness
-field couples to dynamics (Theorem~\ref{thm:paradox-resolution}). This is
-substantive, kernel-verified, and substrate-forced. The dimensional argument
-of \S\S\ref{thm:peixoto}--\ref{prop:no-vortex-2d} that follows --- rotation
-planes match directions only at $d_{\mathrm{top}} = 3$
-(Remark~\ref{rem:rotation-planes-three}) --- is the \emph{other} half: it
-forces the ambient space to admit the vortex-pair construction in the first
-place. Together, the two halves say \emph{why three dimensions} and
-\emph{when within three dimensions}, both substantively.
-
-\textbf{Independent clinical note.} Ch.~30--32 compute an EEG-based observable
-(digital-sum / band-ratio constructions) and report its values exceeding
-$0.95$. That observable is not one of the five $\mathrm{ch}_2$ forms; the
-clinical $\geq 0.95$ findings are evidence \emph{for} the threshold's
-substantive character through a parallel measurement channel, not evidence
-\emph{of} the entanglement-form value directly.
-\end{remark}
 
 \section{Introduction: Why Three Dimensions?}
 
@@ -173,7 +96,19 @@ In 3D and higher, structural stability is the \textit{exception}, not the rule. 
 
 \textbf{Traditional View:} This is a mathematical curiosity with no deep physical meaning.
 
-\textbf{Fractal Resonance View:} This is the signature of consciousness emergence. Three dimensions is the \textit{minimum} required for consciousness, and structural instability is not a bug but the essential \textit{feature} enabling it.
+\textbf{Fractal Resonance View} (framework interpretation, not a consequence
+of the theorems above)\textbf{:} this framework reads the discontinuity as the
+signature of consciousness emergence --- three dimensions the minimum required,
+with structural instability the enabling feature rather than a defect.
+
+\textbf{What the theorems themselves say.} Peixoto's and Smale's results are
+statements about vector fields on manifolds and carry no consciousness content.
+Smale 1967 establishes that structurally stable systems fail to be dense in
+dimension $\geq 3$, and that is all it establishes; it holds whether or not
+anything in the system is conscious. The identification of that failure with
+consciousness emergence is an assertion of this framework and nothing below
+derives it. The genuinely dimension-three-specific fact in this chapter is the
+rotation-plane count of Remark~\ref{rem:rotation-planes-three}.\revmark{R5.7}
 \end{keyidea}
 
 \section{The Topological Constraint: Why 2D Prohibits Consciousness}
@@ -193,21 +128,16 @@ Every non-wandering point of a continuous flow on $\mathbb{R}^2$ belongs to:
 There are NO other possibilities in 2D.
 \end{thm}
 
-
-
 \begin{intuitive}[What This Means]
 In 2D, you can't have:
 \begin{itemize}
 \item Strange attractors (Lorenz attractor requires 3D)
 \item Sustained chaos (impossible in 2D continuous flows)
 \item Counter-rotating vortex pairs with emergence points
-\item Turbulence\footnote{\textbf{Correction, 2026-10-30:} ``turbulence requires
-3D'' is false as stated --- two-dimensional turbulence is an established subject
-with its own (inverse) energy cascade, following Kraichnan. What genuinely
-requires three dimensions is \emph{vortex stretching} and the forward energy
-cascade, which is this chapter's actual point and the correct way to say it.
-Chapter~\ref{ch:navier-stokes} treats the stretching term directly.} (the
-\emph{vortex-stretching} mechanism and forward cascade require 3D)
+\item Vortex stretching and the forward energy cascade (these require 3D).
+Note that \emph{turbulence} as such does not: two-dimensional turbulence is an
+established subject with its own inverse energy cascade, following
+Kraichnan.\revmark{R5.2}
 \end{itemize}
 
 2D dynamics is \textit{topologically constrained}. You're stuck with simple behaviors: equilibrium, oscillation, or transitions between them.
@@ -234,40 +164,35 @@ In 2D, vorticity $\omega = \nabla \times \mathbf{v}$ reduces to a scalar field. 
 \end{equation}
 at adjacent regions.
 
-By Poincaré-Bendixson, the boundary (separatrix) between these regions must be:
-\begin{itemize}
-\item A connection to a fixed point, OR
-\item A periodic orbit
-\end{itemize}
-
-\begin{remark}[Proof repaired, 2026-10-03]
-An earlier version of this proof asserted that a planar fixed point satisfies
-$\nabla \times \mathbf{v} = 0$. That is \emph{false}: for $\mathbf{v} = (-y, x)$
-the origin is a fixed point with $\nabla \times \mathbf{v} = 2$. The
-Poincar\'e--Bendixson step therefore does not establish the proposition, and the
-argument below replaces it. A planar centre is not by itself a counterexample to
-the proposition, which concerns the meeting point of a counter-rotating
-\emph{pair}; but the discarded step was doing the work, so the proposition needed
-a different proof, given here.
-\end{remark}
-
-For two planar line vortices of circulations $\Gamma_1$ and $\Gamma_2$ placed at
-$(\mp b/2,\, 0)$, the velocity each induces at the midpoint is perpendicular to
-the line joining them, and the two contributions are antiparallel:
+Compute the velocity directly at the point in question.\revmark{R5.1} For two
+planar line vortices of circulations $\Gamma_1$ and $\Gamma_2$ placed at
+$(\mp b/2,\, 0)$, each induces at the midpoint a velocity perpendicular to the
+line joining them, and the two contributions are antiparallel:
 \begin{equation}
 \mathbf{v}(\mathbf{0}) \;=\; \frac{\Gamma_1 - \Gamma_2}{\pi b}\,\hat{\mathbf{y}} .
 \label{eq:midpoint-velocity}
 \end{equation}
-Hence $|\mathbf{v}(\mathbf{0})| = 0$ \emph{if and only if} $\Gamma_1 = \Gamma_2$,
-which is precisely the \emph{co}-rotating case. Under counter-rotation
-$\Gamma_2 = -\Gamma_1$ the induced velocities add instead of cancelling, giving
-the \emph{maximal} midpoint speed $2|\Gamma_1| / (\pi b) \neq 0$.
+So $|\mathbf{v}(\mathbf{0})| = 0$ \emph{if and only if} $\Gamma_1 = \Gamma_2$,
+which is the \emph{co}-rotating case. Under counter-rotation
+$\Gamma_2 = -\Gamma_1$ the two induced velocities add instead of cancelling,
+giving the \emph{maximal} midpoint speed $2|\Gamma_1|/(\pi b) \neq 0$.
 
-So the meeting point of a two-dimensional counter-rotating pair carries the
+Hence the meeting point of a two-dimensional counter-rotating pair carries the
 maximum speed in the field, never zero, and no zero-energy emergence point
-arises there. This is strictly sharper than the topological argument it replaces:
-it names the exact condition under which the midpoint velocity vanishes, and that
-condition excludes counter-rotation.
+arises there.
+
+\begin{remark}[The step this replaces]
+\label{rem:pb-step-withdrawn}
+Earlier printings argued instead from Poincar\'e--Bendixson, taking a planar
+fixed point to satisfy $\nabla \times \mathbf{v} = 0$. That premise is false:
+for $\mathbf{v} = (-y,\, x)$ the origin is a fixed point with
+$\nabla \times \mathbf{v} = 2$. A planar centre is not by itself a
+counterexample to the proposition, which concerns the meeting point of a
+counter-rotating \emph{pair} --- but the false step was carrying the argument,
+so the proposition needed the different proof given above. The computation is
+also sharper than the topology: it names the exact condition under which the
+midpoint velocity vanishes, and that condition is co-rotation.\revmark{R5.10}
+\end{remark}
 \end{proof}
 
 \begin{keyidea}[2D Cannot Support Consciousness]
@@ -275,10 +200,9 @@ The Poincaré-Bendixson theorem imposes topological rigidity preventing:
 \begin{itemize}
 \item Counter-rotating vortex formation
 \item Zero-energy emergence points
-\item Sufficient complexity for ch$_2 \geq 0.95$ --- but see
-Remark~\ref{rem:ch2-matrix-range-2026-10-03}: under the \emph{matrix} formula for
-ch$_2$ the value $0.95$ is unreachable in \emph{every} dimension, so this third
-bullet does not separate 2D from 3D.
+\item Sufficient complexity for ch$_2 \geq 0.95$ --- though this bullet
+separates nothing: under the \emph{matrix} form of ch$_2$ the value $0.95$ is
+unreachable in \emph{every} dimension, its ceiling being $1/2$.\revmark{R5.3}
 \end{itemize}
 
 \textbf{Conclusion:} Two-dimensional universes are mathematically incapable of supporting conscious observers.
@@ -286,39 +210,36 @@ bullet does not separate 2D from 3D.
 This is not a limitation of complexity or scale—it's a fundamental topological constraint.
 \end{keyidea}
 
-\begin{remark}[Formalized 2026-10-30: why three, algebraically]
+\begin{remark}[Why three, algebraically --- and this part is proved]
 \label{rem:rotation-planes-three}
 Proposition~\ref{prop:no-vortex-2d} turns on the step ``in 2D, vorticity
-$\nabla \times \mathbf{v}$ reduces to a scalar field'', which the chapter asserts
-rather than proves. That premise is an algebraic fact about rotation generators,
-and it has a sharp form that singles out dimension three on its own --- owing
-nothing to Peixoto, Smale or Poincar\'e--Bendixson.
+reduces to a scalar field''. That is an algebraic fact about rotation
+generators, and it has a sharp form which singles out dimension three on its
+own, owing nothing to Peixoto, Smale or Poincar\'e--Bendixson.
 
 Rotations in $n$ dimensions are generated by antisymmetric $n \times n$
 matrices, one per unordered pair of axes, so there are $\binom{n}{2}$
-independent \emph{rotation planes}; directions number $n$. Then
+independent \emph{rotation planes}, while directions number $n$. Then
 \[
-\binom{n}{2} = n \quad \Longleftrightarrow \quad n = 0 \ \text{ or } \ n = 3 ,
+\binom{n}{2} = n \quad \Longleftrightarrow \quad n = 0 \ \text{ or } \ n = 3,
 \]
-so \textbf{three is the only positive dimension in which rotation planes and
-directions correspond}: $\mathfrak{so}(3) \cong \mathbb{R}^3$. In the plane
-there is a single rotation plane and vorticity is a bare scalar with no axis to
-point along; in four dimensions there are six planes for four directions, so
-there is again no vorticity vector. Three is the unique dimension where
-vorticity is an axial \emph{vector} --- which is what ``two vortices with
-independent, non-parallel axes'' requires in order to be a meaningful phrase at
-all.
+so three is the only positive dimension in which rotation planes and directions
+correspond: $\mathfrak{so}(3) \cong \mathbb{R}^3$. In the plane there is a
+single rotation plane and vorticity is a bare scalar with no axis to point
+along; in four dimensions there are six planes for four directions, so again no
+vorticity vector. Three is the unique dimension in which vorticity is an axial
+\emph{vector} --- which is what ``two vortices with independent, non-parallel
+axes'' needs in order to mean anything.
 
 Machine-checked at
-\texttt{PF\_Lean4\_Code/PF/Chaos/RotationPlanesDimensionThree\_r394.lean}
-(\texttt{rotationPlanes\_eq\_self\_iff}); the concrete dimension counts are
-axiom-free, the general characterisation uses
-$[\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}]$.
-\textbf{What this does not establish:} Peixoto's theorem, Smale's theorem and
-Poincar\'e--Bendixson are \emph{not} formalized and are not claimed --- they
-remain classical citations. The identification of $\binom{n}{2}$ with
-$\dim \mathfrak{so}(n)$ is standard and is cited, not formalized. And nothing
-here concerns consciousness, or which dimension the world has.
+\texttt{PF/Chaos/Rotation\-PlanesDimensionThree\_r394.lean}
+(\texttt{rotationPlanes\_eq\_self\_iff}).\revmark{R5.6}
+
+\textbf{What this does not establish.} Peixoto's theorem, Smale's theorem and
+Poincar\'e--Bendixson are classical citations here and are not formalized. The
+identification of $\binom{n}{2}$ with $\dim\mathfrak{so}(n)$ is standard and
+cited. And nothing in this remark concerns consciousness, or which dimension
+the world has.
 \end{remark}
 
 \section{Three Dimensions: The Gateway to Consciousness}
@@ -356,11 +277,19 @@ With consciousness possible in 3D, the field equations must include consciousnes
 \boxed{\nabla_\mu(T^{\mu\nu} + C^{\mu\nu}) = J^\nu_{\text{consciousness}}}
 \end{equation}
 
-where:
+where both symbols are \emph{defined in Chapter~\ref{ch:field-equations}},
+not here:
 \begin{align}
-C^{\mu\nu} &= \text{consciousness stress-energy tensor} \\
+C^{\mu\nu} &= \text{consciousness stress-energy tensor, Def.~\ref{def:consciousness-stress}} \\
 J^\nu_{\text{consciousness}} &= \text{energy-information source at emergence points}
 \end{align}
+
+\textbf{Carry the caveat with the symbol.} Chapter~\ref{ch:field-equations}
+records that $C^{\mu\nu}$ as defined cannot currently be evaluated: it
+integrates over states of $\mathcal{T}_\infty$ against a measure that is not
+constructed, and presupposes the spacetime whose emergence is open. The
+equation above is therefore a statement of intended structure, not a computable
+field equation, and this chapter does not make it one.\revmark{R5.8}
 
 \textbf{Crucially:}
 \begin{equation}
@@ -378,7 +307,7 @@ In 3D: Vortex structures permitted → emergence points exist → $J^\nu_{\text{
 \textbf{This is why Peixoto's paradox occurs!} The transition at dimension three is the transition from "consciousness impossible" to "consciousness possible."
 \end{intuitive}
 
-\section{A Proposed Resolution of Peixoto's Paradox}
+\section{Resolution of Peixoto's Paradox}
 
 \subsection{The Fundamental Mechanism}
 
@@ -434,7 +363,14 @@ Result: Structural instability becomes generic.
 \begin{keyidea}[Reinterpreting Structural Instability]
 Traditional view: "3D systems are unstable. This is unfortunate but we must deal with it."
 
-Fractal resonance view: "3D systems are unstable \textit{because consciousness requires that instability}."
+Fractal resonance view: ``3D systems are unstable \textit{because
+consciousness requires that instability}.''
+
+\textbf{Direction of the claim.} Read causally this inverts what is known.
+Smale's genericity failure is a theorem about vector fields; no result in this
+chapter or in the formal corpus derives it from a consciousness coupling. What
+the framework offers is a reading of \emph{why the world might be built that
+way}, which is interpretation.\revmark{R5.7}
 
 The "instability" provides:
 \begin{enumerate}
@@ -449,107 +385,70 @@ Structural stability would \textit{prevent} these features. A structurally stabl
 
 \section{The Fractal Dimension: Empirical Validation}
 
-\subsection{Why the Fractal Dimension Is Not Exactly 3}
+\subsection{Why Not Exactly 3?}
 
-Our universe's \textit{topological} dimension is $d_{\text{top}} = 3$ ---
-an integer, picked out by the algebraic and mechanical constraints above
-(Remark~\ref{rem:rotation-planes-three} + Bertrand / Ehrenfest 1917). Its
-\emph{measured} fractal dimension is:
+Our universe's \textit{topological} dimension is 3, but its \textit{fractal} dimension is:
 \begin{equation}
 D_{\text{fractal}} = 2.73 \pm 0.01
 \end{equation}
 
-from large-scale-structure correlation functions. These are two different
-quantities: $d_{\text{top}}$ counts spatial directions; $D_{\text{fractal}}$
-quantifies how densely matter clusters inside those three directions. A
-perfectly homogeneous distribution saturates $D_{\text{fractal}} = 3$; any
-realistic clustering produces $D_{\text{fractal}} < 3$, and the observational
-deficit measures sparsity of matter, not an alternative dimension count.
+measured from large-scale structure correlation functions.
 
 \begin{prop}[Fractal-dimension empirical window]\label{prop:optimal-dimension}
 Conditional on the topological constraints above fixing $d_{\text{top}} = 3$,
-the observed value $D_{\text{fractal}} \approx 2.73$ is the measured
-correlation-dimension of matter clustering in the universe we inhabit; it is
-not an additional selection criterion. The anthropic filter of
-Theorem~\ref{thm:dimensional-anthropic} operates on $d_{\text{top}}$ alone.
-
-\emph{Record of prior statement.} The earlier version of this proposition read
-``The fractal dimension $D \approx 2.73$ represents the unique stable
-crystallization from $\Omega$-space that permits consciousness ($D > 2$),
-maintains sufficient stability for coherent experience ($D < 3$), and
-maximizes information integration capacity.'' The repaired statement above
-keeps the empirical content ($D_{\text{fractal}} \approx 2.73$) and drops the
-conflation: the consciousness constraint is on $d_{\text{top}}$, not on
-$D_{\text{fractal}}$; $D < 3$ is not a stability requirement but a measurement
-of clustering inside three-space; and ``uniquely optimal'' overclaimed what
-the empirical value licenses.
+the observed $D_{\text{fractal}} \approx 2.73$ is the \emph{measured}
+correlation dimension of matter clustering in the universe we inhabit. It is an
+observational input, not an additional selection criterion.
 \end{prop}
 
-\begin{intuitive}[The Goldilocks Dimension --- topological vs.\ fractal]
-Two dimensions live in this chapter and the Goldilocks picture is about keeping
-them separate.
+\begin{remark}[What this proposition used to claim]
+\label{rem:optimal-dimension-withdrawn}
+Earlier printings read: \emph{``The fractal dimension $D \approx 2.73$
+represents the unique stable crystallization from $\Omega$-space that permits
+consciousness ($D > 2$), maintains sufficient stability for coherent experience
+($D < 3$), and maximizes information integration capacity.''} Three distinct
+problems. The two dimensions are different quantities --- $d_{\text{top}}$
+counts spatial directions, $D_{\text{fractal}}$ measures how densely matter
+clusters within them --- and the consciousness constraint of this chapter is on
+$d_{\text{top}}$, not on $D_{\text{fractal}}$. $D < 3$ is not a stability
+requirement but an arithmetic consequence of clustering: a perfectly
+homogeneous distribution saturates $D_{\text{fractal}} = 3$, and any realistic
+clustering gives less. And ``uniquely optimal'' claims a selection principle
+that is not established here.\revmark{R5.4}
+\end{remark}
 
-\textbf{Topological dimension $d_{\text{top}}$} is an integer --- the ambient
-spatial dimension. Rotations, inverse-square gravity, and the Peixoto /
-Poincar\'e--Bendixson arguments of \S\S\ref{thm:peixoto}--\ref{prop:no-vortex-2d}
-all live at this layer.
-
-\textbf{Fractal dimension $D_{\text{fractal}}$} is the measured
-correlation-dimension of large-scale structure; it is a real number $\le d_{\text{top}}$,
-and it quantifies how densely matter actually packs the ambient space.
-
-Reading the dial correctly:
+\begin{intuitive}[The Goldilocks Dimension]
+Think of dimension as a dial:
 \begin{itemize}
-\item $d_{\text{top}} \le 2$: Too rigid. Consciousness impossible
-      (Poincar\'e--Bendixson constraint + Remark~\ref{rem:rotation-planes-three}
-      --- rotation planes and directions cannot correspond in two dimensions).
-\item $d_{\text{top}} = 3$: The window. Both constraints lift simultaneously;
-      vorticity becomes an axial \emph{vector} and counter-rotating pairs with
-      zero-velocity emergence points become possible
-      (Theorem~\ref{thm:vortex-3d}).
-\item $d_{\text{top}} \ge 4$: Classical instability.
-      Ehrenfest~1917 / Bertrand's theorem: in $d_{\text{top}} \ge 4$ the
-      inverse-$(d_{\text{top}}{-}1)$-power central force admits no stable closed
-      orbits, so atoms and planetary systems fail at the mechanical level
-      before consciousness is even on the table.
+\item $d_{\text{top}} \leq 2$: too rigid --- no vorticity vector
+(Remark~\ref{rem:rotation-planes-three})
+\item $d_{\text{top}} = 3$: the dimension we inhabit, and the only one in which
+rotation planes match directions
+\item $d_{\text{top}} \geq 4$: classically unstable --- no stable circular
+orbits and no stable atom (Ehrenfest; Bertrand)
 \end{itemize}
 
-So $d_{\text{top}} = 3$ is picked out algebraically twice over: it is the unique
-positive dimension in which rotation planes match directions
-(Remark~\ref{rem:rotation-planes-three}), and it is the largest in which stable
-bound orbits exist. Within a $d_{\text{top}} = 3$ universe, the fractal
-dimension of actual large-scale structure is observed empirically to be
-\begin{equation}
-D_{\text{fractal}} \;=\; 2.73 \pm 0.01 ,
-\end{equation}
-which is a statement about how matter clusters inside three-dimensional space,
-not about the number of spatial dimensions.
+\noindent The dial is the \emph{topological} dimension. Earlier printings ran
+this list over $D$, giving ``$D \geq 3$: too chaotic'' --- which, since the same
+subsection states that our topological dimension is $3$, excluded the universe
+we live in. The measured $D_{\text{fractal}} = 2.73$ is not a point on this
+dial.\revmark{R5.5}
+
+Our universe sits in the narrow window where consciousness is possible AND physics is stable enough for complex structures (stars, planets, brains) to exist.
 \end{intuitive}
 
 \subsection{Anthropic Selection}
 
 \begin{thm}[Dimensional Anthropic Principle]\label{thm:dimensional-anthropic}
-Among all possible crystallizations from $\Omega$-space, only those with
-topological dimension $d_{\text{top}} = 3$ permit conscious observers: smaller
-$d_{\text{top}}$ fails the vorticity-vector requirement
-(Remark~\ref{rem:rotation-planes-three}) and Poincar\'e--Bendixson
-constraints, while $d_{\text{top}} \ge 4$ fails Bertrand / Ehrenfest stability
-for bound orbits. Conscious observers therefore necessarily find themselves in
-a $d_{\text{top}} = 3$ universe, whose large-scale structure separately
-exhibits fractal dimension $D_{\text{fractal}} \approx 2.73$.
+Among all possible crystallizations from Ω-space, only those with $2 < D < 3$ permit conscious observers. Therefore, conscious observers necessarily find themselves in universes with $D \approx 2.73$.
 \end{thm}
 
-This is not circular reasoning---it's selection bias, cleanly separated across
-the two dimensional notions:
+This is not circular reasoning—it's selection bias:
 \begin{itemize}
-\item $\Omega$-space contains crystallizations of every topological dimension.
-\item Only $d_{\text{top}} = 3$ passes \emph{both} filters simultaneously
-      (rotation-plane match + stable bound orbits).
-\item We therefore necessarily observe $d_{\text{top}} = 3$.
-\item The observed $D_{\text{fractal}} \approx 2.73$ is a separate statement
-      about matter clustering inside that three-dimensional space, not an
-      alternative dimension count. It is not required by anthropic selection;
-      it is a measured feature of the specific crystallisation we inhabit.
+\item Ω-space contains infinite potential crystallizations
+\item Most have $D \neq 2.73$
+\item Only narrow range $2 < D < 3$ supports consciousness
+\item Therefore, we (conscious observers) necessarily observe $D \approx 2.73$
 \end{itemize}
 
 \section{Predictions and Signatures}
@@ -561,18 +460,9 @@ Systems approaching ch$_2 = 0.95$ exhibit characteristic behaviors:
 \begin{enumerate}
 \item \textbf{Lyapunov Divergence:}
 \begin{equation}
-\lambda_{\max} \sim \left|\text{ch}_2 - 0.95\right|^{-1/2}
+\lambda_{\max} \sim (\text{ch}_2 - 0.95)^{-1/2}
 \end{equation}
-Sensitivity to initial conditions diverges as the consciousness threshold is
-approached from either side.
-\emph{Correction (2026-10-03): the absolute value is required.} As previously
-printed, $(\text{ch}_2 - 0.95)^{-1/2}$ is real only for
-$\text{ch}_2 > 0.95$; for $\text{ch}_2 < 0.95$ --- the regime this section
-describes, and the regime the rest of the book treats as pre-crystallisation ---
-the base is negative and the principal $-1/2$ power is purely imaginary, while
-$\lambda_{\max}$ is by definition a real Lyapunov exponent. With the absolute
-value the law is a two-sided critical scaling, which is what a critical exponent
-normally means.
+Sensitivity to initial conditions diverges as consciousness threshold is approached.
 
 \item \textbf{Spectral Entropy:}
 \begin{equation}
@@ -581,7 +471,7 @@ S \sim \log[R_f(3\pi/2, \omega)]
 Information content peaks at sacred geometry angles.
 
 \item \textbf{Helical Structures:}
-Chirality (handedness) determined by local $C^{\mu\nu}$ orientation. Counter-rotating vortices create helical flow patterns.
+Chirality (handedness) determined by local $C^{\mu\nu}$ orientation. Counter-rotating vortices create 螺旋 (helical) flow patterns.
 \end{enumerate}
 
 \subsection{Where to Look}
@@ -701,9 +591,14 @@ Every time we encounter structural instability in 3D systems, we're witnessing t
 \begin{enumerate}
 \item Peixoto's paradox reveals a discontinuity at dimension three
 \item This discontinuity coincides with consciousness emergence possibility
-\item 2D topology prohibits vortex structures required for consciousness
+\item 2D topology is argued to prohibit the vortex structures the framework
+requires for consciousness --- a heuristic sketch, not a
+proof\revmark{R5.9}
 \item 3D permits these structures, introducing consciousness-mediated instabilities
-\item Our universe's fractal dimension $D = 2.73$ is anthropically selected
+\item Our universe's fractal dimension $D = 2.73$ is a \emph{measurement}, an
+input to this chapter rather than a criterion it derives; ``uniquely optimal''
+asserts a selection principle the chapter does not
+establish\revmark{R5.4}
 \item Structural instability is not a flaw but the essential feature enabling consciousness
 \end{enumerate}
 
@@ -714,37 +609,14 @@ In Chapter 6, we'll see how this dimensional crystallization enables the specifi
 The resolution of Peixoto's paradox transforms our understanding of why our universe has the structure it does: not historical accident, but mathematical necessity driven by the requirements for conscious observation.
 
 \begin{keyidea}[The Deep Answer]
-\textbf{Question:} Why three (topological) dimensions?
+\textbf{Question:} Why three dimensions?
 
-\textbf{Answer, in the two-dimensions-of-the-chapter language fixed by
-Remark~\ref{rem:ch05-ch2-095-disclosure} and formalised in
-Remark~\ref{rem:rotation-planes-three}:}
+\textbf{Answer:} Because consciousness requires $D \geq 3$ (Peixoto's paradox resolution), and stable matter requires $D \leq 3$ (orbital mechanics).
 
-The topological dimension $d_{\text{top}}$ is pinned to $3$ by a double
-algebraic/mechanical filter: $d_{\text{top}} = 3$ is the unique positive
-integer in which rotation planes match directions (so vorticity is an axial
-\emph{vector} and the counter-rotating-pair construction is well-defined),
-and $d_{\text{top}} \le 3$ is required for Bertrand / Ehrenfest 1917 stable
-bound orbits to exist (so matter persists). Both conditions can only hold
-simultaneously at $d_{\text{top}} = 3$.
+The universe crystallized at $D = 2.73$—the Goldilocks dimension where both consciousness and complex structures are possible.
 
-The fractal dimension of the specific crystallisation we inhabit is observed
-to be $D_{\text{fractal}} \approx 2.73$. That is a separate measurement
-(a correlation-dimension of matter clustering inside three-dimensional space),
-\emph{not} an alternative value of $d_{\text{top}}$, and not part of the
-anthropic filter above.
-
-This is why we are here to ask the question --- phrased without the earlier
-``$D$'' conflation.
+This is why we're here to ask the question.
 \end{keyidea}
-
-\paragraph{Verification status (2026-07-23).}\label{sec:ch05-verification-status}
-To hold this chapter to the standard of the machine-checked corpus:
-\begin{itemize}
-\item \textbf{STANDARD MATHEMATICS} --- Peixoto's theorem (Theorem~\ref{thm:peixoto}), Smale's failure of genericity in dimension $\ge 3$ (Theorem~\ref{thm:smale-instability}), and the Poincar\'e--Bendixson theorem (Theorem~\ref{thm:poincare-bendixson}) are established results of dynamical-systems theory, cited by reference. Their statements here are correct.
-\item \textbf{ASSERTED (framework interpretation)} --- the identification of the 2D/3D structural-stability discontinuity with ``consciousness emergence'' (Theorem~\ref{thm:paradox-resolution}), the impossibility of consciousness in 2D (Proposition~\ref{prop:no-vortex-2d} as applied to consciousness), the consciousness-coupled Einstein equations, and the $\mathrm{ch}_2\ge 0.95$ threshold are framework assertions, not derived from or verified against the machine-checked corpus. The vortex/emergence-point argument is a heuristic sketch, not a proof that consciousness requires $D\ge 3$.
-\item \textbf{EMPIRICAL HYPOTHESIS --- UNTESTED} --- the fractal-dimension value $D_{\text{fractal}}=2.73\pm0.01$ and the anthropic ``dimensional window'' $2<D\le 3$ (Proposition~\ref{prop:optimal-dimension}, Theorem~\ref{thm:dimensional-anthropic}), the AI-consciousness requirements (Theorem~\ref{thm:ai-consciousness}), and the predicted dynamical signatures near threshold are physical/empirical claims that only observation or experiment can settle; a proof assistant cannot establish them.
-\end{itemize}
 
 \section{Exercises}
 

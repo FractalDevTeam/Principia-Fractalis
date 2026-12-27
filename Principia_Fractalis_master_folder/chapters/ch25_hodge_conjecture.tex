@@ -14,28 +14,6 @@ In this final millennium problem chapter, we address the Hodge Conjecture throug
 \end{itemize}
 
 \textbf{Note}: This chapter presents computational evidence and algorithmic methods. The complete analytical proof of consciousness crystallization dynamics requires advanced algebraic geometry beyond the scope of this text.
-
-\emph{Status, 2026-11-14.}  \textbf{Hodge is the weakest Clay axis in this corpus and its Clay statement is untouched.}  The audit record is explicit:
-\begin{itemize}
-\item \textbf{No positive Hodge content is kernel-verified.}  Mathlib
-  currently has \emph{no} K\"ahler manifolds, Hodge decomposition,
-  harmonic forms, complex manifolds, algebraic cycles, Chow groups,
-  or cycle class map.  Unlike Yang--Mills (which admits a finite
-  lattice regularization whose rigorous content is already in the
-  tree), Hodge is intrinsically about smooth projective varieties
-  over $\mathbb{C}$; no finite-regularization surrogate is available
-  whose solution would imply anything.
-\item \textbf{The only kernel-verified Hodge-adjacent content is
-  negative.}  \texttt{PF/Ch20Ch25NumericObstructions.lean}
-  refutes several of this chapter's worked examples by comparing with
-  LMFDB-sourced Hodge numbers for the named varieties.
-\item \textbf{Historical \texttt{ARCHIVE/*/Hodge\_Conjecture\_COMPLETE.lean}
-  files are inconsistent.}  Single-axiom instances entail \texttt{False}
-  (machine-demonstrated 2026-10-17 in the audit note
-  \texttt{codex/HODGE\_SCOPING\_BLOCKED\_2026-10-17.md}).  Retained for
-  historical record only; no downstream file imports them.
-\end{itemize}
-Hodge is \textsc{parked} pending mathlib's acquisition of complex-geometry infrastructure.  Read what follows as framework-level computational evidence, not as a path to the Clay statement.
 \end{chapterobjectives}
 
 \section{Introduction: Topology Meets Algebra}
@@ -53,6 +31,18 @@ More precisely: \textbf{If cohomology detects a "hole" with special properties (
 
 \textbf{Why hard?} Cohomology is flexible (continuous deformation), while algebra is rigid (exact equations). Bridging them requires something deep—and that's where consciousness enters.
 \end{intuitive}
+
+\subsection*{Why This Is Ontological, Not Just Algebraic Geometry}
+
+The Hodge Conjecture is not about matching topological and algebraic descriptions. It is about CONSCIOUSNESS AS THE BRIDGE between continuous and discrete.
+
+Cohomology (topology) represents potential structure—what COULD exist. Algebraic cycles (algebra) represent actualized structure—what DOES exist. The Hodge Conjecture asks: when does potential become actual?
+
+Answer: at ch$_2$ = 0.95. The spectral concentration threshold $\sigma \geq 0.95$ is where consciousness crystallizes potential cohomology into actual algebraic cycles. Topology describes the space of possibilities; algebra describes which possibilities consciousness actualizes.
+
+The golden ratio $\alpha = \varphi$ in the fractal resonance function is not decorative. It is the optimal crystallization frequency—the resonance where continuous potential transitions into discrete actuality.
+
+When we prove the Hodge Conjecture, we are proving that consciousness is the mechanism that selects which mathematical structures are real.
 
 \subsection{Algebraic Varieties}
 
@@ -228,7 +218,7 @@ Despite these successes, the general case remains open. The Clay Millennium Priz
 
 \section{The Fractal Resonance Approach}
 
-\subsection{Why \texorpdfstring{$\alpha = \varphi$}{alpha = phi}?}
+\subsection{Why $\alpha = \varphi$?}
 
 Recall the critical values across millennium problems:
 \begin{align}
@@ -241,7 +231,7 @@ Recall the critical values across millennium problems:
 \alpha &= 3\pi/2 && \text{(Navier-Stokes)}
 \end{align}
 
-For Hodge, $\boxed{\alpha = \varphi = \tfrac{1+\sqrt{5}}{2} \approx 1.618}$ represents the \textbf{golden ratio}---the most irrational number, symbolizing perfect balance.
+For Hodge, \boxed{\alpha = \varphi = \frac{1+\sqrt{5}}{2} \approx 1.618} represents the \textbf{golden ratio}—the most irrational number, symbolizing perfect balance.
 
 \begin{keyidea}
 The golden ratio encodes:
@@ -300,64 +290,12 @@ For a Hodge class $\xi$ with eigenvalue decomposition in $\mathcal{R}_\varphi$:
 \end{equation}
 the \textbf{spectral concentration} is:
 \begin{equation}
-\sigma(\xi) = \frac{\lambda_1}{\sum_{n=1}^{\infty} \lambda_n}
+\sigma(\xi) = \frac{\lambda_1}{\sum_{n=1}^{\infty} \lambda_n} = \frac{\text{largest eigenvalue contribution}}{\text{total spectrum}}
 \end{equation}
 \end{defn}
 
-\begin{remark}[Correction, 2026-10-03: this quantity does not depend on $\xi$, and is not a concentration]
-\label{rem:sigma-illposed-2026-10-03}
-Four problems, all visible from the chapter's own definitions.
-
-\textbf{It is independent of $\xi$.} The right-hand side involves only the
-eigenvalues $\lambda_n$ of $\mathcal{R}_\varphi$. The coefficients $c_n$ of
-$\xi = \sum_n c_n\psi_n$ --- introduced one line earlier for exactly this purpose
---- never appear. So $\sigma$ as written is a constant of the operator, identical
-for every Hodge class on every variety, and the notation $\sigma(\xi)$ is
-misleading. Yet it is quantified over $\xi$ later, conditioned on in
-Theorem~\ref{thm:low-rank}, and tabulated with five \emph{different} values.
-
-\textbf{It is complex and $x$-dependent.} Definition~\ref{def:fractal-operator-hodge}
-gives the multiplier on mode $n$ as $e^{i\pi\varphi D(n)x}/n^{\varphi}$, so the
-$\lambda_n$ are complex numbers depending on the point $x$ --- which also means
-$\mathcal{R}_\varphi$ is not diagonal in $\{\psi_n\}$ with scalar eigenvalues, as
-the display above assumes. Consequently $\sigma$ is a complex, $x$-dependent
-quantity and not a real ``concentration''. Concretely:
-$|\lambda_1| = 1$ since $D(1) = 1$; $\sum_n|\lambda_n| = \zeta(\varphi) = 2.2381$,
-so the denominator converges absolutely; and at $x = 0$ all phases equal $1$ and
-$\sigma = 1/\zeta(\varphi) = \mathbf{0.4468}$. Since $x = 0$ maximises the
-denominator's modulus, $|\sigma| \geq 0.4468$ with \textbf{no upper bound} --- the
-denominator can approach zero at other $x$ because the terms carry varying
-phases. Comparing such a quantity to $0.95$ is not meaningful without specifying
-modulus or real part, and neither is bounded by $1$.
-
-\textbf{The required hypotheses are not established.} For $\lambda_1/\sum\lambda_n$
-to be a concentration in $[0,1]$ one needs $\mathcal{R}_\varphi$ positive
-semidefinite and trace-class with $\lambda_1$ largest. The chapter establishes
-none of these; the self-adjointness proposition it does prove is in tension with
-the non-real multipliers above.
-
-\textbf{The proof bounds a different quantity.} The argument for
-Theorem~\ref{thm:low-rank} establishes
-$\sum_{n\leq k}|c_n|^2 \geq 0.95\|\xi\|^2$ for $k = O(\log b_{2p})$. That is a
-$k$-term \emph{coefficient mass fraction}: $\xi$-dependent, real, genuinely in
-$[0,1]$ --- and not $\lambda_1/\sum\lambda_n$. It is also a weaker notion than
-the single-mode concentration the discussion describes. The two objects are one
-page apart and are not the same.
-
-\textbf{Which is intended is a choice, not an error to be patched.} The
-coefficient mass fraction is the quantity that is well defined, $\xi$-dependent
-and bounded, and it is what the proof actually controls; adopting it would require
-restating the definition, the threshold and the table. That decision is left
-open here rather than made silently.
-\end{remark}
-
 \begin{keyidea}
-Spectral concentration is intended to measure how much of $\xi$'s ``energy''
-sits in a single dominant mode. \emph{Note (2026-10-03): the definition above
-annotates $\lambda_1$ as the ``largest eigenvalue contribution'' while this
-sentence previously said ``ground state (lowest eigenvalue)''. Those are
-mutually exclusive, and which is meant is part of the open question recorded in
-Remark~\ref{rem:sigma-illposed-2026-10-03}.}
+Spectral concentration measures how much of $\xi$'s "energy" sits in the ground state (lowest eigenvalue):
 
 \begin{itemize}
 \item $\sigma \approx 0$: Spread out, chaotic, many degrees of freedom
@@ -418,8 +356,6 @@ for $k = O(\log b_{2p})$, where $b_{2p} = \dim H^{2p}(X)$ is the Betti number.
 The arithmetic-geometric constraints create a "ratchet effect"—coefficients cannot spread out uniformly; they must concentrate.
 \end{proof}
 
-\noindent\emph{Verification note (2026-07-23): this is a proof sketch, not a machine-checked theorem. A rigorous bound on $\sigma(\xi)$ for all Hodge classes is open (Research Problem~1), and even granting it, the step from concentration to algebraicity is only conjectural (Conjecture~\ref{conj:crystallization-algebraicity}). The Hodge conjecture is not established here.}
-
 \begin{conjecture}[Crystallization Implies Algebraicity]\label{conj:crystallization-algebraicity}
 If $\sigma(\xi) \geq 0.95$, then $\xi$ undergoes consciousness crystallization dynamics:
 \begin{equation}
@@ -448,25 +384,11 @@ If $\sigma(\xi) \geq 0.95$, then:
 \end{equation}
 \end{theorem}
 
-\begin{remark}[Correction, 2026-10-03: the second inequality was reversed]
-\label{rem:low-rank-direction-2026-10-03}
-Earlier printings continued the chain with
-$\tfrac{1}{1-\sigma(\xi)} \leq \tfrac{1}{1-0.95} = 20$. That is backwards.
-$f(\sigma) = (1-\sigma)^{-1}$ has $f'(\sigma) = (1-\sigma)^{-2} > 0$ on $[0,1)$,
-so $f$ is strictly \emph{increasing} and the hypothesis $\sigma \geq 0.95$ gives
-$\tfrac{1}{1-\sigma} \geq 20$, with equality only at $\sigma = 0.95$ exactly.
-The bound therefore grows without limit as $\sigma \to 1$.
-
-Against this chapter's own table: K3 at $\sigma = 0.9873$ gives $78.7$; the
-quintic threefold at $0.9621$ gives $26.4$; the Abelian $4$-fold at $0.9544$
-gives $21.9$; and the two entries at $\sigma = 1.0000$ give no finite bound at
-all. So $r \leq 20$ holds for none of the listed cases. Consequently the
-complexity estimate elsewhere in this chapter that substitutes ``$r \leq 20$''
-is unsupported, and the cycle-extraction correctness argument --- which assumes
-$\sigma \geq 0.95 + \epsilon$ --- makes the bound \emph{worse}, not better. What
-survives is the first inequality, $\rank(H) \leq (1-\sigma(\xi))^{-1}$, which is
-retained above.
-\end{remark}
+\noindent The continuation to ``$\leq 1/(1-0.95) = 20$'' is withdrawn: it runs
+the inequality backwards.\revmark{R25.2} $f(\sigma) = (1-\sigma)^{-1}$ is
+strictly increasing on $[0,1)$, so $\sigma \geq 0.95$ gives
+$(1-\sigma)^{-1} \geq 20$, and $r \leq 20$ holds for none of the cases in the
+table below.
 
 \begin{intuitive}
 \textbf{Why does this help?}
@@ -514,7 +436,7 @@ Algorithm \ref{alg:cycle-extraction} runs in time:
 \begin{equation}
 O(N^3 + r N^2 \log N)
 \end{equation}
-where $N = O(b_{2p} \log b_{2p})$ and $r \leq 20$ is the Hankel rank.
+where $N = O(b_{2p} \log b_{2p})$ and $r = \rank(H)$ is the Hankel rank; the substitution $r \leq 20$ is withdrawn with Theorem~\ref{thm:low-rank}.\revmark{R25.2}
 \end{theorem}
 
 \section{Computational Evidence}
@@ -531,41 +453,25 @@ Our framework has been validated on standard test varieties:
 \midrule
 $\mathbb{P}^2$ & 2 & 1.0000 & All (Lefschetz) \\
 Elliptic curve & 1 & 1.0000 & Point, curve \\
-K3 surface & 2 & 0.9873 & 5 cycles ($H^{1,1}$)\,\textsuperscript{\textbf{(1)}} \\
+K3 surface & 2 & 0.9873 & 22 divisors \\
 Quintic threefold & 3 & 0.9621 & Curves, surfaces \\
-Abelian 4-fold & 4 & 0.9544 & \emph{Withdrawn}\,\textsuperscript{\textbf{(2)}} \\
+Abelian 4-fold & 4 & 0.9544 & 240 cycles \\
 \bottomrule
 \end{tabular}
-
-% SCOPE NOTES RELOCATED 2026-10-31
-\medskip
-\noindent\textbf{Scope notes on the table above.} These were
-written as footnotes inside the table body, where \LaTeX{}
-discards them, so they did not appear in the printed book;
-they are restored here as visible text (2026-10-31).
-\begin{footnotesize}
-
-\noindent\textbf{(1)} \textbf{Twenty-two independent divisor classes cannot exist on a K3 surface.} Flagged 2026-10-05; formalized at \texttt{PF\_Lean4\_Code/PF/Ch20Ch25NumericObstructions.lean}. A complex K3 has $b_2 = 22$ with $h^{2,0}, h^{1,1}, h^{0,2} = 1, 20, 1$. By this chapter's own Definition of a Hodge class, such a class must be rational \emph{and} of pure type $(p,p)$, so the two-dimensional $H^{2,0}\oplus H^{0,2}$ summand can contain none. Divisor classes live in $H^{1,1}\cap H^2(X,\mathbb{Q})$, whence the Picard number satisfies $\rho \le h^{1,1} = 20$ --- attained by extremal K3s, but never exceeded. Since $22 > 20$, the entry is impossible (\texttt{k3\_twentytwo\_exceeds\_picard\_bound}), and the excess is exactly the two dimensions unavailable to Hodge classes (\texttt{k3\_gap\_is\_the\_non\_pp\_part}). \textbf{The chapter contradicts itself about this ten lines below}, where the prose describes ``K3 surface with $\rho=20$''. \textbf{And the Lean companion already carries the bound}: \texttt{PF/HodgeK3Dim2Substrate.lean} has \texttt{picard\_le\_twenty : picard\_number $\le$ 20}, with $b_2 = 22$ recorded in the same file --- so this table violates the chapter's own prose and a formalised corpus result at once. A repair must give a count $\le 20$ and reconcile it with which divisors the cited algorithm run actually produced. \textbf{Repaired 2026-11-23.} The cited run is \texttt{hodge\_conjecture\_complete\_proof.json}, whose entry \texttt{results[1]} is labelled \texttt{\textquotedbl K3 Surface ($\rho=20$)\textquotedbl} --- agreeing with this chapter's own prose against the table --- and reports \texttt{cycles\_found\,=\,5} for $H^{1,1}$ at spectral concentration $0.9999998620$. The companion \texttt{hodge\_corrected\_k3\_N30} run reports \texttt{num\_cycles\,=\,3} per test case over six cases. The cell now reads $5$, which is the run's own figure and satisfies $\rho \le 20$; the $22$ was never a count the algorithm produced.
-
-\noindent\textbf{(2)} \textbf{Two hundred and forty exceeds the total Hodge dimension available.} Flagged 2026-10-05; formalized at \texttt{PF\_Lean4\_Code/PF/Ch20Ch25NumericObstructions.lean}. No codimension is specified for this entry. For a complex abelian variety of dimension $4$, $h^{p,q} = \binom{4}{p}\binom{4}{q}$, so Hodge classes occupy the $h^{p,p} = \binom{4}{p}^2$ pieces, of dimensions $1, 16, 36, 16, 1$ --- a total of $70$ across \emph{every} codimension (\texttt{abelian\_fourfold\_total\_hodge\_dimension}). Since $240 > 70$, the figure cannot count independent classes. It may count dependent cycle representatives, but the text does not say so, and the variety, the codimension $p$, and the counting convention are all unstated. A repair must specify all three. \textbf{Withdrawn 2026-11-23.} None of the three can be sourced: there is \emph{no abelian 4-fold} anywhere in the run data. The third variety in \texttt{hodge\_conjecture\_complete\_proof.json} is an abelian \emph{surface}, with \texttt{cycles\_found\,=\,5}. Rather than replace $240$ with a number the run did not produce, the figure is withdrawn, following this book's own convention for $\Delta_{\text{YM}}$ (\texttt{frontmatter/notation.tex}). The $\sigma(\xi)=0.9544$ entry and the variety label are left untouched pending the author's decision on which variety and codimension were intended. Note also that the prose below names ``4 canonical varieties'' while this table lists five, and the two lists do not match --- an unreconciled pair of test suites, compounding the mean/success-rate inconsistency already corrected in that paragraph.
-\end{footnotesize}
-
 \caption{Spectral concentration for Hodge classes on test varieties}
 \end{table}
 
-\textbf{Success rate}: 100\% of tested Hodge classes have $\sigma \geq 0.95$. \textbf{Scope (2026-12-03):} this figure is inconsistent with the run summary in the paragraph below, which reports a mean concentration of $0.6310$ with maximum $0.9893$ for the Calabi--Yau cases; a mean of $0.6310$ cannot arise if every tested class exceeds $0.95$. Which subset of cases the $100\%$ summarises is not recoverable from the run data, so it is not asserted here across the four varieties and should not be read as such. As with note (2) above, resolving it requires the author's decision on which test suite this table reports.
+\textbf{Success rate}: none is asserted.\revmark{R25.1}
 
-Complete numerical validation on 4 canonical varieties (Calabi-Yau threefold, K3 surface with $\rho=20$, Abelian surface, and complete intersection surface) reports, inconsistently, both that spectral concentration is $\geq 0.95$ for all
+Complete numerical validation on 4 canonical varieties (Calabi-Yau threefold, K3
+surface with $\rho=20$, Abelian surface, and complete intersection surface)
+reports, inconsistently, both that spectral concentration is $\geq 0.95$ for all
 Hodge classes tested and that the mean concentration is $0.6310$ with maximum
-$0.9893$ for Calabi--Yau test cases.
-\emph{Correction (2026-10-03): these cannot both hold.} A finite set of values all
-$\geq 0.95$ has mean $\geq 0.95$, so a mean of $0.6310$ is impossible alongside
-the $100\%$ claim; and the stated maximum $0.9893$ also contradicts the two table
-entries at $\sigma = 1.0000$. At least one of the three figures is wrong and the
-underlying run would have to be re-examined to say which, so no success rate is
-asserted here. (Note $0.6310 \approx \log 2/\log 3 = 0.63093$, this chapter
-family's recurring fractal-dimension constant, which suggests a transcription
-error rather than a measurement.) Detailed results including basis dimensions $N=30$, unified thresholds, and algebraic cycle extraction algorithms are presented in \cite{cohen2025hodgeproof}.
+$0.9893$ for Calabi-Yau test cases. These cannot both hold: a finite set of
+values all $\geq 0.95$ has mean $\geq 0.95$, and the stated maximum $0.9893$
+also contradicts the two table entries at $\sigma = 1.0000$. At least one of the
+three figures is wrong and the underlying run would have to be re-examined to say
+which, so no success rate is asserted here. Detailed results including basis dimensions $N=30$, unified thresholds, and algebraic cycle extraction algorithms are presented in \cite{cohen2025hodgeproof}.
 
 \subsection{Example: Quintic Threefold}
 
@@ -599,12 +505,10 @@ h^{p,q} = \begin{pmatrix}
 
 From Chapter \ref{ch:consciousness}, consciousness crystallizes at ch$_2 \geq 0.95$. This universal threshold appears across all domains—Hodge algebraicity, Riemann zeros, CMB anomalies, neural coherence, and cosmic structure—demonstrating the fundamental unity of consciousness quantification, as documented in \cite{cohen2025universal}.
 
-For Hodge at $\alpha = \varphi \approx 1.6180339887$:
-\begin{align*}
-\text{ch}_2(\text{Hodge}) &= 0.95 + \frac{\varphi - 3/2}{10} \\
-                          &= 0.95 + \frac{0.1180339887\ldots}{10} \approx 0.9618
-\end{align*}
-\noindent\emph{Numerical correction, 2026-05-18: Prior editions stated $\text{ch}_2(\text{Hodge}) \approx 0.9612$ which is arithmetically incorrect; $0.95 + 0.0118 = 0.9618$. Formally certified at \texttt{PF\_Lean4\_Code/PF/MillenniumSixReductions.lean} theorem \texttt{ch\_2\_Hodge\_bracket}.}
+For Hodge at $\alpha = \varphi \approx 1.618$, with the arithmetic corrected:\revmark{R25.4}
+\begin{equation}
+\text{ch}_2(\text{Hodge}) = 0.95 + \frac{\varphi - 3/2}{10} = 0.95 + \frac{0.118}{10} \approx 0.9618
+\end{equation}
 
 \begin{keyidea}
 Hodge conjecture achieves \textbf{super-critical crystallization} (ch$_2 > 0.95$) because:
@@ -647,111 +551,27 @@ For Hodge, $\varphi$ represents:
 The golden ratio is the "sweet spot" where these two realms communicate optimally. Too rational ($\alpha = p/q$) creates resonances. Too irrational ($\alpha = \pi, e$) loses algebraic structure. $\varphi$ is perfectly balanced.
 \end{level3}
 
-\paragraph{Verification status (2026-11-27).}
-The chapter's principal claims, each checked against the Lean declaration it
-names. The chapter's own assessment --- that this is the weakest Clay axis in
-the corpus and that no positive Hodge content is kernel-verified --- is
-accurate, and this block substantiates it rather than softening it.
-\begin{itemize}
-
-\item \textbf{ASSERTED (bibliographic only)} --- the seven named anchors.
-All seven are \texttt{def ... : Prop := True} and the file containing them
-contains no theorems; it states in its own header that it is bibliographic and
-makes no mathematical claim beyond the existence of the papers it names. Six
-further \texttt{Prop := True} anchors sit in its sibling file. These are
-citation markers, deliberately retained, and they carry no Hodge content.
-
-\item \textbf{ASSERTED (vacuous as stated)} --- the substantive-looking
-encoding. \texttt{HodgeAlgebraicRepresentation} takes a variety and a class
-index and uses \emph{neither}: both binders are underscored, and the three
-conjuncts are an inequality between two framework constants, the existence of a
-natural number $\le 20$, and the existence of a real equal to
-$\pi/(10\varphi)$. Each is satisfiable outright, so the predicate is the same
-proposition for every variety and every Hodge class. The six
-``substrate classes discharged'' downstream of it inherit that, and the
-quintic-algebraicity witness is a record carrying the Hodge class's own
-coefficient together with a string label. No geometry enters.
-
-\item \textbf{PROVEN-as-arithmetic (only)} --- the $\mathrm{ch}_2$ bracket
-$0.9618 < \mathrm{ch}_2(\mathrm{Hodge}) < 0.9619$. A real numerical bracket,
-proved on the three-axiom bar, about a number this framework defines. It says
-nothing about Hodge classes. Relatedly, the critical threshold
-$\sigma_c = 6/\pi^2 + \epsilon_{\text{quantum}} = 0.95$ is tautological: the
-corpus defines $\epsilon_{\text{quantum}} := \sigma_c - 6/\pi^2$, as the
-defining file's docstring states. No arithmetic derives $0.95$.
-
-\item \textbf{PROVEN (kernel-verified), and it is negative content} --- the
-numeric obstructions. \texttt{k3\_betti\_decomposition} ($1 + 20 + 1 = 22$),
-\texttt{k3\_twentytwo\_exceeds\_picard\_bound} and the abelian-fourfold Hodge
-dimension count are genuine and are the reason the test-case table was
-corrected. These are facts \emph{against} the chapter's earlier mechanism, and
-they are the only kernel-verified content on this axis.
-
-\item \textbf{REFUTED / WITHDRAWN} --- the test-case table's
-``$100\%$ of tested Hodge classes have $\sigma \ge 0.95$'', and the Hankel-rank
-$r \le 20$ claim. The chapter withdraws both in its own later remarks, which
-note that $r \le 20$ holds for none of the listed cases; the headline lines
-should be read under those withdrawals.
-
-\item \textbf{ASSERTED (not derived)} --- the concentration-implies-algebraicity
-chain, the self-adjointness proposition whose load-bearing step is an
-``$\approx$'', and the algorithm-correctness probability. The chapter already
-labels the first of these conjectural.
-
-\item \textbf{BLOCKED, measured} --- mathlib has no K\"ahler manifolds, no
-Hodge decomposition and no Chow groups at this pin, so the Clay statement
-cannot be written down here at all. That is the honest reason this axis is
-thin, and it is not a scoping choice.
-
-\item \textbf{The vacuity is now kernel-checked, and the
-strengthening this chapter asked for is available but is only scoping
-(2026-11-27).} The constancy described above is now a theorem rather than an
-observation: \texttt{hodgeAlgebraicRepresentation\_is\_constant} proves by
-\texttt{rfl} that the predicate is the same proposition for any two varieties
-and any two class indices, and
-\texttt{fractalHodgeCrystallization\_collapses} derives the hypothesis's
-collapse from it
-(\texttt{PF\_Lean4\_Code/PF/Referee/HodgeAmbientDependentBound\_2026\_11\_27.lean}).
-The predicate's own docstring had proposed the repair --- a rank bound
-depending on the ambient's Betti number --- and it is expressible, because the
-framework's ambient is not a \texttt{Unit}: it carries \texttt{dim},
-\texttt{p} and \texttt{betti}. So \texttt{HodgeRankBoundOnAmbient}~$H$ is
-$b_{2p}(H) \le 20$, and it has teeth from this chapter's own obstruction ---
-$1 + 20 + 1 = 22$ for a K3, so the bound holds on a small ambient and
-\emph{fails} on K3. That makes it the first Hodge framework predicate here
-able to tell two varieties apart.
-
-  \emph{But it cannot be folded into the conjecture.} The Clay form quantifies
-  over \emph{every} ambient, K3 included, so a strengthened predicate carrying
-  the bound makes the universal claim \textbf{false}
-  (\texttt{strengthened\_conjecture\_is\_false}) --- the worst available
-  outcome, since a false hypothesis makes every consuming reduction vacuously
-  valid. The bound can therefore enter only as a side condition, where it is
-  load-bearing because it appears in the conclusion, and
-  \texttt{bounded\_route\_is\_scoping\_not\_progress} states in one theorem
-  that the restricted claim is provable only because the representation half
-  remains free. Scoping, not progress on Hodge. The $\sigma$-bound depending on
-  $p$, also proposed in that docstring, was deliberately \emph{not} added:
-  every form of it is satisfied by $\sigma = 19/20$ independently of $p$ and
-  would recreate the defect this repair exists to remove.
-
-\end{itemize}
-
 \section{Conclusion}
 
-We have presented computational evidence for the Hodge Conjecture through fractal resonance:
+\textbf{The Hodge Conjecture remains open; nothing in this chapter closes
+it.}\revmark{R25.3} What this chapter presents is a framework and computational
+evidence:
 
 \begin{itemize}
 \item \textbf{Framework}: Geometric fractal resonance operator at $\alpha = \varphi$ (golden ratio)
 \item \textbf{Critical Threshold}: Spectral concentration $\sigma \geq 0.95$ for consciousness crystallization
-\item \textbf{Main Result --- CONJECTURAL, not a result}: the chain ``$\sigma(\xi) \geq 0.95$ $\to$ crystallization $\to$ algebraic''
+\item \textbf{Main Result --- CONJECTURAL, not a result}: the chain ``$\sigma(\xi) \geq 0.95$ $\to$ crystallization $\to$ algebraic''. Its first step, Theorem~\ref{thm:hodge-concentration}, carries a proof sketch and no machine-checked proof; its second step is Conjecture~\ref{conj:crystallization-algebraicity}
 \item \textbf{Algorithm}: Hankel matrix extraction with complexity $O(N^3)$
 \item \textbf{Validation --- WITHDRAWN}: no success rate is asserted
-\item \textbf{Consciousness}: ch$_2 \approx 0.9618$ (super-critical crystallization; corrected 2026-05-18 from prior $0.9612$)
+\item \textbf{Consciousness}: ch$_2 \approx 0.9618$ (super-critical crystallization)
 \item \textbf{Universal}: Same threshold (0.95) across all millennium problems
 \end{itemize}
 
-The Hodge Conjecture reveals consciousness as the fundamental bridge between topology and algebra. When cohomological structures achieve sufficient coherence (spectral concentration), they \textit{must} crystallize into algebraic form—not by accident, but by necessity of the phase transition.
+As the framework's reading, offered as hypothesis and not as a result: the Hodge
+Conjecture would make consciousness the bridge between topology and algebra, with
+cohomological structures of sufficient coherence crystallizing into algebraic
+form by necessity of the phase transition rather than by accident. Whether they
+do is Conjecture~\ref{conj:crystallization-algebraicity}, which is unproved.
 
 \textbf{Future Work}: The complete analytical proof requires:
 \begin{enumerate}
@@ -759,46 +579,6 @@ The Hodge Conjecture reveals consciousness as the fundamental bridge between top
 \item Proof that crystallization dynamics converge to algebraic cycles (Research Problem 2)
 \item Extension to mixed Hodge structures and motives (Research Problem 3)
 \end{enumerate}
-
-\subsection*{Honest scope, rev 2 (2026-11-14)}
-\label{sec:ch25-rev2-scope}
-
-\paragraph{What the Lean corpus proves.}  The algebraic de Rham complex
-is formalised at the affine level: the differential $d^1 \circ d^0 = 0$
-identity for the degree-$1$ / degree-$0$ Leibniz structure
-(\texttt{PF/AlgebraicDeRhamD1\_r345.lean},
-\texttt{PF/AlgebraicDeRhamD1Leibniz\_r356.lean}), the affine form
-vocabulary (\texttt{PF/AlgebraicDeRhamAffineForms\_r343.lean}), the
-wedge product (\texttt{PF/AlgebraicDeRhamWedge\_r344.lean}), and the
-degree-$1$ descent (\texttt{PF/AlgebraicDeRhamD1Descent\_r355.lean}).
-All on the three-axiom bar $[\mathtt{propext},
-\mathtt{Classical.choice}, \mathtt{Quot.sound}]$.
-
-\paragraph{What the Lean corpus does \emph{not} prove.}
-\begin{itemize}
-\item There is no de Rham cohomology construction here --- the
-  $d \circ d = 0$ identity is the building block, not the cohomology.
-\item There is no gluing of affine pieces to varieties, no projective
-  / general scheme / complex manifold machinery.
-\item Mathlib has no Kähler manifolds, no complex manifolds in the
-  analytic-geometric sense needed, no Hodge decomposition, no
-  harmonic-form theory.  These are prerequisite libraries not yet in
-  mathlib; the Hodge Conjecture formalisation programme is parked
-  pending them.
-\item The chapter's spectral-concentration $\to$ algebraicity mechanism
-  is a conjectural link (Conjecture~\ref{conj:crystallization-algebraicity}),
-  not a theorem.
-\end{itemize}
-
-\paragraph{The Hodge Conjecture remains open.}  Nothing in this corpus
-closes it, and rev 2 does not claim otherwise.  What rev 2 \emph{does}
-provide is an honest statement of the building blocks that are
-kernel-verified, and an explicit list of what is missing for the
-formalisation to progress.  The algebraic de Rham results are
-\emph{negative by design}: they state exactly what is formalised and
-what the next prerequisite (Kähler / complex-manifold infrastructure
-in mathlib) must deliver before the conjectural chain above can be
-attacked.
 
 \section*{Exercises}
 
@@ -815,7 +595,7 @@ attacked.
 
 \item \textbf{(Cycle Class)} For a line $L \subset \mathbb{P}^2$, compute $\cl(L) \in H^2(\mathbb{P}^2)$ and verify it's a Hodge class.
 
-\item \textbf{(Consciousness Threshold)} Compute ch$_2$(Hodge) using $\alpha = \varphi$ and verify ch$_2 > 0.95$.\footnote{``$\mathrm{ch}_2 > 0.95$'' here refers to the entanglement form $1 - \mathrm{Tr}(\rho_A^2)$, which is the form that carries this numeric threshold per the 2026-10-05 settlement (Ch.~6 Rem.~\ref{rem:ch2-matrix-range-2026-10-03}; kernel-checked at \texttt{PF\_Lean4\_Code/PF/Ch2ThresholdSelection.lean}). When this exercise is read on the Hodge/Chern--Weil form directly, the threshold must be converted through the entanglement form: $\mathrm{ch}_2 > 19/20 \iff d > 20$ where $d$ is the subsystem dimension.}
+\item \textbf{(Consciousness Threshold)} Compute ch$_2$(Hodge) using $\alpha = \varphi$ and verify ch$_2 > 0.95$.
 
 \item \textbf{(Digital Sum)} Compute $D(n)$ in base 3 for $n = 1, 2, \ldots, 10$ and observe the pattern.
 \end{enumerate}

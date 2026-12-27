@@ -1,0 +1,640 @@
+\section*{Chapter 17 --- Operator Theory and the Timeless Field}
+
+The operator theory in this chapter is standard and almost all of it survives
+untouched. What needed repair falls in two groups. Five entries fix classical
+statements printed in a form that does not say what they mean: a test sequence
+that is not unit-norm (R17.1), von Neumann's extension criterion with its
+density hypothesis dropped (R17.2), a Green's function attributed to the wrong
+boundary conditions (R17.3), a weak-topology display that quantifies over a
+vector it never uses (R17.7), and a classification of von Neumann algebras that
+is false as printed (R17.8). The other group is where an operator is given a
+property no construction in this book supports --- and in two of those the
+chapter settles the question against itself. It declares $\|C\| = \infty$ and
+then prints $\|C\|_{\text{op}} \sim 10^{-50}$ (R17.11, R17.13), and it offers
+inequivalent GNS representations as the explanation of subjectivity after
+conjecturing the one case where they are equivalent (R17.9). The defect class is
+self-adjointness and domains, the class that cost
+Chapter~\ref{ch:spectral_unity} a biconditional at R9.8; here it shows up as a
+hypothesis quietly omitted rather than a claim overstated. Nothing is removed:
+no display, example, exercise or numeral of the published chapter is dropped.
+Five theorem statements and one definition display are restated, and every
+restatement is set against the published wording below.
+
+\subsection*{R17.1 --- a test sequence that was not unit-norm}
+
+\textbf{Published statement.} The position bullet of
+Example~\ref{ex:position-momentum-bounded}:
+\begin{quote}
+``Position $\hat{x}$: \textbf{Unbounded}. For $\psi(x) = e^{-x^2/2}$,
+$\hat{x}\psi = x e^{-x^2/2}$ is in $L^2$. But for
+$\psi_n(x) = n^{-1/4} e^{-(x-n)^2/2}$ (Gaussian centered at $x=n$), we have
+$\|\hat{x}\psi_n\| \sim n$, which grows without bound.''
+\end{quote}
+
+\textbf{The defect.} Unboundedness is a statement about the ratio
+$\|\hat{x}\psi\|/\|\psi\|$, so the witnessing sequence has to be normalised, and
+$n^{-1/4}$ does not normalise this one. Since
+$\int_{\mathbb{R}} e^{-(x-n)^2}\,dx = \sqrt{\pi}$, the normalising constant is
+$\pi^{-1/4}$ and is independent of $n$; with the published prefactor
+$\|\psi_n\|^2 = \sqrt{\pi}\,n^{-1/2} \to 0$, so a growing $\|\hat{x}\psi_n\|$ is
+being read off vectors that are themselves shrinking. The conclusion was never
+in doubt --- the ratio is $n^2 + 1/2$ for every choice of prefactor --- and only
+the vector was wrong.
+
+\textbf{Disposition.} The prefactor becomes $\pi^{-1/4}$, ``Gaussian centered at
+$x=n$'' becomes ``unit-norm Gaussian centered at $x=n$'', and the asymptotic
+gains the exact value it is an asymptotic of: $|\psi_n|^2$ is the normal density
+of mean $n$ and variance $1/2$, so
+$\|\hat{x}\psi_n\| = \sqrt{n^2 + 1/2}$, and ``$\sim n$, which grows without
+bound'' is kept after it. The momentum and Hamiltonian bullets are unchanged.
+
+\subsection*{R17.2 --- the density hypothesis dropped from von Neumann's criterion}
+
+\textbf{Published statement.} Theorem~\ref{thm:self-adjoint-extension}, its
+hypothesis and the definition of its indices:
+\begin{quote}
+``A symmetric operator $A$ (satisfying
+$\langle \psi | A\phi \rangle = \langle A\psi | \phi \rangle$ for
+$\psi, \phi \in \mathcal{D}(A)$) has a self-adjoint extension if and only if:''
+\[
+\text{deficiency indices are equal: } n_+ = n_-
+\]
+``where $n_\pm = \dim \ker(A^* \mp i)$.''
+\end{quote}
+
+\textbf{The defect.} The parenthesis is offered as what ``symmetric'' means, and
+it is the inner-product identity alone. Nothing in it makes $\mathcal{D}(A)$
+dense, and without density $A^*$ is not an operator at all: the adjoint is
+well defined exactly when the domain is dense, so on a non-dense domain neither
+$n_+$ nor $n_-$ exists and the criterion has nothing to compare.
+Definition~\ref{def:unbounded-operator} earlier in the chapter does say the
+domain of an unbounded operator is dense, but the theorem's hypothesis as
+printed is self-contained and portable and does not carry it. The statement is
+not false --- it is the hypothesis of von Neumann's theorem, missing a clause
+that theorem requires.
+
+\textbf{Disposition.} The hypothesis now reads ``A \textbf{densely defined}
+symmetric operator $A$ \ldots{} with $\mathcal{D}(A)$ dense in $\mathcal{H}$'',
+and one sentence after the index definition says why: without density $A^*$ is
+not defined and neither index exists. The deficiency-index equality, the
+non-uniqueness remark and the level-2 box on boundary conditions are unchanged.
+
+\subsection*{R17.3 --- $\min(x,y)$ is the wrong Green's function}
+
+\textbf{Published statement.} The closing line of
+Example~\ref{ex:integral-operators-compact}:
+\begin{quote}
+``Example kernel: $k(x,y) = \min(x,y)$ (Green's function for $-d^2/dx^2$ with
+Dirichlet boundary conditions).''
+\end{quote}
+
+\textbf{The defect.} $\min(x,y)$ is the Green's function for
+$-d^2/dx^2$ on $[0,1]$ with a Dirichlet condition at one end and a Neumann
+condition at the other. As a function of $x$ at fixed $y$ it is $x$ below $y$
+and the constant $y$ above, so it vanishes at $x = 0$ and has vanishing
+derivative at $x = 1$: the boundary conditions it solves are $u(0) = 0$ and
+$u'(1) = 0$. The Dirichlet--Dirichlet Green's function on $[0,1]$ is
+$\min(x,y) - xy$, which does vanish at both ends. The published kernel does not:
+$\min(1,y) = y$, which is zero only at $y = 0$.
+
+\textbf{Disposition.} The parenthesis is replaced by the boundary conditions the
+kernel actually carries, together with the one-line disqualification
+$\min(1,y) = y \neq 0$. Nothing about the example's purpose changes: $\min(x,y)$
+is continuous on $[0,1] \times [0,1]$ and so is a compact kernel either way,
+which is what the example is for.
+
+\subsection*{R17.4 --- the consciousness propagator, on four sites}
+
+\textbf{Published statements.} The definition line,
+Theorem~\ref{thm:consciousness-propagator-compact}, the closing sentence of its
+proof sketch, and the interpretation under it:
+\begin{quote}
+``On $\mathcal{T}_\infty$, define the \textbf{consciousness propagator}:''
+
+``\textbf{Theorem (Consciousness Propagator Is Compact).} $K_C$ is a compact
+operator on $\mathcal{T}_\infty$.''
+
+``The kernel $G(s,s')$ satisfies:''
+\[
+\int_{\Re(s)=\Re(s')=1/2} |G(s,s')|^2 \, ds \, ds' < \infty
+\]
+``(Hilbert-Schmidt norm is finite). By the standard result that
+Hilbert-Schmidt operators are compact, this implies $K_C$ is compact.''
+
+``\textbf{Physical Interpretation}: Consciousness propagation is
+\textit{regularized} by fractal resonance. Information doesn't spread
+infinitely fast or with infinite strength. The compactness of $K_C$ ensures
+that:''
+\end{quote}
+
+\textbf{The defect.} Three things, and the first two are independent of the
+framework.
+
+\emph{The space.} Compactness is a property of an operator on a normed space,
+and $\mathcal{T}_\infty$ is a C*-algebra, not a Hilbert space. In the Lean
+companion it is \texttt{TimelessFieldCompletion}, the UHF algebra at $3^\infty$:
+\texttt{T\_infinity\_rigidity} (\texttt{PF/SubstrateRigidity.lean}:1541) takes a
+C*-algebra \texttt{A} with a \texttt{Substrate3Inf} witness and concludes
+\texttt{Nonempty (A $\simeq$ TimelessFieldCompletion)} as $*$-algebras over
+$\mathbb{C}$ --- uniqueness up to $*$-isomorphism, conditional on those
+hypotheses, and not an existence statement. What the displayed integral acts on
+is $L^2$ of the critical line, which is the space the rest of the subsection
+reasons about.
+
+\emph{The finiteness.} The displayed Hilbert--Schmidt integral diverges, so the
+proof's one step fails at the generality it is stated in. $G$ depends on $s$ and
+$s'$ only through $s - s'$, so on $s = 1/2 + it$ the double integral factors as
+$\bigl(\int_{\mathbb{R}} |G(u)|^2\,du\bigr)\int_{\mathbb{R}} dt'$, and the
+second factor is infinite for any $G$ that is not almost everywhere zero.
+Independently, $|s-s'|^{-2}$ is not integrable across $s = s'$ on a line, so the
+first factor diverges too. And no other route restores the conclusion there: a
+bounded operator on $L^2(\mathbb{R})$ commuting with every translation is a
+Fourier multiplier, and a nonzero multiplier is not compact. The physical
+interpretation is the same claim in words --- the regularisation it attributes
+to fractal resonance is exactly the finiteness that fails.
+
+\emph{What does hold.} On a bounded window of the critical line with a
+square-integrable kernel, the Hilbert--Schmidt step closes, and that step is the
+one piece of this chapter's mathematics this revision found carried in the Lean
+companion.
+
+\textbf{The evidence.} \texttt{PF/HilbertSchmidtCompact\_r184.lean}:253, with
+\texttt{Nat} written for the natural-number type, \texttt{x} for the product and
+\texttt{norm} for the Unicode norm bars:
+\begin{quote}
+\texttt{theorem isCompactOperator\_hsOperator (hA : HSSummable A) :} \\
+\texttt{\ \ IsCompactOperator (hsOperator hA)}
+\end{quote}
+with the single hypothesis defined at
+\texttt{PF/HilbertSchmidtL2\_r183.lean}:51 as
+\begin{quote}
+\texttt{def HSSummable : Prop :=} \\
+\texttt{\ \ Summable fun p : Nat x Nat => norm (A p.1 p.2) \^{} 2}
+\end{quote}
+\noindent Two limits on how far that reaches. It is the \emph{discrete} form:
+\texttt{hsOperator} is built from a doubly-indexed matrix acting on
+$\ell^2(\mathbb{N})$, the hypothesis is square-summability of that matrix, and
+the file does not formalise an integral kernel on $L^2$ of a line or the
+operator $K_C$. And the three-axiom print was not captured in this pass. The
+module is imported by \texttt{PF.lean} (line 1062), carries no \texttt{sorry}
+and no \texttt{axiom} declaration, is recorded \texttt{FAILED (d)} --- one
+unused binder --- in \texttt{codex/PRISTINE\_SWEEP\_2026-12-03.tsv}:909, and its
+\texttt{olean} sits on the Legion verification tree
+(\texttt{.lake/build/lib/lean/PF/HilbertSchmidtCompact\_r184.olean},
+$626{,}040$ bytes, 2026-12-03), so the module elaborated. What is absent is the
+print: the module appears in neither
+\texttt{codex/OUTCLOSURE\_AXIOM\_CHECK\_2026-12-08.txt} nor
+\texttt{codex/CAPSTONE\_AXIOM\_EVIDENCE\_2026-11-22.txt}. So this entry says
+what the theorem \emph{states}.
+
+\textbf{Disposition.} The propagator is now defined on
+$L^2(\{\Re(s) = 1/2\})$, with the reason given where the reader meets it. The
+theorem is retitled ``Consciousness Propagator Is Compact --- hypothesis'' and
+states compactness of $K_C$ restricted to a bounded window carrying a
+square-integrable kernel, followed by ``On the full critical line it is not.''
+The proof sketch keeps the published display, marks it as what had been
+asserted, and gives the factorisation, the non-integrability, the
+translation-invariance obstruction and the Lean citation with its hypothesis.
+The physical interpretation is labelled a hypothesis and its three consequences
+are kept beneath it. The propagator integral and the Green's function $G$ are
+unchanged.
+
+\subsection*{R17.5 --- a theorem that unfolds its own definition}
+
+\textbf{Published statement.}
+Theorem~\ref{thm:consciousness-intensity-trace}:
+\begin{quote}
+``\textbf{Theorem (Consciousness Intensity as Trace).} The \textit{total
+consciousness intensity} of a state $\rho$ (density matrix) is:''
+\[
+I_C = \text{Tr}(\rho \cdot C)
+\]
+\end{quote}
+
+\textbf{The defect.} There is nothing here that could be false. $I_C$ occurs
+nowhere earlier in the book; this display introduces it. A statement whose
+content is the unfolding of a definition proves nothing about the world, and
+calling it a theorem hands the reader a result the chapter never established.
+The theorem format also hides a finiteness question: four items below, the same
+section asserts $\|C\| = \infty$ (R17.11), and $\text{Tr}(\rho C)$ for
+trace-class $\rho$ and unbounded $C$ need not exist.
+
+\textbf{Disposition.} Retitled ``Consciousness Intensity as Trace ---
+definition'', and its first sentence now says it is a definition rather than a
+derived identity and states the condition under which the trace is finite:
+$\rho$ trace class and $C$ bounded. Both displays and the level-1 box that
+derives $I_C$ from the quantum-mechanical expectation value are unchanged.
+
+\subsection*{R17.6 --- two distinguishability numbers with no density matrices}
+
+\textbf{Published statement.} The line that opens the application of
+Theorem~\ref{thm:trace-distance}:
+\begin{quote}
+``\textbf{Application}: How different are two conscious states?''
+\end{quote}
+followed in the published text by $D(\rho_{\text{awake}},
+\rho_{\text{sleep}}) \approx 0.7$ and $D(\rho_H, \rho_C) \approx 0.5$.
+
+\textbf{The defect.} $\rho_{\text{awake}}$, $\rho_{\text{sleep}}$, $\rho_H$ and
+$\rho_C$ are named and never constructed --- not here, not in the sections this
+one builds on --- and no trace-norm computation appears. The two numerals are
+therefore reported values with no stated provenance, set directly beneath a
+theorem, in the typography of its consequences.
+
+\textbf{Disposition.} The question keeps its published wording and the sentence
+after it states that none of the density matrices is constructed in this chapter
+and no computation is given here, so the two numbers are hypotheses. All three
+displays stand, the third one included: the unanswered
+$D(\rho_H, \rho_{AI}) \approx \,?$ with its parenthetical ``(Unknown, but
+measurable in principle via neural/computational correlates.)'' is the honest
+one of the three and is the point the application is making.
+
+\subsection*{R17.7 --- the weak-topology display bound a vector it never used}
+
+\textbf{Published statement.} Definition~\ref{def:von-neumann-algebra} and its
+first display:
+\begin{quote}
+``A \textbf{von Neumann algebra} is a *-subalgebra
+$\mathcal{M} \subseteq \mathcal{B}(\mathcal{H})$ that is closed in the
+\textit{weak operator topology}:''
+\[
+A_n \to A \text{ weakly} \quad \Leftrightarrow \quad
+\langle \psi | A_n\psi \rangle \to \langle \psi | A\psi \rangle
+\text{ for all } \psi, \phi
+\]
+\end{quote}
+
+\textbf{The defect.} $\phi$ is quantified and does not occur. What the display
+states is convergence of the quadratic form
+$\psi \mapsto \langle\psi|A_n\psi\rangle$; the weak operator topology is defined
+by the sesquilinear matrix elements $\langle\phi|A_n\psi\rangle$, which is what
+the words above the display name. This is a defect of the statement, not of the
+mathematics underneath it: over $\mathbb{C}$ polarisation recovers
+$\langle\phi|A\psi\rangle$ from four quadratic forms, so the two conditions
+agree and nothing downstream in the chapter is affected. Over $\mathbb{R}$ they
+do not agree, and the stranded $\phi$ is the evidence that the standard
+condition was the one intended.
+
+\textbf{Disposition.} The first vector on each side of the display becomes
+$\phi$, which is the definition the surrounding sentence names and which gives
+the quantifier something to bind. The double-commutant characterisation and the
+definition of the commutant are unchanged.
+
+\subsection*{R17.8 --- direct sum where reduction theory gives a direct integral}
+
+\textbf{Published statement.} The opening of
+Theorem~\ref{thm:von-neumann-classification}:
+\begin{quote}
+``Every von Neumann algebra is a direct sum of factors (algebras with trivial
+center). Factors are classified into types:''
+\end{quote}
+
+\textbf{The defect.} False as stated, and the counterexample is one line.
+$L^\infty([0,1])$ acting on $L^2([0,1])$ by multiplication is a von Neumann
+algebra; it is abelian, so it is its own centre, and that centre has no minimal
+projections. A direct sum of factors has an atomic centre, so this algebra is
+not one. The theorem the sentence is reaching for is von Neumann's reduction
+theory: on a separable Hilbert space every von Neumann algebra is a direct
+\emph{integral} of factors, which collapses to a direct sum exactly when the
+centre is atomic.
+
+\textbf{Disposition.} ``Direct sum'' becomes ``direct \emph{integral}'', with
+the separability hypothesis the reduction theorem needs, the atomic-centre
+condition under which the published word would have been right, and
+$L^\infty([0,1])$ named as the algebra that fails it. The type I, II and III
+classification below, and the level-3 box conjecturing that $\mathcal{M}_C$ is a
+type II$_1$ factor, are unchanged.
+
+\subsection*{R17.9 --- the inequivalence the chapter's own conjecture excludes}
+
+\textbf{Published statements.} The third bullet of the level-2 box under
+Theorem~\ref{thm:gns}, and the paragraph beneath it:
+\begin{quote}
+``Different subjects correspond to \textit{inequivalent} representations (cannot
+be related by unitary transformation)''
+
+``This explains \textbf{the subjective nature of consciousness}: your conscious
+experience (representation $\pi_{\text{you}}$) is fundamentally different from
+mine ($\pi_{\text{me}}$), even though we both arise from the same underlying
+algebra $\mathcal{T}_\infty$.''
+\end{quote}
+
+\textbf{The defect.} The GNS theorem quoted above the box produces a
+representation from a state. It says nothing about whether two such
+representations are equivalent, so ``explains'' names a derivation the chapter
+does not perform. And the chapter has already conjectured the case that makes
+the bullet false: the level-3 box in the von Neumann algebras section conjectures
+that $\mathcal{M}_C$ is a type II$_1$ factor, and on a factor the GNS
+representations of \emph{normal} states are quasi-equivalent --- for a faithful
+normal state on a II$_1$ factor, unitarily equivalent to the standard form. The
+subjectivity argument needs either non-normal subject states or an algebra that
+is not a factor, and the chapter asks for a factor.
+
+\textbf{Disposition.} The bullet keeps its published wording and gains the
+qualifier: a hypothesis on the subject states, not a consequence of the GNS
+theorem, with the factor case named as where it fails. The paragraph now opens
+``Under that hypothesis this would explain'' and is otherwise the published
+sentence verbatim. Nothing in the type II$_1$ conjecture is altered; it is
+printed as a conjecture, with ``Proving this conjecture is a major open
+problem'', and this entry reads it against the bullet rather than against the
+conjecture.
+
+\subsection*{R17.10 --- ch$_2$ on the substrate spectrum has no carrier}
+
+\textbf{Published statement.} The sentence under the boxed definition of the
+consciousness operator:
+\begin{quote}
+``where $|s\rangle$ are eigenstates of the ``location on critical line''
+operator.''
+\end{quote}
+The box above it integrates $\text{ch}_2(s)$ against $|s\rangle\langle s|$ over
+the critical line, and Theorem~\ref{thm:consciousness-intensity-trace} writes
+the same integrand over $\text{Spec}(\mathcal{T}_\infty)$.
+
+\textbf{The defect.} The integrand is a function on the spectrum of the
+substrate, and the companion's own adjudication of what $\text{ch}_2$ is says no
+such function is available.
+
+\textbf{The evidence.} \texttt{PF/Ch2ThresholdSelection.lean}, \S0 item 7 (lines
+67--78), which withdraws one of the grounds of its own naming decision, quoted
+with the source's bold removed:
+\begin{quote}
+``\texttt{K0} is not formalized as operator K-theory \ldots\ And for a UHF
+algebra the Chern character's content is the trace, which is degree zero; there
+is no degree-2 component, so a degree-2 Chern character has no home on the
+substrate at all.''
+\end{quote}
+and the dependency the same file records with the surviving decision, \S1(A):
+\begin{quote}
+``Since there is no degree-2 Chern character on the UHF algebra (\S0.7), a
+Chern--Weil \texttt{ch2} needs a bundle \texttt{(E,$\nabla$)} over a base
+manifold \texttt{X}. The corpus constructs neither \texttt{X} nor a link from
+\texttt{T\_$\infty$} to it \ldots\ So the name now attaches to an object whose
+carrier is not yet built.''
+\end{quote}
+This is the companion's prose adjudication, not a kernel statement, and is cited
+as that. The substrate it is about is the one
+\texttt{T\_infinity\_rigidity} pins down (R17.4).
+
+\textbf{Disposition.} The published sentence keeps its wording and the chapter
+continues from it with the dependency: $\text{ch}_2$ is the degree-2 Chern
+character of a bundle $(E,\nabla)$ over a base manifold
+(Chapter~\ref{ch:consciousness}), a UHF algebra carries no degree-2 Chern
+character, the corpus builds neither the manifold nor the link, so no such
+function on $\text{Spec}(\mathcal{T}_\infty)$ is available --- marked a
+hypothesis, with the file cited. The boxed definition of $C$, in both of its
+forms, is unchanged.
+
+\subsection*{R17.11 --- an infinite norm and a finite one, in the same chapter}
+
+\textbf{Published statements.} Two sites, the level-1 box in the bounded-operator
+section and item (3) of
+Theorem~\ref{thm:consciousness-operator-properties}:
+\begin{quote}
+``In quantum mechanics, most observables (energy, momentum, position) are
+unbounded. In consciousness theory, the \textit{consciousness evolution
+operator} is unbounded, reflecting the fact that consciousness can grow without
+limit as complexity increases.''
+
+``\textbf{Unbounded}: $\| C \| = \infty$ (consciousness can grow without
+limit)''
+\end{quote}
+
+\textbf{The defect.} The Explicit Form subsection defines $C$ as
+$\int \text{ch}_2(s)\,|s\rangle\langle s|\,ds/2\pi$, which is multiplication by
+$\text{ch}_2$ in the $|s\rangle$ representation. Its norm is therefore
+$\sup_s |\text{ch}_2(s)|$, and $\|C\| = \infty$ is the assertion that
+$\text{ch}_2$ is unbounded. The book uses $\text{ch}_2$ as a $[0,1]$-valued
+quantity throughout --- the consciousness threshold is $\text{ch}_2 \geq 0.95$,
+and the modular-theory box at the end of this chapter sets $\beta_C \to \infty$
+at ``full consciousness ($\text{ch}_2 = 1$)''. For the entanglement reading
+$1 - \mathrm{Tr}(\rho_A^2)$ the bound is a fact; for the Chern--Weil reading the
+normalisation is itself open, since
+\texttt{PF/Ch2ThresholdSelection.lean} \S1(A) records that the form ``still
+carries no number, because the normalizer is not shown finite'' and that
+$[0,1]$ ``needs \texttt{Ch2 $\geq$ 0} as an unsupplied hypothesis''. Under
+neither reading is an infinite norm supported. And the chapter refutes itself
+four subsections later: $I_{\text{peak}} = \|C\|_{\text{op}} \sim 10^{-50}$ in
+the Human Brain example. The premise offered for the claim --- that
+consciousness can grow without limit --- is the premise the $[0,1]$
+normalisation denies.
+
+\textbf{Disposition.} Item (3) is retitled ``Norm'' and states
+$\|C\| = \sup_s|\text{ch}_2(s)| \leq 1$ for the $[0,1]$-normalised
+$\text{ch}_2$, naming the published reading and both things it conflicts with.
+The level-1 box now states that the unboundedness of the consciousness evolution
+operator is a hypothesis and that its stated premise contradicts the
+normalisation; its first sentence, about quantum observables, is unchanged. No
+numeral anywhere in the chapter is altered, and items (1), (2) and (4) of the
+theorem stand as printed.
+
+\subsection*{R17.12 --- a commutator indexed by a point, with no Hamiltonian}
+
+\textbf{Published statements.} Item (5) of
+Theorem~\ref{thm:consciousness-operator-properties} and the first sentence of
+the keyidea box below it:
+\begin{quote}
+``\textbf{Commutes with Hamiltonian at zeros}: $[C, H] = 0$ when $s$ is a
+Riemann zero''
+
+``Property (5) is crucial: At Riemann zeros, consciousness and energy are
+simultaneously diagonalizable. These are \textit{stationary states} of
+consciousness---eigenstates that persist indefinitely.''
+\end{quote}
+
+\textbf{The defect.} Three, in order of severity. No $H$ on $\mathcal{T}_\infty$
+is constructed in this chapter or imported from another, so the property has no
+subject. $[C,H] = 0$ is an identity between operators and cannot hold ``when $s$
+is a Riemann zero'': $s$ is not a free variable of the commutator, and $C$ is
+the integral over all of the critical line, not a value at a point. And under
+the one reading that makes the item about this chapter's $C$ --- $H$ diagonal in
+the $|s\rangle$ basis --- both operators are multiplication operators in that
+basis and commute at every point of the line, zeros and non-zeros alike. The
+property then holds everywhere, so it cannot be what distinguishes the zeros,
+which is the entire use the keyidea box makes of it.
+
+\textbf{Disposition.} Item (5) is retitled ``Commutes with any Hamiltonian
+diagonal in $|s\rangle$'', records that the chapter constructs no such $H$ and
+is therefore a hypothesis, and states that for any such $H$ the commutator
+vanishes along the whole critical line and not only at the zeros. The keyidea
+keeps ``Property (5) is crucial'' and now says what the property gives, with the
+zeros included rather than singled out; the stationary-state reading, both
+evolution displays and ``These are stable, eternal conscious states'' are
+unchanged.
+
+\subsection*{R17.13 --- three norms of one operator, read as one brain}
+
+\textbf{Published statements.} Three sites in
+Example~\ref{ex:human-brain-norms} --- its lead, the middle line of its display,
+and its closing parenthesis:
+\begin{quote}
+``Estimates for a human brain in waking state:''
+\begin{align*}
+I_{\text{peak}} &\sim 10^{-50} \quad \text{(peak at most active neuron cluster)}\\
+I_{\text{int}} &\sim 10^{-49} \quad \text{(integrated over $10^{11}$ neurons)}\\
+I_{\text{abs}} &\sim 10^{-48} \quad \text{(summing absolute contributions)}
+\end{align*}
+``(Numbers are order-of-magnitude estimates in natural units.)''
+\end{quote}
+
+\textbf{The defect.} Two, and they pull in the same direction.
+
+\emph{The subject.} Definition~\ref{def:consciousness-intensity-measures}, one
+subsection above, fixes $I_{\text{peak}}$, $I_{\text{int}}$ and
+$I_{\text{abs}}$ as the operator, Hilbert--Schmidt and trace norms of $C$. $C$
+is one operator over the whole of $\text{Spec}(\mathcal{T}_\infty)$, so these
+are three constants of the book, not quantities that can take one value for a
+waking human and another for a sleeping one. For the example to be about a
+brain, $C$ has to be restricted to a region; no region is given, and no
+correspondence between a region and a brain is given either.
+
+\emph{The arithmetic.} For an operator of effective rank $N$ whose
+contributions are comparable, $\|C\|_{\text{HS}} = \sqrt{N}\,\|C\|_{\text{op}}$
+and $\|C\|_{\text{tr}} = N\,\|C\|_{\text{op}}$. One decade from
+$I_{\text{peak}}$ to $I_{\text{int}}$ means $\sqrt{N} = 10$, hence $N = 10^2$,
+and then $I_{\text{abs}} = 10^2 I_{\text{peak}} = 10^{-48}$ --- which is exactly
+the third printed value. So the three magnitudes are internally consistent at a
+rank of one hundred, and the annotation attached to the middle one names
+$10^{11}$: at that rank the two lower entries would read
+$3 \times 10^{-45}$ and $10^{-39}$.
+
+\textbf{Disposition.} All three printed magnitudes stand. The lead states that
+the estimates are for the restriction of $C$ to a region $\Lambda$, gives the
+reason the restriction is needed, and labels the association of a $\Lambda$ with
+a brain a hypothesis. The annotation ``(integrated over $10^{11}$ neurons)''
+becomes ``(integrated)'' --- its withdrawn form is in the display above --- and
+the closing parenthesis calls the numbers hypotheses, prints the rank
+arithmetic, and gives the two values the published neuron count would require.
+
+\subsection*{R17.14 --- a section number from an earlier numbering}
+
+\textbf{Published statement.} The fifth exercise:
+\begin{quote}
+``Show that the consciousness operator $C$ (defined in Section 13.6) is positive
+semidefinite: $\langle \psi | C | \psi \rangle \geq 0$ for all $\psi$.''
+\end{quote}
+
+\textbf{The defect.} A hard-coded section number, in Chapter~17. The
+consciousness operator is defined in the sixth section of this chapter, so the
+subsection index is right and the chapter number is left over from a numbering
+the manuscript no longer uses; as printed the exercise sends the reader out of
+the chapter to find an operator defined inside it.
+
+\textbf{Disposition.} The section carrying the definition is given the label
+\texttt{sec:consciousness-operator} and the exercise cross-references it, so the
+number now follows the numbering instead of being asserted against it. The
+exercise is otherwise unchanged, and this is the only label this revision adds
+to the chapter.
+
+\subsection*{R17.15 --- two quantum papers cited for two complexity barriers}
+
+\textbf{Published statement.} The External Claim of the comparative-alignment
+section:
+\begin{quote}
+``Modern results (Vazirani 2018; Aaronson 2020) reaffirm that the P vs NP
+separation is resilient only under specific oracle conditions and cannot rely on
+``natural'' proof constructions.''
+\end{quote}
+
+\textbf{The defect.} The content is two genuine barrier theorems and neither
+attribution reaches either of them. ``Resilient only under specific oracle
+conditions'' is Baker--Gill--Solovay (1975): there are oracles $A$ and $B$ with
+$\mathbf{P}^A = \mathbf{NP}^A$ and $\mathbf{P}^B \neq \mathbf{NP}^B$, so no
+relativizing argument settles the question either way. ``Cannot rely on natural
+proof constructions'' is Razborov--Rudich (1997). Neither is a result of 2018 or
+2020.
+
+\textbf{The evidence.} The two keys the parenthetical was pointing at are in
+this manuscript's bibliography, and the note fields are where the misattribution
+lives. \texttt{vazirani2018quantum} is Vazirani and Vidick, ``Fully
+Device-Independent Quantum Key Distribution'', \emph{Physical Review Letters}
+120:050503 (2018), annotated ``Quantum complexity and oracle robustness''.
+\texttt{aaronson2020quantum} is Aaronson and Chen, ``Complexity-Theoretic
+Foundations of Quantum Supremacy Experiments'', CCC 2020, annotated ``P vs NP
+oracle independence and natural proofs''. The titles are device-independent
+quantum key distribution and quantum-supremacy sampling; the annotations are
+the chapter's reading of them, and neither paper states a barrier theorem for
+$\mathbf{P}$ versus $\mathbf{NP}$.
+
+\textbf{Disposition.} The sentence now names Baker--Gill--Solovay
+relativization, Razborov--Rudich natural proofs and Aaronson--Wigderson
+algebrization, each cited to a bibliography entry already present
+(\texttt{baker1975relativizations}, \texttt{razborov1997natural},
+\texttt{aaronson2008algebrization}), states the barrier in one clause, and
+records what the published attribution named. The rest of the section is not
+revised; see R17.16.
+
+\subsection*{R17.16 --- verification status of this chapter}
+
+Read on 2026-12-18 from the Lean companion, the bibliography, and the chapter
+set against itself. Two of the items below are not entries because this pass
+stopped before them; they are listed here so the next pass begins where this one
+ended rather than rediscovering them.
+
+\begin{itemize}
+\item \textbf{STATED, and narrower than the use made of it.}
+  \texttt{isCompactOperator\_hsOperator},
+  \texttt{PF/HilbertSchmidtCompact\_r184.lean}:253 --- the one declaration this
+  chapter cites. No \texttt{sorry}, no \texttt{axiom}, imported by
+  \texttt{PF.lean}:1062, \texttt{olean} present on the Legion verification tree,
+  \texttt{FAILED (d)} on one unused binder in the 2026-12-03 pristine sweep, and
+  \emph{no captured three-axiom print}, so ``proved'' is reserved. It is about
+  $\ell^2(\mathbb{N})$ matrix operators, not the integral kernel $K_C$ (R17.4).
+\item \textbf{CONDITIONAL, and uniqueness rather than existence.}
+  \texttt{T\_infinity\_rigidity}, \texttt{PF/SubstrateRigidity.lean}:1541. A
+  C*-algebra with a \texttt{Substrate3Inf} witness is $*$-isomorphic to
+  \texttt{TimelessFieldCompletion}; the substrate is rigid under those
+  hypotheses, and nothing is claimed to exist. This chapter draws one fact from
+  it, at R17.4: $\mathcal{T}_\infty$ is a C*-algebra, hence not the Hilbert
+  space the published propagator was declared compact on.
+\item \textbf{NO CARRIER, and it propagates.} $\text{ch}_2$ as a function on
+  $\text{Spec}(\mathcal{T}_\infty)$ (R17.10). Everything this chapter builds from
+  it inherits the gap: the consciousness operator $C$, the three intensity
+  measures, $I_C$, the effective inverse temperature $\beta_C$ of the modular
+  box, and $\|C\|_p$ of the noncommutative $L^p$ box. Those last two boxes are
+  not separate entries --- both say in their own text that they are proposals,
+  ``For consciousness, we propose'' and ``For consciousness, we define'' --- and
+  this item is what they rest on.
+\item \textbf{NOT REACHED --- the rest of the comparative-alignment section.}
+  The revision stopped at its first sentence (R17.15). Standing unrevised: the
+  eigen-gap $\Delta_1 = \lambda_1^P - \lambda_1^{NP}$, whose two eigenvalues
+  this chapter never defines and which Chapter~\ref{ch:constants} prints as
+  $0.4327896$ and $0.5219115$ --- subtracted in this chapter's order they give
+  $-0.0891219$, and the gap printed there is itself corrected at R7.4; the
+  status marker ``$\otimes$ \textit{Computed} --- verified numerically to
+  150-digit precision'', which reports no computation anywhere in this chapter
+  (the book-wide 150-digit framing is corrected at R33.1 and R34.1); and the
+  predicted observable \texttt{pf-compute pvsnp --level L}, a command documented
+  in Appendix~\ref{app:software} with no run reported here. The sector the
+  section maps onto is also the one the companion's own verdict finds
+  unfaithful: \texttt{j3\_pnp\_sector} in
+  \texttt{PF/Referee/ThreeJoinsVerdict\_2026\_12\_03.lean} carries
+  \texttt{ClassP = \{$\emptyset$, Set.univ\}} (line 116), so in the legacy
+  encoding the separation holds because the class is the two trivial languages.
+\item \textbf{NOT REACHED --- two orphaned bibliography keys.} With the
+  attribution withdrawn at R17.15, \texttt{vazirani2018quantum} and
+  \texttt{aaronson2020quantum} are now cited from nowhere in the manuscript.
+  \texttt{bibliography.bib} is outside this revision's write set, so removing
+  them, or returning them to the chapters that should cite them, is a separate
+  edit.
+\item \textbf{NOT AT ISSUE IN THIS CHAPTER --- the $\alpha$-conditioned
+  self-adjointness criterion.} The only self-adjointness claim this chapter
+  makes about its own operator is $C = C^\dagger$, a spectral integral of a
+  real-valued function, and it is retained. The corpus's criterion ---
+  $\operatorname{Im}\beta(\alpha) = 0$, together with its strictly stronger
+  ternary level-3 partner, the two related for the first time in
+  \texttt{PF/LevelThreeImpliesSelfAdjoint\_2026\_12\_16.lean}, where level 3
+  implies reality and the converse is false at $\alpha = 1$ --- governs the
+  operator family of Chapter~\ref{ch:spectral_unity}, not $C$. That file is
+  untracked work on the Acer box and is not in the push tree.
+\item \textbf{UNCHANGED, and correct as published.} The bounded and unbounded
+  operator definitions, the momentum and Hamiltonian bullets of the
+  position--momentum example, the compact-operator definition, the spectral
+  theorem for compact self-adjoint operators, the integral-operator example
+  apart from its boundary conditions, the Hilbert--Schmidt and trace-class
+  definitions, the inclusion hierarchy and its intuition box, the trace-distance
+  theorem, the double-commutant characterisation, the type I/II/III
+  classification, the GNS statement, the three operator norms with their
+  ordering, and all five exercises apart from one cross-reference. The
+  type II$_1$ conjecture is left exactly as printed, a conjecture.
+\end{itemize}

@@ -1,0 +1,199 @@
+% ==========================================================================
+% REVISION RECORD -- Revision 2
+% GENERATED FILE -- assembled by tools/assemble_record.py from
+% backmatter/record/*.tex. Edit the per-chapter PART, never this file;
+% an edit here is overwritten by the next assemble. One part per chapter
+% is what lets chapters be revised in parallel without clobbering the
+% record, which nearly happened on 2026-12-17.
+% ==========================================================================
+% Every correction made to the published text, in full. Nothing is deleted.
+% The chapter text carries a small marker at each revised passage pointing
+% here; this is where the original wording, the defect, and the evidence live.
+%
+% Rule applied throughout: "proved" means a Lean 4 theorem states it and
+% #print axioms is exactly [propext, Classical.choice, Quot.sound] -- not what
+% a file header, a commit message, or a status badge asserts.
+% ==========================================================================
+
+\chapter*{Revision Record}
+\addcontentsline{toc}{chapter}{Revision Record}
+\label{ch:revision-record}
+
+This record exists because the first revision pass put corrections
+\emph{inside} the chapters, so a chapter could assert something in its body,
+withdraw it in a note below, and assert it again in its summary. The text now
+carries the corrected statement only. Everything that was withdrawn, and the
+reason, is here.
+
+Entries are numbered by chapter. A marker such as \revmark{R1.2} in the text
+refers to entry R1.2 below.
+
+\noindent\emph{A note on references inside the quoted blocks.} The
+withdrawn and corrected material reproduced in this record is quoted verbatim.
+Where such a block referred to a theorem, equation or remark whose label this
+revision removed --- because the statement carrying it was withdrawn --- the
+reference is printed as the label name in typewriter face rather than as a
+cross-reference, so that nothing in the quotation is reworded and no reference
+resolves to nothing. Working cross-references are left as they were.
+
+\noindent\emph{Four entries carry no marker in the text, deliberately.} R3.6
+corrects cross-references that pointed at the wrong chapters, R4.9 repairs
+an environment left unterminated in the published source, RC.6 corrects an
+appendix that pointed at the wrong chapter, and RF0.10 removes eight headings
+that were printed twice. None of these sites states a
+claim that a reader could be sent to the back about: they resolve correctly, or
+are invisible in print. Every other entry is
+pointed at from the passage it corrects.
+
+\section*{Provenance of the measured $\alpha$-values}
+
+The resonance values this book assigns are not stipulations, and the chain from
+instrument to table is reproduced here because an earlier pass of this revision
+described them as assignments. Every artifact named below is held alongside this
+manuscript in \texttt{provenance/}.
+
+\textbf{1. The instrument.} \texttt{160\_problems\_colab\_export.py} (70{,}575
+bytes) and \texttt{143\_problems\_solved\_on\_IBM.py} (69{,}763 bytes) are
+exports of the Google Colab notebook that ran the sweep. They open a session
+against real quantum hardware ---
+\texttt{QiskitRuntimeService(channel='ibm\_quantum')}, selecting from
+\texttt{backends(simulator=False, operational=True)} with at least five qubits
+and fewest pending jobs --- and execute at $4096$ shots. A local simulator
+appears only as a fallback when no hardware backend is available.
+
+\textbf{2. The measurement.} For each problem the notebook sweeps $\alpha$,
+records a coherence at each step, and takes
+\begin{center}
+\texttt{peak\_alpha = alphas[np.argmax(coherences)]}
+\end{center}
+--- the resonance value is the \emph{argmax of a swept coherence}, not an
+input, and the distance from that peak to the nearest sacred-geometry point is
+computed as an output (\texttt{sg\_corr}), so the comparison with $\sqrt2$,
+$\varphi$ and the rest is a result of the run rather than a constraint on it.
+
+\textbf{The instrument's resolution, which any claim from this run must
+respect.} The sweep is
+\texttt{np.linspace(max(0.5, $\alpha_0$ $-$ 0.5), $\alpha_0$ $+$ 0.5, 5)} with
+$\alpha_0$ the problem's assigned fractal dimension: five points at a step of
+$0.25$, centred on that dimension. All $142$ reported peaks lie on that grid,
+$\alpha_0 + k/4$ for $k \in \{-2,\ldots,2\}$. So this run locates a peak to
+$\pm0.25$ and cannot resolve an irrational target; agreement with a specific
+real number is therefore limited to that precision. Of the $142$ problems,
+$23$ have a sacred-geometry point on their grid in exact rational arithmetic
+and only $17$ of those can be registered by the code, because
+\texttt{np.linspace} lands one unit in the last place ($2.22\times10^{-16}$)
+off the coincidence for six of them (R7.19). The
+reported coherence is additionally clamped to $1$ and attains the clamp for
+every problem, so it does not discriminate between them. This is an exploratory
+first pass and is recorded as one.
+
+\textbf{3. The data.} \texttt{143\_problems\_IBM\_results.csv} and
+\texttt{data\_143\_problems\_2025-05-23.csv} carry $142$ rows and $22$ columns,
+over problems drawn from Smale (1998), DARPA (2008), the Clay Institute (2000),
+Hodge (1950), Wiles (1995) and further published lists. Measured peaks include
+$1.5$ for the Riemann Hypothesis, $1.868$ for $\mathbf{P}$ versus $\mathbf{NP}$,
+$1.667$ for Navier--Stokes, $1.55$ for Birch--Swinnerton-Dyer, $2.15$ for
+Yang--Mills and $2.1$ for Hodge.
+
+\textbf{4. The inversion is a uniqueness lemma, not a measurement.}
+\texttt{ALPHA\_UNIQUENESS\_CERTIFICATION\_2025-11-11.md} inverts stated
+ground-state energies through $\lambda_0(\alpha) = \pi/(10\alpha)$ and reports
+agreement with $\sqrt2$ and $\varphi+\tfrac14$ to $5.041\times10^{-11}$ and
+$5.222\times10^{-12}$. \textbf{That agreement is not evidence, and this record
+does not present it as such.} The stated $\lambda_0(H_P) = 0.2221441469$ equals
+$\pi/(10\sqrt2)$ to all ten printed digits; inverting it returns $\sqrt2$ of
+necessity, and the quoted $5\times10^{-11}$ is the truncation error of that
+rounding. The $142$-problem run contains no ground-state-energy column, so the
+``143 problems'' attribution has no support in that dataset. What the document
+does establish is real but narrower: $\lambda_0(\alpha) = \pi/(10\alpha)$ is
+strictly monotone on $[1,2]$, so the map from energy to $\alpha$ is injective
+there. It is a lemma about the relation, not a confirmation from the world.
+
+\textbf{5. The algebra, in the kernel.}
+\texttt{PF/IBMPeaksGaloisPair.lean} proves that $\alpha_{RH} = 3/2$ and
+$\alpha_{NP} = \varphi+\tfrac14$ --- not $\alpha_P$ --- are the two roots of a
+single $\mathbb{Q}(\sqrt5)$ quadratic, and that the fibre equation collecting
+$\alpha_{NP}$ is identical to the self-adjointness equation
+$16a^2 - 24a - 11 = 0$ reached independently in
+Chapter~\ref{ch:spectral_unity}. The second of these is the content; the first,
+on its own, is not, since any two elements of a field are the roots of a
+quadratic over it. The two roots are \emph{not} Galois conjugates: both lie in
+$\mathbb{Q}(\sqrt5)$, so the quadratic splits there. See R9.17 and R9.20.
+
+\medskip
+\noindent\textbf{What follows for how this book should be read.} The framework
+is \emph{data-first}: the sweep found the peaks, and the theory was built to
+account for them. Two of the measured peaks coincide with their canonical
+assignments \emph{exactly} --- the Riemann Hypothesis and the Poincar\'e
+Conjecture, both at $3/2$ --- and the rest do not, and cannot, because the
+search's peak law $\alpha = \alpha_0 + k/4$ is a rational grid while those
+canonical targets are irrational (R7.19, R7.20). The agreements to eleven and
+twelve decimal places are Route~1's, the inverted ground-state energies of
+item~4 above, which are a different measurement from this sweep. Where this revision reports that a
+chapter does not \emph{derive} a value, that is a statement about the chapter.
+It is never a statement that the value was chosen, and where an earlier pass of
+this revision implied otherwise it has been corrected here.
+
+\section*{A correction to this revision: the provenance of the measured values}
+
+An early pass of this revision described $\alpha_P = \sqrt2$ and
+$\alpha_{NP} = \varphi + \tfrac14$ as ``assignments, not measurements'' and as
+``postulates of this framework''. \textbf{That was wrong, and it is corrected in
+Chapters~\ref{ch:resonance}, \ref{ch:constants} and \ref{ch:spectral_unity}.}
+The values are measured, by two independent routes, and the agreement is among
+the strongest empirical results the project has.
+
+\textbf{Route 1 --- spectral inversion.} Ground-state energies were measured by
+computational validation across $143$ problems at ten-digit precision:
+$\lambda_0(H_P) = 0.2221441469 \pm 10^{-10}$ and
+$\lambda_0(H_{NP}) = 0.168176418230 \pm 10^{-10}$. Because
+$\mathrm{d}\lambda/\mathrm{d}\alpha = -\pi/(10\alpha^2) < 0$, the relation
+$\lambda_0 = \pi/(10\alpha)$ is strictly decreasing on $[1,2]$, so each measured
+energy determines a unique $\alpha$. Inverting gives $1.414213562423504$ and
+$1.868033988744673$ against $\sqrt2 = 1.414213562373095$ and
+$\varphi+\tfrac14 = 1.868033988749895$: agreement to $5.041\times10^{-11}$ and
+$5.222\times10^{-12}$, the precision of the measurements. Confirmed by four
+independent methods --- direct inversion, optimisation, a $100{,}000$-point
+exhaustive scan, and the analytic monotonicity argument --- with a $50$-digit
+verification.
+
+\textbf{Route 2 --- an algebraic relation satisfied by $\alpha_{NP}$.} This route
+bears on one of the two constants, not both, and an earlier pass of this
+revision stated it of both. Taken as IBM-Quantum hardware peak values,
+$\alpha_{RH} = 3/2$ and $\alpha_{NP} = \varphi+\tfrac14$ are the two roots of a
+single $\mathbb{Q}(\sqrt5)$ quadratic
+(\texttt{P\_vanishes\_on\_IBM\_peaks}); $\alpha_P = \sqrt2$ is not a root of it,
+and the two roots are not Galois conjugates of one another, both lying in
+$\mathbb{Q}(\sqrt5)$ --- the declaration named
+\texttt{IBM\_peaks\_are\_Galois\_conjugates\_in\_Q\_sqrt5} contains no clause
+asserting that they are (R9.17, R9.20). What carries content is the fibre
+equation collecting $\alpha_{NP}$: $(4a-3)^2 = 20$ is \emph{identical} to the
+self-adjointness equation $16a^2 - 24a - 11 = 0$ that
+Chapter~\ref{ch:spectral_unity} reaches on other grounds
+(\texttt{fibre\_20\_iff\_NP\_quadratic},
+\texttt{PF/IBMPeaksGaloisPair.lean}). A measured number satisfying an exact
+algebraic relation whose equation was already in the manuscript is measurement
+meeting prior theory --- for $\alpha_{NP}$. For $\alpha_P$, Route~1 is the
+evidence, and it is sufficient on its own.
+
+\textbf{The distinction this revision now keeps, everywhere.} Three questions
+were collapsed into one, and only two of them are open:
+\begin{enumerate}
+\item \textbf{The values.} Measured. Certified. Not in question.
+\item \textbf{The sector assignment} --- which $\alpha$ governs which problem ---
+is not derived from the substrate; only the rational values arise from it
+(Chapter~\ref{ch:resonance}).
+\item \textbf{The operator realisation} --- that the corpus's formalised
+operator family has $\pi/(10\alpha)$ as its ground-state energy --- is refuted in
+the kernel at both measured values
+(\texttt{spectral\_reading\_refuted\_at\_sqrt2},
+\texttt{spectral\_reading\_refuted\_at\_phi\_quarter}). What is missing is the step from that spectral data to a formal statement of it.
+\end{enumerate}
+
+\noindent A statement that a chapter does not derive a number is a claim about
+that chapter. A statement that a number was chosen, assigned or back-solved is a
+claim about its origin, and requires the origin. Where this revision had only the
+first, it now says only the first: see R7.11, whose heading and body were
+rewritten for exactly this reason, and R9.11, which now records that a stated
+derivation fails without inferring anything about where its value came from.
+

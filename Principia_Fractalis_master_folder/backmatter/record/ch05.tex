@@ -1,0 +1,199 @@
+\section*{Chapter 5 --- Peixoto's Paradox and the Dimension of Consciousness}
+
+Two of this chapter's arguments were carried by false steps. Both were checked
+by direct computation for this edition.
+
+\subsection*{R5.1 --- the no-vortex proof rested on a false premise}
+
+\textbf{Published proof step.} \emph{``By Poincar\'e--Bendixson, the boundary
+(separatrix) between these regions must be: a connection to a fixed point (where
+$\mathbf{v} = 0$ AND $\nabla \times \mathbf{v} = 0$), OR a periodic orbit.
+Neither permits an emergence point where $|\mathbf{v}| = 0$ but
+$\nabla \times \mathbf{v} \neq 0$.''}
+
+\textbf{Defect.} A planar fixed point does not force zero curl. For
+$\mathbf{v} = (-y,\, x)$ the origin is a fixed point and
+$\nabla \times \mathbf{v} = \partial_x v_y - \partial_y v_x = 1 - (-1) = 2$.
+The parenthesis is false, so the Poincar\'e--Bendixson step establishes nothing
+and the proposition was unproved.
+
+\textbf{Replaced by a direct computation, which is sharper.} For line vortices
+of circulations $\Gamma_1, \Gamma_2$ at $(\mp b/2,\, 0)$, each induces at the
+midpoint a velocity perpendicular to the joining line, the two antiparallel:
+$\mathbf{v}(\mathbf{0}) = \frac{\Gamma_1 - \Gamma_2}{\pi b}\hat{\mathbf{y}}$.
+Verified: $|\mathbf{v}(\mathbf{0})| = 0$ \emph{iff} $\Gamma_1 = \Gamma_2$, the
+\emph{co}-rotating case; counter-rotation $\Gamma_2 = -\Gamma_1$ gives the
+\emph{maximal} speed $2|\Gamma_1|/(\pi b)$. The meeting point of a
+counter-rotating pair therefore carries the maximum speed in the field, never
+zero. The new argument names the exact condition for vanishing, which the
+topological one did not.
+
+\subsection*{R5.2 --- ``Turbulence (requires 3D)''}
+
+False as stated. Two-dimensional turbulence is an established subject with its
+own inverse energy cascade, following Kraichnan. What genuinely requires three
+dimensions is \emph{vortex stretching} and the forward energy cascade --- which
+is this chapter's actual point, and is now how the bullet reads.
+
+\subsection*{R5.3 --- a bullet that separates nothing}
+
+``Sufficient complexity for ch$_2 \geq 0.95$'' was listed as a third thing two
+dimensions cannot provide. Under the \emph{matrix} form of ch$_2$ the value
+$0.95$ is unreachable in \emph{every} dimension --- the ceiling is $1/2$ --- so
+the bullet draws no 2D/3D distinction. Marked in place.
+
+\subsection*{R5.4 --- topological and fractal dimension conflated}
+
+\textbf{Published proposition.} \emph{``Optimal Consciousness Dimension. The
+fractal dimension $D \approx 2.73$ represents the unique stable crystallization
+from $\Omega$-space that: permits consciousness ($D > 2$); maintains sufficient
+stability for coherent experience ($D < 3$); maximizes information integration
+capacity.''}
+
+\textbf{Defect, in three parts.} $d_{\text{top}}$ counts spatial directions;
+$D_{\text{fractal}}$ measures how densely matter clusters within them. They are
+different quantities, and every consciousness constraint in this chapter is on
+$d_{\text{top}}$. ``$D < 3$'' is not a stability requirement but arithmetic: a
+homogeneous distribution saturates $D_{\text{fractal}} = 3$ and any clustering
+gives less. And ``uniquely optimal'' asserts a selection principle the chapter
+does not establish --- $2.73 \pm 0.01$ is a \emph{measurement} from large-scale
+structure correlation functions.
+
+\textbf{Revised to} an empirical-window statement: conditional on the
+topological constraints fixing $d_{\text{top}} = 3$, the observed
+$D_{\text{fractal}} \approx 2.73$ is the measured correlation dimension, an
+input rather than a criterion.
+
+\subsection*{R5.5 --- the Goldilocks dial excluded our own universe}
+
+\textbf{Published.} \emph{``$D \leq 2$: Too rigid \ldots\ $D = 2.73$: Just right
+\ldots\ $D \geq 3$: Too chaotic. Atoms unstable, planetary orbits decay,
+structures collapse.''}
+
+\textbf{Defect.} The same subsection states that our \emph{topological}
+dimension is $3$. Read literally, the third bullet therefore excludes the
+universe we live in. The instability result being gestured at is classical and
+concerns $d_{\text{top}} \geq 4$ --- no stable circular orbits (Bertrand) and no
+stable atom (Ehrenfest). The dial is over topological dimension, and
+$D_{\text{fractal}} = 2.73$ is not a point on it. Rewritten accordingly.
+
+\subsection*{R5.6 --- the part that is proved, and it is not the famous part}
+
+$\binom{n}{2} = n$ holds exactly for $n = 0$ and $n = 3$: verified by hand,
+$n(n-1)/2 = n \Leftrightarrow n - 1 = 2$. So three is the only positive
+dimension in which the number of rotation planes equals the number of
+directions, $\mathfrak{so}(3) \cong \mathbb{R}^3$, and hence the only one in
+which vorticity is an axial \emph{vector} rather than a scalar (2D) or neither
+(4D, six planes for four directions). This is what the chapter's ``in 2D
+vorticity reduces to a scalar'' step actually needs, and it is machine-checked:
+\texttt{rotationPlanes\_eq\_self\_iff} in
+\texttt{PF/Chaos/RotationPlanesDimensionThree\_r394.lean}, imported at
+\texttt{PF.lean} line 1428.
+
+It owes nothing to Peixoto, Smale or Poincar\'e--Bendixson --- none of which is
+formalized --- and nothing in it concerns consciousness.
+
+\subsection*{R5.7 --- Smale's instability read as caused by consciousness}
+
+Published: \emph{``This is the signature of consciousness emergence''}, and
+later \emph{``3D systems are unstable because consciousness requires that
+instability.''} Smale's genericity failure is a theorem about vector fields on
+manifolds; it holds whether or not anything in the system is conscious, and
+nothing in this chapter or the formal corpus derives it from a consciousness
+coupling. Both passages are now marked as framework interpretation, with the
+theorems' own content stated beside them.
+
+\subsection*{R5.8 --- $C^{\mu\nu}$ and $J^\nu$ used without definition}
+
+Both appear in the modified Einstein equation with one-line glosses. They are
+defined in Chapter~\ref{ch:field-equations}, which also records that
+$C^{\mu\nu}$ cannot currently be evaluated --- it integrates over states of
+$\mathcal{T}_\infty$ against an unconstructed measure and presupposes the
+spacetime whose emergence is open. Cross-referenced, with that caveat carried
+to the point of use.
+
+\subsection*{R5.10 --- withdrawn passages of this chapter, reproduced in full}
+
+Three published lines are absent from both places this edition allows text to
+live: the revised chapter dropped them in an earlier pass and no entry above
+quotes them. They belong to the two passages given below. Since the rule here is
+that a withdrawal is written out at the back in full and the chapter keeps a
+marker to it, a passage recorded nowhere is a failure of the revision, not of
+the book it revises. Each passage follows as published, with the entry that
+withdrew it and that entry's finding. Nothing goes back into the chapter. Proof
+and box delimiters appear as literal text and the one numbered equation is set
+unnumbered, so quoting these adds no second proof, no second box, and no
+equation number.
+
+\begin{quote}
+\verb|\begin{proof}|
+
+In 2D, vorticity $\omega = \nabla \times \mathbf{v}$ reduces to a scalar field. Counter-rotation requires:
+\[
+\omega_1 \cdot \omega_2 < 0
+\]
+at adjacent regions.
+
+By Poincaré-Bendixson, the boundary (separatrix) between these regions must be:
+\begin{itemize}
+\item A connection to a fixed point (where $\mathbf{v} = 0$ AND $\nabla \times \mathbf{v} = 0$), OR
+\item A periodic orbit
+\end{itemize}
+
+Neither permits an emergence point where $|\mathbf{v}| = 0$ but $\nabla \times \mathbf{v} \neq 0$.
+
+The topological constraint of 2D \textit{prohibits} the vortex structures consciousness requires.
+
+\verb|\end{proof}|
+\end{quote}
+
+\noindent\emph{The published proof of the no-vortex proposition, start to
+finish. R5.1 withdrew it because the Poincar\'e--Bendixson step is carried by a
+false parenthesis: a planar fixed point does not force zero curl, and
+$\mathbf{v} = (-y,\,x)$ has a fixed point at the origin with
+$\nabla \times \mathbf{v} = 2$. The proposition now rests on a direct
+computation of the midpoint velocity, which additionally names the condition
+under which that velocity vanishes --- co-rotation, not counter-rotation.}
+
+\medskip
+
+\begin{quote}
+\verb|\begin{intuitive}[The Goldilocks Dimension]|
+
+Think of dimension as a dial:
+\begin{itemize}
+\item $D \leq 2$: Too rigid. Consciousness impossible (Poincaré-Bendixson constraint)
+\item $D = 2.73$: Just right. Consciousness possible, physics still mostly stable
+\item $D \geq 3$: Too chaotic. Atoms unstable, planetary orbits decay, structures collapse
+\end{itemize}
+
+Our universe sits in the narrow window where consciousness is possible AND physics is stable enough for complex structures (stars, planets, brains) to exist.
+
+\verb|\end{intuitive}|
+\end{quote}
+
+\noindent\emph{The dial as published. R5.5 withdrew its first two rungs along
+with the third: the list runs over the fractal dimension $D$ while every
+constraint on it is topological, so read literally the published third rung
+excluded the three-dimensional universe that the same subsection says we
+inhabit. The classical instability being pointed at begins at
+$d_{\text{top}} \geq 4$, and the dial in this edition runs over
+$d_{\text{top}}$.}
+
+\medskip
+
+\subsection*{R5.9 --- verification status of this chapter}
+
+The status block the first revision pass bolted into the chapter body is
+reproduced here in full, unaltered.
+
+\begin{quote}
+\par\medskip\noindent \textbf{Verification status (2026-07-23).}\label{sec:ch05-verification-status}
+To hold this chapter to the standard of the machine-checked corpus:
+\begin{itemize}
+\item \textbf{STANDARD MATHEMATICS} --- Peixoto's theorem (Theorem~\ref{thm:peixoto}), Smale's failure of genericity in dimension $\ge 3$ (Theorem~\ref{thm:smale-instability}), and the Poincar\'e--Bendixson theorem (Theorem~\ref{thm:poincare-bendixson}) are established results of dynamical-systems theory, cited by reference. Their statements here are correct.
+\item \textbf{ASSERTED (framework interpretation)} --- the identification of the 2D/3D structural-stability discontinuity with ``consciousness emergence'' (Theorem~\ref{thm:paradox-resolution}), the impossibility of consciousness in 2D (Proposition~\ref{prop:no-vortex-2d} as applied to consciousness), the consciousness-coupled Einstein equations, and the $\mathrm{ch}_2\ge 0.95$ threshold are framework assertions, not derived from or verified against the machine-checked corpus. The vortex/emergence-point argument is a heuristic sketch, not a proof that consciousness requires $D\ge 3$.
+\item \textbf{EMPIRICAL HYPOTHESIS --- UNTESTED} --- the fractal-dimension value $D_{\text{fractal}}=2.73\pm0.01$ and the anthropic ``dimensional window'' $2<D\le 3$ (Proposition~\ref{prop:optimal-dimension}, Theorem~\ref{thm:dimensional-anthropic}), the AI-consciousness requirements (Theorem~\ref{thm:ai-consciousness}), and the predicted dynamical signatures near threshold are physical/empirical claims that only observation or experiment can settle; a proof assistant cannot establish them.
+\end{itemize}
+\end{quote}
+

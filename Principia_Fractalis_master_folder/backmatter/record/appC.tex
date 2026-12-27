@@ -1,0 +1,268 @@
+\section*{Appendix C --- Clinical Consciousness Assessment Protocols}
+
+This appendix prints patient-facing thresholds, outcome percentages and a
+diagnostic performance table. It prints no patient counts. The single raw
+clinical count anywhere in this book is the $847$-patient confusion matrix of
+Chapter~\ref{ch:clinical-consciousness}, and every figure below was recomputed
+against that matrix and against the appendix's own listing before any sentence
+was touched. \textbf{Not one count has been moved, and no percentage has been
+brought into line with another by adjusting the number underneath it.} Where
+this appendix and Chapter~30 give different values for the same quantity, both
+are left standing and the entry says which the matrix supports. Seven entries
+follow. The acquisition checklist, the impedance and artifact criteria, the
+gray-zone language and the instruction to treat the result as one data point
+among several are untouched and are the part of this appendix that survives
+intact.
+
+The findings restated here were first recorded as items 348--361 of
+\texttt{codex/MANUSCRIPT\_READING\_LEDGER\_2026-10-07.md}, the reading pass of
+2026-10-07. What is new in this revision is the arithmetic: the exhaustive
+search of RC.2 and the interval reconstruction of RC.3.
+
+\subsection*{RC.1 --- the printed statistic cannot reach any band it is read against}
+
+\textbf{Published material.} The \texttt{compute\_ch2} listing of
+Section~``Second Chern Character Computation'', whose docstring declares the
+return value
+\begin{quote}
+``\texttt{ch2 : float} \quad Second Chern character value (0 to 1)''
+\end{quote}
+and, immediately below it, the four-band interpretation table: fully conscious
+$0.95$--$1.00$, minimally conscious $0.75$--$0.94$, vegetative $0.50$--$0.74$,
+coma $0.00$--$0.49$, each with a clinical action attached.
+
+\textbf{The defect.} The listing builds
+$F_{ij} = (\Lambda_i - \Lambda_j)/(1 + \Lambda_i\Lambda_j)$ from a real
+spectrum. The numerator changes sign when $i$ and $j$ are exchanged and the
+denominator does not, so $F^{\mathsf T} = -F$ for every input matrix the
+pipeline can produce, and
+\[
+\operatorname{Tr}(F F) \;=\; \sum_{i,j} F_{ij}F_{ji} \;=\; -\sum_{i,j} F_{ij}^2
+\;\leq\; 0 .
+\]
+Hence \texttt{ch2\_raw} $\leq 0$ and the closing logistic map returns at most
+$1/(1+e^{5}) = 0.0066929$. Every patient, in every clinical state, lands in the
+bottom band --- the one whose attached action is intensive support --- and the
+upper three bands, the trauma threshold of $0.85$, the sedation ranges and the
+capacity cutoff are unreachable in principle, not merely in practice. The
+docstring's range $(0,1)$ is wrong by two orders of magnitude at its top end.
+
+\textbf{Disposition.} The listing is kept exactly as published; it is the only
+record of what was actually run, and the bound is a property worth stating. The
+sentence carrying the bound and its one-line proof now stands above the
+threshold table. The bands themselves are kept and nothing in the table is
+altered: the quantity they were drawn for is not the quantity the listing
+returns, and which quantity that is remains open --- this appendix is the fourth
+distinct $\text{ch}_2$ calibration in the book, after the three
+R6.8 collects. The cap here is its own and is tighter than any of them.
+R30.7 records the chapter-side hypothesis that the clinical construction escapes
+the emptiness result of Chapter~\ref{ch:neuroscience-iit}; that hypothesis is
+about a different formula and does not reach this listing.
+
+\subsection*{RC.2 --- the 412-patient validation table, and no table of 412 patients behind it}
+
+\textbf{Published material.} The lead-in
+``\textbf{Validation Study (N = 412 patients):}'' and the five rows beneath it:
+sensitivity $97.3\%$, specificity $95.8\%$, PPV $96.4\%$, NPV $96.9\%$,
+accuracy $96.6\%$.
+
+\textbf{The defect, in three parts.}
+
+\emph{First, there is no cohort.} No institution, enrolment window, inclusion
+flow, adjudication rule, ethics approval, dataset or citation accompanies the
+$412$ patients, and the number appears nowhere else in the book.
+Chapters~30--32 work from $847$ patients; $847 - 412 = 435$, and no sentence
+anywhere says whether $412$ is a subset of the $847$, an earlier cut, or an
+independent series.
+
+\emph{Second, no confusion matrix of that size produces these five numbers.} A
+$2\times2$ table on $N$ patients is fixed by three free counts, and the five
+printed rates are five constraints on them. Enumerating every table that sums to
+$412$ --- every split of the cohort into gold-standard conscious and
+unconscious, and every placement of true positives and true negatives within it
+--- returns \textbf{no table at all} whose five rates round to
+$97.3 / 95.8 / 96.4 / 96.9 / 96.6$. The same search run against
+Chapter~30's five figures on $847$ patients returns ten tables and
+Chapter~30's own $(402, 9, 14, 422)$ is among them, so the search finds a
+solution when one exists. These five rates are therefore not a rounding of any
+integer count; they do not come from a confusion matrix.
+
+\emph{Third, every row disagrees with the only matrix the book prints.} From
+$\mathrm{TN} = 402$, $\mathrm{FN} = 9$, $\mathrm{FP} = 14$, $\mathrm{TP} = 422$:
+\begin{align*}
+\text{sensitivity} &= 422/431 = 97.9118\ldots\% &&\text{appendix: } 97.3\%
+  &&(-0.61) \\
+\text{specificity} &= 402/416 = 96.6346\ldots\% &&\text{appendix: } 95.8\%
+  &&(-0.83) \\
+\mathrm{PPV} &= 422/436 = 96.7889\ldots\% &&\text{appendix: } 96.4\%
+  &&(-0.39) \\
+\mathrm{NPV} &= 402/411 = 97.8102\ldots\% &&\text{appendix: } 96.9\%
+  &&(-0.91) \\
+\text{accuracy} &= 824/847 = 97.2845\ldots\% &&\text{appendix: } 96.6\%
+  &&(-0.68)
+\end{align*}
+All five sit below the matrix value, between $0.39$ and $0.91$ points. The one
+exact coincidence runs across rows rather than down them: the appendix's
+\emph{sensitivity} of $97.3\%$ is the matrix's \emph{accuracy} to the printed
+digit. R30.1 found the chapter's own four metrics displaced by one slot from
+the quantities they name; the appendix shares that signature at one row and is
+otherwise unrelated to the matrix.
+
+\textbf{Disposition.} The table is kept in full and no rate in it is changed to
+the matrix value --- the appendix reports a different cohort, and overwriting
+its numbers with Chapter~30's would manufacture an agreement that the data do
+not support. A sentence above the table now labels it a hypothesis and states
+all three findings, naming Chapter~30 as the holder of the raw counts. The
+disagreement stands on the page unresolved, because nothing in this book
+resolves it. \textbf{The $412$ remains $412$.}
+
+\subsection*{RC.3 --- 97.3\% is an accuracy on one page and a sensitivity on another, and 92\% has nothing behind it}
+
+\textbf{Published statement.} Under the rapid-assessment protocol, reproduced
+in full:
+\begin{quote}
+``Accuracy: 92\% (vs 97.3\% for full protocol)''
+\end{quote}
+
+\textbf{The defect.} Read against RC.2's table, this line contradicts it twice
+over in sixty characters. Here $97.3\%$ is the full protocol's \emph{accuracy};
+in the table twelve pages later the full protocol's accuracy is $96.6\%$ and
+$97.3\%$ is its \emph{sensitivity}. One of the two readings has to go, and the
+matrix settles which: $824/847 = 0.97284$ is an accuracy. The $92\%$ has no
+support of any kind --- no held-out set, no comparator, no prevalence, no
+cohort, and no counts from which it could be recomputed. Nor is there a
+threshold-selection procedure for it: the rapid protocol drops the pain
+stimulus and the recovery block and shortens the resting state from ten minutes
+to three, and no analysis in this book estimates what that does to a
+classifier.
+
+\textbf{Disposition.} Both figures are kept. A sentence after the line labels
+the $92\%$ a hypothesis, records that nothing in the book computes it, and
+states that the $97.3\%$ beside it is the accuracy $824/847$ of
+Chapter~\ref{ch:clinical-consciousness}'s matrix and not a sensitivity. The
+appendix's own table is cross-referenced from that sentence so a reader meets
+the conflict rather than one side of it.
+
+\emph{The confidence intervals.} The table's second column gives a $95\%$
+interval for each of the five rates. Four of them cannot be checked at all:
+sensitivity, specificity, PPV and NPV have class-conditional denominators that
+the appendix never prints. The accuracy row is the one whose denominator is
+stated, and at $n = 412$ and $p = 0.966$ the three standard constructions give
+$94.85$--$98.35\%$ (Wald), $94.38$--$97.96\%$ (Wilson) and
+$94.36$--$98.13\%$ (Clopper--Pearson). The printed interval is
+$94.7$--$98.1\%$: it matches none of the three, and it is not centred on its own
+point estimate, running $1.9$ points below $96.6$ and $1.5$ above. No
+construction is named in the appendix. The intervals are left exactly as
+printed and are covered by the hypothesis label on the table.
+
+\subsection*{RC.4 --- the special-population figures, the anoxic outcome table and the reliability coefficients}
+
+\textbf{Published material.} Three groups, all kept: the traumatic-brain-injury
+protocol with its threshold lowered to $\text{ch}_2 \geq 0.85$ ``due to
+structural damage'' and its day-by-day recovery bands; the four-row
+anoxic-injury prognostic table, $\geq 0.90$ through $< 0.50$ against good and
+poor Cerebral Performance Category outcomes; and the three test--retest
+coefficients $r = 0.94$, $0.98$ and $0.96$.
+
+\textbf{The defect.} The anoxic table closes arithmetically and that is all it
+does: $87+13$, $42+58$, $8+92$ and $0+100$ each make $100$, as they must when
+two complementary outcomes are reported as percentages, and the four rows carry
+no denominator between them. The $0\%$ good-outcome row is the strongest claim
+in the appendix and the one placed closest to a withdrawal-of-support decision;
+it rests on no stated sample, no blinding and no confounder control, and in a
+cohort where support was withdrawn on this reading it could not have been
+tested either way. The recovery trajectories and sedation ranges have no source
+model, and two of the sedation bands overlap at $0.50$ and at $0.70$. Lowering
+the threshold from $0.95$ to $0.85$ for structural damage is a recalibration
+with no derivation behind it. The three reliability coefficients have no number
+of patients, recordings or analysts.
+
+\textbf{Disposition.} Nothing is removed. One sentence at the head of Special
+Populations labels the bands, trajectories, percentages and sedation ranges a
+hypothesis and names the recalibration as such; one sentence after the
+anoxic table's decision point records that its rows carry no denominator and
+what that means for the $0\%$ row; one sentence after the reliability list
+records that its coefficients carry no cohort. The tables, the bullets and
+every number in them stand.
+
+\subsection*{RC.5 --- capacity by threshold, and a conclusion that reversed the evidentiary order}
+
+\textbf{Published statements.} The consent rule:
+\begin{quote}
+``If patient has capacity (ch$_2 \geq 0.95$ and can communicate): Direct
+consent''
+\end{quote}
+and the closing paragraph of the appendix, reproduced in full and
+\emph{withdrawn}:
+\begin{quote}
+``This represents a paradigm shift from subjective behavioral assessments to
+mathematically rigorous consciousness quantification, enabling evidence-based
+clinical decision-making in disorders of consciousness.''
+\end{quote}
+
+\textbf{The defect.} Decision-making capacity is specific to the decision being
+taken and is assessed clinically; it is not a property that a scalar score
+confers, and the score in question cannot reach $0.95$ (RC.1). The closing
+paragraph then states the appendix's four claims --- objective, reproducible,
+actionable, prognostic --- as achieved. A pipeline whose statistic cannot reach
+its own bands, whose validation table has no counts, and which no second centre
+has run is none of those four; ``reproducible across centers'' in particular
+asserts a multi-centre result that does not exist.
+
+\textbf{Disposition.} A sentence after the consent rule states that capacity
+does not follow from a $\text{ch}_2$ value. The four conclusion bullets are
+kept verbatim and the list is now introduced as a hypothesis, with a sentence
+after it naming which of the three supports is missing in each case. The
+paradigm-shift sentence is \emph{cut} and is reproduced above; no replacement
+rhetoric is written for it, and what does follow the bullets is a statement of
+what the appendix genuinely supplies --- an acquisition and quality-control
+design.
+
+\subsection*{RC.6 --- the appendix pointed at the wrong chapter (no marker in the text)}
+
+The opening sentence said the $\text{ch}_2$ framework is ``presented in
+Chapter 27''. Chapter~27 is dark-energy expansion. The definition is in
+Chapter~\ref{ch:consciousness} and the clinical construction and its patients
+are in Chapter~\ref{ch:clinical-consciousness}; the pointer now names both,
+as cross-references rather than as numerals, so it cannot drift again. The
+offset is $+3$ throughout --- $27$ for $30$ --- and the identical shift runs
+through Appendix~\ref{app:solutions}'s section headings, which is recorded at
+RF.1. Following R3.6, a reference repair carries no marker: the site states no
+claim a reader could be sent to the back about, and it now simply resolves.
+
+\subsection*{RC.7 --- verification status of this appendix}
+
+Dated 2026-12-18. Read from the appendix's own listing and from
+Chapter~\ref{ch:clinical-consciousness}'s matrix, not from this appendix's
+prose. Nothing here is machine-checked and no Lean theorem is cited by it.
+
+\begin{itemize}
+\item \textbf{PROVED, by elementary algebra, and it is the governing fact.}
+  The printed statistic is bounded above by $1/(1+e^{5}) = 0.0067$ for every
+  input. RC.1. This is a theorem about the listing, not a judgement of the
+  clinical idea.
+\item \textbf{REFUTED as a rounding of counts.} No $2\times2$ table on $412$
+  patients yields the five printed rates. RC.2. The positive control on $847$
+  passes, so this is a result and not a failure of the search.
+\item \textbf{UNRESOLVED, and left so deliberately.} Whether the $412$-patient
+  series is a subset of the $847$, an earlier cut or a separate study. No
+  sentence in this book answers it and none has been written to.
+\item \textbf{NO SOURCE.} The $92\%$ rapid-protocol accuracy; the four
+  confidence intervals whose denominators are not printed; the
+  traumatic-brain-injury bands; the anoxic outcome table; the sedation ranges;
+  the three reliability coefficients. RC.3, RC.4.
+\item \textbf{MISSING, and named elsewhere as missing.} R7.9 records that the
+  external EEG-coherence literature behind $0.95 \pm 0.02$ belongs in this
+  appendix and that the appendix as printed carries no citation for it. It
+  still carries none. The sources exist in the literature this project drew on;
+  they have not been recovered into the manuscript, and no citation has been
+  invented here to close the gap.
+\item \textbf{SOUND, and unchanged.} The acquisition protocol, the impedance
+  and artifact-rejection criteria, the Butterworth--ICA--epoching--coherence
+  chain as standard signal processing, the gray-zone repeat protocol, and the
+  instruction to present $\text{ch}_2$ as one data point rather than a
+  prognosis. These need an ethics review and a validation study before use,
+  which is a different thing from being wrong.
+\item \textbf{NOT CLINICAL GUIDANCE.} The band-to-action mapping, the
+  withdrawal decision point and the consent rule. RC.1, RC.4, RC.5.
+\end{itemize}

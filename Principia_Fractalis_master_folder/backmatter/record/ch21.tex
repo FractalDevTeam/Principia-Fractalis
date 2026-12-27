@@ -1,0 +1,992 @@
+\section*{Chapter 21 --- P vs NP through Consciousness Computation}
+
+The chapter states its own separation claim in a \texttt{conjecture}
+environment, and then cites that environment three times as a theorem that
+proves it. Its dated ledger is reproduced in full at R21.8. The operators, the
+measured ground-state energies and the arithmetic of the gap are untouched.
+
+\subsection*{R21.1 --- a conjecture cited as a theorem that proves P is not NP}
+
+\textbf{Published statements.} The separation is stated as
+``\texttt{\textbackslash begin\{conjecture\}[Main Conjecture: P $\neq$ NP]}''
+with the label \texttt{thm:main-p-neq-np}, and its body offers
+\texttt{Evidence} 1, 2 and 3 --- not proofs. Three later sites treat it as a
+proved theorem. The proof of Corollary~\ref{cor:sat-hardness} read:
+\begin{quote}
+SAT is NP-complete\cite{cook1971complexity}. If there were a polynomial-time algorithm for SAT, then P = NP. But Theorem \ref{thm:main-p-neq-np} proves P $\neq$ NP.
+\end{quote}
+\noindent the proof of Corollary~\ref{cor:one-way} read:
+\begin{quote}
+If no one-way functions exist, then public-key cryptography is impossible, which implies all NP problems can be solved efficiently. But P $\neq$ NP, so one-way functions must exist.
+\end{quote}
+\noindent and Exercise~7 read:
+\begin{quote}
+\begin{itemize}
+\item \textbf{(Consciousness Threshold)} Compute ch$_2$(P) and ch$_2$(NP) using the formula from Proof 3 of Theorem \ref{thm:main-p-neq-np}.
+\end{itemize}
+\end{quote}
+
+\textbf{The defect.} A conjecture proves nothing, and the environment
+carrying it says so. Two corollaries therefore stood unconditionally on an
+unproved premise, and the exercise sent the reader to a ``Proof 3'' that does
+not exist under that name.
+
+\textbf{Disposition.} Both proofs now name
+Conjecture~\ref{thm:main-p-neq-np} as a conjecture and state that what follows
+is conditional on it; the exercise points at Evidence~3, which is what the
+environment contains. The corollaries themselves, their statements and their
+labels are unchanged.
+
+\subsection*{R21.2 --- the coherence figure, and the four findings it was said to show}
+
+\textbf{Published statements.} The coherence figure was stated in a theorem
+environment,
+
+\verb|\begin{theorem}[Universal Coherence]\label{thm:universal-coherence}|
+
+\noindent whose lead and closing lines read
+\begin{quote}
+Across 143 diverse computational problems spanning multiple domains (optimization, number theory, graph theory, logic, cryptography), the fractal resonance framework achieves:
+
+with critical values consistently measured as:
+\end{quote}
+\noindent and the intuitive box beneath it read, in full:
+\begin{quote}
+Think of this as a physics experiment: we measured 143 different physical systems, and \textbf{every single one} exhibited the same mathematical signature. Just as the Michelson-Morley experiment's null result (repeated 100+ times) revolutionized physics, our 100\% success rate suggests we've discovered something fundamental about computation itself.
+
+\textbf{Key empirical findings}:
+\begin{itemize}
+\item P-class problems consistently resonate at $\alpha = \sqrt{2}$
+\item NP-class problems consistently resonate at $\alpha = \phi + 1/4$
+\item The spectral gap $\Delta = 0.0540$ appears in all measurements
+\item No overlap: P and NP form distinct resonance clusters
+\end{itemize}
+\end{quote}
+
+\textbf{The defect.} The figure is a measurement on one preserved dataset --- the
+2026-05-23 IBM Quantum hardware run --- and the ledger files it as
+\textbf{EMPIRICAL HYPOTHESIS --- UNTESTED}, adding that ``it is not a solve
+rate, and it carries no significance figure''. A theorem environment is the
+wrong register for it. The four findings beneath it are contradicted by the run
+itself: its \texttt{peak\_alpha} column takes 89 distinct values rather than
+clustering on $\sqrt2$ and $\varphi+\tfrac14$, so neither the two clustering
+bullets nor the no-overlap bullet is shown by that column; and $\Delta$ is
+arithmetic about the two measured $\alpha$-values rather than itself a measured
+quantity. The coherence column is
+additionally clamped to $1$ and attains the clamp for every problem, so it does
+not discriminate between them.
+
+\textbf{And the same two claims stood 650 lines earlier, in the theorem that
+states the gap.} Theorem~\ref{thm:spectral-gap} read
+\begin{quote}
+There is an empirically measured spectral gap:
+\end{quote}
+\noindent and closed
+\begin{quote}
+validated across 143 computational problems with 100\% fractal coherence.
+\end{quote}
+\noindent Both are withdrawn on the same evidence: the boxed quantity is the
+difference of the two measured ground-state energies, which is arithmetic about
+the two measured $\alpha$-values rather than itself a measured gap, and the
+coherence panel does not validate it. The box, its value and its sign are
+unchanged.
+
+\textbf{Disposition.} The environment becomes a remark headed ``Universal
+cross-field coherence --- empirical observation'', keeping the label
+\texttt{thm:universal-coherence}; the boxed figure stands as the measurement it
+is, with the dataset named, with the two sentences the ledger supplies, and with
+the 89-distinct-values fact stated where the clustering was claimed. The four
+findings are withdrawn and reproduced above. The two $\alpha$-values keep their
+display and are described as what they are: measured on IBM-Quantum hardware in
+a separate artifact, and derived nowhere in this corpus. They are measurements,
+not assignments.
+
+\subsection*{R21.3 --- the significance figure of one in ten to the forty-three}
+
+\textbf{Published statement, in full.}
+
+\verb|\begin{remark}[Statistical Significance]|
+
+\begin{quote}
+The probability of observing 100\% coherence across 143 independent problems by chance is:
+\[
+P(\text{all 143 by chance}) < 10^{-43}
+\]
+assuming even a generous 95\% baseline success rate. This is comparable to the statistical confidence used to confirm the Higgs boson (5σ ≈ $10^{-7}$).
+\end{quote}
+
+\textbf{The defect.} There is no trial model to compute the figure from. The
+coherence column is \emph{one deterministic formula} --- a classical base-3
+digit-sum series, scored as a mean modulus-squared --- evaluated once per
+problem, so its output is a function of the inputs and not a Bernoulli draw;
+the independent trials the number rests on do not exist. And even taking the
+stated baseline at face value the arithmetic does not give it:
+$0.95^{143} \approx 7 \times 10^{-4}$, some thirty-nine orders of magnitude
+away from $10^{-43}$. The ledger states plainly that the panel ``carries no
+significance figure''.
+
+\textbf{Disposition.} The figure and the Higgs comparison are withdrawn and
+reproduced above; the remark now reads ``Why no $p$-value is quoted here'' and
+gives the reason. Nothing about the panel is weakened by the withdrawal,
+because a universality demonstration neither needs nor can carry a $p$-value.
+
+\subsection*{R21.4 --- the conclusion, and what the Lean theorem actually says}
+
+\textbf{Published statements.} The conclusion opened
+\begin{quote}
+We have provided \textbf{rigorous mathematical foundations and compelling computational evidence} for P $\neq$ NP through fractal operator theory:
+\end{quote}
+\noindent carried a subsection headed
+
+\verb|\subsection{Computational Validation Across 143 Problems}|
+
+\noindent whose four bullets read
+\begin{quote}
+\begin{itemize}
+\item \textbf{100\% Fractal Coherence}: All 143 problems achieve $\chi_P = \chi_{NP} = 1.0000$
+\item \textbf{Spectral Gap Universality}: Measured $\Delta = 0.0539677287$ consistent across all problem types
+\item \textbf{Fractal Dimension Separation}: $\sqrt{2} < \phi + 1/4$ validated geometrically
+\item \textbf{Consciousness Thresholds}: Certificate branching requires $\Delta\chi^2 \approx 0.0054$ crystallization gap
+\end{itemize}
+\end{quote}
+\noindent and ended
+\begin{quote}
+\textbf{Final Assessment}: We have established rigorous operator definitions, proven key spectral properties, and provided compelling numerical evidence ($10^{-10}$ precision) supported by deep conjectural connections. The convergence of geometric, spectral, and topological evidence across 143 diverse problems strongly suggests P $\neq$ NP, while opening a rich research program at the frontier of mathematics and physics.
+\end{quote}
+
+\textbf{What the Lean companion proves.} \texttt{PF.SpectralGap.P\_neq\_NP} is
+the real-number inequality $\mathtt{spectral\_gap} \ne 0$, on the three-axiom
+bar. No operator appears in its statement and it is not a statement about
+complexity classes; the chapter's objectives note and its conclusion both said
+so, and they were accurate. Separately, the corpus's canonical class encoding
+is not faithful: the trailing-input clause of \texttt{InClassP}, taken at the
+empty input, forces a decider's accept predicate to be constant, whence
+\texttt{legacy\_ClassP\_eq\_pair} proves
+$\texttt{ClassP} = \{\emptyset, \mathrm{univ}\}$, the language of strings
+beginning with $1$ lies in \texttt{ClassNP} and not in \texttt{ClassP}, and the
+separation follows with no hypothesis at all. So the Clay statement at that
+encoding holds unconditionally and carries no content about complexity --- a
+one-line consequence of a specification defect, with nothing in the
+fractal-operator route doing any work. The faithful counterpart class,
+\texttt{ClassP\_Step}, is proved a \emph{proper} subclass of the languages, and
+that bears on neither \texttt{PvsNP\_Step} nor the Clay question.
+
+\textbf{Disposition.} The conclusion now opens by stating that the Clay
+statement remains open and that nothing in the chapter closes it, followed by
+the two facts above. The subsection is retitled ``Computational Figures from the
+143-Problem Set'' and its bullets restated: the coherence figure as an observed
+figure on a named dataset; the gap as arithmetic about the two measured
+$\alpha$-values; the dimension separation as an exact inequality between those
+same two values, with its value; and the crystallization gap at the value the
+chapter's own subtraction gives (R21.5). The Final Assessment keeps its
+substance and drops the inference to separation. The ground-state energies, the
+$10^{-10}$ precision and Theorem~\ref{thm:spectral-properties} are untouched.
+
+\subsection*{R21.5 --- the crystallization gap is 0.0454, not 0.0054}
+
+\textbf{Published statements, two sites.} In the third line of evidence,
+\begin{quote}
+Computational experiments show NP languages consistently require \textit{higher consciousness threshold} (Δch₂ ≈ 0.0054) than P languages—the certificate structure demands greater crystallization in $\mathcal{T}_\infty$.
+\end{quote}
+\noindent and in the conclusion, the bullet reproduced at R21.4 reading
+``Certificate branching requires $\Delta\chi^2 \approx 0.0054$ crystallization
+gap''.
+
+\textbf{The defect, on the chapter's own numbers.} The two displayed values
+immediately above the first site are $\text{ch}_2(\text{P}) = 0.95$ and
+$\text{ch}_2(\text{NP}) \approx 0.9954$. Their difference is $0.0454$, not
+$0.0054$; equivalently $(\varphi + 1/4 - \sqrt2)/10 = 0.0453820\ldots$. The
+conclusion compounded it by naming the quantity $\Delta\chi^2$, a goodness-of-fit
+statistic, where $\Delta\text{ch}_2$ was meant.
+
+\textbf{Disposition.} Both sites now give $\Delta\text{ch}_2 \approx 0.0454$ with
+the formula it comes from. This is arithmetic on the chapter's own displayed
+values and withdraws no claim: the separation it reports is larger, not smaller,
+than the figure printed.
+
+\subsection*{R21.6 --- analytically derived, against the chapter's own question mark}
+
+\textbf{Published statements, two sites.}
+\begin{quote}
+With both ground state energies now analytically derived, the spectral gap is:
+\end{quote}
+\noindent and, in Research Problem~1,
+\begin{quote}
+\begin{itemize}
+\item \textbf{(Higher Complexity Classes)} Both $\lambda_0(H_P)$ and $\lambda_0(H_{NP})$ are now analytically solved (Theorem \ref{thm:ground-states}). Extend the polylogarithm Riemann sheet theory to other complexity classes: BPP, BQP, PSPACE, EXP. Do their ground states follow $\lambda = \frac{a\pi(\sqrt{5}-1)^k}{b\sqrt{2}}$ for integers $a,b,k$? Does branch index correlate with nondeterminism depth?
+\end{itemize}
+\end{quote}
+
+\textbf{The defect.} Theorem~\ref{thm:ground-states}, which both sites cite, is
+headed ``Empirical Ground State Energies, writes the closed forms with
+$\stackrel{?}{=}$, and says the values are ``consistent with them; the remark
+that follows it states that the conjectural framework provides a
+\emph{heuristic explanation} and lists three open problems. Nothing in the
+chapter derives either energy analytically, and the chapter says so twice.
+Beyond the chapter, the identification of the closed form with the formalised
+operator family's spectrum is refuted in the kernel at both $\alpha$-values in
+question (\texttt{spectral\_reading\_refuted\_at\_sqrt2},
+\texttt{spectral\_reading\_refuted\_at\_phi\_quarter}), and
+\texttt{groundStateValue} is a definition rather than a computed spectrum --- the
+account is at R9.7. The measured energies themselves are not in question.
+
+\textbf{Disposition.} Both sites now say that the energies are measured
+numerically and that their closed forms are conjectural, citing the same
+theorem. The numerals, the convergence tables and the closed-form candidates
+stand exactly as printed.
+
+\subsection*{R21.7 --- the golden-modulation conjecture is refuted in the kernel}
+
+\textbf{Published statements.} Conjecture~\ref{conj:golden-modulation} asserts
+$H_{NP} = U(\varphi) H_P U^\dagger(\varphi)$ and continues
+\begin{quote}
+This yields the ground state relation:
+\end{quote}
+\noindent and the conclusion listed it among the framework's live conjectures:
+\begin{quote}
+\begin{itemize}
+\item \textbf{Golden ratio modulation}: $H_{NP} = U(\varphi) H_P U^\dagger(\varphi)$ relates operators via golden angle rotation
+\end{itemize}
+\end{quote}
+
+\textbf{The defect.} Unitary conjugation preserves spectrum. If
+$H_{NP} = U H_P U^\dagger$ then $\lambda_0(H_{NP}) = \lambda_0(H_P)$ and the
+spectral gap is zero, contradicting the gap this chapter is built on. The
+refutation is in the kernel as
+\texttt{unitary\_conjugation\_incompatible\_with\_spectral\_gap}, and the
+chapter's ledger files the conjecture as \textbf{REFUTED}, adding: ``Where the
+chapter's closing list still presents it as a live conjecture, this entry
+governs''.
+
+\textbf{Disposition.} The conjecture keeps its statement, its label and its
+display, and now carries the refutation at the point where the relation is
+introduced; the conclusion bullet records it as refuted, with the reason. The
+sine identity it was introduced to explain is a separate, numerical statement
+and is untouched.
+
+\subsection*{R21.9 --- the sine identity is false, and the block given for it verified nothing}
+
+The remark supporting Conjecture~\ref{conj:golden-modulation} asserted
+$\sin(\pi/\sqrt2)/\sin(\pi/\sqrt2+\varphi) = \tfrac{\sqrt5-1}{3}$ and offered a
+numerical block in support of it. Both equalities are false, and every figure in
+that block was wrong. On the chapter's own definition of the golden angle
+$\varphi = \tfrac{\sqrt5-1}{2}\pi$: $\varphi = 1.94161103873$, not the printed
+$1.941495408$; $\sin(\pi/\sqrt2) = 0.795693201567$, not $0.798635510$; and
+$\sin(\pi/\sqrt2+\varphi) = -0.852871151673$, not $-0.847127424$. The quotient of
+the block's own two printed numbers is $0.942757237$, not the $0.5988854382$ it
+asserted, and $\tfrac{\sqrt5-1}{3} = 0.412022659$ is a fourth distinct value. The
+true quotient of the two sines is $-0.932958279$. The published block printed
+$0.5988854382$, the absolute quotient of two wrong sines; the unsigned
+$0.932958279$ entered later, when an intermediate repair of this revision
+computed the ratio correctly but dropped its sign. Five readings of the
+symbol --- the golden ratio $\phi$, its reciprocal, the golden angle,
+$\phi+\tfrac14$ and $2\pi/\phi^2$ --- give $-1.238246$, $2.674220$, $-0.932958$,
+$-0.979698$ and $-0.798998$; none reconciles the two sides.
+
+What survives requires no conjecture at all. The ratio of the two ground-state
+energies is $\lambda_0(H_{NP})/\lambda_0(H_P) = \sqrt2/(\phi+\tfrac14) =
+0.757059867$, and the closed form
+$\lambda_0(H_{NP}) = \tfrac{\pi}{10(\phi+\frac14)}$ follows from
+$\tfrac{\pi}{10\sqrt2}\cdot\tfrac{\sqrt2}{\phi+1/4}$ by cancellation alone. The
+conjecture the identity was introduced to support is refuted in the kernel
+(R21.7); the supporting remark, and the open problem that asked for an algebraic
+proof of the identity, are withdrawn here.
+
+This entry also closes a notation collision in the same chapter. The chapter
+used one symbol for the golden ratio and a different one for the golden angle,
+but wrote the angle symbol for the ratio in the eigenvalue closed forms, where
+only the ratio reproduces the printed values:
+$\varphi+\tfrac14 = 1.86803398875$ gives
+$\pi/(10(\varphi+\tfrac14)) = 0.168176418230$, while the golden angle does not.
+The printed numbers were correct throughout and none has been changed;
+Problem~\ref{prob:universality}, which named $(\sqrt5-1)/2$ ``the golden
+ratio'', now names the ratio correctly.
+
+\emph{Convention, settled 2026-12-22 --- this supersedes the interim repair.}
+An interim pass normalised the ratio in this chapter to $\phi$. That would have
+left this chapter disagreeing with every other chapter that writes a golden
+ratio, since Chapter~\ref{ch:spectral_unity}, Chapter~\ref{ch:birch-swinnerton-dyer},
+Chapter~\ref{ch:hodge-conjecture} and Appendix~H all write $\varphi$ for it. The
+convention finally adopted is the book's existing one: \textbf{$\varphi$ is the
+golden ratio throughout}, and this chapter's golden angle --- the only angle of
+its kind in the book --- is written $\theta_g$. Sixteen bare occurrences of the
+angle and two subscripted rotation operators were retargeted to $\theta_g$, and
+fifty-three occurrences of the ratio to $\varphi$. Four subscripted
+$\varphi_k$, $\varphi_i$, $\varphi_j$ are basis functions and were left alone,
+as were the three $\phi$ of the self-adjointness proof, which are a test
+function and not a constant. No number changed.
+
+\emph{Provenance.} The figures in this entry were re-derived twice, by exact
+symbolic evaluation and by arbitrary-precision arithmetic at thirty digits, on
+2026-12-21. They are not covered by the dated ledger at R21.8, which predates
+them.
+
+\subsection*{R21.10 --- the separations the chapter asserted, withdrawn in the text}
+
+R21.8's ledger already ruled the fractal-dimension separation, the ``second
+proof'' reading of it, the three barrier-circumvention theorems and the derived
+$\mathrm{BQP} \neq \mathrm{NP}$ and $\mathrm{PSPACE} \neq \mathrm{EXP}$
+statements \textbf{ASSERTED (not derived)}. That ruling stood in the back matter
+while the chapter went on asserting them. A revision mark on an assertion is not
+a withdrawal of it. This entry records the withdrawals now made in the text
+itself.
+
+\textbf{Withdrawn in the chapter.} ``It IS why P $\neq$ NP'' and ``When we show
+P $\neq$ NP'' in the opening; ``providing a second proof that P $\neq$ NP''
+after the dimension gap; ``Therefore BQP $\neq$ NP'' and ``Therefore
+PSPACE $\neq$ EXP''; ``Our computational approach provides evidence beyond these
+barriers''; the three occurrences of ``our proof'' in the barrier section; the
+oracle-independence inequality; the measure-zero clause of the natural-proofs
+theorem; and the claim that the four lines of evidence are independent. Two
+section titles asserting the separation were retitled, and the
+\texttt{theorem} environments for BQP/NP, PSPACE/EXP and oracle independence
+became \texttt{conjecture} environments with their hypotheses in the statement.
+
+\textbf{What replaced them, and why.} The gap is
+$\Delta = \tfrac{\pi}{10}(\alpha_P^{-1} - \alpha_{NP}^{-1})$ and the dimension
+difference is $\alpha_{NP} - \alpha_P$; the crystallization gap is that same
+difference divided by ten. All three are deterministic functions of the single
+ordered pair $(\sqrt2,\ \varphi+\tfrac14)$ and vanish together exactly when its
+two entries coincide. Presenting them as independent lines of evidence counted
+one assignment three times. The $\mathrm{BQP}$ statement compares $\sqrt3$ with
+$\varphi+\tfrac14$ and constructs no quantum-adapted operator;
+$\alpha_{\mathrm{BQP}}$ occurs once in the chapter. The $\mathrm{PSPACE}$
+statement names $H_{\mathrm{PSPACE}}$ and $H_{\mathrm{EXP}}$, each occurring once
+and defined nowhere, and derives $\pi/15$ nowhere. The oracle-independence proof
+establishes that the digital sum is unchanged by oracle access, which is a
+statement about $D$; the relativized operators whose spectra the inequality
+compares are not defined.
+
+\textbf{Two corollaries now carry their hypotheses.} The SAT and one-way-function
+corollaries had conditional proofs under unconditional statements; the
+hypotheses are now in the statements. The one-way corollary additionally assumed,
+without saying so, that the non-existence of one-way functions would place every
+NP problem in P. That is not a theorem of complexity theory, and it is now
+stated as the second hypothesis it always was.
+
+\textbf{Scope.} None of this changes a number. The gap, the dimension
+difference, the crystallization gap and the two $\alpha$-values are arithmetic
+and are untouched; what is withdrawn is the inference from them to a separation
+of complexity classes, which R21.4 and the chapter's own Final Assessment had
+already denied.
+
+\subsection*{R21.11 --- the chapter defines its operators twice, and the measured numbers belong to the definition with no complexity content}
+
+This is the reason no bridge from the gap to a class separation appears anywhere
+in the chapter: the two things the bridge would join are never the same object.
+
+\textbf{Construction, with Turing machines.}
+Construction~\ref{const:h-p} and Construction~\ref{const:h-np} define $H_P$ and
+$H_{NP}$ on $L^2(\mathcal{X},\mu)$ with $\mathcal{X} = \mathcal{P}(\{0,1\}^*)$
+the space of languages, in terms of $M_L$, the lexicographically first
+polynomial-time machine deciding $L$, and $V_L$, the lexicographically first
+polynomial-time verifier. These carry the computational content, and
+$\alpha_P$, $\alpha_{NP}$ enter them as ``a parameter to be determined''.
+
+\textbf{Definition, without them.}
+Definition~\ref{def:fractal-convolution} then defines $H_V$ on $L^2(K,\mu)$ by
+the kernel $V_P(x,y) = \sum_n a^{-n}\cos(\pi\alpha^n d(x,y))$, with
+$V_{NP} = V_P \otimes R_{\theta_g}$. No language, no machine, no certificate and
+no $\alpha_{NP}$ appear in it: the kernel takes $\alpha = \sqrt2$ for both
+operators, and $\varphi + 1/4$ never enters it.
+
+\textbf{The constructions are never used.} \texttt{const:h-p} and
+\texttt{const:h-np} are referenced nowhere in the chapter --- the labels occur
+only at their own definitions. Every downstream result, including both
+convergence experiments, the spectral gap and the reported ground-state
+energies, is about the Definition operators.
+
+\textbf{Consequence for the three bridge passages.} The self-adjointness
+\texttt{keyidea}, Evidence~1 and Evidence~2 each argue from a premise about the
+language-indexed operators to a conclusion about numbers computed for the kernel
+operators. Each is of the form ``if P $=$ NP we would expect \ldots''; none
+derives that expectation from either definition. The passages are now marked and
+the inference withdrawn.
+
+Evidence~2 additionally rested on a false lemma, which is withdrawn: homeomorphic
+metric spaces do \emph{not} have equal fractal dimensions. Hausdorff and
+box-counting dimension are not topological invariants --- the Cantor set, of
+dimension $\log_3 2 = 0.6309$, is homeomorphic to its own square, of dimension
+$1.2619$ --- and the reference cited for the lemma says so. What survives needs
+no topology: if P $=$ NP then P and NP are one set and trivially of equal
+dimension. The separation therefore rests on the two dimension assignments,
+which R21.8 rules asserted.
+
+\subsection*{R21.12 --- the spectral theorem as stated forces $\lambda_0 = 0$, and the chapter does not define the quantity its tables report}
+
+\textbf{Published statement.} Theorem~\ref{thm:spectral-properties} asserted, of
+the same operators and in the same list: (1) compactness on $L^2(K,\mu)$,
+(3) ``for sufficiently large $a$, the operators are positive semi-definite'', and
+(4) ``discrete eigenvalues $0 \leq \lambda_0 \leq \lambda_1 \leq \cdots$
+satisfying $\lambda_k \to \infty$''.
+
+\textbf{Defect.} Items 1 and 4 are mutually inconsistent. A compact operator's
+eigenvalues accumulate only at $0$; $\lambda_k \to \infty$ is the eigenvalue
+sequence of an operator with compact \emph{resolvent}, such as a Schr\"odinger
+operator with confining potential. Worse, items 1 and 3 together settle the
+quantity the chapter reports: a compact positive semi-definite operator on an
+infinite-dimensional Hilbert space has $0$ in its spectrum, so
+$\inf_{\|\psi\|=1}\langle\psi, H_V\psi\rangle = \inf\sigma(H_V) = 0$ --- and that
+infimum is exactly what Theorem~\ref{thm:variational} defines $\lambda_0(H)$ to
+be. Under the chapter's own theorems the reported $0.2221441469$ and
+$0.168176418230$ are therefore not $\lambda_0(H_V)$, and the gap between them is
+not a gap between spectra.
+
+A second, independent gap: the kernel parameter $a$ is introduced once, as
+``$a > 1$ (chosen for convergence)'', and is never assigned a value. $H_P$ and
+$H_{NP}$ are one-parameter families, so a ground-state energy quoted as a single
+number is a number for an unstated member.
+
+\textbf{Disposition.} Item 4 now states what the spectral theorem for compact
+self-adjoint operators gives. A scope remark records both gaps and states, in
+the chapter, that the quantity the tables report is not currently defined there.
+\emph{No definition is supplied.} Which quantity is intended is an author's
+choice with three distinct readings --- the largest eigenvalue of a positive
+compact operator; the lowest eigenvalue of one specified finite truncation,
+which would not be a property of $H_V$ at all; or an operator other than the one
+Definition~\ref{def:fractal-convolution} gives --- and each changes what every
+reported figure means. The question is open and is recorded here rather than
+answered.
+
+\emph{On ``as stated'' rather than ``as proved''.} Items 1 and 3 of
+Theorem~\ref{thm:spectral-properties}, taken as written, give a compact,
+positive semi-definite operator; $0$ lies in the spectrum of any compact
+operator on an infinite-dimensional space, so $\inf \sigma = 0$ follows from the
+\emph{statement}. It is deliberately not claimed to follow from the proof: item
+3's argument is the assertion that positivity ``holds for sufficiently large
+$a$'', which is not a proof, and if positivity in fact fails at the $a$ in use
+the infimum could be negative --- which would agree in sign with the kernel
+refutations below, and still would not be $+0.2221$. The conclusion holds on
+either reading, and this entry claims only the weaker one.
+
+\textbf{The Glossary's Spectral Gap row.} It read ``$\Delta = 0.0539677287 \pm
+10^{-8}$, corresponding to the difference in fractal dimensions.'' The bar is
+withdrawn for the reason above --- the figure is
+$\pi/(10\sqrt2) - \pi/(10(\varphi+\tfrac14))$, an exact difference of closed
+forms, not a measurement. The second half was false arithmetic: the difference
+in fractal dimensions is $\varphi+\tfrac14-\sqrt2 = 0.453820426377$, a factor of
+about $8.4$ larger than the gap, which is the difference of $\pi/(10\alpha)$
+evaluated \emph{at} those dimensions. Verified symbolically and to 40 decimal
+places. The chapter's own \emph{Computational Figures} subsection already drew
+that distinction correctly, so the Glossary was contradicting the chapter it
+summarises; the row now states both points and cites this entry.
+
+\textbf{The $H_{NP}$ convergence study does not converge.} Its $n = 8$, $10$,
+$12$ rows approach $0.1680222$; its $n = 14$ and $16$ rows read
+$0.168176418230$; the step between them is $1.54\times10^{-4}$, which exceeds the
+relative error claimed for the $n = 12$ row by a factor of $1.7\times10^{5}$. The
+$H_P$ table's ``Relative Error'' column is exactly
+$|\lambda_0^{(n)} - \lambda_0|/\lambda_0$ against its stated limit and reproduces
+in every row; on that same definition the first three $H_{NP}$ rows are each
+$9.17\times10^{-4}$, not the $8.1\times10^{-8}$, $2.1\times10^{-8}$ and
+$5.3\times10^{-9}$ printed. The figures printed are the distances to the $n=12$
+row instead. Chapter~\ref{ch:verification} records the same non-convergence for the
+corresponding rows of its own table, quoted there to seven places (R34.6). The table is retained as a record of what was computed and
+published, marked unverified, and the $\pm 10^{-10}$ that had been attached to
+its limit is withdrawn; the surviving provenance for the figure is R9.7's, not
+this table's. No claim is made here about how the rows were produced.
+
+\textbf{Which formal result applies to which operator.} The kernel refutations
+\texttt{spectral\_reading\_refuted\_at\_sqrt2} and
+\texttt{spectral\_reading\_refuted\_at\_phi\_quarter}
+(\texttt{PF/PolylogViaHilbertSchmidtCompactness.lean}:448 and :460) refute
+$\lambda_0 = \pi/(10\alpha)$ for \texttt{arxivHalpha}, a densely-defined
+symmetric operator on $\ell^2(\mathbb{N};\mathbb{C})$ carrying a kinetic
+off-diagonal $-\tfrac12$; the witness is $\theta = \pi/4$, where the Rayleigh
+quotient is $\pi/(20\alpha) - \tfrac12$, equal to $-0.3889$ at $\sqrt2$ and
+$-0.4159$ at $\varphi+\tfrac14$ against a conjectured $+0.2221$ and $+0.1682$.
+The same file proves that operator is not Hilbert--Schmidt on $\ell^2$. The
+operators of Definition~\ref{def:fractal-convolution} are integral operators on
+$L^2(K,\mu)$ with finite Hilbert--Schmidt norm and a free parameter $a$; they are
+not that operator. So the identification is \emph{refuted} for the formalised
+$\ell^2$ operator and \emph{neither proved nor refuted} for the chapter's own ---
+which, per the above, has no defined ground-state eigenvalue for it to be an
+identification of. The corpus states the same scope itself:
+\texttt{PF/Operators/VAlphaExplicitFromArxiv.lean} says it ``does not perform the
+operator-theoretic SPECTRAL identification''.
+
+\textbf{Preserved at full strength.} \texttt{b\_clean\_phase\_identity}
+(\texttt{PF/Analytic/BCleanPhaseIdentity.lean}:235) proves, for every
+$\alpha > 1/2$ and axiom-free, that
+$\pi/(10\alpha) = \tfrac15\left(\tfrac{\pi}{2} - \Im R_f^{\text{principal}}(\alpha)\right)$.
+That is an algebraic identity about a monodromy phase deficit, it makes no
+spectral claim, and nothing above touches it.
+
+\emph{Provenance.} The Lean statements above were read from the named sources at
+the line numbers given; the arithmetic was re-derived at 30 digits on 2026-12-22.
+\textbf{No Lean build was run for this revision}, and no fresh axiom receipt is
+claimed.
+
+\emph{Superseded in part, 2026-12-24.} The clause numbering used above is that
+of the four-clause theorem this entry was written against. Positivity has since
+been removed from the theorem, so the reading recorded here --- that items~1
+and~3 \emph{as stated} force $\inf\sigma = 0$ --- no longer describes the
+printed statement. The conclusion is unchanged and now rests on less: $0$ lies
+in the spectrum of any compact operator on an infinite-dimensional space, so
+compactness and self-adjointness alone give $\inf\sigma \leq 0$, which is
+already incompatible with the positive figures in the tables. See R21.15.
+
+\subsection*{R21.17 --- the panel is named 143 and measures 142}
+
+\textbf{Published wording.} \emph{Report a uniform coherent response across 143
+problems}; \emph{Across 143 diverse computational problems\ldots}; the boxed
+\emph{Fractal Coherence $=100\%$ for $143/143$ problems}; \emph{143 problems
+from fields that share no common technique}; and \emph{all 143 problems in the
+dataset achieve $\chi_P = \chi_{NP} = 1.0000$}.
+
+\textbf{Defect.} The two preserved artefacts,
+\texttt{provenance/data\_143\_problems\_2025-05-23.csv} and
+\texttt{provenance/143\_problems\_IBM\_results.csv}, are $143$ lines each: one
+header row and \textbf{142} data rows. The generator
+\texttt{provenance/143\_problems\_solved\_on\_IBM.py} emits $142$ problem
+entries whose ids run $1$ to $143$ with id $44$ absent. So $143$ is the
+panel's name and $142$ is what it measures. This chapter's own
+verification-status ledger already writes ``the coherence panel across $142$
+problems'' (R21.8); the body was never brought into line with it, and the
+earlier revision passes R21.2--R21.4 rewrote the surrounding prose for other
+defects without touching the count.
+
+\textbf{Revised to.} $142$ wherever the number is a count of measured rows,
+including the boxed figure, which now reads $142/142$. Left as published
+wherever $143$ names the panel: the section and subsection titles, the CSV
+filename, the Lean module
+\texttt{PF.Empirical.HundredFortyThreeProblems}, and the noun phrase ``the
+143-problem panel''. Nothing about the uniformity of the response changes ---
+the coherence is $100\%$ on every row either way.
+
+
+\subsection*{R21.8 --- verification status of this chapter}
+
+The dated ledger that governs this chapter, reproduced in full and unabridged.
+It is the authority for R21.1--R21.7. R21.9 through R21.12 postdate it and
+carry their own provenance; where this ledger rules a claim ASSERTED and the
+chapter went on asserting it, R21.10 records the withdrawal now made in the
+text.
+
+\begin{quote}
+\par\medskip\noindent \textbf{Verification status (2026-11-27).}
+Each headline claim, read against the declaration named for it. The chapter
+states twice that no Lean theorem in this corpus matches the
+Clay statement; this block says what the Turing-machine work does establish,
+and where the remaining gap is.
+\begin{itemize}
+
+\item \textbf{PROVEN (kernel-verified)} --- the configuration encoding.
+\texttt{TMConfig} carries a state, a tape and a head position, and
+\texttt{encodeConfig} is the genuine prime-power G\"odel encoding of
+Definition~\ref{def:config-encoding}:
+$2^{q} \cdot 3^{i} \cdot \prod_j p_{j+1}^{\,a_j+1}$, built on
+\texttt{nthPrime} and \texttt{primorial}. This is real arithmetic, not a
+placeholder.
+
+\item \textbf{PROVEN (kernel-verified)} --- the V4 class-separation carrier.
+\texttt{DeterministicMachineV4} carries \texttt{decide}, \texttt{runtime}, an
+\texttt{encodeRun} into \texttt{TMConfig}, and \texttt{acceptingStates}, under
+two genuine constraints: \texttt{computability} (the encoded run is positive)
+and \texttt{decide\_via\_encodeRun}, which forces the Boolean decision to be
+\emph{computed by} the trajectory's state component. Measured
+comment-stripped: zero \texttt{Prop := True}, zero \texttt{sorry}, zero
+project axioms, and the carrier is non-trivially inhabited by two distinct
+members. V4 also supersedes the earlier V2 and V3 carriers, whose
+trivial-inhabitation defects are closed and recorded in the kernel.
+
+\item \textbf{PROVEN (kernel-verified) --- of a real-number inequality
+only} --- \texttt{PF.SpectralGap.P\_neq\_NP} is
+$\texttt{spectral\_gap} \neq 0$, where
+$\texttt{spectral\_gap} = \pi/(10\sqrt2) - \pi/(10(\varphi+\frac14))$. It is
+arithmetic about two values this framework \emph{defines}; no operator appears
+in the statement, and it is not a statement about complexity classes. The
+chapter's objectives note and its conclusion both say this, and they are
+accurate.
+
+\item \textbf{The classes in \texttt{Complexity.lean} are not $\mathrm{P}$ and
+$\mathrm{NP}$ --- and the separation there is a \textsc{theorem}, which is
+sharper (2026-12-03).} The defect is not only that \texttt{steps} is a free
+field. \texttt{InClassP}'s trailing-input clause $\forall x\,c,\;
+M.\mathrm{accepts}(x \mathbin{+\!\!+} c) \leftrightarrow
+M.\mathrm{accepts}(x)$, taken at $x = []$, forces a decider's accept predicate
+to be \emph{constant}; hence
+$\texttt{ClassP} = \{\emptyset, \mathrm{univ}\}$, the language of strings
+beginning with $1$ lies in \texttt{ClassNP} and not in \texttt{ClassP}, and
+$\texttt{ClassP} \neq \texttt{ClassNP}$ follows \emph{with no hypothesis}
+(\texttt{InClassP\allowbreak{}Repair\_\allowbreak{}2026\_10\_08}). Consequently the Clay P-vs-NP
+statement at the framework's canonical encoding --- which is \emph{equivalent}
+to that inequality --- holds unconditionally, and therefore carries no content
+about complexity. \emph{A one-line consequence of a specification defect}, in
+that file's own words, with nothing in the operator route doing any work. The
+counterpart faithful class, \texttt{ClassP\_Step}, is now also proved to be a
+\emph{proper} subclass of the languages: its machines are countable, a
+machine's language does not depend on its time bound (halting states being
+fixed points), and there are uncountably many languages. That closes the
+nontriviality gap the repair file had named for itself, and bears on neither
+$\texttt{PvsNP\_Step}$ nor the Clay question.
+
+\emph{The original item follows, unchanged.} \texttt{Machine} there has exactly two fields --- an
+\texttt{accepts} predicate and a \texttt{steps} count --- which are
+independent arbitrary functions, with the type parameters unused. So the
+polynomial-time bound constrains the chosen \texttt{steps} field rather than
+any computation, and can be met by taking it identically zero. This is why the
+chapter's statement that no Lean theorem here matches the Clay statement is
+correct, and the strong machine work is the \texttt{TMConfig}/V4 line above,
+not this one.
+
+\item \textbf{The remaining gap, named by V4 itself} --- \texttt{runtime} is
+not yet tied to the number of configuration transitions from the initial
+configuration, so ``polynomial time'' is not yet polynomial time \emph{of a
+computation}. There is no step relation on \texttt{TMConfig} in the corpus.
+
+\emph{Updated 2026-12-03.} That remains true of \texttt{TMConfig}, but the
+corpus does now contain a carrier with a genuine step relation, on its own
+machine type: \texttt{PF/\allowbreak{}TuringEncoding/\allowbreak{}InClassP\allowbreak{}Repair\_\allowbreak{}2026\_10\_08\allowbreak{}.lean}
+defines a two-tape \texttt{TM} with a total transition function, a
+step-indexed \texttt{run}, and halting states as \emph{fixed points} of
+\texttt{step}, so time is \emph{derived} rather than carried as a free field.
+On it, \texttt{CertBlind} is a condition on the program rather than on the
+accepted language, \texttt{IsPolyBound} uses $c\,(n+1)^k$ so that the empty
+input is not forced to zero steps, and \texttt{VerifiesInTime} is the textbook
+Cook-1971 form. That carrier proves $\texttt{ClassP\_Step} \subseteq
+\texttt{ClassNP\_Step}$, exhibits a non-trivial member, and leaves its own
+$\texttt{PvsNP\_Step}$ \emph{deliberately open}. It is also independent of
+the $\alpha$-web and says so. So the addition this item asks for exists; what
+is missing is the bridge from it to \texttt{TMConfig}, not the step relation
+itself.
+V4's own scope note names this as the next target. That single addition is what
+would make the time bound mean what its name says.
+
+\item \textbf{ASSERTED (not derived)} --- $\alpha_P = \sqrt 2$ and
+$\alpha_{NP} = \varphi + 1/4$. In Lean \texttt{alpha\_of\_class} is
+\texttt{opaque}, and the pinning Prop asserts only the two algebraic
+conditions; its docstring records the provenance as one observation, two
+conjectures and a heuristic. Note also that the route from the gap to a
+literal class separation is circular: the antecedent pins
+\texttt{alpha\_of\_class} at two different values on the two classes, which
+already forces the classes to differ.
+
+\item \textbf{The gap's numerical value is unsettled, and the chapter says
+so} --- the empirical $0.0891219046$, the golden-modulation closed form
+$\approx 0.131$, and the Lean closed form
+\texttt{spectral\_gap\_value} $\approx 0.0539677$ disagree. The chapter records
+this as its open derivation problem; the figure $0.0891$ repeated elsewhere in
+the chapter should be read against it.
+
+\item \textbf{REFUTED} --- the golden-modulation conjecture
+$H_{NP} = U(\varphi) H_P U^\dagger(\varphi)$. Unitary conjugation preserves
+spectrum, so this forces the gap to vanish, contradicting
+\texttt{spectral\_gap\_positive}; the refutation is in the kernel as
+\texttt{unitary\_conjugation\_incompatible\_with\_spectral\_gap}. Where the
+chapter's closing list still presents it as a live conjecture, this entry
+governs.
+
+\item \textbf{ASSERTED (not derived)} --- the fractal-dimension separation and
+the ``second proof'' reading of it, the three barrier-circumvention theorems,
+and the derived $\mathrm{BQP} \neq \mathrm{NP}$ and
+$\mathrm{PSPACE} \neq \mathrm{EXP}$ statements. None has a Lean declaration.
+The chapter's own conclusion already walks the dimension claim back to an
+exact inequality between two constants the framework assigns; that walk-back
+governs the earlier phrasing.
+
+\item \textbf{EMPIRICAL HYPOTHESIS --- UNTESTED} --- the coherence panel across
+$142$ problems. It exhibits a uniform coherent response across several
+scientific fields under one resonance structure, which is what it was built to
+show. It is not a solve rate, and it carries no significance figure.
+
+\end{itemize}
+\end{quote}
+
+\subsection*{R21.13 --- one symbol was doing three jobs, and the error bars went
+with it}
+
+\textbf{The defect.} The chapter wrote $\lambda_0(H_P)$ and $\lambda_0(H_{NP})$
+for three different things at once: the values of two explicit formulas, the
+decimals returned by finite computations, and the ground-state eigenvalues of
+two operators. Only the first two exist in this book. The third is what
+Remark~\ref{rem:spectral-scope} records as undefined --- under
+Theorem~\ref{thm:spectral-properties} \emph{as stated} a compact positive
+semi-definite operator on an infinite-dimensional space has spectral infimum
+$0$, which is not the positive number the tables report, and that is a statement
+about the infimum of the spectrum rather than a claim that $0$ is attained as an
+eigenvalue.
+
+\textbf{Disposition.} Three symbols now, defined in
+Remark~\ref{rem:three-quantities} and used consistently:
+$g_P := \pi/(10\sqrt2)$ and $g_{NP} := \pi/[10(\varphi+\tfrac14)]$ for the
+formula values; $\widehat{g}_P$ and $\widehat{g}_{NP}$ for the reported figures;
+$\lambda_0(H_\bullet)$ reserved and not asserted. Fifteen sites were converted,
+including the chapter summary, the two convergence experiments, the golden-ratio
+observation, the difference display, the physical-interpretation list, the
+monodromy argument and the research problems.
+
+\textbf{The quotient was not an identity.} The golden-ratio observation chained
+\[
+  \frac{\lambda_0(H_{NP})}{\lambda_0(H_P)}
+  = \frac{0.168176418230}{0.2221441469}
+  = 0.7570598666
+  = \frac{\sqrt2}{\varphi+\frac14},
+\]
+which is false. Verified to 40 digits: $g_{NP}/g_P = \sqrt2/(\varphi+\tfrac14)$
+\emph{is} an exact identity, equal to $0.7570598666245358\ldots$, while the
+quotient of the two printed decimals is $0.7570598666536\ldots$. They differ by
+$2.9\times10^{-11}$. The ten digits displayed were correct for both; what was
+wrong was the equality signs between them. The two statements are now written
+separately, with ``$=$'' for the identity and ``$\approx$'' for the decimals.
+
+\textbf{The $H_P$ error bar is withdrawn, on the same grounds as $H_{NP}$'s.}
+The $H_{NP}$ bar was withdrawn in an earlier pass because the rows spread by
+$1.5\times10^{-4}$ about the value they were said to approach. The $H_P$ bar
+survived that pass. It should not have: its table shows rows 14 and 16 both at
+$0.2221441469$, which establishes that the computed sequence has stabilised to
+ten printed digits and \emph{not} that a limit equals that value to
+$\pm 10^{-10}$. No extrapolation to $n \to \infty$ is performed in either
+experiment --- the chapter says so itself --- and the error column of the $H_P$
+table is computed against the value printed beneath it, so it measures the
+spread of the rows about an assumed answer rather than the distance to a proved
+one. The phrase ``the extrapolated limit is'' is withdrawn with the bar. The
+chapter summary, which still printed the $H_P$ bar, is corrected in step.
+
+\textbf{What was deliberately not done.} No replacement operator was chosen, the
+largest eigenvalue was not substituted for the smallest, the figures were not
+reinterpreted as eigenvalues of a finite truncation, and no new complexity or
+cryptographic argument was attempted. The Lean operator of
+\texttt{PF/PolylogViaHilbertSchmidtCompactness.lean} remains a separate object
+and the refutations proved about it are not transferred to these operators or
+away from them. Sites where $\lambda_0(H_\bullet)$ appears inside an explicitly
+conjectural statement \emph{about} the operator quantity --- the polylogarithm
+and golden-modulation conjectures, the Yang--Mills mass-gap analogy --- were left
+as they stand, because that is precisely what the reserved notation is for.
+
+\textbf{Still open, and not resolved by this entry.} Which quantity the reported
+figures are supposed to be remains an author's decision with three distinct
+readings, recorded at R21.12 and unchanged here.
+
+\subsection*{R21.14 --- clause 2 of the spectral theorem is false for $H_{NP}$ as
+the chapter defines it}
+
+\textbf{What was checked, and how.} Earlier passes of this revision worked on
+the \emph{decimals} the chapter reports. This entry concerns the
+\emph{operator theorem} above them, read from
+Definition~\ref{def:fractal-convolution} rather than from the names in
+Theorem~\ref{thm:spectral-properties}.
+
+The definition sets $V_{NP}(x,y) = V_P(x,y)\otimes R_{\theta_g}$ with
+$R_{\theta_g}$ a \emph{unitary} rotation by $\theta_g = \tfrac{\sqrt5-1}{2}\pi$,
+and the proof establishes self-adjointness by ``kernel symmetry
+$V(x,y) = V(y,x)$ and Fubini's theorem''. That argument is sound for a real
+symmetric \emph{scalar} kernel and therefore for $H_P$. It does not reach the
+tensor operator, whose adjoint involves $R_{\theta_g}^{*}$.
+
+\textbf{The verdict: false, not merely unsupported.} For $A$ self-adjoint and
+nonzero, $(A\otimes R)^{*} = A \otimes R^{*}$, so $A \otimes R$ is self-adjoint
+precisely when $R = R^{*}$. For a planar rotation
+$R_\theta^{*} = R_{-\theta}$, and $R_\theta = R_{-\theta}$ exactly when
+$\sin\theta = 0$. Computed at 25 decimal places:
+\[
+\frac{\theta_g}{\pi} = \frac{\sqrt5-1}{2} = 0.618033988749894848\ldots,
+\qquad
+\sin\theta_g = 0.932032423813227622\ldots,
+\]
+so $\theta_g \notin \pi\mathbb{Z}$, $R_{\theta_g} \neq R_{\theta_g}^{*}$, and the
+two differ in operator norm by $2\lvert\sin\theta_g\rvert = 1.864064847\ldots$.
+It was also checked that $R_{\theta_g}$ \emph{is} unitary, $R^{\mathsf T}R = I$
+to machine zero --- unitary and self-adjoint are different conditions, and the
+clause asserts the second.
+
+\textbf{Two consequences, both recorded rather than repaired.} The proof derives
+clause 4, the discrete spectrum, from ``compactness $+$ self-adjointness'', so
+that step does not run for $H_{NP}$; and clause 3, positivity, was in any case
+asserted for ``sufficiently large $a$'' rather than proved. For $H_{NP}$ the
+chapter therefore establishes compactness and nothing further about its spectrum.
+This compounds R21.12 rather than replacing it: R21.12 recorded that the chapter
+does not define the quantity its tables report, and this entry records that for
+$H_{NP}$ the theorem those tables lean on does not hold as stated.
+
+\textbf{A type mismatch upstream of all three clauses.} $H_V$ is defined by
+$(H_V\psi)(x) = \int_K V(x,y)\psi(y)\,d\mu(y)$ for a \emph{scalar} kernel
+$V \in L^2(K\times K,\mu\otimes\mu)$ acting on $L^2(K,\mu)$. Since
+$V_P \otimes R_{\theta_g}$ is operator-valued, that integral does not define an
+operator on $L^2(K,\mu)$; $H_P \otimes R_{\theta_g}$ would act on
+$L^2(K,\mu)\otimes\mathbb{C}^2$, which the definition never says. Until the
+intended object is written down, ``$H_{NP}$'' names a construction rather than a
+defined operator.
+
+\textbf{Disposition.} Theorem~\ref{thm:spectral-properties} is retitled
+\emph{established for $H_P$ only} and its clauses are stated for $H_P$; the
+self-adjointness and discrete-spectrum steps of the proof say where they apply;
+the chapter summary no longer reports all four clauses as proved; and
+Remark~\ref{rem:hnp-not-self-adjoint} carries the computation. \textbf{No
+operator was substituted and the definition is unchanged.} One repair that would
+work --- replacing $R_{\theta_g}$ by
+$\tfrac12(R_{\theta_g}+R_{\theta_g}^{*}) = (\cos\theta_g)I$ --- is self-adjoint
+but collapses the rotation to a scalar and changes the spectrum, which is a
+decision about the theory rather than an editorial fix. It is logged for the
+author, not taken.
+
+\emph{Clause numbering, 2026-12-24.} ``Clause 3'' and ``clause 4'' above are the
+positivity and discrete-spectrum clauses of the four-clause theorem current when
+this entry was filed. Positivity has since been removed from the theorem and the
+discrete spectrum is now clause 3. The finding is unaffected: it concerns
+clause 2, whose number did not change. See R21.15.
+
+\subsection*{R21.15 --- the compactness estimate, the positivity clause, and the
+zero-infimum conclusion}
+
+\textbf{What was checked.} R21.12 and R21.14 examined what
+Theorem~\ref{thm:spectral-properties} \emph{claims}. This entry examines the
+three steps of its proof that had not yet been read as arguments rather than as
+assertions. One is repaired, one clause is withdrawn, and one conclusion is
+restated so that it no longer depends on the withdrawn clause.
+
+\textbf{One: the compactness estimate did not follow.} The proof bounded
+\[
+\int_{K\times K} |V(x,y)|^2\, d\mu\, d\mu
+  \;\leq\; \Big(\sum_{n=0}^\infty a^{-2n}\Big)\mu(K)^2
+\]
+``by geometric series convergence''. That is the estimate
+$\lVert\sum_n f_n\rVert^2 \leq \sum_n\lVert f_n\rVert^2$, valid when the
+summands are \emph{orthogonal}; the functions $\cos(\pi\alpha^n d(x,y))$ are
+not orthogonal in $L^2(\mu\otimes\mu)$, and the chapter neither claims nor uses
+that they are. Nor is it a conservative slip: $\big(\sum_n a^{-n}\big)^2 =
+\sum_m\sum_n a^{-(m+n)}$ strictly exceeds $\sum_n a^{-2n}$, every term being
+positive, so the printed bound is \emph{smaller} than the one the triangle
+inequality supplies --- at $a=2$, $4/3$ against $4$; at $a=1.5$, $1.8$ against
+$9$. Checked at 40 decimal places for $a \in \{1.5, 2, 5, 10, 100\}$.
+
+\emph{Repaired, not withdrawn.} The kernel is bounded pointwise:
+$|V_P| \leq \sum_n a^{-n} = a/(a-1)$, giving
+$\lVert H\rVert_{HS}^2 \leq \big(a/(a-1)\big)^2\mu(K)^2 < \infty$ for every
+$a > 1$. The proof now also records that the defining series converges uniformly
+(Weierstrass $M$-test, $M_n = a^{-n}$), so $V_P$ is continuous and hence
+measurable, and that $\mu(K) < \infty$ because $\mu$ is regular Borel on a
+compact space --- both used implicitly before. \textbf{Compactness stands}, for
+$V_P$ and, since $R_{\theta_g}$ is unitary and preserves the pointwise norm, for
+$V_P\otimes R_{\theta_g}$ as well.
+
+\textbf{Two: positivity is removed from the theorem.} Clause~3 read ``for
+sufficiently large $a$, the operators are positive semi-definite''. Its proof
+was one sentence: positivity ``holds for sufficiently large $a$ ensuring
+exponential decay dominates the oscillatory terms''. \textbf{Large $a$ cannot do
+that.} In $V_P = \sum_n a^{-n}\cos(\pi\alpha^n d)$ the $n=0$ term is
+$\cos(\pi d(x,y))$ with coefficient $a^0 = 1$, independent of $a$. Raising $a$
+suppresses only $n \geq 1$, so it does not damp the oscillation --- it isolates
+it, and $V_P \to \cos(\pi d)$. Evaluated at $d = 1$: $V_P = -0.8977$ at $a=2$,
+$-1.0174$ at $a=10$, $-1.0000003$ at $a=10^6$, against $\cos\pi = -1$. The
+argument runs in the wrong direction.
+
+\emph{Not asserted false, and no operator replaced.} For three points at mutual
+distance~$1$ the Gram matrix of $V_P$ has smallest eigenvalue $v_0 + 2v_1$,
+which is $+0.2045$ at $a=2$ but $-0.7866$ at $a=5$, $-0.9236$ at $a=10$ and
+$-0.9950$ at $a=100$ --- so in that configuration ``sufficiently large $a$''
+makes positivity fail rather than hold. \textbf{This is a mechanism, not a
+counterexample}: a three-point set has Hausdorff dimension $0$, not $\sqrt2$,
+and so is not an admissible $(K,d,\mu)$. It is recorded here and deliberately
+\emph{not} printed in the chapter. Whether $\cos(\pi d(x,y))$ is of positive
+type on an admissible $K$ is a question about geometry that
+Definition~\ref{def:fractal-measure} does not fix, and $a$ is never assigned a
+value in the chapter in any case. The clause is therefore withdrawn to
+Remark~\ref{rem:positivity-open} as open, not restated as false.
+
+\textbf{Three: the zero-infimum conclusion is now stated conditionally --- and
+what the chapter needs from it is now unconditional.} The scope remark argued
+that items~1 and~3 together ``fix the Rayleigh infimum at zero''. With
+positivity gone that argument is unavailable, but the conclusion the chapter
+draws from it does not need positivity at all. $L^2(K,\mu)$ is
+infinite-dimensional, because $K$ has Hausdorff dimension $\sqrt2 > 0$ so $\mu$
+is non-atomic, and a non-atomic measure carries infinitely many disjoint sets of
+positive measure with orthogonal indicators. A compact operator on such a space
+cannot be invertible --- $I = HH^{-1}$ would be compact --- so $0 \in \sigma(H)$,
+and for self-adjoint $H$ the Rayleigh quotient attains the bottom of the
+spectrum. Hence
+\[
+\inf_{\lVert\psi\rVert=1}\langle\psi, H_V\psi\rangle = \inf\sigma(H_V) \leq 0
+\]
+from clauses~1 and~2 alone. Positivity is what would upgrade ``$\leq 0$'' to
+``$= 0$''; without it the infimum may be strictly negative. Either way it is not
+positive, so the finding of R21.12 --- that the positive figures the tables
+report are not $\inf\sigma(H_V)$ --- is unchanged and now rests on two clauses
+instead of three.
+
+\textbf{Renumbering.} The theorem has three clauses: compactness,
+self-adjointness, discrete spectrum. Every ``clause~$n$'' and ``item~$n$''
+reference in the chapter was updated with it --- the theorem preamble,
+Remark~\ref{rem:hnp-not-self-adjoint}, Remark~\ref{rem:spectral-scope},
+Remark~\ref{rem:three-quantities}, Observation~\ref{thm:ground-states}, the
+chapter summary and the Final Assessment. R21.12 and R21.14 keep the four-clause
+numbering they were written against, with dated pointers to this entry.
+
+\textbf{One claim left standing deliberately.} The version history's entry for
+v0.16 lists ``Proved: Spectral properties (compactness, self-adjointness,
+positive spectrum, discrete eigenvalues)''. That is a dated log of what v0.16
+claimed, not a claim of this revision, and it is left as written.
+
+\subsection*{R21.16 --- an infimum is not a minimum, the measure has to be the
+one specified, and the tensor reading is not the printed definition}
+
+\textbf{What was checked.} R21.15 repaired the compactness estimate and
+withdrew the positivity clause. Three statements written in the course of that
+repair were themselves imprecise. They are corrected here. None of them changes
+an operator, a measure or a definition.
+
+\textbf{One: ``reaches the bottom of the spectrum'' claimed attainment.} The
+scope remark justified \eqref{eq:rayleigh-nonpositive} by saying that
+self-adjointness makes the Rayleigh quotient \emph{reach} the bottom of the
+spectrum. For a bounded self-adjoint operator what holds is equality of two
+\emph{infima},
+$\inf_{\lVert\psi\rVert=1}\langle\psi,H_V\psi\rangle = \inf\sigma(H_V)$, and
+neither need be attained. The distinction matters precisely here: the value in
+question is $0$, and for a compact operator on an infinite-dimensional space
+$0$ belongs to the spectrum whether or not it is an eigenvalue --- which is
+exactly the point Remark~\ref{rem:three-quantities} makes when it says the
+statement ``does not say $0$ is attained as an eigenvalue''. The text now says
+\emph{infima} and says explicitly that attainment is not claimed.
+
+\textbf{Two: infinite-dimensionality was derived from the wrong hypothesis.}
+The argument read: $K$ has Hausdorff dimension $\sqrt2 > 0$, ``so $\mu$ assigns
+measure zero to points''. That does not follow. Positive Hausdorff dimension of
+$K$ constrains $K$, not an arbitrary Borel measure placed on it, and the
+scaling law $\mu(f_\omega(K)) = r_\omega^{d_H}\mu(K)$ that
+Definition~\ref{def:fractal-measure} displays is satisfied by the zero measure.
+What the conclusion actually needs is a \emph{nonzero, finite, non-atomic}
+measure; that is sufficient, since a non-atomic measure splits into arbitrarily
+many disjoint sets of positive measure with orthogonal indicators.
+
+\emph{The definition does supply one, and the text now says which.}
+Definition~\ref{def:fractal-measure} ends by naming the canonical self-similar
+Hausdorff measure $\mu = \mathcal{H}^{d_H}|_K$, and
+$\mathcal{H}^{s}(\{x\}) = 0$ for every $s>0$, so that measure is non-atomic.
+The chapter now states the infinite-dimensionality conclusion \emph{for that
+reading} and marks it conditional on it, rather than asserting it for any
+measure satisfying the displayed law. \textbf{The definition is unchanged};
+only the chapter's justification is.
+
+\textbf{Three: $H_{NP}$ as printed was being conflated with the tensor reading
+of it.} Three separate corrections:
+
+\begin{itemize}
+\item \emph{The tensor operator was called unitary.} It is
+  $R_{\theta_g}$ that is unitary, on $\mathbb{C}^2$. $H_P$ is compact, and a
+  compact operator on an infinite-dimensional space is never unitary, so
+  $H_P\otimes R_{\theta_g}$ is not unitary either. The sentence ``unitary it
+  certainly is'' was true of the factor and false of the product.
+\item \emph{The scalar Hilbert--Schmidt bound was reused for a matrix-valued
+  kernel.} The proof said the scalar bound ``covers $V_P\otimes R_{\theta_g}$,
+  since $R_{\theta_g}$ is unitary and leaves the pointwise norm unchanged''.
+  For a matrix-valued kernel the pointwise quantity in the Hilbert--Schmidt
+  integral is the Frobenius norm, and
+  $\lVert V_P(x,y)R_{\theta_g}\rVert_F = \sqrt2\,\lvert V_P(x,y)\rvert$ for a
+  $2\times2$ rotation --- so the bound is twice the scalar one, not the same
+  one. The compactness proof no longer mentions $V_{NP}$ at all.
+\item \emph{Compactness of the tensor reading is now argued from finite
+  dimensionality and labelled.} If $H_{NP}$ is \emph{read} as
+  $H_P\otimes R_{\theta_g}$ on $L^2(K,\mu)\otimes\mathbb{C}^2$, that operator is
+  compact because $H_P$ is compact and the rotation factor acts on a
+  two-dimensional space. The paragraph saying so states in its own words that
+  it describes what would hold under a reading the chapter does not adopt.
+\end{itemize}
+
+\textbf{What is not claimed.} The theorem preamble now says that for $H_{NP}$
+the definition \emph{as printed} does not define an operator on $L^2(K,\mu)$,
+and that clause~2 is false under the natural tensor reading --- two different
+statements, previously run together as ``clause 2 is false for $H_{NP}$ as
+Definition~\ref{def:fractal-convolution} literally writes it''. No tensor
+interpretation is adopted as the theory's definition, no operator is
+substituted, and the open question of what $H_{NP}$ is meant to be stands
+exactly as R21.14 left it.

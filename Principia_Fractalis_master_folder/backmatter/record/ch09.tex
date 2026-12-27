@@ -1,0 +1,793 @@
+\section*{Chapter 9 --- Spectral Unity Across Scales}
+
+This chapter is the bridge in the chain Chapter~\ref{ch:resonance} $\to$
+Chapter~\ref{ch:spectral_unity} $\to$ Chapter~\ref{ch:riemann-hypothesis}: the
+place where $R_f$ is supposed to become a spectral object carrying $\zeta$'s
+zeros. Its span is refuted. Four of the findings below were in the overlay and
+are re-derived independently here, with the same numbers; the rest are this
+edition's. The overlay blocks follow in full.
+
+\subsection*{R9.1 --- the Spectral--Zeta denominator is exactly zero}
+
+The identity divides by $\prod_{k\geq0}\cos(\tfrac\pi2 3^{-k})$, whose $k = 0$
+factor is $\cos(\pi/2) = 0$. The product vanishes and the right-hand side is
+undefined for \emph{every} $s$. No choice of $\text{ch}_2$ repairs it; the defect
+is in the normalising constant. The product from $k \geq 1$ converges to
+$0.8480$, so $\prod_{k\geq1}$ was presumably intended.
+
+\subsection*{R9.2 --- the correction does not vanish on the critical line; it diverges}
+
+$\Phi_c(s) = \exp(\tfrac{\pi}{10}\text{ch}_2|s-\tfrac12|^2)$. At
+$s = \tfrac12+it$ the modulus is $|s-\tfrac12| = |it| = |t|$, so with
+$\text{ch}_2 = 0.95$ the factor is $\exp(0.2985\,t^2)$: $7.87\times10^{25}$ at
+the first zeta zero, $1.91\times10^{57}$ at the second. The asserted bijection
+between $R_f$ zeros and $\zeta$ zeros depended on this factor vanishing on the
+line where it instead grows without bound. Two further points: $\exp$ vanishes
+nowhere, so no reading makes ``vanishes'' correct; and the presumably intended
+$|\Re(s)-\tfrac12|$ gives $\Phi_c = 1$, which leaves zeros where they are rather
+than mapping them.
+
+\subsection*{R9.3 --- and the conclusion is false numerically}
+
+At $\alpha = 3/2$ the phase is $(-i)^{D_3(n)}$, the digit-block identity gives
+partial sums of modulus $1$, the abscissa of convergence is $0$, and direct
+summation on the critical line is valid. At the first five zeta zeros
+$|R_f(3/2,\tfrac12+i\gamma)| = 0.6187,\ 1.5462,\ 1.7966,\ 1.1359,\ 1.6266$ ---
+none zero, stable across $n < 3^{13}$ and $n < 3^{15}$. Conversely
+$R_f(3/2,\cdot)$ has near-zeros at $t \approx 2.75,\ 11.0,\ 19.75,\ 29.0,
+\ 31.75$, none a zeta ordinate. The structural reason is that
+$\sigma(3/2) = 0$ (\texttt{PF/SigmaAbscissa\_r212.lean}): at this chapter's own
+critical coupling $R_f$ and $\zeta$ do not even share an abscissa of
+convergence.
+
+\subsection*{R9.4 --- Mechanism 1: $T_N$ is Hermitian for every $\text{ch}_2$, and the functional equation is misstated}
+
+``The operator $T_N$ is self-adjoint only when $\text{ch}_2 = 0.95$.'' It is
+Hermitian for \emph{every} $\text{ch}_2$, by the chapter's own definition: the
+off-diagonals are set as mutual conjugates, $T_{n,n-1} = \overline{T_{n-1,n}}$,
+and the diagonal $1/(n+1)+1/(n+2)+\delta C_n$ is real for every $\text{ch}_2$.
+Self-adjointness selects no value at all. The mechanism also invokes ``the
+functional equation $\zeta(s) = \zeta(1-s)$'', which is false --- the functional
+equation is
+$\zeta(s) = 2^s\pi^{s-1}\sin(\pi s/2)\Gamma(1-s)\zeta(1-s)$, and the symmetric
+form belongs to the completed $\xi$. One value settles it:
+$\zeta(2) = \pi^2/6 = 1.6449$, $\zeta(-1) = -1/12$.
+
+\subsection*{R9.5 --- Mechanism 2 establishes nothing about zeros}
+
+That $s \mapsto 1-s$ has fixed line $\Re(s) = \tfrac12$ is true and is a
+property of the functional equation alone; no input from $D_3$, $\mathbb{Z}_3$
+or consciousness enters. It does not force zeros onto that line: the reflection
+maps the zero set to itself, which is equally consistent with off-line zeros in
+quadruples $\rho,\,1-\rho,\,\bar\rho,\,1-\bar\rho$. Separately, $D_3$ is the
+digit \emph{sum}, invariant under every permutation of digits rather than a
+$\mathbb{Z}_3$ action on them.
+
+\subsection*{R9.6 --- Mechanism 3 is identically absent at the threshold it invokes}
+
+$\delta C_n = \alpha(\text{ch}_2-0.95)\log(n+1)$. At $\text{ch}_2 = 0.95$ this is
+zero for every $n$, so at the threshold the modified operator $T_N$ reduces
+exactly to the classical operator --- the one the chapter's second paragraph
+declares ``lacks the consciousness coupling necessary to enforce the critical
+line constraint''. The mechanism said to force the zeros onto the line is
+precisely the one that disappears at the value where it is claimed to act. The
+accompanying premise, that a zero off the line corresponds to
+$\text{ch}_2 \neq 0.95$, is asserted and never connected to anything.
+
+Theorem~\ref{thm:critical_line} is withdrawn as a proof and restated as a
+conjecture.
+
+\subsection*{R9.7 --- $\lambda_0 = \pi/(10\alpha)$ is a definition, and the spectral reading is refuted at both values used}
+
+\textbf{The two energies are measured.} $\lambda_0(H_P) = 0.2221441469$
+and $\lambda_0(H_{NP}) = 0.168176418230$ are empirical, from the $143$-problem
+run at ten-digit precision, and they are what the $\alpha$-values were recovered
+from (see the provenance section at the head of this record). Nothing below
+questions them.
+
+What is at issue is an \emph{identification}.
+\texttt{groundStateValue $\alpha$ := $\pi$/(10$\alpha$)}
+(\texttt{PF/Operators/VAlphaExplicit.lean}) is a definition rather than a
+computed spectrum, and the literal spectral reading --- that this expression is
+the ground-state energy of the corpus's formalised operator family --- is
+refuted in the kernel at exactly the two $\alpha$-values in question:
+\texttt{spectral\_reading\_refuted\_at\_sqrt2} and
+\texttt{spectral\_reading\_refuted\_at\_phi\_quarter}
+(\texttt{PF/PolylogViaHilbertSchmidtCompactness.lean}, Wave 17). So what
+is unproved is that the \emph{formalised} operator family has $\pi/(10\alpha)$
+as its spectrum --- not that $0.2221441469$ and $0.1681764182$ are the measured
+ground-state energies, which they are. The gap is between the spectral data and
+its formalisation.
+
+Separately, the encoding of $\mathbf{P}$ is not faithful:
+\texttt{legacy\_ClassP\_eq\_pair} proves \texttt{ClassP = \{$\emptyset$,
+univ\}}. The ``Therefore, $\mathbf{P}\neq\mathbf{NP}$'' is withdrawn ---
+what fails is the bridge from these numbers to a complexity separation, not the
+numbers.
+
+\medskip
+\noindent\textbf{Withdrawn from Theorem~\ref{thm:self_adjoint_fractal}, reproduced verbatim.}
+\begin{quote}
+and since $\mathrm{d}\lambda/\mathrm{d}\alpha = -\pi/(10\alpha^2) < 0$, the
+relation $\lambda_0(\alpha) = \pi/(10\alpha)$ is strictly decreasing on $[1,2]$;
+by the intermediate value theorem each measured $\lambda_0$ therefore determines
+a \emph{unique} $\alpha$. Inverting gives [\ldots] agreeing to
+$5.04\times10^{-11}$ and $5.22\times10^{-12}$ --- to the precision of the
+measurements themselves. Four independent methods concur (direct inversion,
+optimisation, a $100{,}000$-point exhaustive scan, and the analytic
+monotonicity argument), with a $50$-digit verification.
+\end{quote}
+\noindent The numerals are retained in the chapter; what is withdrawn is their
+presentation as corroboration. The values remain measured --- the measurement is
+the IBM-Quantum coherence peak, not this inversion.
+
+\subsection*{R9.8 --- a biconditional across two operators, and undefined ``fractal dimensions''}
+
+Theorem~\ref{thm:self_adjoint_fractal} asserts that $H_P$ and $H_{NP}$ are
+self-adjoint ``if and only if $\alpha_P = \sqrt2$ and
+$\alpha_{NP} = \varphi+\tfrac14$''. Self-adjointness of $H_P$ cannot be
+equivalent to a condition on a different operator's parameter. And a complexity
+class is a set of languages, carrying no fractal dimension without a metric;
+none is supplied, so $\dim_{\text{frac}}(P) = \sqrt2$ and
+$\dim_{\text{frac}}(NP) = \varphi+\tfrac14$ are assignments.
+
+\subsection*{R9.9 --- this chapter and Chapter 7 disagree on the same two numbers}
+
+Chapter~\ref{ch:constants} prints $\lambda_1^{\mathbf{P}} = 0.4327896$ and
+$\lambda_1^{\mathbf{NP}} = 0.5219115$ and subtracts $\mathbf{NP}$ minus
+$\mathbf{P}$; this chapter prints $0.2221441469$ and $0.1681764182$ and
+subtracts $\mathbf{P}$ minus $\mathbf{NP}$. The two chapters disagree on the
+values \emph{and} on which class sits higher. This chapter's values are the ones
+that reproduce the certified gap exactly, and Chapter~\ref{ch:constants}'s
+correction now points here (R7.4). The gap itself is
+$\tfrac{\pi}{10}(\alpha_P^{-1}-\alpha_{NP}^{-1})$: arithmetic about two chosen
+constants, zero exactly when they coincide, and equal to $0.0127$, $0.0280$ or
+$0.0651$ under other resonance values the book assigns.
+
+\subsection*{R9.10 --- the sign of the gap inverts the containment}
+
+On the chapter's own gloss --- ground-state energy as ``the minimum cost of
+existence for a problem in that class'' --- $\lambda_0(H_P) > \lambda_0(H_{NP})$
+says $\mathbf{P}$ problems cost \emph{more} than $\mathbf{NP}$ problems, against
+$\mathbf{P}\subseteq\mathbf{NP}$. The greenbox states this plainly (``P-problems
+have a fundamentally higher minimum energy'') and treats it as the separation.
+The sign is interpreted nowhere.
+
+\subsection*{R9.11 --- the CMB scaling factor: one stated input is four times too large}
+
+$\alpha = (2\pi/N_{\text{eff}}^2)\exp(-(0.95-\text{ch}_2^{\text{cosmic}})/\sigma)
+\eta_{\text{quantum}}$ is stated to equal $5\times10^{-6}$. Substituting the
+chapter's own values --- $N_{\text{eff}} = 3.046$,
+$\text{ch}_2^{\text{cosmic}} = 0.60$, $\sigma = 0.12$,
+$\eta_{\text{quantum}} = 0.847$ --- gives $0.6772 \times 0.05411 \times 0.847 =
+3.10\times10^{-2}$, larger by a factor of $6{,}208$. Across the whole stated
+error bar $0.60\pm0.05$ the range is $2.0\times10^{-2}$ to
+$4.7\times10^{-2}$.
+
+\textbf{Solving for each input in turn identifies the one at fault.} To return
+$5\times10^{-6}$ the inputs would have to be $\sigma = 0.030042$,
+$\text{ch}_2^{\text{cosmic}} = -0.448$, $\eta_{\text{quantum}} =
+1.36\times10^{-4}$, or $N_{\text{eff}} = 239.99$. Only $\sigma$ admits a sensible
+value --- a negative cosmic $\text{ch}_2$ is meaningless, an efficiency of
+$10^{-4}$ is not an efficiency, and $N_{\text{eff}}$ is a measured neutrino
+count. And $0.12 = 3.995 \times 0.030042$: a factor of four to within $0.14\%$.
+At $\sigma = 0.0300$ the formula returns $4.92\times10^{-6}$ and the derivation
+closes.
+
+\textbf{So this is a repair, not a refutation.} The project's own framework
+reviews of 2025-11-11 state emphatically that $\alpha^{*}$ is \emph{derived and
+not fitted} from these four inputs, and correct earlier reviewers who called it
+``a mysterious fitted constant''. That is the right reading, and it makes the
+arithmetic load-bearing: a derivation must produce its result. It does, at
+$\sigma \approx 0.030$. Whether the correction belongs to $\sigma$ itself or to
+the convention it is quoted in --- a four-standard-deviation width reported where
+a standard deviation is used --- is settled by the measurement, not by this
+record. Two exposition gaps stand regardless: $\sigma$ and
+$\eta_{\text{quantum}}$ are used here and defined nowhere in the book, and the
+CMB figure carries no citation.
+
+\subsection*{R9.12 --- the quantum-enhancement figure is seven orders out}
+
+$\eta = \exp((\pi/10)\Delta N)$ at $N = 1000$ gives exponent $16.95$ and
+$\eta = 2.308\times10^{7}$, not the printed $1.31$; $\eta = 1.31$ corresponds to
+$N = 15.93$ qubits. The exponential law survives, the pairing does not. The
+corpus carries bounds on this in
+\texttt{PF/Ch09QuantumEnhancementRefutationAttempt.lean}.
+
+\subsection*{R9.13 --- $\text{ch}_2$ at a zeta zero, and the mean zero spacing}
+
+``Computing $\text{ch}_2$ for each zero using the FRO formula yielded
+$\text{ch}_2(s_n) = 0.95 \pm 10^{-146}$.'' No such formula exists: every form of
+$\text{ch}_2$ in this corpus takes a state, a bundle datum or a density matrix,
+and none takes a complex number. The quoted precision is the precision of the
+\emph{zero} computation carried over to a different quantity. Withdrawn.
+
+Separately, the zero-spacing prediction wrote the mean spacing as
+$2\pi/\log T$; it is $2\pi/\log(T/2\pi)$. At $T = 1000$ those differ by
+$26.6\%$, about fifty times the $0.54\%$ effect being predicted. Corrected.
+
+\subsection*{R9.14 --- ``$\pi/10$ is universal'', and $10_3 = 3_{10}$}
+
+The chapter explains the $10$ in $\pi/10$ as the base-3 numeral for three. If
+that were the reading, $\pi/10$ would be $\pi/3 = 1.0472$; every use in the
+chapter takes $\pi/10 = 0.314159$, including its own
+$\pi/(10\sqrt2) = 0.2221441469$. A numeral is not a number. The universality
+claim is also unfalsifiable: $\pi/15$ counts as an appearance of $\pi/10$
+because $\pi/15 = \tfrac23\cdot\pi/10$, but every rational multiple of $\pi$ is
+a rational multiple of $\pi/10$, so nothing could fail the test.
+
+\subsection*{R9.15 --- the proofs are deferred to unpublished self-citations, twice, and the chapter ships a second bibliography}
+
+Three of this chapter's central claims defer their proofs to
+\cite{cohen2025pvsnp}, an unpublished manuscript by the present author whose
+bibliography entry describes it by the claim it is cited to establish
+(``Spectral gap $\Delta = 0.0539677287 \pm 10^{-8}$ proves P $\neq$ NP''). A
+citation of that shape carries no evidential weight. The chapter additionally
+ships its own \texttt{thebibliography} inside a book with a central
+bibliography, whose first two entries --- ``Manuscript, 2024'' --- duplicate the
+same unpublished work under further keys. The list is retained as printed and
+nothing in this edition rests on those entries.
+
+
+\subsection*{R9.17 --- a withdrawal made in this revision, itself withdrawn}
+
+An earlier pass of this revision removed the paragraph above on the ground that
+the declaration \texttt{IBM\_peaks\_are\_Galois\_conjugates\_in\_Q\_sqrt5}
+asserts that $3/2$ and $\varphi+\tfrac14$ are Galois conjugates of one another,
+which they are not: $3/2$ is rational and so fixed by the non-trivial
+automorphism of $\mathbb{Q}(\sqrt5)$, whose value at $\varphi+\tfrac14$ is
+$(3-2\sqrt5)/4$. That reasoning was applied to the declaration's \emph{name}.
+Its \emph{statement} is a six-part conjunction, reproduced in the chapter above,
+and no clause of it asserts that the two values are conjugates of each other.
+Every clause is proved, axiom-free, in \texttt{PF.lean}'s closure.
+
+Four of the six had in fact been verified independently during this revision ---
+$P(\alpha_{RH}) = 0$, $P(\alpha_{NP}) = 0$, the discriminant identity, and the
+distinctness of the peaks --- and the withdrawal was written anyway. The
+withdrawal is therefore itself withdrawn, and the paragraph is restored.
+
+\medskip
+\noindent\textbf{What was genuinely wrong, and remains corrected.} The original
+paragraph attached the route to this theorem's pair
+$(\alpha_P, \alpha_{NP}) = (\sqrt2,\ \varphi+\tfrac14)$. The declarations
+concern $(\alpha_{RH}, \alpha_{NP}) = (3/2,\ \varphi+\tfrac14)$. Since
+$\mathbb{Q}(\sqrt2)$ and $\mathbb{Q}(\sqrt5)$ are distinct quadratic fields,
+$\sqrt2$ cannot be a root of a quadratic over $\mathbb{Q}(\sqrt5)$, so the pair
+label mattered. The restored paragraph states the correct pair.
+
+\medskip
+\noindent\textbf{On the minimal-polynomial observation.} It remains true that
+$16a^2-24a-11$ is the minimal polynomial of $\varphi+\tfrac14$ over
+$\mathbb{Q}$, so exhibiting it is not by itself a derivation of the value. What
+\texttt{fibre\_20\_iff\_NP\_quadratic} establishes is narrower and is not that
+claim: the fibre equation $(4a-3)^2 = 20$ and the chapter's self-adjointness
+equation are the same polynomial. Two routes arriving at one equation is a
+consistency check the corpus passes; it is recorded here as such, neither more
+nor less.
+
+\medskip
+\noindent\textbf{The rule this entry exists to enforce.} A declaration's name is
+not its statement. Read the statement before ruling on the content --- and
+before removing anything from the manuscript on the strength of a reading. This
+revision removed proved, kernel-checked material once on that mistake; it is
+restored, and the episode is recorded rather than quietly reverted.
+
+\subsection*{R9.18 --- the deferred self-adjointness criterion, and where it was already proved}
+
+Theorem~\ref{thm:self_adjoint_fractal} defers its derivation to
+\cite{cohen2025pvsnp} with the words ``Imposing this condition and analyzing
+the phase factors $e^{i\pi\alpha D_3(n)}$ leads to Diophantine constraints''.
+The criterion is not absent from the corpus. It was proved in the Lean
+companion on 2026-06-06, axiom-free and inside \texttt{PF.lean}'s closure, and
+this chapter had never cited it.
+
+\paragraph{What was already proved, and where.}
+\texttt{PF/TuringEncoding/DigitalSumUnitCircle.lean} carries the unit-circle
+factorisation \texttt{one\_add\_exp\_add\_exp\_two\_factor}, its $K$-th power
+\texttt{one\_add\_exp\_add\_exp\_two\_pow\_factor}, and the generating identity
+$\sum_{n<3^N} z^{D_3(n)} = (1+z+z^2)^N$ as
+\texttt{digitalSum3\_generating\_at\_exp\_I}.
+\texttt{PF/TuringEncoding/WeightedDigitalSumGeneratingFunction.lean} carries the
+reality criterion \texttt{betaIm\_zero\_iff}:
+$\operatorname{Im}\beta = 0 \iff \sin(\pi\alpha) = 0 \lor \cos(\pi\alpha) =
+-\tfrac12$, and \texttt{bare\_route\_structural\_finding}. Both files declare a
+zero project-axiom budget, both are imported by \texttt{PF.lean} (lines 81--91),
+and oleans for both are present on the verification tree.
+
+\paragraph{What the criterion gives.} $\alpha \in \mathbb{Z}$ or
+$\alpha \in \{2/3,\,4/3\} + 2\mathbb{Z}$. Both are rational, so no irrational
+$\alpha$ satisfies it, and in particular neither $\sqrt2$ nor
+$\varphi+\tfrac14$ does. It is satisfied by $\alpha_{YM} = 2$ and
+$\alpha_{\text{Poincar\'e}} = 1$. The tight necessary condition covering both
+branches is $3\alpha \in \mathbb{Z}$.
+
+\paragraph{Three steps that were documentation rather than theorem.}
+\texttt{bare\_route\_structural\_finding} proves
+$\operatorname{Im}\beta = 0 \to (\sin = 0 \lor \cos = -\tfrac12)$ and no more.
+Its docstring goes further --- ``(i) $\sin(\pi\alpha)=0$ forces $\alpha$ to be
+an integer; (ii) $\cos(\pi\alpha) = -1/2$ forces $\alpha = 2/3+2k$ or
+$4/3+2k$ \ldots\ Neither sub-case includes $\sqrt2$ or $\varphi+1/4$'' --- and
+\texttt{PF/AlphaLayerSeparation.lean} relies on the conclusion that the bare
+route ``forces $\alpha \in \mathbb{Q}$, which excludes every member of the
+twisted triple''. Integrality, the $2/3$--$4/3$ classification, and the two
+exclusions are load-bearing for that capstone and were carried in comments. They
+are stated and proved, with the sufficient direction added, in
+\texttt{PF/TuringEncoding/BetaRealityForcesRationalAlpha\_2026\_12\_16.lean}.
+That file was elaborated on 2026-12-16 against the warm olean tree, toolchain
+\texttt{leanprover/lean4:v4.24.0-rc1}, with zero errors and zero warnings; all
+eleven theorems report \texttt{[propext, Classical.choice, Quot.sound]} and no
+project axioms. It is not yet imported by \texttt{PF.lean}, because a
+multi-day closure build was in flight on the verification box; the import is
+the only remaining step and belongs after that build reports. Until then the
+declarations are checked but outside the closure, and this entry states that
+distinction rather than eliding it.
+
+\paragraph{Scope.} This closes the bare generating-function route only. The
+2026-06-06 file had itself identified that route as the wrong locus and
+directed the reduction to the fractal-metric kernel
+$V_P(x,y) = \sum a^{-n}\cos(\pi\alpha^{n}d(x,y))$, with $\alpha^{n}$ inside the
+cosine; that object is untouched. Nothing here shows $16a^2-24a-11=0$ to be
+underivable, and nothing here bears on the provenance of $\alpha_P$ and
+$\alpha_{NP}$, which are measured values. A derivation gap is not a provenance
+defect.
+
+\medskip
+\noindent\textbf{Superseded within this revision, reproduced so the error is
+visible.} An earlier pass of this entry asserted three things that are wrong,
+and they are withdrawn:
+
+\begin{enumerate}
+\item That the derivation ``has now been carried out'' by this revision. It was
+carried out on 2026-06-06 in the kernel; this revision supplies the citation
+the chapter lacked, and the two directions listed above.
+\item That ``requiring reality at every truncation $K$, as the continuum limit
+demands, leaves $H$ self-adjoint $\iff \alpha \in \mathbb{Z}$.'' False. On the
+cosine branch $\beta = 0$, and $0^K = 0$ is real for every $K$, so that branch
+survives every truncation. The solution set is
+$\mathbb{Z} \cup (\{2/3,4/3\}+2\mathbb{Z})$ at every $K$, not $\mathbb{Z}$.
+\item That ``the mechanism cannot produce $16a^2 - 24a - 11 = 0$ under any
+choice of encoding or domain'', on the ground that $\cos \pi x$ is
+transcendental for algebraic irrational $x$ by Gelfond--Schneider. The
+transcendence claim is correct --- if $\cos \pi x$ were algebraic then
+$\zeta = e^{i\pi x}$ would satisfy $\zeta^2 - 2(\cos \pi x)\zeta + 1 = 0$ over an
+algebraic field and so be algebraic, contradicting Gelfond--Schneider applied to
+$(-1)^x$ --- but the conclusion drawn from it was too strong. It rules out the
+bare phase-reality route, which was already known to be closed. It does not rule
+out the fractal-metric kernel route, where the quantity is
+$\sum a^{-n}\cos(\pi\alpha^{n}d)$: a sum of transcendentals may be algebraic.
+\end{enumerate}
+
+\subsection*{R9.20 --- the Galois pair named $\alpha_P$, which is not in it}
+
+\textbf{Published statement.} The ``MEASURED, AND CERTIFIED'' item offered, as
+independent corroboration of the two measured constants, ``an independent
+IBM-Quantum route in which the pair are Galois conjugates over
+$\mathbb{Q}(\sqrt5)$'', the pair named being
+$(\alpha_P, \alpha_{NP}) = (\sqrt2,\ \varphi+\tfrac14)$.
+
+\textbf{Defect.} Of that pair the statement is false, and not marginally.
+$\sqrt2 \notin \mathbb{Q}(\sqrt5)$. The minimal polynomial of
+$\varphi+\tfrac14$ over $\mathbb{Q}$ is $16x^2-24x-11$, whose other root is
+$(3-2\sqrt5)/4 = -0.36803398875$, not $\sqrt2$; evaluated at $\sqrt2$ that
+polynomial gives $21-24\sqrt2 = -12.941125497$. And
+$\alpha_P = \sqrt2$ is not a root of the $\mathbb{Q}(\sqrt5)$ quadratic
+$P(a) = 4a^2 - (9+2\sqrt5)a + (9+6\sqrt5)/2$ either:
+$P(\sqrt2) = 0.155726550805$. The two polynomials must not be conflated: the
+$0.1557\ldots$ belongs to the $\mathbb{Q}(\sqrt5)$ quadratic, not to the rational
+minimal polynomial.
+
+\textbf{Disposition.} The underlying theorem is real and is about a
+\emph{different} pair. \texttt{PF/IBMPeaksGaloisPair.lean} proves that
+$\alpha_{RH} = 3/2$ and $\alpha_{NP} = \varphi+\tfrac14$ are the two roots of
+$P$, equivalently the $c = 9$ and $c = 20$ fibres of $(4a-3)^2 = c$, with
+\texttt{\#print axioms} at the three-axiom bar. Both root identities, the fibre
+identities and the discriminant identity were re-verified symbolically for this
+entry. The chapter now names $\alpha_{RH}$, states that $\alpha_P$ is not a
+root, and no longer calls the surviving pair conjugates --- see R9.17, which
+settles separately that the declaration's \emph{name} over-claims and that no
+clause of its statement asserts conjugacy.
+
+Two limits on what the surviving fact can be offered as. First, both roots lie
+in the base field --- $3/2 \in \mathbb{Q} \subset \mathbb{Q}(\sqrt5)$ and
+$\varphi+\tfrac14 = \tfrac34 + \tfrac{\sqrt5}{2}$ --- so $P$ splits over
+$\mathbb{Q}(\sqrt5)$, as $4\,(a-\tfrac32)(a-\tfrac34-\tfrac{\sqrt5}{2})$, and
+its Galois group over that field is trivial. \emph{Two distinct roots lying in
+the base field are not Galois conjugates over that field.} The file's own
+discriminant clause is what makes this explicit: it proves
+$(9+2\sqrt5)^2 - 16\cdot\tfrac{9+6\sqrt5}{2} = (2\sqrt5-3)^2$, a perfect square
+in $\mathbb{Q}(\sqrt5)$, which is precisely the condition under which the roots
+fail to be conjugate. Second, and for the same reason, ``the two values are the
+roots of a single $\mathbb{Q}(\sqrt5)$ quadratic'' carries no information on its
+own: any two elements of a field are the two roots of a quadratic over that
+field. The content of the file is the fibre reformulation, and in particular
+\texttt{fibre\_20\_iff\_NP\_quadratic}, that $(4a-3)^2 = 20$ is equivalent to
+$16a^2-24a-11 = 0$ --- which is the defining relation of $\varphi+\tfrac14$.
+Whether that equation is reached in this chapter independently of setting
+$\alpha_{NP} := \varphi+\tfrac14$ is the question R9.18 addresses, and this entry
+makes no claim about it.
+
+This defect was repeated in the preface to this record, under ``the algebra, in
+the kernel'' and ``Route 2'', and is corrected there in step.
+
+\subsection*{R9.19 --- withdrawn passages of this chapter, reproduced in full}
+
+This revision is governed by the rule that nothing is deleted: withdrawn
+material is reproduced at the back and marked in the text. An audit of this
+chapter against its published bytes found 8 passages withdrawn during the
+earlier pass of this revision whose text had survived nowhere --- neither in
+the revised chapter nor in this record. The loss belongs to this revision, not to what was published. All 8 are reproduced verbatim below, each followed by
+a note of what the revision found wrong with it. No claim here is new; the
+entry exists so that the published wording remains available to a reader
+checking this edition against the last one.
+
+\begin{quote}
+\textbf{Step 4:} The factor $\pi/10$ emerges from the normalization of the Timeless Field $\mathcal{T}_\infty$ and appears universally across all operators derived from it.
+\end{quote}
+
+\noindent\emph{Proof step of the spectral-gap theorem. The attribution of $\pi/10$ to a normalisation of $\mathcal{T}_\infty$ is not derived anywhere in the chapter; see R9.14 for the $10_3 = 3_{10}$ reading and its arithmetic.}
+
+\medskip
+
+\begin{quote}
+\textbf{🟢 Interpretation:} Think of $H_P$ and $H_{NP}$ as energy landscapes for computational problems. The ground state energy is the minimum "cost" of existence for a problem in that class. We've shown P-problems have a fundamentally higher minimum energy than NP-problems, meaning they're distinct landscapes that can't be transformed into each other. This proves P $\neq$ NP.
+\end{quote}
+
+\noindent\emph{Concluded ``This proves P $\neq$ NP'' from a difference of two ground-state values. The chapter establishes no link between those values and the complexity classes, and the inference is withdrawn.}
+
+\medskip
+
+\begin{quote}
+\textbf{🟡 Significance:} The spectral gap $\Delta = 0.054$ is the quantitative measure of separation between P and NP. It's not infinite (which would mean trivial separation) nor infinitesimal (which would suggest potential equality), but a finite, well-defined constant arising from the fractal structure of computation.
+\end{quote}
+
+\noindent\emph{Quotes the gap as $\Delta = 0.054$. Three mutually inconsistent values for this gap ship in the corpus ($0.0891219046$, $0.0539677287$, $0.08127$); only $0.0539677287$ is consistent with $\alpha_{NP} = \varphi+\tfrac14$.}
+
+\medskip
+
+\begin{quote}
+This remarkable result connects cosmological observations (neutrinos, CMB) to pure mathematics (prime numbers), mediated by consciousness quantification. The universal consciousness threshold $\sigma_c = 0.95$ appears across all domains—Hodge algebraicity, CMB anomalies, neural coherence, and Riemann zeros—as documented in \cite{cohen2025universal}.
+\end{quote}
+
+\noindent\emph{Asserts that $\sigma_c = 0.95$ ``appears across all domains''. The threshold's provenance is treated in the provenance section of this record; the cross-domain universality is not established in this chapter.}
+
+\medskip
+
+\begin{quote}
+This factor $\pi/10 \approx 0.314159$ is the natural frequency of the Timeless Field, arising from the interplay between the transcendental constant $\pi$ and the fractal base-3 structure ($10_3 = 3_{10}$ in base-3).
+\end{quote}
+
+\noindent\emph{The $10_3 = 3_{10}$ gloss is incompatible with every numerical use of $\pi/10$ in the chapter; see R9.14.}
+
+\medskip
+
+\begin{quote}
+\textbf{Mechanism 1: Self-Adjointness.} The operator $T_N$ is self-adjoint only when $\text{ch}_2 = 0.95$. Self-adjoint operators on Hilbert spaces have purely real spectra. The correspondence $R_f \leftrightarrow \zeta$ at this consciousness value ensures $\zeta$ zeros map to operator eigenvalues, which must be real. For $\zeta(s)$ on the critical line, $s = 1/2 + it$ with real $t$, the functional equation $\zeta(s) = \zeta(1-s)$ combined with self-adjointness forces all zeros to this line.
+\end{quote}
+
+\noindent\emph{Asserts $T_N$ is self-adjoint only at $\text{ch}_2 = 0.95$ and that this forces the zeros onto the critical line. No self-adjointness computation is given; the one the corpus does specify is carried out in R9.18 and yields $\alpha \in \mathbb{Z}$.}
+
+\medskip
+
+\begin{quote}
+These three mechanisms—self-adjointness, fractal symmetry, consciousness suppression—combine to rigorously constrain all zeros to $\Re(s) = 1/2$.
+\end{quote}
+
+\noindent\emph{Claims the three mechanisms ``rigorously constrain all zeros''. None of the three is established in the chapter.}
+
+\medskip
+
+\begin{quote}
+For $N_{\text{qubits}} = 1000$, this gives $\eta \approx 1.31$, a 31\% speedup detectable with existing hardware.
+\end{quote}
+
+\noindent\emph{The pairing of $N = 1000$ with $\eta \approx 1.31$ is refuted by the chapter's own exponential law; see R9.16, which records the twelve-order discrepancy and the six axiom-free theorems establishing it.}
+
+\subsection*{R9.16 --- verification status of this chapter}
+
+Recorded in the chapter. What survives is the abscissa result
+$\sigma(\alpha) = \log_3|1+2\cos(\pi\alpha)|$, kernel-verified, which is both a
+genuine theorem from the chapter's own digit structure and the structural reason
+the correspondence it claims cannot hold.
+
+\medskip
+\noindent\textbf{Withdrawn and corrected material, reproduced in full.}
+
+\begin{quote}
+\par\medskip\noindent \textbf{Verification status (2026-07-23).}
+To hold this chapter to the standard of the machine-checked corpus:
+\begin{itemize}
+\item \textbf{ASSERTED (not derived)} --- the self-adjointness values $\alpha_P=\sqrt{2}$ and $\alpha_{NP}=\varphi+\tfrac14$ (Theorem~\ref{thm:self_adjoint_fractal}) and the universal factor $\pi/10$ (Theorem~\ref{thm:universal_frequency}). Per \texttt{codex/DERIVATION\_ANALYSIS\_alpha\_NP.md}, $\varphi+1/4$ is a numerically-supported conjecture with four open derivation gaps (no explicit $G_{NP}(z)$, no first-principles reality condition, no derivation of the additive $1/4$, no formal $\varphi$--certificate link).
+\item \textbf{CONDITIONAL REDUCTION (not a proof)} --- ``$\mathbf{P}\neq\mathbf{NP}$ via spectral gap'' (Theorem~\ref{thm:pvsnp_spectral}). The theorem's own text is explicit: the conclusion holds only \emph{conditional on} the empirical spectral-truncation value $\lambda_0(H_{NP})\approx0.1330$, which does \emph{not} match the certified closed form $\pi/(10(\varphi+1/4))\approx0.1682$. This is not a resolution of the Millennium problem.
+\item \textbf{CONDITIONAL REDUCTION (not a proof)} --- the Spectral--Zeta correspondence and the Critical-Line constraint (Theorems~\ref{thm:spectral_zeta}, \ref{thm:critical_line}). They reduce the Riemann Hypothesis to unproven propositions about the consciousness-modified operator $T_N$ at $\text{ch}_2=0.95$; RH is not established here.
+\item \textbf{EMPIRICAL / ASSERTED} --- the consciousness scaling factor $\alpha=5\times10^{-6}$ ``from CMB'' (Lemma~\ref{lem:alpha_scaling}) chains several estimated cosmological inputs and is not a derivation. The barrier-circumvention claim (Theorem~\ref{thm:barrier_bypass}) is a framework-internal argument, not machine-checked.
+\item \textbf{ASSERTED --- refuted at the stated numerical close (added
+2026-10-05)} --- the quantum-enhancement signature of \S``Experimental
+Signatures''. The law $\eta = \exp((\pi/10)\Delta N_{\text{qubits}})$ evaluated
+at the chapter's own $\Delta = 0.0891219046$ and $N = 1000$ gives
+$1.444\times10^{12}$, not the printed $\eta\approx1.31$ --- an error of twelve
+orders of magnitude, in the direction of \emph{understating} the chapter's own
+formula. Six axiom-free theorems in
+\texttt{PF/Ch09QuantumEnhancementRefutationAttempt.lean} establish
+$\eta(1000) > 10^{11}$, strict monotonicity in the qubit count, and
+$1.31 < \eta(10)$, which together place the qubit count yielding $1.31$ strictly
+below ten. The conclusion is unchanged under the certified closed-form $\Delta =
+0.0539677$ ($\eta(1000) = 2.308\times10^{7}$, $\eta=1.31$ at $N=15.93$). The
+exponential law survives; the pairing of $N=1000$ with $1.31$ does not.
+\item The ``150-digit'' and $10^{-12}$ numerical confirmations are internal computations of the framework's own constructs, not independent verification of P vs NP or RH.
+\end{itemize}
+\emph{Only the operator-algebra substrate of $\mathcal{T}_\infty$ (Ch~\ref{ch:timeless-field}) is kernel-verified; nothing in this chapter is.}
+
+\end{quote}
+
+\begin{quote}
+\par\medskip\noindent \textbf{Verification update (2026-08-06): Theorem~\ref{thm:spectral_zeta} is
+FALSE --- twice internally, and once numerically.}
+The 2026-07-23 ledger files the Spectral--Zeta correspondence under
+\textbf{CONDITIONAL REDUCTION}, i.e.\ true-but-unproved-in-context. It is not
+unproved. The stated identity
+\[
+  R_f(3/2,s) \;=\; \frac{\zeta(s)\,\Phi_c(s)}
+                        {\prod_{k=0}^{\infty}\cos\!\bigl(\tfrac{\pi}{2}\cdot 3^{-k}\bigr)},
+  \qquad
+  \Phi_c(s)=\exp\!\Bigl(\tfrac{\pi}{10}\,\mathrm{ch}_2\,|s-\tfrac12|^2\Bigr)
+\]
+cannot hold, for three independent reasons.
+
+\begin{itemize}
+\item \textbf{ILL-POSED --- the denominator is zero.} The $k=0$ factor of the
+infinite product is $\cos(\pi/2\cdot 3^{0})=\cos(\pi/2)=0$ exactly. The product
+therefore vanishes and the right-hand side is undefined for \emph{every}~$s$.
+No choice of $\mathrm{ch}_2$ repairs this; the defect is in the normalizing
+constant, not in the correction factor. (The product from $k=1$ onward does
+converge, to $\approx 0.8480$ --- so the intended object was presumably
+$\prod_{k\ge1}$.)
+\item \textbf{ILL-POSED --- the correction does not vanish on the critical
+line.} At $s=\tfrac12+it$ we have $|s-\tfrac12|=|it|=t$, so
+$|s-\tfrac12|^2=t^2$, not $0$. With $\mathrm{ch}_2=0.95$ the factor is
+$\Phi_c=\exp(0.2985\,t^2)$: at the first zeta zero $t=14.1347$ this is
+$7.87\times10^{25}$, and at the second $t=21.0220$ it is $1.91\times10^{57}$.
+The claim that ``the correction vanishes at $s=1/2+it$'' --- on which the
+asserted \emph{bijection} between $R_f$ zeros and $\zeta$ zeros depends ---
+would require $|\Real(s)-\tfrac12|$, a different quantity from the one written.
+\item \textbf{REFUTED NUMERICALLY.} Independently of the two defects above, the
+conclusion is false. At $\alpha=3/2$ the phase is $(-i)^{D_3(n)}$ and the exact
+digit-block identity gives partial sums of modulus~$1$, so the abscissa of
+convergence is $0$ and direct summation \emph{on} the critical line is valid.
+At the first five zeta zeros,
+$|R_f(3/2,\tfrac12+i\gamma)| = 0.6187,\ 1.5462,\ 1.7966,\ 1.1359,\ 1.6266$,
+stable across $n<3^{13}$ and $n<3^{15}$. Not one is zero. Conversely
+$R_f(3/2,\cdot)$ has near-zeros on the line at $t\approx 2.75,\ 11.0,\ 19.75,
+\ 29.0,\ 31.75$, none of which is a zeta ordinate. The map is not a bijection
+in either direction. This is the same computation that refutes the ch03
+RH-resonance theorem (Theorem~\texttt{thm:rh-resonance}); ch09:202 restates that
+claim in a dressed form, and inherits its refutation.
+\end{itemize}
+
+\noindent \textbf{Consequence for the chapter's thesis.} This chapter is the
+bridge in the chain ch03 $\to$ ch09 $\to$ ch20: it is where $R_f$ is supposed
+to become a spectral object carrying $\zeta$'s zeros. That bridge is not merely
+unbuilt --- its stated span is refuted. The Critical-Line constraint
+(Theorem~\ref{thm:critical_line}), which reduces RH to propositions about the
+consciousness-modified $T_N$ at $\mathrm{ch}_2=0.95$, rests on the same
+correspondence and should be read as carrying no force until a replacement
+identity is stated and checked.
+
+\noindent \textbf{What survives, and where the real mechanism now sits.} The
+digit structure this chapter invokes does yield a genuine theorem, just not
+this one. The same identity gives the abscissa of convergence of
+$R_f(\alpha,\cdot)$ in closed form, $\sigma(\alpha)=\log_3|1+2\cos(\pi\alpha)|$
+(r212, \texttt{PF/SigmaAbscissa\_r212.lean}, kernel-verified). Note
+$\sigma(3/2)=0$: at the chapter's own critical coupling, $R_f(3/2,\cdot)$ has
+its rightmost singularity at $\Real(s)=0$, \emph{not} a pole at $s=1$ like
+$\zeta$. The two functions do not even share an abscissa, which is the
+structural reason no identity of the above shape can hold.
+
+\noindent Script: \texttt{codex/rf\_falsification\_checks\_2026-08-06.py}.
+Record: \texttt{codex/AUDIT\_RESPONSE\_2026-08-06.md} \S2.1, \S3.
+
+\end{quote}
+
+\begin{quote}
+\par\medskip\noindent \textbf{Verification update (2026-08-08): Step 2 is independently wrong ---
+and the scaling property it cites gives the correct identity exactly. This one
+is a REPAIR.}
+The proof sketch above has a second defect, separate from the two in
+Theorem~\ref{thm:spectral_zeta} itself. Step~2 writes
+\[
+  \mathcal{G}(\alpha,s)
+  \;=\; \prod_{k=0}^{\infty}\Bigl(1+\frac{e^{i\pi\alpha}}{3^{ks}}
+        +\frac{e^{2i\pi\alpha}}{3^{ks}}\Bigr)\cdot
+        \mathcal{G}_{\mathrm{prim}}(\alpha,s),
+\]
+citing $D_3(3^k n)=D_3(n)$.
+
+\begin{itemize}
+\item \textbf{THE CITED PROPERTY IS TRUE. THE CONSEQUENCE IS NOT.} The claimed
+product takes a \emph{different value for every} $\alpha$ --- its $k=0$ block
+$1+e^{i\pi\alpha}+e^{2i\pi\alpha}$ equals $3$ at $\alpha=0$ and $1$ at
+$\alpha=1$ --- whereas the true ratio
+$\mathcal{G}/\mathcal{G}_{\mathrm{prim}}$ is $\alpha$-\emph{independent}, equal
+to $(1-3^{-s})^{-1} = 1.0685473441$ at $s=4$ for \emph{all} $\alpha$. An
+$\alpha$-dependent factor cannot equal an $\alpha$-free one.
+\item \textbf{THE CORRECT IDENTITY, EXACT.} Every $n\ge 1$ factors uniquely as
+$n=3^{j}m$ with $3\nmid m$, and $D_3(3^{j}m)=D_3(m)$. Summing the resulting
+geometric series in $j$ gives, for every $\alpha$ and every $\Real(s)>1$,
+\[
+  \boxed{\;(1-3^{-s})\,\mathcal{R}_f(\alpha,s)
+    \;=\; \sum_{n\ge 1,\ 3\nmid n} \frac{e^{i\pi\alpha D_3(n)}}{n^{s}}\;}
+\]
+Verified numerically to $2\times10^{-16}$, and now \textbf{kernel-verified}:
+\texttt{euler\_factor\_three\_nat}, \texttt{PF/EulerFactorThree\_r214.lean},
+axioms exactly $[\texttt{propext},\texttt{Classical.choice},\texttt{Quot.sound}]$.
+The $\alpha$-independence is a theorem in the same file
+(\texttt{euler\_ratio\_independent\_of\_alpha},
+\texttt{euler\_factor\_unique}), and the contradiction with Step~2 is
+discharged unconditionally by \texttt{ch09Factor\_not\_alpha\_free}.
+At $\alpha=0$ it reduces to the classical
+$(1-3^{-s})\zeta(s)=\sum_{3\nmid n} n^{-s}$ against mathlib's own
+\texttt{riemannZeta} (\texttt{euler\_factor\_three\_zeta}).
+\item \textbf{ONE EULER FACTOR, AT $3$, AND NO OTHERS.} There is no product over
+other primes, because $D_3$ is additive on base-3 \emph{digits} and never on
+prime factorisations: $D_3(6)=2$ while $D_3(2)+D_3(3)=3$, and $D_3(10)=2$ while
+$D_3(2)+D_3(5)=5$. This too is in the kernel
+(\texttt{rfTerm\_not\_multiplicative}).
+\item \textbf{SCOPE OF THE REPAIR.} Step~2 is one load-bearing step of
+Theorem~\ref{thm:spectral_zeta}, which also rests on the ``consciousness
+correction factor'' $\Phi_c(s)$. Fixing Step~2 does \emph{not} rescue the
+theorem; the refutation recorded in the 2026-08-06 entry above stands
+unchanged. What is recovered is a correct, $\alpha$-uniform structural identity
+that the chapter was reaching for.
+\end{itemize}
+
+\noindent Record: \texttt{codex/STEELMAN\_2026-08-06.md} \S1.
+
+\textbf{Summary and Forward Connections}
+
+\textbf{What We've Shown}
+
+\end{quote}
+
+\subsection*{R9.21 --- the summary asserted what this chapter's own closing
+subsection marks REFUTED}
+
+\textbf{Published statements.} The subsection \emph{What We've Shown} opened
+``In this chapter, we have established:'' and listed, among seven items:
+
+\begin{verbatim}
+  2. P vs NP reduces to a spectral gap problem:
+     Delta = 0.054 > 0 proves P != NP
+  3. The Riemann Hypothesis follows from consciousness
+     quantification at ch_2 = 0.95
+  6. Experimental verification to 150 digits confirms
+     theoretical predictions
+  7. Historical proof barriers are bypassed through
+     consciousness-mediated topology
+\end{verbatim}
+
+\noindent \emph{Looking Forward} then opened ``The spectral unity established
+here extends beyond P vs NP and RH:'' and offered four connections:
+
+\begin{verbatim}
+  Chapter 10: ... proving global existence and smoothness by
+     showing turbulence is incomplete consciousness
+     crystallization.
+  Chapter 11: ... providing the 14D -> 4D projection that
+     resolves gauge anomalies.
+  Chapter 22: The digital sum function D_3(n) reappears in
+     algebraic geometry, determining which Hodge classes are
+     algebraic via spectral concentration.
+  Chapter 26: The scaling factor alpha = 5 x 10^-6 ... explains
+     the Hubble tension and resolves sigma_8 anomalies.
+\end{verbatim}
+
+\noindent closing: ``The spectral continuum of truth across computation,
+geometry, and consciousness unifies not just two millennium problems but the
+entire edifice of mathematical physics.'' The Glossary's Riemann Hypothesis
+entry read ``Proven here through self-adjoint operator construction.''
+
+\textbf{The defect.} The list is contradicted inside its own chapter. The
+subsection that closes this chapter, \emph{Verification status: the bridge, and
+what is left of it}, marks the Spectral--Zeta correspondence \textbf{REFUTED}
+(R9.16). A disclaimer at the end does not repair an unconditional claim at the
+beginning, and here the disclaimer was already present --- the chapter asserted
+the result and withdrew it.
+Item~5 of this very list had already been repaired (R9.14); the correction
+stopped four items short.
+
+Taken individually: item~2's separation is not established anywhere in this
+book. Its arithmetic, read exactly, is sound and says nothing: the line asserts
+$\Delta = 0.054 > 0$, and $0.054$ is $0.0539677286783884$ rounded to three
+significant figures, so the inequality it states --- that the gap is positive
+--- is true and is not a separation. \emph{This entry previously said the figure
+failed a $> 0.054$ threshold. It does not: no such threshold appears on that
+line.} The threshold is Chapter~\ref{ch:verification}'s success criterion
+``Gap $\Delta > 0.054$'', which $0.0539677287$ really does fail, and that is
+R34.6's finding, not this one. Item~3 is contradicted by Chapter~\ref{ch:riemann-hypothesis}'s own
+Remark \emph{Status of the reduction} (``a conditional reduction, not a
+resolution'', R20.2/R20.5), by the Riemann convergence appendix (``the Riemann
+Hypothesis is not proved here'', RJ.2), and by
+Chapter~\ref{ch:spectral-foundations}'s listing of it as a hypothesis (R16.7).
+Item~6 describes a check of arithmetic: high-precision evaluation reproduces
+closed forms, which tests the closed forms and not the operator identification
+they are asserted to come from. Item~7 is the one that needs care, and the
+reason it is reworded rather than struck: the three barriers \emph{are}
+addressed at length, in this chapter at \emph{Relativization, Natural Proofs,
+Algebrization} and in Chapter~\ref{ch:p-vs-np}. The defect is not silence about
+them. It is that evading a barrier is reported as having achieved the
+separation, when a barrier result says only which \emph{methods} cannot settle
+the question.
+
+The forward list repeated the pattern. Global existence for Navier--Stokes is
+not proved: Chapter~\ref{ch:navier-stokes} calls its own reduction conditional
+and heuristic, and RH.5 records that its no-blow-up theorem rests on a
+uniform-in-$T$ vorticity bound that is not established.
+Chapter~\ref{ch:geometric_unity} states in its own text that none of its seven
+items is established there, so no gauge anomaly is resolved. And the third
+bullet carried the wrong chapter: ``Chapter 22'' is Navier--Stokes, which is
+already the first bullet, so the list named Navier--Stokes twice and the Hodge
+conjecture not at all. Verified against the build's \texttt{main.aux}:
+\texttt{ch:navier-stokes} is Chapter 22 and \texttt{ch:hodge-conjecture} is
+Chapter 25.
+
+\textbf{Disposition.} The lead-in no longer says ``established''. Items 2, 3, 6
+and 7 state their actual status; the four forward connections state the status
+each target chapter gives itself and now resolve by label rather than by a
+typed-in number; and the closing sentence is replaced by what the recurrence of
+one normalisation actually supports. The Glossary's Riemann Hypothesis entry
+now reads \textbf{Not solved here}, on the model of the Yang--Mills entry
+(R23.6). Nothing in this chapter's mathematics is changed by any of it: what
+changes is the status each result is reported at. The four items were found by
+widening a sweep for ``solved here'' to include ``proved here'' and ``proven
+here'' --- the narrower pattern could not see any of them, which is why the
+earlier pass of this revision reported the chapter clean.
+
+\textbf{A note on this record's own typesetting, kept separate from the
+above.} Two lines of R9.19's reproduced material in this part,
+\texttt{\textbackslash section\{Summary and Forward Connections\}} and
+\texttt{\textbackslash subsection\{What We've Shown\}}, were inside a
+\texttt{quote} block rather than a \texttt{verbatim} one. Non-starred
+sectioning commands execute there, so instead of reproducing Chapter 9's
+headings the record was printing its own: the build's contents carried a
+section numbered \texttt{.99}, \emph{Summary and Forward Connections}, at
+page 897, inside the Revision Record. The wording is preserved exactly and only
+the command is changed, so the passage now reproduces. An audit of every
+non-starred sectioning command in all 47 record parts found no others inside a
+\texttt{quote} block: the three in \texttt{appF} and the one in \texttt{appD}
+are inside \texttt{verbatim}, where they are inert. The four \texttt{paragraph}
+commands in this part do execute, and are meant to --- they are authored record
+prose, and they are why this part contributes four \texttt{paragraph} lines to
+the contents at pages 889--890. This defect belongs to the revision,
+not to what was published.
+
+\subsection*{R9.22 --- the error bars Chapter~\ref{ch:p-vs-np} withdrew were still
+printed here}
+
+\textbf{The defect.} After the 2026-12-24 pass, Chapter~\ref{ch:p-vs-np} and
+Appendix~\ref{app:numerical} state that the two reported figures carry no
+established error bound. This chapter went on printing bars on the same
+figures --- $\pm 10^{-10}$ at the opening and $\pm 10^{-12}$ in the results
+list --- so the book contradicted itself on its own central numbers. Checked
+before correcting: the assembled revision record contains \emph{zero}
+occurrences of these strings with a bar, so these were live assertions and not
+quotations being withdrawn.
+
+\textbf{A second defect at the same site.} The opening introduced the figures as
+``obtained by computational validation across 143 problems at ten-digit
+precision''. They were not. Chapter~\ref{ch:p-vs-np} records that the coherence
+panel does not validate them: its \texttt{peak\_alpha} column takes 89 distinct
+values and does not cluster on these two. The provenance claim is withdrawn with
+the bar.
+
+\textbf{The $\pm 10^{-12}$ was the tighter of the two, and the less supported.}
+It was attributed to ``direct computation using variational methods''. No dataset
+for such a computation is cited anywhere in this book. Appendix~H withdrew the
+same figure from its own table, for the reason that the twelve-place values
+printed there are the closed forms rounded --- the rounding step of an exact
+evaluation, not a measurement uncertainty.
+
+\textbf{Disposition.} Both sites now use the separated notation of
+Remark~\ref{rem:three-quantities}: $\widehat{g}_P$, $\widehat{g}_{NP}$ for the
+reported decimals and $g_P$, $g_{NP}$ for the formula values, with
+$\lambda_0(H_\bullet)$ reserved. No number changed. What changed is that the
+figures are no longer presented as measurements of an operator spectrum with a
+certified precision.

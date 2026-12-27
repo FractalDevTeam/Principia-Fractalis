@@ -1,0 +1,653 @@
+\section*{Chapter 19 --- Physical Applications of Spectral Theory}
+
+This chapter is a tour of predictions, and the predictions are arithmetic, so
+every displayed observable in it was recomputed from the chapter's own formula
+and its own inputs on 2026-12-18. Six of them do not come out: the Riemann-zero
+mass formula overshoots the three charged leptons by seventeen to twenty-one
+orders of magnitude; the $\Lambda_{\text{QCD}}$ chain printed three wrong
+numbers on its way to the right answer; the $\alpha^{-1}$ sum misses by
+$21.93$, which the chapter itself says; one bracket is not dimensionless and is
+contradicted by the estimate drawn from it two paragraphs later; one sum has no
+convergence factor and so has no amplitude; and the consciousness coupling
+$\alpha_C$ takes three incompatible values inside this book, one of them an
+area. Seventeen entries follow, plus the status entry. The
+K\"all\'en--Lehmann section is other people's theorem, cited and not claimed,
+and this revision does not touch it. Nothing is deleted, and no prediction is
+removed for being bold --- the one that could be repaired, the QCD scale, was
+repaired rather than withdrawn.
+
+\medskip
+\noindent\textbf{What the kernel holds for this chapter, which is almost
+nothing.} Not one claim original to this chapter is carried by a Lean theorem,
+and this part says ``states'' and ``gives'' throughout rather than ``proved''. A
+naming sweep of
+\texttt{PF\_Lean4\_Code/PF} on 2026-12-18 over
+\texttt{quasinormal|qnm}, \texttt{gaugeUnification|M\_GUT|GUTScale} and
+\texttt{alphaC|consciousnessCoupling|alpha\_C} returns, respectively, nothing,
+nothing, and only \texttt{alphaCanonical}-family declarations that are about the
+scaling parameter $3/2$ and not about any consciousness coupling; the two files
+matching \texttt{yukawa} are about the screened Green's function
+$e^{-mr}/(4\pi r)$ and a Lagrangian coupling \texttt{g\_psiC}, neither of which
+is a fermion Yukawa. The single Lean object that does touch this chapter is
+\texttt{LambdaQCDCandidateSubstrateConjecture}
+(\texttt{PF/Priority3SubstrateDischarge.lean}:120), and it carries a
+\texttt{VACUITY BANNER: typed citation carrier, no mathematical content} on the
+line above its own definition. So this part says what formulas \emph{give}, and
+reserves ``proved''.
+
+\subsection*{R19.1 --- the objectives said the masses were derived}
+
+\textbf{Published statement.} The fifth chapter objective:
+\begin{quote}
+``\textbackslash item Derive particle masses from the Riemann zeros''
+\end{quote}
+
+\textbf{The defect.} The chapter does not derive them. The object in question is
+stated as a \emph{conjecture} fourteen pages later
+(Conjecture~\ref{conj:masses-from-zeros}), the correspondence it proposes is
+refuted by its own numbers (R19.6), and no Lean declaration carries it.
+
+\textbf{Disposition.} ``State and test the Riemann-zero mass formula, which is a
+hypothesis''. The test is the objective now, and the chapter performs it.
+
+\subsection*{R19.2 --- ``our claim'' and ``demonstrates'', two sites}
+
+\textbf{Published statements.} The closing line of the opening intuitive box and
+the sentence immediately after it:
+\begin{quote}
+``Our claim: All spectra ultimately derive from the spectrum of the Timeless
+Field $\mathcal{T}_\infty$.''
+
+``This chapter demonstrates this grand unification through concrete examples.''
+\end{quote}
+
+\textbf{The defect.} ``Demonstrates'' names something the chapter does not do to
+a claim of that size. What follows is six worked examples, of which one
+(K\"all\'en--Lehmann) is a cited theorem about spectra in general and five are
+proposals of this framework.
+
+\textbf{Disposition.} ``Hypothesis of this framework: All spectra ultimately
+derive \ldots'' and ``This chapter tests that hypothesis on concrete examples;
+it does not establish it.'' The content of the proposal is unchanged and the
+examples are unchanged.
+
+\subsection*{R19.3 --- the consciousness-modified spectral density, and the first of three $\alpha_C$}
+
+\textbf{Published statement.}
+Theorem~\ref{thm:consciousness-modifies-spectral-density}, stated as a theorem:
+\begin{quote}
+``\textbf{Theorem (Consciousness Modifies Spectral Density).} In the presence of
+consciousness, the spectral density becomes:''
+\[
+\rho_C(\mu^2) = \rho_0(\mu^2) \left[ 1 + \alpha_C
+\int_{\text{Spec}(\mathcal{T}_\infty)} \text{ch}_2(s) \,
+R_f\!\left(\sqrt{2\pi}, |\mu - \mu_s|\right) ds \right]
+\]
+\end{quote}
+
+\textbf{The defect.} Nothing in this book derives the display, and the naming
+sweep above finds no Lean declaration for $\alpha_C$ at all. The symbol also
+does not have one meaning: here and at the $10^{-50}$ sentence it is a
+dimensionless suppression factor, at
+Theorem~\ref{thm:consciousness-unification} it is set equal to the unified
+gauge coupling, and in Chapter~\ref{ch:solutions-dynamics} it is
+\emph{defined} as $\hbar G/c^3$ --- ``a dimensionful constant with units of
+length$^2$'', which is $\ell_P^2 = 2.6\times10^{-70}\,\mathrm{m^2}$ and cannot
+be a coupling. The three sites are, by label and not by line number, this
+theorem, the suppression sentence recorded at R19.4, and
+Theorem~\ref{thm:consciousness-unification}; the length$^2$ definition is the
+statement of Theorem~\ref{thm:consciousness-schwarzschild} in
+Chapter~\ref{ch:solutions-dynamics}.
+
+\textbf{Disposition.} The theorem is retitled ``Consciousness Modifies Spectral
+Density --- hypothesis'' and the display is retained unchanged, with a sentence
+after it recording that nothing derives it and that $\alpha_C$ carries three
+incompatible values across the book. The collision itself is resolved nowhere,
+because choosing among the three is an authorial decision and not a correction;
+R19.15 states it at the third site.
+
+\subsection*{R19.4 --- ``not impossible in principle'' at $10^{-50}$}
+
+\textbf{Published statement.}
+\begin{quote}
+``All effects are suppressed by $\alpha_C \sim 10^{-50}$, making them
+extraordinarily difficult to detect---but not impossible in principle.''
+\end{quote}
+
+\textbf{The defect.} The three effects above that sentence --- cross-section
+shifts near biological matter, anomalous decay rates, consciousness-dependent
+Casimir effects --- are offered under the heading \textbf{Prediction}. A
+fractional effect of $10^{-50}$ is not a prediction at any sensitivity this
+book contemplates: the smallest fractional effect the chapter proposes looking
+for anywhere else is $\Delta C_\ell/C_\ell \sim 10^{-3}$, forty-seven orders
+larger.
+
+\textbf{Disposition.} ``All effects are suppressed by $\alpha_C \sim 10^{-50}$.
+A fractional effect of $10^{-50}$ is forty-seven orders below the most
+sensitive fractional measurement this chapter proposes anywhere,
+$\Delta C_\ell/C_\ell \sim 10^{-3}$, so none of the three is a detectable
+prediction as it stands.'' An earlier pass of this revision wrote ``below every
+sensitivity quoted anywhere in this manuscript''; that is an absence claim over
+the whole book, and the sweep behind it looked only at lines containing
+``sensitivit'' or ``detectab'', which is too narrow to license it --- the book
+does print exponents down to $10^{-99}$, none of them as a sensitivity. It is
+therefore replaced by the internal comparison, which is checkable on the page.
+The three effects are not deleted.
+
+\subsection*{R19.5 --- the suppression factor runs the other way}
+
+\textbf{Published statement.}
+\begin{quote}
+``The exponential suppression factor $\exp[-2\pi/|\zeta'(\rho_n)|]$ reflects the
+sharpness of the resonance: sharper zeros $\Rightarrow$ lighter particles.''
+\end{quote}
+
+\textbf{The defect.} The factor is monotonically \emph{increasing} in
+$|\zeta'(\rho_n)|$. On Conjecture~\ref{conj:masses-from-zeros},
+$m_n^2 = M_{\text{Planck}}^2 \exp[-2\pi/|\zeta'(\rho_n)|]$, so a larger
+$|\zeta'|$ gives a larger mass, and the chapter's own three evaluations confirm
+it: $|\zeta'|$ of $0.793$, $1.137$, $1.372$ give masses of $2.3\times10^{17}$,
+$7.7\times10^{17}$ and $1.2\times10^{18}$ GeV, strictly increasing. The
+published gloss asserts the opposite direction.
+
+\textbf{Disposition.} ``The exponential factor $\exp[-2\pi/|\zeta'(\rho_n)|]$
+increases with $|\zeta'(\rho_n)|$, so on this formula a larger $|\zeta'|$ gives
+a \emph{heavier} particle.'' The conjecture is untouched; only the reading of it
+is corrected.
+
+\subsection*{R19.6 --- the lepton check was false by seventeen to twenty-one orders}
+
+\textbf{Published statements.} The worked test and its two conclusions:
+\begin{quote}
+``Let's check:''
+\begin{align*}
+\rho_1 &= \frac{1}{2} + 14.134725i \quad \Rightarrow \quad m_1 \approx 0.5 \,
+\text{MeV} \quad (\text{electron?})\\
+\rho_2 &= \frac{1}{2} + 21.022040i \quad \Rightarrow \quad m_2 \approx 105 \,
+\text{MeV} \quad (\text{muon?})\\
+\rho_3 &= \frac{1}{2} + 25.010858i \quad \Rightarrow \quad m_3 \approx 1.8 \,
+\text{GeV} \quad (\text{tau?})
+\end{align*}
+``The first three zeros give masses remarkably close to the three charged
+leptons!''
+
+``This is not a coincidence. Further work is needed to establish the
+correspondence rigorously, but the pattern is striking.''
+\end{quote}
+
+\textbf{The evidence.} The three $|\zeta'(\rho_n)|$ were recomputed
+independently on 2026-12-18 at 30 significant digits (\texttt{mpmath} 1.4.1,
+\texttt{zetazero(n)} and \texttt{zeta(rho, derivative=1)}): $0.7931604334$,
+$1.136839107$, $1.371721287$. Substituted into the conjecture with
+$M_{\text{Planck}} = 1.22\times10^{19}$ GeV they give $2.324\times10^{17}$,
+$7.695\times10^{17}$ and $1.235\times10^{18}$ GeV. Against $m_e = 0.511$ MeV,
+$m_\mu = 105.7$ MeV and $m_\tau = 1776.9$ MeV the overshoot factors are
+$4.55\times10^{20}$, $7.28\times10^{18}$ and $6.95\times10^{17}$. The three
+outputs span a factor of $5.31$; the three charged leptons span $3477$. No
+reading of the published align block is recoverable: $0.5$ MeV and
+$2.3\times10^{17}$ GeV are not the same number under any choice of units.
+
+\textbf{Disposition.} The conjecture is kept --- it is falsifiable, and it has
+now been falsified in the form displayed, which is worth printing. ``Let's
+check, at 25-digit precision:'' heads an align block carrying the three
+$|\zeta'|$ values and the three masses the formula actually returns, and the
+text below it reads ``It does not'', with the three overshoot factors, the span
+comparison, and ``The formula remains a hypothesis; its published numerical
+check was false.'' Exercise~2, which rested on the same reading, is repaired at
+R19.16.
+
+\subsection*{R19.7 --- the consciousness class is not constructed}
+
+\textbf{Published statement.} Theorem~\ref{thm:yukawa-from-consciousness}:
+\begin{quote}
+``\textbf{Theorem (Yukawa Couplings from Consciousness).} The Yukawa coupling
+for fermion $f$ is: $y_f = \sqrt{2}\,\text{ch}_2(\mathcal{C}_f)$, where
+$\mathcal{C}_f$ is the ``consciousness class'' associated with fermion $f$ in
+$\mathcal{T}_\infty$.''
+\end{quote}
+
+\textbf{The defect.} $\mathcal{C}_f$ is never constructed. The level-3 passage
+below the theorem says what constructing it would require --- classify the
+$K$-theory classes of $\mathcal{T}_\infty$, compute $\text{ch}_2$ of each, match
+to the observed particle masses --- and calls that ``beyond current mathematical
+technology''. The naming sweep finds no Lean declaration for it either.
+
+\textbf{Disposition.} Retitled ``Yukawa Couplings from Consciousness ---
+hypothesis'', with ``No such class is constructed in this manuscript or in the
+Lean companion, so this is a hypothesis.'' The three-step programme is retained
+verbatim, including the judgement that it is the \textit{right question} to ask.
+
+\subsection*{R19.8 --- the Higgs normalisation dropped a $\sqrt{2}$, and the top quark is not saturated}
+
+\textbf{Published statements.} The mass relation and two lines beneath the
+theorem:
+\begin{quote}
+``After spontaneous symmetry breaking: $m_f = y_f v$ where $v = 246$ GeV.''
+
+``Top quark: $\text{ch}_2 \approx 1$ (fully resonant with Timeless Field)''
+
+``This hierarchy arises naturally from the fractal structure of
+$\mathcal{T}_\infty$. Heavier particles are ``closer'' to Riemann zeros in some
+abstract sense.''
+\end{quote}
+
+\textbf{The defect.} Three things, and the first causes the second. With
+$v = 246$ GeV the Standard Model relation is $m_f = y_f v/\sqrt{2}$; as printed
+it gives $y_t = 173/246 = 0.703$, which contradicts the ``$y_t \sim 1$'' the
+chapter quotes two lines earlier. With the $\sqrt{2}$ restored $y_t = 0.995$ and
+the chapter's own figure is right. Composing the repaired relation with the
+theorem, $y_f = \sqrt2\,\text{ch}_2$, gives $\text{ch}_2 = m_f/v$: the top quark
+sits at $173/246 = 0.703$ and the electron at
+$0.511\,\text{MeV}/246\,\text{GeV} = 2.08\times10^{-6}$. The published top entry
+is high by $1.42$, and on this formula no fermion saturates
+$\text{ch}_2 = 1$ --- which matters, because $\text{ch}_2 = 1$ is the saturation
+value the rest of the book treats as a boundary. The electron entry survives.
+Third, ``arises naturally'' names a derivation that is not in the book, and ``in
+some abstract sense'' concedes that the distance it invokes is undefined.
+
+\textbf{Disposition.} The relation becomes $m_f = y_f v/\sqrt{2}$, with the
+dropped factor recorded in the text. The two assignments become
+$\text{ch}_2 = 0.703$ and $\text{ch}_2 = 2.08\times10^{-6}$, with the inversion
+$\text{ch}_2 = m_f/v$ shown, the factor $1.42$ named, and the saturation point
+stated. The hierarchy sentence becomes a \textbf{hypothesis} and records that no
+notion of distance from a zero to a fermion is defined anywhere in this book.
+The $K$-theory paragraph above it is unchanged.
+
+\subsection*{R19.9 --- the CMB figure plots neither of the two curves its caption names}
+
+\textbf{The defect.} Figure~\ref{fig:cmb-power-spectrum} is captioned ``CMB
+power spectrum: Standard $\Lambda$CDM (blue) vs.\ consciousness-modified
+prediction (red)'', with ``small oscillations correlated with Riemann zero
+spacing''. Neither is what the \texttt{tikzpicture} draws. The envelope is
+$6000\,(\ell/220)^{-0.04}\exp[-(\ln\ell - \ln 220)^2/0.1]$, a single Gaussian in
+$\ln\ell$ of half-width a factor $1.30$ about the first acoustic peak: it
+evaluates to $8.0\times10^{-93}\,\mu$K$^2$ at $\ell = 2$, where the measured
+spectrum is of order $10^3\,\mu$K$^2$, and to $6.2\times10^{-7}\,\mu$K$^2$ at
+$\ell = 1000$, so the second and third acoustic peaks are absent rather than
+small. The red curve differs from it by $1 + 0.001\sin(20\ln\ell)$, and
+\texttt{pgfplots} takes \texttt{sin} in degrees: across $2 \leq \ell \leq 1000$
+the argument runs from $13.9^\circ$ to $138.2^\circ$, a third of one period, so
+no oscillation is drawn at all.
+
+\textbf{Disposition.} The \texttt{tikzpicture} and the caption are left exactly
+as published --- a marker cannot go in a caption, and redrawing a schematic is
+not this revision's business --- and a sentence after the figure states that it
+is a schematic, that neither curve is data or a fit, gives the $\ell = 2$ value
+against the measured order of magnitude, records the missing peaks, and records
+that the modulation sweeps a third of a period across the whole plotted range.
+
+\subsection*{R19.10 --- the CMB imprint has no amplitude, because its sum has no cutoff}
+
+\textbf{Published statement.} Theorem~\ref{thm:consciousness-cmb} and the
+Observational Test under it:
+\begin{quote}
+``Consciousness modifies the CMB power spectrum at level:''
+\[
+\frac{\Delta C_\ell}{C_\ell} \sim 10^{-3} \sum_n
+\sin\!\left( \frac{2\pi \ell}{t_n} \right) \cdot e^{-\ell/\ell_{\text{damp}}}
+\]
+``\textbf{Observational Test}: Analyze Planck satellite data for periodic
+oscillations in $C_\ell$. Expected amplitude: $\Delta C_\ell / C_\ell \sim
+10^{-3}$ (at the edge of current sensitivity).''
+\end{quote}
+
+\textbf{The defect.} The damping factor depends on $\ell$, not on $n$, so it
+sits outside the sum and regulates nothing in it. For fixed $\ell$ the terms
+behave as $\sin(2\pi\ell/t_n) \sim 2\pi\ell/t_n$, and $\sum_n 1/t_n$ diverges:
+by the zero-counting function the partial sum grows as
+$(1/4\pi)\ln^2(T/2\pi)$, which is already $11.42$ at $T = 10^6$ against $0.337$
+over the first ten zeros. The right-hand side therefore has no value until a
+cutoff on $n$ is named, and no cutoff is named --- so ``expected amplitude
+$10^{-3}$'' is the prefactor being quoted as if it were the answer, and ``at the
+edge of current sensitivity'' has no number behind it.
+
+\textbf{Disposition.} Retitled ``Consciousness Imprint in CMB --- hypothesis''.
+The display is retained unchanged, with a sentence inside the theorem stating
+that the sum carries no convergence factor, why, and that the cutoff is a free
+parameter of the prediction. The Observational Test keeps its first sentence
+verbatim and now says that $10^{-3}$ is the prefactor, that the amplitude
+follows only once the cutoff is chosen, and --- because a falsifiable search is
+an asset and is not being removed --- that a modulation periodic in $\ell$ is
+testable at whatever amplitude it is sought, and that a null result at
+$10^{-3}$ excludes every truncation at a handful of zeros. The Proof Sketch is
+untouched.
+
+\subsection*{R19.11 --- the quasinormal-mode bracket is not dimensionless}
+
+\textbf{Published statement.} Theorem~\ref{thm:consciousness-qnm-shift}:
+\begin{quote}
+``A black hole with consciousness charge $Q_C$ has quasinormal mode
+frequencies:''
+\[
+\omega_{n\ell} = \omega_{n\ell}^{\text{Schwarzschild}}
+\left[ 1 + \frac{G Q_C^2}{M^3 c^5} \cdot F_n(\ell) \right]
+\]
+``where $F_n(\ell)$ is a known function of quantum numbers.''
+\end{quote}
+
+\textbf{The defect.} A multiplicative bracket must be dimensionless and this one
+is not. Reading $Q_C$ in mass units, as the chapter's own ``$Q_C/M \sim 1$''
+bullet requires, $G Q_C^2/(M^3c^5)$ reduces at $Q_C = M$ to $G/(Mc^5)$, whose SI
+dimensions are $\mathrm{m^{-2}\,kg^{-2}\,s^3}$ and whose value is
+$1.27\times10^{-45}$ at the Planck mass and $1.39\times10^{-83}$ at one solar
+mass. So the Planck-mass bullet beneath the theorem --- ``$Q_C/M \sim 1$, giving
+$\Delta\omega/\omega \sim 1$ (large effect)'' --- does not follow from the
+display it is drawn from; it follows from $Q_C^2/M^2$. Reading $Q_C$ as an
+electric-type charge does not rescue it: the dimensionless
+Reissner--Nordstr\"om combination is then $Q_C^2/(4\pi\epsilon_0 G M^2)$, which
+is also not what is printed. And $F_n(\ell)$ is called ``known'' while being
+named nowhere in this book.
+
+\textbf{Disposition.} The bracket becomes $Q_C^2/M^2$, which is dimensionless
+and is the combination that reproduces the chapter's own Planck-scale estimate,
+with $Q_C$ now declared to be measured in mass units; $F_n(\ell)$ becomes ``an
+undetermined dimensionless function of the quantum numbers, which this book does
+not supply''. The published bracket is quoted in the chapter text with the
+Planck-mass value that shows it is not a pure number. The theorem is retitled
+``--- hypothesis''; the three detection bullets are retained unchanged, since
+they are offered as hypothetical and the repaired bracket is what makes the
+first of them arithmetically possible. Exercise~3 is repaired at R19.16.
+
+\subsection*{R19.12 --- the evidence list stated the opposite of what the conjecture needs}
+
+\textbf{Published statements.} The conjecture's display and two of the four
+bullets under it:
+\begin{quote}
+\[
+\lim_{Q \to M} \frac{\Im(\omega_{n0})}{T_H} \to t_n
+\]
+``\textbackslash item QNMs become highly damped ($|\omega_I| \to \infty$)''
+
+``\textbackslash item Numerical studies (Berti et al.) show periodic structure
+reminiscent of zeta zeros''
+\end{quote}
+
+\textbf{The defect.} The conjecture is
+$\lim_{Q \to M} \Im(\omega_{n0})/T_H \to t_n$, a finite limit, and the first
+bullet of the list has $T_H \to 0$. If the second bullet were right and
+$|\omega_I| \to \infty$ as well, the ratio would diverge, not approach $t_n$:
+the evidence offered for the conjecture contradicts it. What the conjecture
+needs is the opposite behaviour, $|\omega_I| \to 0$ in proportion to $T_H$. That
+behaviour then constrains the limit's shape: a damping rate proportional to
+$T_H$ makes $\Im(\omega_{n0})/T_H$ an arithmetic progression in $n$, and the
+Riemann zero heights are not an arithmetic progression --- the first four gaps
+are $6.887$, $3.989$, $5.414$ and $2.510$. The display also carried a sign it
+could not satisfy: the zero heights $t_n$ are positive, while the
+quasinormal-mode section two subsections earlier fixes $\omega_I < 0$, so
+$\Im(\omega_{n0})/T_H$ is negative and cannot tend to $t_n$. Separately, the
+Berti attribution carries no \texttt{\textbackslash cite} here or anywhere else
+in the book, and the index $n0$ names an $\ell = 0$ mode, which exists for a
+scalar field but not for gravitational perturbations, whose lowest radiative
+multipole is $\ell = 2$.
+
+\textbf{Disposition.} The damping bullet is corrected to ``QNMs become
+long-lived rather than highly damped: $|\omega_I| \to 0$ in proportion to
+$T_H$, which is what can leave the displayed ratio finite'', with the published
+wording quoted in the chapter text immediately below the list. The limit takes
+the modulus, $|\Im(\omega_{n0})|/T_H \to t_n$, which is the minimal repair the
+sign requires and is stated as such in the text. The Berti bullet is kept
+verbatim and reported as unsourced. The conjecture, its corrected display and
+``This is a profound statement'' are all retained; the correspondence is
+labelled a \textbf{hypothesis}, the arithmetic-progression obstruction and the
+four gaps are stated, and the conjecture is read as a statement about the scalar
+sector so that $\ell = 0$ means something. ``A rigorous proof would establish a
+direct link between gravity and number theory at the deepest level'' stands.
+
+\subsection*{R19.13 --- ``could bring the result closer to 137'' is a fitted cutoff, not a correction}
+
+\textbf{Published statements.} The reading of the failed check and the three
+proposed rescues:
+\begin{quote}
+``This is off by a factor of $\sim 20$. Clearly the simple sum is wrong, but
+including corrections from:'' \ldots ``could bring the result closer to 137.
+This requires further investigation.''
+\end{quote}
+
+\textbf{The defect.} The check itself is right, and the chapter deserves credit
+for printing it: $1/14.135 + 1/21.022 + 1/25.011 = 0.15830$ and
+$4\pi^2 \times 0.15830 = 6.249$, as displayed. The factor is $21.93$, not
+$\sim 20$. The first rescue is the problem. $\sum_n 1/|t_n|$ diverges, so
+``higher zeros'' is not a convergence correction at all --- the sum needed to
+reach $\alpha^{-1} = 137.036$ is $3.4712$, which the asymptotic
+$(1/4\pi)\ln^2(T/2\pi)$ reaches at $T \approx 4640$, about $4{,}100$ zeros. Any
+target whatever is reachable by choosing $N_{\text{eff}}$, so with
+$N_{\text{eff}}$ free the conjecture predicts nothing, and with
+$N_{\text{eff}} = 3$ held fixed it predicts $6.25$ and is refuted. The other two
+rescues are not quantified anywhere in this book.
+
+\textbf{Disposition.} Conjecture~\ref{conj:alpha-from-zeta} and all three
+rescues are retained. ``This is off by a factor of $21.93$. Clearly the simple
+sum is wrong. Three corrections are sometimes offered:'' heads the list, and
+below it the text states that none of the three is quantified, that the first is
+a fitted cutoff rather than a correction, that about $4{,}100$ zeros reproduce
+$137.036$, and that what the conjecture needs is a derivation of
+$N_{\text{eff}}$ and does not have one. Nothing is softened to ``suggests'': the
+conjecture is refuted at the value it names, and the chapter says so.
+
+\subsection*{R19.14 --- the QCD scale: the right answer under the wrong exponent}
+
+\textbf{Published statements.} The conjecture, its constant, the four-line
+calculation and the inference drawn from it:
+\begin{quote}
+``$\Lambda_{\text{QCD}} = M_{\text{Planck}} \cdot \exp[-\pi/\Delta]$''
+
+``where $\Delta = 0.0540\ldots$ is the universal fractal constant.''
+\begin{align*}
+\Lambda_{\text{QCD}} &= 1.22 \times 10^{19} \, \text{GeV} \cdot
+\exp\!\left[ -\frac{3.1416}{0.0540} \right]\\
+&= 1.22 \times 10^{19} \, \text{GeV} \cdot \exp[-35.26]\\
+&\approx 1.22 \times 10^{19} \, \text{GeV} \cdot 2.9 \times 10^{-16}\\
+&\approx 350 \, \text{MeV}
+\end{align*}
+``This is not a coincidence.''
+\end{quote}
+
+\textbf{The defect, and the reconstruction.} Three of the four lines are wrong
+and the fourth is right, which is what gives the defect away.
+$3.1416/0.0540 = 58.178$, not $35.26$. $\exp[-35.26] = 4.86\times10^{-16}$, not
+$2.9\times10^{-16}$. And $1.22\times10^{19} \times 2.9\times10^{-16} = 3538$
+GeV, which is $3.5$ TeV and not $350$ MeV. Evaluated honestly the printed
+formula gives $1.22\times10^{19}\,\text{GeV} \times \exp(-58.178) =
+6.61\times10^{-7}$ GeV, which is $0.66$ keV --- $5.7$ orders of magnitude below
+the observed $200$--$400$ MeV. But the printed \emph{answer}, $350$ MeV,
+requires an exponent of $44.998$, and the Lean companion carries exactly that
+mechanism:
+\texttt{substrate\_LambdaQCD\_candidate (M\_Planck Im\_s1 : }$\mathbb{R}$\texttt{) :=
+M\_Planck * Real.exp (-10 * Im\_s1 / Real.pi)}
+(\texttt{PF/Priority3SubstrateDischarge.lean}:95--96). The binding of the second
+argument is the corpus's, not this revision's: the docstring above that
+definition reads ``\texttt{s = Im(s\_1) = 14.1347 (first Riemann }$\zeta$\texttt{-zero
+imaginary part). Delivers \textasciitilde350 MeV; PDG is 197.2 MeV; factor
+1.77}$\times$\texttt{ off is the OPEN problem (numerical closure)}'' (lines
+88--94). Recomputed: $10 \times 14.134725/\pi = 44.992$ and
+$1.22\times10^{19}\,\text{GeV} \times 2.88\times10^{-20} = 352$ MeV, which is
+$1.78$ times $197.2$ MeV. So the exponent the book printed is a corruption of
+the exponent the corpus carries: $\Delta = 0.0540$ plays no part in the result,
+and the mantissa $2.9$ of the third line is correct for an exponent of $-20$,
+not $-16$. Note also what $\Delta = 0.0540$ is elsewhere in this book --- the
+P-versus-NP spectral gap $\lambda_0(H_P) - \lambda_0(H_{NP})$ of
+Chapter~\ref{ch:spectral_unity} --- and that this chapter alone calls it ``the
+universal fractal constant''.
+
+\textbf{Disposition.} The conjecture is \emph{repaired, not withdrawn}: the
+display becomes $\Lambda_{\text{QCD}} = M_{\text{Planck}}\exp[-t_1/(\pi/10)]$
+with $t_1 = 14.134725$ the height of the first Riemann zero and $\pi/10$ the
+recurring normalisation of Chapter~\ref{ch:spectral_unity}, which that chapter
+states is chosen rather than derived. The four-line chain is recomputed to
+$44.992$, $2.88\times10^{-20}$ and $352$ MeV. The published exponent, its two
+numeric breaks and the $0.66$ keV it returns are stated in the chapter text
+beneath the conjecture. ``Observed value: $\Lambda_{\text{QCD}} \approx
+200$--$400$ MeV. Excellent agreement!'' is kept exactly as Pablo wrote it,
+because against that band and under the repaired exponent it is true --- and the
+sentence after it now adds the corpus's own sharper measurement, the factor
+$1.77$ against PDG $197.2$ MeV, which the corpus itself calls an open numerical
+problem, so that the chapter and the kernel docstring do not disagree. ``This is
+not a coincidence'' is withdrawn and replaced by what can be said: the agreement
+is numerical, the mechanism is a \textbf{hypothesis}, nothing derives the
+exponent, and the Lean carrier is a typed citation carrier with no mathematical
+content ---
+\texttt{lambdaQCD\_shape\_holds\_for\_every\_formula}
+(\texttt{PF/Referee/PrioritySubstrateDischargeVacuity\_2026\_12\_01.lean}:203)
+states that the same existential holds for \emph{any} two-argument formula, so
+no instance of it is evidence about this one. The confinement reading --- ``The
+QCD scale is where fractal resonance becomes strong, leading to confinement''
+--- is retained verbatim as the content of the hypothesis.
+
+\subsection*{R19.15 --- unification needs $\alpha_C = 0.04$, and the same chapter uses $10^{-50}$}
+
+\textbf{Published statement.} Theorem~\ref{thm:consciousness-unification} and
+its interpretation:
+\begin{quote}
+``At the unification scale, all forces couple to consciousness with equal
+strength: $\alpha_1(M_{\text{GUT}}) = \alpha_2(M_{\text{GUT}}) =
+\alpha_3(M_{\text{GUT}}) = \alpha_C$, where $\alpha_C$ is the consciousness
+coupling.''
+
+``\textbf{Interpretation}: At high energies (early universe), consciousness was
+the \textit{unified force}.''
+\end{quote}
+
+\textbf{The defect.} The section invokes MSSM unification at
+$M_{\text{GUT}} \approx 2\times10^{16}$ GeV, where the common value is
+$\alpha_i \approx 1/25 = 0.04$. The display therefore fixes $\alpha_C = 0.04$,
+while the propagator section of this same chapter fixes
+$\alpha_C \sim 10^{-50}$ --- forty-eight orders away --- and
+Chapter~\ref{ch:solutions-dynamics} fixes $\alpha_C = \hbar G/c^3$, an area. The
+interpretation then states cosmological history as fact on top of that.
+
+\textbf{Disposition.} Retitled ``Consciousness Mediates Unification ---
+hypothesis''. The display is retained and a sentence inside the theorem states
+the MSSM value, the forty-eight-order collision with this chapter's own
+$\alpha_C$, the length$^2$ reading in Chapter~\ref{ch:solutions-dynamics}, that
+no argument here selects among them, and that no Lean declaration carries any of
+them. ``\textbf{Interpretation}'' becomes ``\textbf{Interpretation}
+(hypothesis)''; the freeze-out picture and the inversion of the usual GUT
+picture are kept word for word.
+
+\subsection*{R19.16 --- three exercises set on results that had failed}
+
+\textbf{Published statements.}
+\begin{quote}
+``Does this correspond to a known particle?''
+
+``Verify the calculation in Section 15.5.2: Show that $\Lambda_{\text{QCD}}
+\approx 350$ MeV using $\Delta = 0.0540$.''
+\end{quote}
+
+\textbf{The defect.} Exercise~2 asks the reader to evaluate
+Conjecture~\ref{conj:masses-from-zeros} at the tenth zero and then match the
+answer to a particle. With $|\zeta'(\rho_{10})| = 1.4189323$ the formula returns
+$1.3\times10^{18}$ GeV, about sixteen orders above the top quark, so the
+question as posed has no answer and the student is being asked to find one.
+Exercise~4 is worse: the calculation it asks the reader to verify is the one
+R19.14 shows cannot be verified, and it points at ``Section 15.5.2'', which is
+not in this chapter --- the subsection meant is the Strong Coupling Constant
+subsection, which carried no label. Exercise~3 asks for a QNM frequency shift
+from the bracket R19.11 shows is not dimensionless.
+
+\textbf{Disposition.} Exercise~2 now supplies $|\zeta'(\rho_{10})|$, asks the
+reader to confirm $1.3\times10^{18}$ GeV, asks for the gap to the heaviest
+observed particle in orders of magnitude, and records that the published version
+asked whether the answer is a known particle, which it is not --- that being the
+point of the test. Exercise~4 asks for both evaluations, the repaired exponent
+returning $352$ MeV and the withdrawn $\pi/\Delta$ returning $0.66$ keV, and
+cross-references \texttt{sec:strong-coupling}, a label added to the subsection,
+in place of the hard-coded section number. Exercise~3 keeps its setup and now
+names the dimensionless bracket $Q_C^2/M^2$. Exercises~1 and 5 are untouched.
+
+\subsection*{R19.17 --- the conclusion listed six achievements, and Part IV ``resolves''}
+
+\textbf{Published statements.} The lead-in to the summary list and the closing
+sentence of Part~III:
+\begin{quote}
+``Spectral theory unifies seemingly disparate phenomena:''
+
+``This completes Part III: Spectral Theory. Part IV tackles the Millennium
+Problems, showing how fractal resonance resolves the deepest open questions in
+mathematics.''
+\end{quote}
+
+\textbf{The defect.} Six bullets are offered in one register, as things done. Of
+them only K\"all\'en--Lehmann is established, and it is other people's theorem;
+two of the remaining five are refuted by the arithmetic of this chapter (R19.6,
+R19.13), and one of those two is now repaired (R19.14). The closing sentence
+forwards the Clay-resolution claim this programme has retracted: the governing
+audit lists Navier--Stokes \emph{Active}, the record part for Chapter~22 states
+that the Clay statement there is untouched, and the count of settled external
+anchors is one, Poincar\'e.
+
+\textbf{Disposition.} The six bullets are kept verbatim, each with its standing
+appended: cited-not-derived for the first, \textbf{hypothesis} for the other
+five, with the lepton overshoot, the undefined CMB amplitude, the damping
+tension, the repaired $\Lambda_{\text{QCD}}$ exponent, the $21.93$ factor and
+the forty-eight-order $\alpha_C$ gap named where each applies. The lead-in
+becomes ``Spectral theory offers one language for seemingly disparate
+phenomena'' with the tally stated. The closing sentence now reads that Part~IV
+``gives conditional, substrate-level reductions'' of the Millennium Problems,
+``does not resolve the deepest open questions in mathematics, and no Clay
+statement is settled there'' --- the reduction language Chapter~22's own record
+part uses.
+
+\subsection*{R19.18 --- verification status of this chapter}
+
+Dated 2026-12-18. Read from recomputation of the chapter's own displays and from
+a naming sweep of the Lean tree, not from this chapter's prose.
+
+\begin{itemize}
+\item \textbf{NOT IN THE KERNEL AT ALL.} Every claim original to this chapter.
+  The sweep for \texttt{quasinormal|qnm} and for
+  \texttt{gaugeUnification|M\_GUT|GUTScale} returns no file; the sweep for
+  \texttt{alphaC|consciousnessCoupling|alpha\_C} returns only
+  \texttt{alphaCanonical}, which is the scaling parameter $3/2$ and not a
+  coupling. There is no Lean content behind
+  Theorems~\ref{thm:consciousness-modifies-spectral-density},
+  \ref{thm:yukawa-from-consciousness}, \ref{thm:consciousness-cmb},
+  \ref{thm:consciousness-qnm-shift} or \ref{thm:consciousness-unification}.
+\item \textbf{VACUOUS WHERE IT IS IN THE KERNEL.} The one exception,
+  $\Lambda_{\text{QCD}}$, is worse than absent for citation purposes:
+  \texttt{LambdaQCDCandidateSubstrateConjecture} carries a vacuity banner at
+  \texttt{PF/Priority3SubstrateDischarge.lean}:119, and
+  \texttt{lambdaQCD\_shape\_holds\_for\_every\_formula} states that the same
+  existential holds for any two-argument formula. It supplied the corrected
+  exponent; it supplies no evidence for it.
+\item \textbf{CITED, NOT CLAIMED.} The K\"all\'en--Lehmann spectral
+  representation, Theorem~\ref{thm:kallen-lehmann}, with
+  \texttt{kallen1952,lehmann1954,peskin1995}. The only established result in the
+  chapter, and the chapter does not pretend otherwise.
+\item \textbf{REFUTED BY ITS OWN ARITHMETIC, AND KEPT.} The Riemann-zero mass
+  formula (R19.6) and the $\alpha^{-1}$ zero sum (R19.13). Both remain in the
+  chapter with the failing numbers printed, because a falsifiable prediction
+  that has been falsified is a result.
+\item \textbf{REPAIRED AND NOW INSIDE THE OBSERVED BAND.} The QCD scale
+  (R19.14): exponent $t_1/(\pi/10)$, $352$ MeV against $200$--$400$ MeV. Still a
+  hypothesis --- nothing derives the exponent, and $\pi/10$ is a chosen
+  normalisation by Chapter~\ref{ch:spectral_unity}'s own statement.
+\item \textbf{UNITS.} One relation shipped with a bracket that was not
+  dimensionless (R19.11). It is the only dimensional failure here: the CMB
+  ratio, the quasinormal-mode-to-$T_H$ ratio and the three coupling displays are
+  all dimensionally consistent as printed.
+\item \textbf{NONE OF CHAPTER 8's THREE REFUTED PREDICTIONS IS FORWARDED HERE.}
+  Checked against \texttt{backmatter/record/ch08.tex}. The gravitational anomaly
+  of R8.8 does not appear. The fine-structure signature of R8.9 is
+  $|\delta\alpha/\alpha| = k|\text{ch}_2 - 0.95|$; this chapter's $\alpha$
+  conjecture is $\alpha^{-1} = 4\pi^2\sum 1/|t_n|$, a different formula that
+  fails for a different reason. The multipole $\ell \sim 95$ of R8.12 does not
+  appear; this chapter's CMB formula has no preferred multipole, only
+  $\ell_{\text{damp}} \approx 1000$.
+\item \textbf{THE WITHDRAWN NUMBERS OF CHAPTERS 27--29 ARE ABSENT HERE.} The
+  string \texttt{94.3} does not occur anywhere in this chapter, so the
+  goodness-of-fit withdrawal recorded in the record parts for Chapters 27, 28
+  and 29 has no site here to repair. Neither does $w_C$: this chapter makes no
+  equation-of-state claim, so nothing here touches
+  \texttt{EquationOfStateBridge\_r219.lean}, whose content was read directly on
+  2026-12-18 and is \emph{one half} of a bound --- \texttt{wEff g H t} is
+  \emph{defined} as $-1 + g(t)/(3H(t))$ at line 144 and
+  \texttt{not\_phantom\_of\_nonneg\_rate} at line 264 states
+  $\neg\,(\texttt{wEff g H t} < -1)$ under $0 \leq g$, nothing more. The range
+  $w_C \in [-1/3, +1/3]$ is Chapter~\ref{ch:solutions-dynamics}'s own result from
+  $w_C = -1/3 + (2/3)\,\text{ch}_2$, not a kernel result, and the string
+  \texttt{1/3} does not occur in that Lean file at all.
+\item \textbf{FIGURE, NOT REDRAWN.} R19.9. The caption and the
+  \texttt{tikzpicture} are as published; the prose after the figure says what is
+  actually plotted.
+\end{itemize}

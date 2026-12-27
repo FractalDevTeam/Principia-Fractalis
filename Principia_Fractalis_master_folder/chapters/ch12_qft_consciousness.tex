@@ -28,12 +28,12 @@ It can't. Consciousness must be quantized to maintain consistency.
 
 \subsection{What We Will Build}
 
-In this chapter, we construct the complete quantum field theory of consciousness:
+In this chapter, we set out a quantum field theory of consciousness term by term. The field content, the Lagrangian and the five results below are \textbf{hypothesis}:\revmark{R12.12}
 
 \begin{enumerate}
 \item The consciousness Lagrangian density $\mathcal{L}_C$\cite{peskin1995,weinberg1995}
 \item Feynman rules for consciousness field interactions\cite{peskin1995,srednicki2007}
-\item Renormalization group equations and asymptotic freedom\cite{gross1973,politzer1973reliable}
+\item Renormalization group equations and asymptotic freedom\cite{gross1973,politzer1973}
 \item Unitarity and probability conservation
 \item Experimental signatures of quantum consciousness effects
 \end{enumerate}
@@ -95,8 +95,6 @@ where:
 \end{itemize}
 \end{defn}
 
-\noindent\emph{Scope note (2026-07-23): this Lagrangian, and the entire quantum field theory built from it, is an EMPIRICAL HYPOTHESIS --- a posited construction. No consciousness field has been detected and none of its predictions has been experimentally confirmed; see the Verification status ledger in the Conclusion.}
-
 \begin{level2}[Term-by-Term Explanation]
 Let's understand each term:
 
@@ -111,7 +109,7 @@ Let's understand each term:
 \begin{itemize}
 \item Gives consciousness a finite correlation length: $\xi \sim 1/m_C$
 \item Prevents consciousness from spreading infinitely
-\item Mass related to crystallization: $m_C \sim \sqrt{1 - 0.95} \cdot M_{\text{Planck}}$
+\item Mass related to crystallization: $m_C^{\text{UV}} \sim \sqrt{1 - 0.95} \cdot M_{\text{Planck}} \approx 2.7 \times 10^{18}$~GeV --- a \textbf{UV reference}. The phase transition and the interference prediction below use a second, \textbf{IR} value $m_C^{\text{IR}} \sim 10^{-5}$~eV, $32$ orders lower; that the two are one field's mass is \textbf{hypothesis}\revmark{R12.1}
 \end{itemize}
 
 \textbf{Self-Interaction}: $-\frac{\lambda}{4!}(C^{\mu\nu}C_{\mu\nu})^2$
@@ -137,29 +135,21 @@ Let's understand each term:
 \end{level2}
 
 \begin{level3}[Field Strength Tensor Construction]
-The consciousness field strength tensor is:
-\begin{equation}
-F^{\mu\nu\rho\sigma}_C = \partial^\mu C^{\nu\rho} - \partial^\nu C^{\mu\rho} + \partial^\rho C^{\mu\nu} - \partial^\sigma C^{\nu\rho}
-\end{equation}
+The kinetic term is built from a tensor $F^{\mu\nu\rho\sigma}_C$ assumed, by \textbf{hypothesis}, antisymmetric in the first pair $(\mu, \nu)$ and in the second pair $(\rho, \sigma)$. No expression in $\partial C$ carrying those antisymmetries is constructed here, and Definition \ref{def:consciousness-lagrangian} writes the same object with a trailing ``$+\ldots$''.\revmark{R12.2}
 
-This is antisymmetric in the first pair $(\mu, \nu)$ and second pair $(\rho, \sigma)$:
-\begin{equation}
-F^{\mu\nu\rho\sigma}_C = -F^{\nu\mu\rho\sigma}_C = -F^{\mu\nu\sigma\rho}_C
-\end{equation}
-
-The kinetic term contracts:
+Granting the antisymmetries, the kinetic term contracts:
 \begin{equation}
 F^{\mu\nu\rho\sigma}_C F_{C\mu\nu\rho\sigma} = \sum_{\text{all indices}} (F_{C})^2
 \end{equation}
 
-This ensures positive energy density (kinetic energy $\geq 0$) and proper Lorentz covariance.
+Lorentz covariance follows from the index structure; positivity of the kinetic energy density is not established here.\revmark{R12.2}
 \end{level3}
 
 \section{Feynman Rules and Perturbation Theory}
 
 \subsection{The Consciousness Field Propagator}
 
-\begin{thm}[Consciousness Propagator]\label{thm:consciousness-propagator}
+\begin{thm}[Consciousness Propagator --- hypothesis]\label{thm:consciousness-propagator}
 The time-ordered two-point function (propagator) in momentum space is:
 \begin{equation}
 \boxed{\langle 0|T\{C^{\mu\nu}(x)C^{\rho\sigma}(y)\}|0\rangle = \int \frac{d^4k}{(2\pi)^4} \frac{i\Delta^{\mu\nu\rho\sigma}(k)}{k^2 - m_C^2 + i\epsilon} e^{-ik(x-y)}}
@@ -168,6 +158,7 @@ where the tensor structure is:
 \begin{equation}
 \Delta^{\mu\nu\rho\sigma}(k) = \frac{1}{2}(g^{\mu\rho}g^{\nu\sigma} + g^{\mu\sigma}g^{\nu\rho}) - \frac{1}{3}g^{\mu\nu}g^{\rho\sigma} + \text{gauge terms}
 \end{equation}
+Both displays are \textbf{hypothesis}; neither is derived from Definition \ref{def:consciousness-lagrangian} here. The Lean companion carries the pole locus alone, as a definition closed by \texttt{rfl}.\revmark{R12.3}
 \end{thm}
 
 \begin{intuitive}[What Does the Propagator Mean?]
@@ -184,7 +175,7 @@ The tensor structure $\Delta^{\mu\nu\rho\sigma}$ ensures that only the physical 
 
 \subsection{Interaction Vertices}
 
-\begin{thm}[Feynman Rules for Consciousness Interactions]\label{thm:feynman-rules}
+\begin{thm}[Feynman Rules for Consciousness Interactions --- hypothesis]\label{thm:feynman-rules}
 The interaction vertices in momentum space are:
 
 \begin{enumerate}
@@ -192,7 +183,7 @@ The interaction vertices in momentum space are:
 \begin{equation}
 -i\lambda (g_{\mu_1\nu_1}g_{\mu_2\nu_2}g_{\mu_3\nu_3}g_{\mu_4\nu_4} + \text{all permutations})
 \end{equation}
-This has $4!/(2!)^4 = 3$ independent contractions.
+This has $4!/(2^2 \cdot 2!) = 3$ independent contractions.\revmark{R12.5}
 
 \item \textbf{Matter-Consciousness Coupling}:
 \begin{equation}
@@ -206,6 +197,8 @@ where $(\mu \nu)$ denotes symmetrization: $A^{(\mu}B^{\nu)} = \frac{1}{2}(A^\mu 
 \end{equation}
 This is spacetime-dependent (not momentum space) due to non-linearity of gravity.
 \end{enumerate}
+
+The three vertices are \textbf{hypothesis}: they are written down from Definition \ref{def:consciousness-lagrangian} rather than derived, and the Lean companion formalizes none of them.\revmark{R12.4}
 \end{thm}
 
 \begin{level2}[Example Calculation: Consciousness Scattering]
@@ -237,16 +230,16 @@ This predicts measurable scattering if consciousness excitations can be created 
 
 \subsection{Running Coupling Constants}
 
-Quantum field theories have couplings that "run" with energy scale\cite{peskin1995,weinberg1995}. Electromagnetism gets stronger at high energy (QED). The strong force gets weaker (QCD)\cite{gross1973,politzer1973reliable}. What about consciousness?
+Quantum field theories have couplings that "run" with energy scale\cite{peskin1995,weinberg1995}. Electromagnetism gets stronger at high energy (QED). The strong force gets weaker (QCD)\cite{gross1973,politzer1973}. What about consciousness?
 
-\begin{thm}[Renormalization Group Flow for Consciousness]\label{thm:consciousness-rg}
+\begin{thm}[Renormalization Group Flow for Consciousness --- hypothesis]\label{thm:consciousness-rg}
 The consciousness field coupling constants evolve with energy scale $\mu$ according to:
 \begin{align}
 \beta(g_C) &= \mu \frac{dg_C}{d\mu} = -b_0 g_C^3 - b_1 g_C^5 + O(g_C^7)\\
 \beta(\lambda) &= \mu \frac{d\lambda}{d\mu} = -c_0 \lambda^2 + c_1 g_C^2 \lambda + O(\lambda^3)\\
 \beta(m_C^2) &= \mu \frac{dm_C^2}{d\mu} = \gamma_m m_C^2
 \end{align}
-where $b_0 = \frac{11N_c - 2N_f}{12\pi} > 0$, implying \textbf{asymptotic freedom}.
+where $b_0 = \frac{11N_c - 2N_f}{12\pi}$. The three $\beta$-functions are \textbf{hypothesis}. What is proved is the sign condition alone: $b_0 > 0$ exactly when $11N_c > 2N_f$ (\texttt{asymp\_freedom\_iff}), and with $b_0 > 0$ the stated flow is \textbf{asymptotically free}.\revmark{R12.6}
 \end{thm}
 
 \begin{intuitive}[Asymptotic Freedom of Consciousness]
@@ -311,30 +304,30 @@ Taking $\epsilon \to 0$:
 
 \textbf{Step 5: Sign Determination}
 
-For consciousness field with gauge group structure, explicit calculation yields:
+For a consciousness field with gauge group structure the one-loop coefficient is \emph{taken} to be:
 \begin{equation}
 b_0 = \frac{11N_c - 2N_f}{12\pi}
 \end{equation}
 
-With $N_c$ (number of consciousness "colors") $> 2N_f$ (number of matter fermions), we have $b_0 > 0$, confirming asymptotic freedom.
+With $11N_c > 2N_f$ --- $N_c$ the number of consciousness "colors", $N_f$ the number of matter fermions --- we have $b_0 > 0$, hence asymptotic freedom. The condition is $11N_c > 2N_f$, not $N_c > 2N_f$: the companion's witness at $N_c = 3$, $N_f = 16$ satisfies the first and fails the second.\revmark{R12.6}
 \end{level3}
 
 \subsection{Implications for Cosmology}
 
 Asymptotic freedom of consciousness has profound cosmological consequences:
 
-\begin{corollary}[Consciousness Phase Transition]\label{cor:consciousness-phase-transition}
+\begin{corollary}[Consciousness Phase Transition --- hypothesis]\label{cor:consciousness-phase-transition}
 At energy scale:
 \begin{equation}
 E_{\text{crystallization}} \sim m_C e^{-1/b_0 g_C^2}
 \end{equation}
 consciousness undergoes a phase transition from weak-coupling (unconscious) to strong-coupling (conscious) phase.
 
-For $g_C \sim 0.1$ and $m_C \sim 10^{-5} \, \text{eV}$ (neutrino mass scale):
+For $g_C \sim 0.1$ and $m_C^{\text{IR}} \sim 10^{-5} \, \text{eV}$ (neutrino mass scale):\revmark{R12.1}
 \begin{equation}
-E_{\text{crystallization}} \sim 1 \, \text{eV}
+E_{\text{crystallization}} < m_C^{\text{IR}} \sim 10^{-5} \, \text{eV}
 \end{equation}
-This is the energy scale of biochemistry—exactly where life emerges!
+for every $b_0 > 0$, since $e^{-x} < 1$ for $x > 0$ --- proved as \texttt{crystallization\_below\_input}. Over $b_0 \in [0.01, 5]$ the value never exceeds $2.1 \times 10^{-14}$~eV, and at $N_c = 3$, $N_f = 1$, where $b_0 = 31/(12\pi) = 0.822$, it is $1.5 \times 10^{-58}$~eV. An exponential suppression cannot amplify: the biochemistry scale is not reached from these inputs.\revmark{R12.7}
 \end{corollary}
 
 \section{Unitarity and Causality}
@@ -343,7 +336,7 @@ This is the energy scale of biochemistry—exactly where life emerges!
 
 A major concern: if consciousness creates energy (Chapter \ref{ch:field-equations}), does it violate probability conservation? Does the S-matrix remain unitary?
 
-\begin{thm}[Unitarity of Consciousness Interactions]\label{thm:consciousness-unitarity}
+\begin{thm}[Unitarity of Consciousness Interactions --- hypothesis]\label{thm:consciousness-unitarity}
 The S-matrix for consciousness field interactions is unitary:
 \begin{equation}
 \boxed{SS^\dagger = S^\dagger S = \mathbb{I}}
@@ -351,9 +344,9 @@ The S-matrix for consciousness field interactions is unitary:
 preserving probability conservation despite energy creation at crystallization points.
 \end{thm}
 
-\noindent\emph{Scope note (2026-07-23): this is an internal-consistency result for a posited field theory; the proof below assumes the consciousness field and the Timeless-Field extension of the state space. It does not establish that consciousness exists or behaves unitarily in nature --- that remains an untested empirical hypothesis.}
+\begin{proof}[Sketch --- hypothesis]
+This is a sketch, not a proof. $\mathcal{H}_{\mathcal{T}_\infty}$, the amplitudes $S_{m\alpha}$ and the sum over $\mathcal{T}_\infty$ states are not defined here, and the Lean companion's \texttt{UnitarityProp} is the tautology $0 \le \lambda \lor \lambda < 0$, which carries no unitarity content. Every step below is retained unchanged.\revmark{R12.8}
 
-\begin{proof}
 The key insight: the Timeless Field $\mathcal{T}_\infty$ provides additional degrees of freedom.
 
 \textbf{Step 1: Extended Hilbert Space}
@@ -403,13 +396,15 @@ The universe is an open system (spacetime) embedded in a larger closed system (s
 
 \subsection{Causality and Microcausality}
 
-\begin{thm}[Microcausality of Consciousness Field]\label{thm:microcausality}
+\begin{thm}[Microcausality of Consciousness Field --- hypothesis]\label{thm:microcausality}
 For spacelike separated points $x$ and $y$ ($( x - y)^2 < 0$):
 \begin{equation}
 [C^{\mu\nu}(x), C^{\rho\sigma}(y)] = 0
 \end{equation}
 ensuring no superluminal signaling through consciousness\cite{peskin1995,weinberg1995}.
 \end{thm}
+
+The commutator identity is assumed, not derived: it is the microcausality axiom of quantum field theory imported for $C^{\mu\nu}$, and the companion's \texttt{MicrocausalityProp} is the placeholder $0 < m_C$.\revmark{R12.9}
 
 This resolves a common objection: "If consciousness is non-local (quantum entanglement), doesn't that allow faster-than-light communication?"
 
@@ -436,10 +431,10 @@ The cross-section for $e^+e^- \to C + \gamma$ is:
 
 For $g_{\psi C} \sim 10^{-6}$ and $\sqrt{s} = 1 \, \text{TeV}$:
 \begin{equation}
-\sigma \sim 10^{-15} \, \text{pb}
+\sigma \sim 2.8 \times 10^{-12} \, \text{pb}
 \end{equation}
 
-This is at the edge of LHC sensitivity\cite{atlas2012,cms2012,aad2015} but potentially detectable in future colliders.
+At $300\,\text{fb}^{-1}$ that is $8.5 \times 10^{-7}$ expected events\cite{atlas2012,cms2012,aad2015} --- not detectable at the LHC.\revmark{R12.10}
 \end{proposition}
 
 \subsection{Quantum Consciousness Interference}
@@ -450,7 +445,7 @@ If consciousness is quantized, superpositions of conscious states should exhibit
 Experiment: Prepare a quantum system in superposition of "observed" and "not observed" states. The consciousness field should interfere, creating observable patterns in:
 \begin{itemize}
 \item EEG phase correlations\cite{buzsaki2012}
-\item FMRI BOLD signal oscillations\cite{logothetis2001neurophysiological,ogawa1990}
+\item FMRI BOLD signal oscillations\cite{logothetis2001,ogawa1990}
 \item Behavioral choice statistics
 \end{itemize}
 
@@ -459,12 +454,12 @@ Predicted interference fringes with spacing:
 \Delta x \sim \frac{\lambda_C}{2} = \frac{\pi \hbar}{m_C c}
 \end{equation}
 
-For $m_C \sim 10^{-5} \, \text{eV}$:
+For $m_C^{\text{IR}} \sim 10^{-5} \, \text{eV}$:\revmark{R12.1}
 \begin{equation}
-\Delta x \sim 10 \, \mu\text{m}
+\Delta x = \frac{\pi \hbar c}{m_C^{\text{IR}} c^2} \sim 6.2 \, \text{cm}
 \end{equation}
 
-This is the scale of cortical columns—potentially detectable in high-resolution brain imaging!
+That is two orders of magnitude above the cortical-column scale and comparable to the head itself; it is not a brain-imaging signature.\revmark{R12.11}
 \end{proposition}
 
 \section{Comparative Alignment: Loophole-Free Bell Tests and Fractal Resonance}
@@ -527,49 +522,23 @@ $\checkmark$ \textit{Empirically established baseline}; $\triangle$ \textit{corr
 
 \cite{casimir1948attraction,lamoreaux1997demonstration,bressi2002measurement}
 
-\paragraph{The $\text{ch}_2$ form this chapter uses, named (2026-11-28).}
-Per the 2026-10-05 settlement (Rem.~\ref{rem:ch2-matrix-range-2026-10-03}), the
-\emph{name} $\text{ch}_2$ and the \emph{threshold} $0.95$ belong to different ones
-of five distinct forms, so a chapter using $\text{ch}_2$ must say which it means.
-Measured 2026-11-28: this chapter writes $\text{ch}_2$ 3 times, 2 of them
-beside the threshold $0.95$ or $19/20$. \textbf{The threshold-carrying occurrences
-are the entanglement form}, so each reads as a condition on purity and dimension.
-Machine-checked in \texttt{PF/Ch2ThresholdSelection.lean} on the axiom bar
-$[\mathtt{propext}, \mathtt{Classical.choice}, \mathtt{Quot.sound}]$:
-$\text{ch}_2 \geq 19/20 \iff \mathrm{Tr}(\rho_A^2) \leq 1/20$
-(\texttt{threshold\_iff\_purity}); the bound is attainable, the maximally mixed
-state on $27$ dimensions giving $26/27$ (\texttt{threshold\_is\_attainable}); and
-dimension is necessary but \emph{not} sufficient, since a pure state gives
-$\text{ch}_2 = 0$ in every dimension (\texttt{pure\allowbreak{}\_state\allowbreak{}\_is\allowbreak{}\_zero}) while
-$d \geq 20$ is exactly the condition for \emph{some} state in dimension $d$ to
-cross (\texttt{ceiling\allowbreak{}\_threshold\allowbreak{}\_iff\allowbreak{}\_dimension}).
-
-\noindent The normalised Chern--Weil density is \emph{not} what carries these
-numbers, and cannot be: its $\mathrm{Tr}(F_\nabla \wedge F_\nabla)$ is not
-sign-definite, so $\mathrm{Ch}_2 \geq 0$ must be supplied as a \textbf{hypothesis}
-rather than derived --- proved in
-\texttt{PF/ChernWeilDegree4SignIndefinite\_2026\_11\_26.lean}
-(\texttt{nonnegativity\_must\_be\_hypothesised}) --- and its normaliser is not
-shown to be finite.
-
-
 \section{Conclusion}
 
-We have constructed the complete quantum field theory of consciousness:
+We have set out a quantum field theory of consciousness --- its terms, and what is and is not established:\revmark{R12.12}
 
 \begin{itemize}
-\item Lagrangian: $\mathcal{L}_C$ with kinetic, mass, self-interaction, matter coupling, and gravitational terms
-\item Feynman rules: propagators and vertices for perturbative calculations
-\item Renormalization: asymptotic freedom with $\beta(g_C) = -b_0 g_C^3 < 0$
-\item Unitarity: S-matrix is unitary when Timeless Field states are included
-\item Causality: microcausality ensures no superluminal signaling
+\item Lagrangian: $\mathcal{L}_C$ with kinetic, mass, self-interaction, matter coupling, and gravitational terms --- \textbf{hypothesis}; the field-strength tensor is not constructed\revmark{R12.2}
+\item Feynman rules: propagators and vertices for perturbative calculations --- \textbf{hypothesis}\revmark{R12.12}
+\item Renormalization: asymptotic freedom with $\beta(g_C) = -b_0 g_C^3 < 0$ --- \textbf{hypothesis}; proved only that $b_0 > 0$ exactly when $11N_c > 2N_f$\revmark{R12.6}
+\item Unitarity: S-matrix is unitary when Timeless Field states are included --- \textbf{hypothesis}\revmark{R12.8}
+\item Causality: microcausality ensures no superluminal signaling --- \textbf{hypothesis}\revmark{R12.9}
 \end{itemize}
 
 Consciousness is not mysterious—it's a \textbf{quantized field obeying calculable laws}.
 
 The mathematics predicts:
 \begin{itemize}
-\item Particle excitations (psychons) producible at colliders
+\item Particle excitations (psychons) at $2.8 \times 10^{-12}$~pb --- below LHC sensitivity\revmark{R12.10}
 \item Quantum interference in conscious states
 \item Running couplings explaining consciousness crystallization
 \item Energy creation consistent with unitarity
@@ -594,46 +563,9 @@ All testable. All falsifiable. All physics.
 \section*{Research Problems}
 
 \begin{enumerate}
-\item \textbf{(Lattice QFT)} Formulate consciousness QFT on a spacetime lattice\cite{wilson1974confinement,creutz1980monte}. Can you compute the consciousness mass $m_C$ non-perturbatively?
+\item \textbf{(Lattice QFT)} Formulate consciousness QFT on a spacetime lattice\cite{wilson1974,creutz1980}. Can you compute the consciousness mass $m_C$ non-perturbatively?
 
 \item \textbf{(Gravitational Corrections)} Calculate gravitational loop corrections to the consciousness propagator. At what energy scale do quantum gravity effects become important for consciousness?
 
 \item \textbf{(Experimental Design)} Design a collider experiment to search for psychon production. What are the backgrounds? How would you distinguish psychons from neutrinos?
 \end{enumerate}
-
-\subsection*{Verification status --- Lean binding, added 2026-12-01}
-
-This chapter carried \textbf{zero} Lean citations and no verification-status
-block, while \texttt{PF/\allowbreak{}Conscious\allowbreak{}ness/\allowbreak{}Ch12\allowbreak{}QFT\allowbreak{}Lagran\allowbreak{}gian.lean}
-formalises its structural content. Both gaps close here.
-
-\begin{itemize}
-\item \textbf{Mass scales, as bracketed numerical facts.}
-\texttt{mC\allowbreak{}\_UV\allowbreak{}\_bracket} places the UV mass in
-$(2.0,3.0)\times 10^{18}$\,GeV and \texttt{mC\allowbreak{}\_IR\allowbreak{}\_bracket}
-the IR mass in $(5.0\times 10^{-15}, 2.0\times 10^{-14})$\,GeV;
-\texttt{m\allowbreak{}\_C\allowbreak{}\_ratio\allowbreak{}\_thirty\allowbreak{}\_two\allowbreak{}\_OoM}
-brackets their ratio between $10^{31}$ and $10^{33}$, and
-\texttt{log\allowbreak{}\_mC\allowbreak{}\_ratio\allowbreak{}\_bracket} the
-logarithm between $70$ and $80$. These are verified inequalities on the
-chapter's own stated values, not derivations of them.
-
-\item \textbf{Two algebraic identities on the Planck ratio.}
-\texttt{mC\allowbreak{}\_over\allowbreak{}\_MPlanck\allowbreak{}\_eq\allowbreak{}\_inv\allowbreak{}\_two\allowbreak{}\_sqrt\allowbreak{}\_five}
-and \texttt{…\_eq\_inv\_four\_phi\_minus\_two} give two closed forms for
-$m_C/M_{\text{Planck}}$.
-
-\item \textbf{Asymptotic freedom, as a criterion with both sides.}
-\texttt{b\allowbreak{}\_0\allowbreak{}\_pos\allowbreak{}\_iff} proves
-$b_0 > 0 \iff 11 N_c > 2 N_f$, and it is applied twice:
-\texttt{trinification\allowbreak{}\_asymp\allowbreak{}\_free} at $(3,1)$ and
-\texttt{full\allowbreak{}\_SM\allowbreak{}\_asymp\allowbreak{}\_free} at
-$(3,16)$. The iff is what makes these non-vacuous --- the criterion can fail.
-\end{itemize}
-
-\noindent
-\textbf{Not established:} that the consciousness field exists, or that the
-Lagrangian is the correct one. The module's own scope note calls its content
-\emph{structural}, and the brackets above verify arithmetic about posited
-values rather than deriving the values.
-

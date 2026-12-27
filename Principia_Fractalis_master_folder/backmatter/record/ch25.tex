@@ -1,0 +1,229 @@
+\section*{Chapter 25 --- The Hodge Conjecture}
+
+This chapter printed a Main Result and a $100\%$ success rate over a ledger
+that files the first as conjectural and the second as withdrawn. Its dated
+ledger is reproduced in full at R25.5. The one kernel-verified content on this
+axis is negative --- the numeric obstructions --- and it is not disturbed here.
+
+\subsection*{R25.1 --- a 100 per cent success rate against the chapter's own mean of 0.6310}
+
+\textbf{Published statements.} Immediately under the test-case table,
+\begin{quote}
+\textbf{Success rate}: 100\% of tested Hodge classes have $\sigma \geq 0.95$
+\end{quote}
+\noindent and the paragraph that follows it:
+\begin{quote}
+Complete numerical validation on 4 canonical varieties (Calabi-Yau threefold, K3 surface with $\rho=20$, Abelian surface, and complete intersection surface) confirms spectral concentration $\geq 0.95$ for all Hodge classes tested, with mean concentration $0.6310$ and maximum $0.9893$ for Calabi-Yau test cases. Detailed results including basis dimensions $N=30$, unified thresholds, and algebraic cycle extraction algorithms are presented in \cite{cohen2025hodgeproof}.
+\end{quote}
+
+\textbf{The defect.} The two statements are one paragraph apart and cannot both
+hold. A finite set of values all $\geq 0.95$ has mean $\geq 0.95$, so a mean of
+$0.6310$ is impossible alongside the $100\%$ claim; and the stated maximum
+$0.9893$ also contradicts the two table entries at $\sigma = 1.0000$. The
+chapter names five varieties in the table and ``4 canonical varieties in the
+paragraph, and the two lists do not match, so which subset the $100\%$
+summarises is not recoverable from the text. The ledger files the figure as
+\textbf{REFUTED / WITHDRAWN}. (Note $0.6310 \approx \log 2/\log 3 = 0.63093$,
+this chapter family's recurring fractal-dimension constant, which suggests a
+transcription error rather than a measurement.)
+
+\textbf{Disposition.} The success-rate line now states that no success rate is
+asserted. The validation paragraph keeps every figure it printed and reports the
+inconsistency between them, because at least one of the three is wrong and the
+underlying run would have to be re-examined to say which. No figure is replaced
+by one the run did not produce.
+
+\subsection*{R25.2 --- the Hankel rank bound runs the inequality backwards}
+
+\textbf{Published statements.} Theorem~\ref{thm:low-rank} concluded
+
+\[
+\rank(H) \leq \frac{1}{1-\sigma(\xi)} \leq \frac{1}{1-0.95} = 20
+\]
+\noindent and Theorem~\ref{thm:complexity-hodge} substituted that bound:
+\begin{quote}
+where $N = O(b_{2p} \log b_{2p})$ and $r \leq 20$ is the Hankel rank.
+\end{quote}
+
+\textbf{The defect.} $f(\sigma) = (1-\sigma)^{-1}$ has
+$f'(\sigma) = (1-\sigma)^{-2} > 0$ on $[0,1)$, so $f$ is strictly
+\emph{increasing} and the hypothesis $\sigma \geq 0.95$ gives
+$(1-\sigma)^{-1} \geq 20$, with equality only at $\sigma = 0.95$ exactly. The
+bound grows without limit as $\sigma \to 1$. Against this chapter's own table:
+K3 at $\sigma = 0.9873$ gives $78.7$; the quintic threefold at $0.9621$ gives
+$26.4$; the Abelian $4$-fold at $0.9544$ gives $21.9$; and the two entries at
+$\sigma = 1.0000$ give no finite bound at all. So $r \leq 20$ holds for none of
+the listed cases, and the cycle-extraction correctness argument --- which assumes
+$\sigma \geq 0.95 + \epsilon$ --- makes the bound \emph{worse}, not better.
+
+\textbf{Disposition.} The first inequality, $\rank(H) \leq (1-\sigma(\xi))^{-1}$,
+is retained; the continuation to $20$ is withdrawn and reproduced above, with
+the reason stated at the theorem. The complexity estimate now names the Hankel
+rank itself instead of substituting $20$ for it. The exponent $O(N^3)$ is
+unaffected.
+
+\subsection*{R25.3 --- the Main Result is the conjectural chain}
+
+\textbf{Published statements.} The conclusion opened
+\begin{quote}
+We have presented computational evidence for the Hodge Conjecture through fractal resonance:
+\end{quote}
+\noindent and listed, among seven bullets,
+\begin{quote}
+\begin{itemize}
+\item \textbf{Main Result}: Hodge classes satisfy $\sigma(\xi) \geq 0.95$ $\to$ crystallization $\to$ algebraic
+\item \textbf{Validation}: 100\% success on test varieties (quintic, K3, abelian varieties)
+\end{itemize}
+\end{quote}
+\noindent and closed
+\begin{quote}
+The Hodge Conjecture reveals consciousness as the fundamental bridge between topology and algebra. When cohomological structures achieve sufficient coherence (spectral concentration), they \textit{must} crystallize into algebraic form—not by accident, but by necessity of the phase transition.
+\end{quote}
+
+\textbf{The defect.} Each link of the Main Result is weaker than the heading.
+Its first step, Theorem~\ref{thm:hodge-concentration}, carries a
+``Proof sketch whose load-bearing move is a ``ratchet effect and whose
+displayed bound is a $k$-term coefficient mass fraction, a different quantity
+from the $\sigma$ the chapter defines; the ledger files it
+\textbf{ASSERTED (not derived)}. Its second step is stated as
+Conjecture~\ref{conj:crystallization-algebraicity} in the chapter itself. The
+validation bullet rests on the success rate withdrawn at R25.1. And the closing
+sentence states the conjecture as fact: cohomological structures of sufficient
+coherence \emph{must} crystallize into algebraic form. The ledger adds the
+structural reason the axis is thin and it is not a scoping choice: at this pin
+\textsc{Mathlib} has no K\"ahler manifolds, no Hodge decomposition and no Chow
+groups, so the Clay statement cannot be written down in this corpus at all.
+
+\textbf{Disposition.} The conclusion now opens by stating that the Hodge
+Conjecture remains open and that nothing in the chapter closes it. The Main
+Result bullet is marked \textbf{CONJECTURAL, not a result} and names the two
+steps and their registers; the validation bullet is marked \textbf{WITHDRAWN}.
+The closing paragraph keeps its content as the framework's reading, stated as
+hypothesis, and points at the conjecture that would have to be proved. The
+framework, the threshold, the algorithm and the complexity bullet are unchanged.
+
+\subsection*{R25.4 --- the consciousness value is 0.9618, not 0.9612}
+
+\textbf{Published statements, two sites.} The displayed formula read
+
+\[
+\text{ch}_2(\text{Hodge}) = 0.95 + \frac{\varphi - 3/2}{10} = 0.95 + \frac{0.118}{10} \approx 0.9612
+\]
+\noindent introduced by
+\begin{quote}
+For Hodge at $\alpha = \varphi \approx 1.618$:
+\end{quote}
+\noindent and the conclusion carried the bullet
+\begin{quote}
+\begin{itemize}
+\item \textbf{Consciousness}: ch$_2 \approx 0.9612$ (super-critical crystallization)
+\end{itemize}
+\end{quote}
+
+\textbf{The defect.} $0.95 + 0.118/10 = 0.9618$. The chapter's own left-hand
+side gives the corrected figure, and the kernel brackets it:
+$0.9618 < \text{ch}_2(\mathrm{Hodge}) < 0.9619$, proved on the three-axiom bar.
+$0.9612$ appears nowhere else in this manuscript: the only remaining
+occurrences are the two quotations in this entry.
+
+\textbf{Disposition.} Both sites now print $0.9618$. This is arithmetic on the
+chapter's own displayed expression; the super-critical reading it supports is
+unchanged, and is marginally stronger.
+
+\subsection*{R25.5 --- verification status of this chapter}
+
+The dated ledger that governs this chapter, reproduced in full and unabridged.
+It is the authority for R25.1--R25.4.
+
+\begin{quote}
+\par\medskip\noindent \textbf{Verification status (2026-11-27).}
+The claims this chapter rests on, each matched to the declaration it cites.
+The chapter's own assessment --- that this is the weakest Clay axis in
+the corpus and that no positive Hodge content is kernel-verified --- is
+accurate, and this block substantiates it rather than softening it.
+\begin{itemize}
+
+\item \textbf{ASSERTED (bibliographic only)} --- the seven named anchors.
+All seven are \texttt{def ... : Prop := True} and the file containing them
+contains no theorems; it states in its own header that it is bibliographic and
+makes no mathematical claim beyond the existence of the papers it names. Six
+further \texttt{Prop := True} anchors sit in its sibling file. These are
+citation markers, deliberately retained, and they carry no Hodge content.
+
+\item \textbf{ASSERTED (vacuous as stated)} --- the substantive-looking
+encoding. \texttt{HodgeAlgebraicRepresentation} takes a variety and a class
+index and uses \emph{neither}: both binders are underscored, and the three
+conjuncts are an inequality between two framework constants, the existence of a
+natural number $\le 20$, and the existence of a real equal to
+$\pi/(10\varphi)$. Each is satisfiable outright, so the predicate is the same
+proposition for every variety and every Hodge class. The six
+``substrate classes discharged'' downstream of it inherit that, and the
+quintic-algebraicity witness is a record carrying the Hodge class's own
+coefficient together with a string label. No geometry enters.
+
+\item \textbf{PROVEN-as-arithmetic (only)} --- the $\mathrm{ch}_2$ bracket
+$0.9618 < \mathrm{ch}_2(\mathrm{Hodge}) < 0.9619$. A real numerical bracket,
+proved on the three-axiom bar, about a number this framework defines. It says
+nothing about Hodge classes. Relatedly, the critical threshold
+$\sigma_c = 6/\pi^2 + \epsilon_{\text{quantum}} = 0.95$ is tautological: the
+corpus defines $\epsilon_{\text{quantum}} := \sigma_c - 6/\pi^2$, as the
+defining file's docstring states. No arithmetic derives $0.95$.
+
+\item \textbf{PROVEN (kernel-verified), and it is negative content} --- the
+numeric obstructions. \texttt{k3\_betti\_decomposition} ($1 + 20 + 1 = 22$),
+\texttt{k3\_twentytwo\_exceeds\_picard\_bound} and the abelian-fourfold Hodge
+dimension count are genuine and are the reason the test-case table was
+corrected. These are facts \emph{against} the chapter's earlier mechanism, and
+they are the only kernel-verified content on this axis.
+
+\item \textbf{REFUTED / WITHDRAWN} --- the test-case table's
+``$100\%$ of tested Hodge classes have $\sigma \ge 0.95$'', and the Hankel-rank
+$r \le 20$ claim. The chapter withdraws both in its own later remarks, which
+note that $r \le 20$ holds for none of the listed cases; the headline lines
+should be read under those withdrawals.
+
+\item \textbf{ASSERTED (not derived)} --- the concentration-implies-algebraicity
+chain, the self-adjointness proposition whose load-bearing step is an
+``$\approx$'', and the algorithm-correctness probability. The chapter already
+labels the first of these conjectural.
+
+\item \textbf{BLOCKED, measured} --- mathlib has no K\"ahler manifolds, no
+Hodge decomposition and no Chow groups at this pin, so the Clay statement
+cannot be written down here at all. That is the honest reason this axis is
+thin, and it is not a scoping choice.
+
+\item \textbf{The vacuity is now kernel-checked, and the
+strengthening this chapter asked for is available but is only scoping
+(2026-11-27).} The constancy described above is now a theorem rather than an
+observation: \texttt{hodgeAlgebraicRepresentation\_is\_constant} proves by
+\texttt{rfl} that the predicate is the same proposition for any two varieties
+and any two class indices, and
+\texttt{fractalHodgeCrystallization\_collapses} derives the hypothesis's
+collapse from it
+(\texttt{PF\_Lean4\_Code/PF/Referee/HodgeAmbientDependentBound\_2026\_11\_27.lean}).
+The predicate's own docstring had proposed the repair --- a rank bound
+depending on the ambient's Betti number --- and it is expressible, because the
+framework's ambient is not a \texttt{Unit}: it carries \texttt{dim},
+\texttt{p} and \texttt{betti}. So \texttt{HodgeRankBoundOnAmbient}~$H$ is
+$b_{2p}(H) \le 20$, and it has teeth from this chapter's own obstruction ---
+$1 + 20 + 1 = 22$ for a K3, so the bound holds on a small ambient and
+\emph{fails} on K3. That makes it the first Hodge framework predicate here
+able to tell two varieties apart.
+
+  \emph{But it cannot be folded into the conjecture.} The Clay form quantifies
+  over \emph{every} ambient, K3 included, so a strengthened predicate carrying
+  the bound makes the universal claim \textbf{false}
+  (\texttt{strengthened\_conjecture\_is\_false}) --- the worst available
+  outcome, since a false hypothesis makes every consuming reduction vacuously
+  valid. The bound can therefore enter only as a side condition, where it is
+  load-bearing because it appears in the conclusion, and
+  \texttt{bounded\_route\_is\_scoping\_not\_progress} states in one theorem
+  that the restricted claim is provable only because the representation half
+  remains free. Scoping, not progress on Hodge. The $\sigma$-bound depending on
+  $p$, also proposed in that docstring, was deliberately \emph{not} added:
+  every form of it is satisfied by $\sigma = 19/20$ independently of $p$ and
+  would recreate the defect this repair exists to remove.
+
+\end{itemize}
+\end{quote}
+

@@ -1,0 +1,905 @@
+\section*{Appendix J --- Riemann Hypothesis: Complete $N \to \infty$ Convergence Proof}
+
+This appendix has twelve numbered environments --- three definitions, two
+lemmas, four theorems, two propositions and a corollary --- and all twelve are
+touched below; the nine that assert a rate, a correspondence or a reality claim
+are retitled as hypotheses. The reason is one fact and it is the appendix's own:
+the convergence it calls complete is the step that
+Chapter~\ref{ch:riemann-hypothesis} lists twice as outstanding, and that the
+Lean companion carries as the standing hypothesis of its RH chain. Four
+declarations the argument would need were deleted from that companion on a
+single day, 2026-05-13, each for the same reason --- the statement had been
+reduced to something no rate or law could fail. The operator, the kernel, the
+four tabulated rows, the five-item conclusion and every display are kept.
+Thirteen entries follow. Nothing is deleted.
+
+\subsection*{RJ.1 --- the appendix was absent from Revision 2 until 2026-12-19}
+
+\textbf{Published statement.} Line 167 of the 2025-11-08 edition's
+\texttt{main.tex}, directly after the Lean-formalization appendix:
+\begin{quote}
+\verb|\input{appendices/appI_lean_formalization}|
+
+\verb|\input{appendices/appJ_riemann_convergence}|
+\end{quote}
+
+\textbf{The defect.} Revision 2 carried neither the line nor the file. The
+pre-restoration copy of the revision tree's \texttt{main.tex}, kept as
+\texttt{main.tex.pre-appJ-restore}, contains the string
+\texttt{appJ\_riemann\_convergence} zero times, and its appendix inputs run
+\texttt{appG} $\to$ \texttt{appendix\_grothendieck} $\to$ \texttt{appH} $\to$
+\texttt{appI} and stop. The \texttt{appendices/} directory held no file of that
+name. So a reader setting the two editions side by side would have found an
+appendix in one and no trace of it in the other, and the label
+\texttt{app:riemann-convergence} --- which the published proof reproduced at
+R20.5 cites --- was declared nowhere in the tree.
+
+\textbf{Restored, and verified byte for byte.} Both the file and the
+\texttt{\textbackslash input} line were put back on 2026-12-19 from
+\texttt{Principia\_Fractalis\_FINAL\_PUBLICATION\_2025-11-08}. The restored file
+and the published one have the same MD5 digest,
+\texttt{ea6ef82c81f83143408f2eb225fa23a2}, so what this part revises is the
+published text and not a reconstruction of it. The published
+\texttt{appendices/} directory also holds
+\texttt{appJ\_bijection\_analysis.tex},
+\texttt{appJ\_partial\_bijection\_results.tex} and
+\texttt{appJ\_research\_roadmap.tex}; the published \texttt{main.tex} inputs none
+of the three, so they were not part of the published book and no restoration is
+owed for them.
+
+\textbf{Disposition.} The Overview's opening sentence records the absence and
+the date, so that a reader comparing editions is not left to infer that this
+appendix is new material. It is not new: it is the 2025 text, revised here for
+the first time.
+
+\subsection*{RJ.2 --- the title says complete; four sentences said it too}
+
+\textbf{Published statements.} The Overview's opening, the Introduction's and
+the Overview's shared second sentence, the Conclusion's lead, and the appendix's
+final line:
+\begin{quote}
+``This appendix provides the complete mathematical proof of convergence to the
+critical line referenced in Chapter 20.''
+
+``We establish the convergence of the truncated transfer operator
+$\tilde{T}_3|_N$ eigenvalues to the Riemann zeros as $N \to \infty$. The proof
+proceeds through three main stages: functional analytic framework, eigenvalue
+convergence, and the bijection with Riemann zeros.''
+
+``We have established:''
+
+``This completes the proof that the transfer operator framework converges to the
+Riemann Hypothesis as $N \to \infty$.''
+\end{quote}
+
+\textbf{The defect.} An appendix asserting a complete convergence proof
+contradicts the chapter it serves. R20.1 withdrew that chapter's ``we apply
+Fractal Resonance Mathematics to resolve''; R20.2 converted its ``RH
+Resolution'' corollary into a remark headed ``Status of the reduction'' and
+withdrew ``complete rigorous proof''; and the chapter itself lists the
+$N \to \infty$ limit twice as unfinished: Open Problem~2, headed ``Convergence
+as $N \to \infty$'', and Research Problem~2, headed ``(Completeness)'' and
+asking for a proof that ``as $N \to \infty$, every Riemann zero corresponds to
+an eigenvalue of $\tilde{T}_3$'' --- which is this appendix's Part 2 verbatim.
+(R20.2 gives both the first heading; the second reads as quoted here.) R20.5
+reproduces the
+published proof that cited this appendix as having closed that limit, and files
+it as the stronger of two claims, neither reinstated. The Lean companion's
+sharpest conditional statement of the Riemann Hypothesis,
+\texttt{riemann\_\allowbreak hypothesis\_\allowbreak via\_\allowbreak T3\_\allowbreak sym\_\allowbreak framework\_\allowbreak fully\_\allowbreak discharged}
+(\texttt{PF/SpectralBijection.lean}:796), still takes surjectivity onto the
+non-trivial zeros as a hypothesis of its own statement, and its docstring calls
+that hypothesis ``the LOAD-BEARING unresolved mathematical conjecture''.
+
+\textbf{Disposition.} The \texttt{\textbackslash chapter} title is kept
+unchanged --- the claim is repaired, the section name is not. The Overview's
+opening sentence states that the completeness claim is withdrawn and names where
+the chapter leaves the limit open. The Introduction's sentence states the
+convergence as a hypothesis and names the surjectivity it needs. ``We have
+established:'' becomes ``Every item below is a \textbf{hypothesis} of this
+appendix and not a result established in it:'', and all five enumerated items
+survive word for word beneath it. The final line is withdrawn and replaced by a
+statement that no step closes the limit. The word ``proof'' is left standing in
+the three stage names and in the body headings, where it describes the argument's
+shape and not its status.
+
+\subsection*{RJ.3 --- the base operator is already a truncation, and no measure is given}
+
+\textbf{Published statement.} Definition [Base Transfer Operator] and its
+closing line:
+\begin{quote}
+\[
+(\tilde{T}_3 f)(x) = \sum_{j=0}^{2} e^{2\pi i s_3(\lfloor 3^N x \rfloor + j)/3^N} \cdot f\left(\frac{x+j}{3}\right)
+\]
+``where $s_3(n)$ denotes the base-3 digital sum of $n$.''
+\end{quote}
+
+\textbf{The defect.} Two things are missing from the display and one thing is in
+it that should not be. The space $L^2([0,1])$ is written with no measure, and
+the measure is what the rest of the appendix turns on: the Hilbert--Schmidt
+integral in Lemma~\ref{lem:operator-compactness} is taken against
+$dx\,dy$, while the operator that Chapter~\ref{ch:riemann-hypothesis} and the
+Lean companion both work with lives on $L^2((0,1), dx/x)$ --- in Lean,
+\texttt{MeasureTheory.Lp} $\mathbb{C}$ \texttt{2} of
+\texttt{logWeightedMeasure} restricted to \texttt{Ioo 0 1}
+(\texttt{PF/TransferOperator.lean}:93). Second, the exponent contains $3^N$ and
+$\lfloor 3^N x\rfloor$, where $N$ is the truncation index introduced three
+definitions later. The object called the base operator therefore depends on the
+truncation parameter, and $\tilde{T}_3$ --- the limit every statement in this
+appendix is about --- is never defined. Third, the operator is the
+unsymmetrised one. What the Lean companion defines is
+$\tilde{T}_3^{\mathrm{sym}} := \tfrac12(\tilde{T}_3 + \tilde{T}_3^{*})$
+(\texttt{T3\_sym}, \texttt{PF/TransferOperator.lean}:3043 and :3051), and the
+difference is not cosmetic: see RJ.4.
+
+\textbf{Disposition.} The display and the published line are unchanged. A
+sentence after them records the missing measure, the $3^N$ dependence, and the
+operator the companion carries, and states that the limit operator is a
+\textbf{hypothesis} rather than an object this appendix constructs.
+
+\subsection*{RJ.4 --- ``Given in the existing framework'' is not a proof, and the framework proves it of a different operator}
+
+\textbf{Published statement.} The whole proof of the lemma [Self-adjointness],
+reproduced in full:
+\begin{quote}
+``Given in the existing framework. The key is that the phase structure preserves
+the inner product symmetry:''
+\[
+\langle \tilde{T}_3 f, g \rangle = \langle f, \tilde{T}_3 g \rangle
+\]
+``for all $f, g \in L^2([0,1])$.''
+\end{quote}
+
+\textbf{The defect, and the limit of it.} A pointer with no referent is not an
+argument, and the displayed identity is the thing to be shown rather than a step
+towards it. What the existing framework does hold is narrower than the lemma in
+two respects at once. The identity
+$\langle \tilde{T}_3^{\mathrm{sym}} f, g\rangle = \langle f,
+\tilde{T}_3^{\mathrm{sym}} g\rangle$ is a theorem of the Lean companion ---
+\texttt{T3\_self\_adjoint\_conj}, \texttt{PF/TransferOperator.lean}:3545, lifted
+from the per-pair \texttt{T3\_self\_adjoint\_conj\_via\_MemLp2} at :3529 --- and
+that theorem is about the \emph{symmetrisation}, on the \emph{log-weighted}
+space. It was an axiom until 2026-05-08 and is one no longer; the file declares
+no axiom and contains no \texttt{sorry}. The corresponding claim about the
+unsymmetrised $\tilde{T}_3$ is recorded in the same corpus as having been
+false: \texttt{PF/SpectralBijection.lean}:405--406 reads ``The pre-rev-3 false
+claim (about the unsymmetrised $\widetilde{T}_3$) has been retired.''
+
+\textbf{This is not a withdrawal of Chapter~\ref{ch:riemann-hypothesis}'s
+result.} R20.3 holds that the construction of $\tilde{T}_3$ and its
+self-adjointness stand, and that softening them would be a downgrade rather than
+a repair. Nothing here touches them. That chapter's proof runs on the measure
+$dx/x$ with the weights $\sqrt{x/y_k(x)}$ and the phase $\omega_1 = -i$; this
+appendix's lemma names a different space and gives no proof at all. The repair
+is to the appendix's sentence, not to the chapter's theorem.
+
+\textbf{Disposition.} The lemma is retitled ``Self-adjointness ---
+hypothesis''. The identity display and the quantifier line after it are kept.
+The withdrawn first sentence is quoted above and replaced by a statement of what
+the identity is here (a hypothesis, for this operator on this space), what the
+companion states and where, and that the chapter's own result is undisturbed.
+
+\subsection*{RJ.5 --- the kernel in the compactness proof is not the kernel of the operator}
+
+\textbf{Published statements.} Steps 1 and 3 of the compactness proof:
+\begin{quote}
+``\textbf{Kernel representation}: The operator has integral kernel''
+\[
+K(x,y) = \sum_{j=0}^{2} e^{2\pi i \phi_j(x)} \cdot \chi_{I_j}(y) \cdot 3^{1/2}
+\]
+
+``\textbf{Hilbert-Schmidt property}: The kernel satisfies''
+\[
+\int_0^1 \int_0^1 |K(x,y)|^2 \, dx \, dy = 3 < \infty
+\]
+``making $\tilde{T}_3$ Hilbert-Schmidt, hence compact.''
+\end{quote}
+
+\textbf{The arithmetic, which is right.} The three $\chi_{I_j}$ are supported on
+disjoint thirds, so $|K(x,y)|^2 = 3$ for almost every $(x,y)$ and the double
+integral is $3$. Nothing is wrong with the computation.
+
+\textbf{The defect, which is upstream of it.} The kernel is not the operator's.
+Integrating $K$ against $f$ gives
+\[
+\int_0^1 K(x,y) f(y)\,dy
+  = 3^{1/2} \sum_{j=0}^{2} e^{2\pi i \phi_j(x)} \int_{I_j} f(y)\,dy ,
+\]
+which sees $f$ only through the three numbers $\int_{I_j} f$ and is therefore an
+operator of rank at most $3$ --- compact for a reason that has nothing to do
+with the Hilbert--Schmidt norm. The operator of the definition does something
+else: it evaluates $f$ at the point $(x+j)/3$. Composition with a branch map is
+not an integral operator, so step 1 establishes nothing about $\tilde{T}_3$ and
+step 3 computes the norm of a different object.
+
+\textbf{The kernel record, and the same $\sqrt3$.}
+\texttt{T3\_compact\_proven} was deleted from
+\texttt{PF/TransferOperator.lean} on 2026-05-13; the obituary stands at line
+3707 where the theorem used to be.
+\begin{quote}
+``\texttt{T3\_compact\_proven} --- deleted 2026-05-13. The `T$_3$ is compact'
+theorem was reduced to $\exists\,\mathrm{hs\_norm},\ \mathrm{hs\_norm} = \sqrt3
+\,\wedge\, \mathrm{True}$, proving only that $\sqrt3 = \sqrt3$. Zero downstream
+consumers. The Ch 20
+bridge audit (2026-04-26) also flagged the docstring's HS-norm calculation as
+suspect for delta-supported transfer kernels on $L^2(dx/x)$.''
+\end{quote}
+\noindent The $\sqrt3$ in that deleted statement is the square root of the $3$
+computed above, so the note's reservation is a reservation about this very
+calculation, entered in the corpus on 2026-04-26 and independently of this
+reading. Two further facts bound what the companion has.
+\texttt{compact\_discrete\_spectrum} (:3735) does not produce an eigenvalue
+sequence: it takes one, together with a modulus bound $|\lambda_n| \le K/(n+1)$,
+as explicit hypotheses, and concludes only that such a sequence tends to $0$.
+And \texttt{framework\_\allowbreak summary} in
+\texttt{PF/SpectralBijection.lean}:408 dropped its compactness conjunct on
+2026-05-13 as a placeholder, with the note that ``the compactness claim will be
+re-added once a real compactness predicate on \texttt{TransferOperator 3} is in
+scope''.
+
+\textbf{What the companion has built since the deletion, and why it is still a
+hypothesis there.} The 2026-05-13 deletion is not the end of the matter: a
+family of later modules works on exactly this question, and they are explicit
+about where they stand. The nearest thing to the lemma above is
+\texttt{T3\_sym\_apply\_isCompactOperator\_of\_HSNuclearWitness},
+\texttt{PF/Analytic/T3SymCompactnessAttempt.lean}:181--185, which does conclude
+\texttt{IsCompactOperator (T3\_sym.apply)} --- from a hypothesis
+\texttt{T3SymHilbertSchmidtNuclearWitness} on the operator's continuous-linear
+wrapper. That hypothesis, at :138--143, is
+\[
+\exists\,S,\ (\forall n,\ \mathrm{IsSelfAdjoint}(S\,n)) \wedge
+(\forall n,\ \mathrm{IsCompactOperator}(S\,n)) \wedge
+\mathrm{Tendsto}\ S\ \mathrm{atTop}\ (\mathrm{nhds}\ T) .
+\]
+Three further predicates in the family have that same body up to a rename and,
+in one case, a bounding sequence: \texttt{T3SymFiniteRankTower}
+(\texttt{T3SymCompactWitness.lean}:163--167),
+\texttt{T3SymCompactSelfAdjointApproximation}
+(\texttt{T3SymFiniteRankTowerDischarge.lean}:140--145) and
+\texttt{T3SymMercerTail} (\texttt{T3SymCompactApproxDischarge.lean}:224--229).
+The corpus proves two of them equal by \texttt{Iff.rfl}
+(\texttt{T3SymFiniteRankTowerDischarge.lean}:167--170) and transports between
+others by \texttt{:= h} (:149--152, :156--159). Every one of them carries the
+conjunct ``every $S\,n$ is compact'', and every one follows from compactness of
+$T$ together with self-adjointness by taking the constant sequence
+$S = \mathrm{fun}\ \_ \mapsto T$. So the reduction of this operator's
+compactness to the witness is a reduction of compactness to compactness under
+another name. The modules say so themselves: ``This file does NOT prove that
+T3\_sym is compact'' (\texttt{T3SymCompactWitness.lean}:73--76), ``Does NOT prove
+\texttt{IsCompactOperator T3\_sym.apply} unconditionally''
+(\texttt{T3SymCompactnessAttempt.lean}:75), and ``this does NOT prove
+\texttt{IsCompactOperator T3\_sym\_CLM}''
+(\texttt{T3SymMercerTailT3SymDischarge.lean}:208). Six modules of the family were
+read in full for this entry; none contains a \texttt{sorry} or declares an
+axiom, and their transitive closure was not audited.
+
+\textbf{Disposition.} The lemma is retitled ``Compactness --- hypothesis''. Both
+displays, the three numbered steps and the sentence ``making $\tilde{T}_3$
+Hilbert-Schmidt, hence compact'' are kept. The rank-at-most-$3$ computation is
+stated after them, together with the date of the deletion. Compactness is
+load-bearing twice over in Part 2 of the bijection proof: step 1 invokes the
+spectral theorem for compact self-adjoint operators to get completeness, and
+RJ.11 shows that step 2 contradicts it. Step 2 is marked there; step 1 is left
+as published, since the retitled lemma above already governs it.
+
+\subsection*{RJ.6 --- $3^{-N}$ is derived, $N^{-1}$ is announced}
+
+\textbf{Published statements.} Step 3 of the operator-norm proof, and the
+truncation definition:
+\begin{quote}
+``\textbf{Refined estimate}: Using the specific structure of $\tilde{T}_3$, the
+error from discretization of the phase function contributes $O(N^{-1})$ rather
+than $O(3^{-N})$, giving the stated rate.''
+
+``The truncated operator $\tilde{T}_3|_N$ acts on the finite-dimensional
+subspace $V_N \subset L^2([0,1])$ spanned by characteristic functions on the
+dyadic intervals $[k/3^N, (k+1)/3^N]$ for $k = 0, \ldots, 3^N-1$.''
+\end{quote}
+
+\textbf{The defect.} Steps 1 and 2 of that proof are a projection estimate and
+three inequalities, and they end at $C \cdot 3^{-N} \cdot
+\|\tilde{T}_3\|_{op}$. Step 3 then replaces a geometric bound by a reciprocal
+one --- for $N = 20$ a factor of $1.7 \times 10^8$ --- in a single sentence that
+performs no estimate. It is the whole distance between what is proved and what
+is stated, and it is also the distance between the two rates the corpus carries
+for this appendix: $3^{-N}$ in the proof and $1/N$ in the theorem, in the
+Conclusion's second item and in the table. Against that, the intervals
+$[k/3^N,(k+1)/3^N]$ are
+base-3, not dyadic; the word belongs to a halving refinement and this is a
+thirding one.
+Proposition~\ref{prop:eigenvector-convergence} inherits the gap, since its step
+2 multiplies the same operator-norm difference by $C/\delta$.
+
+\textbf{What exists in the kernel.}
+A sweep of \texttt{PF/TransferOperator.lean} and
+\texttt{PF/SpectralBijection.lean} for ``truncat'' returns no hit: the two
+modules that carry $\tilde{T}_3$ declare no truncation of it, no operator-norm
+difference and no spectrum for one. The corpus does carry a finite-$N$
+truncation of a transfer operator, and it is of a different operator ---
+\texttt{Mayer\_T\_s\_truncation\_N},
+\texttt{PF/Analytic/Mayer1991TransferOperatorFormalization.lean}:192, the
+partial sum $\sum_{k=1}^{N} (k+x)^{-2s} f\bigl(1/(k+x)\bigr)$ of Mayer's
+Gauss-map operator. Two differences matter. It truncates the branch index of a
+series, where this appendix truncates the function space to indicators of
+$3^N$ intervals; and its own docstring puts the passage to the limit under a
+hypothesis, ``the full \texttt{Mayer\_T\_s} is the limit of these truncations
+under the published nuclear-class summability hypothesis'' (:190--191). Its four
+theorems evaluate the truncation at $N = 0$, at $x = 0$, at $f = 0$ and at
+$f = 1$; none is a convergence statement.
+
+\textbf{And the wider sweep agrees, which is why the claim can be put
+strongly.} A corpus-wide sweep of \texttt{PF/} finds no operator anywhere that
+is $\tilde{T}_3$ restricted to the span of the indicators of
+$[k/3^N, (k+1)/3^N]$ --- no such subspace is constructed, for any $N$. The one
+Prop in the corpus with the right shape is \texttt{T3SymMercerTail}
+(\texttt{PF/Analytic/T3SymCompactApproxDischarge.lean}:224--229), which asserts
+$\exists\,S,\varepsilon$ with $\|T - S_n\| \leq \varepsilon_n$ and
+$\varepsilon_n \to 0$; its own docstring at :216--220 says the approximants are
+``INTENDED (but not formally constrained here)'' to be truncations, and names
+\emph{cosine} modes rather than base-3 indicators. Left unconstrained, that
+existential is satisfied by any norm-convergent sequence of compact
+self-adjoint operators whatever, the constant sequence included. The
+corpus's other \texttt{truncat} hits of this kind belong to other operators:
+\texttt{truncatedOperatorAction} in \texttt{PF/Analytic/PolylogSpectrum.lean}:308,
+whose convergence theorem (:602--616) is \emph{pointwise} with an explicit
+$a^{-k}$ rate and not an operator-norm statement; and
+\texttt{PF/RHDimensionTwoTruncation.lean}, whose own docstring at :44--46 says
+it ``does NOT identify the actual $T_3^{\mathrm{sym}}$ restricted to any
+invariant 2-dimensional subspace --- it is a SYNTHETIC truncation''.
+
+\textbf{Disposition.} The published titles [Operator Norm Convergence] and
+[Eigenvector Convergence] become [Operator Norm Convergence --- hypothesis] and
+[Eigenvector Convergence --- hypothesis], and each environment gains a lead
+sentence naming which step is unargued and that the two modules carrying this
+operator declare no truncation of it. Step 3 keeps its published wording and
+continues with the statement that no estimate is carried out. ``dyadic'' becomes
+``base-3''; the published phrase is quoted above and no interval, index or
+bound moved.
+
+\subsection*{RJ.7 --- the rate's only witness is four rows of the numerical-validation table, and they measure something else}
+
+\textbf{Published statements.} Step 3 of the eigenvalue-convergence proof and
+its closing line, the half-width in
+Theorem~\ref{thm:quantitative-convergence}, and the regression claim:
+\begin{quote}
+``3. \textbf{Sharpness}: The numerical data confirms this rate:''
+
+``suggesting $|\sigma^{(N)} - 0.5| \approx 0.812/N$.''
+\[
+\left|\sigma^{(N)} - \frac{1}{2}\right| = \frac{0.812 \pm 0.05}{N} + O(N^{-2})
+\]
+``\textbf{Empirical validation}: The fit $|\sigma^{(N)} - 0.5| = 0.812/N$ has
+$R^2 > 0.999$ for the given data points.''
+\end{quote}
+
+\textbf{The defect, in three parts, and RH.2 and RH.3 settle the first two.}
+RH.3 records that the Lean declaration for exactly this rate,
+\texttt{eigenvalue\_convergence\_rate\_proven}, was deleted on 2026-05-13 with
+its statement reduced to $\exists A > 0,\ \forall N\,k,\ \mathrm{True}$,
+witnessed by $A = 0.812$; that entry is cited, not reopened. RH.2 records that
+$0.812$ is $N$ times each deviation in the eight-row table of
+Appendix~\ref{app:numerical}, whose first row was separately mislabelled a
+limit; that entry is cited, not reopened. What is new here is the third part,
+and it is about which quantity the rows contain. The theorem above them bounds
+$|\lambda_k^{(N)} - \lambda_k|$, a distance between two eigenvalues. Every row
+reports $|\sigma^{(N)} - 0.5|$, the distance of one computed real part from
+$\tfrac12$. No row of the table, and no line of this appendix, exhibits a
+difference of eigenvalues at any $N$ --- so the step headed ``Sharpness'' offers
+numbers for a quantity the theorem does not mention, and the word ``confirms''
+has nothing to attach to. Two smaller things follow the same pattern. The
+half-width $\pm 0.05$ on the constant is given and nowhere computed --- no
+residual, no interval and no sample stands behind it in this appendix or in
+Appendix~\ref{app:numerical} --- and the eight products there run from $0.808$
+to $0.813$, a half-width of $0.0025$, twenty times narrower than the figure
+quoted; and the four printed rows give $N \cdot |\sigma^{(N)} - 0.5| =
+0.812,\ 0.812,\ 0.812,\ 0.810$, so a one-parameter fit of $c/N$ to them returns
+the $c$ they were built from and the reported $R^2$ measures that circularity
+rather than the exponent.
+
+\textbf{Disposition.} The published titles [Eigenvalue Convergence Rate] and
+[Quantitative Convergence] become [Eigenvalue Convergence Rate --- hypothesis]
+and [Quantitative Convergence --- hypothesis], the
+first naming the 2026-05-13 deletion and the second naming the unsourced
+half-width. The heading ``3. \textbf{Sharpness}'' is KEPT --- this revision repairs
+the claim and leaves the section name, so a reader's cross-reference and a
+referee's note both still land. Its sentence becomes ``The numerical data is
+where the constant comes from:''; the four rows are untouched and are now identified as rows of the table in
+Appendix~\ref{app:numerical}, with the mismatch of quantities stated. The
+``suggesting'' sentence is withdrawn and quoted above. The $R^2$ sentence keeps
+its published wording and continues with the four products. Steps 1 and 2 of
+both proofs stand: Weyl's inequality is correctly stated and correctly applied,
+and $\log(0.812) = -0.208$ is correct in natural logarithm.
+
+\subsection*{RJ.8 --- real spectra from a real Hilbert space, on a space that is not real}
+
+\textbf{Published statement.} The whole proof of the corollary
+[Reality of Limit Eigenvalues] --- named rather than cross-referenced, for the
+reason given at RJ.9:
+\begin{quote}
+``Self-adjoint operators on real Hilbert spaces have real spectra. Since
+$\tilde{T}_3$ is self-adjoint and $\tilde{T}_3|_N \to \tilde{T}_3$ in operator
+norm, the limit eigenvalues are real.''
+\end{quote}
+
+\textbf{The defect.} The space is not real. The operator's weights are
+$e^{2\pi i s_3(\lfloor 3^N x\rfloor + j)/3^N}$, unimodular complex numbers, so
+$\tilde{T}_3$ does not carry real-valued functions to real-valued ones and the
+space it acts on has to be the complex $L^2([0,1])$; the
+theorem that applies is the one about self-adjoint operators on a \emph{complex}
+Hilbert space, where realness of the spectrum is the content rather than a
+triviality. The second sentence then adds a premise that does no work: realness
+follows from the self-adjointness identity alone, and norm convergence of the
+truncations is not part of any proof of it. What the corollary does inherit is
+the status of Lemma~\ref{lem:operator-selfadjoint}, which RJ.4 makes a
+hypothesis for this operator on this space.
+
+\textbf{What the kernel states.}
+\texttt{self\_adjoint\_real\_eigenvalues}, \texttt{PF/TransferOperator.lean}:3617,
+concludes $\forall\,\lambda : \mathbb{C},\
+\mathrm{IsEigenvalue}\ T.\mathrm{apply}\ \lambda \to \lambda.\mathrm{im} = 0$
+(transcribed with $\lambda$ for the source's \texttt{lam}) for any
+\texttt{TransferOperator 3} satisfying the self-adjointness identity, under
+three further inner-product hypotheses; it appears as clause (2) of
+\texttt{T3\_sym\_RH\_precondition} at \texttt{PF/SpectralBijection.lean}:466,
+where all three are discharged.
+
+\textbf{Disposition.} The corollary is retitled ``Reality of Limit Eigenvalues
+--- hypothesis'' and its statement is unchanged. The withdrawn proof is quoted
+above; in its place the proof names the complex Hilbert space, states that
+realness follows from the identity alone, marks the claim as inherited from
+Lemma~\ref{lem:operator-selfadjoint}, and names the companion's theorem and its
+remaining hypotheses.
+
+\subsection*{RJ.9 --- \texttt{cor:real-eigenvalues} is declared twice in the book}
+
+\textbf{Published statement.} Two \texttt{\textbackslash label} declarations of
+one key:
+\begin{quote}
+\verb|\begin{corollary}[Reality of Eigenvalues]\label{cor:real-eigenvalues}|
+\hfill (\texttt{chapters/ch20\_riemann\_hypothesis.tex}:287)
+
+\verb|\label{cor:real-eigenvalues}|
+\hfill (this appendix, after
+\verb|\begin{corollary}[Reality of Limit Eigenvalues]|)
+\end{quote}
+
+\textbf{The defect, and its exact extent.} \LaTeX{} accepts both and warns
+``Label `cor:real-eigenvalues' multiply defined''; the later declaration wins,
+so any reference to the key resolves to this appendix and not to the chapter.
+Measured rather than assumed: a sweep of every \texttt{.tex} file in the tree
+finds the key declared at those two sites and referenced at none. No
+cross-reference in the book is therefore wrong today. What the duplicate does is
+guarantee that the first reference anyone writes to either corollary will be,
+and that the warning will keep being emitted. The collision is pre-existing: it
+was in the published edition, where both environments stood, and it returned
+with the restoration recorded at RJ.1.
+
+\textbf{Disposition.} Recorded, not repaired. Renaming a published label changes
+every reference that might be made to it and is the author's call, not this
+revision's; and of the two corollaries neither has a better claim to the key.
+The appendix's proof now states that the key is declared a second time in
+Chapter~\ref{ch:riemann-hypothesis}. Chapter~\ref{ch:riemann-hypothesis} is not
+edited here. Wherever this part would have cross-referenced the appendix's
+corollary it names it by its environment title instead, so the count of
+references to the duplicated key stays at zero and the \LaTeX{} warning remains
+the whole of the damage.
+
+\subsection*{RJ.10 --- the transformation $g$ is never defined, and the theorem that uses it contains the Riemann Hypothesis}
+
+\textbf{Published statements.}
+Definition~\ref{def:eigenvalue-zero-transformation},
+Theorem~\ref{thm:main-bijection}, and step 4 of its Part 2:
+\begin{quote}
+``Define the transformation $g: \mathbb{R} \to \mathbb{R}$ such that''
+\[
+s_k = \frac{1}{2} + i \cdot g(\lambda_k)
+\]
+``maps eigenvalues to points on the critical line.''
+
+``There exists a bijection between: the eigenvalues
+$\{\lambda_k\}_{k=1}^{\infty}$ of $\tilde{T}_3$ \ldots\ the non-trivial zeros
+$\{\rho_k\}_{k=1}^{\infty}$ of the Riemann zeta function \ldots\ given by
+$\rho_k = 1/2 + i \cdot g(\lambda_k)$.''
+
+``\textbf{Transformation consistency}: The function $g$ maps the eigenvalue
+density to the zero density, establishing surjectivity.''
+\end{quote}
+
+\textbf{The defect.} The definition fixes nothing. Every function
+$g : \mathbb{R} \to \mathbb{R}$ whatever sends $\lambda_k$ to $1/2 + i\,g(\lambda_k)$,
+which is a point of the critical line, so the displayed condition is satisfied by
+all of them and singles out none. Whatever content the section has is therefore
+carried by the theorem, and the theorem asserts that the non-trivial zeros are
+exactly the points $1/2 + i\,g(\lambda_k)$ --- which places every non-trivial
+zero on the critical line and so contains the Riemann Hypothesis in its
+statement. Read without the $\zeta$-zeros, the claim is also empty in the other
+direction: any two countably infinite sets admit a bijection, so ``there exists a
+bijection'' is free and the whole weight sits on ``given by''.
+
+\textbf{The Lean chain has the same shape, and its own proof scripts show it.}
+This is not a defect peculiar to the appendix's phrasing. In the companion,
+\texttt{eigenvalueToZero} lands on the critical line \emph{by construction}
+(\texttt{eigenvalue\_maps\_to\_critical\_line},
+\texttt{PF/SpectralBijection.lean}:65--67, proved by \texttt{simp}), while
+\texttt{RiemannHypothesis} (:530--531) is exactly ``every strip zero has
+$s.\mathrm{re} = 1/2$''. So a hypothesis saying each strip zero \emph{equals}
+some $\mathrm{eigenvalueToZero}\ \alpha\ (\lambda_n)$ already delivers the
+conclusion, and the proof of
+\texttt{riemann\_hypothesis\_via\_spectral\_bijection} (:554) is the four lines
+that do it: introduce the zero, destructure surjectivity, rewrite along the
+equation, apply the critical-line lemma (:565--568). No eigenvalue, no
+self-adjointness and no decay bound is touched. The fuller
+\texttt{riemann\_hypothesis\_via\_T3\_sym\_framework} (:599) makes the point
+unmistakable: it assembles the entire four-clause precondition and then binds it
+to \texttt{\_precondition}, an underscored name it never uses, before closing by
+the same appeal (:623--627). The operator is computed and discarded. The
+appendix's Part 1 and Part 2 and the kernel's chain are therefore defective in
+the same place and in the same way --- the critical-line property is put into
+the map, so asserting that the zeros are in the map's image asserts the Riemann
+Hypothesis.
+
+\textbf{The only $g$ the corpus has, and it is measurably the only one.}
+\texttt{eigenvalueToT}, \texttt{PF/SpectralBijection.lean}:57, is
+$g(\lambda) = 10/(\pi|\lambda|\alpha_*)$ for $\lambda \neq 0$ and $0$ at $0$,
+with the scaling parameter's own docstring at :44 saying it ``is determined
+empirically to match known zeros''. It and its composite
+\texttt{eigenvalueToZero} (:61) are the only eigenvalue-to-critical-line maps
+\emph{defined} anywhere in \texttt{PF/}: a sweep for definitions matching
+\texttt{eigenvalueTo}, \texttt{ToZero}, \texttt{toCriticalLine} and
+\texttt{criticalLine} returns seven, of which the other three are not maps of
+this kind, and a second sweep over definition \emph{bodies} for
+\texttt{criticalLine (}, the literal $\langle 1/2, \cdot \rangle$ and
+\texttt{10 / (Real.pi} finds no competitor. The two names occur $657$ times
+across $60$ files and every occurrence outside their own module is a use. What
+varies across those uses is not the map but the sequence fed to it, and those
+are hand-built: $\mathrm{eigSeq}\,n = n+1$
+(\texttt{RHAnalyticPosBijectionAttempt.lean}:202);
+$\alpha_{\mathrm{RH}} = 3/2$ (\texttt{RHSpectralSurjectivityAttempt.lean}:450);
+$\alpha_{\mathrm{truncation}} = 500/(4239\pi)$, reverse-engineered so that the
+first candidate lands at $14.13$ (\texttt{RHDimensionTwoTruncation.lean}:227,
+with the solving step written out at :221--226); a twenty-entry table six of
+whose rows are commented \texttt{filler}
+(\texttt{RHMayerEigenvalueCarrierAttempt.lean}:156--168); and an $\alpha$ that
+takes the target zero as its argument, $\mathrm{alphaOfT}\,t = 10/(\pi t)$
+(\texttt{T3SymSurrogateSurjectivityAttempt.lean}:124). Two theorems are stated
+about the map itself, and
+neither is surjectivity: monotonicity (\texttt{g\_monotone}, :72) and
+injectivity on nonzero eigenvalues (\texttt{g\_injective}, :95), the second
+re-exported as clause (4) of \texttt{T3\_sym\_RH\_precondition} (:466).
+Surjectivity is a \emph{field} of a structure, not a theorem:
+\texttt{SpectralZeroBijection} (:157) carries \texttt{indexMap : $\mathbb{N} \to
+\mathbb{N}$} with \texttt{injective} and \texttt{surjective} as hypotheses, and
+none of the three mentions \texttt{riemannZeta} --- the structure relates
+indices to indices. All three fields are listed \texttt{DEAD} for that module in
+\texttt{codex/PRISTINE\_SWEEP\_2026-12-03.tsv}:1460, meaning no declaration in
+the corpus consumes them. And in every conditional RH theorem of that file ---
+:554, :599, :749, :796 --- surjectivity onto the non-trivial zeros appears as a
+named hypothesis of the statement. The corpus files it under its own name:
+\texttt{codex/FRAMEWORK\_CLAIMS\_GAP\_INVENTORY\_2026-11-15.md}:96 lists
+\texttt{RHSpectralSurjectivityConjecture} among the antecedents of the
+Hilbert--P\'olya reduction and records, at :97, ``the implication; the
+antecedents are open''.
+
+\textbf{Surjectivity has a module of its own in the companion, and a conditional
+refutation at the first carrier tried.}
+\texttt{RHSpectralSurjectivityConjecture},
+\texttt{PF/RHSurjectivityConjecture.lean}:72--75, is
+\[
+\forall\,s : \mathbb{C},\ 0 < s.\mathrm{re} \to s.\mathrm{re} < 1 \to
+\mathrm{riemannZeta}\ s = 0 \to
+\exists\,n,\ \mathrm{eigenvalueToZero}\ \alpha\ (\mathrm{eigenvalues}\ n) = s ,
+\]
+which is Part 2 of the proof above written out.
+\texttt{PF/RHSpectralSurjectivityAttempt.lean} works on it and reports a
+negative result at its reference carrier. With $\alpha_{\mathrm{ref}}$ of value
+$1$ and the test sequence $\mathrm{eigSeq}\,n = n+1$, the image of the map is
+exactly $\{10/(\pi(n+1)) : n \in \mathbb{N}\}$ and so is bounded above by
+$10/\pi \approx 3.183$ (\texttt{eigenvalueToT\_eigSeq} :173,
+\texttt{eigSeqTImageMax} :193,
+\texttt{forall\_eigSeq\_image\_le\_ten\_div\_pi} :224). So
+\texttt{literal\_surjectivity\_forces\_im\_bounded} (:284) concludes from the
+conjecture that every critical-strip zero has
+$0 < s.\mathrm{im} \leq 10/\pi$, and
+\texttt{literal\_surjectivity\_refuted\_by\_large\_zero} (:321) derives
+\texttt{False} from the conjecture together with any critical-strip zero of
+ordinate above $10/\pi$ --- and $t_1 \approx 14.135$ is such a zero. The file's
+own Status block (:145--147) reports
+\texttt{\#print axioms rh\_spectral\_surjectivity\_attempt\_capstone} returning
+\texttt{[propext, Classical.choice, Quot.sound]} with zero \texttt{axiom} and
+zero \texttt{sorry}; that is the file's statement, not a print captured in this
+pass.
+
+\textbf{What that refutation reaches, and what it does not.} It is about that
+carrier and not about this appendix's. The bound comes from eigenvalue moduli
+that \emph{grow}, which makes $g(\lambda) = 10/(\pi|\lambda|\alpha_*)$ shrink;
+for an operator that is compact, as Lemma~\ref{lem:operator-compactness}
+asserts, the moduli tend to $0$, $g$'s image is unbounded above instead, and no
+bound of that shape applies. The appendix is not refuted by it, and this entry
+does not claim it is. What the file does establish is narrower and still to the
+point: the corpus has taken up this appendix's Part 2 under its own name, found
+the first carrier it tried inadequate for a reason it can state in the kernel,
+and named the missing content ``a wider carrier'' (:140--141).
+
+\textbf{A prior measurement of the same question, 2026-08-02.}
+\texttt{codex/RH\_T3\_CORRECT\_CARRIER\_2026-08-02.md} put the operator on a
+carrier where its spectrum can be computed and computed it: conjugating by
+$\sqrt{x}$ removes the branch point, the branches are affine with derivative
+$1/3$, and the spectrum is exactly $\{1\} \cup \{\pm i\,3^{-n}\}$,
+truncation-stable to $4 \times 10^{-15}$ across $N = 30, 60, 120$. That note's
+own conclusion, reached before this appendix was read and independently of it:
+``A geometric sequence $3^{-n}$ cannot be rescaled onto the $\zeta$ ordinates
+(which grow like $2\pi n/\log n$). Measured: best one-parameter readout gives
+mean miss 8.8 vs null 1.18 --- WORSE than random.'' The transformation $g$ of
+Definition~\ref{def:eigenvalue-zero-transformation} is a one-parameter readout,
+and that is the measurement it was given. This entry does not re-adjudicate the
+note and does not extend it: the note closes one carrier and names the direction
+it leaves open, a non-linear induced system in place of the affine digit shift.
+
+\textbf{Disposition.} The definition and the theorem are kept with their
+displays and their two bullets intact; the published title [Main Bijection
+Theorem] becomes [Main Bijection Theorem --- hypothesis] and the environment
+carries a lead sentence stating that its statement contains the Riemann
+Hypothesis. The definition continues with the observation that it fixes no
+function and with the companion's $g$ and what is proved of it. Step 4 keeps its
+published sentence and continues by marking surjectivity a \textbf{hypothesis},
+naming the two densities it would have to reconcile and the companion's standing
+hypothesis.
+
+\subsection*{RJ.11 --- the two legs of the bijection proof: a sign, an assertion, and a Weyl law that contradicts the compactness lemma}
+
+\textbf{Published statements.} Steps 2 and 3 of Part 1, and step 2 of Part 2:
+\begin{quote}
+``\textbf{Zero correspondence}: By the trace formula (generalizing Selberg's
+trace formula),''
+\[
+\log \Delta(s) = \sum_{n=1}^{\infty} \frac{1}{n} \text{Tr}(\tilde{T}_3(s)^n)
+\]
+
+``\textbf{Connection to $\zeta(s)$}: The digital sum structure yields''
+\[
+\Delta(1/2 + it) = \prod_{k} (1 - \lambda_k e^{-it})
+= \zeta(1/2 + it) \cdot H(t)
+\]
+
+``\textbf{Density argument}: The eigenvalue distribution satisfies Weyl's law:''
+\[
+N(\Lambda) = \#\{k: |\lambda_k| \leq \Lambda\} \sim C \cdot \Lambda
+\quad \text{as } \Lambda \to \infty
+\]
+\end{quote}
+
+\textbf{Three defects, one per display.} First, the sign. The expansion is
+$\log\det(I - A) = -\sum_{n \ge 1} \tfrac1n \mathrm{Tr}(A^n)$, and the published
+display drops the minus; with $\Delta(s) = \det(I - \tilde{T}_3(s))$ fixed two
+steps earlier, the identity as printed is false. Second, the factorisation. The
+phrase ``The digital sum structure yields'' is the only justification offered
+for the equality with $\zeta(1/2+it) \cdot H(t)$, and no property of $s_3$ is
+used anywhere on the page; that equality is the entire content of Part 1, since
+step 4 reads off its conclusion from it. In the Lean companion the object it
+would be about does not exist: \texttt{spectralDeterminant}
+(\texttt{PF/SpectralBijection.lean}:217) ignores both of its arguments and
+returns $0$, carrying the comment ``Placeholder: requires infinite product'',
+and the theorem that was to connect it to the bijection,
+\texttt{spectral\_det\_implies\_bijection}, was deleted on 2026-05-13 because
+``the theorem's antecedent $\forall\,z,\ \mathrm{spectralDeterminant}\ T\ z = 0
+\leftrightarrow \exists\,k : \mathbb{N},\ \mathrm{True}$ is vacuous \ldots\ and
+the conclusion was $\mathrm{True}$''. The trace-formula route is in the same
+state:
+\texttt{TraceFormula} (:238) carries its formula as a structure field quantified
+over \emph{all} eigenvalue and zero sequences, and
+\texttt{trace\_formula\_correspondence} (:256) is that field applied to its
+arguments.
+
+Third, and this one is internal to the appendix. For a compact operator on an
+infinite-dimensional space the eigenvalues tend to $0$ --- which is what
+\texttt{EigenvalueSequence} encodes in the corpus, its field
+\texttt{tend\_to\_zero} at \texttt{PF/TransferOperator.lean}:3784. So for every
+$\Lambda > 0$ all but finitely many $\lambda_k$ satisfy $|\lambda_k| \le
+\Lambda$, and $N(\Lambda) = \#\{k : |\lambda_k| \le \Lambda\}$ is infinite at
+every $\Lambda$, not asymptotic to $C \cdot \Lambda$. The step is not merely
+unproved: it is inconsistent with Lemma~\ref{lem:operator-compactness}, which
+Part 2's own step 1 invokes four lines earlier to get completeness of
+$\{\psi_k\}$. One of the two must go, and the appendix needs both.
+\texttt{weyl\_law\_for\_T3} was deleted from
+\texttt{PF/TransferOperator.lean} on 2026-05-13 alongside the rate theorem, the
+obituary at line 3792 recording that the ``Weyl-asymptotic claim was reduced to
+$\exists\,C\,\alpha > 0,\ \mathrm{True}$, witnessed by 1, 1''. What the companion
+carries under the name Weyl today is a different statement and is also a
+hypothesis: \texttt{CompactSelfAdjointWeylSingularValueDecay}
+(\texttt{PF/Analytic/CompactSelfAdjointNatEigenvalueWeylDecayDischarge.lean}:185)
+is a named Prop about every compact symmetric operator on a Hilbert space, and
+it is consumed, never proved --- \texttt{T3SymEigenvalueExtraction\_of\_W1\_W2}
+(:276) takes it, its enumeration companion at :164, and
+\texttt{IsCompactOperator T} besides. It is a \emph{decay} bound,
+$|\lambda_n| \leq K/(n+1)$, not a counting asymptotic; the counting form the
+appendix displays is the one that contradicts compactness, and nothing in the
+corpus states it.
+
+\textbf{Disposition.} The minus sign is restored in the display and the
+published form is quoted above; that is a correction of a printed identity, and
+the step's conclusion is unaffected by it. Step 3's display, its
+non-vanishing clause and its wording are kept, and a sentence after them records
+that the factorisation is asserted, that no property of $s_3$ enters, and that
+the companion's determinant is a placeholder. The Weyl-law display is kept and
+followed by the counting argument above, the contradiction with
+Lemma~\ref{lem:operator-compactness}, and the 2026-05-13 deletion. Part 1 step 4
+and Part 2 steps 1 and 3 are untouched.
+
+\subsection*{RJ.12 --- a symmetry indexed at $-k$, on sequences indexed from $1$}
+
+\textbf{Published statements.} Steps 1 and 3 of the functional-equation proof:
+\begin{quote}
+``\textbf{Operator symmetry}: The self-adjointness of $\tilde{T}_3$ implies''
+\[
+\lambda_k = \overline{\lambda_{-k}}
+\]
+``\textbf{Functional equation}: This is precisely the symmetry encoded in
+$\xi(s) = \xi(1-s)$.''
+\end{quote}
+
+\textbf{The defect.} Both symmetry relations are written at index $-k$, and
+every sequence in this appendix is indexed $k = 1, 2, \ldots$ --- the
+eigenvalues in Theorem~\ref{thm:main-bijection} as
+$\{\lambda_k\}_{k=1}^{\infty}$, the zeros as $\{\rho_k\}_{k=1}^{\infty}$ --- so
+$\lambda_{-k}$ and $\rho_{-k}$ name no terms. Worse for the argument, the
+relation of step 2, $\rho_k = 1 - \overline{\rho_{-k}}$, is an identity on the
+critical line for any indexing at all: if $\rho = \tfrac12 + it$ then
+$1 - \overline{\rho} = 1 - (\tfrac12 - it) = \rho$. So the step holds of the
+conclusion it is being used to support and establishes nothing about it. The
+functional equation $\xi(s) = \xi(1-s)$ itself is a theorem of Riemann's,
+correctly quoted with the correct completion factor, and is not in question.
+
+\textbf{Disposition.} The proposition is retitled ``Functional Equation ---
+hypothesis'' and gains a lead sentence naming the index mismatch. All three
+steps and both displays are kept. Step 3 continues with the identity
+$1 - \overline{\rho} = \rho$ on the critical line, and with the fact that the
+two modules carrying this operator say nothing about the functional equation:
+a sweep of \texttt{PF/TransferOperator.lean} and
+\texttt{PF/SpectralBijection.lean} for ``functional equation'', \texttt{xi\_},
+\texttt{completedZeta} and \texttt{one\_sub} returns no hit in either file.
+
+\subsection*{RJ.13 --- verification status of this appendix}
+
+Dated 2026-12-19. Read from the Lean sources, the \texttt{codex} notes and this
+appendix's own arithmetic. \textbf{The three-axiom print was not captured in
+this pass}, and the reason needs stating precisely so it is not read as a
+finding. Both modules sit \emph{inside} \texttt{PF.lean}'s import closure ---
+\texttt{import PF.TransferOperator} at \texttt{PF.lean}:214 and
+\texttt{import PF.SpectralBijection} at :215 --- so
+\texttt{codex/OUTCLOSURE\_AXIOM\_CHECK\_2026-12-08.txt}, which audits the
+modules \emph{outside} that closure, does not cover them by construction, and
+their absence from it says nothing either way. No axiom print for either was
+elaborated for this reading. So where a Lean declaration is named below, the
+text says what it \emph{states} and reserves ``proved''. Both files contain zero
+\texttt{sorry} tokens and declare zero axioms; both are
+\texttt{FAILED (d2),(e)} in
+\texttt{codex/PRISTINE\_SWEEP\_2026-12-03.tsv} at lines 1460 and 1540, for the
+dead and unwitnessed fields named at RJ.10 and for
+\texttt{TransferOperator.phases}.
+
+\begin{itemize}
+\item \textbf{NOT PROVED HERE, AND NOT PROVED IN THIS BOOK.} The Riemann
+  Hypothesis. This appendix's title says ``Complete'', its Conclusion said the
+  proof was completed, and neither is the case: the $N \to \infty$ limit is
+  Chapter~\ref{ch:riemann-hypothesis}'s Open Problem~2 and Research Problem~2,
+  and the surjectivity the bijection needs is the standing hypothesis of the
+  Lean companion's whole RH chain. The external settlement of 2026-11-20
+  recorded at R20.3 changes nothing here: it proves
+  \textsc{Mathlib}'s predicate, cannot be imported at this corpus's pin, and
+  discharges no theorem of this appendix.
+
+\item \textbf{HYPOTHESIS --- stated, not derived, and no kernel counterpart.}
+  Compactness of $\tilde{T}_3$ (Lemma~\ref{lem:operator-compactness});
+  self-adjointness of $\tilde{T}_3$ on $L^2([0,1])$
+  (Lemma~\ref{lem:operator-selfadjoint}); the operator-norm rate
+  (Theorem~\ref{thm:operator-convergence}); the eigenvalue rate
+  (Theorem~\ref{thm:eigenvalue-convergence}); the eigenvector rate
+  (Proposition~\ref{prop:eigenvector-convergence}); realness of the limit
+  eigenvalues (the corollary [Reality of Limit Eigenvalues]); the bijection
+  (Theorem~\ref{thm:main-bijection}); the functional-equation preservation
+  (Proposition~\ref{prop:functional-equation}); the quantitative law
+  (Theorem~\ref{thm:quantitative-convergence}). Every claim-making environment
+  of the appendix is in this list; the three definitions assert nothing and are
+  handled for their own defects at RJ.3, RJ.6 and RJ.10.
+
+\item \textbf{DELETED FROM THE LEAN COMPANION ON 2026-05-13, all four for the
+  same reason.} \texttt{T3\_compact\_proven}
+  (\texttt{PF/TransferOperator.lean}:3707, reduced to $\sqrt3 = \sqrt3$);
+  \texttt{eigenvalue\_convergence\_rate\_proven} (:3786, reduced to $\exists A >
+  0,\ \forall N\,k,\ \mathrm{True}$ --- RH.3);
+  \texttt{weyl\_law\_for\_T3} (:3792, reduced to $\exists\,C\,\alpha > 0,\
+  \mathrm{True}$); \texttt{spectral\_det\_implies\_bijection}
+  (\texttt{PF/SpectralBijection.lean}:221, vacuous antecedent and \texttt{True}
+  conclusion). Each had zero downstream consumers when it went. The four are
+  precisely the declarations the compactness lemma, the two rate theorems and
+  the bijection theorem would have cited. The deletions were not abandonment:
+  see the next item.
+
+\item \textbf{LIVE WORK, HONESTLY SCOPED, AND STILL CONDITIONAL.} Six
+  \texttt{T3Sym} modules under \texttt{PF/Analytic/} take up compactness again
+  after the deletion ---
+  \texttt{T3SymCompactnessAttempt}, \texttt{T3SymCompactWitness},
+  \texttt{T3SymCompactApproxDischarge},
+  \texttt{T3SymFiniteRankTowerDischarge},
+  \texttt{T3SymMercerTailDischarge} and
+  \texttt{T3SymMercerTailT3SymDischarge}. Read in full for RJ.5: none proves
+  compactness of this operator without a compactness-shaped hypothesis, each
+  says so in its own docstring, and the four witness predicates they trade in
+  are one predicate under four names. No \texttt{sorry}, no axiom declaration in
+  the six; transitive closure not audited. Two naming cautions for a reader
+  going there: \texttt{T3SymFiniteRankTower} imposes no finite-rank condition
+  and no truncation, only compactness of each $S\,n$, and
+  \texttt{T3SymMercerTail}'s approximants are ``INTENDED (but not formally
+  constrained here)'' per its own docstring
+  (\texttt{T3SymCompactApproxDischarge.lean}:216--220); and\\
+  \texttt{CompactSelfAdjointWeylSingularValueDecay} and its enumeration
+  companion (\texttt{CompactSelfAdjointNatEigenvalueWeylDecayDischarge.lean}:185
+  and :164) are named Props standing in for the compact-operator spectral
+  theorem this mathlib pin lacks --- consumed as hypotheses throughout, proved
+  nowhere; and
+  \texttt{T3SymMercerTailT3SymDischarge}'s docstring at :162 announces a
+  \texttt{bundleA\_three\_of\_three\_from\_compactness} that the file does not
+  contain --- the declaration at :176 is
+  \texttt{bundleA\_two\_of\_three\_from\_witness\_compactness}.
+
+\item \textbf{LEAN DECLARATIONS THAT DO STATE SOMETHING --- about a different
+  operator, on a different space.} Self-adjointness of
+  $\tilde{T}_3^{\mathrm{sym}} = \tfrac12(\tilde{T}_3 + \tilde{T}_3^*)$ on
+  $L^2((0,1), dx/x)$ (\texttt{T3\_self\_adjoint\_conj},
+  \texttt{PF/TransferOperator.lean}:3545, an axiom until 2026-05-08 and a
+  theorem since); realness of eigenvalues under that identity
+  (\texttt{self\_adjoint\_real\_eigenvalues}, :3617); accumulation at $0$ given
+  an eigenvalue sequence and a $K/(n+1)$ bound as hypotheses
+  (\texttt{compact\_discrete\_spectrum}, :3735); injectivity of
+  $\lambda \mapsto 10/(\pi|\lambda|\alpha_*)$
+  (\texttt{g\_injective}, \texttt{PF/SpectralBijection.lean}:95). The
+  four-clause precondition that assembles them is
+  \texttt{T3\_sym\_RH\_precondition} (:466).
+
+\item \textbf{NAMED CONJECTURE, WITH A MODULE AND A PARTIAL NEGATIVE RESULT.}
+  Part 2 of the bijection proof is
+  \texttt{RHSpectralSurjectivityConjecture},
+  \texttt{PF/RHSurjectivityConjecture.lean}:72--75.
+  \texttt{PF/RHSpectralSurjectivityAttempt.lean} refutes it conditionally at the
+  reference carrier, the image there being bounded by $10/\pi \approx 3.183$
+  against $t_1 \approx 14.135$ (:284, :321). That bound does not transfer to a
+  compact operator, whose eigenvalue moduli tend to $0$; the appendix is not
+  refuted by it (RJ.10).
+
+\item \textbf{PLACEHOLDER, NOT AN OBJECT.} \texttt{spectralDeterminant}
+  (\texttt{PF/SpectralBijection.lean}:217) returns $0$ for every operator and
+  every argument. \texttt{TraceFormula} (:238) carries its identity as a
+  structure field. \texttt{first\_zero\_agreement} (:292) states
+  $\exists\,\alpha,\ \alpha.\mathrm{value} > 0$.
+
+\item \textbf{EMPIRICAL --- four rows, and they are rows of
+  Appendix~\ref{app:numerical}.} $|\sigma^{(N)} - 0.5|$ at
+  $N = 10, 20, 40, 100$, and the constant $0.812$ read off them. RH.2 and RH.3
+  adjudicate the table and the rate. New here: the rows are deviations of a real
+  part, not differences of eigenvalues, so they do not measure the quantity the
+  theorem above them bounds (RJ.7).
+
+\item \textbf{MEASURED ELSEWHERE IN THE CORPUS, AND IT CUTS AGAINST THE
+  BIJECTION.} \texttt{codex/RH\_T3\_CORRECT\_CARRIER\_2026-08-02.md}: on the
+  conjugated carrier the spectrum is $\{1\} \cup \{\pm i\,3^{-n}\}$, and a
+  geometric sequence cannot be rescaled onto ordinates growing like $2\pi
+  n/\log n$ --- best one-parameter readout, mean miss $8.8$ against a null of
+  $1.18$. Also bearing on
+  the corollary [Reality of Limit Eigenvalues]: the sub-leading eigenvalues there are
+  purely imaginary. That note closes one carrier and names the open direction;
+  it is cited at RJ.10 and not re-adjudicated.
+
+\item \textbf{ARITHMETIC, AND CORRECT.}
+  $\int_0^1\!\!\int_0^1 |K|^2 = 3$ for the kernel displayed in the compactness
+  proof; $\log(0.812) = -0.20825$ in natural logarithm; Weyl's perturbation
+  inequality as stated in step 1 of the eigenvalue proof; the completion factor
+  $\xi(s) = \tfrac12 s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$ and the functional
+  equation it satisfies. True as arithmetic and as quotation. What they are
+  attached to is the hypothesis list above.
+
+\item \textbf{NOT TOUCHED, DELIBERATELY.} The five References, which name real
+  theorems of Reed--Simon, Kato, Selberg and Weyl and are correctly attributed;
+  the three stage names; the five enumerated items of the Conclusion, kept word
+  for word under a changed lead; and the duplicate label, which is recorded at
+  RJ.9 and is the author's to rename.
+\end{itemize}

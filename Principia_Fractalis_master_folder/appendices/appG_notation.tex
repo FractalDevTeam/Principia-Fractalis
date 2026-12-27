@@ -1,30 +1,24 @@
 \chapter{Notation and Symbols}
 \label{app:notation}
 
-\paragraph{Verification status (added 2026-11-24).} Notation and constants
-table. The seven numerical constants were checked at full precision and are
-correct to the places printed: $\pi \approx 3.14159$, $e \approx 2.71828$,
-$\varphi \approx 1.61803$, $\sqrt2 \approx 1.41421$, $\sqrt3 \approx 1.73205$,
-$\pi/3 \approx 1.04720$, $\pi/10 \approx 0.31416$. The descriptive labels
-attached to them are the book's own vocabulary and are not claims. ``PC =
-Poincar\'e conjecture (solved)'' is correct: it was proved by Perelman
-(2002--2003) and is the one Millennium problem this book treats as settled, as
-an \emph{external} input.
-
-This appendix lists all major notation used throughout the book.
+This appendix lists the major notation used throughout the book. Where a symbol carries more than one meaning here, the table now says so instead of picking one; the overloaded symbols are $\text{ch}_2$, $\Phi$, $\xi$, $H$, $\Omega$ and $e$.\revmark{RG.5}
 
 \section{Number Theory and Arithmetic}
 
 \begin{tabular}{ll}
 $\mathbb{N}$ & Natural numbers $\{1, 2, 3, \ldots\}$ \\
+$\mathbb{N}_0$ & Natural numbers including zero --- the convention of the Lean code \\
 $\mathbb{Z}$ & Integers \\
 $\mathbb{Q}$ & Rational numbers \\
 $\mathbb{R}$ & Real numbers \\
 $\mathbb{C}$ & Complex numbers \\
-$S_3(n)$ & Base-3 digital sum of $n$ \\
+$D_3(n)$ & Base-3 digital sum of $n$ (canonical name) \\
+$S_3(n)$ & The same function, as written in Appendices A and F \\
 $(n)_3$ & Base-3 representation of $n$ \\
 $[n]_3$ & $n$ modulo 3 \\
 \end{tabular}
+
+The digital sum is written $D_3$ in the front-matter notation chapter and in every chapter that uses it, and $S_3$ in Appendices~\ref{app:zeros} and~\ref{app:solutions}; the published table here listed only $S_3$, with nothing saying the two are one function.\revmark{RG.1} On the natural numbers: this book's $\mathbb{N}$ starts at $1$, Lean's \texttt{Nat} starts at $0$, and the formal carrier of the digital sum --- \texttt{digitSum3 (n : $\mathbb{N}$) := (Nat.digits 3 n).sum}, with \texttt{digitSum3 0 = 0} --- is defined at zero. A statement quantified over $\mathbb{N}$ in this book and over \texttt{Nat} in the companion is quantified over different sets, and where the difference bites, the Lean convention governs.\revmark{RG.3}
 
 \section{Complex Analysis}
 
@@ -36,6 +30,7 @@ $\Re(s)$ & Real part of complex $s$ \\
 $\Im(s)$ & Imaginary part of complex $s$ \\
 $\Gamma(s)$ & Gamma function \\
 $\xi(s)$ & Completed zeta function \\
+$\xi(\alpha)$ & Resonance coefficient --- a different function, same letter \\
 \end{tabular}
 
 \section{Fractal Geometry}
@@ -52,8 +47,10 @@ $\phi = \frac{1+\sqrt{5}}{2}$ & Golden ratio \\
 \section{Operators and Spectra}
 
 \begin{tabular}{ll}
-$H$ & Hamiltonian operator \\
-$H_P$, $H_{NP}$ & P and NP operators \\
+$H$ & Hamiltonian operator (and, in Cosmology below, the Hubble parameter) \\
+$H_P$, $H_{NP}$ & P and NP operators; carriers exist in the Lean, but
+neither module clears the project's own gate --- see RG.7 \\
+$\lambda_{0,P}$, $\lambda_{0,NP}$ & $\pi/(10\sqrt2)$ and $\pi/(10(\varphi+\frac14))$; these two \emph{are} in the Lean \\
 $\lambda_n$ & $n$-th eigenvalue \\
 $\psi_n$ & $n$-th eigenfunction \\
 $\sigma(H)$ & Spectrum of operator $H$ \\
@@ -65,15 +62,20 @@ $\{A, B\}$ & Anticommutator $AB + BA$ \\
 \section{Consciousness and Topology}
 
 \begin{tabular}{ll}
-ch$_2$ & Second Chern character \\
+ch$_2$ & Second Chern character --- the topological form, $\frac{1}{8\pi^2}\text{tr}(F\wedge F)$ \\
 ch$_2(E)$ & Chern character of bundle $E$ \\
 $c_k(E)$ & $k$-th Chern class \\
+ch$_2^{\text{mat}}$ & The matrix form on a connectivity matrix; bounded by $1/2$ \\
+ch$_2^{\text{ent}}$ & The entanglement form $1 - \text{tr}(\rho^2)$; what the EEG work measures \\
+ch$^2$ & The normalized consciousness measure of the front matter \\
 $\mathcal{W}$ & Connectivity matrix \\
-$\Phi$ & Consciousness field \\
+$\Phi$ & Consciousness field (and, in the front matter, the Timeless Field) \\
 $\Phi_{\text{crit}}$ & Critical consciousness threshold \\
 IIT & Integrated Information Theory \\
 $\Phi^{\text{IIT}}$ & IIT integrated information \\
 \end{tabular}
+
+\textbf{Which ch$_2$ a sentence means is not decidable from the symbol}, and the published table listed only the first two rows. The forms above are distinct objects: the matrix form is \emph{proved} bounded by $1/2$, so it cannot reach the $0.95$ gate at all, and the link from the topological form to it is \emph{proved obstructed} --- the Chern--Weil invariant is pinned on skew matrices and the identification needs symmetric ones with unit trace, and only the zero matrix is both.\revmark{RG.4} The three calibrations of ch$_2$ that still disagree numerically are recorded at R6.8; this table does not reconcile them, and naming them apart is the prerequisite for doing so.
 
 \section{Differential Geometry}
 
@@ -115,20 +117,26 @@ $\Lambda$ & Cosmological constant \\
 $\Omega_m$, $\Omega_\Lambda$ & Density parameters \\
 $z$ & Redshift \\
 $t_0$ & Present time \\
-$\Omega$ & Ocean of Timeless Existence \\
+$\Omega$ & Ocean of Timeless Existence --- bare $\Omega$ only; subscripted $\Omega$ is a density \\
 \end{tabular}
+
+Within this one table $H$ is the Hubble parameter and $\Omega$ carries two unrelated meanings; the rule is subscripts, and the published table stated neither.\revmark{RG.5}
 
 \section{Special Constants}
 
 \begin{tabular}{ll}
 $\pi \approx 3.14159$ & Pi \\
-$e \approx 2.71828$ & Euler's constant \\
+$e \approx 2.71828$ & Euler's number (\emph{not} Euler's constant, which is $\gamma$) \\
+$\gamma \approx 0.57722$ & Euler--Mascheroni constant \\
 $\phi \approx 1.61803$ & Golden ratio \\
-$\sqrt{2} \approx 1.41421$ & Square root of 2 \\
+$\phi + 1/4 \approx 1.86803$ & The framework's NP resonance value \\
+$\sqrt{2} \approx 1.41421$ & Square root of 2; the framework's P resonance value \\
 $\sqrt{3} \approx 1.73205$ & Square root of 3 \\
-$\pi/3 \approx 1.04720$ & Sacred geometry value \\
+$\pi/3 \approx 1.04720$ & Sacred geometry value; a superseded NP assignment \\
 $\pi/10 \approx 0.31416$ & Universal coupling \\
 \end{tabular}
+
+Two notes on this table. $e \approx 2.71828$ is Euler's \emph{number}; ``Euler's constant'' names $\gamma \approx 0.57722$, now listed beside it, and the same letter also denotes the elementary charge in the front matter.\revmark{RG.2} And the $10$ in the universal coupling $\pi/10$ is not an analytic consequence of anything in the corpus; it is a framework \textbf{hypothesis}, which Chapter~\ref{ch:constants} states as such.
 
 \section{Millennium Problems}
 
@@ -141,6 +149,8 @@ BSD & Birch and Swinnerton-Dyer conjecture \\
 HC & Hodge conjecture \\
 PC & Poincaré conjecture (solved) \\
 \end{tabular}
+
+Poincaré is the \textbf{one} Clay-awarded item in that list --- Perelman's proof, awarded in 2010; the other six remain on Clay's unsolved list, and this book's chapters on them state what each reduces to rather than claiming it closed.\revmark{RG.6} A Lean-verified external proof of Mathlib's own \texttt{RiemannHypothesis} was certified in November 2026. It is not merged into Mathlib, carries no human-readable account, and is not counted here as a settled anchor.
 
 \section{Abbreviations}
 

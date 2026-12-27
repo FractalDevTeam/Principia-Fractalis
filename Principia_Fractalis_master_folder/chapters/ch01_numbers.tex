@@ -58,14 +58,14 @@ This system works, but try multiplying XXVII by XIV in your head. (That's 27 × 
 
 \textit{Example:} The number "27" in binary is "11011":
 \begin{equation}
-11011_2 = 1\times 16 + 1\times 8 + 0\times 4 + 1\times 2 + 1\times 1 = 27
+11011_2 = 1×16 + 1×8 + 0×4 + 1×2 + 1×1 = 27
 \end{equation}
 
 \paragraph{Ternary - Base-3 (This Framework):} Uses only digits \{0, 1, 2\}\index{base-3}\index{ternary}. Every number is powers of 3. This is what we'll focus on.
 
 \textit{Example:} The number "27" in base-3 is "1000":
 \begin{equation}
-1000_3 = 1\times 27 + 0\times 9 + 0\times 3 + 0\times 1 = 27
+1000_3 = 1×27 + 0×9 + 0×3 + 0×1 = 27
 \end{equation}
 
 \begin{intuitive}[Understanding Any Base]
@@ -113,7 +113,9 @@ Base-3 is not arbitrary—it appears throughout nature and human biology:
 \begin{figure}[h]
 \centering
 \input{figures/ch01_bases}
-\caption{The number 27 represented in different bases. Notice how base-3 (ternary) gives $27$ the form "1000" --- a single $1$ followed by zeros, the signature of an exact power of the base. (It is not the most compact representation: $27$ needs four ternary digits against two in bases 8, 10 and 16 and one in base 60. The claim that it was was removed from this figure and from this caption on 2026-11-01.) This power-of-the-base structure is one reason why base-3 is mathematically elegant.}
+\caption{The number 27 represented in different bases. In base-3 it is
+$1000$: a leading $1$ followed by zeros, which is the signature of an exact
+power of the base.\revmark{R1.1}}
 \label{fig:bases}
 \end{figure}
 
@@ -125,10 +127,10 @@ Let's learn how to convert any number to base-3. We'll use 27 as our example.
 \textbf{Method:} Repeatedly divide by 3 and track remainders:
 
 \begin{align}
-27 \div 3 &= 9 \text{ remainder } \boxed{0} \\
-9 \div 3 &= 3 \text{ remainder } \boxed{0} \\
-3 \div 3 &= 1 \text{ remainder } \boxed{0} \\
-1 \div 3 &= 0 \text{ remainder } \boxed{1}
+27 ÷ 3 &= 9 \text{ remainder } \boxed{0} \\
+9 ÷ 3 &= 3 \text{ remainder } \boxed{0} \\
+3 ÷ 3 &= 1 \text{ remainder } \boxed{0} \\
+1 ÷ 3 &= 0 \text{ remainder } \boxed{1}
 \end{align}
 
 Read the remainders \textit{bottom to top}: $\boxed{1}\boxed{0}\boxed{0}\boxed{0}$
@@ -137,7 +139,7 @@ Therefore: $27_{10} = 1000_3$ \checkmark
 
 \textbf{Verification:}
 \begin{equation}
-1\times 3^3 + 0\times 3^2 + 0\times 3^1 + 0\times 3^0 = 1\times 27 + 0 + 0 + 0 = 27 \checkmark
+1×3^3 + 0×3^2 + 0×3^1 + 0×3^0 = 1×27 + 0 + 0 + 0 = 27 \checkmark
 \end{equation}
 \end{example}
 
@@ -346,7 +348,7 @@ print(f"Period (if exists): {period}")
 \begin{example}[Running the Code]
 When you run this code, you'll find:
 \begin{itemize}
-\item Maximum value grows logarithmically (roughly $\log_3(n)$)
+\item Maximum value grows logarithmically, as $2\log_3 n$\revmark{R1.4}
 \item Minimum value is always 1 (at powers of 3)
 \item There's no simple period—the pattern is fractal, not periodic
 \end{itemize}
@@ -418,16 +420,11 @@ $$D_3(n) = D_3(q) + r$$
 
 This corollary reveals the recursive nature: to find $D_3(n)$, divide by 3, find $D_3$ of the quotient, and add the remainder. This creates the fractal structure.
 
-\begin{theorem}[Modular Property: the Last Digit Carries $n \bmod 3$]
+\begin{theorem}[Modular Property: the last digit carries $n \bmod 3$]
 \label{thm:d3-modular}
-For any $n \in \mathbb{N}$ with base-3 expansion $n = \sum_{k=0}^{m} d_k \cdot 3^k$:
-$$n \equiv d_0 \pmod{3}$$
-That is, $n \bmod 3$ is determined by the \emph{last} base-3 digit alone --- which
-is exactly why divisibility by 3 is read off the final digit
-(Section~\ref{subsec:why-not-three}). The digit-\emph{sum} congruence in base 3 is
-modulo $2$, not modulo $3$: see Theorem~\ref{thm:digital-sum-modular} and
-Theorem~\ref{thm:parity-rule}.
-\end{theorem}
+For any $n \in \mathbb{N}$ with base-3 expansion $n = \sum_{k=0}^{m} d_k \cdot 3^k$,
+$$n \equiv d_0 \pmod{3}.$$
+\end{theorem}\revmark{R1.2}
 
 \begin{proof}
 Note that $3 \equiv 0 \pmod{3}$, so $3^k \equiv 0 \pmod{3}$ for all $k \geq 1$.
@@ -439,24 +436,19 @@ n &\equiv d_0 \cdot 3^0 + \sum_{k=1}^{m} d_k \cdot 3^k \\
 &\equiv d_0 \pmod{3}
 \end{align}
 
-This establishes $n \equiv d_0 \pmod{3}$. \qed
-
-\medskip
-\noindent\emph{Removed step (2026-10-07).} The argument previously continued
-``But also $D_3(n) = \sum_{k=0}^{m} d_k \equiv d_0 \pmod 3$, therefore
-$D_3(n) \equiv n \pmod 3$.'' That inference is invalid --- it drops
-$\sum_{k \ge 1} d_k$, which need not be divisible by 3 --- and its conclusion is
-false; see the correction note on the theorem.
+which is the claim. \qed
 \end{proof}
 
 \begin{remark}
-Theorem \ref{thm:d3-modular} shows that $n \bmod 3$ is carried by the last
-base-3 digit alone. The digit-\emph{sum} analogue of the classical ``casting out
-nines'' rule is Theorem~\ref{thm:digital-sum-modular}: in base $b$ the digit sum
-is congruent to $n$ modulo $b-1$, so in base 3 the digit sum controls
-$n \bmod 2$ (Theorem~\ref{thm:parity-rule}) --- not $n \bmod 3$. The fractal
-structure of $D_3$ is real (Section~\ref{sec:fractal-structure}) but it is not
-what carries the mod-3 information.
+So $n \bmod 3$ is carried by the last base-3 digit alone, which is why
+divisibility by 3 is read off the final digit
+(Section~\ref{subsec:why-not-three}) and not off the digit sum. The
+digit-\emph{sum} analogue of ``casting out nines'' is
+Theorem~\ref{thm:digital-sum-modular}: in base $b$ the digit sum is congruent
+to $n$ modulo $b-1$, so in base 3 it governs $n \bmod 2$
+(Theorem~\ref{thm:parity-rule}). The fractal structure of $D_3$ is real
+(Section~\ref{sec:fractal-structure}); it is not what carries the mod-3
+information.
 \end{remark}
 
 % ============================================================
@@ -475,14 +467,20 @@ This was used by medieval mathematicians to check arithmetic: if the digital sum
 The modern understanding via modular arithmetic was formalized by J.W.L. Glaisher in 1878 \cite{glaisher1878}.
 \end{historicalnote}
 
-\begin{advanced}[Fractal Dimension]
-The sequence $\{D_3(n)\}_{n=1}^{\infty}$ exhibits fractal behavior with a well-defined Hausdorff dimension. The growth rate satisfies:
-$$\max_{1 \leq n \leq 3^k} D_3(n) = 2k$$
+\begin{advanced}[Growth Rate]
+The growth rate of the digital sum satisfies
+$$\max_{1 \leq n \leq 3^k} D_3(n) = 2k,$$
+attained at $n = 3^k - 1 = (\underbrace{2\,2\cdots 2}_{k})_3$, since each of the
+$k$ ternary digits contributes at most $2$.
 
-This logarithmic growth is characteristic of fractals. The box-counting dimension can be computed as:
-$$\dim_{\text{box}}(\{(n, D_3(n))\}) = \frac{\log 2}{\log 3} \approx 0.631$$
-
-This relates to the Cantor set, another base-3 fractal structure. For details, see Mandelbrot \cite{mandelbrot1982} and Falconer \cite{falconer2004}.
+No fractal dimension is attached to the sequence $\{D_3(n)\}$ here.\revmark{R1.9}
+The set $\{(n, D_3(n)) : n \in \mathbb{N}\}$ is countable, so its Hausdorff
+dimension is $0$; and $\log 2/\log 3$ is the dimension of the Cantor set, a
+different object, treated on its own terms in
+Section~\ref{subsec:cantor-connection}. A dimension \emph{does} arise from
+$D_3$, but for the planar curve its phases trace rather than for its graph;
+that curve is in Section~\ref{subsec:fractal-dimension}. For the general theory
+see Mandelbrot \cite{mandelbrot1982} and Falconer \cite{falconer2004}.
 \end{advanced}
 
 \begin{advanced}[Connection to $p$-adic Numbers]
@@ -516,7 +514,7 @@ Prove that $D_3(3n) = D_3(n)$ for all $n \in \mathbb{N}$.
 \end{exercise}
 
 \begin{exercise}[1.2.5]
-Show that $D_3(2 \cdot 3^k - 1) = 2k$ for all $k \geq 1$.
+Show that $D_3(2 \cdot 3^k - 1) = 2k+1$ for all $k \geq 1$.\revmark{R1.12}
 \end{exercise}
 
 \subsubsection*{Intermediate Exercises}
@@ -536,7 +534,7 @@ Prove that the sequence $a_n = D_3(n)/\log_3(n)$ does not have a limit as $n \to
 \end{exercise}
 
 \begin{exercise}[1.2.9]
-Define the "digital root" $DR_3(n)$ to be the result of repeatedly applying $D_3$ until you get a single digit. For example, $DR_3(100) = DR_3(D_3(100)) = DR_3(2) = 2$. Find a closed-form formula for $DR_3(n)$ in terms of $n \bmod 3$.
+Define the "digital root" $DR_3(n)$ to be the result of repeatedly applying $D_3$ until you get a single digit. For example, $100 = (10201)_3$, so $D_3(100) = 4$ and $DR_3(100) = D_3(4) = 2$. Find a closed-form formula for $DR_3(n)$ in terms of $n \bmod 2$.\revmark{R1.13}
 \end{exercise}
 
 \subsubsection*{Advanced Exercises}
@@ -559,7 +557,7 @@ Compute the Fourier transform of the sequence $\{D_3(n)\}_{n=1}^{N}$ for large $
 \begin{enumerate}
 \item $D_3(n)$ exhibits fractal self-similarity: $D_3(3^k \cdot n) = D_3(n)$
 \item The pattern has recursive structure: $D_3(3q + r) = D_3(q) + r$
-\item Modular property: $n \equiv d_0 \pmod{3}$ (the last base-3 digit); the digit-\emph{sum} congruence in base 3 is $D_3(n) \equiv n \pmod{2}$
+\item Modular property: $n \equiv d_0 \pmod{3}$, the last base-3 digit; the digit-\emph{sum} congruence in base 3 is $D_3(n) \equiv n \pmod{2}$\revmark{R1.2}
 \item Growth rate: $\max_{n \leq 3^k} D_3(n) = 2k$ (logarithmic)
 \item Connections to $p$-adic numbers and fractal geometry
 \end{enumerate}
@@ -574,7 +572,7 @@ In elementary school, you learned the "divisibility by 9" rule: a number is divi
 
 What's the equivalent rule for base-3? The answer reveals a deep connection between digital sums and modular arithmetic.
 
-\subsection{Divisibility by 2 Using \texorpdfstring{$D_3(n)$}{D\_3(n)}}
+\subsection{Divisibility by 2 Using $D_3(n)$}
 \label{subsec:divisibility-by-2}
 
 % ============================================================
@@ -745,11 +743,11 @@ def D3(n):
 print("n\tD3(n)\tn%2\tD3(n)%2\tMatch?")
 for n in range(1, 21):
     d3 = D3(n)
-    match = "OK" if (n % 2 == d3 % 2) else "X"
+    match = "✓" if (n % 2 == d3 % 2) else "✗"
     print(f"{n}\t{d3}\t{n%2}\t{d3%2}\t{match}")
 \end{lstlisting}
 
-\textbf{Output:} All 20 cases show \texttt{OK}, confirming $n \equiv D_3(n) \pmod{2}$.
+\textbf{Output:} All 20 cases show ✓, confirming $n \equiv D_3(n) \pmod{2}$.
 
 \subsection{Exercises}
 \label{subsec:divisibility-exercises}
@@ -884,6 +882,20 @@ This is what we mean by \textbf{self-similarity}: the structure looks the same a
 \label{fig:fractalstaircase}
 \end{figure}
 
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fractal/d3_staircase_hires.png}
+\caption[Self-similarity of $D_3$ shown by coincidence]{The same self-similarity,
+computed rather than drawn.\revmark{R1.10} Upper panel: $D_3(n)$ for all
+$3^5 = 243$ integers below $3^5$, cut at the two interior multiples of $3^4$.
+Lower panel: the three resulting blocks, each shifted down by its own leading
+digit $k$, plotted on one axis. Only one curve is visible because all three are
+the same curve --- the content of Theorem~\ref{thm:d3-addition}. The
+largest difference between any two of the three blocks, over all $3^4$ points,
+is $0$: the self-similarity is exact, not approximate.}
+\label{fig:d3-staircase-computed}
+\end{figure}
+
 \subsection{The Scaling Law}
 \label{subsec:scaling-law}
 
@@ -988,10 +1000,104 @@ For large $n$, the maximum value of $D_3$ up to $n$ grows like:
 
 This is much slower than linear growth—it means $D_3(n)$ stays relatively small even for large $n$. For instance:
 \begin{itemize}
-\item $n = 1000 \Rightarrow \max D_3 \approx 13$
-\item $n = 1{,}000{,}000 \Rightarrow \max D_3 \approx 24$
+\item $n = 1000 \Rightarrow \max_{m \leq n} D_3(m) = 12$
+\item $n = 1{,}000{,}000 \Rightarrow \max_{m \leq n} D_3(m) = 24$\revmark{R1.4}
 \end{itemize}
 \end{keyidea}
+
+% ============================================================
+% LEVEL 3: RESEARCH - where a dimension actually comes from
+% ============================================================
+
+\subsubsection*{A curve with a dimension}
+
+The graph of $D_3$ has no interesting dimension --- it is a countable set of
+points. A genuine fractal appears one step later, and the step is short enough
+to take here.\revmark{R1.11}
+
+Theorem~\ref{thm:d3-addition} already gives
+$D_3(a\cdot 3^m + r) = D_3(a) + D_3(r)$ for $r < 3^m$, because the base-3
+digits of $a$ and of $r$ occupy disjoint positions. Summing $x^{D_3(n)}$ over
+the three possible leading digits therefore factors the sum completely:
+\begin{equation}
+\label{eq:d3-generating}
+\sum_{n < 3^K} x^{D_3(n)} \;=\; (1 + x + x^2)^K
+\qquad\text{for every } x .
+\end{equation}
+
+Now give each integer a unit phase, $\omega_n(\alpha) = e^{i\pi\alpha D_3(n)}$,
+and follow the running sum $S_m = \sum_{n<m}\omega_n(\alpha)$ as a path in the
+plane. Putting $x = e^{i\pi\alpha}$ in \eqref{eq:d3-generating} gives
+$S_{3^K} = c^K$ with $c = 1 + x + x^2$, while the same digit decomposition
+gives, for $0 \le r \le 3^K$ and $j \in \{0,1,2\}$,
+\begin{equation}
+\label{eq:d3-ifs}
+S_{j\cdot 3^K + r} \;=\; S_{j\cdot 3^K} + x^{\,j}\,S_r .
+\end{equation}
+Read \eqref{eq:d3-ifs} after dividing by $c^{K+1}$: the normalised path over
+$[0,1]$ is the union of three copies of itself under
+\begin{equation}
+\label{eq:d3-maps}
+f_j(z) \;=\; \frac{(1 + x + \cdots + x^{\,j-1}) + x^{\,j} z}{c},
+\qquad j = 0, 1, 2 ,
+\end{equation}
+and since $|x| = 1$ these three maps are similitudes of one common ratio
+$1/|c| = 1/|1 + 2\cos\pi\alpha|$. They also satisfy $f_j(1) = f_{j+1}(0)$, so
+the three pieces join end to end and the limit is a continuous curve. By
+Moran's equation its similarity dimension is
+\begin{equation}
+\label{eq:d3-moran}
+\frac{\log 3}{\log|1 + 2\cos\pi\alpha|} \;=\; \frac{1}{\sigma(\alpha)},
+\qquad
+\sigma(\alpha) = \log_3\left|1 + 2\cos\pi\alpha\right| ,
+\end{equation}
+the reciprocal of the exponent $\sigma$ that governs these sums throughout the
+book.
+
+Three caveats belong with \eqref{eq:d3-moran} and none of them is optional.
+The maps contract only when $|c| > 1$, that is $\sigma > 0$; for
+$\sigma \le 0$ there is no attractor at all. The curve stays within the plane
+only when $\sigma \ge 1/2$. And the similarity dimension coincides with the
+Hausdorff dimension only under the open set condition, which is
+\emph{not} established here --- without it, \eqref{eq:d3-moran} is an upper
+bound. The general Moran bound is itself machine-checked in this project's
+corpus (\texttt{dimH\_le\_of\_bounded\_covers}); the particular curves below
+are not, and nothing here is claimed to be.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.99\textwidth]{figures/fractal/phase_walk_attractors_hires.png}
+\caption[The curve traced by the phases of $D_3$]{The path
+$S_m = \sum_{n<m} e^{i\pi\alpha D_3(n)}$, normalised by $c^K$, for every
+$m \le 3^{11} = 177{,}147$. Each panel is a different $\alpha$ and nothing is
+drawn by hand: each step is one unit phase whose angle is read off the base-3
+digits of $n$. As $\alpha$ grows the common ratio $1/|1+2\cos\pi\alpha|$ grows
+with it and the curve roughens, reaching similarity dimension $2$ at
+$\alpha = 0.380718\ldots$, where $|c| = \sqrt{3}$. At $\alpha = 1/3$ the
+modulus is exactly $2$, so the ratio is exactly $1/2$ and
+\eqref{eq:d3-moran} returns $\log 3/\log 2$. The closed form
+$|S_{3^K}| = |1+2\cos\pi\alpha|^K$ was recomputed against the summed path in
+every panel; the largest disagreement is $9.0\times 10^{-9}$.}
+\label{fig:phase-walk-attractors}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.99\textwidth]{figures/fractal/phase_walk_3d_hires.png}
+\caption[The phase walk in three dimensions]{Left: the same path at
+$\alpha = 1/3$, with the plane carrying $S_m$ and the vertical axis carrying
+how far along the walk one has gone. The two marked planes are $m = 3^{K}/3$
+and $2\cdot 3^{K}/3$, where the leading base-3 digit turns over; the portion
+between consecutive planes is a congruent rotated copy of the whole, which is
+\eqref{eq:d3-ifs} made visible. Right: $\sigma(\alpha)$, with its two
+thresholds. $\sigma = 0$ exactly at $\alpha = \tfrac12, 1, \tfrac32$, since
+$\cos\pi\alpha$ is then $0$ or $-1$; above $\sigma = \tfrac12$ the Moran value
+of \eqref{eq:d3-moran} is at most $2$. The two marked points are
+$\alpha = \tfrac13$ and $\alpha = \tfrac53$, which carry the same $\sigma$
+because $\cos(\pi(2-\alpha)) = \cos\pi\alpha$, so $\sigma$ is symmetric about
+$\alpha = 1$ with period $2$.}
+\label{fig:phase-walk-3d}
+\end{figure}
 
 \subsection{The Recursive Structure}
 \label{subsec:recursive-structure}
@@ -1039,10 +1145,8 @@ D_3(23) &= 3 + 2 = 5
 % ============================================================
 
 If we plot $D_3(n)$ versus $n$, we get the fractal staircase of
-Figure~\ref{fig:fractalstaircase}: the horizontal axis runs over $n = 1$ to
-$81$, the vertical axis over the attained values $D_3(n) \in \{1, \ldots, 8\}$,
-and the three dashed blocks mark the ranges $[1,27]$, $[28,54]$, $[55,81]$ whose
-shapes recur with shifted baselines.
+Figure~\ref{fig:fractalstaircase}, drawn earlier in this
+chapter.\revmark{R1.6}
 
 Notice how the pattern from $n=1$ to $n=27$ repeats (shifted) in the ranges $[1,27]$, $[28,54]$, and $[55,81]$.
 
@@ -1067,70 +1171,13 @@ What remains are precisely the numbers in $[0,1]$ whose ternary (base-3) expansi
 
 The connection: $D_3(n)$ measures "how far" a number is from being in this Cantor-like structure. Numbers with $D_3(n) = 1$ correspond to powers of 3, which are the "boundaries" of the Cantor set construction.
 
-\paragraph{Verification update (2026-08-05): the Hausdorff dimension of the
-Cantor set is now kernel-certified (arc r205--r209).}
-The value $\log 2/\log 3$ quoted informally in this chapter --- and in the
-box-counting remark of Section~\ref{sec:digital-sum-patterns} --- is, for the Cantor
-set itself, now a machine-checked theorem rather than a citation. The record
-is \texttt{codex/FRACTAL\_DIMENSION\_2026-08-05.md}. Every result below is
-Lean~4 with axioms exactly $[\texttt{propext}, \texttt{Classical.choice},
-\texttt{Quot.sound}]$, no \texttt{sorry}, no \texttt{native\_decide}, no
-project axioms.
-
-\begin{itemize}
-\item \textbf{The Moran/Falconer upper bound (r205).} A general covering
-engine \texttt{dimH\_le\_of\_bounded\_covers}, with no dynamics in it, and
-above it the classical iterated-function-system bound: for a bounded set
-covered by the images of its contracting Lipschitz branches,
-$\sum_j \mathrm{Lip}(\varphi_j)^d \le 1$ implies $\dim_H \le d$. mathlib has
-\texttt{dimH} but no IFS, Moran, or thermodynamic-formalism theory at the pin;
-that layer was built here.
-\item \textbf{The mass distribution principle and H\"older transfer (r206).}
-\texttt{le\_dimH\_of\_massDistribution} restates mathlib's
-\texttt{le\_hausdorffMeasure} with a constant, and
-\texttt{le\_dimH\_of\_holder\_surj} gives $r \cdot \dim_H F \le \dim_H E$ for a
-H\"older-$r$ surjection $E \to F$. The arithmetic identity
-$(1/3)^{\log_3 2} = 1/2$ makes the Moran sum for the Cantor set exactly $1$,
-so the upper bound sits precisely at the classical value, with no slack.
-\item \textbf{The result (r207).}
-\[
-\texttt{dimH\_cantorSet} \;:\; \dim_H(\mathcal{C}) = \log_3 2
-\approx 0.63092975357,
-\]
-on mathlib's own \texttt{cantorSet}. To our knowledge the Hausdorff dimension
-of the Cantor set --- of any nontrivial fractal --- had not previously been
-formalized in a proof assistant. The lower half required the \emph{Cantor
-function}, which mathlib does not have; it is constructed here as a
-telescoping sum of clamped approximants, proved continuous, monotone, and to
-satisfy both functional equations, then shown globally H\"older with exponent
-$\log_3 2$, and its image proved to be exactly $[0,1]$. The whole argument is
-measure-free: no Cantor--Lebesgue measure, no Frostman lemma, no product
-measures. A side result mathlib also lacks, $1 \in \mathcal{C}$, was proved
-along the way.
-\item \textbf{Certified enclosures for the continued-fraction sets
-(r208, r209).} For $E_K$, the set of reals in $[0,1]$ whose continued-fraction
-digits are all at most $K$, the branches are M\"obius rather than
-similarities, so the dimension is the root of no finite Moran equation and
-only enclosures are available. Level-2 refinement gives the upper bounds, and
-a Bernoulli weighted-address map --- built by the same clamped-telescoping
-technique as the Cantor function, with no measure constructed --- gives the
-lower bounds:
-\[
-0.54 \le \dim_H(E_3) \le 0.77,
-\qquad
-0.39 \le \dim_H(E_2) \le 0.58 .
-\]
-\end{itemize}
-
-\noindent \textbf{What is not proved.} The Gauss enclosures do not close. The
-true values, $\dim_H(E_3) = 0.7056609$ and $\dim_H(E_2) = 0.5312805$
-(Jenkinson--Pollicott), lie strictly inside the certified intervals, and the
-certified endpoints must not be quoted as approximations to them. Closing the
-gap requires the equilibrium state --- Ruelle--Perron--Frobenius theory, which
-exists in no proof assistant --- and that work is not started. Nothing in this
-arc bears on the framework's wider claims: it is a dimension computation for
-two specific self-similar sets, and it says nothing about $D_3(n)$, whose
-box-counting statement above remains a citation.
+The Cantor set's Hausdorff dimension $\log_3 2$ is the one statement in this
+chapter that this project proves rather than cites: \texttt{dimH\_cantorSet} in
+\texttt{PF/CantorFunction\_r207.lean}, on \textsc{Mathlib}'s own
+\texttt{cantorSet}, with axioms exactly $[\texttt{propext},
+\texttt{Classical.choice}, \texttt{Quot.sound}]$.\revmark{R1.3} Nothing else
+here is machine-checked, and nothing in that result bears on $D_3(n)$, whose
+fractal description below remains classical and cited.
 
 \subsection{Computational Exploration}
 \label{subsec:computational-fractal}
@@ -1210,7 +1257,7 @@ Let $S_k = \sum_{n=1}^{3^k} D_3(n)$ be the sum of all digital sums up to $3^k$. 
 \end{exercise}
 
 \begin{exercise}
-\textbf{(Iterated Function System)} Show that the sequence $(D_3(n))_{n \geq 1}$ can be generated by an iterated function system (IFS) with three contractive maps. Describe these maps explicitly. For background on IFS, see \cite{barnsley1988,hutchinson1981fractals}.
+\textbf{(Iterated Function System)} Show that the sequence $(D_3(n))_{n \geq 1}$ can be generated by an iterated function system (IFS) with three contractive maps. Describe these maps explicitly. For background on IFS, see \cite{barnsley1988,hutchinson1981}.
 \end{exercise}
 
 \begin{exercise}
@@ -1235,14 +1282,6 @@ Let $S_k = \sum_{n=1}^{3^k} D_3(n)$ be the sum of all digital sums up to $3^k$. 
 \textbf{Why This Matters:} The fractal structure of $D_3(n)$ is not just a mathematical curiosity—it's the key to why this function appears in the fractal resonance function that solves the Millennium Problems. Self-similarity at all scales is what allows information to be encoded hierarchically, from the microscopic to the cosmic.
 
 \textbf{Next:} In Section 1.5, we'll explore practical applications of $D_3(n)$ in computer science, cryptography, and number theory, and preview how it connects to the resonance function in Chapter 3.
-
-\paragraph{Verification status (2026-07-23).}
-Per the per-chapter verification protocol, the status of this chapter's principal claims:
-\begin{itemize}
-\item \textbf{STANDARD MATHEMATICS} --- the scaling law $D_3(3^k n) = D_3(n)$ (Theorem~\ref{thm:d3-scaling}), the recursive/addition identities, and the base-$b$ digit-sum congruence $n \equiv D_b(n) \pmod{b-1}$ with its base-3 parity specialization (Theorem~\ref{thm:digital-sum-modular}, Theorem~\ref{thm:parity-rule}) are classical elementary number theory. The proofs given here are correct and complete; they are ``standard-by-reference'' rather than part of the project's Lean~4 kernel corpus, which formalizes the operator-algebra substrate (Chapter~\ref{ch:timeless-field}), not base-3 digit arithmetic.
-\item \textbf{STANDARD MATHEMATICS} --- the self-similar/``fractal'' description of $D_3(n)$ and its logarithmic growth $\max_{m\le n} D_3(m)\sim 2\log_3 n$ are elementary consequences of the base-3 representation; the fractal language is descriptive, not a claim requiring machine verification.
-\item \textbf{ASSERTED (framework interpretation)} --- the previewed claim that $D_3$ is the ``seed'' of a resonance function that ``solves the Millennium Problems'' is a thesis about later chapters, not a result of this chapter; its status is treated where those claims are made (see the corresponding chapters' verification ledgers).
-\end{itemize}
 
 % End of Section 1.4
 
@@ -1301,9 +1340,9 @@ From Section 1.3, we know $n \equiv D_3(n) \pmod{2}$ by Theorem \ref{thm:parity-
 
 \textbf{Example:} For $n = 987654321$, we could compute $n \bmod 2$ directly, or:
 \begin{enumerate}
-\item Convert to base-3: $987654321 = (2111222010202101210)_3$
-\item Sum digits: $D_3(n) = 2+1+1+1+2+2+2+0+1+0+2+0+2+1+0+1+2+1+0 = 21$
-\item Take $21 \bmod 2 = 1$, so $n$ is odd
+\item Convert to base-3: $987654321 = (2112211110001000200)_3$\revmark{R1.14}
+\item Sum digits: $D_3(n) = 2+1+1+2+2+1+1+1+1+0+0+0+1+0+0+0+2+0+0 = 15$
+\item Take $15 \bmod 2 = 1$, so $n$ is odd
 \end{enumerate}
 
 \textbf{🔴 Advanced Analysis:}
@@ -1427,16 +1466,18 @@ In Chapter 3, we will define the \textit{fractal resonance function}\index{fract
 \begin{equation}
 R_f(\alpha, s) = \sum_{n=1}^{\infty} \frac{e^{i\pi\alpha D_3(n)}}{n^s}
 \end{equation}
-where $\alpha \in \mathbb{R}$ is a parameter and $s \in \mathbb{C}$ with $\text{Re}(s) > 1$.
+where $\alpha \in \mathbb{R}$ is a parameter and $s \in \mathbb{C}$ with $\text{Re}(s) > 1$.\revmark{R1.8}
 
 \textbf{Key Insights:}
 \begin{itemize}
 \item The function $R_f(\alpha, s)$ generalizes the Riemann zeta function $\zeta(s)$ (which corresponds to $\alpha = 0$)
-\item Different values of $\alpha$ encode different mathematical structures:
+\item Different values of $\alpha$ are \emph{associated} with different
+mathematical structures --- hypothesis, not derivation; the $\alpha$ values are
+empirical anchors, not consequences of the substrate\revmark{R1.5}:
   \begin{itemize}
-  \item $\alpha = 3/2$: Connects to Riemann Hypothesis\index{Riemann Hypothesis}
-  \item $\alpha = \varphi$ (golden ratio): Connects to Hodge conjecture\index{Hodge conjecture}
-  \item $\alpha = 2$: Connects to Yang-Mills mass gap\index{Yang-Mills theory}
+  \item $\alpha = 3/2$: Riemann Hypothesis\index{Riemann Hypothesis}
+  \item $\alpha = \varphi$ (golden ratio): Hodge conjecture\index{Hodge conjecture}
+  \item $\alpha = 2$: Yang-Mills mass gap\index{Yang-Mills theory}
   \end{itemize}
 \item The fractal structure of $D_3(n)$ (Section 1.4) is what allows $R_f(\alpha, s)$ to exhibit resonance at critical values
 \end{itemize}
@@ -1474,7 +1515,12 @@ For now, the key takeaway is: \textit{the simple function $D_3(n)$, studied in t
 \end{exercise}
 
 \begin{exercise}
-\textbf{(Preview: Resonance Zeros)} Using numerical computation, evaluate $R_f(1/2, s)$ for $s = \sigma + it$ with $\sigma = 1/2$ and $t \in [10, 20]$. Plot $|R_f(1/2, 1/2 + it)|$ as a function of $t$. Do you observe any zeros or near-zeros? Compare to known Riemann zeta zeros. (This requires numerical evaluation of series; see Appendix D for software implementation.)
+\textbf{(Preview: Resonance Zeros)} Using numerical computation, evaluate
+$R_f(3/2, s)$ for $s = \sigma + it$ with $\sigma = 1/2$ and $t \in [10, 20]$.
+Plot $|R_f(3/2, 1/2 + it)|$ as a function of $t$. Do you observe any zeros or
+near-zeros? Compare to known Riemann zeta zeros. (The resonance value associated
+with the Riemann Hypothesis in this framework is $\alpha = 3/2$, not $1/2$;
+see Chapter~\ref{ch:riemann-hypothesis}.)\revmark{R1.5} (This requires numerical evaluation of series; see Appendix D for software implementation.)
 \end{exercise}
 
 \subsection{Summary of Section 1.5}

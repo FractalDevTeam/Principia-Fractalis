@@ -97,7 +97,7 @@ The Timeless Field extends this ternary structure to infinite scales through \te
 
 Before we construct the Timeless Field, let's review the ingredients\index{Hilbert space}.
 
-\subsection{Level-\texorpdfstring{$k$}{k} Hilbert Spaces}
+\subsection{Level-$k$ Hilbert Spaces}
 
 \begin{defn}[Level-$k$ Hilbert Space]\label{def:level-k-hilbert}
 For each $k \in \mathbb{N}$, define the \textbf{level-$k$ Hilbert space}:
@@ -243,6 +243,18 @@ where:
 \end{itemize}
 \end{defn}
 
+\begin{remark}[The $F_\alpha$ factor is inert]
+\label{rem:falpha-inert}
+For each fixed $(\alpha, n)$ the quantity $\mathcal{R}_f(\alpha, n)$ is a
+complex \emph{number}, not an operator, so the $C^*$-algebra it generates is a
+subalgebra of $\mathbb{C}$ of dimension at most one
+(\texttt{scalar\_algebra\_is\_one\_dimensional}). The tensor factor $F_\alpha$
+was intended to carry $\alpha$-dependence into every level and hence into
+$\mathcal{T}_\infty$; through this route it carries none, and
+$\mathcal{T}_\infty$ is the UHF algebra $M_{3^\infty}$ independently of
+$\alpha$. Any $\alpha$-dependence must enter elsewhere.\revmark{R4.6}
+\end{remark}
+
 \begin{intuitive}[What Do Connecting Morphisms Do?]
 Think of $\phi_{k,k'}$ as "coarse-graining"\index{coarse-graining}: going from finer resolution (level $k'$) to coarser resolution (level $k$).
 
@@ -257,60 +269,70 @@ This ensures consistency across all scales.
 
 \subsection{The Timeless Field: Formal Definition}
 
+% ============================================================
+% L1/L2/L3 LAYERED EXPLANATION
+% ============================================================
+
+\paragraph{[L1] Intuitive:} \textit{The Timeless Field is the mathematical substrate where all possible realities exist simultaneously as information patterns—it is what reality fundamentally IS.}
+
+\paragraph{[L2] Conceptual:} To understand the Timeless Field, recall the DVD analogy: a DVD contains an entire movie as a single object, even though the movie has "before" and "after" when you watch it. Similarly, $\mathcal{T}_\infty$ exists "outside time" and contains all moments—past, present, future—as different states within a single algebraic structure. Technically, it is constructed as a projective limit of nuclear C*-algebras, each corresponding to a different scale $k$. At each scale, we have a Hilbert space $\mathcal{H}_k = \mathbb{C}^{3^k}$ (reflecting base-3 structure) combined with the fractal resonance algebra $F_\alpha$ via tensor product. The connecting morphisms $\phi_{k,k'}$ ensure consistency across scales through partial traces and scaling. When we take the limit as $k \to \infty$, we obtain a nuclear C*-algebra with remarkable properties: it is the source from which spacetime (via automorphisms), fundamental forces (via symmetry subgroups), and consciousness (via second Chern character) all emerge. This is not metaphysical speculation—every property is rigorously defined and computable.
+
+\paragraph{[L3] Formal Definition:}
+
 \begin{defn}[The Timeless Field]\label{def:timeless-field}\index{Timeless Field}
-The \textbf{Timeless Field} is the projective limit:
+The \textbf{Timeless Field} is the norm closure of the increasing union of the
+level algebras,
 \begin{equation}
-\boxed{\mathcal{T}_\infty = \varprojlim_{k \in \mathbb{N}} \left(\mathcal{N}(\mathcal{H}_k) \otimes_{\min} F_\alpha\right)}
+\boxed{\mathcal{T}_\infty \;=\; \overline{\bigcup_{k \in \mathbb{N}} A_k}^{\,\|\cdot\|}},
+\qquad A_k \hookrightarrow A_{k+1},
 \end{equation}
-
-Explicitly:
-\begin{equation}
-\mathcal{T}_\infty = \left\{(a_k)_{k \in \mathbb{N}} : a_k \in A_k, \, \phi_{k,k'}(a_{k'}) = a_k \text{ for all } k|k'\right\}
-\end{equation}
-
-Elements of $\mathcal{T}_\infty$ are \textit{consistent sequences} of operators across all scales.
+the inclusions being the unital embeddings $a \mapsto a \otimes 1_3$. This is
+the UHF algebra $M_{3^\infty}$ of Glimm.\revmark{R4.1}
 \end{defn}
 
-The Timeless Field was introduced as a projective limit of nuclear C*-algebras in
-\cite{cohen2025timeless} and developed in \cite{cohen2025addendum}. The form used
-here, with $\mathcal{H}_k = \mathbb{C}^{3^k}$ and the partial-trace morphisms of
-Definition~\ref{def:connecting-morphisms}, comes from \cite{cohen2025ontology}.
+\begin{remark}[Why not the projective limit, and what the earlier definition gave]
+\label{rem:limit-direction}
+Earlier printings boxed $\mathcal{T}_\infty$ as the \emph{projective} limit
+$\varprojlim_k (\mathcal{N}(\mathcal{H}_k) \otimes_{\min} F_\alpha)$ of the
+downward system of Definition~\ref{def:connecting-morphisms}, with elements the
+consistent sequences $\{(a_k) : \phi_{k,k'}(a_{k'}) = a_k\}$.\revmark{R4.12}
 
-\begin{remark}[Which $\mathcal{T}_\infty$ carries the proofs]
-\label{rem:two-carriers}
-The object boxed above is the \emph{projective} limit: consistent sequences
-$(a_k)$ with $\phi_{k,k'}(a_{k'}) = a_k$. In Lean~4 that is
-\texttt{TimelessFieldElement}, a structure with a \texttt{seq} field and a
-\texttt{compat} field, and it is the carrier over which this chapter's
-open-content propositions are stated.
+\textbf{Taken literally that object is zero.} On $K_0$ the downward system is
+\[
+\mathbb{Z} \xleftarrow{\ \times 3\ } \mathbb{Z} \xleftarrow{\ \times 3\ }
+\mathbb{Z} \xleftarrow{\ \times 3\ } \cdots,
+\]
+so a compatible family satisfies $a_k = 3a_{k+1}$ and hence
+$a_0 = 3^k a_k$ for every $k$. An integer divisible by every power of $3$ is
+$0$; so $a_0 = 0$, and the same argument at every index gives $a_j = 0$ for all
+$j$. The three steps are machine-checked in
+\texttt{PF/Ch01Ch03Ch04Ch06\-FoundationDefects.lean} as
+\texttt{inverse\_limit\_gives\_divisibility},
+\texttt{divisible\_by\_all\_powers\_is\_zero} and
+\texttt{inverse\_limit\_collapses\_everywhere}.
 
-The kernel-verified $C^*$ results of this chapter --- faithfulness of $\tau$,
-$C^*$-simplicity, uniqueness of the tracial state, the \texttt{CStarAlgebra}
-instance --- are proved on a \emph{different} carrier: the metric completion
-of the \emph{inductive} limit, \texttt{TimelessFieldCompletion}
-$=$ \texttt{Completion}$\,$\texttt{TimelessFieldRing}, discussed in the scope
-passage of \S\ref{sec:emergent-locality} below. The two constructions run
-in opposite directions and the corpus does not identify them by fiat.
-
-What \emph{is} proved, in
-\texttt{PF/Referee/TimelessFieldCarrierBridge\_\\
-2026\_11\_27.lean}, is that they are one identity apart. Each element $x$ of
-the completion already carries a level tower $k \mapsto E_k(x)$ valued in
-$M_{3^k}$ --- the same matrices the projective limit is built from --- and
-\texttt{levelTower\_injective} shows that tower determines $x$. So the
-completion injects into the sequence space underlying the projective limit.
-Landing it in the projective limit itself requires exactly one equation,
-\texttt{CarrierBridgeCompatibility}: that the chapter's connecting morphisms
-$\phi_{k,k'}$, realised as digit-level partial traces, agree with the
-conditional expectations $E_k$, which are built by iterating a single-step
-partial trace. Given that equation the two objects are identified, with the
-projective limit the ambient sequence space and the completion the part of it
-carrying the $C^*$-structure; the implication is proved and the equation is
-not. A reader should therefore take ``$\mathcal{T}_\infty$'' in a
-kernel-verified statement to mean the completion.
+\textbf{The $K$-theory values are not affected.}
+$K_0(\mathcal{T}_\infty) \cong \mathbb{Z}[1/3]$ and $K_1 \cong 0$ are standard
+for $M_{3^\infty}$ and remain correct --- but $\mathbb{Z}[1/3]$ is the
+\emph{direct} limit $\mathbb{Z} \xrightarrow{\times 3} \mathbb{Z}
+\xrightarrow{\times 3} \cdots$, which is the union above, not the inverse limit
+of the same arrows. The direction was the error.
 \end{remark}
 
-This is it—the mathematical object from which everything emerges.
+\begin{remark}[Which $\mathcal{T}_\infty$ carries the machine-checked theorems]
+\label{rem:two-carriers}
+The $C^*$ results quoted in this chapter --- faithfulness of $\tau$,
+$C^*$-simplicity, uniqueness of the tracial state --- are proved on the metric
+completion of the inductive limit, which is the object now boxed above. Each
+element $x$ of that completion carries a level tower $k \mapsto E_k(x)$ valued
+in $M_{3^k}$, and \texttt{levelTower\_injective} shows the tower determines $x$,
+so the completion injects into the sequence space the old definition used.
+Identifying the two requires exactly one further equation --- that the
+connecting morphisms $\phi_{k,k'}$ agree with the conditional expectations
+$E_k$ --- which is stated as \texttt{CarrierBridgeCompatibility} and is
+\emph{not} proved. The implication is proved; the equation is a
+hypothesis.\revmark{R4.7}
+\end{remark}
 
 \begin{figure}[h]
 \centering
@@ -372,7 +394,11 @@ By general C*-algebra theory\cite{takesaki_theory_2002}, the projective limit ex
 
 \textbf{Uniqueness}: Any two constructions with the same universal property are isomorphic by categorical arguments.
 
-\textbf{Nuclearity}: Since each $A_k$ is nuclear and projective limits preserve nuclearity, $\mathcal{T}_\infty$ is nuclear. This implies:
+\textbf{Nuclearity} (classical, by reference --- \emph{not} machine-checked,
+unlike the trace results above): each $A_k$ is nuclear and the property passes
+to the closure of the union, so $\mathcal{T}_\infty$ is nuclear. Everything in
+the following list is drawn from that citation and is likewise not part of the
+verified corpus:\revmark{R4.4}
 \begin{itemize}
 \item All tensor products $\mathcal{T}_\infty \otimes B$ are unique
 \item Completely positive maps are approximable by finite-rank maps
@@ -383,19 +409,22 @@ By general C*-algebra theory\cite{takesaki_theory_2002}, the projective limit ex
 \begin{equation}
 \tau((a_k)_k) = \lim_{k \to \infty} \frac{1}{3^k}\text{Tr}_{\mathcal{H}_k}(a_k)
 \end{equation}
-This limit exists due to compatibility and defines a trace. \textbf{Faithfulness of $\tau$ --- that $\tau(x^*x) = 0$ forces $x = 0$ --- is \emph{not} automatic}: earlier drafts of this chapter asserted it in passing, but it is in fact the deep part of the statement, equivalent to the $C^*$-simplicity of $\mathcal{T}_\infty$ (Glimm 1960). As of July 2026 both are \textbf{machine-verified, unconditional theorems} in the project's Lean~4 corpus: \texttt{UHF\_trace\_faithful} and \texttt{substrate\_completion\_simple\_unconditional} (development arc r102--r112), kernel-checked with zero project axioms. The proof constructs a trace-preserving conditional expectation $E_k: \mathcal{T}_\infty \to A_k$ (the tail partial trace), establishes its $\|\cdot\|_2$- and operator-norm contractivity, and concludes $\tau(x^*x)=0 \Rightarrow \forall k\, E_k x = 0 \Rightarrow x=0$. See the companion paper \emph{Formalizing a Faithful Tracial State on the UHF Algebra $M_{3^\infty}$} (\texttt{Papers/uhf\_faithful\_trace\_glimm\_2026-07-23}) for the full development, and the public preprint \cite{cohen2026uhf}.
+This limit exists by compatibility and defines a trace. \textbf{Faithfulness
+--- that $\tau(x^*x) = 0$ forces $x = 0$ --- is not automatic}, and earlier
+printings asserted it in passing. It is the deep part of the statement,
+equivalent to the $C^*$-simplicity of $\mathcal{T}_\infty$ (Glimm 1960). Both
+are machine-verified, unconditional theorems of this project's corpus:
+\texttt{UHF\_trace\_faithful} and
+\texttt{substrate\_completion\_simple\_unconditional}, with axioms exactly
+$[\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}]$. The proof
+builds the trace-preserving conditional expectations $E_k$, establishes their
+contractivity, and concludes $\tau(x^*x) = 0 \Rightarrow E_k x = 0$ for all $k$
+$\Rightarrow x = 0$.\revmark{R4.2}
 
 \textbf{Automorphisms}: Unitary conjugations and fractal scalings induce automorphisms. The full automorphism group $\text{Aut}(\mathcal{T}_\infty)$ is studied in Section \ref{sec:spacetime-emergence}.
 
 \textbf{States}: A state $\omega: \mathcal{T}_\infty \to \mathbb{C}$ restricts to states $\omega_k$ on each $A_k$, which by GNS construction correspond to density matrices $\rho_k$ on $\mathcal{H}_k$, consistent via partial traces.
 \end{proof}
-
-\paragraph{Machine-verification status of Theorem~\ref{thm:existence-uniqueness} (updated 2026-07-23).}
-To keep this chapter to the same standard as the formal corpus, here is the ledger of which parts of the theorem are kernel-verified in Lean~4 and which rest on classical literature:
-\begin{itemize}
-\item \textbf{Formalized, unconditional} (Lean~4, mathlib \texttt{v4.24.0-rc1}, kernel axioms $[\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}]$ only): the construction of $\mathcal{T}_\infty$ as inductive limit + completion with a \texttt{CStarAlgebra} instance; the canonical trace $\tau$ with additivity, unitality, 1-Lipschitz continuity, traciality, Hermiticity, positivity; \textbf{faithfulness of $\tau$} (\texttt{UHF\_trace\_faithful}); \textbf{$C^*$-simplicity} of $\mathcal{T}_\infty$ --- every two-sided ideal is trivial (\texttt{substrate\_completion\_simple\_unconditional}, the Glimm 1960 theorem); the trace-preserving conditional expectations $E_k$ with their contraction properties; and \textbf{uniqueness of the tracial state} --- every tracial state on $\mathcal{T}_\infty$ equals $\tau$ (\texttt{substrate\_tracial\_state\_space\_singleton}, re-exported as \texttt{tracial\_state\_is\_unique}).
-\item \textbf{Classical, by reference --- not formalized}: nuclearity of $\mathcal{T}_\infty$ (and everything downstream of it in Lemma~\ref{lem:nuclear-structure}: tensor uniqueness, amenability, Connes embedding); uniqueness of $\mathcal{T}_\infty$ up to isomorphism (the Glimm classification of $M_{3^\infty}$). These are standard results we cite, not results we have machine-checked; formalizing them is future work.
-\end{itemize}
 \end{level3}
 
 \section{Mathematical Properties}
@@ -417,8 +446,6 @@ $\mathcal{T}_\infty$ is a nuclear C*-algebra, which implies:
 Nuclear C*-algebras have all these properties by standard theory\cite{brown_c_2008, connes_noncommutative_1994}. Nuclearity is preserved under projective limits.
 \end{proof}
 
-\noindent\emph{Verification note (2026-07-23): this lemma is classical-by-reference. Nuclearity of $\mathcal{T}_\infty$ and its consequences are \textbf{not} part of the machine-verified corpus; the kernel-checked properties of $\mathcal{T}_\infty$ are those listed in the verification ledger following Theorem~\ref{thm:existence-uniqueness} --- notably the faithful tracial state and $C^*$-simplicity, which \emph{are} formalized.}
-
 \begin{keyidea}[Why Nuclearity Matters]
 Nuclearity ensures there's \textit{one} consistent way to combine quantum systems—no ambiguity in tensor products. This is physically essential: when you combine two quantum systems, the result should be unique!
 
@@ -434,7 +461,10 @@ K_0(\mathcal{T}_\infty) &\cong \mathbb{Z}\left[\frac{1}{3}\right] \label{eq:k0-t
 K_1(\mathcal{T}_\infty) &\cong 0 \label{eq:k1-timeless}
 \end{align}
 
-Here $\mathbb{Z}[1/3] = \{m/3^k : m \in \mathbb{Z}, k \in \mathbb{N}\}$ is the ring of $3$-adic rationals.
+Here $\mathbb{Z}[1/3] = \{m/3^k : m \in \mathbb{Z}, k \in \mathbb{N}\}$ is
+the ring of \emph{triadic} rationals, that is $\mathbb{Z}$ localised at $3$.
+(Earlier printings called it ``the ring of dyadic rationals base-3''; dyadic
+means base $2$.)\revmark{R4.3}
 \end{thm}
 
 \begin{level2}[Interpreting K-Theory]
@@ -451,7 +481,8 @@ At level $k$, we have $3^k$ dimensions, so projections are classified by integer
 \frac{\text{dimension}}{3^k} \in \left\{0, \frac{1}{3^k}, \frac{2}{3^k}, \ldots, 1\right\}
 \end{equation}
 
-As $k \to \infty$, we get all dyadic rationals base-3. This reflects the discrete scale hierarchy.
+As $k \to \infty$ we get all triadic rationals $\mathbb{Z}[1/3]$. This
+reflects the discrete scale hierarchy.\revmark{R4.3}
 
 \textbf{What does $K_1 \cong 0$ mean?}
 
@@ -475,10 +506,13 @@ The connecting morphisms induce multiplication by $3$ on $K_0$:
 \phi_*: \mathbb{Z} \to \mathbb{Z}, \quad n \mapsto 3n
 \end{equation}
 
-Taking the inverse limit:
+Taking the \emph{direct} limit of this system:
 \begin{equation}
-K_0(\mathcal{T}_\infty) = \varprojlim_k \mathbb{Z} = \mathbb{Z}\left[\frac{1}{3}\right]
+K_0(\mathcal{T}_\infty) = \varinjlim_k \bigl(\mathbb{Z} \xrightarrow{\ \times 3\ } \mathbb{Z}\bigr) = \mathbb{Z}\left[\frac{1}{3}\right]
 \end{equation}
+The direction matters and earlier printings had it the other way: the
+\emph{inverse} limit of the same arrows is the zero group, by
+Remark~\ref{rem:limit-direction}.\revmark{R4.1}
 
 Since all $K_1(A_k) = 0$, we have $K_1(\mathcal{T}_\infty) = 0$.
 \end{proof}
@@ -494,9 +528,21 @@ Now we see how physics emerges from $\mathcal{T}_\infty$.
 \begin{thm}[Emergence of Spacetime]\label{thm:spacetime-emergence}\index{spacetime!emergence}
 Four-dimensional spacetime emerges as the automorphism group quotient:
 \begin{equation}
-\boxed{\mathcal{M}^4 = \frac{\text{Aut}(\mathcal{T}_\infty)}{\text{Aut}_0(\mathcal{T}_\infty)}}
+\mathcal{M}^4 \;\overset{?}{=}\; \frac{\text{Aut}(\mathcal{T}_\infty)}{\text{Aut}_0(\mathcal{T}_\infty)}
 \end{equation}
-where $\text{Aut}_0(\mathcal{T}_\infty)$ are gauge automorphisms preserving the trace $\tau$.
+where $\text{Aut}_0(\mathcal{T}_\infty)$ are gauge automorphisms preserving
+the trace $\tau$.
+
+\textbf{This identification is a hypothesis, and as formalized it collapses.}
+In the corpus the spacetime-emergence marker and the force-unification marker
+are the \emph{same proposition}:
+\texttt{spacetimeEmergence\_eq\_forceUnification} proves
+$\texttt{SpacetimeEmergence} = \texttt{ForceUnification}$ by \texttt{rfl}, both
+being $\texttt{Nonempty}\,(\mathcal{T} \to \mathcal{T})$ and witnessed by the
+identity map. A proposition satisfied by the identity distinguishes nothing, so
+no content attaches to the quotient on the formal side. Whether
+$\text{Aut}/\text{Aut}_0$ carries a $4$-manifold structure is open, and nothing
+below derives it.\revmark{R4.5}
 \end{thm}
 
 \begin{intuitive}[Understanding Automorphisms]
@@ -527,256 +573,6 @@ The automorphism group of $\mathcal{T}_\infty$ has infinite dimensions, but the 
 This is not an arbitrary choice—it emerges from the projective limit structure\cite{connes_noncommutative_1994}.
 \end{level2}
 
-\subsection{Emergent Locality: The Local Net}
-\label{sec:emergent-locality}
-
-\emph{Added 2026-10-25.} The preceding subsection records a route to spacetime
-that collapses: the quotient $\text{Aut}/\text{Aut}_0$ is a single point, and
-the surviving candidate $\text{Out}(\mathcal{T}_\infty)$ waits on a
-classification the chapter itself lists as open. This subsection records what
-the substrate \emph{does} deliver, unconditionally and across the whole tower.
-
-In algebraic quantum field theory one does not begin with a spacetime and place
-algebras on it. One begins with a \emph{net} of algebras indexed by regions,
-subject to a small list of structural axioms, and recovers geometry from the
-net afterwards. Locality \emph{is} the net: observables localised in disjoint
-regions commute. On that reading the net is logically prior to any automorphism
-quotient --- and it is precisely what a tensor product over sites supplies.
-
-\begin{defn}[The ternary local net]\label{defn:ternary-net}\index{net!local}
-\index{locality!emergent}
-For an index set $\iota$ of sites, let
-\begin{equation}
-\mathcal{N}(\iota) \;=\; \bigotimes_{i \in \iota}\, M_3(\mathbb{C}),
-\qquad
-\mathcal{A}(S) \;=\; \text{alg}\Big\langle\, \textstyle\bigcup_{i \in S}
-  \operatorname{ran}\big(\lambda_i\big) \,\Big\rangle
-  \quad (S \subseteq \iota),
-\end{equation}
-where $\lambda_i : M_3(\mathbb{C}) \to \mathcal{N}(\iota)$ places an observable
-in slot $i$ and the identity elsewhere, and $\mathcal{A}(S)$ is the subalgebra
-generated by the observables at the sites of $S$. At $\iota = \{0,\dots,k-1\}$
-this is the tower level $M_{3^k} \cong \bigotimes_{i<k} M_3$.
-\end{defn}
-
-The decisive structural point is that every region's algebra is generated
-\emph{inside one ambient algebra}. That is what makes this a net rather than an
-unrelated family, and it is why the axioms below are cheap to prove: the
-structure already contains them.
-
-\begin{thm}[Five structural axioms of the ternary net]
-\label{thm:ternary-net-axioms}\index{Haag--Kastler axioms}
-Let $\iota$ be any index set. Then
-\begin{align}
-S \subseteq T &\;\Longrightarrow\; \mathcal{A}(S) \subseteq \mathcal{A}(T)
-  &&\text{(isotony)} \\
-S \cap T = \emptyset &\;\Longrightarrow\; [\,\mathcal{A}(S), \mathcal{A}(T)\,] = 0
-  &&\text{(locality)} \\
-\mathcal{A}(S \cup T) &= \mathcal{A}(S) \vee \mathcal{A}(T)
-  &&\text{(additivity)} \\
-\mathcal{A}(\emptyset) &= \mathbb{C}\cdot 1
-  &&\text{(the empty region)}
-\end{align}
-and, when $\iota$ is \emph{finite},
-\begin{equation}
-\mathcal{A}(\iota) \;=\; \mathcal{N}(\iota)
-\qquad\text{(completeness).}
-\end{equation}
-For arbitrary $\iota$, completeness holds in its inductive-limit form,
-$\mathcal{A}(\iota) = \bigvee_{S \text{ finite}} \mathcal{A}(S)$.
-\end{thm}
-
-\begin{proof}[Machine-verified]
-Isotony and locality are \texttt{isotony} and \texttt{region\_locality}
-(\texttt{PF/TernaryNetIsotony\_r352.lean}, commit \texttt{991d6cbe}), the latter
-resting on \texttt{local\_commute} (\texttt{PF/TernaryLocalNet\_r351.lean},
-commit \texttt{9f8be9cc}). Additivity, its indexed form and the empty region are
-\texttt{additivity}, \texttt{additivity\_iUnion} and
-\texttt{regionAlgebra\_empty} (\texttt{PF/TernaryNetAdditivity\_r353.lean},
-commit \texttt{10739627}). Completeness is \texttt{completeness} and
-\texttt{net\_eq\_iSup\_finite} (\texttt{PF/TernaryNetCompleteness\_r354.lean},
-commit \texttt{824f3c79}). All five are bundled as
-\texttt{ternary\_net\_five\_axioms}. Every declaration is on the three-axiom bar
-$[\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}]$ with no
-\texttt{sorry} and no \texttt{native\_decide}; the two-factor precursor
-\texttt{disjoint\_regions\_commute}
-(\texttt{PF/EmergentLocalityNet\_r350.lean}, commit \texttt{f12b1a47}) needs only
-$[\texttt{propext}, \texttt{Quot.sound}]$.
-\end{proof}
-
-\begin{remark}[The sixth axiom is proved separately]
-Theorem~\ref{thm:ternary-net-axioms} states \emph{five} axioms because that is
-what it proves. The sixth, \textbf{covariance}, is proved in r375
-(\texttt{PF\_Lean4\_Code/PF/KMS/NetCovariance\_r375.lean}) for the
-site-permutation group $\mathrm{Perm}(\iota)$: $\alpha_g(\mathcal{A}(S)) =
-\mathcal{A}(g\cdot S)$, with $\alpha_g$ an algebra automorphism and the
-assignment $g \mapsto \alpha_g$ a group action. So the net satisfies all six
-structural Haag--Kastler axioms. See the scope discussion after this
-subsection for what that does and does not mean --- in particular it produces
-no spacetime, and it does not resolve
-$\mathrm{Out}(\mathcal{T}_\infty)$.
-\end{remark}
-
-\begin{level2}[Why locality is free here]
-For $i \neq j$ the proof of locality reduces, after one rewrite, to a pointwise
-check in $\prod_i M_3$: at slot $i$ it reads $a\cdot 1 = 1 \cdot a$, at slot $j$
-it reads $1 \cdot b = b \cdot 1$, and elsewhere $1 \cdot 1 = 1 \cdot 1$. Nothing
-deeper happens. \textbf{Locality is a consequence of the substrate being a
-tensor product over sites, not an axiom imposed on it.} The proof is short
-precisely because the structure already contains the content. Because the index
-set is arbitrary, the whole tower is covered uniformly rather than level by
-level.
-
-The same explains why additivity and the empty region are one-liners:
-$\mathcal{A}(\cdot)$ is a generated-subalgebra operator, the left adjoint of a
-Galois connection, so it carries unions to suprema by construction. Had regions
-been modelled as \emph{separate} tensor products, additivity would have been a
-theorem about comparison maps between different products and would have required
-real work. The adjoint construction puts all the content into locality.
-\end{level2}
-
-\paragraph{Referee scope of Theorem~\ref{thm:ternary-net-axioms} (2026-10-25).}
-This is an algebraic result and must not be read as more.
-
-\begin{itemize}
-\item \textbf{No spacetime is produced.} Regions are subsets of an index set.
-There is no metric, no causal order, no point, no dimension count, and in
-particular nothing here yields $3+1$. Theorem~\ref{thm:ternary-net-axioms}
-supplies the algebraic input that a geometric reconstruction would consume; it
-performs no reconstruction.
-\item \textbf{Covariance --- the sixth axiom --- is absent}, and it is blocked at
-exactly the wall the previous subsection describes. Covariance requires a group
-acting on the sites, and for the full substrate that is the
-$\text{Aut}(\mathcal{T}_\infty)$ classification already recorded as open. So the
-net route does not evade the chapter's open problem; it \emph{localises} it, to
-one axiom out of six, and leaves the other five unconditional. Read precisely:
-what collapses at Theorem~\ref{thm:spacetime-emergence} is the
-\emph{trace-preserving} quotient $\mathrm{Aut}/\mathrm{Aut}_0$, because $\tau$
-is the unique tracial state; $\mathrm{Inn}(\mathcal{T}_\infty)$ is
-machine-verified nontrivial (r334) and $\mathrm{Out} =
-\mathrm{Aut}/\mathrm{Inn}$ is untouched by those results. Covariance is blocked
-on an open \emph{classification}, not on a proved obstruction.
-\item \textbf{Completeness for an infinite site set is open}, neither proved nor
-refuted. Deciding it needs a free-basis theorem for infinite-index tensor
-products, which does not exist in the formal library at the pin used here. The
-author's expectation is that the equality \emph{fails} for infinite $\iota$ ---
-the algebraic tensor product contains elements differing from the identity at
-infinitely many sites, which no finite product of one-site observables reaches
---- but that expectation is a conjecture and nothing above depends on it. The
-standard remedy is to pass to the C*-inductive limit, where completeness holds
-by construction.
-\item \textbf{On the carrier the framework actually uses, completeness now
-holds (2026-10-28).} Two carriers must be kept apart here. The item above
-concerns $\bigotimes_{i \in \iota} M_3$ for infinite $\iota$, which is
-untouched. On $\mathcal{T}_\infty$ itself --- the inductive limit of the
-matrix tower, which is what the framework uses --- \texttt{substrate\_completeness}
-(\texttt{PF/TernaryNetInfiniteCompleteness\_r359.lean}, r359) proves that every
-$z \in \mathcal{T}_\infty$ is the image of an element of the region algebra of a
-\emph{finite} site set $\mathrm{Fin}\,k$: the substrate is exhausted by the local
-algebras of finite regions, which is completeness in the inductive-limit sense.
-The step is that $\mathcal{T}_\infty$ is a quotient of $\Sigma_k\, M_{3^k}$, so
-every element already lives at a finite stage, where the finite-$\iota$ case of
-Theorem~\ref{thm:ternary-net-axioms} applies. r359 carries a
-\texttt{scope\_tensor\_carrier\_untouched} marker to record that it does
-\emph{not} settle the tensor-carrier question, and it must not be cited as
-doing so.
-\item \textbf{What makes that available is the net--tower bridge.} r357--r358
-prove that the ternary net \emph{is} the matrix tower: \texttt{netAlgEquivLevel}
-is an \textbf{algebra} isomorphism $\mathcal{N}(k) \simeq M_{3^k}(\mathbb{C})$,
-not merely a linear one (\texttt{PF/TernaryNetMatrixAlgBridge\_r358.lean}). The
-two descriptions of a region's observables --- generated subalgebra of the net,
-and matrix level of the tower --- are the same object, so results transport
-between them.
-\item \textbf{What remains open is narrower than this entry previously
-stated.} Until 2026-10-28 this read that both open items terminate at the
-C*-inductive limit, ``one wall, not two'', and that the limit is not
-expressible at the pin used here. \textbf{That is withdrawn as wrong}: the
-metric completion of $\mathcal{T}_\infty$ is constructed in this corpus and
-carries a mathlib-native \texttt{CStarAlgebra} instance
-(\texttt{instCStarAlgebraTimelessFieldCompletion}, r54--r59,
-\texttt{PF/SubstrateTimelessFieldCompletion.lean}), exactly as this chapter's
-own formalization inventory above states. The open questions are therefore two
-separate and narrower ones --- completeness on the \emph{completion} rather
-than on the algebraic limit, and the infinite-index tensor free basis --- and
-neither is blocked on the existence of the C*-algebra.
-\end{itemize}
-
-\noindent Prior to this entry the manuscript contained no treatment of emergent
-locality, and the formal corpus contained none either. What is claimed is
-\textbf{all six} structural axioms of a local net --- five from
-Theorem~\ref{thm:ternary-net-axioms}, uniformly across the tower, and
-covariance from r375 for the site-permutation group --- every one machine
-checked. What is not claimed is spacetime.
-
-\paragraph{Addendum, 2026-10-29 --- a dynamics and a non-tracial state on
-\texorpdfstring{$\mathcal{T}_\infty$}{T-infinity} (r363--r379).}
-The substrate supplies no time evolution: §0 of the substrate-to-observable map
-records that the modular group of a trace is trivial, so $(\mathcal{T}_\infty,
-\tau)$ determines no dynamics. That obstruction is now a \emph{theorem} rather
-than a remark, and a dynamics has been built around it. Status labels follow the
-project's four-label ledger; every item below is \textbf{PROVEN
-(kernel-verified)} on $[\texttt{propext}, \texttt{Classical.choice},
-\texttt{Quot.sound}]$ with no \texttt{sorry} and no \texttt{native\_decide},
-built and checked on a second machine.
-
-\begin{itemize}
-\item \textbf{A trace generates no dynamics} (r363). For an invertible weight
-$X$, conjugation $\sigma_X$ satisfies the KMS identity
-$\omega_X(ab) = \omega_X(b\,\sigma_X(a))$; and
-\texttt{modularAut\_of\_scalar} proves that a \emph{scalar} weight generates
-the identity automorphism. The prose claim is discharged.
-\item \textbf{The Gibbs state exists at every inverse temperature} (r364--r366).
-A positive-definite weight gives a unital, positive functional satisfying the
-KMS identity; $\exp(-\beta H)$ is such a weight for every Hermitian $H$ and
-every real $\beta$; and the modular automorphism is the real-time flow continued
-to imaginary time $i\beta$ --- which is what makes the identity KMS rather than
-a bare conjugation relation.
-\item \textbf{One condition was found vacuous, and repaired} (r369--r371). The
-first tower-compatibility condition tried forced every weight to be a scalar
-multiple of the identity, hence the trace, hence the identity automorphism ---
-machine-checked, and recorded as a defect in the definition rather than
-quietly replaced. The repair is the product-type family, one new tensor factor
-per level, which is non-scalar and positive definite with explicit witnesses.
-\item \textbf{A dynamics, a non-tracial state, and the KMS identity on
-$\mathcal{T}_\infty$ itself} (r372, r377--r379). The level-wise modular
-automorphisms descend to a ring automorphism of $\mathcal{T}_\infty$; the level
-states are compatible with the tower, because the new factor's trace cancels
-between numerator and denominator; the limit functional is constructed, unital,
-level-wise positive, and \textbf{not tracial}; and
-$\Omega(AB) = \Omega(B\,\Sigma A)$ holds for all $A, B \in
-\mathcal{T}_\infty$.
-\end{itemize}
-
-\noindent \textbf{What this does not establish, stated at the same strength.}
-(i) It does \emph{not} contradict the uniqueness of the tracial state
-(r113): that is a theorem about \emph{tracial} states, and $\Omega$ is not
-one. The unique tracial state remains unique and remains kernel-clean.
-(ii) $\Omega$ is not shown to be a state in the full $C^*$ sense --- unital and
-level-wise positive are proved, positivity on all of $\mathcal{T}_\infty$ is
-not --- and it lives on the algebraic limit, not the completion.
-(iii) \emph{Withdrawn as a limitation, 2026-10-29 (r386).} This item
-previously recorded that non-identity of the descended automorphism \emph{as a
-map} remained conditional on injectivity of the level embedding. It no longer
-does. The level embedding \emph{is} injective, proved from the direct limit's
-defining setoid: the connecting maps are injective because
-$A \mapsto A \otimes \mathbf{1}_3$ is, and an equality of two level images
-yields a common level at which the images already agree. So for a product-type
-weight family with a non-scalar factor the descended automorphism moves an
-element of $\mathcal{T}_\infty$ itself, and differs from the identity as a ring
-homomorphism. Together with the KMS identity and the non-traciality of $\Omega$,
-the dynamics is now non-trivial in both available senses: it moves an element of
-the algebra, and the state can see that it does.
-What \emph{is} still open here is narrower and should not be confused with it:
-nothing is claimed about $\mathrm{Out}(\mathcal{T}_\infty)$, since
-non-identity is not non-inner.
-(iv) \textbf{Most importantly:} the substrate-to-observable map asks for a
-dynamics \emph{whose spectral data forces the physical dictionary}. Nothing
-here computes a spectral datum, and nothing connects this KMS pair to the
-$\alpha$-skeleton. The \emph{object} that was wanted now exists; the
-\emph{derivation} it was wanted for does not follow. That distance is the whole
-remaining content of the question, and this addendum narrows the gap by exactly
-one object and no inches of inference.
-
 \subsection{Force Unification}
 
 \begin{thm}[Fundamental Forces from Subgroups]\label{thm:force-emergence}\index{force!unification}
@@ -788,37 +584,23 @@ The four fundamental forces correspond to automorphism subgroups:
 \text{Strong Force} &\leftrightarrow SU(3) \subset \text{Aut}(\mathcal{T}_\infty) \label{eq:strong-su3}
 \end{align}
 
-\emph{Scope (rev 2) --- what is exhibited and what is not proved.} The four
-correspondences above are stated as a physical proposal; none of the three
-subgroup embeddings is established here or elsewhere in this work. The only
-action this chapter exhibits is the $U(1)$ one below, and it is exhibited as an
-example, by conjugation. The companion formalisation records the same scope in
-the same words: ``no claim that $U(1)$, $SU(2)$ or $SU(3)$ embed in
-$\mathrm{Aut}(\mathcal{T}_\infty)$ at all --- the chapter asserts that; it is
-not proved anywhere in the corpus and is not proved here''
-(\texttt{SubstrateGaugeSubgroupsCollapse.lean}).
-
-There is also a positive obstruction, and it bears on the route this chapter
-takes. Conjugation is exactly the action the $U(1)$ example uses, and a
-conjugation-implemented family can be \emph{trace-invisible while non-trivial}:
-the companion theorem \texttt{gauge\_family\_collapses\_but\_is\_nontrivial}
-exhibits a family whose induced trace is constant in the parameter even though
-the family itself is not. Such families lie in $\mathrm{Aut}_0$, which the
-quotient used in this chapter divides out. So conjugation --- the one mechanism
-offered above --- cannot by itself separate the four forces, and the
-$\mathrm{Diff}(\mathcal{T}_\infty)$ line is not defined in this work at all.
-
-The Lean marker named for this statement is weaker still, and is recorded here
-rather than left to be discovered: it is
-$\texttt{ForceUnification} := \mathrm{Nonempty}(\mathcal{T}_\infty \to
-\mathcal{T}_\infty)$, which the identity map satisfies, and it is
-\emph{byte-identical} to the marker for spacetime emergence
-($\texttt{SpacetimeEmergence} = \texttt{ForceUnification}$ holds by
-\texttt{rfl}). A marker that cannot tell those two statements apart is not
-evidence for either. Gauge-group emergence from a local net is a genuine
-programme --- the Doplicher--Haag--Roberts route, from the superselection
-structure rather than by locating subgroups inside an automorphism group ---
-and it is not attempted in this work.
+\textbf{Scope: proposal, and conditionally refuted on the route taken
+here.}\revmark{R4.10} None of the three subgroup embeddings is established in
+this book or anywhere in its machine-checked corpus, and
+$\mathrm{Diff}(\mathcal{T}_\infty)$ is not defined in this work at all. The only
+action exhibited is the $U(1)$ one below, by conjugation --- and conjugation is
+the wrong mechanism for this purpose: a conjugation-implemented family preserves
+the UHF trace, so it lies inside the $\mathrm{Aut}_0$ that
+Theorem~\ref{thm:spacetime-emergence} divides out. The forces would be
+quotiented away by the construction meant to produce the spacetime they act on.
+A family can be trace-invisible while non-trivial:
+\texttt{gauge\_family\_collapses\_but\_is\_nontrivial}
+(\texttt{PF/SubstrateGaugeSubgroupsCollapse.lean}, line~157) exhibits one whose
+induced trace is constant in its parameter though the family is not. Gauge-group
+emergence from a local net is a real programme --- the
+Doplicher--Haag--Roberts route, through superselection structure rather than by
+locating subgroups inside an automorphism group --- and it is not attempted
+here.
 \end{thm}
 
 \begin{keyidea}[Forces Are Symmetries]
@@ -930,7 +712,24 @@ The \textbf{consciousness operator} $\mathcal{C}: \mathcal{T}_\infty \to \mathca
 \begin{equation}
 \mathcal{C}(a) = \int_{\text{Aut}(\mathcal{T}_\infty)} g(a) \, d\mu(g)
 \end{equation}
-where $\mu$ is the Haar measure on the automorphism group.
+where $\mu$ would be a Haar measure on the automorphism group.
+
+\textbf{No such measure exists, so this definition is not yet
+evaluable.}\revmark{R4.11} $\mathrm{Aut}(\mathcal{T}_\infty)$ in the point-norm
+topology is a Polish group but is \emph{not locally compact} --- a locally
+compact Polish group is a Lie group, and this one is not finite-dimensional ---
+and Haar measure requires local compactness. The corpus records the
+$\text{ch}_2$ form built from this operator as \emph{void pending the Haar
+measure} (\texttt{PF/Ch2ThresholdSelection.lean}).
+
+This is a \textbf{pending construction with a removal condition}, not a
+refutation: supply an invariant mean or a suitable measure on a subgroup and the
+definition becomes evaluable, and this note can be withdrawn. Until then every
+quantity defined through it --- including
+Theorem~\ref{thm:consciousness-phase}'s
+$\mathrm{Tr}(\mathcal{C}^2\rho_\omega)/\mathrm{Tr}(\rho_\omega)$ and
+Chapter~\ref{ch:field-equations}'s consciousness stress-energy --- inherits the
+gap.
 \end{defn}
 
 This operator averages over all automorphisms—it measures how much a state "integrates information" across all transformations.
@@ -1008,86 +807,6 @@ on $\mathcal{H}_k = \mathbb{C}^{3^k}$.
 
 So standard quantum mechanics emerges as the "level-$k$ approximation" to the full Timeless Field dynamics.
 
-\paragraph{Verification status (2026-11-27).}
-The chapter's principal claims, each checked against the Lean declaration it
-names. Two narrower ledgers already sit above and are not repeated here: the
-machine-verification status of Theorem~\ref{thm:existence-uniqueness}, and the
-referee scope of Theorem~\ref{thm:ternary-net-axioms}.
-\begin{itemize}
-
-\item \textbf{PROVEN (kernel-verified)} --- the operator-algebraic core, on
-$\mathcal{T}_\infty$ in its completion form (Remark~\ref{rem:two-carriers}):
-faithfulness of the canonical trace, $C^*$-simplicity, uniqueness of the
-tracial state, and the \texttt{CStarAlgebra} instance. See the Theorem~4.9
-ledger above for the declaration names. This is the chapter's load-bearing
-result.
-
-\item \textbf{PROVEN (kernel-verified)} --- the ternary local net satisfies the
-Haag--Kastler axioms: \texttt{local\_commute}, \texttt{isotony},
-\texttt{region\_locality}, \texttt{additivity}, \texttt{net\_eq\_iSup\_finite}
-and \texttt{completeness}, bundled as
-\texttt{ternary\_net\_five\_axioms}, with covariance supplied separately. The
-referee-scope paragraph of \S\ref{sec:emergent-locality} states the carrier
-qualifications and remains the accurate reading.
-
-\item \textbf{REFUTED / WITHDRAWN as a construction} --- the method of
-Definitions~\ref{def:connecting-morphisms} and~\ref{def:timeless-field}. The
-connecting maps are set to run \emph{downward} ($\varphi_{k,k'} : A_{k'} \to
-A_k$ for $k' > k$) and $\mathcal{T}_\infty$ is then boxed as the
-\emph{projective} limit of that system. Taken literally this yields the
-\textbf{zero object}: on $K_0$ the system is $\mathbb{Z}
-\xleftarrow{\times 3} \mathbb{Z} \xleftarrow{\times 3} \cdots$, a compatible
-family satisfies $a_k = 3a_{k+1}$, hence $a_0 = 3^k a_k$ for every $k$, and an
-integer divisible by every power of $3$ is $0$. Proved 2026-10-05 in
-\texttt{PF/Ch01Ch03Ch04Ch06Foundation\-Defects.lean} ---
-\texttt{inverse\_limit\_gives\_divisibility},
-\texttt{divisible\_by\_all\_powers\_is\_zero},
-\texttt{inverse\_limit\_collapses\_everywhere}.
-
-\emph{The values are not withdrawn.} $K_0(\mathcal{T}_\infty) \cong
-\mathbb{Z}[1/3]$ and $K_1 \cong 0$ are standard for the UHF algebra
-$M_{3^\infty}$ and remain correct. What is withdrawn is the stated method and
-the direction of the limit: $\mathbb{Z}[1/3]$ is the \emph{direct} limit
-$\mathbb{Z} \xrightarrow{\times 3} \mathbb{Z} \xrightarrow{\times 3} \cdots$,
-and that is also what the corpus actually formalizes --- the increasing union
-with monotone inclusions (\texttt{Substrate3Inf}, \texttt{tower\_mono},
-\texttt{tower\_dense}). The repair is to define $\mathcal{T}_\infty$ as the
-norm closure of that union, which is the completion carrier of
-Remark~\ref{rem:two-carriers}.
-
-\item \textbf{ASSERTED (not derived), and inert} --- the fractal-resonance
-tensor factor $F_\alpha$. For each fixed $(\alpha, n)$ the quantity
-$\mathcal{R}_f(\alpha,n)$ is a complex \emph{number}, not an operator, so the
-$C^*$-algebra it generates is a subalgebra of $\mathbb{C}$ of dimension at most
-one (\texttt{scalar\_algebra\_is\_one\_dimensional}). The factor meant to carry
-$\alpha$-dependence into every level, and hence into $\mathcal{T}_\infty$,
-therefore contributes nothing through that route.
-
-\item \textbf{REFUTED / WITHDRAWN} --- $\mathcal{M}^4 =
-\mathrm{Aut}(\mathcal{T}_\infty)/\mathrm{Aut}_0(\mathcal{T}_\infty)$ as a
-formalized claim. In the corpus the spacetime-emergence marker and the
-force-unification marker are the \emph{same proposition}:
-\texttt{spacetimeEmergence\_eq\_forceUnification} proves
-$\texttt{SpacetimeEmergence} = \texttt{ForceUnification}$ by \texttt{rfl}, both
-being $\texttt{Nonempty}\,(\mathcal{T} \to \mathcal{T})$ and witnessed by the
-identity. \S\ref{sec:spacetime-emergence} discloses the collapse in its scope
-note; the summary formula box below carries the same marker.
-
-\item \textbf{ASSERTED (not derived)} --- the $K$-theory statement as a Lean
-object. \texttt{TimelessFieldKTheoryUpgrade} supplies a typed
-\texttt{KTheoryCarrier} with a Pimsner--Voiculescu-shaped connecting map, which
-is a genuine structure; it does \emph{not} prove that the operator-algebraic
-$K_0(\mathcal{T}_\infty)$ equals $\mathbb{Z}[1/3]$, which would need
-operator $K$-theory that mathlib does not yet have.
-
-\item \textbf{EMPIRICAL HYPOTHESIS --- UNTESTED / NOT INDEPENDENTLY
-VALIDATED} --- the crystallisation threshold $\mathrm{ch}_2 > 0.95$ and the
-species table. In Lean the threshold is the chosen numeral
-$\texttt{ch2.value} \ge 19/20$; no measurement in this corpus sets it, and no
-proof assistant can.
-
-\end{itemize}
-
 \section{Summary and Looking Ahead}
 \label{sec:summary}
 
@@ -1096,15 +815,21 @@ proof assistant can.
 The Timeless Field $\mathcal{T}_\infty$ is:
 \begin{itemize}
 \item A nuclear C*-algebra (well-defined operator algebra)
-\item A projective limit of ternary Hilbert spaces (self-similar structure)
-\item The substrate from which spacetime emerges (via automorphisms)
-\item A proposed common origin for all four forces, via subgroup
-  symmetries of $\mathrm{Aut}(\mathcal{T}_\infty)$ --- proposed, not
-  derived: see the scope note on Theorem~\ref{thm:force-emergence}, where
-  no subgroup embedding is established and the conjugation route is shown
-  to be trace-invisible
+\item The norm closure of an increasing union of ternary matrix algebras --- a
+\emph{direct} limit. The published summary said \emph{projective} limit, which
+taken literally is the zero object.\revmark{R4.1}
+\item The proposed substrate from which spacetime emerges via automorphisms.
+The emergence marker and the force-unification marker are proved equal by
+\texttt{rfl}, so the quotient carries no formal content.\revmark{R4.5}
+\item A proposed source of the four forces via subgroup symmetries ---
+\textbf{conditionally refuted}: no embedding of $U(1)$, $SU(2)$ or $SU(3)$ is
+proved anywhere in the companion, and the conjugation mechanism this chapter
+exhibits lies inside the subgroup that the spacetime-emergence quotient
+divides out.\revmark{R4.10}
 \item The medium for consciousness (via second Chern character)
-\item The solution to the Millennium Problems (via resonance sectors)
+\item A route to the Millennium Problems via resonance sectors. \textbf{This
+book closes none of them}; each is a conditional reduction on a named open
+proposition.\revmark{RF0.14}
 \end{itemize}
 
 \subsection{Key Formulas to Remember}
@@ -1112,7 +837,7 @@ The Timeless Field $\mathcal{T}_\infty$ is:
 \begin{tcolorbox}[colback=yellow!10!white, colframe=orange!75!black, title=Essential Formulas]
 \textbf{Definition:}
 \begin{equation*}
-\mathcal{T}_\infty = \varprojlim_{k \in \mathbb{N}} \left(\mathcal{N}(\mathcal{H}_k) \otimes_{\min} F_\alpha\right)
+\mathcal{T}_\infty = \overline{\bigcup\nolimits_{k \in \mathbb{N}} A_k}^{\,\|\cdot\|} \;=\; M_{3^\infty}
 \end{equation*}
 
 \textbf{K-Theory:}
@@ -1124,6 +849,9 @@ K_0(\mathcal{T}_\infty) \cong \mathbb{Z}[1/3], \quad K_1(\mathcal{T}_\infty) \co
 \begin{equation*}
 \mathcal{M}^4 = \text{Aut}(\mathcal{T}_\infty) / \text{Aut}_0(\mathcal{T}_\infty)
 \end{equation*}
+\emph{\small The spacetime-emergence marker and the force-unification marker
+are proved equal by} \texttt{\small rfl}\emph{\small , so this quotient
+carries no formal content.}\revmark{R4.5}
 
 \textbf{Consciousness:}
 \begin{equation*}
@@ -1178,27 +906,3 @@ Classify all automorphisms of $\mathcal{T}_\infty$ up to inner automorphisms. Wh
 \begin{center}
 \textit{The Timeless Field is the ocean. Everything else is waves on its surface.}
 \end{center}
-\paragraph{The $\text{ch}_2$ form this chapter uses, named (2026-11-28).}
-Per the 2026-10-05 settlement (Rem.~\ref{rem:ch2-matrix-range-2026-10-03}), the
-\emph{name} $\text{ch}_2$ and the \emph{threshold} $0.95$ belong to different ones
-of five distinct forms, so a chapter using $\text{ch}_2$ must say which it means.
-This chapter carries a form of its \textbf{own} --- $\mathrm{Tr}(\mathcal{C}^2
-\rho_\omega)/\mathrm{Tr}(\rho_\omega)$ --- which is the fourth of the five the
-settlement names, and the declaration owed here is about that form rather than a
-choice between the other two. \textbf{It is void as written}: the state
-$\rho_\omega$ presupposes a measure on $\mathrm{Aut}(\mathcal{T}_\infty)$, that
-group is not locally compact, and so no Haar measure is available to define one.
-This is the disposition recorded in
-Rem.~\ref{rem:ch2-matrix-range-2026-10-03}(C), and it is a pending construction,
-not a refutation: the removal condition is a settled measure on
-$\mathrm{Aut}(\mathcal{T}_\infty)$, after which the form becomes evaluable and
-this paragraph can be withdrawn.
-
-\noindent Measured 2026-11-28: of 10 occurrences, 5 sit beside the threshold
-$0.95$. Those are \emph{not} this chapter's form --- a void form carries no
-number --- but the entanglement form of
-Prop.~\ref{prop:quantum-consciousness}, reading as
-$\mathrm{Tr}(\rho_A^2) \leq 1/20$ (\texttt{threshold\_iff\_purity} in
-\texttt{PF/Ch2ThresholdSelection.lean}).
-
-

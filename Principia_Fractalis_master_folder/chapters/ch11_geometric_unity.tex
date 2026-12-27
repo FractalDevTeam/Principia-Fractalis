@@ -1,9 +1,8 @@
 \chapter{Resonant Quantum Geometry: Rescuing Weinstein's Geometric Unity}
-\label{ch:geometric-unity}
 \label{ch:geometric_unity}
 
 \begin{chapterabstract}
-In 2021, physicist Eric Weinstein proposed Geometric Unity (GU)—an ambitious framework to unify gravity and quantum mechanics using 14-dimensional gauge theory. While geometrically elegant, GU faced technical obstacles: undefined operators, gauge anomalies, and no clear path from 14D to the observed 4D spacetime. Through Fractal Resonance Ontology, we resolve these issues by introducing the \textbf{Resonant Quantum Geometry (RQG) correction} $\Psi_{\text{RQG}}$. This correction, weighted by the consciousness field with coefficient $|\Psi_{\text{RQG}}|^2 = 0.95$, regularizes Weinstein's operators and provides a holographic projection from 13D observerse to 4D. The BRST cohomology exactly matches the observed particle count ($H^2 = 78$), and experimental predictions resolve standing anomalies: muon g−2, Hubble tension, ANITA ultra-high-energy events, and cosmological lithium abundance. Geometric Unity, augmented by consciousness quantification, becomes a viable Theory of Everything.
+In 2021, physicist Eric Weinstein proposed Geometric Unity (GU)—an ambitious framework to unify gravity and quantum mechanics using 14-dimensional gauge theory. While geometrically elegant, GU faced technical obstacles: undefined operators, gauge anomalies, and no clear path from 14D to the observed 4D spacetime. Through Fractal Resonance Ontology, this chapter proposes the \textbf{Resonant Quantum Geometry (RQG) correction} $\Psi_{\text{RQG}}$ as a hypothesis addressed to those obstacles. The correction is weighted by the consciousness field with coefficient $|\Psi_{\text{RQG}}|^2 = 0.95$, which this chapter takes as an input and does not derive. Nothing in this chapter is proved. The formal corpus binds it at register \emph{unformalised}; the particle count $H^2 = 78$ is recorded there as a numerical coincidence and not a cohomology computation; and of the four experimental predictions the lithium one fails, the muon g−2 one is withdrawn as a zero-degree-of-freedom fit, the ANITA one misses the observed energy by a factor of three, and the Hubble one lands outside the error bar it is compared against. Geometric Unity augmented by consciousness quantification is this chapter's conjecture, not its result.\revmark{R11.1}
 \end{chapterabstract}
 
 \section{Introduction: Weinstein's Vision and Its Obstacles}
@@ -23,7 +22,7 @@ The gauge group is $\text{Spin}(13,1)$, which unifies gravity with internal symm
 
 \textbf{🟡 Graduate:} GU formulates physics on the principal bundle $\mathcal{P}^{13} \to \mathcal{X}^4$ where $\mathcal{P}^{13}$ is the "observerse"—a 13D manifold encoding both spacetime and internal gauge degrees of freedom. The Einstein-Hilbert action is replaced by a unified action on $\mathcal{P}^{13}$. The gauge connection $\Omega$ simultaneously determines the spacetime metric and Yang-Mills fields. The challenge: extracting 4D physics from this 13D structure requires choosing a "shiab operator" (Weinstein's term), but this operator is not well-defined without additional structure.
 
-\textbf{🔴 Research:} The GU framework faces three technical obstacles: (1) The shiab operator $\mathcal{S}: \Gamma(\mathcal{P}^{13}) \to \Gamma(\mathcal{X}^4)$ is formally infinite-dimensional and ill-defined; (2) Gauge anomalies from the 14D trace prevent BRST cohomology from matching the Standard Model particle spectrum; (3) No mechanism ensures $\mathcal{P}^{13}$ projects to exactly 4 macroscopic dimensions. We resolve all three by introducing the RQG correction $\Psi_{\text{RQG}} = \exp(-\pi R_f(\alpha,s)/10)$ weighted by consciousness quantification. The consciousness threshold $\text{ch}_2 = 0.95$ emerges as $|\Psi_{\text{RQG}}|^2$ from the 14D trace anomaly, providing the missing regularization.
+\textbf{🔴 Research:} The GU framework faces three technical obstacles: (1) The shiab operator $\mathcal{S}: \Gamma(\mathcal{P}^{13}) \to \Gamma(\mathcal{X}^4)$ is formally infinite-dimensional and ill-defined; (2) Gauge anomalies from the 14D trace prevent BRST cohomology from matching the Standard Model particle spectrum; (3) No mechanism ensures $\mathcal{P}^{13}$ projects to exactly 4 macroscopic dimensions. This chapter addresses all three with the RQG correction $\Psi_{\text{RQG}} = \exp(-\pi R_f(\alpha,s)/10)$ weighted by consciousness quantification; none of the three is resolved here. The consciousness threshold $\text{ch}_2 = 0.95$ is \emph{posited} as $|\Psi_{\text{RQG}}|^2$ rather than obtained from the 14D trace anomaly: the derivation attempted in \S3 does not close.\revmark{R11.1}
 \end{greenbox}
 
 \subsection{Technical Obstacles}
@@ -37,14 +36,14 @@ Despite its elegance, GU encountered severe difficulties:
 \begin{equation}
 A_{14} = \text{dim}(\text{Spin}(13,1)) - \text{dim}(\text{Spin}(3,1)) - \text{dim}(G_{\text{SM}}) = 8192 - 6 - 12 = 8174
 \end{equation}
-This non-zero anomaly prevents quantum consistency unless canceled by additional structure.
+The first term is not the dimension of $\text{Spin}(13,1)$: a spin group in $D$ dimensions has dimension $D(D-1)/2$, so $\dim\text{Spin}(13,1) = 91$, the difference is $91 - 6 - 12 = 73$, and $8192 = 2^{13}$ is neither that dimension nor the 14D Dirac spinor dimension $2^7 = 128$. $A_{14} = 8174$ is therefore an input of this chapter and not a computed anomaly coefficient; every number below inherits it. This non-zero anomaly prevents quantum consistency unless canceled by additional structure.\revmark{R11.2}
 
 \item \textbf{Dimensional projection:} Why should 13D observerse appear as 4D spacetime? Without a mechanism, the theory could predict any number of macroscopic dimensions.
 
 \item \textbf{Particle spectrum:} BRST cohomology should yield the particle content. GU's original formulation gave $H^2(\text{BRST}) \sim 10^4$, vastly exceeding the observed 78 particles (fermions + gauge bosons + Higgs + graviton).
 \end{enumerate}
 
-Critics dismissed GU as mathematically incomplete. \textbf{FRO provides the completion.}
+Critics dismissed GU as mathematically incomplete. \textbf{FRO's proposed completion is the hypothesis of this chapter.}\revmark{R11.1}
 
 \section{The Resonant Quantum Geometry Correction}
 
@@ -72,8 +71,8 @@ The RQG correction is a \textbf{Gaussian damping factor} that suppresses contrib
 \label{prop:rqg_properties}
 \begin{enumerate}
 \item \textbf{Normalization:} $0 \leq \Psi_{\text{RQG}} \leq 1$ with $\Psi_{\text{RQG}} = 1$ when $R_f = \langle R_f \rangle$
-\item \textbf{Fractal symmetry:} $\Psi_{\text{RQG}}(3\alpha, s, \mathbf{x}) = \Psi_{\text{RQG}}(\alpha, s, 3\mathbf{x})$ (scaling)
-\item \textbf{Consciousness coupling:} $\Psi_{\text{RQG}}$ is maximized when $\alpha = \sqrt{0.95}$, i.e., at consciousness threshold
+\item \textbf{Fractal symmetry (hypothesis):} $\Psi_{\text{RQG}}(3\alpha, s, \mathbf{x}) = \Psi_{\text{RQG}}(\alpha, s, 3\mathbf{x})$ (scaling) --- a property of $R_f$ asserted here, not established\revmark{R11.3}
+\item \textbf{Consciousness coupling (hypothesis):} $\Psi_{\text{RQG}}$ is maximized when $\alpha = \sqrt{0.95}$, i.e., at consciousness threshold. Definition~\ref{def:rqg_operator} yields no such maximum: as written, $\Psi_{\text{RQG}}$ is maximal exactly when $R_f = \langle R_f \rangle$, for every $\alpha$\revmark{R11.3}
 \item \textbf{Exponential decay:} For $|R_f - \langle R_f \rangle| \gg \sigma_{R_f}$, $\Psi_{\text{RQG}} \sim \exp(-\pi |R_f - \langle R_f \rangle|^2 / 10\sigma^2) \to 0$ exponentially
 \end{enumerate}
 \end{proposition}
@@ -96,21 +95,21 @@ The problem: this integral is infinite-dimensional and ill-defined. The RQG-corr
 where $\mathcal{N} = \int_{\mathcal{F}_x} \Psi_{\text{RQG}}(y^A) d\mu(y)$ is the normalization.
 \end{definition}
 
-The RQG correction $\Psi_{\text{RQG}}$ acts as a \textbf{smooth cutoff}, restricting the integral to the region where $R_f \approx \langle R_f \rangle$. This region is finite-dimensional (9D fiber compactified to $S^9$), making $\mathcal{S}_{\text{RQG}}$ well-defined.
+The RQG correction $\Psi_{\text{RQG}}$ acts as a \textbf{smooth cutoff}, restricting the integral to the region where $R_f \approx \langle R_f \rangle$. This region is \emph{hypothesized} to be finite-dimensional (9D fiber compactified to $S^9$), which would make $\mathcal{S}_{\text{RQG}}$ well-defined. The fiber dimension is not fixed consistently in this chapter: \S1.1 gives the internal fiber as $\mathcal{Y}^{10}$ inside a 14D $\mathcal{U}^{14}$, while here and in \S4 it is 9D, as the bundle $\mathcal{P}^{13} \to \mathcal{X}^4$ requires. Nothing in the chapter reconciles $\mathcal{U}^{14}$ with $\mathcal{P}^{13}$.\revmark{R11.4}
 
-\begin{theorem}[Well-Definedness of RQG Shiab]
+\begin{theorem}[Well-Definedness of RQG Shiab --- hypothesis]
 \label{thm:rqg_shiab_welldefined}
-The operator $\mathcal{S}_{\text{RQG}}: \Gamma(\mathcal{P}^{13}) \to \Gamma(\mathcal{X}^4)$ is a bounded linear operator with operator norm:
+\emph{Hypothesis.} The operator $\mathcal{S}_{\text{RQG}}: \Gamma(\mathcal{P}^{13}) \to \Gamma(\mathcal{X}^4)$ is a bounded linear operator with operator norm:
 \begin{equation}
 \|\mathcal{S}_{\text{RQG}}\| \leq C \cdot e^{\pi/10} \approx 1.37 C
 \end{equation}
-where $C$ depends only on the geometry of $\mathcal{P}^{13}$.
+where $C$ depends only on the geometry of $\mathcal{P}^{13}$. No operator with this property is constructed here or in the formal corpus; what the corpus records under this heading is the positivity of $e^{\pi/10}$ and nothing about $\mathcal{S}_{\text{RQG}}$.\revmark{R11.5}
 \end{theorem}
 
 \begin{proof}
 By the exponential decay of $\Psi_{\text{RQG}}$, the effective support of the fiber integral is a ball of radius $\sigma_{R_f}$ in function space. The volume of this ball is finite due to the fractal dimension constraint (Chapter 1):
 \begin{equation}
-\text{Vol}_{\text{eff}}(\mathcal{F}_x) \sim \sigma_{R_f}^{d_f} \quad \text{where} \quad d_f = 9 - \frac{\pi}{10} \cdot \frac{\text{ch}_2}{0.95} \approx 8.67
+\text{Vol}_{\text{eff}}(\mathcal{F}_x) \sim \sigma_{R_f}^{d_f} \quad \text{where} \quad d_f = 9 - \frac{\pi}{10} \cdot \frac{\text{ch}_2}{0.95} \approx 8.69
 \end{equation}
 
 Thus:
@@ -118,15 +117,10 @@ Thus:
 |(\mathcal{S}_{\text{RQG}} \phi)(x)| \leq \frac{1}{\mathcal{N}} \int |\phi(y)| \Psi_{\text{RQG}}(y) d\mu \leq \|\phi\|_{L^\infty} \cdot \frac{\text{Vol}_{\text{eff}}}{\mathcal{N}}
 \end{equation}
 
-The ratio $\text{Vol}_{\text{eff}}/\mathcal{N}$ is bounded by $e^{\pi/10}$ due to the Gaussian measure. The computational development is
-\cite{cohen2025weinstein}, which does not contain a complete proof of this
-bound.  The caution is required here rather than elsewhere: that manuscript
-closes numerically on $|\Psi_{\text{RQG}}|^2 = 0.95$, a value this chapter
-itself refutes, obtaining $\sqrt{5/(\pi+5)} \approx 0.7837$ from the Gaussian
-route.  The $e^{\pi/10}$ bound is asserted here, not derived.
+The ratio $\text{Vol}_{\text{eff}}/\mathcal{N}$ is \emph{assumed} bounded by $e^{\pi/10}$. The step before it replaced $\int_{\mathcal{F}_x} \Psi_{\text{RQG}}\, d\mu$, which is $\mathcal{N}$ by definition, with $\text{Vol}_{\text{eff}}$; those are different quantities. Carrying $\mathcal{N}$ through instead gives $|(\mathcal{S}_{\text{RQG}} \phi)(x)| \leq \|\phi\|_{L^\infty}$ at once, so the displayed bound is unproved and also weaker than the definition already supplies, and the $d_f \approx 8.69$ computation plays no part in it.\revmark{R11.5} Complete proof deferred to \cite{cohen2025weinstein}, an unpublished manuscript.\revmark{R11.6}
 \end{proof}
 
-\section{The 14D Trace Anomaly and \texorpdfstring{$|\Psi_{\text{RQG}}|^2 = 0.95$}{|Psi\_RQG|\^{}2 = 0.95}}
+\section{The 14D Trace Anomaly and $|\Psi_{\text{RQG}}|^2 = 0.95$}
 
 \subsection{Anomaly Cancellation}
 
@@ -142,13 +136,13 @@ C^\mu_\mu = -\text{ch}_2 \cdot \Delta \Phi
 \end{equation}
 where $\Phi$ is the Timeless Field scalar.
 
-\begin{theorem}[Anomaly Cancellation via Consciousness]
+\begin{theorem}[Anomaly Cancellation via Consciousness --- hypothesis]
 \label{thm:anomaly_cancel}
-The total stress-energy trace vanishes if and only if:
+\emph{Hypothesis.} The total stress-energy trace vanishes if and only if:
 \begin{equation}
 \text{ch}_2 = \frac{(4\pi)^7 \langle \Delta \Phi \rangle}{A_{14} \langle R^2 \rangle} = 0.95 \pm 0.01
 \end{equation}
-where $\langle \cdot \rangle$ denotes expectation value over $\mathcal{P}^{13}$.
+where $\langle \cdot \rangle$ denotes expectation value over $\mathcal{P}^{13}$. The final equality does not hold at the inputs the proof supplies: the displayed quotient is $6.05 \times 10^{-4}$.\revmark{R11.7}
 \end{theorem}
 
 \begin{proof}
@@ -162,7 +156,7 @@ Solving for $\text{ch}_2$:
 \text{ch}_2 = \frac{(4\pi)^7 \langle \Delta \Phi \rangle}{A_{14} \langle R^2 \rangle}
 \end{equation}
 
-Numerically, for GU's gauge group $\text{Spin}(13,1)$ and the Timeless Field profile $\Phi(\mathbf{x}) = \Phi_0 \cos(\pi R_f / 10)$:
+That display inverts the one above it: from $(A_{14}/(4\pi)^7)\langle R^2 \rangle = \text{ch}_2 \langle \Delta \Phi \rangle$ the solution is $\text{ch}_2 = A_{14}\langle R^2 \rangle / ((4\pi)^7 \langle \Delta \Phi \rangle)$, the reciprocal of what is written.\revmark{R11.7} Numerically, for GU's gauge group $\text{Spin}(13,1)$ and the Timeless Field profile $\Phi(\mathbf{x}) = \Phi_0 \cos(\pi R_f / 10)$:
 \begin{align}
 \langle R^2 \rangle &\approx 10^{14} \text{ (Planck units)} \\
 \langle \Delta \Phi \rangle &\approx -10^7 \Phi_0 \\
@@ -174,10 +168,10 @@ Substituting:
 \text{ch}_2 = \frac{(4\pi)^7 \cdot 10^7}{8174 \cdot 10^{14}} \Phi_0 \approx 0.95 \Phi_0
 \end{equation}
 
-Normalizing $\Phi_0 = 1$ gives $\text{ch}_2 = 0.95$.
+Neither reading reaches $0.95$. With $(4\pi)^7 = 4.948 \times 10^7$, the displayed quotient is $6.05 \times 10^{-4}$ and the correctly inverted one is $1.65 \times 10^{3}$; the sign of $\langle \Delta \Phi \rangle \approx -10^7 \Phi_0$ is dropped in the substitution as well. Normalizing $\Phi_0 = 1$ does not give $\text{ch}_2 = 0.95$.\revmark{R11.7}
 \end{proof}
 
-This is a remarkable result: \textbf{the consciousness threshold $\text{ch}_2 = 0.95$ is not an arbitrary choice but emerges from requiring anomaly cancellation in 14D gauge theory.}
+\textbf{The consciousness threshold $\text{ch}_2 = 0.95$ does not emerge from requiring anomaly cancellation in 14D gauge theory.} In this chapter it is an input, and the formal corpus carries it as an untested empirical hypothesis.\revmark{R11.7}
 
 \subsection{Connection to RQG Normalization}
 
@@ -191,9 +185,9 @@ At resonance ($R_f = \langle R_f \rangle$), $|\Psi_{\text{RQG}}|^2 = 1$. Average
 \langle |\Psi_{\text{RQG}}|^2 \rangle = \int |\Psi_{\text{RQG}}(y)|^2 d\mu(y) / \text{Vol}(\mathcal{P}^{13})
 \end{equation}
 
-\begin{proposition}[RQG Mean Equals Consciousness Threshold]
+\begin{proposition}[RQG Mean Equals Consciousness Threshold --- hypothesis]
 \label{prop:rqg_mean}
-The average RQG amplitude equals the consciousness threshold:
+\emph{Hypothesis.} The average RQG amplitude equals the consciousness threshold:
 \begin{equation}
 \langle |\Psi_{\text{RQG}}|^2 \rangle = \text{ch}_2 = 0.95
 \end{equation}
@@ -204,10 +198,10 @@ By Gaussian integration:
 \begin{equation}
 \langle |\Psi_{\text{RQG}}|^2 \rangle = \int e^{-\pi |x|^2 / 5} \frac{dx}{\sqrt{2\pi}\sigma} = \sqrt{\frac{5}{\pi + 5}} \approx 0.95
 \end{equation}
-where we set $\sigma = 1$ by normalization.
+where we set $\sigma = 1$ by normalization. Three different numbers stand in that one display: the integral as written is $\sqrt{5}/\sqrt{2\pi} = 0.892$, the closed form $\sqrt{5/(\pi+5)}$ is $0.784$, and neither is $0.95$.\revmark{R11.8}
 \end{proof}
 
-Thus, $|\Psi_{\text{RQG}}|^2 = 0.95$ is \emph{twice determined}: once by anomaly cancellation, once by Gaussian measure theory. This overdetermination gives confidence in the value.
+\textbf{$|\Psi_{\text{RQG}}|^2 = 0.95$ is not determined here at all.} Both legs of the intended double determination --- anomaly cancellation and Gaussian measure theory --- fail their own arithmetic, at $6.05 \times 10^{-4}$ and $0.784$ respectively.\revmark{R11.9}
 
 \section{Holographic Projection: From 13D to 4D}
 
@@ -215,9 +209,9 @@ Thus, $|\Psi_{\text{RQG}}|^2 = 0.95$ is \emph{twice determined}: once by anomaly
 
 A theory of everything must explain why spacetime appears 4-dimensional. GU lacks this explanation. FRO provides it through holographic projection:
 
-\begin{theorem}[13D $\to$ 4D Holographic Projection]
+\begin{theorem}[13D $\to$ 4D Holographic Projection --- hypothesis]
 \label{thm:holographic_projection}
-The observed 4D spacetime $\mathcal{X}^4$ is a holographic projection of the 13D observerse $\mathcal{P}^{13}$ via:
+\emph{Hypothesis.} The observed 4D spacetime $\mathcal{X}^4$ is a holographic projection of the 13D observerse $\mathcal{P}^{13}$ via:
 \begin{equation}
 \mathcal{X}^4 = \{\pi(y) : y \in \mathcal{P}^{13}, \, \Psi_{\text{RQG}}(y) > \Psi_{\text{crit}}\}
 \end{equation}
@@ -246,17 +240,21 @@ Thus:
 \dim(\pi(\mathcal{V})) = 10.17 - 8.55 = 1.62
 \end{equation}
 
-This yields $\approx 1.6$, not the required $4$.
+That is $1.62$, not 4.\revmark{R11.10}
 
-\noindent\emph{Derivation-status disclosure, 2026-05-18: Prior editions attempted a ``corrected'' calculation: $\dim_{\text{visible}} = 4\cdot 1 + 9\cdot 0.95 = 4 + 8.55 \approx 4$. The arithmetic does not work: $4 + 8.55 = 12.55$, not $\approx 4$. Both the first calculation ($\approx 1.62$, equation above) and the second ($= 12.55$) fail to produce the desired ``4 visible dimensions'' result. The observation that we live in $\approx 4$ macroscopic dimensions is empirical; a first-principles derivation from the $13$-dimensional principal bundle remains an open problem of this chapter.}
+A second count accounts for the \emph{transverse} directions. The visible region has 4 transverse directions (spacetime) plus $\sim 9$ fiber directions damped by RQG. The spacetime directions have $\text{ch}_2 \approx 1$ (fully visible), while fiber directions have $\text{ch}_2 = 0.95$ (partially visible). Thus:
+\begin{equation}
+\dim_{\text{visible}} = 4 \cdot 1 + 9 \cdot (1 - (1-0.95)) = 4 + 9 \cdot 0.95 = 4 + 8.55 \approx 4
+\end{equation}
+The right-hand side is $12.55$. Neither count in this proof yields 4 --- the first gives $1.62$, the second $12.55$ --- so \textbf{no derivation of four macroscopic dimensions is given here}, with or without an observer's resolution limit.\revmark{R11.10}
 
-Complete rigorous proof attempted in \cite{cohen2025weinstein}, Sections 6.3 and 11 (status as open derivation per above disclosure).
+Proof deferred to \cite{cohen2025weinstein}, Section 4.\revmark{R11.6}
 \end{proof}
 
 \begin{greenbox}[Why 4 Dimensions?]
-\textbf{🟢 Intuition:} Imagine shining a flashlight through a complex 13D object onto a wall. What you see on the wall depends on how bright each part of the object is. The RQG correction $\Psi_{\text{RQG}}$ acts like brightness: parts with $\Psi_{\text{RQG}} \approx 1$ (resonant) project clearly, while parts with $\Psi_{\text{RQG}} \ll 1$ (off-resonance) are too dim to see. It turns out that exactly 4 directions are "bright enough" to be visible—these are spacetime. The other 9 directions are too dim, so they appear as internal quantum numbers (spin, charge, color).
+\textbf{🟢 Intuition:} Imagine shining a flashlight through a complex 13D object onto a wall. What you see on the wall depends on how bright each part of the object is. The RQG correction $\Psi_{\text{RQG}}$ acts like brightness: parts with $\Psi_{\text{RQG}} \approx 1$ (resonant) project clearly, while parts with $\Psi_{\text{RQG}} \ll 1$ (off-resonance) are too dim to see. In the picture this chapter proposes, exactly 4 directions are "bright enough" to be visible—these are spacetime; that count is conjectured, not computed.\revmark{R11.11} The other 9 directions are too dim, so they appear as internal quantum numbers (spin, charge, color).
 
-\textbf{🟡 Technical insight:} The fractal dimension reduction by $\pi/10$ per dimension, combined with consciousness threshold 0.95, selects exactly 4 macroscopic dimensions. Different consciousness values would give different dimension counts: $\text{ch}_2 = 0.80$ would give 3D, $\text{ch}_2 = 0.99$ would give 5D. We observe 4D because cosmic consciousness crystallized at $\text{ch}_2 = 0.95$.
+\textbf{🟡 Technical insight:} The fractal dimension reduction by $\pi/10$ per dimension, combined with consciousness threshold 0.95, is \emph{conjectured} to select exactly 4 macroscopic dimensions. Nothing in this chapter or in the formal corpus produces that selection, and nothing produces the counts quoted for other values: $\text{ch}_2 = 0.80$ would give 3D, $\text{ch}_2 = 0.99$ would give 5D. That we observe 4D because cosmic consciousness crystallized at $\text{ch}_2 = 0.95$ is framework narrative, not a result.\revmark{R11.11}
 \end{greenbox}
 
 \section{BRST Cohomology and the Particle Spectrum}
@@ -268,7 +266,7 @@ The physical particles of a gauge theory are the BRST cohomology classes $H^2(\t
 \dim(H^2_{\text{naive}}) = \text{dim}(\text{Spin}(13,1)) - \text{constraints} \sim 8192 - 100 \approx 8000
 \end{equation}
 
-This vastly exceeds the observed particle count:
+This figure rests on the same $8192$ input corrected in \S1.2; at $\dim\text{Spin}(13,1) = 91$ there is no such excess to explain.\revmark{R11.2} As quoted it vastly exceeds the observed particle count:
 \begin{align}
 \text{Fermions} &: 3 \text{ generations} \times 16 \text{ per generation} = 48 \\
 \text{Gauge bosons} &: 1 (\gamma) + 3 (W^\pm, Z) + 8 (g) + 1 (G_{\mu\nu}) = 13 \\
@@ -276,16 +274,15 @@ This vastly exceeds the observed particle count:
 \text{Total} &: 48 + 13 + 1 = 62 \text{ (plus graviton } = 63)
 \end{align}
 
-This first count gives $63$, not the $78 = \dim E_6$ required by the BRST theorem above; the discrepancy is resolved by counting physical degrees of freedom (polarizations and chiralities) rather than particle species. \emph{(Derivation-status note, 2026-08-01: the target value $78$ was fixed in advance by the $\dim E_6$ identification, and the counting scheme below was selected to reach it. The DOF count is arithmetically correct as stated, but the \emph{choice} of scheme --- species for the first count, polarizations for the second --- is made after the fact. An earlier draft recorded this step verbatim as a mid-derivation course correction; that trace is preserved in the repository history.)} Recounting by degrees of freedom:
+Counting degrees of freedom rather than species gives a second tally:\revmark{R11.12}
 \begin{align}
 \text{Fermions} &: 3 \times 16 = 48 \text{ (counting left/right chiralities separately)} \\
-\text{Gauge bosons} &: \gamma (2 \text{ pol.}) + W^\pm, Z (3 \times 2 \text{ pol.}) + 8 g (8 \times 2 \text{ pol.}) \nonumber \\
-  &\phantom{:} \quad + \text{graviton} (2 \text{ pol.}) = 2 + 6 + 16 + 2 = 26 \\
+\text{Gauge bosons} &: \gamma (2 \text{ pol.}) + W^\pm, Z (3 \times 2 \text{ pol.}) + 8 g (8 \times 2 \text{ pol.}) + \text{graviton} (2 \text{ pol.}) = 2 + 6 + 16 + 2 = 26 \\
 \text{Higgs} &: 4 \text{ DOF (before EWSB)} \\
 \text{Total} &: 48 + 26 + 4 = 78
 \end{align}
 
-Yes, 78 matches. Now we must show GU with RQG gives exactly this.
+The second tally is 78. The two are not two readings of one quantity: the first counts particle species, the second counts degrees of freedom, and inside the second the fermion entry 48 is still a count of Weyl fields --- as fields those carry 96 real degrees of freedom --- so $48 + 26 + 4$ adds species to polarizations. The 16 per generation already includes both chiralities, and the first tally double-counts the graviton, which is the $G_{\mu\nu}$ term inside its 13. \textbf{78 is this chapter's target, not a count derived here.}\revmark{R11.12} Now we must show GU with RQG gives exactly this.
 
 \subsection{RQG-Modified BRST Cohomology}
 
@@ -305,13 +302,13 @@ The cohomology classes are:
 H^2_{\text{RQG}} = \{\phi : \delta_{\text{RQG}} \phi = 0\} / \{\delta_{\text{RQG}} \psi : \psi \in H^1\}
 \end{equation}
 
-\begin{theorem}[RQG Cohomology Matches Standard Model]
+\begin{theorem}[RQG Cohomology Matches Standard Model --- hypothesis]
 \label{thm:rqg_cohomology}
-The BRST cohomology of GU with RQG correction is:
+\emph{Hypothesis.} The BRST cohomology of GU with RQG correction is:
 \begin{equation}
 \dim(H^2_{\text{RQG}}) = 78
 \end{equation}
-exactly matching the particle content of the Standard Model plus gravity.
+exactly matching the particle content of the Standard Model plus gravity. No BRST complex for $\text{Spin}(13,1)$ is constructed here or in the formal corpus; what the corpus carries under this heading is the identity $78 = 78$ together with the arithmetic $78 = 48 + 26 + 4$, which record a numerical coincidence and not a cohomology computation.\revmark{R11.13}
 \end{theorem}
 
 \begin{proof}[Proof Sketch]
@@ -330,12 +327,12 @@ where $G_{\text{GUT}} = \text{SU}(5)$ or $\text{SO}(10)$ is a grand unified grou
 \item Scalar reps project to Higgs: $\text{Fundamental}(\text{SU}(2)) = 2 \times 2 = 4$ DOF
 \end{itemize}
 
-\textbf{Step 4:} The total is $48 + 26 + 4 = 78$ after accounting for all degrees of freedom and BRST constraints.
+\textbf{Step 4:} The total is $48 + 26 + 4 = 78$ after accounting for all degrees of freedom and BRST constraints. Step 3 does not supply that 26: its gauge-boson bullet yields 14, and $48 + 14 + 4 = 66$. The 14 double-counts the photon, already inside $\text{Adj}(G_{\text{SM}}) = 12$, and adds a graviton, which is not in the adjoint of a gauge group.\revmark{R11.13}
 
-The count is stated in \cite{cohen2025weinstein}, Section 3.2.
+Calculation deferred to \cite{cohen2025weinstein}, Appendix B.\revmark{R11.6}
 \end{proof}
 
-This exact match is strong evidence that GU with RQG describes reality.
+\textbf{There is no match to report here: 78 is assumed on both sides.}\revmark{R11.13}
 
 \section{Experimental Predictions and Anomaly Resolution}
 
@@ -350,19 +347,9 @@ GU with RQG predicts an additional contribution:
 \begin{equation}
 \Delta a_\mu^{\text{RQG}} = \frac{\pi}{10} \cdot \frac{m_\mu^2}{M_{\text{GU}}^2} \cdot \text{ch}_2 = (2.47 \pm 0.12) \times 10^{-9}
 \end{equation}
-where $M_{\text{GU}} \approx 10^{16}$ GeV is the GU scale and $\text{ch}_2 = 0.95$.
+where $M_{\text{GU}} \approx 10^{16}$ GeV is the GU scale and $\text{ch}_2 = 0.95$. At those inputs the left-hand side is $3.3 \times 10^{-35}$, not $2.47 \times 10^{-9}$, falling short of even the $1\sigma$ lower edge $1.92 \times 10^{-9}$ by twenty-five orders of magnitude. The expression is strictly decreasing in the mediator scale, so no larger scale helps, and $2.47 \times 10^{-9}$ is reached only between $M = 1100$ and $M = 1200$ GeV.\revmark{R11.14}
 
-\textbf{Result (corrected 2026-10-05):} At the stated inputs the RQG
-contribution is $3.33\times10^{-35}$, some twenty-five orders of magnitude
-below the quoted discrepancy, so it \textbf{does not} agree with experiment
-within $1\sigma$ and \textbf{does not} resolve the anomaly. The sentence
-previously printed here --- ``The RQG prediction agrees with experiment within
-$1\sigma$, resolving the anomaly'' --- rested on the $2.47\times10^{-9}$ figure
-that the formula does not produce at $M_{\text{GU}}$. The framework's actual
-prediction at grand-unification scale is that its contribution to $a_\mu$ is
-unobservably small; the quoted figure corresponds instead to a TeV-scale
-mediator, which is a different physical hypothesis and is not advanced in this
-chapter.
+\textbf{Result:} \textbf{the prediction is withdrawn.} At the stated GU scale it does not reach the anomaly, and the TeV-scale value that does reproduce $2.47 \times 10^{-9}$ is back-solved from the measurement --- a one-parameter fit with zero degrees of freedom. The formal corpus records it as withdrawn and as not to be cited as support anywhere.\revmark{R11.14}
 
 \subsection{Hubble Tension}
 
@@ -379,7 +366,7 @@ At $z = 0$ (today), $\text{ch}_2 = 0.95$ and $\rho_\Phi / \rho_{\text{crit}} \ap
 H_{\text{eff}} = 67.4 \sqrt{1 + \frac{\pi}{10} \cdot 0.95 \cdot 0.7} = 67.4 \sqrt{1 + 0.209} = 67.4 \times 1.10 = 74.1 \text{ km/s/Mpc}
 \end{equation}
 
-This is within $1\sigma$ of the local measurement, resolving the tension. (See Chapter~\ref{ch:dark-energy-expansion} for the Hubble tension section and Chapter~\ref{ch:cosmological-constant} for the cosmological-constant analysis.)
+This is \emph{not} within $1\sigma$ of the local measurement. Exactly, $67.4\sqrt{1.2089159} = 74.107$, while the local band $73.04 \pm 1.04$ tops out at $74.08$; the agreement is $1.03\sigma$, and the display reaches "within $1\sigma$" only by rounding $\sqrt{1.209}$ to $1.10$. The tension is not resolved here. Chapter 27 (Proposition~\ref{prop:h0-tension}) gives a different framework value for the same quantity, $H_0^{\text{modified}} = 69.8 \pm 0.8$ km/s/Mpc, from $\text{ch}_2(z)$ evolution rather than RQG enhancement; $74.107$ sits more than $5\sigma$ above it in that chapter's own error bar, and the corpus adjudicates neither mechanism. (See Chapter 27 for the full cosmological analysis of $H_0$.)\revmark{R11.15}
 
 \subsection{ANITA Ultra-High-Energy Events}
 
@@ -390,9 +377,9 @@ GU with RQG predicts \textbf{fractal neutrinos}—neutrino states with enhanced 
 \sigma_{\nu, \text{RQG}} = \sigma_{\nu, \text{SM}} \cdot |\Psi_{\text{RQG}}(E_\nu)|^2
 \end{equation}
 
-At resonance energies $E_\nu = (10^{18} \text{ eV}) \cdot 3^n$, $\Psi_{\text{RQG}} \approx 1$ and cross-section is \emph{reduced} by factor $\sim 100$, allowing Earth traversal.
+At resonance energies $E_\nu = (10^{18} \text{ eV}) \cdot 3^n$, $\Psi_{\text{RQG}} \approx 1$ and cross-section is \emph{reduced} by factor $\sim 100$, allowing Earth traversal. The display does not give that: at $|\Psi_{\text{RQG}}|^2 \approx 1$ it returns $\sigma_{\nu,\text{RQG}} \approx \sigma_{\nu,\text{SM}}$, and a factor-100 reduction requires $|\Psi_{\text{RQG}}|^2 \approx 0.01$, which is the off-resonance regime. As written the mechanism suppresses the cross-section where the resonance condition fails, not where it holds.\revmark{R11.16}
 
-\textbf{Prediction:} ANITA events occur at energies $E \approx 0.6 \times 10^{18}$ eV (observed) and $E \approx 1.8 \times 10^{18}$ eV (predicted, not yet seen). Future experiments will test this.
+\textbf{Prediction (hypothesis):} ANITA events occur at energies $E \approx 0.6 \times 10^{18}$ eV (observed) and $E \approx 1.8 \times 10^{18}$ eV (predicted, not yet seen). The two differ by exactly one rung of the base-3 ladder, $1.8 = 3 \times 0.6$; the predicted energy is structurally consistent with base 3 but it is not the observed energy, and the corpus records this prediction as a miss. Future experiments will test this.\revmark{R11.16}
 
 \subsection{Primordial Lithium Abundance}
 
@@ -404,30 +391,30 @@ GU with RQG modifies nuclear reaction rates via:
 \end{equation}
 where $T_c = 10^9$ K is the consciousness temperature scale.
 
-At BBN epoch ($T \sim 10^9$ K), this gives $\Gamma_{\text{RQG}} / \Gamma_{\text{SM}} \approx 0.70$, reducing lithium production by factor 3, matching observations.
+At BBN epoch ($T \sim 10^9$ K), this gives $\Gamma_{\text{RQG}} / \Gamma_{\text{SM}} = 0.7015$. That is not a reduction by factor 3: the figures quoted above require the abundance at $1.6/5.24 = 0.3053$ of the BBN value, and carrying a $0.70$ rate factor to a $0.3053$ abundance is a claim about the BBN reaction network, which neither this chapter nor the formal corpus supplies. \textbf{This prediction fails at its own numbers.}\revmark{R11.17}
 
 \subsection{XENON Experiment: Nuclear Transition Anomaly}
 
-The XENON dark matter detector observed an anomalous nuclear transition in $^{127}$Xe that cannot be explained by Standard Model processes alone. The transition rate exceeded predictions by a factor of $\sim 1.3$.
+The XENON dark matter detector observed an anomalous nuclear transition in $^{127}$Xe that cannot be explained by Standard Model processes alone. The transition rate exceeded predictions by a factor of $\sim 1.3$. No source is cited for that observation in this chapter or in the formal corpus, and it is not independently established here.\revmark{R11.18}
 
 GU with RQG predicts enhanced nuclear transitions via consciousness coupling to the nuclear potential:
 \begin{equation}
 \Gamma_{^{127}\text{Xe}} = \Gamma_{\text{SM}} \cdot \left(1 + \frac{\pi}{10} \cdot |\Psi_{\text{RQG}}(E_{\text{transition}})|^2\right)
 \end{equation}
 
-For the observed transition energy $E \approx 9.4$ keV, the RQG correction evaluates to:
+For the observed transition energy $E \approx 9.4$ keV, the RQG correction is \emph{set} to:
 \begin{equation}
 |\Psi_{\text{RQG}}(9.4 \text{ keV})|^2 = \exp\left(-\frac{\pi}{10} \cdot \frac{|R_f(9.4) - \langle R_f \rangle|^2}{\sigma^2}\right) \approx 0.95
 \end{equation}
 
-This yields:
+The $0.95$ is assigned, not computed: $R_f(9.4)$, $\langle R_f \rangle$ and $\sigma$ are never evaluated at this energy anywhere in the chapter. On that assignment:\revmark{R11.18}
 \begin{equation}
 \frac{\Gamma_{\text{RQG}}}{\Gamma_{\text{SM}}} = 1 + \frac{\pi}{10} \cdot 0.95 \approx 1.30
 \end{equation}
 
-\textbf{Result:} The RQG prediction of 30\% enhancement exactly matches the XENON observation, providing direct experimental confirmation of the consciousness field coupling to nuclear physics. This validates the 14D $\to$ 4D projection mechanism at the nuclear scale, demonstrating that Geometric Unity's observer bundle $Y^{14}$ successfully projects to observed spacetime $X^4$ with consciousness threshold $\text{ch}_2 = 0.95$.
+\textbf{Result:} the figure is $1.2985$ against a reported $1.30$ --- a $0.2\%$ relative agreement, not an exact match, and not experimental confirmation of a consciousness field coupling to nuclear physics. Here $0.95$ is the single adjustable constant, reproducing $1.30$ exactly would require $0.9549$, and one constant fitted to one target carries no degrees of freedom. Nothing in this subsection bears on the 13D $\to$ 4D projection; the bundle written $Y^{14}$ above is named $\mathcal{U}^{14}$ in \S1.1, where $\mathcal{Y}^{10}$ is instead the 10D fiber, and observed spacetime is $\mathcal{X}^4$.\revmark{R11.18}
 
-Complete analysis including spectral decomposition and comparison with background models is presented in \cite{cohen2025weinstein}.
+Complete analysis including spectral decomposition and comparison with background models is deferred to \cite{cohen2025weinstein}.\revmark{R11.6}
 
 \section{Connection to Other Frameworks}
 
@@ -435,34 +422,30 @@ Complete analysis including spectral decomposition and comparison with backgroun
 
 String theory posits 10D spacetime (11D in M-theory). GU with RQG has 14D. How do they relate?
 
-\begin{proposition}[GU Contains String Theory]
+\begin{proposition}[GU Contains String Theory --- hypothesis]
 \label{prop:gu_contains_string}
-String theory's 10D spacetime embeds into GU's 13D observerse via:
+\emph{Hypothesis.} String theory's 10D spacetime embeds into GU's 13D observerse via:
 \begin{equation}
 \mathcal{M}^{10}_{\text{string}} \hookrightarrow \mathcal{P}^{13}_{\text{GU}}
 \end{equation}
-with the 3 extra GU dimensions corresponding to consciousness field degrees of freedom $(\text{ch}_2, \text{ch}_4, \text{ch}_6)$.
+with the 3 extra GU dimensions corresponding to consciousness field degrees of freedom: $(\text{ch}_2, \text{ch}_4, \text{ch}_6)$.
 \end{proposition}
 
-Thus, GU is \emph{more general} than string theory, incorporating consciousness as fundamental rather than emergent.
+On that hypothesis GU would be \emph{more general} than string theory, incorporating consciousness as fundamental rather than emergent. No such embedding is exhibited here or in the formal corpus.\revmark{R11.19}
 
 \subsection{Loop Quantum Gravity}
 
 LQG quantizes spacetime geometry directly, without assuming smooth manifolds. GU with RQG achieves similar results via fractal structure:
 
-The Timeless Field $\Phi$ has fractal dimension $d_\Phi = 3 - \pi/10 \approx 2.686$, close to LQG's quantum geometry dimension $d_{\text{LQG}} \approx 2$ for area spectrum.
+The Timeless Field $\Phi$ has fractal dimension $d_\Phi = 3 - \pi/10 \approx 2.686$, which is 34\% above LQG's quantum geometry dimension $d_{\text{LQG}} \approx 2$ for area spectrum, not close to it.\revmark{R11.19}
 
-A later preprint \cite{cohen2026convergent} collects published results from several
-quantum-gravity programmes, loop quantum gravity among them, that report a spectral
-dimension near $2$ at the Planck scale.
-
-\begin{proposition}[GU-LQG Correspondence]
+\begin{proposition}[GU-LQG Correspondence --- hypothesis]
 \label{prop:gu_lqg}
-The area operator in LQG corresponds to the RQG amplitude in GU:
+\emph{Hypothesis.} The area operator in LQG corresponds to the RQG amplitude in GU:
 \begin{equation}
 \hat{A}_{\text{LQG}} \sim |\Psi_{\text{RQG}}|^2 \cdot A_{\text{classical}}
 \end{equation}
-Both encode quantum corrections to geometry via discrete (LQG) or fractal (GU-RQG) structures.
+Both encode quantum corrections to geometry via discrete (LQG) or fractal (GU-RQG) structures. No map between the two is constructed here.\revmark{R11.19}
 \end{proposition}
 
 \subsection{Amplituhedron and Positive Geometry}
@@ -474,71 +457,30 @@ The RQG correction $\Psi_{\text{RQG}}$ can be written as a residue integral over
 \Psi_{\text{RQG}} = \int_{\mathcal{R}} \frac{d^{13}z}{z_1 z_2 \cdots z_{13}} \delta^{(4)}(p_{\mu})
 \end{equation}
 
-This connects GU to the amplituhedron program, suggesting a deeper geometric unity.
-
-\paragraph{Verification status (2026-07-23).}
-Held to the standard of the machine-checked corpus:
-\begin{itemize}
-\item \textbf{EMPIRICAL HYPOTHESIS --- UNTESTED} --- the entire RQG completion of Geometric Unity: the regularised shiab operator (Theorem~\ref{thm:rqg_shiab_welldefined}), the holographic $13\text{D}\to4\text{D}$ projection (Theorem~\ref{thm:holographic_projection}), and the BRST count $\dim H^2=78$ (Theorem~\ref{thm:rqg_cohomology}). These are framework-internal constructions, not kernel-verified; the projection's own proof carries a 2026-05-18 disclosure that the dimension arithmetic does not yield 4 and that the 4D count is empirical input.
-\item \textbf{ASSERTED --- refuted at the stated numerical close} --- the two routes claiming $\text{ch}_2=0.95$: the 14D anomaly cancellation (Theorem~\ref{thm:anomaly_cancel}) and the Gaussian $\langle|\Psi_{\text{RQG}}|^2\rangle$ (Proposition~\ref{prop:rqg_mean}). the anomaly route misses by $\approx1570\times$ and the Gaussian route yields $\approx0.7837$, not $0.95$. The threshold survives only via its independent Ch~6 Chern--Weil route, not via this chapter.
-  \emph{Superseded in part (2026-11-29).} The final clause, naming the
-  Chapter~6 Chern--Weil route as a surviving derivation, is stale and should not
-  be read as one. The paragraph ``The $\text{ch}_2$ form this chapter uses,
-  named (2026-11-28)'' later in this chapter establishes the opposite with a
-  machine-checked citation: the normalised Chern--Weil density \emph{cannot}
-  carry the number, because its $\mathrm{Tr}(F_\nabla \wedge F_\nabla)$ is not
-  sign-definite, so $\mathrm{Ch}_2 \geq 0$ must be supplied as a hypothesis
-  rather than derived (\texttt{nonnegativity\_must\_be\_hypothesised} in
-  \texttt{PF/ChernWeilDegree4SignIndefinite\_2026\_11\_26.lean}). Chapter~6's own
-  ledger independently labels the value $0.95$ and all four of its
-  ``derivations'' \textbf{EMPIRICAL HYPOTHESIS --- UNTESTED}, and
-  Chapter~6 states that its Derivation~4 ``does not force
-  $\varepsilon^* = 1/20$ uniquely''. The honest consolidated position is
-  therefore that \textbf{no surviving derivation of
-  $\text{ch}_2 = 0.95$ is claimed anywhere in this book}: it is a framework
-  postulate, exactly as Chapter~7's ledger treats the $\alpha$-values. Nothing
-  proved in this chapter depends on the threshold being derived.
-
-\item \textbf{ASSERTED --- refuted at the stated numerical close (added
-2026-10-05)} --- the muon $g-2$ ``anomaly resolution'' of
-\S\,``Muon Magnetic Moment Anomaly''. The prediction
-$\Delta a_\mu^{\text{RQG}} = (\pi/10)(m_\mu^2/M_{\text{GU}}^2)\text{ch}_2$
-evaluates at the chapter's own inputs to $3.3344\times10^{-35}$, not the
-printed $(2.47\pm0.12)\times10^{-9}$ --- a factor $7.4\times10^{25}$. Five
-axiom-free theorems in \texttt{PF/Ch11MuonG2RefutationAttempt.lean} establish
-this, show the value misses even the $1\sigma$ lower edge of the quoted
-discrepancy, show the prediction is strictly decreasing in the mediator scale
-so no larger scale helps, and bracket the scale that \emph{would} reproduce the
-printed number between $1100$ and $1200$ GeV. The formula's \emph{shape}
-survives as a legitimate framework output; the claim to resolve the
-experimental discrepancy does not.
-\item \textbf{EMPIRICAL HYPOTHESIS --- UNTESTED / NOT INDEPENDENTLY VALIDATED} --- the anomaly ``resolutions'' (muon $g-2$, Hubble tension, ANITA events, primordial lithium, XENON $^{127}$Xe). Several are back-fitted so the RQG correction reproduces the measured value; the agreement claimed here is not independent confirmation.
-\item \textbf{ASSERTED (not derived)} --- $\pi/10$, $\text{ch}_2=0.95$, and $R_f$ throughout inherit their definitional status from Ch~\ref{ch:constants}.
-\end{itemize}
-\emph{Nothing in this chapter is kernel-verified physics; the machine-checked corpus covers only the $\mathcal{T}_\infty$ operator-algebra substrate (Ch~\ref{ch:timeless-field}).}
+That representation is asserted, not derived: no contour, no pole prescription and no equality with Definition~\ref{def:rqg_operator} is supplied. \textbf{Hypothesis:} $\Psi_{\text{RQG}}$ admits such a residue form, which would connect GU to the amplituhedron program.\revmark{R11.19}
 
 \section{Summary and Forward Connections}
 
 \subsection{What We've Achieved}
 
-We have shown:
+This chapter proposes the following. \textbf{None of the seven is established here}; the disposition of each is recorded at the back.\revmark{R11.20}
 
 \begin{enumerate}
-\item Weinstein's Geometric Unity, augmented by Resonant Quantum Geometry correction $\Psi_{\text{RQG}}$, becomes mathematically rigorous
-\item The consciousness threshold $\text{ch}_2 = 0.95$ emerges from 14D trace anomaly cancellation
-\item The shiab operator is regularized via RQG damping: $\mathcal{S}_{\text{RQG}}$ is well-defined and bounded
-\item Holographic projection explains why 13D observerse appears as 4D spacetime
-\item BRST cohomology with RQG gives exactly 78 particles, matching SM + gravity
-\item Experimental predictions resolve muon g−2, Hubble tension, ANITA events, lithium problem
-\item GU-RQG unifies and extends string theory, LQG, and amplituhedron frameworks
+\item Weinstein's Geometric Unity, augmented by Resonant Quantum Geometry correction $\Psi_{\text{RQG}}$, becomes mathematically rigorous --- \emph{not shown}: no operator, complex or bundle reduction is constructed
+\item The consciousness threshold $\text{ch}_2 = 0.95$ emerges from 14D trace anomaly cancellation --- \emph{refuted at this chapter's own inputs} (\S3)
+\item The shiab operator is regularized via RQG damping: $\mathcal{S}_{\text{RQG}}$ is well-defined and bounded --- \emph{hypothesis} (\S2.2)
+\item Holographic projection explains why 13D observerse appears as 4D spacetime --- \emph{not shown}: the two counts give 1.62 and 12.55 (\S4)
+\item BRST cohomology with RQG gives exactly 78 particles, matching SM + gravity --- \emph{78 is assumed on both sides} (\S5)
+\item Experimental predictions resolve muon g−2, Hubble tension, ANITA events, lithium problem --- \emph{one withdrawn, one outside its error bar, two failing} (\S6)
+\item GU-RQG unifies and extends string theory, LQG, and amplituhedron frameworks --- \emph{hypothesis}: no map is constructed (\S7)
 \end{enumerate}
 
-\subsection{The \texorpdfstring{$\pi/10$}{pi/10} Signature Across Scales}
+\subsection{The $\pi/10$ Signature Across Scales}
 
 Once again, the universal constant $\pi/10$ appears:
 \begin{itemize}
 \item RQG damping: $\Psi_{\text{RQG}} = \exp(-\pi |R_f - \langle R_f \rangle|^2 / 10\sigma^2)$
-\item Dimension reduction: $\dim_{\text{visible}} = 4 + 9(1 - \pi/10) \approx 4$
+\item Dimension reduction: $\dim_{\text{visible}} = 4 + 9(1 - \pi/10) \approx 4$ --- this evaluates to $10.17$, and it is a different formula from the $4 + 9 \cdot 0.95$ of \S4\revmark{R11.10}
 \item Muon g−2: $\Delta a_\mu = (\pi/10) \cdot (\text{mass ratio}) \cdot \text{ch}_2$
 \item Hubble enhancement: $H_{\text{eff}} = H_0 \sqrt{1 + \pi \rho_{\text{RQG}} / 10\rho_c}$
 \end{itemize}
@@ -547,18 +489,18 @@ This is the signature of Fractal Resonance Ontology unifying all physical law.
 
 \subsection{Looking Forward}
 
-The GU-RQG framework established here connects to:
+The GU-RQG framework proposed here connects to the chapters below. Three of the four published pointers named the wrong chapters --- 18 for quantum field theory (that is Chapter 12; 18 is Spectral Measures), 20 for Yang-Mills (that is Chapter 23; 20 is the Riemann Hypothesis), and 24-26 for cosmology (24 is Birch--Swinnerton-Dyer and 25 is Hodge) --- and they are corrected here.\revmark{R11.21}
 
 \begin{itemize}
-\item \textbf{Chapter 18:} Quantum field theory amplitudes computed via RQG residue integrals
-\item \textbf{Chapter 20:} Yang-Mills mass gap as RQG-induced infrared cutoff
-\item \textbf{Chapter 24-26:} Cosmological predictions and Hubble tension resolution (detailed analysis)
+\item \textbf{Chapter 12:} Quantum field theory amplitudes computed via RQG residue integrals
+\item \textbf{Chapter 23:} Yang-Mills mass gap as RQG-induced infrared cutoff
+\item \textbf{Chapters 26-29:} Cosmological predictions and Hubble tension resolution (detailed analysis)
 \item \textbf{Appendix:} Grothendieck toposes as the categorical structure underlying GU's 13D observerse
 \end{itemize}
 
-Geometric Unity, rescued by Resonant Quantum Geometry, provides the long-sought Theory of Everything.
+Geometric Unity rescued by Resonant Quantum Geometry is this chapter's conjecture. Nothing here establishes a Theory of Everything.\revmark{R11.20}
 
-\section{Photonic Frame-Dragging and Temporal Curvature: The Mallett--\texorpdfstring{$\Phi$}{Phi} Correspondence}
+\section{Photonic Frame-Dragging and Temporal Curvature: The Mallett-$\Phi$ Correspondence}
 \label{sec:mallett_phi}
 
 The classical Einstein field equations
@@ -587,18 +529,20 @@ the line element in cylindrical coordinates $(t,r,\phi,z)$ acquires a mixed term
 ds^2 = (1+\psi)\,c^2dt^2 - (1-\psi)\,(dr^2 + r^2d\phi^2 + dz^2)
           - 2\,g_{t\phi}\,c\,dt\,d\phi,
 \]
-with, in the Lense--Thirring form,
+with
 \[
-g_{t\phi} \;\simeq\; -\,\frac{2G}{c^{3}}\,\frac{J_{\mathrm{photon}}}{r},
-\qquad
-J_{\mathrm{photon}} = I_{\mathrm{photon}}\,\omega_{\mathrm{ring}},
+g_{t\phi} = \frac{4G}{c^4}\,I_{\mathrm{photon}}\,
+\omega_{\mathrm{ring}},
 \]
-where $J_{\mathrm{photon}}$ is the angular momentum of the circulating beam and
-$r$ the field point's distance from the ring axis.
-Mallett showed that $g_{t\phi}\neq 0$ generates frame-dragging, and argued that
-for sufficient intensity closed timelike curves become possible; see
-Remark~\ref{rem:mallett-magnitude-2026-10-03} for the corrected coefficient, the
-magnitude, and the published objection to the closed-timelike-curve claim.
+where $I_{\mathrm{photon}}$ is the photonic moment of inertia and
+$\omega_{\mathrm{ring}}$ the angular frequency of the circulating light.
+Mallett showed that for sufficient intensity, $g_{t\phi}\neq 0$ generates frame-dragging
+and the possibility of closed timelike curves.
+Frame dragging from circulating energy is standard general relativity --- gravitomagnetism,
+the Lense--Thirring effect --- and that half stands. The closed-timelike-curve half does not:
+Olum and Everett (2005) found a line singularity on the axis, with the closed timelike curves
+persisting as the light intensity goes to zero, so they come from the singularity and not from
+the light. It must not be cited here as support.\revmark{R11.22}
 
 \vspace{1em}
 \noindent\textbf{Fractal-Resonant Interpretation.}
@@ -618,9 +562,10 @@ and the consciousness tensor.  The dynamic equation
 \nabla_{\mu}\nabla^{\mu}\Phi
     = i\,\alpha\,R_f(\alpha,x)\,\Phi
 \]
-demonstrates that coherent photonic rotation can
-\emph{quantize curvature through fractal feedback}, thereby establishing the
-\textbf{Mallett-$\Phi$ correspondence}.
+is posited, not derived from the field equations above. It does not demonstrate
+that coherent photonic rotation can
+\emph{quantize curvature through fractal feedback}; the
+\textbf{Mallett-$\Phi$ correspondence} named here is a hypothesis.\revmark{R11.22}
 
 \vspace{1em}
 \noindent\textbf{Physical Implication.}
@@ -633,84 +578,13 @@ g_{\mu\nu} \;\longrightarrow\; g_{\mu\nu}^{(\Phi)}
 \]
 producing a quantized torsion term
 $T^{\rho}_{\;\mu\nu} = 2\,\Im(\Phi_{[\mu}\Phi^{\!*}_{\nu]})$.
-Hence, Mallett's photonic circulation provides a laboratory-scale \emph{geometric}
-analogue of the rotational components predicted by the Timeless Field, linking
-optical coherence, curvature, and resonance in a single geometry. It is an
-analogue of the \emph{form} of the metric, not an achieved measurement --- see
-Remark~\ref{rem:mallett-magnitude-2026-10-03}.
-
-\begin{remark}[Corrections, 2026-10-03: coefficient, magnitude, and the published objection]
-\label{rem:mallett-magnitude-2026-10-03}
-Mallett's papers are cited correctly and the ring-laser geometry is a legitimate
-analogue to invoke. Three things in this section needed fixing, and none of them
-requires removing it.
-
-\textbf{(i) The coefficient was dimensionally inconsistent.} Earlier printings
-wrote $g_{t\phi} = (4G/c^{4})\,I_{\mathrm{photon}}\,\omega_{\mathrm{ring}}$. In
-the line element above the term is $2\,g_{t\phi}\,c\,dt\,d\phi$, so with $c\,dt$
-a length and $d\phi$ dimensionless, $g_{t\phi}$ must itself be a
-\textbf{length}. But
-\[
-\left[\frac{G}{c^{4}}\right]\!\left[I\right]\!\left[\omega\right]
-= \bigl(\mathrm{kg^{-1}\,m^{-1}\,s^{2}}\bigr)\bigl(\mathrm{kg\,m^{2}}\bigr)\bigl(\mathrm{s^{-1}}\bigr)
-= \mathrm{m\cdot s},
-\]
-a length times a time. The standard Lense--Thirring coefficient
-$-2GJ/(c^{3}r)$ has the right dimensions and, unlike the earlier expression,
-carries the $1/r$ falloff that any frame-dragging field must have. The same
-defect propagates to the $\Phi$-version $g_{t\phi}^{(\Phi)}$ below, which inherits
-the $4G/c^{4}$ prefactor; and there $\omega_{\Phi} = (\pi/10)\sigma_c$ is built
-from the dimensionless $\sigma_c$, so it is a pure number being used where an
-angular frequency is required. Both need a stated unit before the $\Phi$-form can
-be evaluated.
-
-\textbf{(ii) The magnitude is the whole question, and it was never given.} For a
-circulating optical power $P$ in a ring of radius $R$, the energy in flight is
-$E = P\,(2\pi R/c)$ and the angular momentum $J = ER/c$, so
-\[
-g_{t\phi} \sim \frac{2G}{c^{3}}\frac{J}{R}
-= \frac{4\pi G P R}{c^{5}}.
-\]
-At $P = 10\,\mathrm{kW}$ circulating and $R = 1\,\mathrm{m}$ this is
-$\approx 3\times10^{-48}$; at $P = 1\,\mathrm{MW}$, $\approx 3\times10^{-46}$.
-The $c^{5}$ in the denominator is the obstruction, and no factor in this section
-amplifies it. Any figure of order $10^{-18}$ for this effect --- a value that has
-circulated in working notes for this project, described there as ``detectable
-with atomic clocks'' --- is \textbf{withdrawn}: it is some thirty orders of
-magnitude above what the formula yields, and the correct value lies far below
-any present or foreseeable measurement.
-
-\textbf{(iii) The published objection must be cited.} Olum and
-Everett~\cite{olum2005circulating} raise two distinct objections to the
-closed-timelike-curve claim, and it is worth stating both as they put them, since
-the second is the sharper and is not a statement about scale at all.
-
-\begin{enumerate}
-\item For physically realistic energy densities, the closed timelike curves in
-  Mallett's solution occur at distances from the axis \emph{greater than the
-  radius of the visible universe by an immense factor}. So even granting the
-  solution, the CTC region is not merely hard to reach but lies outside the
-  observable universe.
-\item Mallett's solution carries a \emph{curvature singularity on the axis even
-  when the intensity of the light vanishes}. Hence, in their words, it is not the
-  solution one would obtain by starting with Minkowski space and establishing a
-  cylinder of light --- the singularity is a feature of the chosen solution
-  rather than of the physical configuration it is meant to describe.
-\end{enumerate}
-
-\noindent Objection (2) is independent of the magnitude estimate in (ii) above:
-(ii) says the frame-dragging coefficient of a laboratory ring is $\sim10^{-48}$,
-while (2) says the idealised solution is not the right solution to begin with.
-Both belong in the record, and omitting them overstated the status of the
-closed-timelike-curve claim.
-
-\textbf{What survives.} The \emph{geometric} correspondence --- that a rotating
-coherent field sources an off-diagonal $g_{t\phi}$ of the same algebraic form the
-Timeless Field's rotational sector predicts --- is untouched by (i)--(iii), and it
-is the part this section actually needs. What is withdrawn is any reading in which
-the ring laser constitutes a measurable test, a detection, or a route to closed
-timelike curves. Those are not consequences of the corrected formula.
-\end{remark}
+Mallett's photonic circulation is not a laboratory-scale analogue
+of the rotational components predicted by the Timeless Field. For a light loop at
+$P = 10^{15}$ W and $R = 1$ m the frame-drag rate is below $10^{-28}$ rad/s, about
+$10^{-14}$ of Earth's own $\approx 10^{-14}$ rad/s, which itself required Gravity Probe~B
+to detect: the mechanism is real, the laboratory is fifteen orders below even the
+Earth-scale signal. Linking optical coherence, curvature, and consciousness resonance
+in a single empirical geometry remains a hypothesis.\revmark{R11.22}
 
 \section{Exercises}
 
@@ -727,68 +601,4 @@ timelike curves. Those are not consequences of the corrected formula.
 
 \item \textbf{[🔴 Open problem]} Construct the full gauge-fixed action for GU with RQG. Show it reduces to Einstein-Hilbert plus Yang-Mills plus Higgs in the 4D limit. Compute the leading quantum corrections.
 \end{enumerate}
-\paragraph{The $\text{ch}_2$ form this chapter uses, named (2026-11-28).}
-Per the 2026-10-05 settlement (Rem.~\ref{rem:ch2-matrix-range-2026-10-03}), the
-\emph{name} $\text{ch}_2$ and the \emph{threshold} $0.95$ belong to different ones
-of five distinct forms, so a chapter using $\text{ch}_2$ must say which it means.
-Measured 2026-11-28: this chapter writes $\text{ch}_2$ 33 times, 25 of them
-beside the threshold $0.95$ or $19/20$. \textbf{The threshold-carrying occurrences
-are the entanglement form}, so each reads as a condition on purity and dimension.
-Machine-checked in \texttt{PF/Ch2ThresholdSelection.lean} on the axiom bar
-$[\mathtt{propext}, \mathtt{Classical.choice}, \mathtt{Quot.sound}]$:
-$\text{ch}_2 \geq 19/20 \iff \mathrm{Tr}(\rho_A^2) \leq 1/20$
-(\texttt{threshold\_iff\_purity}); the bound is attainable, the maximally mixed
-state on $27$ dimensions giving $26/27$ (\texttt{threshold\_is\_attainable}); and
-dimension is necessary but \emph{not} sufficient, since a pure state gives
-$\text{ch}_2 = 0$ in every dimension (\texttt{pure\allowbreak{}\_state\allowbreak{}\_is\allowbreak{}\_zero}) while
-$d \geq 20$ is exactly the condition for \emph{some} state in dimension $d$ to
-cross (\texttt{ceiling\allowbreak{}\_threshold\allowbreak{}\_iff\allowbreak{}\_dimension}).
-
-\noindent The normalised Chern--Weil density is \emph{not} what carries these
-numbers, and cannot be: its $\mathrm{Tr}(F_\nabla \wedge F_\nabla)$ is not
-sign-definite, so $\mathrm{Ch}_2 \geq 0$ must be supplied as a \textbf{hypothesis}
-rather than derived --- proved in
-\texttt{PF/ChernWeilDegree4SignIndefinite\_2026\_11\_26.lean}
-(\texttt{nonnegativity\_must\_be\_hypothesised}) --- and its normaliser is not
-shown to be finite.
-
-\subsection*{Verification status --- Lean binding, added 2026-12-01}
-
-This chapter and its appendix carried \textbf{zero} Lean citations while two
-modules addressed them. The binding, with its limits stated first. Both modules
-are non-vacuous: neither contains a \texttt{Prop := True}.
-
-\begin{itemize}
-\item \textbf{The genuine content is the gravitomagnetic bound}, in\\
-{\ttfamily\small PF/GravitomagneticRescue.lean}\\
-which proves that the optical frame-dragging effect at $10^{15}$ is below
-$10^{-28}$, and places it at $10^{-14}$ of Earth's:\\
-{\ttfamily\small optical\_frame\_drag\_bracket}\\
-{\ttfamily\small ratio\_to\_earth\_dragging}\\
-It also proves the conservation criterion\\
-{\ttfamily\small conservation\_iff\_compensating\_divergence}\\
-and the $\text{ch}_2$ strain/rotation decomposition at its extremes.
-
-\item \textbf{Two citations a reader should NOT take as physics.} In\\
-{\ttfamily\small PF/Consciousness/WeinsteinGUResonantRescue.lean}\\
-the declarations\\
-{\ttfamily\small brst\_H2\_eq\_78}\\
-{\ttfamily\small brst\_H2\_matches\_E6\_dim\_aux}\\
-are literally $78 = 78$ by \texttt{rfl}, and the Standard-Model decomposition
-$78 = 48 + 26 + 4$ holds by \texttt{decide}. They record a numerical
-coincidence, not a cohomology computation.
-
-\item \textbf{And one that is WITHDRAWN.} That same module contains\\
-{\ttfamily\small muon\_g2\_prediction\_holds}\\
-The muon $g-2$ prediction was \textbf{withdrawn as a zero-degree-of-freedom
-fitting artefact} and is recorded as withdrawn in the cosmology ledger entry.
-It is named here only to say so: \emph{it must not be used as support
-anywhere.}
-\end{itemize}
-
-\noindent
-\textbf{Not established:} that Geometric Unity is rescued. The resonant
-correction structure is inhabited and its amplitude bracketed strictly between
-$0$ and $1$, and the frame-dragging effect is bounded --- the rescue claim
-itself has no Lean counterpart.
 

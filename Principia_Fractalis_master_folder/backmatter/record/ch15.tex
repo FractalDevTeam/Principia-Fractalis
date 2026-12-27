@@ -1,0 +1,757 @@
+\section*{Chapter 15 --- Computational Methods}
+
+This is a methods chapter, so almost every claim in it is a claim about code,
+and code can be read. Four Python listings are printed in full. Three of them
+carry a displayed equation, and \textbf{not one of those three solves it}; the
+defect is different in each case --- a missing factor of $\Delta t$, a
+comparison against a function that is not a solution, and a one-dimensional free
+scalar standing in for a four-dimensional tensor action. The fourth computes a
+massless scalar stress tensor where the text says it computes the consciousness
+one. The ``Numerical Results'' are hand-entered coordinates. Two pointers send the reader somewhere the material is not. The
+standard machinery the chapter teaches --- ADM, BSSN, centred differences,
+Runge--Kutta~4, Fourier differentiation, Metropolis, Richardson convergence
+order --- is correct, and the convergence-order formula in particular was
+rederived here and closes exactly; what is wrong is the project-specific layer
+wrapped around it.
+
+\medskip
+\noindent\textbf{Provenance, and a correction to the brief for this chapter.}
+This audit was commissioned as the first for Chapter~15. It is not. Items
+44--52 of \texttt{codex/MANUSCRIPT\_READING\_LEDGER\_2026-10-07.md} are a
+nine-point adjudication of this chapter, and the master manuscript already
+carries two repairs to its ternary section dated 2026-10-03. The derivations
+below were made independently before that ledger was found and then agreed with
+it item by item, including the sign and both factors of the Ricci scalar in
+R15.13; where a finding is the ledger's, it is attributed. Two of the master's
+repairs are carried into the revised text in Pablo's own wording (R15.16,
+R15.17), because the published text, which Revision~2 starts from, does not
+have them. Nothing is deleted.
+
+\subsection*{R15.1 --- the companion repository}
+
+\textbf{Published statement.}
+\begin{quote}
+``All code in this chapter is available in the companion repository at
+\url{https://github.com/pablocohen/fractal-resonance-code}.''
+\end{quote}
+
+\textbf{The defect.} Three separate problems. The address is a third one: this
+book's own canonical repository, named in \texttt{CITATION.cff} and in the first
+lines of \texttt{README.md}, is
+\url{https://github.com/FractalDevTeam/Principia-Fractalis}, and
+Appendix~\ref{app:software} gives a fourth,
+\texttt{github.com/pcohen/principia-fractalis}. The string
+\texttt{fractal-resonance-code} occurs nowhere in the project tree. And the
+claim is false whichever address is meant. The project's Python layer --- $319$
+\texttt{.py} files, $105$ under \texttt{codex/}, $15$ under \texttt{Papers/} and
+$199$ under \texttt{ARCHIVE/} --- was searched for the distinctive tokens of all
+four listings: \texttt{gamma\_C}, \texttt{rho\_C\_hat}, \texttt{psi\_prev},
+\texttt{TensorIndexType}, and the three printed strings ``Consciousness
+gravitational potential'', ``Mean consciousness'' and ``Consciousness
+stress-energy tensor''. None occurs in any of them. As a control on the search
+itself, \texttt{import numpy} matches $134$ files in \texttt{ARCHIVE/} alone, so
+the absence is the tree's and not the matcher's.
+
+\textbf{Disposition.} The sentence now says what is true: the four Python
+listings are printed here in full, none is tracked anywhere in the project
+repository, and the repository's address is the canonical one. The published
+URL is quoted above and is not reproduced in the text.
+
+\subsection*{R15.2 --- the ADM system omits the $\Lambda_{\text{eff}}$ that makes the field equation modified}
+
+\textbf{Published statement.} Theorem~\ref{thm:adm-consciousness}, which opens
+``The Einstein equations decompose into:'' and closes:
+\begin{quote}
+``where $K_{ij}$ is the extrinsic curvature, $\rho_C$ and $S^C_{ij}$ are
+consciousness energy and stress densities, and $j^i_C$ is consciousness
+momentum density.''
+\end{quote}
+
+\textbf{The defect.} The equation at the head of the chapter is
+$G_{\mu\nu} + \Lambda_{\text{eff}}(\mathcal{C})\,g_{\mu\nu}
+= 8\pi G(T^{\mu\nu} + C^{\mu\nu})$. Neither displayed constraint nor either
+evolution equation contains $\Lambda_{\text{eff}}$, so what is decomposed is a
+different equation. Derived here: $\Lambda_{\text{eff}}$ contributes an
+effective fluid with
+$\rho_\Lambda = \Lambda_{\text{eff}}/8\pi G = -p_\Lambda$, so the Hamiltonian
+constraint acquires $-16\pi G\rho_\Lambda = -2\Lambda_{\text{eff}}$, and in the
+$\partial_t K_{ij}$ source,
+$S^\Lambda_{ij} - \tfrac12\gamma_{ij}(S_\Lambda - \rho_\Lambda)
+= +\Lambda_{\text{eff}}\gamma_{ij}/8\pi G$, which through the prefactor
+$-8\pi G\alpha$ gives $-\alpha\Lambda_{\text{eff}}\gamma_{ij}$. Both are absent.
+First recorded as ledger item~44, which also notes that the omission matters
+most in exactly the case the framework needs, $\Lambda_{\text{eff}}$ varying.
+
+\textbf{Disposition.} Both displays are unchanged. A \textbf{Scope} paragraph
+closes the theorem, naming the two missing terms with the coefficients derived
+above and stating that as printed this is the decomposition of the
+$\Lambda_{\text{eff}} = 0$ equation.
+
+\subsection*{R15.3 --- the consciousness source is complex-valued}
+
+\textbf{Published statement.}
+\begin{quote}
+\[
+C^{\mu\nu} = \text{ch}_2(\mathcal{C}) \cdot R_f(\alpha, \mathbf{x}) \cdot
+T^{\mu\nu}_{\text{template}}
+\]
+``where $T^{\mu\nu}_{\text{template}}$ is a stress-energy template (e.g.,
+perfect fluid).''
+\end{quote}
+
+\textbf{The defect.} $R_f(\alpha, \cdot)$ is a complex-valued function
+throughout this book; the field equation requires a real symmetric
+rank-2 tensor. No real part, modulus, unit assignment, conservation law, or map
+from a spatial point $\mathbf{x}$ to the Dirichlet-series argument $s$ is given
+here or anywhere the chapter points to. Ledger item~45 adds that this is a
+fifth, mutually incompatible definition of the consciousness source across the
+book, and that it instantiates neither Chapter~\ref{ch:field-equations}'s
+tensor field nor the charged complex field of the symmetries chapter, so the
+numerical variables of this chapter have no single continuum model behind them.
+
+\textbf{Disposition.} The display is unchanged. The sentence after it now
+states that it is a \textbf{hypothesis} about the source rather than a
+definition of one, and lists the five things left unspecified.
+
+\subsection*{R15.4 --- SpEC was named as a BSSN code, under citations that do not say so}
+
+\textbf{Published statement.}
+\begin{quote}
+``All modern numerical relativity codes\cite{loffler2012,baumgarte2010}
+(Einstein Toolkit, SpEC, BAM) use BSSN or variants.''
+\end{quote}
+
+\textbf{The defect.} The universal quantifier is unsupported, and nothing in
+this book grounds the attribution to SpEC. The only other thing the chapter says
+about SpEC --- three sections later, that it is the pseudospectral code --- is a
+statement about spatial discretization, which is orthogonal to the choice of
+evolution system and so supplies no ground either way; and neither cited source,
+a 2010 textbook and the Einstein Toolkit paper, is about SpEC. This revision
+does not substitute a different evolution system for SpEC, because no source in
+this book establishes one.
+
+\textbf{Disposition.} The sentence keeps Einstein Toolkit and BAM with their
+citations. The universal quantifier and SpEC are withdrawn, in one clause, and
+the withdrawn wording is quoted above.
+
+\subsection*{R15.5 --- the wave listing applies its damping $200$ times too strongly}
+
+\textbf{Published statement.} The displayed equation
+\[
+\frac{\partial^2 \psi}{\partial t^2}
+= c^2 \frac{\partial^2 \psi}{\partial x^2}
+- \gamma_C \text{ch}_2(\mathcal{C}) \frac{\partial \psi}{\partial t}
+\]
+and the three lines of the listing beneath it:
+\begin{quote}
+\texttt{damping = gamma\_C * ch2[i] * (psi[i] - psi\_prev[i]) / dt} \\
+\texttt{psi\_new[i] = 2*psi[i] - psi\_prev[i] + c\textbf{2 * dt}2 * laplacian
+- dt * damping}
+\end{quote}
+
+\textbf{The defect, derived.} Centred differencing of the display gives
+\[
+\psi^{n+1}_i = 2\psi^n_i - \psi^{n-1}_i
++ c^2\Delta t^2\,\mathcal{L}\psi^n_i
+- \Delta t^2 \gamma_C \text{ch}_2\frac{\psi^n_i - \psi^{n-1}_i}{\Delta t},
+\]
+whose damping term is
+$\Delta t\,\gamma_C \text{ch}_2(\psi^n_i - \psi^{n-1}_i)$. The listing forms
+the difference quotient --- already dividing by \texttt{dt} --- and then
+subtracts \texttt{dt * damping}, which cancels that division and leaves
+$\gamma_C \text{ch}_2(\psi^n_i - \psi^{n-1}_i)$. One factor of $\Delta t$ is
+missing, so at the printed $\Delta t = T/N_t = 5.0/1000 = 0.005$ the damping is
+applied $1/\Delta t = 200$ times too strongly, and the printed
+$\gamma_C = 0.5$ is not the coefficient the run uses. Two further mismatches,
+both ledger item~46: \texttt{dx = L / Nx} is $10.0/200 = 0.05$ while
+\texttt{np.linspace(0, L, Nx)} has spacing $L/(N_x-1) = 10.0/199 = 0.0503$; and
+\texttt{psi\_prev = psi.copy()} sets $\psi^{-1} = \psi^{0}$, which omits the
+half-step acceleration correction and makes the first step first-order. The
+Courant number, by contrast, closes: $c\,\Delta t/\Delta x = 0.1 < 1$, so the
+scheme is stable and the plot is smooth --- which is why the error is invisible
+in the output.
+
+\textbf{Disposition.} The listing is retained exactly as published, including
+the defect. One sentence after it names the missing factor of $\Delta t$ and the
+$200$ and says two grid details are inconsistent with it; the derivation stays
+here.
+
+\subsection*{R15.6 --- three physical implications of a coefficient that was put in by hand}
+
+\textbf{Published statements.} The key-idea box:
+\begin{quote}
+``Consciousness acts as a \textit{damping term} in wave propagation. Regions
+with high $\text{ch}_2$ absorb energy from waves, converting it to consciousness
+energy.''
+
+``This has profound implications:''
+\begin{itemize}
+\item ``Gravitational waves passing through conscious systems lose energy''
+\item ``Electromagnetic waves interact with neural tissue via consciousness
+coupling''
+\item ``Sound waves in biological media are affected by living cells''
+\end{itemize}
+\end{quote}
+
+\textbf{The defect.} Nothing implies them. $\gamma_C$ was written into the toy
+equation of the preceding subsection by hand; it is not derived in this chapter
+or elsewhere in the book, and the ``converting it to consciousness energy''
+clause has no counterpart in the equation, which contains no back-reaction and
+no energy balance. The three bullets then move from a one-dimensional scalar
+toy to gravitational radiation, neural tissue and acoustics in biological
+media, with no intermediate step at all. They are also the most falsifiable
+sentences in the chapter and worth keeping as such.
+
+\textbf{Disposition.} The lead sentence and all three bullets are kept
+verbatim. A sentence after the lead records that the coefficient was put in by
+hand and that no energy balance exists. ``This has profound implications:''
+becomes ``Three \textbf{hypotheses} follow, none of them derived here:''.
+
+\subsection*{R15.7 --- the spectral example is compared against a function that is not a solution}
+
+\textbf{Published statements.}
+\begin{quote}
+``\# Analytic solution for comparison (Gaussian source)''
+
+\texttt{phi\_analytic = -2 * np.pi * G * 0.5 * np.exp(-((x - L/2)**2) / 0.5)}
+
+\texttt{error = np.max(np.abs(phi - phi\_analytic))} \\
+\texttt{print(f'Maximum error: \{error:.2e\}')}
+\end{quote}
+
+\textbf{The defect, derived.} For $\phi = A\exp(-(x-c)^2/a)$,
+\[
+\phi'' = A\exp\!\bigl(-(x-c)^2/a\bigr)\Bigl(\frac{4(x-c)^2}{a^2}
+- \frac{2}{a}\Bigr),
+\]
+which is a multiple of $\exp(-(x-c)^2/a)$ only where $(x-c)^2$ is constant ---
+that is, at the single point $x = c$. With the printed $a = 0.5$, $G = 1$ and
+$A = -\pi$, the ratio $\phi''/(4\pi G\rho_C)$ was evaluated at
+$x - c = 0,\,0.3,\,1.0$ and is $1.0000$, $0.6400$, $-3.0000$: agreement at the
+centre only, and the wrong sign one unit out. The one-dimensional Poisson
+equation with a Gaussian source has an error-function solution, not a Gaussian
+one. Independently, the periodic problem is solvable only for a zero-mean
+source; the Gaussian here has nonzero mean, and leaving \texttt{phi\_hat[0]}
+at zero silently solves for $\rho_C - \langle\rho_C\rangle$. The printed
+``Maximum error'' is therefore the disagreement between two different problems,
+and it is not the spectral method's error. Ledger item~47 records both halves.
+The claim this subsection exists to support --- exponential convergence of the
+spectral method --- is standard and is not in question; it simply is not what
+this code measures.
+
+\textbf{Disposition.} The listing is retained unchanged. Two sentences after it
+say that a Gaussian's second derivative is not a multiple of that Gaussian
+except at its centre, that the periodic problem needs a zero-mean source, and
+what the printed error actually measures; the ratios stay here.
+
+\subsection*{R15.8 --- the Monte Carlo code does not sample the path integral above it}
+
+\textbf{Published statements.}
+\begin{quote}
+``Monte Carlo methods sample paths $C(x)$ according to the weight
+$e^{iS[C]/\hbar}$.''
+
+``\texttt{\# Simplified: S\_E = int dx\^{}4 (1/2 \textbar grad C\textbar\^{}2
++ 1/2 m\^{}2 C\^{}2)}''
+
+``where $S_E$ is the Euclidean action (positive-definite). This is now a
+standard statistical mechanics problem.''
+
+``For consciousness, Monte Carlo can reveal:''
+\end{quote}
+
+\textbf{The defect.} The code integrates in one dimension over a free real
+scalar, with an inverse temperature \texttt{beta} inserted that appears nowhere
+in the action it is weighting, while the prose specifies a four-dimensional
+action in units of $\hbar$ --- the comment even writes \texttt{dx\^{}4} over a
+one-dimensional \texttt{np.gradient}. The parenthetical
+``(positive-definite)'' is true of the free scalar actually coded and is not
+true in general: Wick rotation does not make a generic Lorentz-tensor action, or
+a gravitational one, positive-definite. A real-time phase $e^{iS/\hbar}$ is not
+a probability weight at all. Ledger item~48. The Metropolis implementation
+itself is correct.
+
+\textbf{Disposition.} The listing is retained unchanged. A paragraph after it
+states what the code samples, what the prose promised, and that the
+positive-definiteness holds for the free scalar coded and not generally. ``For
+consciousness, Monte Carlo can reveal:'' becomes ``For consciousness, Monte
+Carlo could in principle reveal the following --- none of it computed in this
+book:''; the four items under it are untouched.
+
+\subsection*{R15.9 --- the Einstein Toolkit thorn, and Appendix D}
+
+\textbf{Published statements.}
+\begin{quote}
+``\texttt{CCTK\_REAL dt\_chi = laplacian(chi) - m\_C * chi;}''
+
+``Full implementation details are in Appendix D.''
+\end{quote}
+
+\textbf{The defect.} Appendix~D is \emph{Software API Quick Reference}
+(\texttt{appendices/appD\_software.tex}, 192 lines). It was read in full for
+this entry: it contains no occurrence of \texttt{thorn}, \texttt{Cactus},
+\texttt{interface.ccl}, \texttt{TmunuBase} or ``Einstein Toolkit'', and it
+documents a Python package instead. Ledger item~362 further records that the
+package it documents --- \texttt{principia\_fractalis}, \texttt{pf-verify},
+\texttt{pf-compute} --- has no distribution, module, build metadata, test tree
+or console entry point anywhere in the repository; a search for packaging
+metadata outside \texttt{ARCHIVE/} returns no \texttt{setup.py},
+\texttt{pyproject.toml} or \texttt{setup.cfg} at all. So the pointer leads to a
+reference for software that does not exist, for a thorn that is a different
+thing again. The pseudocode is also dimensionally incomplete: a second spatial
+derivative is set against \texttt{m\_C * chi} rather than $m_C^2\chi$,
+\texttt{source\_terms} is undefined, and neither line is a first-order
+reduction of the tensor equation the section claims to couple (ledger
+item~49). The two Einstein Toolkit identifiers in the listing,
+\texttt{ConsciousnessField} and \texttt{TmunuBase}, were adjudicated on
+2026-12-09 in \texttt{codex/CITATION\_RESIDUE\_2026-12-09.txt} as a thorn to be
+created and as toolkit infrastructure respectively, not as project code, and
+that adjudication stands.
+
+\textbf{Disposition.} The listings are unchanged. The Appendix~D sentence is
+\emph{withdrawn} and is quoted above; in its place two sentences state that the
+thorn does not exist, name the two pseudocode defects in a clause, and say what
+Appendix~\ref{app:software} actually is. The reference is now by label, so it
+cannot silently drift again.
+
+\subsection*{R15.10 --- $10^{-60}$ does not follow from $Q_C = 10^{-50}$ and $M = 10 M_\odot$}
+
+\textbf{Published statement.}
+\begin{quote}
+\[
+\frac{h_C}{h_{\text{GR}}} \sim \frac{Q_C^2}{M^2} \sim 10^{-60}
+\]
+``for $Q_C \sim 10^{-50}$ and $M \sim 10 M_\odot$. This is utterly negligible
+for astrophysical systems.''
+\end{quote}
+
+\textbf{The arithmetic.} $Q_C^2 = 10^{-100}$ in every reading. In solar-mass
+units $M^2 = 10^2$, giving $Q_C^2/M^2 = 10^{-102}$. In Planck units
+$M = 10 \times 1.98892{\times}10^{30}\,\text{kg} / 2.176434{\times}10^{-8}
+\,\text{kg} = 9.138{\times}10^{38}$, so
+$Q_C^2/M^2 = 1.197{\times}10^{-178}$. Reaching $10^{-60}$ would need
+$M = 10^{-20}$ in the same units as $Q_C$, which is neither value offered. No
+convention stated in the chapter produces the printed exponent, and ledger
+item~50 reached the same conclusion. The qualitative claim the sentence after
+it makes --- utterly negligible --- is right under every reading, and more so.
+
+\textbf{Disposition.} The display and the sentence are both retained. A
+paragraph after them gives both computed values, states that no convention in
+the chapter gives $10^{-60}$, keeps $h_C/h_{\text{GR}} \sim Q_C^2/M^2$ as a
+\textbf{hypothesis}, and withdraws the printed exponent. The following
+paragraph's speculation about denser systems is untouched: it was already
+marked as hypothetical by the author.
+
+\subsection*{R15.11 --- ``Numerical Results'' are hand-entered coordinates, and they contradict the caption}
+
+\textbf{Published statements.} The subsection title \emph{Numerical Results},
+the two \texttt{\textbackslash addplot} coordinate lists, and the caption:
+\begin{quote}
+``Gravitational wave strain for binary consciousness merger. The consciousness
+correction (red dashed) is exaggerated by a factor of $10^{40}$ for
+visibility.''
+\end{quote}
+
+\textbf{The defect.} The coordinates are literals in the \texttt{tikzpicture};
+no code in the chapter produces them, the physical setup gives no source masses
+and no constraint-satisfying orbital initial data, and nothing in the chapter
+evolves a binary. The figure is also inconsistent with its own caption and with
+R15.10: the red series exceeds the blue by $2\%$ at the peak
+($10.2$ against $10.0$), whereas a ratio of $10^{-60}$ magnified by $10^{40}$
+is $10^{-20}$ and cannot be seen at any scale --- the two numbers are eighteen
+orders of magnitude apart. Ledger item~50 calls this the more decisive half,
+and it is: the caption cannot describe this figure under any value of the
+suppression, including the corrected ones.
+
+\textbf{Disposition.} The subsection keeps its name, for cross-reference and
+because the chapter's own adjudication rule is to repair the claim and keep the
+section name. The figure, the coordinates and the caption are all retained
+unchanged. A short paragraph before the figure states that the coordinates are
+hand-entered illustrations, that no initial data is specified, and that the
+plotted separation exceeds what the caption's own factor allows by eighteen
+orders of magnitude; the two numbers stay here.
+
+\subsection*{R15.12 --- a cross-reference to a section number this chapter has never had}
+
+\textbf{Published statement.}
+\begin{quote}
+``Implement the 1D wave equation with consciousness damping (Section 11.4.2).''
+\end{quote}
+
+\textbf{The defect.} A hard-coded number left from an earlier chapter ordering.
+This is Chapter~15; the subsection meant is \emph{Code Example: 1D Wave
+Equation}, the second subsection of the third section, so the correct number is
+15.3.2. Nothing in the book numbers a section 11.4.2 that concerns this code.
+
+\textbf{Disposition.} A \texttt{\textbackslash label} is added to the
+subsection and the exercise now resolves it with
+\texttt{\textbackslash ref}, so the pointer cannot drift again. The exercise
+also now tells the reader that the listing needs the $\Delta t$ repair of
+R15.5 before it will integrate the stated equation, which is the point of the
+exercise.
+
+\subsection*{R15.13 --- the curvature exercise asks the reader to verify something false}
+
+\textbf{Published statement.}
+\begin{quote}
+``where $f(r) = 1 - 2M/r + \alpha_C e^{-r/r_C}/r^2$. Verify that
+$R^{\mu\nu}_{\mu\nu} = 0$ in vacuum.''
+\end{quote}
+
+\textbf{The derivation.} For $ds^2 = -f\,dt^2 + f^{-1}dr^2 + r^2 d\Omega^2$ the
+Ricci scalar is $R = -f'' - 4f'/r - 2f/r^2 + 2/r^2$. The first two terms of $f$
+give $R = 0$, which is Schwarzschild. For the screened term
+$g = \alpha_C e^{-r/r_C}r^{-2}$,
+\[
+g' = -\alpha_C e^{-r/r_C}\Bigl(\frac{1}{r_C r^2} + \frac{2}{r^3}\Bigr),
+\qquad
+g'' = \alpha_C e^{-r/r_C}\Bigl(\frac{1}{r_C^2 r^2} + \frac{4}{r_C r^3}
++ \frac{6}{r^4}\Bigr),
+\]
+and substituting, the $r^{-3}$ and $r^{-4}$ terms cancel identically, leaving
+\[
+R = -\frac{\alpha_C\,e^{-r/r_C}}{r_C^2\,r^2}.
+\]
+Checked numerically at $M = 0.3$, $\alpha_C = 0.7$, $r_C = 1.3$: at
+$r = 2.0,\,3.5,\,5.0$ the fourth-order difference quotient gives
+$-0.02223345$, $-0.00229143$, $-0.00035314$ against the closed form's
+$-0.02223341$, $-0.00228992$, $-0.00035392$, and setting $\alpha_C = 0$ returns
+$R$ to zero within $10^{-6}$. So $R \neq 0$ for $\alpha_C \neq 0$: the screened
+metric is not a vacuum solution, which agrees with the failure to derive the
+screened term as one in the black-hole chapter, and the exercise as published
+asks for a verification that cannot succeed. Ledger item~51 gives the same
+closed form and additionally notes that $R^{\mu\nu}_{\mu\nu}$ is not a
+well-formed standard contraction for the requested scalar.
+
+\textbf{Disposition.} The exercise is repaired, not removed: it now asks the
+reader to show that $R = -\alpha_C e^{-r/r_C}/(r_C^2 r^2)$ and to conclude that
+the screened term is not vacuum, with $R = 0$ only at $\alpha_C = 0$. The metric
+and $f(r)$ are unchanged; the withdrawn instruction is quoted above. Computing
+the same object and drawing the true conclusion is a better exercise than the
+published one, so nothing is lost.
+
+\subsection*{R15.14 --- the external claim was attributed in prose to an uncited reference}
+
+\textbf{Published statement.}
+\begin{quote}
+``Recent ternary CMOS and balanced-ternary logic prototypes (Zhirnov 2024) show
+superior energy efficiency and compact data representation relative to binary
+systems.''
+\end{quote}
+
+\textbf{The defect.} The reference exists in this book's bibliography and was
+not cited: \texttt{zhirnov2024ternary}, Zhirnov, Cavin and Kim, \emph{Ternary
+Logic and Computing: Progress and Prospects}, IEEE Nanotechnology Magazine
+18(2):8--15, 2024, whose own note reads ``Energy efficiency of balanced ternary
+CMOS''. A parenthetical author-year in a book with a numbered bibliography
+leaves the external claim --- the only external claim in this section ---
+without a resolvable source.
+
+\textbf{Disposition.} ``(Zhirnov 2024)'' becomes
+\texttt{\textbackslash cite\{zhirnov2024ternary\}}. The sentence is otherwise
+unchanged, and the claim it makes remains the external authors'.
+
+\subsection*{R15.15 --- ``thus'' between two facts with nothing between them}
+
+\textbf{Published statement.}
+\begin{quote}
+``Thus ternary ALUs naturally implement the same $D_3$ structure that defines
+$R_f(\alpha,s)$.''
+\end{quote}
+
+\textbf{The defect.} Radix economy is a statement about representation cost;
+$D_3$ is the base-3 digital sum. Neither is derived from the other here or
+anywhere. The project's own measurement is stronger than an absence:
+\texttt{codex/SUBSTRATE\_FORCES\_WHAT\_2026-07-26.md} records three modules
+importing \texttt{PF/RadixEconomy.lean} --- \texttt{PF.lean}:30,
+\texttt{PF/Analytic/FractalDomain.lean}:53,
+\texttt{PF/Referee/FractalMathematicsCore.lean}:31 --- in which the only
+\emph{uses} of it are in comments, and zero downstream theorem uses. The imports
+themselves are real \texttt{import} lines; it is the consumption that is
+absent. Confirmed here by a tree-wide
+search of \texttt{PF\_Lean4\_Code}: \texttt{ternary\_optimality},
+\texttt{base3\_optimal\_integer} and \texttt{radix\_economy\_nat} occur in no
+\texttt{.lean} file other than the one that defines them. The same document
+records that the $D_3$ non-algebraicity result is base-generic for $b \geq 2$,
+its proof using only $D_b(b^k) = 1$ and $D_b(b^k - 1) = (b-1)k$ --- so base 3
+is not what makes that argument work.
+
+\textbf{Disposition.} The sentence is restated as a \textbf{hypothesis}, the
+``thus'' is withdrawn with the reason given, and the text records that
+\texttt{ternary\_optimality} has no consumers. The claim itself is retained in
+hypothetical form.
+
+\subsection*{R15.16 --- the stated objective was the wrong function, in the wrong direction}
+
+\textbf{Published statements.}
+\begin{quote}
+``Given energy budget $E$, minimize $Q(b) = (\log b)/b$.''
+
+``Ternary logic minimizes $Q$ and aligns with the minimal-entropy code predicted
+by the fractal operator algebra.''
+\end{quote}
+
+\textbf{The defect.} $Q'(b) = (1 - \ln b)/b^2$, so $b = e$ is a \emph{maximum}
+of $Q$ and $Q \to 0$ as $b \to \infty$: minimising $(\log b)/b$ over bases
+selects no base at all, and ternary maximises it rather than minimising it.
+Computed: $Q(2) = 0.346574$, $Q(3) = 0.366204$, $Q(4) = 0.346574$ --- note
+$Q(4) = Q(2)$ exactly, since $\log 4/4 = \log 2/2$. The quantity genuinely
+minimised at $b = e$ is the reciprocal form $b/\ln b$, the standard statement
+of radix economy. The Lean companion states the maximisation directly:
+\texttt{ternary\_optimality} (\texttt{PF/RadixEconomy.lean}) concludes
+$Q(3) \geq Q(b)$ for every integer $b \geq 2$, and
+\texttt{radix\_economy\_max\_at\_e} names $b = e$ as the maximum --- while that
+file's own header comment carries the same ``minimizes'' error as the published
+chapter, which is where the chapter's wording appears to come from. The
+arithmetic of this entry is Chapter~\ref{ch:constants}'s R7.7 and is not
+restated beyond what the chapter's own sentence needs.
+
+\textbf{Disposition.} The master manuscript repaired this on 2026-10-03 and
+Revision~2 carries that repair in its author's wording: the cost is now the
+radix economy $b\log_b N \propto b/\ln b$, minimised at $b = e$ and among
+integers at $b = 3$, with the values $2.885$, $\mathbf{2.731}$, $2.885$ for
+$b = 2,3,4$. A clause is added naming \texttt{ternary\_optimality} and its
+reciprocal form, so the chapter and the kernel now say the same thing. The
+published wording is quoted above.
+
+\subsection*{R15.17 --- $\approx 0.09$, and a command that does not exist}
+
+\textbf{Published statements.}
+\begin{quote}
+``Measured energy per operation for ternary gates $<$ binary by a factor
+$\approx 1/Q(2) - 1/Q(3) \approx 0.09$.''
+
+``\texttt{pf-compute radix --compare binary ternary} reproduces this result.''
+\end{quote}
+
+\textbf{The defect.} The expression does not evaluate to $0.09$ in any
+logarithm base: $2/\ln 2 - 3/\ln 3 = 0.154672$; in base 2, $0.107211$; in
+base 10, $0.356146$. Nor could it, in principle --- a difference of reciprocals
+of a base-dependent quantity is not a dimensionless factor, and the chapter
+calls it ``a factor''. ``Measured'' also contradicts this section's own Status
+Marker four paragraphs below, ``$\diamond$ \emph{Predicted} --- pending
+large-scale hardware verification'': nothing here was measured. And no
+\texttt{pf-compute} exists: no packaging metadata or console entry point for it
+is tracked anywhere in the repository outside \texttt{ARCHIVE/} (R15.9), there
+is no \texttt{radix} subcommand in Appendix~\ref{app:software}'s own listing of
+\texttt{pf-compute}, and no file matching \texttt{*radix*} exists in the tree
+other than \texttt{PF\_Lean4\_Code/PF/RadixEconomy.lean} and its Coq mirror.
+
+\textbf{Disposition.} ``Measured'' becomes ``Predicted'', matching the section's
+own marker. The factor is replaced, again in the master manuscript's 2026-10-03
+wording, by the ratio that does follow: $Q(3)/Q(2) = 0.3662/0.3466 = 1.0566$,
+about $5.7\%$ in the radix-economy measure, with $2/\ln 2 = 2.885$ against
+$3/\ln 3 = 2.731$. The \texttt{pf-compute} line is \emph{cut} --- quoted above,
+and replaced by one clause saying no tool in this project computes it. The
+Falsification Test and the Status Marker are untouched; they were already
+correct, and the falsification test is the strongest sentence in the section.
+
+\subsection*{R15.18 --- the objectives promised software tools}
+
+\textbf{Published statements.}
+\begin{quote}
+``\textbackslash item Create software tools for practical calculations''
+
+``\textbackslash item Establish verification and validation procedures''
+
+``\textbackslash item Provide complete worked examples with code''
+\end{quote}
+
+\textbf{The defect.} No software tool is created: four tutorial listings are
+printed, none of them tracked anywhere (R15.1), and not one of the three that
+carries a displayed equation solves it (R15.5, R15.7, R15.8). ``Complete'' is
+the load-bearing word in the third item and it is not true of any of the four.
+The verification and validation procedures are described rather than
+established, and are necessary-not-sufficient as described (R15.20).
+
+\textbf{Disposition.} All six objectives are kept verbatim. A paragraph closes
+the box, separating the standard machinery --- correct on its own terms --- from
+the consciousness-specific layer, which is labelled a \textbf{hypothesis}, and
+stating plainly that the four Python listings are tutorials and that not one of
+the three carrying a displayed equation solves it.
+
+\subsection*{R15.19 --- the conclusion read as a delivered pipeline}
+
+\textbf{Published statements.}
+\begin{quote}
+``Computational methods transform consciousness theory from abstract mathematics
+to concrete predictions. In this chapter, we have:''
+
+``\textbackslash item Developed practical code for solving field equations''
+
+``With these tools, you can:''
+\begin{itemize}
+\item ``Solve the consciousness-modified Einstein equations for arbitrary
+systems''
+\item ``Compute gravitational wave signals including consciousness effects''
+\item ``Simulate phase transitions and spontaneous symmetry breaking''
+\item ``Test predictions against observations''
+\end{itemize}
+\end{quote}
+
+\textbf{The defect.} ``With these tools, you can'' is false of all four items.
+No code in the chapter evolves the modified field equation, preserves the
+modified constraints, produces the merger figure, or passes a convergence test
+against a valid exact consciousness solution --- and the third item is
+spontaneous symmetry breaking in a free scalar, which has none at the printed
+parameters. Ledger item~52 states the same verdict: the standard algorithms are
+valuable infrastructure, and the project-specific solver and verification suite
+are future work.
+
+\textbf{Disposition.} Both bullet lists are kept in full. The opening sentence
+now says the chapter assembles the standard machinery and demonstrates it on
+toy problems and does not deliver a solver. ``With these tools, you can:''
+becomes ``What a reader with these tools would still have to build --- no code
+in this chapter does any of it, and none is tracked in the project
+repository:''. The four items therefore now read as the work remaining, which
+is what they are. The closing paragraph handing off to Part~III is untouched
+and is correct: Chapter~15 is the last chapter of Part~II in
+\texttt{main.tex}, and Part~III opens with the spectral foundations chapter.
+
+\subsection*{R15.20 --- convergence is necessary, not sufficient, and this chapter is its own counterexample}
+
+\textbf{Published statements.}
+\begin{quote}
+``A code is \textit{correct} if it converges to the continuum limit as
+$\Delta x, \Delta t \to 0$.''
+
+``\textbackslash item \textbf{Gaussian consciousness pulse}: Analytic solution
+for linearized equations''
+\end{quote}
+
+\textbf{The defect.} The first is stated as a criterion of correctness and is
+only half of one. A consistent discretization of the \emph{wrong} equation
+converges perfectly --- to the wrong continuum limit --- and the wave listing of
+this same chapter is exactly that case (R15.5). Precisely: its effective
+equation is
+$\psi_{tt} = c^2\psi_{xx} - (\gamma_C \text{ch}_2/\Delta t)\,\psi_t$, so under
+the refinement Exercise~3 actually prescribes --- $N_x = 100, 200, 400$ with
+$N_t$ and hence $\Delta t = 0.005$ held fixed --- the listing is stable (Courant
+number $0.1$ at the finest), smooth, and convergent at the expected order, to
+the equation damped by $200\gamma_C \text{ch}_2$. Under the criterion's own
+$\Delta x, \Delta t \to 0$ the coefficient $\gamma_C \text{ch}_2/\Delta t$
+diverges and the scheme is consistent with no partial differential equation at
+all --- so the published criterion is not merely insufficient here, it has no
+limit to be applied to. A passing convergence test is evidence about the
+discretization and never about the physics, and in this corpus ``verified'' has
+sometimes meant no more than that a program ran. The second published statement names a third
+test case that is not supplied: no analytic solution for a Gaussian
+consciousness pulse is written down in this chapter or anywhere else in this
+book, and the chapter's single attempt at an analytic comparison is R15.7's
+non-solution. The Richardson formula
+$p = \log_2\bigl((E_1-E_2)/(E_2-E_4)\bigr)$, by contrast, was rederived and
+\textbf{closes}: for $E_h = Ch^p$ the ratio is
+$\bigl(1-2^{-p}\bigr)/\bigl(2^{-p}(1-2^{-p})\bigr) = 2^p$ exactly, and it is
+valid whether the $E_i$ are errors or successive solution differences. The
+Minkowski and Schwarzschild test cases are standard and correct.
+
+\textbf{Disposition.} Both published statements are retained verbatim. Two
+sentences are added: one after the correctness criterion, naming this chapter's
+own wave listing as the counterexample at Exercise~3's fixed $\Delta t$, giving
+the $\Delta t \to 0$ inconsistency, and separating discretization from physics;
+one after the test-case list, recording that the third case is not supplied and
+pointing at R15.7.
+
+\subsection*{R15.21 --- verification status of this chapter}
+
+Dated 2026-12-18. Read from the listings themselves, from the files named, and
+from the dated sweeps --- not from this chapter's prose.
+
+\begin{itemize}
+\item \textbf{STANDARD NUMERICS, correct on its own terms, and not this
+  project's.} The ADM and BSSN variable definitions, centred first and second
+  differences, Runge--Kutta~4, Fourier differentiation, the pseudospectral
+  algorithm, Metropolis, the Richardson convergence order, constraint-violation
+  monitoring in $L^2$, and the Minkowski and Schwarzschild test cases. External
+  computational physics, correctly presented. It is not kernel-verified
+  content, and its correctness is independent of whether anything in the
+  consciousness layer is true.
+
+\item \textbf{DOES NOT SOLVE THE EQUATION PRINTED ABOVE IT.} All three listings
+  that carry a displayed equation, each for a different reason, each derived in
+  this part: the wave code applies its damping $1/\Delta t = 200$ times too
+  strongly (R15.5); the spectral code is scored against a function that is not a
+  solution, with ratios $1.00/0.64/-3.00$ (R15.7); the Monte Carlo code samples a
+  one-dimensional free scalar where the prose promises a four-dimensional
+  tensor action (R15.8). The fourth Python listing has no equation above it to
+  solve, and \textbf{computes the wrong object}: it builds
+  $\partial_\mu\chi\,\partial_\nu\chi - \tfrac12 g_{\mu\nu}(\partial\chi)^2$, the
+  stress tensor of a massless scalar, under the heading ``Compute consciousness
+  stress-energy tensor symbolically'' --- that is a proxy, not $C^{\mu\nu}$
+  (ledger item~49), and its \texttt{TensorIndexType} and \texttt{tensor\_indices}
+  imports are never used by the code that follows them. The Einstein Toolkit
+  fragment is incomplete pseudocode and its thorn does not exist (R15.9).
+
+\item \textbf{HAND-ENTERED, not computed.} Every coordinate in
+  Figure~\ref{fig:binary-consciousness-waveform}, and the figure contradicts its
+  own caption by eighteen orders of magnitude (R15.11).
+
+\item \textbf{ARITHMETIC THAT DOES NOT CLOSE.} $Q_C^2/M^2 \sim 10^{-60}$: the
+  inputs give $10^{-102}$ in solar-mass units and $1.2{\times}10^{-178}$ in
+  Planck units (R15.10). The ternary factor $\approx 0.09$: the expression gives
+  $0.154672$, $0.107211$ or $0.356146$ depending on base, and is not
+  dimensionless in any of them (R15.17). The exercise identity
+  $R^{\mu\nu}_{\mu\nu} = 0$: the Ricci scalar is
+  $-\alpha_C e^{-r/r_C}/(r_C^2 r^2)$, verified to eight digits numerically
+  (R15.13).
+
+\item \textbf{ARITHMETIC THAT CLOSES.} The Richardson exponent formula; the
+  Courant number $c\Delta t/\Delta x = 0.1$ of the wave listing; $Q(2) =
+  0.346574$, $Q(3) = 0.366204$, $Q(4) = Q(2)$; $b/\ln b = 2.885,\ 2.731,\
+  2.885$ at $b = 2,3,4$; $Q(3)/Q(2) = 1.0566$. These were recomputed for this
+  part and are correct as arithmetic. What base 3 then means for physics is the
+  hypothesis below.
+
+\item \textbf{LEAN: STATED, PRISTINE ON 2026-12-03, AND A LEAF.}
+  \texttt{ternary\_optimality}, \texttt{PF/RadixEconomy.lean} --- the only Lean
+  result this chapter leans on. Zero \texttt{sorry} and zero \texttt{axiom}
+  declarations in that file and in \texttt{PF/IntervalArithmetic.lean}, which
+  supplies its six numeric facts as theorems, not axioms, despite in-file
+  comments still calling three of them axioms. Both modules are
+  \texttt{PRISTINE} in \texttt{codex/PRISTINE\_SWEEP\_2026-12-03.tsv} at
+  lines~1260 and~951, whose criteria including the axiom print are stated in
+  full in Chapter~\ref{ch:software}'s part of this record. \textbf{What is not
+  in hand today:} the module does not appear in
+  \texttt{codex/OUTCLOSURE\_AXIOM\_CHECK\_2026-12-08.txt}, no \texttt{olean} for
+  it exists in the push tree as of this date, and the full-corpus build is still
+  running, so the three-axiom print for this theorem is dated 2026-12-03 and is
+  not reconfirmed here. \textbf{And it carries nothing:} zero downstream
+  theorem uses --- three modules import the file and none uses anything in it
+  outside a comment --- and the Coq mirror at
+  \texttt{PF\_Coq\_Code/PF/RadixEconomyCoq.v} is
+  \texttt{Theorem ternary\_optimality : True. Proof. exact I. Qed.} --- a
+  placeholder, not a second check.
+
+\item \textbf{HYPOTHESIS --- not derived in this book, not machine-checked.}
+  Everything consciousness-specific the methods are applied to: the ADM
+  evolution with consciousness sources
+  (Theorem~\ref{thm:adm-consciousness}); the source ansatz
+  $C^{\mu\nu} = \text{ch}_2 \cdot R_f \cdot T^{\mu\nu}_{\text{template}}$, which
+  is complex-valued as written (R15.3); the damping coefficient $\gamma_C$ and
+  the three wave-propagation implications (R15.6); the consciousness-charge
+  waveform $h_C(t)$ and the whole binary merger; the ternary--$D_3$ mapping
+  (R15.15). Every $\text{ch}_2$ in this chapter is written
+  $\text{ch}_2(\mathcal{C})$ or $\text{ch}_2(x)$, of a field or a spectral
+  parameter, and \textbf{no threshold appears anywhere in the chapter} --- so
+  the $0.95$ problem of the clinical chapters does not arise here, and no
+  numeric value of $\text{ch}_2$ is asserted in this chapter at all.
+
+\item \textbf{POINTERS REPAIRED.} The repository URL (R15.1), Appendix~D
+  (R15.9), ``Section 11.4.2'' (R15.12), and the \texttt{pf-compute} command
+  (R15.17). Three of the four now resolve through
+  \texttt{\textbackslash label}/\texttt{\textbackslash ref} rather than through
+  a literal, so they cannot drift again; the fourth was withdrawn because what
+  it pointed at does not exist.
+
+\item \textbf{NOT TOUCHED, DELIBERATELY.} The two Advanced Topics boxes on
+  adaptive mesh refinement and physics-informed neural networks. Both describe
+  external methods accurately, the PINN box lists its own three disadvantages
+  including ``Not yet proven for highly nonlinear problems'', and neither
+  claims an implementation. The exercises other than those at R15.12 and
+  R15.13, and the Falsification Test and $\diamond$ Status Marker of the
+  ternary section, which were already the author's own correct instrument.
+\end{itemize}
+
+\noindent The chapter that survives teaches standard numerical relativity
+correctly and is honest about the one Lean fact it uses. What it does not have,
+and now does not claim, is a program that solves its own equations.

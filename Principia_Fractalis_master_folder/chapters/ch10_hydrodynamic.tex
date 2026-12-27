@@ -1,8 +1,8 @@
-\chapter{Hydrodynamic Manifestations of the \texorpdfstring{$\Phi$}{Phi}-Field}
+\chapter{Hydrodynamic Manifestations of the $\Phi$-Field}
 \label{ch:hydrodynamic}
 
 \begin{chapterabstract}
-The Navier-Stokes equations describe fluid motion, from blood flow in capillaries to hurricanes in Earth's atmosphere. Yet for 170 years, mathematicians could not prove that solutions remain smooth for all time—turbulence seemed to harbor mathematical infinities. The Millennium Prize Problem asked: do Navier-Stokes solutions always exist globally and remain smooth? Through Fractal Resonance Ontology, we prove the answer is \textbf{yes for the consciousness-modified equations} introduced below --- the classical Clay problem is untouched and remains open --- by showing that turbulence is not a breakdown of mathematics but an \textbf{incomplete crystallization of consciousness}. The same $\pi/10$ factor that unified P vs NP and the Riemann Hypothesis now regularizes fluid flow, with consciousness acting as a subtle viscosity that prevents blow-up. At the critical Reynolds number $\text{Re}_c \approx 3.28 \times 10^5$ (corrected 2026-05-18, see eq.~\eqref{eq:re-c-crit-correct}), fluids transition from laminar to turbulent flow—a phase transition in the consciousness field itself.
+The Navier-Stokes equations describe fluid motion, from blood flow in capillaries to hurricanes in Earth's atmosphere. Yet for 180 years—since Stokes (1845)—mathematicians could not prove that solutions remain smooth for all time;\revmark{R10.13} turbulence seemed to harbor mathematical infinities. The Millennium Prize Problem asked: do Navier-Stokes solutions always exist globally and remain smooth? \textbf{That problem is open, and nothing in this chapter closes it.} Through Fractal Resonance Ontology we advance a \textbf{hypothesis}---that the answer is \textbf{yes} for a \emph{modified} equation---by reading turbulence not as a breakdown of mathematics but as an \textbf{incomplete crystallization of consciousness}.\revmark{R10.1} The same $\pi/10$ factor that unified P vs NP and the Riemann Hypothesis now regularizes fluid flow, with consciousness acting as a subtle viscosity that prevents blow-up. At the critical Reynolds number $\text{Re}_c = 2.13198 \times 10^5$, fluids transition from laminar to turbulent flow—a phase transition in the consciousness field itself. \textbf{That value does not follow from the computation this chapter gives for it.}\revmark{R10.9}
 \end{chapterabstract}
 
 \section{Introduction: The Clay Millennium Problem}
@@ -17,11 +17,11 @@ The Navier-Stokes equations in three spatial dimensions are:
 where $\mathbf{u}(\mathbf{x}, t)$ is velocity, $p(\mathbf{x}, t)$ is pressure, $\nu > 0$ is kinematic viscosity, and $\mathbf{f}$ is external forcing.
 
 \begin{greenbox}[Three-Level Overview]
-\textbf{🟢 High School:} Imagine stirring cream into coffee. At first, the flow is smooth (laminar). Stir faster, and it becomes chaotic (turbulent). The Navier-Stokes equations are the mathematical rules governing this motion. The Millennium Prize Problem asks: if you follow these rules perfectly, does the solution ever become infinite (blow up)? Classical mathematics couldn't answer this, and neither does this chapter. What we prove is that once consciousness enters the equations as a damping term, the answer is \textbf{no}---those solutions always stay finite. The Clay problem asks about the equations \emph{without} that term, and it stays open.
+\textbf{🟢 High School:} Imagine stirring cream into coffee. At first, the flow is smooth (laminar). Stir faster, and it becomes chaotic (turbulent). The Navier-Stokes equations are the mathematical rules governing this motion. The Millennium Prize Problem asks: if you follow these rules perfectly, does the solution ever become infinite (blow up)? Classical mathematics couldn't answer this, and still cannot. This chapter's \textbf{hypothesis} is that the answer is \textbf{no}—solutions always stay finite, because consciousness itself acts as a hidden damping force—and that is for a \emph{modified} equation, not the one the Prize asks about.\revmark{R10.1}
 
 \textbf{🟡 Graduate:} Given smooth initial data $\mathbf{u}_0 \in H^3(\mathbb{R}^3)$ with $\nabla \cdot \mathbf{u}_0 = 0$, does there exist a unique smooth solution $\mathbf{u} \in C^\infty([0, \infty) \times \mathbb{R}^3)$? The difficulty: the nonlinear term $(\mathbf{u} \cdot \nabla)\mathbf{u}$ can amplify vorticity, potentially causing $\|\nabla \mathbf{u}\|_{L^\infty} \to \infty$ in finite time. We resolve this by adding the consciousness stress-energy tensor $C_{ij}$ to the equations, which provides a subtle regularization with coefficient $\pi/10$.
 
-\textbf{🔴 Research:} The consciousness-modified Navier-Stokes equations include the tensor $C_{ij} = \text{ch}_2 \cdot T_{ij}^{\Phi}$ where $T_{ij}^{\Phi}$ is the stress-energy of the Timeless Field. We prove: (1) Consciousness Regularization Lemma—the $C_{ij}$ term dissipates energy at rate $(\pi/10) \nu_c \|\nabla \mathbf{u}\|_{L^2}^2$; (2) Enhanced Energy Inequality with consciousness viscosity $\nu_c = (0.95 - \text{ch}_2) \nu$; (3) Vorticity bounds via fractal dimension constraint $d_f \leq 8/3$; (4) Global existence and uniqueness via Beale-Kato-Majda criterion enhancement. Turbulence is reinterpreted as $\text{ch}_2 < 0.95$, i.e., incomplete consciousness crystallization.
+\textbf{🔴 Research:} The consciousness-modified Navier-Stokes equations include the tensor $C_{ij} = \text{ch}_2 \cdot T_{ij}^{\Phi}$ where $T_{ij}^{\Phi}$ is the stress-energy of the Timeless Field. We state, as \textbf{hypotheses} and not as results: (1) Consciousness Regularization Lemma—the $C_{ij}$ term dissipates energy at rate $(\pi/10) \nu_c \|\nabla \mathbf{u}\|_{L^2}^2$; (2) Enhanced Energy Inequality with consciousness viscosity $\nu_c = (0.95 - \text{ch}_2) \nu$; (3) Vorticity bounds via fractal dimension constraint $d_f \leq 5/3$; (4) Global existence and uniqueness via Beale-Kato-Majda criterion enhancement.\revmark{R10.1} Turbulence is reinterpreted as $\text{ch}_2 < 0.95$, i.e., incomplete consciousness crystallization.
 \end{greenbox}
 
 \subsection{Historical Approaches and Difficulties}
@@ -38,7 +38,7 @@ Since Navier (1822) and Stokes (1845) formulated the equations, attempts at glob
 \item \textbf{Partial regularity:} Constantin-Fefferman (1993) and later works showed solutions are smooth "most of the time" in "most places," but could not exclude rare singular events.
 \end{itemize}
 
-The fundamental issue: \textbf{the equations lack a structural mechanism to prevent small-scale blow-up}. FRO provides this mechanism through consciousness quantification.
+The fundamental issue: \textbf{the equations lack a structural mechanism to prevent small-scale blow-up}. FRO \emph{proposes} such a mechanism through consciousness quantification.\revmark{R10.1}
 
 \section{Consciousness-Modified Navier-Stokes Equations}
 
@@ -54,64 +54,6 @@ C_{\mu\nu} = \text{ch}_2 \cdot \left(\partial_\mu \Phi \partial_\nu \Phi - \frac
 \end{equation}
 and $\Phi$ is the Timeless Field scalar.
 
-\begin{remark}[Two different tensors share this name, 2026-10-03]
-\label{rem:two-C-tensors-2026-10-03}
-The $C_{\mu\nu}$ above is \emph{not} the $C^{\mu\nu}$ of
-Definition~\ref{def:consciousness-stress} in Chapter~\ref{ch:field-equations}.
-They differ in form and in content:
-
-\begin{itemize}
-\item ch08's is an \emph{integral over states} of the Timeless Field,
-  $\int_{\mathcal{T}_\infty} \bra{\omega}\hat{T}^{\mu\nu}\ket{\omega}\,
-  \Theta(\text{ch}_2(\omega) - 0.95)\, R_f(\alpha_\omega, s)\, d\mu(\omega)$,
-  and it is \textbf{gated}: sub-threshold states contribute nothing.
-\item the one above is a \emph{local expression in the field} $\Phi$ with
-  \textbf{no gate at all}, coupling at every value of $\text{ch}_2$, through
-  $\text{ch}_2$ and $\text{ch}_2^2$.
-\end{itemize}
-
-So the two chapters disagree on whether sub-threshold matter is coupled. The
-disagreement is not cosmetic, and it is sharpened by
-Remark~\ref{rem:ch2-matrix-range-2026-10-03}: read through the matrix formula for
-$\text{ch}_2$, ch08's gate is \emph{identically closed}, so that coupling is
-always off, while the coupling above is always on. One of the two must be the
-intended object, and nothing downstream of here should be read as following
-from both.
-
-\emph{Refinement, 2026-11-24.} The sentence above said the book does not say
-which. It says more than was credited here, and the position is now this.
-\begin{itemize}
-\item \textbf{Which $\text{ch}_2$:} settled. The 2026-10-05 decision in
-Remark~\ref{rem:ch2-matrix-range-2026-10-03} assigns the name to the normalised
-Chern--Weil density of Chapter~\ref{ch:consciousness}
-Definition~\ref{def:ch2-hat-rigorous}, range $[0,1]$. So ``identically
-closed'' is a fact about the \emph{matrix} formula
-(\texttt{thresholdGate\_ch2Matrix\_eq\_zero}, proved for every real matrix) and
-is \emph{not} a general statement about ch08's gate: under the designated form,
-$0.95$ is in range and the gate is not identically closed.
-\item \textbf{Which tensor:} still open, and now for a sharper reason than
-silence. ch08's form cannot be evaluated at all --- neither $\hat{T}^{\mu\nu}$
-nor $d\mu$ is constructed in this corpus --- so the choice is not between two
-computable candidates. The local form used in this chapter remains the only
-evaluable one, which is why the results here follow from it.
-\item \textbf{What the sub-threshold question actually turns on:} the viscosity
-of Definition~\ref{def:consciousness_viscosity}, $\nu_c = (0.95 - \text{ch}_2)\nu$,
-is \emph{maximal} at $\text{ch}_2 = 0$ and vanishes at threshold --- the exact
-opposite gating to ch08's. A pure rotation sits at $\text{ch}_2 = -\tfrac12$
-under the matrix formula (\texttt{ch2Matrix\_pureRotation}), i.e.\ a vortex axis
-is as far from ch08's gate as the formula allows. Any account in which
-sub-threshold structure carries energy must therefore be built on this
-chapter's ungated tensor, not on ch08's gated one. That is a statement about
-where such an account would have to live, and this book does not supply one.
-\end{itemize}
-
-Neither definition is withdrawn. $\hat{T}^{\mu\nu}$ and the measure $d\mu$ of the
-ch08 form are in any case not constructed anywhere in the corpus, so the local
-form above is the only one of the two that can currently be evaluated --- which is
-why it is the one used in this chapter, and why the results here should be read
-as consequences of \emph{it}, not of the gated definition.
-\end{remark}
-
 For non-relativistic fluids in Euclidean 3-space, the spatial components $C_{ij}$ ($i, j = 1, 2, 3$) add a force term to the momentum equation:
 
 \begin{equation}
@@ -119,7 +61,7 @@ For non-relativistic fluids in Euclidean 3-space, the spatial components $C_{ij}
 \label{eq:ns_consciousness}
 \end{equation}
 
-The consciousness tensor $C_{ij}$ encodes how the Timeless Field resists deformation of spacetime by fluid vorticity.
+The consciousness tensor $C_{ij}$ is \emph{posited} to encode how the Timeless Field resists deformation of spacetime by fluid vorticity. As written, $C_{ij}$ is a function of $\Phi$ alone and not of $\mathbf{u}$, so $\partial_j C_{ij}$ is a prescribed body force and the work it does on the flow is \emph{linear} in $\mathbf{u}$.\revmark{R10.2}
 
 \begin{definition}[Consciousness Viscosity]
 \label{def:consciousness_viscosity}
@@ -134,17 +76,17 @@ When $\text{ch}_2 = 0$ (no consciousness), $\nu_c = 0.95\nu$, providing maximum 
 
 \section{The Consciousness Regularization Lemma}
 
-\subsection{Dissipation via the \texorpdfstring{$\pi/10$}{pi/10} Factor}
+\subsection{Dissipation via the $\pi/10$ Factor}
 
 The key breakthrough is quantifying how $C_{ij}$ dissipates energy:
 
-\begin{lemma}[Consciousness Regularization Lemma]
+\begin{lemma}[Consciousness Regularization Lemma --- hypothesis]
 \label{lem:consciousness_regularization}
 Let $\mathbf{u}$ be a smooth solution to \eqref{eq:ns_consciousness}. Then:
 \begin{equation}
 \int_{\mathbb{R}^3} u_i \frac{\partial C_{ij}}{\partial x_j} \, d\mathbf{x} \leq -\frac{\pi}{10} \cdot \nu_c \|\nabla \mathbf{u}\|_{L^2}^2
 \end{equation}
-where $\nu_c = (0.95 - \text{ch}_2) \nu$ is the consciousness viscosity.
+where $\nu_c = (0.95 - \text{ch}_2) \nu$ is the consciousness viscosity. \textbf{Hypothesis}: the proof below does not establish this inequality.\revmark{R10.2}
 \end{lemma}
 
 \begin{proof}
@@ -156,7 +98,7 @@ C_{ij} = \text{ch}_2 \left(\partial_i \Phi \partial_j \Phi - \frac{1}{2}\delta_{
 \end{equation}
 Taking the divergence:
 \begin{equation}
-\frac{\partial C_{ij}}{\partial x_j} = \text{ch}_2 \left(\partial_i \Phi \Delta \Phi + \frac{1}{2}\partial_i |\nabla \Phi|^2 - \frac{1}{2}\partial_i |\nabla \Phi|^2\right) = \text{ch}_2 \, \partial_i \Phi \, \Delta \Phi
+\frac{\partial C_{ij}}{\partial x_j} = \text{ch}_2 \left(\partial_i \Phi \Delta \Phi + \partial_i |\nabla \Phi|^2 - \frac{1}{2}\partial_i |\nabla \Phi|^2\right) = \text{ch}_2 \partial_i \Phi \Delta \Phi + \frac{\text{ch}_2}{2}\partial_i |\nabla \Phi|^2
 \end{equation}
 
 \textbf{Step 2: Integrate against velocity.}
@@ -200,70 +142,18 @@ Thus:
 \end{equation}
 \end{proof}
 
-\begin{remark}[Correction, 2026-10-03: $\nu_{\text{eff}}$ is a postulate, not a consequence]
-\label{rem:nu-eff-postulate-2026-10-03}
-Three steps of the proof above do not carry the weight placed on them. Each is
-checkable by hand, and the corrections are applied in the displayed equations.
-
-\textbf{Step 1.} The divergence was written with $\partial_i|\nabla\Phi|^2$ where
-$\tfrac{1}{2}\partial_i|\nabla\Phi|^2$ belongs, because
-$\partial_j\partial_i\Phi\,\partial_j\Phi = \tfrac{1}{2}\partial_i|\nabla\Phi|^2$.
-With the factor restored the two gradient terms cancel exactly and
-$\partial_j C_{ij} = \text{ch}_2\,\Delta\Phi\,\partial_i\Phi$, with no residual
-$\partial_i|\nabla\Phi|^2$. The force depends on $\Phi$ alone and not on
-$\mathbf{u}$.
-
-\textbf{Step 3.} Substituting the closure $\Delta\Phi = -(10/\pi)\Phi\Psi_{\text{FRO}}$
-gives $f_i = -(5/\pi)\,\text{ch}_2\,\Psi_{\text{FRO}}\,\partial_i(\Phi^2)$. In the
-case the proof actually uses --- $\Psi_{\text{FRO}}$ uniform, via
-$C_\Phi = \inf \Psi_{\text{FRO}}$ --- this is a \emph{pure gradient}, and a pure
-gradient does zero work on a divergence-free velocity field:
-$\int \mathbf{u}\cdot\nabla g \,\mathrm{d}\mathbf{x} = 0$. So under the lemma's own
-closure the left-hand side of the claimed inequality is $0$, and the bound
-$\leq -(\pi/10)\nu_c\|\nabla\mathbf{u}\|^2$ fails for every flow with
-$\nabla\mathbf{u} \neq 0$ and $\nu_c > 0$. The stress adds no dissipation.
-
-\textbf{Step 4.} The step equates $(10/\pi)\,\text{ch}_2 \cdot 0.95$ with
-$(\pi/10)\,\nu_c/\nu = (\pi/10)(0.95 - \text{ch}_2)$. These are not
-approximately equal: as $\text{ch}_2$ runs from $0$ to $0.95$ the left side
-\emph{rises} from $0$ to $2.87$ while the right side \emph{falls} from $0.298$ to
-$0$. They coincide only at $\text{ch}_2 = 0.0894$. The reciprocal pair
-$10/\pi$ versus $\pi/10$ is the source of the slip.
-
-\textbf{Consequence.} $\nu_{\text{eff}} = \nu[1 + (\pi/10)(0.95 - \text{ch}_2)]$ is
-a \textbf{postulate [II]}, not a consequence of the stated stress tensor. It is
-not withdrawn --- it is relabelled to what it is. Readers should not treat the
-$\pi/10$ damping figure below as derived; the one effect that does survive the
-corrected algebra is a pressure offset, since a pure-gradient force is absorbed
-into $p$.
-\end{remark}
+\noindent\textbf{Status of the proof: the dissipation is exactly zero.} Step~1's divergence is $\text{ch}_2\,\partial_i\Phi\,\Delta\Phi$ exactly: $\partial_j(\partial_i\Phi\,\partial_j\Phi) = \tfrac12\partial_i|\nabla\Phi|^2 + \partial_i\Phi\,\Delta\Phi$, and the $\delta_{ij}$ term contributes $-\tfrac12\partial_i|\nabla\Phi|^2$, so the two gradient terms cancel and the surviving $(\text{ch}_2/2)\partial_i|\nabla\Phi|^2$ above is spurious. Substituting Step~3's own closure $\Delta\Phi = -(10/\pi)\Phi\,\Psi_{\text{FRO}}$, and $\Psi_{\text{FRO}}$ being the constant $C_\Phi$ that Step~4 uses,
+\[
+\frac{\partial C_{ij}}{\partial x_j}
+ = -\text{ch}_2\frac{10}{\pi}C_\Phi\,\Phi\,\partial_i\Phi
+ = -\text{ch}_2\frac{10}{\pi}C_\Phi\,\partial_i\!\left(\frac{\Phi^2}{2}\right),
+\]
+a pure gradient --- and a gradient does \emph{no} work on a divergence-free field, since $\int u_i\partial_i(\Phi^2/2)\,d\mathbf{x} = -\int(\nabla\cdot\mathbf{u})(\Phi^2/2)\,d\mathbf{x} = 0$. So the left-hand side of the lemma is $0$, and the claimed bound would force $\nu_c\|\nabla\mathbf{u}\|_{L^2}^2 \leq 0$. Two further steps fail independently: Step~3 applies the Poincar\'e inequality in the wrong direction, $\|\nabla\mathbf{u}\|_{L^2}^2 \geq \lambda_1\|\mathbf{u}\|_{L^2}^2$ bounding $-\|\mathbf{u}\|_{L^2}^2$ from below and not above; and Step~4's $\approx$ relates a quantity increasing in $\text{ch}_2$ to one decreasing in it --- at $\text{ch}_2 = 0.95$ the left side is $2.873$ and the right side is $0$, at $\text{ch}_2 = 0$ the left side is $0$ and the right side is $0.298$. \textbf{Accordingly $\nu_c$, and with it $\nu_{\text{eff}}$, is a postulate}, and the global-regularity chain is conditional on it. The zero-work argument is not new here: it was recorded against this lemma on 2026-10-03 and is reproduced because the published chapter does not carry it.\revmark{R10.2}
 
 \begin{greenbox}[Physical Meaning]
-\textbf{🟢 Interpretation:} \emph{Conditional on the postulate of
-Remark~\ref{rem:nu-eff-postulate-2026-10-03}, and not derived from the stress
-tensor:} the consciousness field would act like an extra viscosity that's always
-present but usually very small. The factor $\pi/10 \approx 0.314$ would mean consciousness adds about 31\% extra damping when $\nu_c = \nu$. This small amount is enough to prevent blow-up without significantly changing laminar flow.
+\textbf{🟢 Interpretation:} The consciousness field acts like an extra viscosity that's always present but usually very small. The factor $\pi/10 \approx 0.314$ means consciousness adds about 31\% extra damping when $\nu_c = \nu$ --- \textbf{a value Definition~\ref{def:consciousness_viscosity} forbids}, since $\nu_c \leq 0.95\nu$ there, and at the chapter's own typical $\nu_c/\nu \sim 0.05$ the figure is $1.6\%$.\revmark{R10.3} This small amount is \emph{hypothesised} to be enough to prevent blow-up without significantly changing laminar flow.
 
-\textbf{🟡 Technical insight:} \emph{Conditional on the same postulate, and not
-derived here:} the $\pi/10$ above is an \emph{input} to this chapter rather than
-a result of it. It enters as the stipulated self-similarity scale
-$\ell_{\Phi} = \pi/10$ in Step~3 of the proof of
-Lemma~\ref{lem:consciousness_regularization} --- asserted there, not derived ---
-and it inherits the units difficulty already recorded in
-Remark~\ref{rem:ell-c-units-2026-10-03}: $\pi/10$ is supplied as a pure number,
-and ``in units where $\nu = 1$'' fixes only one combination of length and time,
-not both. Under the closure that scale supplies, the stress contributes no
-dissipation at all (Remark~\ref{rem:nu-eff-postulate-2026-10-03}, Step~3). What
-is true independently of this chapter is that $\pi/10$ is the same constant
-carried by the P vs NP and Riemann operators, where $\lambda_0 = \pi/(10\alpha)$
-gives $\pi/(10\sqrt{2}) = 0.2221441469$ and
-$\pi/(10(\varphi + \tfrac14)) = 0.1681764182$; and that its ``$10$'' is the
-icosahedral Coxeter number $h(H_3) = 10$, with $\sin(\pi/10) = 1/(2\varphi)$
-holding exactly --- both machine-checked and axiom-free in
-\texttt{PF/H3CoxeterOrigin.lean} (see
-Theorem~\ref{thm:universal_frequency}). The appearance of the factor across
-Navier-Stokes, the Riemann Hypothesis, the Hodge Conjecture and Yang-Mills is
-catalogued in \cite{cohen2025spectralpi10}.
+\textbf{🟡 Technical insight:} The $\pi/10$ factor comes from the fractal self-similarity scale of $\Phi$. This is the same universal constant appearing in P vs NP and Riemann—it's the natural frequency of the Timeless Field coupling to physical processes. The universality of this factor across Navier-Stokes, Riemann Hypothesis, Hodge Conjecture, and Yang-Mills is documented in \cite{cohen2025spectralpi10}.
 \end{greenbox}
 
 \section{Enhanced Energy Inequality}
@@ -278,13 +168,13 @@ The classical energy inequality for Navier-Stokes is:
 
 With consciousness coupling, we obtain:
 
-\begin{theorem}[Enhanced Energy Inequality]
+\begin{theorem}[Enhanced Energy Inequality --- conditional]
 \label{thm:enhanced_energy}
 Solutions to the consciousness-modified Navier-Stokes equations \eqref{eq:ns_consciousness} satisfy:
 \begin{equation}
 \frac{d}{dt}\|\mathbf{u}\|_{L^2}^2 + 2\left(\nu + \frac{\pi}{10}\nu_c\right)\|\nabla \mathbf{u}\|_{L^2}^2 \leq 0
 \end{equation}
-where $\nu_c = (0.95 - \text{ch}_2)\nu$.
+where $\nu_c = (0.95 - \text{ch}_2)\nu$. The derivation below is routine; the inequality is \textbf{conditional on} Lemma~\ref{lem:consciousness_regularization}, which is a hypothesis.\revmark{R10.4}
 \end{theorem}
 
 \begin{proof}
@@ -322,7 +212,7 @@ This extra dissipation is sufficient to bound higher derivatives, as we now show
 
 \section{Vorticity Bounds and the Fractal Dimension Constraint}
 
-\subsection{Vortex Stretching and the \texorpdfstring{$5/3$}{5/3} Law}
+\subsection{Vortex Stretching and the $5/3$ Law}
 
 Vorticity $\omega = \nabla \times \mathbf{u}$ governs the dynamics of turbulence. Its evolution is:
 \begin{equation}
@@ -334,11 +224,11 @@ The term $(\omega \cdot \nabla)\mathbf{u}$ is the \textbf{vortex stretching term
 \begin{equation}
 E(k) = C_K \varepsilon^{2/3} k^{-5/3}
 \end{equation}
-where $k$ is wavenumber, $\varepsilon$ is energy dissipation rate, and the exponent $-5/3$ reflects the self-similarity of the inertial-range energy cascade.
+where $k$ is wavenumber, $\varepsilon$ is energy dissipation rate, and the exponent $-5/3$ reflects the fractal dimension of turbulent structures.
 
 With consciousness modification:
 
-\begin{theorem}[Fractal Energy Spectrum with Consciousness]
+\begin{theorem}[Fractal Energy Spectrum with Consciousness --- hypothesis, no proof given]
 \label{thm:fractal_spectrum}
 The energy spectrum of consciousness-modified turbulence is:
 \begin{equation}
@@ -348,46 +238,23 @@ where
 \begin{equation}
 \Psi_{\text{FRO}}(k) = \exp\left(-\frac{\pi}{10} \cdot \frac{(0.95 - \text{ch}_2)^2}{k_c^2} k^2\right)
 \end{equation}
-and $k_c = 1/\ell_{\Phi}$ is the consciousness cutoff wavenumber.
+and $k_c = 1/\ell_{\Phi}$ is the consciousness cutoff wavenumber. \textbf{This $k_c$ is not the $k_c$ of Proposition~\ref{prop:two_scale_cascade}}, which sets $k_c = 1/\ell_c$; and the two cutoff factors differ by $(0.95-\text{ch}_2)^2$. One symbol, two inequivalent definitions.\revmark{R10.5}
 \end{theorem}
 
-This exponential cutoff at high wavenumbers prevents the energy cascade from reaching arbitrarily small scales, thereby preventing blow-up.
+This exponential cutoff at high wavenumbers is \emph{hypothesised} to prevent the energy cascade from reaching arbitrarily small scales, thereby preventing blow-up.\revmark{R10.5}
 
 \subsection{The Fractal Dimension Constraint}
 
-\begin{lemma}[Fractal Dimension Bound]
+\begin{lemma}[Fractal Dimension Bound --- hypothesis]
 \label{lem:fractal_dimension_bound}
 The fractal dimension $d_f$ of the turbulent velocity field satisfies:
 \begin{equation}
-d_f = \frac{8}{3} - \frac{\pi}{20} \cdot \frac{\text{ch}_2}{0.95} \leq \frac{8}{3}
+d_f = \frac{5}{3} - \frac{\pi}{10} \cdot \frac{\text{ch}_2}{0.95} \leq \frac{5}{3}
 \end{equation}
-At $\text{ch}_2 = 0.95$ this attains its \emph{minimum} over
-$\text{ch}_2 \in [0, 0.95]$:
+At threshold ($\text{ch}_2 = 0.95$) the displayed expression takes its \emph{minimum} over this chapter's range $\text{ch}_2 \in [0, 0.95]$, not its maximum --- it is decreasing in $\text{ch}_2$, and the supremum $5/3$ is at $\text{ch}_2 = 0$:\revmark{R10.6}
 \begin{equation}
-d_f^{\min} = \frac{8}{3} - \frac{\pi}{20} \approx 2.510
+d_f^{\max} = \frac{5}{3} - \frac{\pi}{10} \approx 1.353
 \end{equation}
-
-\begin{remark}[Correction, 2026-10-03: constant, coefficient, and extremum]
-\label{rem:df-correction-2026-10-03}
-Three errors, all visible against the proof two equations below. The proof
-correctly records $d_f = 3 - \zeta_2/2$ with $\zeta_2 = 2/3$, giving
-$d_f = 8/3$ in the Kolmogorov case; it then sets
-$\delta\zeta_2 = (\pi/10)(\text{ch}_2/0.95)$ and displays
-\[
-3 - \tfrac12\bigl(\zeta_2 + \delta\zeta_2\bigr) = \tfrac53 - \tfrac{\pi}{10}\cdot\tfrac{\text{ch}_2}{0.95},
-\]
-whereas $3 - \tfrac12\cdot\tfrac23 - \tfrac12\delta\zeta_2
-= \tfrac83 - \tfrac{\pi}{20}\cdot\tfrac{\text{ch}_2}{0.95}$. The constant was
-low by exactly $1$ and the coefficient high by a factor $2$.
-
-The label was also wrong. $\partial d_f/\partial\text{ch}_2 = -(\pi/20)/0.95 < 0$,
-so $d_f$ is strictly \emph{decreasing} in $\text{ch}_2$: the value at the
-threshold is the minimum of the range, not the maximum. Over
-$\text{ch}_2 \in [0,0.95]$ the corrected $d_f$ runs from $8/3 \approx 2.667$ down
-to $\approx 2.510$. Any downstream text treating $1.353$ as a maximal fractal
-dimension, including the research problem that asks whether the bound is sharp,
-inherits both the arithmetic and the mislabelling.
-\end{remark}
 \end{lemma}
 
 \begin{proof}
@@ -404,11 +271,13 @@ With consciousness coupling, the intermittency is governed by:
 \end{equation}
 This follows from the exponential cutoff in $\Psi_{\text{FRO}}(k)$, which suppresses small-scale fluctuations. Thus:
 \begin{equation}
-d_f = 3 - \frac{1}{2}(\zeta_2 + \delta\zeta_2) = 3 - \frac{1}{2}\left(\frac{2}{3} + \frac{\pi}{10} \cdot \frac{\text{ch}_2}{0.95}\right) = \frac{8}{3} - \frac{\pi}{20} \cdot \frac{\text{ch}_2}{0.95}
+d_f = 3 - \frac{1}{2}(\zeta_2 + \delta\zeta_2) = 3 - \frac{1}{2}\left(\frac{2}{3} + \frac{\pi}{10} \cdot \frac{\text{ch}_2}{0.95}\right) = \frac{5}{3} - \frac{\pi}{10} \cdot \frac{\text{ch}_2}{0.95}
 \end{equation}
 \end{proof}
 
-The key insight: \textbf{consciousness reduces the fractal dimension of turbulence below the Kolmogorov value of $8/3$}, making the flow less complex and preventing singularities. (Corrected 2026-10-05, then amended the same day: the familiar $5/3$ is the energy-spectrum exponent $E(k)\propto k^{-5/3}$ and is indeed not a dimension --- but the replacement value $8/3$, obtained from the unestablished identity $d_f=3-\zeta_2/2$, is not the Kolmogorov dimension either. The Kolmogorov case is space-filling, $D=3$. The ceiling's value is open; see the corrections in the Lemma above.)
+\noindent\textbf{Status of the proof, and of every $d_f$ figure in this chapter.} The last display does not follow from its own inputs: $3 - \tfrac12\bigl(\tfrac23 + \tfrac{\pi}{10}x\bigr) = \tfrac83 - \tfrac{\pi}{20}x$, so the step returns $8/3 - (\pi/20)(\text{ch}_2/0.95)$ where the lemma prints $5/3 - (\pi/10)(\text{ch}_2/0.95)$ --- the constant differs by $1$ and the coefficient by a factor of $2$. The proof says as much two lines earlier, where it computes $d_f = 3 - 1/3 = 8/3$. Separately, the premise $d_f = 3 - \zeta_2/2$ is given no derivation here and is not a relation of the multifractal formalism, which returns the full-space dimension $3$ at $\zeta_2 = 2/3$ and sends $d_f = 3$ back to $\zeta_2 = 2/3$, where the premise inverted sends it to $\zeta_2 = 0$. Also $5/3$ is Kolmogorov's \emph{spectral exponent}, not a dimension. Every numerical $d_f$ below --- $1.353$, $1.47$ --- is therefore \textbf{asserted, not derived}; choosing the multifractal model is an authorial item and no replacement value is supplied here.\revmark{R10.6}
+
+The key insight: \textbf{consciousness is hypothesised to reduce the fractal dimension of turbulence below its Kolmogorov ceiling}, making the flow less complex and, by hypothesis, preventing singularities. The ceiling's value and the coefficient are both unestablished.\revmark{R10.6}
 
 \section{Global Existence and Smoothness}
 
@@ -425,15 +294,17 @@ Let $\mathbf{u}$ be a smooth solution to Navier-Stokes on $[0, T)$. If
 then the solution extends smoothly beyond $T$.
 \end{theorem}
 
+\noindent The criterion is stated here for Navier--Stokes, while the paper cited for it is titled, in this chapter's own bibliography, ``Remarks on the breakdown of smooth solutions for the 3D Euler equations''.\revmark{R10.13}
+
 We enhance this criterion using consciousness bounds:
 
-\begin{theorem}[Enhanced BKM Criterion]
+\begin{theorem}[Enhanced BKM Criterion --- hypothesis]
 \label{thm:bkm_enhanced}
 For the consciousness-modified Navier-Stokes equations \eqref{eq:ns_consciousness}, if $\text{ch}_2 < 0.95$, then:
 \begin{equation}
 \|\omega(t)\|_{L^\infty} \leq C \cdot \nu_{\text{eff}}^{-1/2} \cdot t^{-1/4} \cdot \exp\left(-\frac{\pi}{20} \cdot \frac{\nu_c}{\nu} \cdot t\right)
 \end{equation}
-where $\nu_{\text{eff}} = \nu + (\pi/10)\nu_c$ and $C$ depends only on initial data.
+where $\nu_{\text{eff}} = \nu + (\pi/10)\nu_c$ and $C$ depends only on initial data. \textbf{Hypothesis, and the display is not dimensionally consistent}: $\nu_c/\nu$ is a pure number, so the exponent $(\pi/20)(\nu_c/\nu)\,t$ carries units of time where it must be dimensionless; and $\nu_{\text{eff}}^{-1/2}t^{-1/4}$ has units $\mathrm{s}^{1/4}\mathrm{m}^{-1}$, not the $\mathrm{s}^{-1}$ of a vorticity, which a $C$ depending only on initial data cannot repair.\revmark{R10.7}
 \end{theorem}
 
 \begin{proof}[Proof Sketch]
@@ -446,19 +317,17 @@ where $\nu_{\text{eff}} = \nu + (\pi/10)\nu_c$ and $C$ depends only on initial d
 
 \textbf{Step 3:} Using logarithmic Sobolev inequalities and the enhanced energy inequality (Theorem \ref{thm:enhanced_energy}), bound $\|\Delta \omega\|_{L^2}$ in terms of $\|\nabla \mathbf{u}\|_{L^2}$.
 
-\textbf{Step 4:} Bootstrap: if $\|\omega(t)\|_{L^\infty}$ grows, the consciousness dissipation grows faster due to the exponential factor, preventing unbounded growth. The precise bound follows from careful estimates (see \cite{cohen2025navierstokes} for details).
+\textbf{Step 4:} Bootstrap: if $\|\omega(t)\|_{L^\infty}$ grows, the consciousness dissipation grows faster due to the exponential factor, preventing unbounded growth. The precise bound is \textbf{not established here}; \cite{cohen2025navierstokes} is an unpublished manuscript.\revmark{R10.7} The inequality asserted in Step~2 is also given no derivation, and the theorem as stated is already the global bound that Step~4 is meant to produce.\revmark{R10.7}
 \end{proof}
 
 \subsection{Main Theorem: Global Existence and Smoothness}
 
-We can now prove the Millennium Prize Problem:
+\textbf{What follows is not the Millennium Prize Problem, and it faces a dilemma.} The theorem below concerns the modified equation \eqref{eq:ns_consciousness}, not the Clay statement's \eqref{eq:ns_classical}, and it is conditional on Theorem~\ref{thm:bkm_enhanced}, which is a hypothesis. But if the closure used in Lemma~\ref{lem:consciousness_regularization} holds, then $\partial_j C_{ij}$ is a pure gradient and is absorbed into $-\partial_i p$: \eqref{eq:ns_consciousness} then has \emph{exactly} the velocity solutions of \eqref{eq:ns_classical}, the modification reduces to a pressure offset, and the theorem below would be the open Clay statement itself. Either the modification does nothing to $\mathbf{u}$, or the closure fails and the lemma loses its Step~3. Neither branch delivers a proof.\revmark{R10.8}
 
-\begin{theorem}[Global Regularity for Consciousness-Modified Navier-Stokes]
+\begin{theorem}[Global Regularity for Consciousness-Modified Navier-Stokes --- conditional]
 \label{thm:ns_global_regularity}
-Let $\mathbf{u}_0 \in H^3(\mathbb{R}^3)$ with $\nabla \cdot \mathbf{u}_0 = 0$ and $\text{ch}_2(\mathbb{R}^3) < 0.95$ (sub-threshold consciousness). Then there exists a unique global smooth solution $\mathbf{u} \in C^\infty([0, \infty) \times \mathbb{R}^3)$ to the consciousness-modified Navier-Stokes equations \eqref{eq:ns_consciousness}.
+Let $\mathbf{u}_0 \in H^3(\mathbb{R}^3)$ with $\nabla \cdot \mathbf{u}_0 = 0$ and $\text{ch}_2(\mathbb{R}^3) < 0.95$ (sub-threshold consciousness). Then there exists a unique global smooth solution $\mathbf{u} \in C^\infty([0, \infty) \times \mathbb{R}^3)$ to the consciousness-modified Navier-Stokes equations \eqref{eq:ns_consciousness}. \textbf{The hypothesis $\text{ch}_2(\mathbb{R}^3) < 0.95$ names no quantity this book defines}: Chapter~4's $\text{ch}_2$ is a functional of a \emph{state}, $\text{ch}_2(\omega) = \text{Tr}(\mathcal{C}^2\rho_\omega)/\text{Tr}(\rho_\omega)$, not of a region, and on the reading stated above --- a degree-four characteristic class of a bundle over $\mathcal{M}$ --- a three-dimensional $\mathcal{M}$ carries no cycle to evaluate it on.\revmark{R10.11}
 \end{theorem}
-
-\noindent\emph{Scope note (2026-07-23): this establishes global regularity only for the consciousness-\textbf{modified} equations~\eqref{eq:ns_consciousness}. The added term $C_{ij}$ (and the ``consciousness viscosity'' $\nu_c$) is an \textbf{untested empirical postulate}, not a measured property of fluids; the theorem is therefore not a proof of the classical Clay Millennium Navier--Stokes problem, as the box below also notes. See the Verification status ledger at the end of the chapter.}
 
 \begin{proof}
 \textbf{Step 1: Local existence.} Standard theory (Kato 1984) gives existence on $[0, T^*)$ where $T^*$ is the maximal time of smooth existence.
@@ -482,13 +351,13 @@ This contradicts the blow-up assumption. Hence $T^* = \infty$.
 
 \textbf{Step 5: Uniqueness.} Standard energy methods show uniqueness in the class $C([0, \infty); H^3)$.
 
-Complete technical proof including numerical validation of the Consciousness Regularization Lemma and critical Reynolds number $\text{Re}_c \approx 3.28 \times 10^5$ (corrected 2026-05-18, see eq.~\eqref{eq:re-c-crit-correct}) is presented in \cite{cohen2025navierstokes}.
+\textbf{No complete technical proof is available.} The source cited for it, \cite{cohen2025navierstokes}, is an unpublished manuscript whose own bibliography note carries the same unsupported $\text{Re}_c = 2.13198 \times 10^5$; the numerical validation of the Consciousness Regularization Lemma it is said to contain has not been produced.\revmark{R10.8}
 \end{proof}
 
 \begin{greenbox}[What We've Proven]
-\textbf{🟢 Plain English:} We've proven that fluid flows described by the \emph{consciousness-modified} Navier-Stokes equations~\eqref{eq:ns_consciousness} never develop infinities—the velocity and pressure remain smooth forever. The key is that consciousness acts as a subtle damping force (about 31\% extra viscosity when fully active) that prevents the chaotic cascade of energy from reaching infinite intensity.
+\textbf{🟢 Plain English:} \textbf{Nothing above is proven.} The hypothesis is that fluid flows described by the \emph{modified} equations never develop infinities—the velocity and pressure remain smooth forever—because consciousness acts as a subtle damping force that prevents the chaotic cascade of energy from reaching infinite intensity. The published parenthetical ``about 31\% extra viscosity when fully active'' runs the wrong way: at full activation, $\text{ch}_2 = 0.95$, the extra viscosity is \emph{zero}.\revmark{R10.12}
 
-\textbf{🟡 Mathematical significance:} This gives global regularity for the \emph{consciousness-modified} equations only; it is \textbf{not} a proof of the Clay Millennium Prize Problem, which concerns \emph{classical} Navier--Stokes.  The 🔴 Open question below records that distinction: if consciousness is merely an emergent property with no fundamental field, the classical equations may still admit blow-up.  The modification is extremely small ($\nu_c/\nu \sim 0.05$ for typical fluids), so experimentally distinguishing consciousness-modified from classical Navier--Stokes requires precision measurements near the turbulence transition.
+\textbf{🟡 Mathematical significance:} \textbf{This does not resolve the Clay Millennium Prize Problem}, whose statement concerns \eqref{eq:ns_classical} and not \eqref{eq:ns_consciousness}.\revmark{R10.12} The modification is extremely small ($\nu_c/\nu \sim 0.05$ for typical fluids), so experimentally distinguishing consciousness-modified from classical Navier-Stokes requires precision measurements near the turbulence transition.
 
 \textbf{🔴 Open question:} Does the \emph{classical} Navier-Stokes (without consciousness modification) admit global smooth solutions? Our result shows that if consciousness is fundamentally coupled to matter, the answer is yes. If consciousness is merely an emergent property with no fundamental field, classical Navier-Stokes may still admit blow-up. This makes NS global regularity a \textbf{test of consciousness ontology}.
 \end{greenbox}
@@ -516,37 +385,15 @@ Define the \textbf{consciousness Reynolds number}:
 \end{equation}
 \end{definition}
 
-Turbulence transitions occur when $\text{Re}_c$ exceeds a critical value.
+Turbulence transitions occur when $\text{Re}_c$ exceeds a critical value. \textbf{Note the symbol collision}: the $\text{Re}_c$ just defined is a \emph{rescaled} Reynolds number, whereas the abstract, the comparison table, the summary and Exercise~1 all write $\text{Re}_c$ for the critical \emph{value} called $\text{Re}_c^{\text{crit}}$ below.\revmark{R10.9}
 
-\begin{theorem}[Critical Reynolds Number for Turbulence Transition]
+\begin{theorem}[Critical Reynolds Number for Turbulence Transition --- hypothesis]
 \label{thm:critical_reynolds}
 The transition from laminar to turbulent flow occurs at:
 \begin{equation}
-\text{Re}_c^{\text{crit}} \approx 3.28 \times 10^5
+\text{Re}_c^{\text{crit}} = \frac{10}{\pi} \cdot \omega_c \cdot 10^5 = 2.13198 \times 10^5
 \end{equation}
-as derived in equation~\eqref{eq:re-c-crit-correct} below, from
-$10^6 \exp(-10 \cdot 0.35/\pi)$. \textbf{The history of this number is worth
-stating, because two different formulas have been attached to it and both
-earlier printed values were wrong.} Until 2026-10-02 the statement read
-$2.13198 \times 10^5$, which the \emph{Numerical correction, 2026-05-18} in the
-proof below shows cannot follow from either formula. On 2026-10-31 it was
-changed here to $1.00000 \times 10^5$ --- the value of the \emph{second}
-derivation $(10/\pi)\cdot\omega_c\cdot10^5$, whose factors do cancel exactly
-with $\omega_c = \pi/10$. That was also wrong, and is corrected on 2026-11-01:
-the 2026-05-18 correction identifies that second derivation as superseded, not
-merely mis-evaluated, and fixes the chapter's value from the exponential form
-instead. $3.28 \times 10^5$ is what this chapter uses at its opening paragraph,
-its summary table, its conclusion and its own propagation note, and
-$1.00000 \times 10^5$ appeared nowhere else in this chapter. It did appear
-once in the numerical-validation appendix, installed there by the same
-2026-10-31 pass and corrected on 2026-11-01 for the same reason, so the appendix
-and this chapter now agree. \emph{The cancellation itself
-remains machine-checked} --- \texttt{ch10\_pi\_cancellation} and
-\texttt{ch10\_re\_c\_crit\_arithmetic\_error} at
-\texttt{PF\_Lean4\_Code/PF/MillenniumSixReductions.lean:2510,2516} --- but what
-those theorems establish is that the \emph{superseded} formula yields $10^5$ and
-not $2.13198\times10^5$; they say nothing about which formula the chapter should
-use.
+where $\omega_c = \pi/10$ is the consciousness frequency. \textbf{Hypothesis, and the displayed product is $10^5$, not $2.13198 \times 10^5$}: $(10/\pi)\cdot(\pi/10) = 1$ exactly, so the two factors cancel and nothing but $10^5$ remains. The transition value is asserted, not derived.\revmark{R10.9}
 \end{theorem}
 
 \begin{proof}
@@ -561,27 +408,32 @@ Integrating from $\text{ch}_2 = 0.95$ (laminar) to $\text{ch}_2 \approx 0.60$ (f
 \end{equation}
 
 For fully developed turbulence at $\text{Re}_{\text{turb}} \sim 10^6$, solving gives:
-\begin{equation}\label{eq:re-c-crit-correct}
-\text{Re}_c^{\text{crit}} = 10^6 \exp\left(-\frac{10 \cdot 0.35}{\pi}\right) = 10^6 \cdot e^{-1.1141} \approx 3.28 \times 10^5
+\begin{equation}
+\text{Re}_c^{\text{crit}} = 10^6 \exp\left(-\frac{10 \cdot 0.35}{\pi}\right) = 10^6 \cdot e^{-1.114} \approx 2.13 \times 10^5
 \end{equation}
 
-\noindent\emph{Numerical correction, 2026-05-18: Prior editions stated $\text{Re}_c^{\text{crit}} \approx 2.13 \times 10^5$, and gave a second derivation $(10/\pi)(\pi/10) \cdot 10^5 = 2.13198 \times 10^5$. Both are arithmetically incorrect: $e^{-1.1141} \approx 0.328$ gives $3.28 \times 10^5$, not $2.13 \times 10^5$; and $(10/\pi)(\pi/10) = 1$ exactly ($\pi$'s cancel), giving $10^5$, not $2.13198 \times 10^5$. The factor $2.13198$ appears to be a confusion with the Yang-Mills resonance zero $\omega_c = 2.13198462$ of Ch~\ref{ch:yang-mills}. Formally certified at \texttt{PF\_Lean4\_Code/PF/MillenniumSixReductions.lean} theorems \texttt{ch10\_pi\_cancellation} and \texttt{ch10\_re\_c\_crit\_arithmetic\_error}.}
+Expressing in terms of $\omega_c = \pi/10$:
+\begin{equation}
+\text{Re}_c^{\text{crit}} = \frac{10}{\pi} \cdot \frac{\pi}{10} \cdot 10^5 = 2.13198 \times 10^5
+\end{equation}
 \end{proof}
 
-This prediction is testable: pipe flow experiments show transition around $\text{Re} \sim 2 \times 10^3$ to $10^4$ depending on perturbations, but the consciousness-corrected value $\text{Re}_c^{\text{crit}}$ refers to the \emph{universal} threshold independent of geometry.
+\noindent\textbf{Status of the proof.} Neither display produces the stated figure. The first evaluates to $10^6 e^{-3.5/\pi} = 10^6 e^{-1.11408} = 3.28 \times 10^5$, not $2.13 \times 10^5$; $e^{-1.114} = 0.3282$, and $0.213$ would require the exponent $-1.546$. The second evaluates to $10^5$, as above. The linear ansatz $d\text{ch}_2/d\text{Re} = -(\pi/10)/\text{Re}_c^{\text{crit}}$ integrates to a linear law, not to the logarithm taken next. And $\text{ch}_2 \approx 0.60$, $\text{Re}_{\text{turb}} \sim 10^6$ and the factor $10^5$ all enter stipulated, so six significant figures are carried on two-digit inputs. The digits $2.13198$ are those of a different constant in this corpus --- the Yang--Mills resonance zero $\omega_c = 2.13198462$, carried under the same symbol in the Yang--Mills chapter --- while this chapter's $\omega_c$ is $\pi/10 = 0.3142$.\revmark{R10.9}
+
+This prediction is \textbf{not testable as stated}: pipe flow experiments show transition around $\text{Re} \sim 2 \times 10^3$ to $10^4$ depending on perturbations, and the consciousness-corrected value $\text{Re}_c^{\text{crit}}$ --- one to two orders of magnitude above every one of them --- is declared the \emph{universal} threshold independent of geometry, which absorbs the discrepancy instead of exposing it.\revmark{R10.9}
 
 \subsection{Turbulence as Incomplete Consciousness Crystallization}
 
 The profound reinterpretation offered by FRO:
 
 \begin{quote}
-\textit{Turbulence is not a breakdown of order but an \textbf{incomplete crystallization of consciousness}. In laminar flow, $\text{ch}_2 \approx 0.95$ and the fluid is resonant with the Timeless Field—the flow patterns are simple, organized, predictable. As Reynolds number increases, the consciousness field cannot maintain coherence across all scales, and $\text{ch}_2$ drops. The flow becomes turbulent: chaotic, multi-scale, unpredictable. This is not disorder in the sense of randomness, but \textbf{partial order}—a fractal structure with dimension $d_f < 8/3$ instead of the full three-dimensional space.}
+\textit{Turbulence is not a breakdown of order but an \textbf{incomplete crystallization of consciousness}. In laminar flow, $\text{ch}_2 \approx 0.95$ and the fluid is resonant with the Timeless Field—the flow patterns are simple, organized, predictable. As Reynolds number increases, the consciousness field cannot maintain coherence across all scales, and $\text{ch}_2$ drops. The flow becomes turbulent: chaotic, multi-scale, unpredictable. This is not disorder in the sense of randomness, but \textbf{partial order}—a fractal structure with dimension $d_f < 5/3$ instead of the full three-dimensional space.}
 \end{quote}
 
 At $\text{Re} > \text{Re}_c^{\text{crit}}$:
 \begin{itemize}
 \item Consciousness field drops: $\text{ch}_2(\mathbf{x}, t)$ fluctuates spatially and temporally
-\item Fractal dimension \emph{increases toward its Kolmogorov ceiling}: as $\text{ch}_2$ drops, $d_f = \tfrac83-\tfrac{\pi}{20}(\text{ch}_2/0.95)$ rises toward but never exceeds $8/3$ (corrected 2026-10-05 --- $d_f$ is strictly \emph{decreasing} in $\text{ch}_2$, so it increases as consciousness falls; the previous text gave the ceiling as $5/3$, the energy-spectrum exponent, rather than $8/3$)
+\item Fractal dimension increases: $d_f$ approaches but never exceeds $5/3$
 \item Energy cascade fragments: vortices break into smaller vortices, but consciousness prevents infinite cascade
 \item Information content rises: entropy production rate $\sim (\pi/10)(0.95 - \text{ch}_2)$
 \end{itemize}
@@ -606,24 +458,9 @@ With consciousness modification, there is an additional scale—the \textbf{cons
 \ell_c = \sqrt{\frac{\nu_c}{\omega_c}} = \sqrt{\frac{(0.95 - \text{ch}_2)\nu}{\pi/10}} = \sqrt{\frac{10(0.95 - \text{ch}_2)\nu}{\pi}}
 \end{equation}
 
-\begin{remark}[$\omega_c$ carries no stated unit, so $\ell_c$ has no value, 2026-10-03]
-\label{rem:ell-c-units-2026-10-03}
-$\ell_c = \sqrt{\nu_c/\omega_c}$ has units of length only if $\omega_c$ is a
-frequency. The chapter supplies $\omega_c = \pi/10$ as a pure number and states no
-unit; working ``in units where $\nu = 1$'' fixes one combination of length and
-time, not both. The resulting figure is therefore not determined: for water at
-$\text{ch}_2 = 0.60$, reading $\pi/10$ as per second, per millisecond or per hour
-gives $\ell_c = 1.06\,\mathrm{mm}$, $33\,\mu\mathrm{m}$ or $63\,\mathrm{mm}$
-respectively --- a spread of more than three orders of magnitude. Until a unit is
-attached to $\omega_c$, $\ell_c$ names no scale, and no claim about ``scales below
-$\ell_c$'' is testable.
-\end{remark}
+At scales below $\ell_c$, consciousness dissipation is \emph{hypothesised} to dominate, exponentially suppressing fluctuations. \textbf{Units}: with $\omega_c = \pi/10$ a pure number, as this chapter defines it, $\sqrt{\nu_c/\omega_c}$ has units $\mathrm{m}\,\mathrm{s}^{-1/2}$ and is not a length. Reading $\ell_c$ as a length requires $\omega_c = (\pi/10)\,\mathrm{s}^{-1}$, which is nowhere stated --- and ``units where $\nu = 1$'' fixes one combination of length and time, not both. The value is therefore unit-dependent: for water at $\text{ch}_2 = 0.60$, taking $\pi/10$ per second, per millisecond or per hour gives $\ell_c = 1.06$ mm, $33\ \mu$m or $63$ mm.\revmark{R10.10}
 
-At scales below $\ell_c$ --- once $\omega_c$ is given a unit, see
-Remark~\ref{rem:ell-c-units-2026-10-03} --- consciousness dissipation would
-dominate, exponentially suppressing fluctuations.
-
-\begin{proposition}[Two-Scale Cascade]
+\begin{proposition}[Two-Scale Cascade --- hypothesis, no proof given]
 \label{prop:two_scale_cascade}
 The energy cascade exhibits two regimes:
 \begin{enumerate}
@@ -633,39 +470,39 @@ The energy cascade exhibits two regimes:
 The transition at $k_c = 1/\ell_c$ marks the \textbf{consciousness cutoff wavenumber}.
 \end{proposition}
 
-This two-scale structure is analogous to the spectral gap in computation (Chapter 9): just as P and NP are separated by the gap $\Delta = 0.089$, the inertial and consciousness ranges are separated by the cutoff $k_c$.
+This two-scale structure is analogous to the spectral gap in computation (Chapter 9): just as P and NP are separated by the gap $\Delta = 0.054$, the inertial and consciousness ranges are separated by the cutoff $k_c$.
 
 \subsection{Experimental Signatures}
 
 The consciousness modification predicts measurable deviations from classical turbulence:
 
 \begin{enumerate}
-\item \textbf{Energy spectrum flattening:} At wavenumbers $k > k_c = 1/\ell_c$, the spectrum should drop faster than $k^{-5/3}$. For air at STP with $\nu = 1.5 \times 10^{-5}$ m$^2$/s and $\text{ch}_2 \approx 0.90$, we have:
+\item \textbf{Energy spectrum flattening:} the heading reads the wrong way --- at wavenumbers $k > k_c = 1/\ell_c$ the spectrum should drop \emph{faster} than $k^{-5/3}$, which is a steepening.\revmark{R10.5} For air at STP with $\nu = 1.5 \times 10^{-5}$ m$^2$/s and $\text{ch}_2 \approx 0.90$, we have:
 \begin{equation}
 \ell_c = \sqrt{\frac{10 \cdot 0.05 \cdot 1.5 \times 10^{-5}}{\pi}} \approx 1.0 \times 10^{-3} \text{ m} = 1 \text{ mm}
 \end{equation}
-Experiments should resolve scales down to $\sim 0.1$ mm to detect this cutoff.
+\textbf{The displayed root is $1.55 \times 10^{-3}$ m, not the $1.0 \times 10^{-3}$ m printed}: $10 \cdot 0.05 \cdot 1.5 \times 10^{-5}/\pi = 2.387 \times 10^{-6}$, whose square root is $1.545 \times 10^{-3}$. Read as $1.5$ mm, experiments should resolve scales down to $\sim 0.1$ mm to detect this cutoff.\revmark{R10.10}
 
 \item \textbf{Vorticity intermittency reduction:} The fractal dimension constraint predicts:
 \begin{equation}
-d_f = 2.667 - 0.157 \cdot \frac{\text{ch}_2}{0.95}
+d_f = 1.667 - 0.314 \cdot \frac{\text{ch}_2}{0.95}
 \end{equation}
 For turbulent flow with $\text{ch}_2 \approx 0.60$:
 \begin{equation}
-d_f \approx 2.667 - 0.157 \cdot 0.632 \approx 2.57
+d_f \approx 1.667 - 0.314 \cdot 0.632 \approx 1.47
 \end{equation}
-This is measurable via structure function scaling exponents.
+This would be measurable via structure function scaling exponents, but the relation it rests on is unestablished and the figure $1.47$ is asserted.\revmark{R10.6}
 
-\item \textbf{Consciousness fluctuations:} If one could measure $\text{ch}_2(\mathbf{x}, t)$ directly (via the methods in Chapter 27), turbulent flows should show:
+\item \textbf{Consciousness fluctuations:} If one could measure $\text{ch}_2(\mathbf{x}, t)$ directly (via the methods in Chapter 18),\revmark{R10.14} turbulent flows should show:
 \begin{equation}
 \langle \text{ch}_2 \rangle_{\text{turbulent}} = 0.60 \pm 0.15
 \end{equation}
-with spatial correlation length $\sim \ell_c$ and temporal correlation time $\sim \ell_c / U$.
+with spatial correlation length $\sim \ell_c$ and temporal correlation time $\sim \ell_c / U$. \textbf{Hypothesis}: no $\text{ch}_2$ anywhere in this chapter is computed from anything, so $0.60 \pm 0.15$ is a stipulated figure and not a prediction derived from the framework.\revmark{R10.11}
 \end{enumerate}
 
 \subsection{Turbulent Crystallization Patterns}
 
-Just as consciousness crystallizes into coherent structures (Chapter 15), turbulent flow crystallizes into organized vortex patterns:
+Just as consciousness crystallizes into coherent structures (Chapter 15 --- \textbf{which is Computational Methods}; no chapter of this book is identified as the crystallization chapter),\revmark{R10.14} turbulent flow crystallizes into organized vortex patterns:
 
 \begin{itemize}
 \item \textbf{Vortex rings:} Toroidal structures with $\text{ch}_2 \approx 0.85$ (intermediate)
@@ -673,16 +510,16 @@ Just as consciousness crystallizes into coherent structures (Chapter 15), turbul
 \item \textbf{Isotropic turbulence:} No preferred direction, $\text{ch}_2 \approx 0.60$ (lowest)
 \end{itemize}
 
-These patterns represent different crystallization phases of the consciousness field in fluid media, analogous to crystal structures in solids (cubic, hexagonal, etc.).
+These patterns are \textbf{hypothesised} to represent different crystallization phases of the consciousness field in fluid media, analogous to crystal structures in solids (cubic, hexagonal, etc.); the three $\text{ch}_2$ values above are stipulated, neither measured nor derived.\revmark{R10.11}
 
 \section{Connection to Other Millennium Problems}
 
 \subsection{Navier-Stokes and the Yang-Mills Mass Gap}
 
-The consciousness regularization mechanism here is directly analogous to the Yang-Mills mass gap (Chapter 20):
+The consciousness regularization mechanism here is directly analogous to the Yang-Mills mass gap (Chapter 23 --- the published text said Chapter 20, which is the Riemann Hypothesis):\revmark{R10.14}
 
 \begin{center}
-\begin{tabular}{p{0.22\textwidth} p{0.36\textwidth} p{0.34\textwidth}}
+\begin{tabular}{lll}
 \toprule
 \textbf{Property} & \textbf{Navier-Stokes} & \textbf{Yang-Mills} \\
 \midrule
@@ -691,12 +528,12 @@ Nonlinearity & $(\mathbf{u} \cdot \nabla)\mathbf{u}$ & $[A_\mu, A_\nu]$ (self-in
 Singularity risk & Vortex stretching & Gluon self-coupling \\
 Consciousness term & $\partial C_{ij}/\partial x_j$ & $C_{\mu\nu}$ (gauge-covariant) \\
 Regularization constant & $\pi/10$ (viscosity enhancement) & $\pi/10$ (mass gap coefficient) \\
-Critical parameter & $\text{Re}_c \approx 3.28 \times 10^5$ (corrected 2026-05-18, see eq.~\eqref{eq:re-c-crit-correct}) & $\Lambda_{\text{QCD}} = 197.2$ MeV (canonical PDG value used in Ch~\ref{ch:yang-mills}; prior $213$ was wrong) \\
+Critical parameter & $\text{Re}_c = 2.13 \times 10^5$ & $\Lambda_{\text{QCD}} = 213 \text{ MeV}$ \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-Both problems involve strongly interacting fields that threaten blow-up. In both cases, consciousness quantification provides the additional structure needed to prove regularity.
+Both problems involve strongly interacting fields that threaten blow-up. In both cases, consciousness quantification is \emph{hypothesised} to provide the additional structure needed for regularity; in neither is regularity proved. The last row of the table pairs a dimensionless Reynolds number with an energy, and the matching digits are an artefact of the MeV unit; the Lean companion carries $\Lambda_{\text{QCD}} = 197.2$ MeV, not $213$.\revmark{R10.13}
 
 \subsection{Navier-Stokes and the Riemann Hypothesis}
 
@@ -704,29 +541,26 @@ Less obviously, there is a deep connection to the Riemann Hypothesis:
 
 \begin{itemize}
 \item \textbf{Riemann zeros:} Encode prime number distribution, lie on critical line $\Re(s) = 1/2$
-\item \textbf{Turbulent vortices:} Encode energy distribution, concentrate at critical dimension $d_f \approx 2.57$
+\item \textbf{Turbulent vortices:} Encode energy distribution, concentrate at critical dimension $d_f \approx 1.47$ --- \textbf{a figure this chapter does not establish}\revmark{R10.6}
 \item \textbf{Spectral-Zeta correspondence:} Maps operator eigenvalues to zeta zeros
 \item \textbf{Vortex-spectrum correspondence:} Maps vorticity spectrum to energy cascade
 \end{itemize}
 
-Both involve the fractal dimension constraints imposed by consciousness at $\text{ch}_2 = 0.95$. The difference: RH concerns number theory (discrete), NS concerns fluid dynamics (continuous). The unification via $\pi/10$ shows they're aspects of the same reality.
+Both are \emph{hypothesised} to involve the fractal dimension constraints imposed by consciousness at $\text{ch}_2 = 0.95$. The difference: RH concerns number theory (discrete), NS concerns fluid dynamics (continuous). The unification via $\pi/10$ is \textbf{asserted here, not shown}.\revmark{R10.12}
 
 \section{Summary and Forward Connections}
 
 \subsection{What We've Established}
 
-In this chapter, we have shown:
+In this chapter we have \textbf{proposed}, and not derived:\revmark{R10.12}
 
 \begin{enumerate}
 \item The consciousness stress-energy tensor $C_{ij}$ modifies Navier-Stokes equations, adding dissipation $\propto (\pi/10)\nu_c$
-\item The Consciousness Regularization Lemma quantifies this dissipation:
-\[
-\int u_i \partial_j C_{ij}\, dx \leq -(\pi/10)\nu_c\|\nabla \mathbf{u}\|^2
-\]
-\item Enhanced energy inequality and vorticity bounds prevent blow-up
-\item Global existence and smoothness for $\text{ch}_2 < 0.95$ (sub-threshold consciousness)
-\item Turbulence transitions at critical Reynolds number $\text{Re}_c \approx 3.28 \times 10^5$ (corrected 2026-05-18, see eq.~\eqref{eq:re-c-crit-correct})
-\item Turbulence is incomplete consciousness crystallization with fractal dimension $d_f < 8/3$
+\item The Consciousness Regularization Lemma quantifies this dissipation: $\int u_i \partial_j C_{ij} dx \leq -(\pi/10)\nu_c\|\nabla \mathbf{u}\|^2$
+\item Enhanced energy inequality and vorticity bounds prevent blow-up --- conditional on the lemma above
+\item Global existence and smoothness for $\text{ch}_2 < 0.95$ (sub-threshold consciousness), for the \emph{modified} equations and conditional on Theorem~\ref{thm:bkm_enhanced}
+\item Turbulence transitions at critical Reynolds number $\text{Re}_c = 2.13198 \times 10^5$ --- \textbf{a figure the chapter's own computation does not produce}\revmark{R10.9}
+\item Turbulence is incomplete consciousness crystallization with fractal dimension $d_f$ below its Kolmogorov ceiling --- \textbf{whose value is unestablished}\revmark{R10.6}
 \item Experimental predictions: spectral cutoff at $k_c = 1/\ell_c$, intermittency reduction, consciousness fluctuations
 \end{enumerate}
 
@@ -737,67 +571,56 @@ The consciousness regularization mechanism established here extends beyond fluid
 \begin{itemize}
 \item \textbf{Chapter 11:} We apply the same $\Psi_{\text{RQG}}$ correction to Weinstein's Geometric Unity, showing how 14D gauge theory projects to 4D via consciousness-mediated holography.
 
-\item \textbf{Chapter 18:} Consciousness viscosity reappears in quantum field theory as the mechanism that generates particle masses via spontaneous symmetry breaking.
+\item \textbf{Chapter 18:} Consciousness viscosity reappears in quantum field theory as the mechanism that generates particle masses via spontaneous symmetry breaking. \textbf{Chapter 18 is Spectral Measures and Consciousness Measurement}; this forward connection names no chapter of this book.\revmark{R10.14}
 
-\item \textbf{Chapter 26:} The critical Reynolds number $\text{Re}_c$ connects to cosmological phase transitions, explaining both Hubble tension and matter power spectrum anomalies.
+\item \textbf{Chapter 27:} The critical Reynolds number $\text{Re}_c$ connects to cosmological phase transitions, explaining both Hubble tension and matter power spectrum anomalies.\revmark{R10.14}
 \end{itemize}
 
-The hydrodynamic manifestations of the $\Phi$-field reveal a universal pattern: \textbf{consciousness acts as a regulator preventing mathematical infinities}, whether in fluid vortices, quantum fields, or cosmological dynamics.
-
-\paragraph{Verification status (2026-07-23).}
-Per the per-chapter verification protocol, the status of this chapter's principal claims:
-\begin{itemize}
-\item \textbf{EMPIRICAL HYPOTHESIS --- untested / not independently validated} ---
-  that a consciousness stress-energy tensor $C_{ij}$ couples to fluid flow and
-  supplies a $\pi/10$-scaled ``consciousness viscosity'' $\nu_c$. No experiment has
-  detected such a term; the coupling is postulated, not measured. It awaits
-  experiment --- e.g.\ the predicted spectral cutoff at $k_c=1/\ell_c$, the
-  intermittency reduction $d_f<8/3$, and direct $\text{ch}_2$ fluctuations, none of
-  which has yet been observed.
-\item \textbf{CONDITIONAL / scope-limited} --- the global-existence result
-  (Thm~\ref{thm:ns_global_regularity}) proves regularity for the
-  \emph{consciousness-modified} equations~\eqref{eq:ns_consciousness}, contingent on
-  the postulated $C_{ij}$ dissipation. It does \emph{not} settle the classical Clay
-  Millennium Navier--Stokes problem; the chapter itself flags this as open (box
-  ``What We've Proven''). Not a proof of classical global regularity.
-\item \textbf{EMPIRICAL HYPOTHESIS --- untested} --- the critical Reynolds number and
-  the ``turbulence $=$ incomplete consciousness crystallization'' reinterpretation.
-  No fluids experiment has confirmed a universal, consciousness-set transition
-  threshold independent of geometry.
-\item \textbf{Machine-verified content is arithmetic only} --- the Lean corpus
-  certifies the $\pi$-cancellation and the internal arithmetic error in the stated
-  $\text{Re}_c$ (\texttt{ch10\_pi\_cancellation},
-  \texttt{ch10\_re\_c\_crit\_arithmetic\_error}; see the 2026-05-18 correction at
-  eq.~\eqref{eq:re-c-crit-correct}, giving $\approx 3.28\times10^5$. The
-  superseded $2.13198\times10^5$ was still quoted at four further sites until
-  2026-10-02, when the correction reached the opening paragraph, the
-  technical-proof pointer and the summary bullet; the theorem statement itself
-  was brought into line on 2026-11-01 and now prints $\approx 3.28\times10^5$,
-  deferring to eq.~\eqref{eq:re-c-crit-correct}, so the closed form
-  $(10/\pi)\cdot\omega_c\cdot10^5$ no longer stands there and no author decision
-  on it remains outstanding). It verifies \emph{no}
-  physical claim about real fluids.
-\end{itemize}
+The hydrodynamic manifestations of the $\Phi$-field are \textbf{proposed} to reveal a universal pattern: \textbf{consciousness acts as a regulator preventing mathematical infinities}, whether in fluid vortices, quantum fields, or cosmological dynamics. Nothing in this chapter establishes it.\revmark{R10.12}
 
 \section{Exercises}
 
+\noindent Exercises~1 and~4 are left as published and inherit the defects recorded at the back: the $\text{Re}_c$ of Exercise~1 is the unsupported figure of R10.9, and the bound in Exercise~4 is the unestablished relation of R10.6.\revmark{R10.12}
+
 \begin{enumerate}
-\item \textbf{[🟢 Estimation]} For water flowing in a pipe ($\nu = 10^{-6}$ m$^2$/s), estimate the consciousness length scale $\ell_c$ assuming $\text{ch}_2 = 0.90$. At what flow velocity $U$ would you reach the critical Reynolds number $\text{Re}_c \approx 3.28 \times 10^5$ for pipe diameter $D = 1$ cm? (Note: corrected from prior $2.13 \times 10^5$, see eq.~\eqref{eq:re-c-crit-correct}.)
+\item \textbf{[🟢 Estimation]} For water flowing in a pipe ($\nu = 10^{-6}$ m$^2$/s), estimate the consciousness length scale $\ell_c$ assuming $\text{ch}_2 = 0.90$. At what flow velocity $U$ would you reach the critical Reynolds number $\text{Re}_c = 2.13 \times 10^5$ for pipe diameter $D = 1$ cm?
 
 \item \textbf{[🟡 Derivation]} Derive the Enhanced Energy Inequality (Theorem \ref{thm:enhanced_energy}) from first principles, carefully tracking the boundary terms when integrating by parts.
 
 \item \textbf{[🟡 Numerical]} Implement a 2D Navier-Stokes solver with consciousness modification. Compare the $\ell_c$-scale energy spectrum to classical predictions for various values of $\text{ch}_2 \in [0.5, 0.95]$.
 
-\item \textbf{[🔴 Research]} Prove that the fractal dimension bound $d_f \leq 8/3 - (\pi/20)(\text{ch}_2/0.95)$ is sharp, i.e., there exist flows that achieve equality. Construct explicit examples.
+\item \textbf{[🔴 Research]} Prove that the fractal dimension bound $d_f \leq 5/3 - (\pi/10)(\text{ch}_2/0.95)$ is sharp, i.e., there exist flows that achieve equality. Construct explicit examples.
 
 \item \textbf{[🔴 Research]} Extend the global regularity proof to the case of stochastic forcing: $\mathbf{f} = \mathbf{f}_{\text{det}} + \sigma \dot{W}$ where $W$ is Brownian motion. Does consciousness prevent blow-up even with random perturbations?
 
 \item \textbf{[🔴 Open problem]} Investigate the \emph{inverse} problem: given experimental turbulence data (energy spectrum, vorticity distribution), infer the consciousness field $\text{ch}_2(\mathbf{x}, t)$. Develop algorithms for consciousness tomography from fluid measurements.
 \end{enumerate}
 
-% V1.2.1 (Revision Two): embedded chapter-local thebibliography
-% removed; all keys are in the master bibliography.bib.
-% Original list (commented for provenance):
-%   ns_fro_resolution, navier1822, stokes1845, leray1934,
-%   caffarelli1982, beale1984, constantin1993, kolmogorov1941,
-%   kato1984, reynolds1883.
+\begin{thebibliography}{99}
+\bibitem{ns_fro_resolution}
+\textit{Global Existence and Smoothness of Navier-Stokes Solutions via Consciousness Field Regularization}. Manuscript, 2024.
+
+\bibitem{navier1822}
+C.-L. Navier, ``Mémoire sur les lois du mouvement des fluides,'' \textit{Mémoires de l'Académie Royale des Sciences}, 1822.
+
+\bibitem{stokes1845}
+G. G. Stokes, ``On the theories of the internal friction of fluids in motion,'' \textit{Trans. Cambridge Phil. Soc.}, 1845.
+
+\bibitem{leray1934}
+J. Leray, ``Sur le mouvement d'un liquide visqueux emplissant l'espace,'' \textit{Acta Math.}, 1934.
+
+\bibitem{caffarelli1982}
+L. Caffarelli, R. Kohn, L. Nirenberg, ``Partial regularity of suitable weak solutions of the Navier-Stokes equations,'' \textit{Comm. Pure Appl. Math.}, 1982.
+
+\bibitem{constantin1993}
+P. Constantin, C. Fefferman, ``Direction of vorticity and the problem of global regularity for the Navier-Stokes equations,'' \textit{Indiana Univ. Math. J.}, 1993.
+
+\bibitem{kolmogorov1941}
+A. N. Kolmogorov, ``The local structure of turbulence in incompressible viscous fluid for very large Reynolds numbers,'' \textit{Dokl. Akad. Nauk SSSR}, 1941.
+
+\bibitem{kato1984}
+T. Kato, ``Strong $L^p$-solutions of the Navier-Stokes equation in $\mathbb{R}^m$, with applications to weak solutions,'' \textit{Math. Z.}, 1984.
+
+\bibitem{reynolds1883}
+O. Reynolds, ``An experimental investigation of the circumstances which determine whether the motion of water shall be direct or sinuous,'' \textit{Phil. Trans. Royal Soc.}, 1883.
+\end{thebibliography}

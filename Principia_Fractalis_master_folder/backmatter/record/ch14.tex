@@ -1,0 +1,984 @@
+\section*{Chapter 14 --- Symmetries and Conservation Laws}
+
+The chapter's central move is a substitution error of scope. It proves that
+$C^{\mu\nu}$ transforms as a rank-2 tensor --- which is true, and is not the
+question --- and concludes from that alone that the modified Einstein equations
+are generally covariant. The non-covariant object in those equations is
+$\Lambda_{\text{eff}}$, an integral over a spatial slice, and the theorem never
+examines it. That is not a small repair: the preferred foliation it commits the
+framework to is where the framework's one experimentally refutable number lives,
+and this revision records the obligation rather than withdrawing the commitment.
+Beneath it sits a second structural fault that propagates through every section:
+$C^{\mu\nu}$ names two different objects in this book, a mass-dimension-4
+stress-energy tensor and a mass-dimension-1 dynamical field, and the
+conservation laws here are about the first while every symmetry claim is about
+the second. Twenty-one marked entries follow and a status entry. Three of the
+chapter's displays are identically zero once the indices are substituted; a
+fourth is ten times its own formula; and the superpartner mass in the
+Supersymmetry topic is that topic's own formula evaluated at a scale five orders
+too small. The level-1/2/3 scaffolding, the Weyl epigraph and the parity
+subsection are untouched, and nothing is deleted.
+
+\medskip
+\noindent\textbf{What this chapter has in the kernel, which is nothing.} It
+cites no Lean theorem in the citation gate's index, so every proof-shaped claim
+in it was checked here by substituting indices and doing the arithmetic. Two
+Lean modules are \emph{about} this chapter --- audits of it, not support for it
+--- and both are cited below by theorem and line:
+\texttt{PF/Ch08Ch14ModifiedRelativity.lean} and
+\texttt{PF/Ch07Ch14NumericRefutationAttempt.lean}. Both are \texttt{PRISTINE} in
+\texttt{codex/PRISTINE\_SWEEP\_2026-12-03.tsv}, at the rows for
+\texttt{PF.Ch08Ch14ModifiedRelativity} and
+\texttt{PF.Ch07Ch14NumericRefutationAttempt}. \textbf{The
+three-axiom print was not captured in this pass}: neither module appears in
+\texttt{codex/OUTCLOSURE\_AXIOM\_CHECK\_2026-12-08.txt} and no \texttt{olean}
+for either exists in the push tree. Every citation below therefore gives the
+theorem's own statement and line, and stops short of the word ``proved''. Lean
+source is transcribed into ASCII where it uses Unicode.
+
+\subsection*{R14.1 --- the headline field equation was not a tensor equation}
+
+\textbf{Published statement.} The lead-in and the display it introduces:
+\begin{quote}
+``The field equations derived in Chapter \ref{ch:field-equations}:''
+\[
+G_{\mu\nu} + \Lambda_{\text{eff}}(\mathcal{C}) g_{\mu\nu} = 8\pi G \left( T^{\mu\nu} + C^{\mu\nu} \right)
+\]
+\end{quote}
+
+\textbf{The defect.} Lower indices on the left, $G_{\mu\nu}$ and $g_{\mu\nu}$;
+upper on the right, $T^{\mu\nu}$ and $C^{\mu\nu}$. As written the two sides are
+not the same kind of object and the equation is not a tensor equation. One side
+must be raised or lowered, and it changes nothing downstream --- but it is the
+equation the chapter opens with. \texttt{PF/Ch08Ch14ModifiedRelativity.lean}
+records it as Finding 1, quoted here with its indices put back into math because
+the source writes them in Unicode: ``Lower indices on the left ($G_{\mu\nu}$,
+$g_{\mu\nu}$), upper on the right \ldots\ One side must be raised or lowered.
+Trivial to repair and it changes nothing downstream, but it is the chapter's
+headline equation.'' The word ``derived'' is the second defect in the
+same line and is the subject of R14.2.
+
+\textbf{Disposition.} Both sides are written covariantly, $T_{\mu\nu} +
+C_{\mu\nu}$, which is how Chapter \ref{ch:field-equations} now writes its own
+boxed statement of the same equation --- the identical defect, fixed there under
+that chapter's entry R8.2. ``derived'' becomes ``postulated''. The display is
+otherwise unchanged.
+
+\subsection*{R14.2 --- ``required by symmetry principles''}
+
+\textbf{Published statement.}
+\begin{quote}
+``are not arbitrary. They are \textit{required} by symmetry principles. This
+chapter explores those principles and their consequences.''
+\end{quote}
+
+\textbf{The defect.} Nothing requires them. No derivation of the modified
+Einstein equations from a symmetry principle exists in this book or in the
+machine-checked corpus; Chapter \ref{ch:field-equations} states them, boxed, as
+a definition. The sentence promises that the chapter will exhibit the
+requirement, and the chapter never returns to it.
+
+\textbf{Disposition.} The claim is withdrawn in place: ``They are not
+\textit{required} by symmetry principles either: no derivation of them exists in
+this book or in the machine-checked corpus, and Chapter
+\ref{ch:field-equations} states them as postulates.'' The ``not arbitrary''
+opening and the closing sentence are kept.
+
+\subsection*{R14.3 --- the covariance theorem proves a fact about $C^{\mu\nu}$ and concludes one about the field equations}
+
+\textbf{Published statements.} The theorem's title, its conclusion, and the
+gloss beneath it:
+\begin{quote}
+``\textbackslash begin\{theorem\}[Consciousness Respects General Covariance]''
+
+``Therefore, the modified Einstein equations are generally covariant.''
+
+``This is not just a mathematical nicety---it's a profound statement:
+\textit{there is no preferred reference frame}. Consciousness does not privilege
+any observer or coordinate system. It is a genuinely geometric phenomenon.''
+\end{quote}
+
+\textbf{The defect.} The theorem's display establishes that $C^{\mu\nu}$ is a
+rank-2 tensor. The other consciousness-dependent object in the field equations
+is $\Lambda_{\text{eff}}$, which Chapter \ref{ch:field-equations} defines as
+\[
+\Lambda_{\text{eff}}(\mathcal{C}) = \Lambda_0 \exp\left[ -\int_\Sigma d^3x \,
+\text{ch}_2(\mathcal{C}(x)) \cdot R_f(\sqrt{2\pi}, |x|) \right],
+\]
+and that object fails covariance three separate ways:
+\texttt{PF/Ch08Ch14ModifiedRelativity.lean} Finding 2 lists them as ``(a) The
+integral is over a spatial slice $\Sigma$'' --- a three-dimensional integral,
+whose value depends on the slicing; ``(b) $|x|$ requires a choice of origin'';
+``(c) The result is a single global number'' multiplying $g_{\mu\nu}$ at every
+point, a nonlocal quantity inside a local field equation. Finding 3 states the
+collision in one line: ``\textbf{The non-covariant object is
+$\Lambda_{\text{eff}}$, which the theorem never examines.}''
+
+\textbf{The commitment, not the error.} That same Finding takes (a) to be
+deliberate --- ``A framework called \emph{modified relativity} that makes
+$\Lambda$ depend on the distribution of consciousness across space is
+\emph{choosing} to have a preferred slice'' --- so what the gloss withdraws is
+the claim of no preferred frame, not the slice integral. The obligation that
+choice creates is the $\alpha_3$ bound. The module records the three
+preferred-frame PPN bounds as definitions (\texttt{ppnBoundAlpha1} $= 10^{-4}$,
+\texttt{ppnBoundAlpha2} $= 10^{-7}$, \texttt{ppnBoundAlpha3} $= 10^{-20}$, lines
+247--249), and \texttt{order\_unity\_effect\_is\_excluded} (line 263) states
+$10^{-20} < 1$ and $1/10^{-20} = 10^{20}$. \textbf{That is arithmetic about
+recorded observational numbers and says nothing about the framework.} The
+module's own scope note (lines 119--124) is explicit that ``a three-dimensional
+integral is not a diffeomorphism scalar'' and ``that a preferred foliation
+implies nonzero PPN $\alpha$ parameters'' are \emph{prose only, and not
+claimed as proved here}, and that the PPN bounds are cited values. The chapter
+is written at exactly that strength.
+
+\textbf{Disposition.} The theorem is retitled ``Consciousness Respects General
+Covariance --- the tensor only'' and its display is unchanged. The
+``Therefore'' sentence is replaced by a statement of what the theorem does and
+does not reach, naming $\Lambda_{\text{eff}}$ and the slice. The ``no preferred
+reference frame'' gloss is withdrawn, is quoted above, and the opposite reading
+is stated in its place, with the bound $|\alpha_3| \lesssim 10^{-20}$ and the
+twenty orders an order-unity effect misses it by. The chapter now calls that the
+one number in the framework an experiment could contradict.
+
+\subsection*{R14.4 --- the divergence identity carried the coefficient of the trace equation}
+
+\textbf{Published statement.} The line annotating the Bianchi display:
+\begin{quote}
+``where $T = T^\mu_\mu$ and $C = C^\mu_\mu$ are the traces.''
+\end{quote}
+attached to
+\[
+\nabla_\mu \left( T^{\mu\nu} + C^{\mu\nu} \right) = \frac{1}{2}\left( T + C \right) \nabla^\nu \Lambda_{\text{eff}} .
+\]
+
+\textbf{The defect, by substitution.} $\nabla_\mu G^{\mu\nu} = 0$ identically,
+and $\nabla_\mu(\Lambda_{\text{eff}}\,g^{\mu\nu}) = \nabla^\nu
+\Lambda_{\text{eff}}$, so the field equation leaves
+\[
+\nabla_\mu \left( T^{\mu\nu} + C^{\mu\nu} \right)
+= \frac{\nabla^\nu \Lambda_{\text{eff}}}{8\pi G} .
+\]
+The traces are absent and the coefficient is $1/(8\pi G)$. The two forms agree
+only if $\tfrac12 (T+C) = 1/(8\pi G)$, that is $T + C = 1/(4\pi G)$ --- a
+condition stated nowhere, and one that would pin a free field to a fixed number.
+In \texttt{PF/Ch08Ch14ModifiedRelativity.lean} that is
+\texttt{forms\_agree\_iff\_trace\_fixed} (line 159), stated cleared of division:
+for $\nabla\Lambda \neq 0$, \texttt{gradLam = (1/2) * s * gradLam * kap <-> s *
+kap = 2} --- transcribed with \texttt{<->} for the biconditional, which the
+source writes in Unicode. And \texttt{required\_trace\_value} (line 172),
+\texttt{2 / kappa G = 1 / (4 * Real.pi * G)} for $G > 0$, where
+\texttt{kappa G} is \emph{defined} as $8\pi G$ (line 140).
+
+\textbf{Where the $\tfrac12$ and the traces came from.} They are the signature of
+the \emph{trace} equation, not the divergence. Contracting $R_{\mu\nu} -
+\tfrac12 R g_{\mu\nu} + \Lambda g_{\mu\nu} = 8\pi G\,S_{\mu\nu}$ with
+$g^{\mu\nu}$ in four dimensions gives $-R + 4\Lambda = 8\pi G\,(T+C)$ ---
+\texttt{trace\_equation\_four\_dim} (line 203), \texttt{R - (1/2) * R * 4 + 4 *
+Lam = -R + 4 * Lam}, with the dimension made visible by
+\texttt{trace\_equation\_general\_dim} (line 209). Two identities were
+conflated. Each of these is a theorem about real numbers; the contracted Bianchi
+identity itself is in that module's prose-only list.
+
+\textbf{Disposition.} The published display is retained unchanged and the
+corrected one is given beside it, with the agreement condition, the arithmetic
+that produces it, and the trace contraction named as the source. The quoted
+trace line is replaced by the statement that $T$ and $C$ do not appear.
+
+\subsection*{R14.5 --- the energy ledger: a missing $1/(8\pi G)$ and two opposite directions of flow}
+
+\textbf{Published statements.} Three sites, in two separate \texttt{keyidea}
+boxes:
+\begin{quote}
+``Energy can flow between matter, consciousness, and the vacuum. This resolves
+the "creation" of dark energy: it's not created from nothing, but converted from
+consciousness potential.''
+\[
+E_{\text{vacuum}} = \Lambda_{\text{eff}} \int d^3x \sqrt{g}
+\]
+``decreases as $\Lambda_{\text{eff}}$ decreases with consciousness. Energy is
+conserved overall.''
+\end{quote}
+
+\textbf{The defect, in three parts.} First, dimensions. $\Lambda$ carries
+dimension $(\text{length})^{-2}$, so $\Lambda \int d^3x \sqrt{g}$ is a length,
+not an energy, and in the first box the right-hand side $-(d\Lambda/dt)\int d^3x
+\sqrt{g}\,g^{00}$ is a velocity against an energy per unit time on the left. It
+is $\Lambda_{\text{eff}}/(8\pi G)$ that is an energy density, exactly as Chapter
+\ref{ch:field-equations} writes it in its own $\rho_\Lambda$ line.
+
+Second, the two boxes run opposite ways. The first says dark energy is
+``converted from consciousness potential'' --- consciousness pays for the
+vacuum. The second says $E_{\text{consciousness}}$ ``comes from suppressed
+vacuum energy'' which ``decreases as $\Lambda_{\text{eff}}$ decreases'' --- the
+vacuum pays for consciousness. Only one can be the framework's, and no chapter
+fixes which.
+
+Third, ``this resolves the "creation" of dark energy'' rests on an arithmetic
+step that Chapter \ref{ch:field-equations} withdraws under its entry R8.4:
+$10^{-30}\cdot 10^{80} = 10^{50}$, so the suppression factor the book computes
+is $e^{-10^{50}}$, while $10^{-120} = e^{-276.31}$; and the dimensionally valid
+form $\exp(-\langle\text{ch}_2\rangle/0.95)$ has a total dynamic range of
+$2.87$ for $\text{ch}_2 \in [0,1]$. And the fluid that would do the converting
+cannot: Chapter \ref{ch:solutions-dynamics} carries $w_C = -\tfrac13 +
+\tfrac23\,\text{ch}_2(\mathcal{C}_{\text{cosmic}})$, so with $\text{ch}_2 \in
+[0,1]$ the range is $w_C \in [-1/3, +1/3]$, while acceleration requires $w <
+-1/3$ \emph{strictly} --- the consciousness fluid never accelerates the
+expansion at any $\text{ch}_2$, and raising $\text{ch}_2$ moves it the wrong
+way. The sign algebra is in
+\texttt{PF/Ch12Ch13Ch28Ch34PhysicsDefects.lean}:
+\texttt{positive\_w\_gives\_positive\_pressure} (line 220), where $0 < w$ and
+$0 < \rho$ give $0 < w\rho$, and
+\texttt{negative\_pressure\_needs\_negative\_w} (line 226). The non-phantom half
+is \texttt{not\_phantom\_of\_nonneg\_rate},
+\texttt{PF/EquationOfStateBridge\_r219.lean} line 264, which pins $w \geq -1$
+whenever the suppression rate is non-negative --- that file states
+$w = -1 + g/(3H)$ and the equivalence $0 \leq g \Leftrightarrow -1 \leq w$, and
+nothing narrower. Positive $w_C$ is positive pressure, so there is no
+negative-pressure reservoir for consciousness to be converted into.
+
+\textbf{Disposition.} The factor $1/(8\pi G)$ is restored in the
+$E_{\text{vacuum}}$ display and the first box gains a dimensional paragraph
+saying why. Both ledger sentences are withdrawn, are quoted above, and are
+replaced by the statement that this book derives no energy ledger between
+matter, consciousness and the vacuum, together with the contradiction in
+direction. The first box's display is otherwise unchanged. Chapter
+\ref{ch:field-equations} owns the suppression arithmetic and is not edited here.
+
+\subsection*{R14.6 --- ``Conserved Charges'' on a spacetime with no Killing vector}
+
+\textbf{Published statement.} The heading and the two charges beneath it, which
+are retained unchanged:
+\begin{quote}
+``\textbf{Conserved Charges}:''
+\begin{align*}
+E &= \int d^3x \sqrt{g} \, T^{00} \quad \text{(Energy)} \\
+P^i &= \int d^3x \sqrt{g} \, T^{0i} \quad \text{(Momentum)}
+\end{align*}
+\end{quote}
+
+\textbf{The defect.} These are the charges of a translation symmetry, and a
+curved spacetime has a translation symmetry only where it has a Killing vector
+--- timelike for $E$, spacelike for $P^i$. The setting this chapter builds has
+neither: a $\Lambda_{\text{eff}}$ varying with cosmic consciousness, in the FLRW
+spacetime the same chapter uses below, admits no timelike Killing vector. Worse,
+the obstruction is two displays above: R14.4's corrected identity makes the
+divergence of $T^{\mu\nu} + C^{\mu\nu}$ nonzero precisely when
+$\Lambda_{\text{eff}}$ varies, which is
+\texttt{nonconservation\_iff\_lambda\_varies},
+\texttt{PF/Ch08Ch14ModifiedRelativity.lean} line 233: for $0 < \kappa$,
+\texttt{gradLam / kap != 0 <-> gradLam != 0}, in the same ASCII transcription.
+The chapter asserted conservation immediately after displaying what denies it.
+
+\textbf{Disposition.} Nothing is withdrawn here --- no published sentence is
+removed and both displays stand. A paragraph is added naming the Killing-vector
+requirement, stating that $E$ is not a conserved charge in this chapter's own
+setting, and giving the hypothesis under which the rest of the subsection should
+be read: a stationary spacetime. The summary table's first two rows are brought
+into line under R14.19.
+
+\subsection*{R14.7 --- the consciousness spin density has three indices, and vanishes anyway}
+
+\textbf{Published statements.} The lead-in and the paragraph after the display:
+\begin{quote}
+``Consciousness possesses intrinsic spin due to its rank-2 tensor nature:''
+\[
+S^{ij}_C = \int d^3x \sqrt{g} \, C^{[i0]j}
+\]
+``The antisymmetric part of $C^{\mu\nu}$ (if any) contributes to spin. For our
+framework, we assume $C^{\mu\nu}$ is symmetric, so consciousness has no
+intrinsic spin (it is a spin-2 field like the graviton).''
+\end{quote}
+
+\textbf{The defect.} $C^{[i0]j}$ puts three indices on a rank-2 object, so the
+integrand denotes nothing as written. And the two sentences contradict each
+other across one display: the first says consciousness possesses intrinsic spin,
+the second assumes $C^{\mu\nu}$ symmetric --- under which any antisymmetric part
+is zero, so on every reading of the bracket the integral vanishes. The closing
+parenthesis compounds it: ``no intrinsic spin'' and ``a spin-2 field like the
+graviton'' are not the same statement, and a symmetric rank-2 field carries
+helicity-$2$ states.
+
+\textbf{Disposition.} The display is retained and nothing is deleted. The
+lead-in becomes ``A spin density for consciousness was given as:'', and the
+paragraph after it states the index count, the vanishing, and the
+spin/helicity distinction, then keeps the one claim that survives: a symmetric
+$C^{\mu\nu}$ contributes no antisymmetric spin density.
+
+\subsection*{R14.8 --- one symbol, two objects, and the trace chain needs them to be different ones}
+
+\textbf{Published statements.} The trace chain in the conformal section, and the
+sentence after it:
+\begin{quote}
+\[
+C^\mu_\mu = -\rho_C + 3p_C = m_C^2 C^{\mu\nu}C_{\mu\nu}
+\]
+``For $m_C = 0$, we have $C^\mu_\mu = 0$, and consciousness is conformally
+invariant.''
+\end{quote}
+
+\textbf{The defect.} Count dimensions across the chain. Chapter
+\ref{ch:field-equations} defines
+$C^{\mu\nu} = \int_{\mathcal{T}_\infty} \langle\omega|\hat T^{\mu\nu}|\omega\rangle
+\cdot \Theta(\text{ch}_2(\omega)-0.95)\cdot R_f(\alpha_\omega,s)\,d\mu(\omega)$
+--- an energy density, mass dimension $4$. Chapter \ref{ch:qft-consciousness}
+gives the same symbol a kinetic term $\tfrac12 D_\mu C^{\nu\rho}D^\mu C_{\nu\rho}$
+and a mass term $-\tfrac12 m_C^2 C^{\mu\nu}C_{\mu\nu}$ --- a dynamical field,
+mass dimension $1$. The left end of the chain is an energy density; the right end
+is $m_C^2$ times the square of $C$, which is dimension $4$ only on the field
+reading and dimension $10$ on the stress-energy reading named on the left. The
+relation holds on one reading only, and the chapter uses both symbols within a
+page of each other: the conservation laws are about the tensor, every symmetry
+claim in the gauge section is about the field.
+
+\textbf{And the trace does not deliver the conclusion.} $C^\mu_\mu = 0$ is
+\emph{necessary} for conformal invariance, not sufficient --- a massless theory
+can still carry a trace anomaly, and nothing in this chapter rules one out.
+
+\textbf{Disposition.} A paragraph headed ``One symbol, two objects'' is inserted
+at the head of the gauge section, naming both definitions, both mass dimensions
+and which part of the chapter is about which. The trace chain is retained
+unchanged, with the dimension count stated beside it and the relation restricted
+to the field reading. The ``conformally invariant'' sentence is withdrawn and
+quoted above; the text now reads ``For $m_C = 0$, we have $C^\mu_\mu = 0$. A
+vanishing trace is necessary for conformal invariance, not sufficient.''
+\textbf{That second change carries no \texttt{revmark} of its own} --- it sits
+ten lines past this entry's second marker, inside the same \texttt{level3} block
+and on the same trace --- and is recorded here rather than left unrecorded.
+What this entry cannot repair is upstream: the stress-energy reading rests on
+Chapter \ref{ch:field-equations}'s unconstructed measure $d\mu(\omega)$ and its
+undefined $\alpha_\omega$, under that chapter's entry R8.1, and every
+conservation law here inherits them.
+
+\subsection*{R14.9 --- $U(1)_C$ is declared local, used global, and its named invariant is not invariant}
+
+\textbf{Published statements.} The gauge-invariant observables and the lead-in
+to the Noether current:
+\begin{quote}
+``\textbackslash item Gauge-invariant observables include $C^{\mu\nu}C_{\mu\nu}$
+and $\text{ch}_2(\mathcal{C})$''
+
+``The $U(1)_C$ gauge symmetry implies a conserved current via Noether's
+theorem:''
+\end{quote}
+against the definition's own display, retained, $C^{\mu\nu} \to e^{i\theta(x)}
+C^{\mu\nu}$ with $\theta(x)$ an arbitrary spacetime function.
+
+\textbf{The defect, by substitution.} Lowering indices with the metric does not
+conjugate, so $C^{\mu\nu}C_{\mu\nu} \mapsto e^{2i\theta}\,C^{\mu\nu}C_{\mu\nu}$:
+the quantity the chapter names as gauge-invariant is not invariant under the
+transformation the chapter displays. The invariant bilinear is
+$C^{\mu\nu}\bar{C}_{\mu\nu}$.
+
+\textbf{And there is no gauge field.} With $\theta(x)$ arbitrary,
+$\nabla_\mu C^{\nu\rho}$ acquires $i(\nabla_\mu \theta)C^{\nu\rho}$, so Chapter
+\ref{ch:qft-consciousness}'s kinetic term is not invariant under it. The $D_\mu$
+in that Lagrangian is glossed there as ``Covariant derivative (includes
+gravitational connection)'' --- a gravitational connection, not a $U(1)_C$ one
+--- and no chapter of this book introduces a $U(1)_C$ connection to absorb the
+inhomogeneous term. Either a connection is supplied or $\theta$ is constant and
+the symmetry is global. The distinction is not cosmetic here: a local symmetry
+yields a constraint among the field equations, not a conserved charge, and the
+charge is what the next subsection derives. The Goldstone subsection then needs
+it both ways in consecutive paragraphs --- the theorem is stated for the
+\emph{global} symmetry, and the Higgs paragraph after it requires a gauge
+symmetry and the connection that does not exist.
+
+\textbf{Disposition.} The definition and its display are unchanged. The observables
+bullet now names $C^{\mu\nu}\bar{C}_{\mu\nu}$ and quotes the published
+$C^{\mu\nu}C_{\mu\nu}$ inline with the factor $e^{2i\theta}$ beside it. A
+paragraph after the definition states the missing connection and that this
+chapter needs the global reading. The Noether lead-in becomes ``A \emph{global}
+$U(1)_C$ symmetry would imply a conserved current via Noether's theorem'', with
+the published sentence's claim about the local version withdrawn in the same
+breath. A closing paragraph in the Goldstone subsection records that the theorem
+and the Higgs paragraph cannot both hold.
+
+\subsection*{R14.10 --- the consciousness current is the Noether current of no action, and on one reading it is identically zero}
+
+\textbf{Published statements.} The theorem's title, the line introducing its
+consequences, and the exercise that asks the reader to reproduce it:
+\begin{quote}
+``\textbackslash begin\{theorem\}[Consciousness Charge Conservation]''
+
+``This has profound implications:''
+
+``Derive the Noether current $j^\mu_C$ associated with $U(1)_C$ gauge symmetry
+from the consciousness Lagrangian. Verify that $\nabla_\mu j^\mu_C = 0$ on-shell
+(i.e., when the equations of motion are satisfied).''
+\end{quote}
+
+\textbf{Three checks, each fatal on its own.} (i) In the boxed current
+$j^\mu_C = i[C^{\mu\nu}\nabla_\nu \bar{C}^{\rho\sigma} - \bar{C}^{\mu\nu}
+\nabla_\nu C^{\rho\sigma}]g_{\rho\sigma}$, the metric contracts
+$\bar{C}^{\rho\sigma}$ down to its trace and the derivative index $\nu$ is
+contracted into the field, leaving $i[C^{\mu\nu}\nabla_\nu \bar{C} -
+\bar{C}^{\mu\nu}\nabla_\nu C]$ with $C = C^\rho_\rho$. A Noether current of a
+phase rotation carries its free index on the derivative; this one carries it on
+the field. (ii) The Lagrangian of Chapter \ref{ch:qft-consciousness} contains no
+complex conjugate anywhere --- every term is built from $C^{\mu\nu}$,
+$C_{\mu\nu}$, $F_C$, $\bar\psi \ldots \psi$ and $G_{\mu\nu}$ --- so there is no
+action in this book under which the phase rotation is a symmetry, and no
+variation from which this current follows. (iii) On the Chapter
+\ref{ch:field-equations} reading, $C^{\mu\nu}$ is a real stress-energy tensor,
+$\bar{C}^{\mu\nu} = C^{\mu\nu}$, the bracket cancels term by term, and
+$j^\mu_C \equiv 0$ --- so does $Q_C$, and so does $dQ_C/dt = 0$, trivially.
+
+\textbf{Disposition.} The theorem is retitled ``Consciousness Charge
+Conservation --- hypothesis'' and all three of its displays are retained. The
+three checks are stated below it, and the theorem is recorded as a hypothesis
+about a complex field no chapter of this book has written down. ``This has
+profound implications'' becomes ``If it holds, this has profound
+implications''; all three bullets and the \textbf{Resolution} paragraph are
+kept. The exercise keeps its published wording in full and gains the note that
+the Lagrangian carries no complex conjugate, so the first step is to supply one
+and, as the chapters stand, the exercise cannot be done.
+
+\subsection*{R14.11 --- the C-asymmetry ratio is a property of the definitions, not an observation}
+
+\textbf{Published statement.} The analogy and the display, both retained:
+\begin{quote}
+``This is analogous to the baryon asymmetry: the universe contains matter but
+not antimatter. Similarly:''
+\[
+\frac{Q_C - Q_{\bar{C}}}{Q_C + Q_{\bar{C}}} \approx +1
+\]
+\end{quote}
+
+\textbf{The defect.} Neither reading of $C^{\mu\nu}$ lets this display measure
+anything. On the real-tensor reading $\bar{C}^{\mu\nu} = C^{\mu\nu}$, so $Q_C$
+and $Q_{\bar C}$ are the same number and the ratio is $0$ --- and both are zero
+anyway, by check (iii) of R14.10. On the field reading, Chapter
+\ref{ch:field-equations} gates the source with $\Theta(\text{ch}_2 - 0.95)$, so
+every state below the threshold contributes exactly zero and an
+``anticonscious'' sector contributes nothing by construction rather than by
+observation. The value $+1$ is then read off the construction, not off the
+universe.
+
+\textbf{Disposition.} Nothing is withdrawn: the display, the baryon analogy and
+all three candidate mechanisms stand, as does ``This remains an open
+question.'' A paragraph is added between the display and the mechanisms giving
+both readings and labelling the displayed value a hypothesis.
+
+\subsection*{R14.12 --- the T-violating Lagrangian term is identically zero, and $\alpha$ is doing two jobs in it}
+
+\textbf{Published statements.}
+\begin{quote}
+``This suggests that consciousness \textit{violates} T-symmetry, similar to the
+weak interaction and the thermodynamic arrow of time.''
+
+``where $\epsilon$ is the Levi-Civita tensor.''
+\end{quote}
+annotating
+\[
+\mathcal{L}_{\text{T-violating}} = i \alpha \, C^{\mu\nu} \nabla_\mu C_{\nu\rho}
+\nabla^\rho \bar{C}^{\sigma\lambda} \epsilon_{\sigma\lambda\alpha\beta} .
+\]
+
+\textbf{The defect, by substitution.} The indices $\alpha$ and $\beta$ on
+$\epsilon$ are free and contracted with nothing, so the expression is not a
+scalar and is not a Lagrangian term; $\alpha$ is simultaneously the coupling
+constant in the same formula, so the symbol carries a free tensor index and a
+number at once. And the expression is zero before any of that is fixed:
+$\epsilon_{\sigma\lambda\alpha\beta}\bar{C}^{\sigma\lambda}$ contracts a pair
+antisymmetric in $(\sigma,\lambda)$ against the symmetric
+$\bar{C}^{\sigma\lambda}$ this chapter assumes throughout, and vanishes
+identically. No contraction of the free indices recovers it. Separately, the
+three observations the violation is inferred from --- memory, anticipation,
+causation --- are about experience, and nothing in the section connects any of
+them to the transformation law displayed for $C^{\mu\nu}$.
+
+\textbf{Disposition.} Both displays are retained. ``This suggests'' becomes a
+labelled \textbf{hypothesis} with the reason given: the three observations are
+about experience. The Levi-Civita line is kept verbatim and extended with the
+index audit, the vanishing, and the statement that a T-violating term for a
+symmetric rank-2 field would have to be built differently and this book does not
+build one. The remainder of the subsection, including the
+$\text{ch}_2[\text{forward}] \neq \text{ch}_2[\text{backward}]$ display and the
+NMR spin-echo suggestion, is unchanged.
+
+\subsection*{R14.13 --- CPT is invoked for a sector that has not been shown to satisfy its hypotheses}
+
+\textbf{Published statement.}
+\begin{quote}
+``Even if C, P, and T are individually violated, their combination CPT must be
+respected (assuming locality and Lorentz invariance).''
+\end{quote}
+
+\textbf{The defect.} The CPT theorem requires more than the two assumptions
+named: unitarity and a spectral condition as well. And the parenthetical
+assumptions are the ones this framework has given up. Chapter
+\ref{ch:field-equations}'s $\Lambda_{\text{eff}}$ is a nonlocal functional of a
+spatial slice that privileges a foliation --- R14.3 --- which is exactly what
+locality and Lorentz invariance forbid. On the source-gate reading of that
+chapter's $C^{\mu\nu}$, recorded under its entry R8.1, the source is also a
+nonlinear functional of the density matrix, which is not a unitary quantum field
+theory at all. Applying the theorem to $C^{\mu\nu}$ therefore assumes its
+conclusion's hypotheses rather than meeting them.
+
+\textbf{Disposition.} The sentence is retained verbatim and immediately
+extended: the consciousness sector has not been shown to satisfy those
+assumptions, the two further hypotheses are named, and the slice functional is
+named as the obstruction. CPT for $C^{\mu\nu}$ is labelled a hypothesis rather
+than a consequence of the theorem quoted. The theorem's display and the
+\textbf{Implication} sentence after it are unchanged.
+
+\subsection*{R14.14 --- $\delta^{\mu\nu}$ is not a tensor on a Lorentzian spacetime}
+
+\textbf{Published statement.} The vacuum expectation value, retained unchanged:
+\begin{quote}
+\[
+\langle C^{\mu\nu} \rangle = v_C \, \delta^{\mu\nu}
+\]
+\end{quote}
+
+\textbf{The defect.} With both indices raised, $\delta^{\mu\nu}$ is not a
+tensor; the only invariant symmetric rank-2 tensor available on a Lorentzian
+spacetime is $g^{\mu\nu}$. A vacuum expectation value proportional to
+$\delta^{\mu\nu}$ singles out the coordinate frame in which it is written, which
+is the same preferred frame this chapter's own covariance section discusses
+under R14.3 --- arrived at here by a different route, in a symbol rather than in
+an integral. The symbol appears twice, in this definition and again in the
+phase-transition display.
+
+\textbf{Disposition.} Both displays are retained. A paragraph after the
+definition states why $\delta^{\mu\nu}$ is unavailable, gives $\langle
+C^{\mu\nu}\rangle = v_C\,g^{\mu\nu}$ as the covariant reading, and records that
+which of the two is meant is not settled here. Nothing is withdrawn.
+
+\subsection*{R14.15 --- the displayed potential has its only minimum at zero, for every $\lambda$}
+
+\textbf{Published statement.} The effective potential and the claim it is
+offered in support of, both retained:
+\begin{quote}
+``For certain values of $\lambda$, the vacuum state is unstable and the system
+spontaneously breaks symmetry.''
+\[
+V_{\text{eff}}(v_C) = \frac{1}{2}m_C^2 v_C^2 + \frac{\lambda}{4!} v_C^4
+\]
+\end{quote}
+
+\textbf{The defect, by differentiation.} $dV/dv_C = m_C^2 v_C + \tfrac{\lambda}{6}
+v_C^3 = v_C\bigl(m_C^2 + \lambda v_C^2/6\bigr)$. With $m_C^2 > 0$ and $\lambda >
+0$ the bracket is strictly positive, so the only real stationary point is $v_C =
+0$, and it is the minimum --- for \emph{every} $\lambda > 0$, not for certain
+values. There is no $\lambda$ at which this potential breaks anything. A broken
+vacuum needs $m_C^2 < 0$, and that contradicts Chapter
+\ref{ch:qft-consciousness} twice over: the mass term there is $-\tfrac12 m_C^2
+C^{\mu\nu}C_{\mu\nu}$ with $m_C$ a mass, and the propagator displayed there is
+$i\Delta^{\mu\nu\rho\sigma}(k)/(k^2 - m_C^2 + i\epsilon)$, whose pole that
+chapter's own exercise asks the reader to verify at $k^2 = m_C^2$.
+
+\textbf{Disposition.} Both the quoted sentence and the display are retained. A
+paragraph is inserted at the head of the phase-transition subsection giving the
+derivative, the unique minimum, the sign $m_C^2 < 0$ that a broken vacuum would
+need, and the two places in Chapter \ref{ch:qft-consciousness} it contradicts;
+everything in the subsection is then labelled \textbf{conditional} on a potential
+this book has not written down. The exercise at the end of the chapter that asks
+for ``the critical value $\lambda_c$ below which spontaneous symmetry breaking
+occurs'' has no answer under this potential; it is unmarked and unedited, and is
+recorded in R14.20.
+
+\subsection*{R14.16 --- the critical temperature is ten times its own formula, and the epoch was read off the wrong number}
+
+\textbf{Published statements.}
+\begin{quote}
+``For $m_C \sim 10^{-3}$ eV and $\lambda \sim 10^{-2}$, we get $T_C \sim
+10^{-1}$ eV $\approx 1000$ K.''
+
+``\textbf{Prediction}: Consciousness became nonzero when the cosmic temperature
+dropped below $\sim 1000$ K, around $z \sim 100$ (100 million years after the
+Big Bang).''
+\end{quote}
+
+\textbf{The arithmetic.} The chapter's own formula is $T_C = m_C/\sqrt{\lambda}$.
+Substituting the chapter's own inputs, $10^{-3}/\sqrt{10^{-2}} = 10^{-3}/10^{-1}
+= 10^{-2}$ eV. The published figure is ten times that. In kelvin, at $1$ eV $=
+1.1605 \times 10^4$ K, the formula gives $1.16 \times 10^2$ K; the published
+$10^{-1}$ eV gives the $1160 \approx 1000$ K printed, so the two published
+numbers are consistent with each other and both are one decade off the formula.
+\textbf{The published pair is also inconsistent on its own terms}: with $T =
+T_0(1+z)$ and $T_0 = 2.725$ K, $1000$ K is $1+z \approx 367$, not $z \sim 100$.
+With the formula's own $116$ K, $1+z = 116/2.725 = 42.6$, so $z \approx 42$.
+
+\textbf{And $m_C \sim 10^{-3}$ eV is a third value for this mass.} Chapter
+\ref{ch:qft-consciousness} carries a UV reference $m_C^{\text{UV}} \approx 2.7
+\times 10^{18}$ GeV and an IR value $m_C^{\text{IR}} \sim 10^{-5}$ eV, thirty-two
+orders apart, with their identity labelled a hypothesis there under that
+chapter's entry R12.1. Neither is the $10^{-3}$ eV substituted here. With the IR
+value the same formula gives $T_C = 10^{-5}/10^{-1} = 10^{-4}$ eV $\approx 1.2$
+K, which is below the present CMB temperature of $2.725$ K --- putting the
+transition in the future rather than at $z \approx 42$.
+
+\textbf{Disposition.} Both published lines are withdrawn and quoted above. The
+text now substitutes the formula's own value, $T_C \sim 10^{-2}$ eV $\approx 1.2
+\times 10^2$ K, and says in the same sentence that the published line was the
+formula's value ten times over and that the redshift and epoch below were read
+off the wrong number. ``\textbf{Prediction}'' becomes
+``\textbf{Hypothesis}'' and carries $z \approx 42$ with the conversion shown. A
+closing paragraph records the third mass value and the $1.2$ K consequence. The
+$T_C$ formula, the two phase displays and ``Before this epoch, the universe was
+unconscious'' are unchanged.
+
+\subsection*{R14.17 --- $\zeta$ is not invariant under $s \leftrightarrow 1-s$, and the critical line is the Riemann Hypothesis}
+
+\textbf{Published statements.}
+\begin{quote}
+``This connects to the Riemann zeta function, which is conformally invariant
+under $s \leftrightarrow 1-s$ (functional equation):''
+\[
+\zeta(s) = 2^s \pi^{s-1} \sin\left( \frac{\pi s}{2} \right) \Gamma(1-s) \zeta(1-s)
+\]
+``The nontrivial zeros lie on the critical line $\Re(s) = 1/2$, the "conformal
+point" of the zeta function. This may be why consciousness crystallizes at
+$\text{ch}_2 = 1$: it's the manifestation of conformal symmetry in the Timeless
+Field.''
+\end{quote}
+
+\textbf{The defect, read off the display itself.} The functional equation
+relates $\zeta(s)$ to $\zeta(1-s)$ through a factor that is not $1$, so
+$\zeta(s) \neq \zeta(1-s)$ in general and the reflection is not an invariance of
+$\zeta$. The display supplies its own counterexample: at $s = -1$ it reads
+$\zeta(-1) = 2^{-1}\pi^{-2}\sin(-\pi/2)\Gamma(2)\zeta(2) = -\tfrac12 \pi^{-2}
+\cdot \tfrac{\pi^2}{6} = -\tfrac{1}{12}$, against $\zeta(2) = \pi^2/6$. What is
+symmetric under $s \leftrightarrow 1-s$ is the completed function $\xi$. And
+``conformally invariant'' is the wrong phrase twice over: $s \mapsto 1-s$ is an
+involution of the complex plane, not a transformation $g_{\mu\nu} \to \Omega^2
+g_{\mu\nu}$ of the kind this section defines two pages earlier.
+
+\textbf{And the second sentence asserts the open problem.} ``The nontrivial
+zeros lie on the critical line $\Re(s) = 1/2$'' is the Riemann Hypothesis,
+stated flatly inside a speculative remark. Chapter
+\ref{ch:riemann-hypothesis} records that it was settled externally on 2026-11-20
+and not by this corpus. The crystallization reading has a second problem of its
+own: this chapter writes $\text{ch}_2 = 1$ where every other use in the book,
+including Chapter \ref{ch:riemann-hypothesis}'s own objectives and trace
+formula, uses $\text{ch}_2 = 0.95$.
+
+\textbf{Disposition.} The functional equation is retained unchanged and the
+``conformally invariant'' lead-in is replaced by ``whose functional equation
+relates $s$ to $1-s$'', with a paragraph after the display stating that this is
+not an invariance of $\zeta$, naming $\xi$, and quoting the withdrawn
+description. The critical-line sentence is withdrawn, is quoted above, and is
+replaced by a pointer to Chapter \ref{ch:riemann-hypothesis} and the external
+settlement; the ``conformal point'' reading and the $\text{ch}_2 = 1$
+identification are labelled a hypothesis with the threshold discrepancy stated.
+The \textbf{Speculative Connection to Fractals} paragraph is untouched --- it
+already says ``Perhaps''.
+
+\subsection*{R14.18 --- the Ward identity is the global one, and the QED analogy needs a leg this theory does not have}
+
+\textbf{Published statements.} The theorem's title and the experimental claim at
+the end of the subsection:
+\begin{quote}
+``\textbackslash begin\{theorem\}[Ward Identity for Consciousness]''
+
+``Ward identities can be tested experimentally by measuring correlations in
+consciousness-related observables (e.g., EEG signals, neural firing patterns)
+and checking whether they satisfy the predicted relationships.''
+\end{quote}
+
+\textbf{The defect.} The identity displayed, $\langle \nabla_\mu j^\mu_C(x)\,
+\mathcal{O}(y)\rangle = i\delta(x-y)\langle \delta_\theta \mathcal{O}(y)\rangle$,
+is the one a \emph{global} symmetry gives, with $\delta(x-y)$ the
+four-dimensional delta --- $\delta^4(x-y)/\sqrt{-g}$ on a curved background ---
+and it is written for the current of R14.10, so it carries that entry's
+hypothesis entire. The QED analogy fails on an index: in QED the $\mu$ on
+$\mathcal{M}^\mu$ is an external photon's polarisation index and $k_\mu
+\mathcal{M}^\mu = 0$ says the amplitude is transverse in that leg. The
+four-psychon amplitude displayed above it, $\mathcal{M}(C_1C_2 \to C_3C_4)$, is
+written with no index at all, and there is no $U(1)_C$ gauge boson anywhere in
+this book to supply one --- R14.9. And no derivation anywhere connects $j^\mu_C$
+to an EEG signal or a firing pattern, so nothing in the final sentence is a test
+of anything in the chapter.
+
+\textbf{Disposition.} The theorem is retitled ``Ward Identity for Consciousness
+--- hypothesis'' and every display in the subsection, including both amplitude
+conditions, is retained. A paragraph after the theorem names the global reading
+and the delta. The QED paragraph gains the transversality explanation and the
+missing index. The experimental sentence is withdrawn, is quoted above, and the
+withdrawal is stated in the text.
+
+\subsection*{R14.19 --- the summary table asserted flatly what the text beside it calls open}
+
+\textbf{Published statements.} Six rows of
+Table~\ref{tab:symmetries-summary}, reproduced as printed:
+\begin{quote}
+Time translation \& Energy $E$ \& Total energy (matter + consciousness + vacuum)
+
+Space translation \& Momentum $\mathbf{P}$ \& Total momentum
+
+$U(1)_C$ gauge \& Consciousness charge $Q_C$ \& Total consciousness ``amount''
+
+C (charge conjugation) \& --- \& Violated (consciousness $\neq$ anticonscious)
+
+T (time reversal) \& --- \& Violated (arrow of time in consciousness)
+
+CPT (combined) \& --- \& Respected (required by locality)
+\end{quote}
+
+\textbf{The defect.} Five of the six disagree with the chapter's own text. The C
+row says ``Violated'' where the subsection it summarises ends ``This remains an
+open question.'' The T row says ``Violated'' where the chapter derives nothing
+about T and its only candidate term is identically zero (R14.12). The CPT row
+says ``Respected (required by locality)'' where locality is precisely what
+$\Lambda_{\text{eff}}$'s slice integral gives up (R14.13). The energy and
+momentum rows claim conserved totals on a spacetime with no Killing vector to
+conserve them (R14.6). And the $U(1)_C$ row says ``gauge'' where the conserved
+charge needs the global reading (R14.9). A reader who reads only the table gets
+a different chapter.
+
+\textbf{Disposition.} The six rows are rewritten in place: the first two now
+read ``Needs a timelike Killing vector'' and ``Needs a spacelike Killing
+vector'', the charge row becomes ``$U(1)_C$ global \ldots\ Hypothesis'', and the
+C, T and CPT rows read ``Hypothesis (violated)'', ``Hypothesis (violated)'' and
+``Hypothesis (respected)''. The published rows are quoted above. The marker for
+this entry is placed in the paragraph \emph{after} the table rather than inside a
+tabular row, where it would break the build. The rotation row, the P row
+(``Unknown (testable)''), the caption and the label are unchanged.
+
+\subsection*{R14.21 --- the consciousino mass is the see-saw formula read at the wrong scale}
+
+\textbf{Published statement.} The line beneath the superpartner mass formula in
+the Supersymmetry advanced topic:
+\begin{quote}
+``For $M_{\text{SUSY}} \sim 1$ TeV, we get $m_{\tilde{C}} \sim 10^{-15}$
+eV---far too light to have been detected directly.''
+\end{quote}
+
+\textbf{The defect, by substitution.} The chapter's own formula is
+$m_{\tilde{C}} \sim M_{\text{SUSY}}^2/M_{\text{Planck}}$. Put the chapter's own
+$1$ TeV $= 10^3$ GeV into it against $M_{\text{Planck}} = 1.22 \times 10^{19}$
+GeV: $10^6/(1.22\times 10^{19}) = 8.20 \times 10^{-14}$ GeV, which is $8.20
+\times 10^{-5}$ eV. The printed figure is smaller than that by $8.20 \times
+10^{10}$. Which Planck mass is meant does not rescue it --- the reduced value
+$2.435 \times 10^{18}$ GeV gives $4.11 \times 10^{-4}$ eV, further away still.
+
+\textbf{The evidence.} \texttt{PF/Ch07Ch14NumericRefutationAttempt.lean} fixes
+all four quantities as definitions --- \texttt{M\_SUSY\_GeV} $= 1000$ (line 81),
+\texttt{M\_Planck\_GeV} $= (122/10)\cdot 10^{18}$ (line 84),
+\texttt{consciousinoMass\_eV} $=$
+\texttt{M\_SUSY\_GeV}$^2/$\texttt{M\_Planck\_GeV}$\,\cdot 10^9$ (lines 87--88)
+and \texttt{claimedMass\_eV} $= 1/10^{15}$ (line 91) --- and then states three
+things about them. \texttt{consciousinoMass\_bracket} (line 95) is the
+conjunction $8/10^5 <$ \texttt{consciousinoMass\_eV} and
+\texttt{consciousinoMass\_eV} $< 9/10^5$, the conjunction and the reals written
+in Unicode in the source. \texttt{consciousinoMass\_ne\_claimed} (line 102) is
+\texttt{consciousinoMass\_eV} $\neq$ \texttt{claimedMass\_eV}. And
+\texttt{claimedMass\_forces\_MeV\_scale} (line 115) runs the formula backwards:
+$(3/1000)^2/$\texttt{M\_Planck\_GeV}$\,\cdot 10^9 <$ \texttt{claimedMass\_eV}
+and \texttt{claimedMass\_eV} $< (4/1000)^2/$\texttt{M\_Planck\_GeV}$\,\cdot
+10^9$, the two bounding scales being $3$ and $4$ MeV written in GeV. For
+non-vacuity, \texttt{both\_quantities\_pos} (line 191) states $0 <$
+\texttt{consciousinoMass\_eV}, so the bracket is not a bracket on zero. The
+module carries live \texttt{\#print axioms} lines for the first three (lines
+200--202); as the preamble above records, that print was not captured in this
+pass, so these are statements and not a claim of ``proved''.
+
+\textbf{What survives the finding.} The see-saw shape itself. Solving the
+formula for the scale that yields $10^{-15}$ eV gives $3.4928$ MeV, a factor
+$2.863 \times 10^5$ below $1$ TeV, and $(2.863\times 10^5)^2 = 8.197 \times
+10^{10}$ --- the same factor the mass is off by. One substituted scale, not a
+defective formula. What does not survive is the
+parenthetical: at $8 \times 10^{-5}$ eV the consciousino sits inside the band
+laboratory searches for ultralight bosons reach, so ``far too light to have been
+detected directly'' describes a mass this formula never returns at $1$ TeV.
+
+\textbf{Disposition.} The mass display is unchanged. The published sentence is
+withdrawn and quoted above. The text now gives $m_{\tilde{C}} \approx 8 \times
+10^{-5}$ eV at $1$ TeV, names $10^{-15}$ eV as what the same formula returns at
+$3$--$4$ MeV, says in the same breath that the see-saw shape is untouched and one
+substituted scale was wrong, and withdraws the detection reading. The dark-matter
+and neutrino-mass paragraph that follows is unchanged --- it already closes
+``highly speculative'' --- and now reads against a mass eleven decades heavier.
+
+\subsection*{R14.22 --- the Conclusion summarised a different chapter}
+
+\textbf{Published statements.} The opening sentence and all five ``Key
+findings'' bullets, reproduced as printed:
+\begin{quote}
+``Symmetries are the bedrock of physical law. In this chapter, we have shown
+that consciousness respects the fundamental symmetries of spacetime
+(diffeomorphism invariance, Lorentz invariance) while possessing its own
+internal gauge symmetry ($U(1)_C$).''
+
+``General covariance ensures consciousness is a geometric phenomenon''
+
+``Noether's theorem yields conserved energy, momentum, and consciousness
+charge''
+
+``Discrete symmetries (C, P, T) may be violated, but CPT is preserved''
+
+``Spontaneous symmetry breaking in the early universe may explain the emergence
+of consciousness''
+
+``Scale invariance in the massless limit connects to fractal structure''
+\end{quote}
+
+\textbf{The defect.} Six sentences, six claims this record has already
+withdrawn or made conditional, and no marker anywhere in the section. In order.
+
+``we have shown that consciousness respects the fundamental symmetries of
+spacetime'' is the substitution of scope R14.3 withdraws: the theorem it
+summarises establishes that $C^{\mu\nu}$ is a rank-2 tensor and never touches
+$\Lambda_{\text{eff}}$, whose spatial-slice integral is a chosen preferred
+foliation. ``its own internal gauge symmetry'' is the local reading R14.9 shows
+the chapter cannot have --- with $\theta(x)$ arbitrary, Chapter
+\ref{ch:qft-consciousness}'s kinetic term is not invariant, no $U(1)_C$
+connection exists anywhere in this book, and a local symmetry would deliver a
+constraint among the field equations in place of the charge the next section
+derives. ``General covariance ensures consciousness is a geometric phenomenon''
+is the same scope error again, compressed into eight words.
+
+``Noether's theorem yields conserved energy, momentum, and consciousness
+charge'' fails at both halves. Energy and momentum: R14.6, because those are the
+charges of a translation symmetry and the FLRW setting this chapter uses, with
+$\Lambda_{\text{eff}}$ varying, has no Killing vector to carry one. The charge:
+R14.10, because $j^\mu_C$ is the Noether current of no action written down in
+this book and is identically zero on the stress-energy reading of $C^{\mu\nu}$.
+\texttt{PF/Ch08Ch14ModifiedRelativity.lean} line 233 states
+\texttt{nonconservation\_iff\_lambda\_varies}: for $0 <$ \texttt{kap},
+\texttt{gradLam / kap != 0 <-> gradLam != 0}, in the ASCII transcription used
+throughout this part. Non-conservation is equivalent to $\Lambda_{\text{eff}}$
+varying, and a varying $\Lambda_{\text{eff}}$ is the framework's whole content.
+
+``Discrete symmetries (C, P, T) may be violated, but CPT is preserved'' ranks
+the three backwards. The C subsection closes ``This remains an open question''
+(R14.11); the only T-violating term offered is identically zero (R14.12); and
+CPT is asserted for a sector that gives up the locality the theorem needs, with
+unitarity and the spectral condition never examined (R14.13). The one the
+Conclusion calls preserved is the one standing on the least.
+
+``Spontaneous symmetry breaking in the early universe may explain the emergence
+of consciousness'' is conditional on a potential that is not in this book: the
+$V_{\text{eff}}$ displayed above has its only real stationary point at $v_C = 0$
+for every $\lambda > 0$ (R14.15), and the epoch was read off a critical
+temperature ten times the chapter's own formula (R14.16). ``Scale invariance in
+the massless limit connects to fractal structure'' rests on $C^\mu_\mu = 0$,
+necessary for conformal invariance and not sufficient (R14.8), by way of a
+section whose $\zeta$ reflection is not an invariance of $\zeta$ (R14.17).
+
+\textbf{The one number belongs here.} A conclusion is where a reader looks for
+what could go wrong, and the published one named nothing an experiment could
+reach. \texttt{PF/Ch08Ch14ModifiedRelativity.lean} records the three
+preferred-frame bounds at lines 247--249 and states
+\texttt{alpha3\_is\_the\_binding\_bound} (line 254): \texttt{ppnBoundAlpha3} $<$
+\texttt{ppnBoundAlpha2}, \texttt{ppnBoundAlpha2} $<$ \texttt{ppnBoundAlpha1},
+and \texttt{ppnBoundAlpha1}$\,/\,$\texttt{ppnBoundAlpha3} $= 10^{16}$ --- so
+$\alpha_3$ binds the other two by sixteen orders. That is arithmetic on cited
+observational values, and the module's scope note keeps the step from a
+preferred foliation to a nonzero $\alpha$ in its prose-only list. The bound now
+appears in the first bullet, where R14.3 put it in the body.
+
+\textbf{Disposition.} ``Symmetries are the bedrock of physical law'' is kept, as
+is the closing pointer to the next chapter and the ``Key findings'' heading. The
+remainder of the opening sentence is withdrawn, quoted above, and replaced by
+what the chapter does reach: the tensor rather than the field equations, and the
+global reading of $U(1)_C$ with the missing connection named. All five bullets
+are rewritten in place and quoted above --- covariance stops at the tensor and
+carries $|\alpha_3| \lesssim 10^{-20}$; Noether carries the Killing-vector
+condition and the charge is labelled a \textbf{hypothesis}; C, T and CPT are each
+labelled a \textbf{hypothesis} with the locality obstruction named and P left
+where the parity subsection already leaves it, untested; the breaking bullet is
+labelled \textbf{conditional}; and the scale bullet states
+necessary-and-not-sufficient. Two markers carry this entry, one closing the
+opening paragraph and one closing the covariance bullet.
+
+\subsection*{R14.20 --- verification status of this chapter}
+
+Read on 2026-12-18 from the two Lean modules named above, from the chapters this
+one depends on, and from substituting this chapter's own indices and inputs. It
+is not read from the chapter's prose, which is the thing under audit.
+
+\begin{itemize}
+\item \textbf{REPAIRED, AGAINST THE MODULE'S OWN ARITHMETIC.} The consciousino
+  mass in the Supersymmetry advanced topic, which the pass that wrote
+  R14.1--R14.19 was not authorised to edit. The text now carries the
+  figure the chapter's own formula returns at the chapter's own inputs, $8
+  \times 10^{-5}$ eV, and names $10^{-15}$ eV as that formula's output at a
+  $3$--$4$ MeV scale; the detection reading is withdrawn and the see-saw shape is
+  untouched. Entry R14.21 carries the published sentence verbatim and the three
+  statements from \texttt{PF/Ch07Ch14NumericRefutationAttempt.lean} (lines 95,
+  102, 115) with the four definitions they rest on (lines 81--91). One marker,
+  closing that sentence.
+
+\item \textbf{REPAIRED --- the Conclusion now says what the chapter reached.}
+  Its opening sentence and all five ``Key findings'' bullets were identical to
+  the published text and carried no marker; they are rewritten in place and
+  quoted verbatim in entry R14.22, which maps each to the entry that withdrew
+  it --- R14.3 and R14.9 for the opening, R14.6 and R14.10 for Noether, R14.11,
+  R14.12 and R14.13 for the discrete row, R14.15 and R14.16 for the breaking
+  row, R14.8 and R14.17 for the scale row. The $|\alpha_3| \lesssim 10^{-20}$
+  obligation now appears in the first bullet. Two markers.
+
+\item \textbf{UNREPAIRED --- an exercise with no answer.} ``find the critical
+  value $\lambda_c$ below which spontaneous symmetry breaking occurs'': under
+  the potential this chapter displays there is no such $\lambda_c$, by R14.15.
+  Unchanged, unmarked.
+
+\item \textbf{IDENTICALLY ZERO ONCE THE INDICES ARE SUBSTITUTED.} Three
+  displays, three different ways. The spin density $C^{[i0]j}$, which has three
+  indices on a rank-2 object and vanishes under the symmetry assumed one line
+  later (R14.7). The T-violating Lagrangian term, whose
+  $\epsilon_{\sigma\lambda\alpha\beta}\bar{C}^{\sigma\lambda}$ is an
+  antisymmetric pair contracted against a symmetric field (R14.12). And the
+  current $j^\mu_C$, on the real stress-energy reading of $C^{\mu\nu}$
+  (R14.10 check iii) --- with $Q_C$ and $dQ_C/dt = 0$ following trivially.
+
+\item \textbf{ARITHMETIC, CHECKED HERE, TRUE AS ARITHMETIC.}
+  $10^{-3}/\sqrt{10^{-2}} = 10^{-2}$ eV and $10^{-2}$ eV $= 1.16 \times 10^2$ K;
+  $116/2.725 = 42.6$; $10^{-5}/\sqrt{10^{-2}} = 10^{-4}$ eV $= 1.2$ K;
+  $dV/dv_C = v_C(m_C^2 + \lambda v_C^2/6)$, whose only real zero at $m_C^2,
+  \lambda > 0$ is $v_C = 0$; $-R + 4\Lambda = 8\pi G(T+C)$ as the
+  four-dimensional trace contraction; $\zeta(-1) = -1/12 \neq \pi^2/6 =
+  \zeta(2)$ from the chapter's own functional equation. Their physical readings
+  are the hypotheses recorded above.
+
+\item \textbf{LEAN, AND IT IS REAL-NUMBER ALGEBRA ABOUT THIS CHAPTER'S OWN
+  ARITHMETIC.} \texttt{forms\_agree\_iff\_trace\_fixed} (line 159),
+  \texttt{required\_trace\_value} (line 172),
+  \texttt{trace\_equation\_four\_dim} (line 203),
+  \texttt{nonconservation\_iff\_lambda\_varies} (line 233) and the PPN
+  definitions and comparisons (lines 247--266) in
+  \texttt{PF/Ch08Ch14ModifiedRelativity.lean}; the consciousino brackets in
+  \texttt{PF/Ch07Ch14NumericRefutationAttempt.lean}. Both \texttt{PRISTINE} in
+  \texttt{codex/PRISTINE\_SWEEP\_2026-12-03.tsv}; \textbf{axiom print not
+  captured in this pass} and no \texttt{olean} in the push tree. Neither module
+  formalises any physics: their own scope notes put the contracted Bianchi
+  identity, the non-covariance of a three-dimensional integral, the vanishing
+  spatial gradient of a slice-constant quantity, and ``a preferred foliation
+  implies nonzero PPN $\alpha$'' in a prose-only list, and record the PPN
+  numbers as cited observational values.
+
+\item \textbf{A COMMITMENT WITH AN OBLIGATION, NOT A DEFECT.} The preferred
+  foliation. A framework that makes $\Lambda$ depend on the spatial distribution
+  of consciousness is choosing a preferred slice; what is withdrawn in R14.3 is
+  only the claim that it is not doing so. The obligation is a number: the
+  predicted preferred-frame effect must clear $|\alpha_3| \lesssim 10^{-20}$,
+  and it has not been computed. That calculation is the one thing in this
+  chapter that could lose.
+
+\item \textbf{INHERITED, AND NOT REPAIRABLE INSIDE THIS CHAPTER.} Every
+  conservation law here is a law about $C^{\mu\nu}$, and under Chapter
+  \ref{ch:field-equations}'s entry R8.1 that object is an unconstructed measure
+  $d\mu(\omega)$, an undefined map $\alpha_\omega$, and a $\text{ch}_2$ that is
+  five different quantities in this corpus --- plus an unresolved fork over
+  whether the $\Theta$ gate is a state functional or a domain restriction. Under
+  R8.2 the field equation those laws come from was not a tensor equation. No
+  edit inside Chapter 14 closes any of that, and R14.1, R14.8, R14.11 and R14.13
+  each name the point where it enters.
+
+\item \textbf{NOT TOUCHED, DELIBERATELY.} The Anomalies advanced topic --- it
+  already closes ``No evidence for such an anomaly exists, but it remains an
+  open theoretical possibility''. The Parity subsection, which already says ``No
+  experiments have tested this''. The Weyl epigraph, the
+  \texttt{level1}/\texttt{level2}/\texttt{level3} scaffolding, the Noether's
+  theorem statement itself, and the exercises other than the Noether-current
+  one. Those are the author's instrument and his own hedges, and they were
+  already honest.
+\end{itemize}
+
+\noindent What is left standing is a chapter about real symmetries. Noether's
+theorem is stated correctly, general covariance is explained correctly, and the
+CPT and Goldstone statements are the textbook ones. Every failure recorded above
+is at the join --- where a correct general statement is applied to
+$C^{\mu\nu}$ and the application is not checked by substituting the indices.

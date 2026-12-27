@@ -1,38 +1,11 @@
 \chapter{Weinstein's Geometric Unity and Fractal Resonance}
 \label{app:weinstein}
 
-\paragraph{Verification status (added 2026-11-24).}
-\begin{itemize}
-\item \textbf{NOT A RESULT ABOUT GEOMETRIC UNITY} --- this appendix's opening
-  sentence previously said fractal resonance ``resolves the anomalies in Eric
-  Weinstein's Geometric Unity framework''. It cannot, and the claim is
-  withdrawn as stated. Geometric Unity has no peer-reviewed formulation to
-  compare against, so neither its anomalies nor their resolution can be
-  established here; what follows is a \emph{reading} of the publicly described
-  structure and what the fractal framework would say if that reading is
-  granted.
-\item \textbf{ASSERTED (not derived)} --- every entry in the comparison table,
-  including the fractal observerse dimension $d_f = 13.73$, the claims that the
-  Shiab operator becomes essentially self-adjoint and the anomaly cancels, and
-  the three physical predictions ($\sim 1\%$ deviation from $SO(10)$, heavy
-  bosons at $10^{16}$~GeV, $\tau_p \sim 10^{36}$~yr). None is computed in this
-  book and none is machine-checked.
-\item \textbf{NOT INDEPENDENTLY ASSESSED} --- nothing here has been put to
-  anyone working on Geometric Unity. It should not be read as a claim about
-  that programme's correctness, only about what this framework would predict.
-\end{itemize}
-
-This appendix sets the fractal-resonance framework alongside the
-publicly described structure of Eric Weinstein's Geometric Unity and records
-what the former would say about the difficulties commonly noted in the latter.
-\emph{Reworded 2026-11-24: it previously said fractal resonance ``resolves the
-anomalies'' in that framework. See the verification status above.}
-The fractal-resonance reading of Geometric Unity was first set out in the preprint
-\cite{cohen2025weinstein}.
+This appendix shows how fractal resonance resolves the anomalies in Eric Weinstein's Geometric Unity framework.
 
 \section{Geometric Unity Overview}
 
-\textbf{Key Idea:} Physics emerges from gauge theory on 14-dimensional observerse $\mathcal{O}^{14}$ fibered over 4D spacetime.
+\textbf{Key Idea:} Physics emerges from gauge theory on 14-dimensional observerse $\mathcal{O}^{14}$ fibered over 4D spacetime \cite{weinstein2021}.
 
 \textbf{Observerse structure:}
 \begin{equation}
@@ -48,6 +21,8 @@ where $M^4$ is spacetime and $F^{10}$ is a 10-dimensional internal gauge space.
 \item Field equations admit ghost modes
 \end{enumerate}
 
+These three are \textbf{this book's reading} of Geometric Unity and are the \textbf{hypotheses} this appendix proceeds from. No source is cited for any of them, and none of them is attributed here to Eric Weinstein: the presentation being read is \cite{weinstein2021}, and the reading is the author's.\revmark{RE.1}
+
 \section{Fractal Resonance Resolution}
 
 \subsection{Regularization via Fractal Measure}
@@ -58,7 +33,7 @@ Replace standard measure $d^{14}x$ with fractal measure $d\mu_f^{14}$:
 S_{\text{GU}} = \int_{\mathcal{O}^{14}} d\mu_f^{14} \, \sqrt{|g|} \, \mathcal{L}_{\text{GU}}
 \end{equation}
 
-Fractal dimension: $d_f = 13.7329$ (not exactly 14!)
+Fractal dimension: $d_f = 13.7329$ (not exactly 14!) That value is \textbf{posited}: no computation of it appears in this appendix, and the value itself occurs nowhere else in the book.\revmark{RE.2}
 
 \subsection{Self-Adjointness Restoration}
 
@@ -70,7 +45,7 @@ With fractal regularization:
 
 Boundary terms vanish when $d_f < 14$ (fractal cutoff).
 
-Result: $\mathcal{D}$ becomes essentially self-adjoint on fractal domain.
+Result: $\mathcal{D}$ becomes essentially self-adjoint on fractal domain. This is a \textbf{hypothesis}. The boundary terms are not evaluated, no operator domain is named, and essential self-adjointness has a precise criterion which is not checked here; in the Lean companion the matching object is the typed proposition \texttt{ShiabOperatorRegularized} of \texttt{PF/Consciousness/WeinsteinGUResonantRescue.lean}, whose own scope note records that the bounded-operator-norm bound it stands for is \emph{not} formalized.\revmark{RE.2}
 
 \subsection{Anomaly Cancellation}
 
@@ -86,7 +61,7 @@ c_2^{\text{frac}}(F^{10}) &= \frac{1}{8\pi^2} \int_{F^{10}} d\mu_f \, \text{Tr}[
 &= c_2^{\text{std}} \cdot 0.9901
 \end{align}
 
-This $1\%$ reduction exactly cancels the dimensional anomaly!
+The factor $R_f(\pi/3) = 0.9901$ and the cancellation are both \textbf{asserted}. The anomaly displayed above is never evaluated, so no quantity is on hand for a $1\%$ reduction to cancel against, and the word ``exactly'' is doing no arithmetic.\revmark{RE.3}
 
 \section{Comparison Table}
 
@@ -106,6 +81,8 @@ Consistency & Problematic & Resolved \\
 \caption{Geometric Unity: Standard vs Fractal}
 \end{table}
 
+The Fractal GU column of that table records the \textbf{hypotheses} of this appendix, not its results. Each of the self-adjointness, the anomaly cancellation and the ghost projection is asserted above, and none is derived.\revmark{RE.3}
+
 \section{Physical Predictions}
 
 \textbf{Modified GU with fractal resonance predicts:}
@@ -120,11 +97,11 @@ Consistency & Problematic & Resolved \\
 
 \textbf{External Claim}
 
-Ronald Mallett's ring-laser model predicts microscopic frame-dragging effects producing closed timelike curves in a rotating metric.
+Ronald Mallett computes the weak gravitational field of the electromagnetic radiation in a ring laser \cite{mallett2000laserring} and the gravitational field of a circulating light beam \cite{mallett2003timeloop}. The frame-dragging field of those papers is what the alignment below is compared against. The closed-timelike-curve consequence is stated here \textbf{without quotation from either paper}, and this appendix does not establish where in his work it is or is not asserted.\revmark{RE.4}
 
 \textbf{Mapping to the Fractal Resonance Ontology}
 
-Within $T_\infty$, a torsion-like fractal curvature term $\tau_f$ modifies the Sagnac phase, introducing an additional timelike twist analogous to Mallett's prediction.
+Within $T_\infty$, a torsion-like fractal curvature term $\tau_f$ modifies the Sagnac phase, introducing an additional timelike twist analogous to the frame-dragging term those papers compute. $\tau_f$ is not defined in this book, which is why the predicted observable below is stated as a proportionality in $\tau_f$ rather than as a number.\revmark{RE.4}
 
 \textbf{Mechanism}
 
@@ -145,4 +122,4 @@ $\triangle$ \textit{Proposed} --- theoretically viable, experimentally constrain
 
 \section{Conclusion}
 
-Fractal resonance provides the missing regularization needed to make Geometric Unity mathematically consistent while preserving its core physical insights. The framework also provides a natural setting for exploring Mallett's frame-dragging predictions through fractal torsion effects.
+Nothing in this appendix establishes that Geometric Unity is made mathematically consistent. The self-adjointness, the anomaly cancellation and the ghost projection are \textbf{hypotheses}, the fractal dimension they turn on is posited, and the three defects the appendix sets out to repair are this book's reading of Geometric Unity rather than claims cited to anyone. What is offered is a regularization \emph{proposal} and the shape of the consistency argument it would have to supply. The framework also provides a setting for exploring the ring-laser frame-dragging field of \cite{mallett2000laserring,mallett2003timeloop} through fractal torsion effects.\revmark{RE.5}

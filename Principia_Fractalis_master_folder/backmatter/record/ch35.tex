@@ -1,0 +1,501 @@
+\section*{Chapter 35 --- Software Architecture and Implementation}
+
+This chapter describes a Python package. The package is not in the repository,
+and most of what the chapter states about it --- memory, runtime, precision,
+licence, citation metadata, test counts --- is either arithmetically impossible
+from the listings printed here or contradicted by the repository's own files.
+Eleven corrections and a status entry follow. Every withdrawn line is quoted
+verbatim below; nothing is deleted.
+
+\textbf{One point of provenance first, because it governs how these entries read.}
+The project's master manuscript carries a dated \emph{Correction (2026-10-03)}
+in its copy of this chapter, and the chapter-audit ledger
+(\texttt{codex/CHAPTER\_AUDIT\_LEDGER\_2026-10-05.md}, line~149) cites that
+correction as settled fact against Chapter~34. Revision~2 is rebuilt from the
+2025-11-08 published text, and
+\texttt{diff} of \texttt{chapters/ch35\_software.tex} against that baseline is
+\emph{empty}: this chapter carried no such correction, and
+\texttt{grep '2026-10-03'} over the Revision~2 chapter tree returns zero
+matches. The arithmetic of that correction is independently re-derived here and
+lands in the text itself, at the lines it concerns. Where the master pass left a
+named line standing, or changed a line it should not have, this record says so
+--- see R35.4 and R35.6.
+
+\subsection*{R35.1 --- the prerequisites point at the wrong chapters}
+
+\textbf{Published statement.}
+\begin{quote}
+``\textbf{Prerequisites:} Chapters 29-30 (Numerical Methods and Verification)''
+\end{quote}
+
+\textbf{The defect.} In \texttt{main.tex} the numerical-methods and verification
+chapters are the 33rd and 34th inputs, titled \emph{High-Precision Numerical
+Methods} and \emph{Computational Verification Protocols}. Chapters 29 and 30 of
+this book are \emph{Observational Tests} and \emph{Clinical Consciousness}. The
+offset of four is the same one that left this chapter's own summary label
+reading \texttt{sec:summary-ch31}.
+
+\textbf{Disposition.} The line now reads ``Chapters \texttt{\textbackslash
+ref\{ch:numerical-methods\}} and \texttt{\textbackslash ref\{ch:verification\}}
+(High-Precision Numerical Methods; Computational Verification Protocols)'', so
+the numbers are resolved by \LaTeX{} and cannot rot again. Both labels exist, at
+line~2 of each of those two chapters.
+
+\subsection*{R35.2 --- the package this chapter documents is not in the repository}
+
+\textbf{Published statements.} Nine sites. Reproduced in full:
+\begin{quote}
+``\textbf{Why this matters:} Open-source software enables collective progress.
+This chapter provides the complete implementation allowing anyone to reproduce,
+extend, and build upon this work.''
+
+``Full API documentation generated with Sphinx:''
+
+``\textbf{Reproducibility First}: Every result independently verifiable''
+(withdrawn clause carried at R35.11)
+
+``The software is complete, tested, and ready for use. The journey continues:''
+\end{quote}
+and these lines:
+\begin{verbatim}
+# Run verification suite
+\item \texttt{tests/}: 47 unit tests, 90\%+ coverage
+\item \texttt{tests/integration/}: Full verification protocols
+\item Sphinx-generated API docs
+\item Jupyter notebook tutorials
+\item Video walkthroughs (YouTube channel)
+\item \textbf{Test Everything}: 90\%+ coverage, continuous integration
+\end{verbatim}
+
+\textbf{The evidence, as a naming sweep.} Run over
+\texttt{pf-push-20261120} (the published code tree), excluding only
+\texttt{.git}: 381 \texttt{.py} files exist, none of them under a directory
+named \texttt{principia\_fractalis}. Searched by name, each of the fourteen
+module files this chapter's directory tree lists --- \texttt{precision.py},
+\texttt{operators.py}, \texttt{solvers.py}, \texttt{zeta.py}, \texttt{zeros.py},
+\texttt{spectral.py}, \texttt{fractals.py}, \texttt{polylog.py},
+\texttt{ch2.py}, \texttt{neural.py}, \texttt{eeg.py},
+\texttt{integration.py}, \texttt{parallel.py}, \texttt{plotting.py} --- returns
+\textbf{nothing}, as do \texttt{conftest.py}, \texttt{setup.py},
+\texttt{pyproject.toml}, \texttt{requirements.txt} and any Sphinx
+\texttt{conf.py}. Searched by identifier across all 381 files,
+\texttt{set\_precision}, \texttt{find\_riemann\_zero}, \texttt{FractalOperator}
+and \texttt{sierpinski\_gasket} appear in \textbf{zero} of them;
+\texttt{compute\_ch2} appears in three, none inside a package of that name. The
+only \texttt{tests} directory in the tree is
+\texttt{PF\_Lean4\_Code/scripts/tests}. There is therefore no source for ``47
+passed in 124.3s'', for ``47 unit tests'', or for ``90\%+ coverage'': those are
+not measurements of anything that exists. Example~1 additionally calls
+\texttt{zeta} without importing it, so it would raise \texttt{NameError} at its
+last print even if the package were present.
+
+\textbf{What is \emph{not} claimed.} That there is no Python. The repository
+holds a substantial numerics layer --- \texttt{Papers/Data/}, the forward-%
+prediction pipeline, and a dozen independent experimental attacks under
+\texttt{ARCHIVE/.../experimental/}. What is absent is specifically the installable
+package, the pinned \texttt{requirements.txt}, the \texttt{pytest} suite and the
+Sphinx build that this chapter tells a referee to run.
+
+\textbf{Disposition.} Nothing is removed from the listings; they are relabelled
+as what they are. The objectives box now says ``What this chapter provides is a
+design description, not a released implementation.'' A line before the Quick
+Start block records that the package, \texttt{requirements.txt} and
+\texttt{tests/} are not in the repository and that its entry point is
+\texttt{docs/REFEREE\_QUICKSTART.md} with \texttt{lake build} inside
+\texttt{PF\_Lean4\_Code/}. The module tree carries ``No file in this tree exists
+in the repository; it is a design layout.'' The Sphinx line becomes ``The
+repository carries no Sphinx configuration, so no such build exists; what
+follows is the intended configuration.'' The summary box's test and
+documentation items are marked \emph{planned} and the measured-sounding counts
+withdrawn, the design-principle item becomes ``a design goal; no coverage figure
+has been measured'', and ``complete, tested, and ready for use'' is cut. The
+word ``verification'' in the \texttt{pytest} comment becomes ``test''.
+
+\subsection*{R35.3 --- the dense-matrix memory figure is low by a factor of $1.2\times10^{5}$, and the sparse figure is unobtainable from this kernel}
+
+\textbf{Published statements.}
+\begin{verbatim}
+# For level 16 (43M points): 128 GB dense vs 4 GB sparse
+\item RAM: 64 GB
+\end{verbatim}
+
+\textbf{The arithmetic.} \texttt{discretize} allocates a dense
+\texttt{np.zeros((N,N))} of float64, which is $8N^{2}$ bytes, and
+$N = 3^{\ell}$ (the chapter's own Example~2 prints $531{,}441 = 3^{12}$ points
+at level 12):
+\[
+\ell = 12:\ 2.26\ \mathrm{TB}, \qquad
+\ell = 14:\ 183\ \mathrm{TB}, \qquad
+\ell = 16:\ 14.8\ \mathrm{PB}.
+\]
+Exactly, at $\ell = 16$: $8\times 43{,}046{,}721^{2} =
+14{,}824{,}161{,}510{,}814{,}728$ bytes. The stated $128$ GB is
+$1.16\times10^{5}$ times smaller, and corresponds to
+$N \approx 126{,}491$, not $43{,}046{,}721$. Level 12 alone exceeds the
+recommended 64 GB by a factor of 35.3, and the GPU path's
+\texttt{cp.zeros((N,N))} at level 14 asks a 10 GB card for 183 TB.
+
+\textbf{The sparsity figure.} The companion ``4 GB sparse'' rests on
+\texttt{sparsity\_threshold=1e-10} applied to
+$K(x,y) = \cos(\pi\alpha\lVert x-y\rVert)$. Near a zero of the cosine,
+$|\cos\theta| < 10^{-10}$ only for $|\theta - \pi/2| < 10^{-10}$, a relative
+measure of $2\times10^{-10}/\pi = 6\times10^{-11}$ of each period: essentially
+no entry is dropped and the matrix stays dense. At twelve bytes per stored
+entry (float64 value plus a 32-bit index), 4 GB is $3.3\times10^{8}$ entries
+against $N^{2} = 1.85\times10^{15}$, a density of $1.8\times10^{-7}$ --- seven
+orders below what thresholding this kernel can deliver. A genuinely sparse
+method here needs a different representation, not a smaller cutoff.
+
+\textbf{Disposition.} The listing's trailing comment now states $8N^{2} =
+14.8$~PB at level 16 and that thresholding this kernel does not sparsify it; a
+line after the listing records the $N \approx 126{,}491$ equivalence and both
+measures. The 64 GB requirement line now says that no level the chapter claims
+to run fits in it. The code is unchanged.
+
+\subsection*{R35.4 --- the runtime and GPU-speedup figures are not measurements}
+
+\textbf{Published statements.}
+\begin{verbatim}
+Expected runtime: 10 minutes (level 12), 4 hours (level 16)
+# 10x speedup on RTX 3080 for level 14+
+\end{verbatim}
+
+\textbf{The defect.} The dense fill is a Python double loop over all $N^{2}$
+pairs: $2.82\times10^{11}$ interpreted iterations at level 12 and
+$1.85\times10^{15}$ at level 16, each one a \texttt{np.linalg.norm} call and a
+\texttt{np.cos}. ``10 minutes'' would require $4.7\times10^{8}$ such iterations
+per second; ``4 hours'' at level 16 would require $1.3\times10^{11}$ per second.
+Neither is of the right order for interpreted Python, independently of R35.3
+making both allocations impossible on the stated hardware. The RTX 3080 figure
+is a speedup over an unstated baseline for a level the card cannot hold.
+
+\textbf{This is the line the master pass named and left standing.} The master
+manuscript's 2026-10-03 correction says in terms that the quoted runtimes are
+``not of the right order'' and that the GPU path at level 14 ``asks a 10 GB card
+for 183 TB''. Its diff touches neither the runtime docstring nor the
+\texttt{10x} comment: both survive verbatim in that copy, three hundred lines
+from the paragraph that refutes them. That is the failure mode this revision is
+built to avoid, so here the lines themselves change.
+
+\textbf{Disposition.} The docstring now reads ``Expected runtime: not measured.
+See the note after this listing.'' and the note gives the two iteration counts
+and the implied rate. The GPU comment now reads ``No GPU timing for this code is
+on record. Level 14 asks the card for 183 TB.'', with ``No speedup figure for
+this path has been measured.'' after the listing.
+
+\subsection*{R35.5 --- the operator path carries 16 digits, not 150}
+
+\textbf{The defect.} The precision context manager is correct and does what it
+says. Nothing in the operator path reads it: \texttt{discretize} allocates
+\texttt{np.zeros((N,N))}, which is float64, and \texttt{eigenvalues} calls
+\texttt{scipy.sparse.linalg.eigsh}, which is double-precision ARPACK over LAPACK.
+Neither consults \texttt{mp.dps}. The attainable precision on that path is
+$\log_{10}(2^{53}) = 15.95$, about 16 digits, against the 150 this book claims
+for the same computation in Chapter~\ref{ch:numerical-methods}. Reaching 150
+digits needs an \texttt{mpmath} operator \emph{and} an \texttt{mpmath}
+eigensolver, not a precision context wrapped around a float64 kernel.
+
+\textbf{Scope, deliberately narrow.} This is not charged against Example~1.
+\texttt{find\_riemann\_zero} is an arbitrary-precision root find with no float64
+array in it, and 150 digits there is ordinary \texttt{mpmath}; the master
+manuscript's note puts this defect on that line, which is the wrong site. The
+defect is in \texttt{discretize}/\texttt{eigsh}, and the note now sits there.
+
+\textbf{Disposition.} A line after the \texttt{SelfAdjointOperator} listing
+states the float64/ARPACK path and the 15.95 figure. No code is changed.
+
+\subsection*{R35.6 --- Example 2's printed eigenvalues are closed-form constants, not output of this script}
+
+\textbf{Published output, kept exactly as published:}
+\begin{verbatim}
+#   lambda_0(H_P)  = 0.2221441469
+#   lambda_0(H_NP) = 0.168176418230
+#   Gap Delta = 0.0539677287
+\end{verbatim}
+
+\textbf{What the kernel says.} \texttt{PF/SpectralGap.lean} \emph{defines}
+$\lambda_{0,P} := \pi/(10\sqrt{2})$ (line~21) and
+$\lambda_{0,NP} := \pi/(10(\varphi + 1/4))$ (line~25) and proves all three
+decimals: \texttt{lambda\_0\_P\_approx} ($<10^{-10}$, line~94),
+\texttt{lambda\_0\_NP\_approx} ($<10^{-9}$, line~100) and
+\texttt{spectral\_gap\_value} ($<10^{-8}$, line~33). The module is
+\textbf{PRISTINE} in the project's own 2026-12-03 sweep
+(\texttt{codex/PRISTINE\_SWEEP\_2026-12-03.tsv}), whose criterion~(b) is exactly
+$\text{axioms} \subseteq \{\texttt{propext}, \texttt{Classical.choice},
+\texttt{Quot.sound}\}$. Recomputed here to 40 digits:
+$\pi/(10\sqrt2) = 0.22214414690791831\ldots$,
+$\pi/(10(\varphi+1/4)) = 0.16817641822952992\ldots$, difference
+$0.05396772867838838\ldots$ --- the three printed decimals, to the last place.
+\emph{In-file note, for whoever next reads that module:}
+\texttt{lambda\_0\_P\_approx} and \texttt{lambda\_0\_NP\_approx} carry the
+comment ``Certified axiom from \texttt{IntervalArithmetic}''; both
+\texttt{lambda\_0\_P\_precise} and \texttt{lambda\_0\_NP\_precise} are
+\texttt{theorem}s there (lines 274 and 306), not axioms, and
+\texttt{PF.IntervalArithmetic} is itself PRISTINE in the same sweep. The comment
+understates its own module.
+
+\textbf{Three independent tells that the script did not print these.}
+(i) The listing constructs $H_{NP}$ with $\alpha = \pi/3 \approx 1.047$, while
+the printed value is $\pi/(10(\varphi+1/4))$ with $\varphi + 1/4 \approx 1.868$;
+the corpus's own reconciliation table
+(\texttt{docs/ALPHA\_DICTIONARY.md}, 2026-08-04) lists canonical $\alpha_{NP} =
+\varphi + 1/4$ --- ``calibration, not derivation'' --- and records
+``$\alpha_{NP} = \pi/3$ in code'' as \textbf{CONFLICTING}, naming this chapter's
+listing. Under the project's canonical $\lambda_0(\alpha) = \pi/(10\alpha)$,
+$\alpha = \pi/3$ gives exactly $0.3$. (ii) The format string is
+\texttt{\{lambda\_NP[0]:.10f\}}, which emits ten decimals; the output shows
+twelve. (iii) The level-12 run the output claims needs 2.26 TB (R35.3) at
+$\sim\!10^{9}$ times the plausible loop rate (R35.4).
+
+\textbf{The master pass changed these numbers, and that change is not carried
+here.} It replaced the published $\lambda_0(H_{NP}) = 0.168176418230$ and
+$\Delta = 0.0539677287$ with $0.1330222423$ and $0.0891219046$. The published
+pair is what the kernel certifies; $0.0891219046$ is a different object --- the
+IBM-hardware measured gap $\Delta_{\text{emp}}$, recorded at
+\texttt{PF/TuringEncoding/SpectralGapInconsistencyAnalysis.lean} line~43, whose
+three-way clash with the closed form is open and deliberately not discharged
+there. Chapter~\ref{ch:constants}'s R7.3 and R7.4 adjudicate that split and this
+entry does not reopen it. The published values stand.
+
+\textbf{Disposition.} The output is unchanged. A line after the listing records
+that the three values are the closed-form constants of
+\texttt{PF/SpectralGap.lean}, that this code passes $\alpha = \pi/3$ and cannot
+print twelve decimals through \texttt{:.10f}, and that their also being
+eigenvalues of the kernel above is a \textbf{hypothesis} --- nothing in the Lean
+mentions a Sierpi\'nski gasket or a $\cos(\pi\alpha\lVert x-y\rVert)$ kernel.
+
+\subsection*{R35.7 --- Example 3 classified the same number two incompatible ways}
+
+\textbf{Published statements.} The two print sites, four lines apart:
+\begin{verbatim}
+print(f"  Classification: {'Mechanical' if ch2_untrained < 0.5 else 'Proto-conscious'}")
+print(f"  Classification: {'Conscious' if ch2_trained >= 0.95 else 'Proto-conscious'}")
+\end{verbatim}
+
+\textbf{The defect.} These are different functions of the same quantity, so the
+label depended on which line executed rather than on the value. Worked both
+ways: $\text{ch}_2 = 0.96$ prints ``Proto-conscious'' under the first rule and
+``Conscious'' under the second; $\text{ch}_2 = 0.30$ prints ``Mechanical'' under
+the first and ``Proto-conscious'' under the second. There was no single
+classification function in the chapter. The printed $0.124$ and $0.968$ are not
+recorded runs --- \texttt{compute\_ch2} is not in the repository (R35.2) --- so
+they illustrate the bands rather than report a measurement.
+
+\textbf{Disposition.} Both sites now use one identical three-way rule:
+$\geq 0.95$ Conscious, $\geq 0.50$ Proto-conscious, otherwise Mechanical. The
+printed output is unchanged and both labels remain correct under the single
+rule. The repair is the author's own, carried from the master manuscript's
+2026-10-03 pass; the two bands match the $\text{ch}_2$-ladder of
+\texttt{docs/ALPHA\_DICTIONARY.md}~\S2.
+
+\subsection*{R35.8 --- the custom-verification example does not parse, and its assertion could never pass}
+
+\textbf{Published statements.}
+\begin{verbatim}
+    """Verify Yang-Mills mass gap conjecture"""
+        expected = 0.732864...  # Expected value
+        assert abs(gap - expected) < 1e-145
+\end{verbatim}
+
+\textbf{The defect.} \texttt{0.732864...} is a \texttt{SyntaxError}: Python
+tokenises the float \texttt{0.732864} and then \texttt{Ellipsis} with no
+operator between them, so the module does not import and the test never runs.
+Repaired naively it still cannot pass --- a Python float carries
+$\sim\!16$ digits, so \texttt{abs(gap - expected)} cannot be driven below
+$10^{-145}$, and the reference itself is given to six digits. The docstring also
+said ``Verify Yang-Mills mass gap conjecture''; comparing a number against a
+stored constant is not a verification of a conjecture, and the Clay Yang--Mills
+statement is open (Chapter~\ref{ch:yang-mills}).
+
+\textbf{Disposition.} \texttt{expected = 0.732864  \# 6-digit reference value},
+tolerance \texttt{1e-6} to match what the reference supports, and the docstring
+becomes ``Compare a computed mass gap against a stored reference value''. A line
+after the listing names the \texttt{SyntaxError} and the tolerance mismatch. The
+master pass's repair of this listing left \texttt{< 1e-145} standing against a
+6-digit \texttt{mpf}; that half-fix is not carried.
+
+\subsection*{R35.9 --- the chapter printed the MIT License; the project does not grant it}
+
+\textbf{Published statement.} Reproduced in full, since it is withdrawn in full:
+\begin{verbatim}
+# LICENSE (MIT License)
+
+MIT License
+
+Copyright (c) 2025 Pablo Cohen
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND...
+\end{verbatim}
+
+\textbf{The defect.} The repository's \texttt{LICENSE} is the \textsc{Principia
+Fractalis Non-Commercial Research License}, ``All Rights Reserved'', which
+grants use, derivative works and sharing \emph{for Non-Commercial Research Use
+only}, prohibits commercial use without prior written permission, forbids
+sublicensing, binds derivative works to the same terms, and imposes mandatory
+notification before publication. MIT grants the opposite on every one of those
+points --- ``without restriction, including without limitation the rights to
+\ldots sublicense, and/or sell''. A reader relying on the published block would
+be relying on terms the copyright holder has not granted. This is the one defect
+in this chapter with consequences outside the book.
+
+\textbf{A second discrepancy, not resolved here.} The repository's
+\texttt{CITATION.cff} records \texttt{license: CC-BY-NC-4.0}, which is not the
+same instrument as the \texttt{LICENSE} file. Both are non-commercial; which one
+governs is the author's to settle, and this record does not settle it.
+
+\textbf{Disposition.} The MIT block is withdrawn and quoted above. In its place
+the chapter prints the actual licence by name, with the grant and the four
+restrictions in the repository's own terms and a pointer to the full text at
+\texttt{LICENSE} in the repository root, followed by a line recording that the
+MIT License was printed before, that it is not granted, and that the
+\texttt{CITATION.cff} value differs from the \texttt{LICENSE} file.
+
+\subsection*{R35.10 --- the citation metadata and community URLs are not the project's}
+
+\textbf{Published statements.}
+\begin{verbatim}
+\item \textbf{GitHub}: \texttt{https://github.com/pcohen/principia-fractalis}
+\item \textbf{Documentation}: \texttt{https://principia-fractalis.readthedocs.io}
+\item \textbf{Discussion Forum}: \texttt{https://discuss.principia-fractalis.org}
+\item \textbf{Issue Tracker}: \texttt{https://github.com/pcohen/principia-fractalis/issues}
+
+git clone https://github.com/pcohen/principia-fractalis.git
+cd principia-fractalis
+
+cff-version: 1.2.0
+title: Principia Fractalis
+message: "If you use this software, please cite both the software
+          and the book."
+authors:
+  - family-names: Cohen
+    given-names: Pablo
+    orcid: https://orcid.org/0000-0000-0000-0000
+version: 1.0.0
+date-released: 2025-11-05
+repository-code: https://github.com/pcohen/principia-fractalis
+license: MIT
+
+  year = {2025},
+  url = {https://github.com/pcohen/principia-fractalis},
+  version = {1.0.0}
+\end{verbatim}
+
+\textbf{The defect.} Every identifying field is wrong against the repository's
+own \texttt{CITATION.cff}. Repository: \texttt{FractalDevTeam/Principia-Fractalis},
+not \texttt{pcohen/principia-fractalis}. ORCID:
+\texttt{0009-0002-0734-5565}; the published \texttt{0000-0000-0000-0000} is the
+placeholder pattern, which resolves to nothing. Version \texttt{2.6.1} released
+\texttt{2026-06-23}, not \texttt{1.0.0} released \texttt{2025-11-05}. Licence
+\texttt{CC-BY-NC-4.0}, not \texttt{MIT} (R35.9). Title: \emph{Principia
+Fractalis: A Substrate-Level Theory of Everything}. There is no Sphinx
+configuration anywhere in the repository, so the Read the Docs address has
+nothing behind it, and the discussion forum has no counterpart in the repository
+either. Whether those two addresses resolve on the public internet was not
+tested and is not asserted.
+
+\textbf{Disposition.} The \texttt{CITATION.cff} listing and the
+\texttt{@software} entry now carry the repository's values verbatim, with a line
+recording the transcription. The \texttt{git clone} line of the Quick Start
+block, which a referee is most likely to copy, takes the real URL and the
+directory name it actually creates. The GitHub and issue-tracker items take the
+\texttt{FractalDevTeam} URL; the documentation item points at \texttt{docs/} and
+\texttt{REFEREE\_QUICKSTART.md}; the discussion-forum item is \emph{cut} and
+quoted above. The \texttt{@book} entry is left as published --- its title,
+publisher, year and page count are the author's bibliographic choices for the
+book, not repository metadata, and nothing in the repository contradicts them.
+
+\subsection*{R35.11 --- ``every result independently verifiable'' states a bar narrower than the project's own}
+
+\textbf{Published statement.}
+\begin{quote}
+``\textbf{Reproducibility First}: Every result independently verifiable''
+\end{quote}
+
+\textbf{The defect.} Running this suite --- were it present --- would reproduce
+numbers. Reproducing a number is not proving a theorem, and the chapter nowhere
+distinguishes the two. Worse, the standard the book states for its
+machine-checked layer, zero \texttt{sorry} and the three-axiom check, is
+\emph{narrower than the project's own gate}:
+\texttt{PF\_Lean4\_Code/scripts/pristine\_gate.sh} enforces six criteria --- (a)
+olean current by Lake's content hash, (b) axioms $\subseteq$ the three, (c) no
+\texttt{sorry} / \texttt{native\_decide} / \texttt{axiom} in code, (d) no dead
+binders, with a semantic dead-premise sweep (d2), (e) a satisfiability witness
+for every \texttt{Prop}-valued definition, and (f) conclusion and
+definition-body hygiene. (d), (e) and (f) are the three the book's stated bar
+was silent about, and the gap was flagged nowhere. The real sweep bites: of the
+\texttt{SpectralGap}-family modules alone, three of eight are \texttt{FAILED} in
+\texttt{codex/PRISTINE\_SWEEP\_2026-12-03.tsv}, on (d2), (e) and (f).
+
+\textbf{Disposition.} The design-principle item now reads ``reproducing a number
+is not proving a theorem. The machine-checked layer is the Lean~4 companion, and
+the gate it must pass --- \texttt{scripts/pristine\_gate.sh}, criteria
+(a)--(f) --- is stated in Chapter~\ref{ch:verification}.'' It points at that
+chapter rather than restating the criteria; Chapter~34 is where the bar is
+stated in full, and the same paragraph in two chapters would be duplication, not
+rigour.
+
+\subsection*{R35.12 --- verification status of this chapter}
+
+Dated 2026-12-18. Read from the repository and the dated sweeps, not from this
+chapter's prose.
+
+\begin{itemize}
+\item \textbf{NOT IN THE REPOSITORY.} The \texttt{principia\_fractalis} package,
+  its fourteen module files, \texttt{requirements.txt}, the \texttt{pytest}
+  suite, the Sphinx build, \texttt{pf-verify} and \texttt{pf-compute}. Swept by
+  name and by identifier over all 381 \texttt{.py} files in the tree (R35.2).
+  Every listing in this chapter is therefore a design description, and no number
+  printed as output of one is a recorded run.
+\item \textbf{PROVED (three-axiom bar).} The three decimals of Example~2's
+  output, as values of \emph{defined} closed forms:
+  \texttt{lambda\_0\_P\_approx}, \texttt{lambda\_0\_NP\_approx} and
+  \texttt{spectral\_gap\_value}, \texttt{PF/SpectralGap.lean} lines 94, 100 and
+  33, module PRISTINE in the 2026-12-03 sweep. \emph{Not} proved: that these are
+  eigenvalues of any operator, let alone the one in this listing (R35.6).
+\item \textbf{ARITHMETIC, recomputed here.} 14.8 PB at level 16, 183 TB at
+  level 14, 2.26 TB at level 12; the $1.8\times10^{-7}$ density 4 GB would need;
+  the $4.7\times10^{8}$ iterations per second ``10 minutes'' would need; 15.95
+  digits from float64. Each follows from the listings printed in this chapter
+  and from nothing else (R35.3, R35.4, R35.5).
+\item \textbf{OPEN, and named as open by the corpus.} $\alpha_{NP}$: the
+  canonical pin is $\varphi + 1/4$ (``calibration, not derivation'') and this
+  chapter's code passes $\pi/3$. \texttt{docs/ALPHA\_DICTIONARY.md} records the
+  clash and names this listing. Not resolved here.
+\item \textbf{OPEN, and not this chapter's to close.} Which of the three
+  spectral-gap values is physical.
+  \texttt{PF/TuringEncoding/SpectralGapInconsistencyAnalysis.lean} proves the
+  three are distinct reals and deliberately does not discharge the
+  inconsistency; Chapter~\ref{ch:constants}'s R7.3 adjudicates the split.
+\item \textbf{CORRECTED, and it had consequences outside the book.} R35.9.
+\item \textbf{CARRIED FROM THE MASTER MANUSCRIPT, and audited rather than
+  pasted.} The 2026-10-03 correction's memory, sparsity, runtime and precision
+  arithmetic, each re-derived (R35.3--R35.5); its $\text{ch}_2$ classification
+  repair (R35.7). \textbf{Not carried}: its change to Example~2's output, which
+  substitutes the IBM-measured gap for the certified closed form (R35.6); its
+  \texttt{1e-145} tolerance left standing on a 6-digit reference (R35.8); its
+  placement of the precision defect on \texttt{find\_riemann\_zero} rather than
+  on the float64 operator path (R35.5).
+\item \textbf{OUTSIDE THIS CHAPTER, reported not repaired.}
+  \texttt{appendices/appD\_software.tex} is a second copy of the same absent
+  API --- \texttt{pip install principia-fractalis}, \texttt{pf-verify},
+  \texttt{pf-compute}, the \texttt{readthedocs} and \texttt{pcohen} URLs,
+  \texttt{version = \{1.0.0\}}, \texttt{alpha=np.pi/3} --- and its first line
+  directs the reader to ``Chapter 32'' for full details. This chapter is 35. Not
+  this revision's file to edit.
+\item \textbf{NOT CHANGED, deliberately.} The label
+  \texttt{sec:summary-ch31} on this chapter's Summary section. It is stale by
+  the same offset as R35.1, but it is a cross-reference target and renaming it
+  from inside one chapter risks a dangling \texttt{\textbackslash ref}
+  elsewhere.
+\end{itemize}

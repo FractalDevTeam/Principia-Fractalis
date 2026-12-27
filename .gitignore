@@ -165,3 +165,10 @@ codex/status/legion.md.before-*
 # fifteen are removed in this commit; their content remains in git history.
 # Widen the glob so a suffixed backup cannot slip through again.
 *.prefix_*
+
+# Patch scripts back a file up as <name>.pre-<tag> before editing it.
+# The *.prefix_* and *.bak-* rules above do NOT match that spelling;
+# 174 such files existed in the revision-2 tree on 2026-12-26.
+*.pre-*
+*.orig
+*.orig.*

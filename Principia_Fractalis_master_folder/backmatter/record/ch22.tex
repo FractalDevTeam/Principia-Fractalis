@@ -1,0 +1,230 @@
+\section*{Chapter 22 --- Navier-Stokes and Vortex Dynamics}
+
+The published chapter opened by saying it resolved the third Millennium Problem
+and closed by saying it had. It had not, and the project's own referee report
+recorded that on 2026-10-12. The governing audit is
+\texttt{codex/INSTRUCTIONS\_FOR\_EVERY\_AI\_2026-10-21.md}~\S0.2: Clay lists
+Navier--Stokes \emph{Active}; the only Clay-aimed claim (OpenAI, September 2026)
+is contested and unverified and the correspondence between its Lean artifact and
+its manuscript is disputed in print (arXiv:2610.08144); every earlier result in
+the chain concerns model equations, weak solutions, or carries external forcing,
+not the Clay statement. \textbf{The unforced problem is open.} What that audit
+leaves standing is this chapter's own thesis --- \emph{conditional} no-blow-up
+--- and that is what the chapter now states. Six entries follow; the mathematics
+of the argument is unchanged at every one of them, and no step is deleted.
+
+\subsection*{R22.1 --- the chapter said it resolved the Clay problem}
+
+\textbf{Published statements.} Two sites, the first words of the chapter and the
+sentence under the Millennium Problem statement:
+\begin{quote}
+``In this chapter, we resolve the third Millennium Problem by proving global
+existence and smoothness for Navier-Stokes equations through vortex emergence
+theory.''
+
+``We will prove global existence by showing singularities \emph{cannot} occur
+because of vortex emergence mechanisms.''
+\end{quote}
+
+\textbf{The defect.} Neither is supported at the layer it claims. In the Lean
+companion the Clay statement decomposes into three slots
+(\texttt{PF/NavierStokes/Fefferman2000\_Faithful\_Slots\_2026\_11\_21.lean}):
+\texttt{FujitaKato\_Faithful} (line 307), \texttt{BKMContinuation\_Faithful}
+(line 325) and \texttt{VorticityAPrioriBound} (line 347), composed by
+\texttt{clay\_from\_the\_three\_slots} (line 373). \textbf{None of the three is
+discharged}, and the third is the open problem: the file's own header says
+``This is open. It is the Clay problem. Everything unknown about 3D
+Navier--Stokes sits here and nowhere else in this chain.'' The first two are
+classical theorems of the literature awaiting formalisation; they are work, not
+open questions.
+
+\textbf{Disposition.} The opening now reads ``we give a conditional, heuristic
+reduction of the third Millennium Problem through vortex emergence theory.
+\textbf{Global existence and smoothness for 3D Navier--Stokes is \emph{not}
+proven here and remains open}; the Clay statement is untouched.'' The second
+sentence is \emph{cut}: the master manuscript's own pass left it standing, this
+revision writes no hedged replacement for a claim it cannot support, and the
+withdrawn sentence is quoted above. Nothing in the argument changes.
+
+\subsection*{R22.2 --- the no-blow-up theorem was stated unconditionally}
+
+\textbf{Published statement.}
+\begin{quote}
+\textbf{Theorem (No Finite-Time Blowup).} ``Solutions to the Navier-Stokes
+equations with smooth initial data cannot develop finite-time singularities.''
+\end{quote}
+
+\textbf{The defect.} As stated this \emph{is} the Clay statement, and the proof
+below it does not establish it (R22.3, R22.4).
+
+\textbf{Disposition.} The theorem is retitled ``No Finite-Time Blowup ---
+conditional'' and now reads ``Conditional on the uniform-in-$T$ vorticity
+\emph{a priori} bound \texttt{VorticityAPrioriBound}, solutions to the
+Navier--Stokes equations with smooth initial data cannot develop finite-time
+singularities.'' That antecedent is the one this section's own argument reasons
+towards, and since 2026-11-27 it is what the kernel hypothesis
+\texttt{fractalEmergenceNoBlowup} means: at
+\texttt{PF/MillenniumSixReductions.lean} line 220 that Prop is \emph{defined} as
+$\alpha = 3\pi/2 \Rightarrow \texttt{VorticityAPrioriBound}$, where it had been a
+\texttt{Unit}-carrier placeholder whose collapse to \texttt{True} is proved in
+the same file. A separate hypothesis on which still
+earlier revisions rested, \texttt{VortexStretchingBoundedHypothesis}, is a
+\emph{theorem} --- \texttt{vortex\_stretching\_bounded\_all\_n},
+\texttt{PF/NS3DVortexStretchingObstruction.lean} line 388, proved for every
+dimension with $K = 1$. That discharge is necessary, not sufficient, and it does
+not move the bar.
+
+\subsection*{R22.3 --- ``vorticity remains bounded'' sat above a display stating the opposite}
+
+\textbf{Published statements.} Step~4 of the proof:
+\begin{quote}
+``but vorticity remains bounded:''
+\[
+\lim_{r \to 0} \frac{|\boldsymbol{\omega}(\mathbf{x}_0 + r\hat{n})|}{r^{-1}} = C < \infty
+\]
+``The would-be singularity transforms into a zero-velocity emergence point with
+finite vorticity gradient.''
+\end{quote}
+
+\textbf{The defect.} The display states the opposite of the sentence above it.
+The limit being finite means $r\,|\boldsymbol{\omega}| \to C$, hence
+$|\boldsymbol{\omega}| \sim C/r \to \infty$ as $r \to 0$. What is bounded is the
+\emph{ratio} to $r^{-1}$, not the vorticity. The sentence after the display also
+called the displayed quantity a ``vorticity gradient''; it is
+$\boldsymbol{\omega}$ itself.
+
+\textbf{Disposition.} The display is unchanged and nothing is removed. Step~4
+now states what it displays --- a \textbf{blow-up rate},
+$|\boldsymbol{\omega}| = O(r^{-1})$ at the emergence point --- which is worth
+stating correctly rather than deleting, since $C/r$ is the borderline
+scale-invariant rate for 3D Navier--Stokes. The closing sentence now reads
+``the vorticity grows no faster than $C/r$''. First found 2026-11-28 by reading
+the chapter against the Lean; repaired in the master manuscript 2026-12-01 and
+carried here.
+
+\subsection*{R22.4 --- Step~5 concluded global $C^\infty$ unconditionally}
+
+\textbf{Published statements.}
+\begin{quote}
+``\textbf{Step 5: Global Regularity}''
+
+``Since potential singularities spontaneously reorganize into stable emergence
+points, and emergence points themselves have bounded quantities, singularities
+cannot develop in finite time.''
+
+``Therefore, smooth solutions exist globally:
+$\mathbf{u} \in C^\infty(\mathbb{R}^3 \times [0, \infty))$.''
+\end{quote}
+
+\textbf{The defect.} This asserted the Clay statement, and it overshot the very
+theorem it is the proof of: R22.2's conditional theorem is what this proof
+establishes. It also rested on R22.3's reading of Step~4, which the display does
+not support. A pointwise rate at each emergence point does not by itself deliver
+a bound uniform in the time horizon.
+
+\textbf{Disposition.} The step is retitled ``No Blow-Up, Conditionally'' and
+concludes ``conditional on \texttt{VorticityAPrioriBound}, smooth solutions exist
+globally'', with the reason stated: the rate must be uniform in $T$, and
+supplying that passage is the open problem. The $C^\infty$ display itself is
+retained. The argument is unchanged and now concludes what it establishes.
+
+\subsection*{R22.5 --- the Conclusion summarised the chapter as a solution}
+
+\textbf{Published statements.} Reproduced in full:
+\begin{quote}
+``We have resolved the Navier-Stokes existence and smoothness problem through
+vortex emergence theory:''
+\begin{itemize}
+\item ``\textbf{Mechanism}: Counter-rotating vortices spontaneously form,
+creating emergence points''
+\item ``\textbf{Result}: Potential singularities transform into zero-energy
+N-states''
+\item ``\textbf{Proof}: Global smooth solutions exist for all smooth initial
+data''
+\item ``\textbf{Fractal Structure}: Base-3 hierarchy connects to
+$R_f(3\pi/2, s)$''
+\item ``\textbf{Consciousness}: Emergence points achieve ch$_2 \geq 0.95$
+threshold''
+\item ``\textbf{Applications}: Vortex computing, energy, quantum technology''
+\end{itemize}
+``The Navier-Stokes problem is not merely solved---it's transformed into a
+window onto how nature organizes complexity through emergence rather than
+succumbing to singularities.''
+\end{quote}
+
+\textbf{Disposition.} The summary now opens ``\textbf{The Navier--Stokes Clay
+statement remains open; nothing in this chapter closes it.}'' The
+\textbf{Proof} bullet becomes the \textbf{Reduction (kernel-verified sub-step)}
+bullet of the master manuscript's own conclusion, which records that the
+standing Clay bar is \emph{unchanged} by that discharge and is
+\texttt{VorticityAPrioriBound}; the mechanism and result bullets are
+labelled as framework readings; the consciousness bullet is labelled an
+untested empirical hypothesis and the applications bullet speculative
+engineering. The closing flourish is withdrawn and is reproduced above. The six
+items themselves are not deleted.
+
+\subsection*{R22.6 --- Navier--Stokes is not a settled anchor, and the anchor set is one}
+
+\textbf{The ruling.} \S0.2 of the governing audit retires Navier--Stokes from the
+anchor set. \textbf{The count of settled external anchors is one, Poincar\'e}
+--- Perelman's proof, verified by three independent expositions, Clay-awarded in
+2010. Two Lean formalizations of Poincar\'e were claimed in September--October
+2026 and are cited as claimed, not established. The count was raised to two and
+then to three in earlier passes of this programme; both were errors of ours, not
+of the authors cited, and the count is not corrected upward here.
+
+\textbf{What follows for this chapter.} $\alpha_{\text{NS}} = 3\pi/2$ is
+asserted framework structure, not an anchored value: with the Clay problem
+\emph{Active} there is no settled external result on this axis for an $\alpha$
+to be pinned to. The \textbf{Fractal Structure} bullet of the Conclusion now
+says so. The external 2026 blow-up mathematics is substantial and nothing here
+diminishes it; what is withdrawn is the claim that it settles a Millennium
+problem or anchors $\alpha_{\text{NS}}$. The forced problem is not the unforced
+one: Fefferman's alternative~(C), breakdown in the presence of an admissible
+external force, is stated separately and faithfully in the kernel as
+\texttt{Clay\_NS\_BreakdownWithForce\_Fefferman2000\_C}, and that is the
+alternative the external work addresses.
+
+\subsection*{R22.7 --- verification status of this chapter}
+
+Dated 2026-12-18. Status is read from the kernel and from the dated audits, not
+from this chapter's prose.
+
+\begin{itemize}
+\item \textbf{OPEN --- and it is the Clay problem.} Global existence and
+  smoothness for 3D Navier--Stokes. Nothing in this chapter closes it. The
+  operative bar is the uniform-in-$T$ vorticity \emph{a priori} bound
+  \texttt{VorticityAPrioriBound}.
+\item \textbf{PROVED (three-axiom bar).} The vortex-stretching bilinear bound,
+  at every Galerkin truncation and at the faithful PDE level, with constant
+  $K = 1$ (\texttt{vortex\_stretching\_bounded\_all\_n},
+  \texttt{PF/NS3DVortexStretchingObstruction.lean}:388). \emph{Necessary, not
+  sufficient}: an implication whose consequent is a theorem carries no
+  information about its antecedent, so this cannot advance the Clay problem.
+\item \textbf{PROVED (three-axiom bar).} The steady vorticity transport
+  equation, \emph{derived} from the steady momentum equation and $\nabla\cdot
+  \mathbf{u} = 0$ for $C^4$ velocity and $C^2$ pressure, with no
+  differentiability side conditions
+  (\texttt{steady\_vorticity\_transport\_of\_contDiff},
+  \texttt{PF/NavierStokes/Fefferman2000\_Faithful\_SteadyTransport\_2026\_11\_21.lean}:288).
+  Steady only, and not an existence result: no part of the Clay problem.
+\item \textbf{REAL MATHEMATICS, zero \texttt{sorry}.} The Fujita--Kato
+  formalization layer: the nine \texttt{PF/NavierStokes/FujitaKato1964*.lean}
+  modules, 3{,}170 lines, contain no \texttt{sorry} --- Leray projector, heat
+  semigroup, Schwartz and Sobolev machinery.
+\item \textbf{VACUOUS, and it is a different layer.} The \emph{typed}
+  Fujita--Kato upgrade: local and global existence are the same proposition
+  there, the bilinear map is the constant zero, and ``linearised'' is
+  \emph{defined} as ``full''. It must not be cited as substrate-level
+  Navier--Stokes content. \textbf{The analytic layer in the item above is not
+  implicated}, and a correction that smeared the whole layer would itself be an
+  error.
+\item \textbf{CORRECTED, and it was load-bearing.} R22.3 and R22.4 --- the last
+  live prose-over-kernel overreach on this axis.
+\item \textbf{HEURISTIC, not machine-checked.} The vortex-emergence argument of
+  the \emph{Resolution of Navier-Stokes} section. The section title is retained
+  for cross-reference continuity; \emph{Resolution} there means a
+  substrate-level reduction.
+\item \textbf{NOT AN ANCHOR.} R22.6.
+\end{itemize}
+

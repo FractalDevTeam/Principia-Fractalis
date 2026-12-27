@@ -1,0 +1,489 @@
+\section*{Chapter 13 --- Solutions and Dynamics}
+
+The published chapter solves the field equations of Chapter~\ref{ch:field-equations}
+and reports the consequences. Nine of those consequences do not survive
+recomputation: a sign, three dimensional inconsistencies, an integral, an
+equation-of-state formula missing a factor of three, a bound stated upside down,
+and two sweeping claims about testability and about dark energy that the
+chapter's own numbers contradict. Four of the findings were already recorded in
+the project's 2026-10-03 correction pass and are re-derived independently here;
+the rest are this edition's. Every withdrawn sentence is quoted below in full.
+
+\subsection*{R13.1 --- the field equations were called ``established''}
+
+\textbf{Published statements.} Two sites, the chapter objectives and the opening
+of \S1:
+\begin{quote}
+``In this chapter, we explore solutions to the consciousness-modified field
+equations established in Chapter~\ref{ch:field-equations}.''
+
+``We have established the field equations:''
+\end{quote}
+
+\textbf{The defect.} Chapter~\ref{ch:field-equations} does not establish them.
+Its own revision entry R8.14 states the finding plainly: ``This chapter's field
+equations are \textbf{postulates}. No Lean declaration derives them and none is
+claimed to.'' The three Props named for those equations in
+\texttt{PF/GeneralRelativity.lean} are discharged but \emph{True}-equivalent.
+A chapter that solves a postulate inherits its status.
+
+\textbf{Disposition.} ``established'' becomes ``postulated'' at both sites.
+Nothing else in either sentence changes.
+
+\subsection*{R13.2 --- the Schwarzschild proof's integral, and the box it does not reach}
+
+\textbf{Published statements.} The last two steps of the proof of
+Theorem~\ref{thm:consciousness-schwarzschild}:
+\begin{quote}
+``The integral evaluates to:
+$\int_r^\infty \rho_C(r') r'^2 dr' = \frac{\hbar \mathcal{C}_0}{8\pi G}
+ \left[ r_C^2 + r_C r + \frac{r^2}{2} \right] e^{-r/r_C}$''
+
+``Taking the leading terms for $r \gg r_C$ gives the stated result with
+$\alpha_C = \hbar G/c^3$.''
+\end{quote}
+
+\textbf{The defect.} The integral is wrong in three ways and the conclusion does
+not follow from it even as printed. With the chapter's own
+$\rho_C(r) = (\hbar \mathcal{C}_0/r_C^3)(1 + r/r_C)e^{-r/r_C}$ and $x = r/r_C$,
+substituting $u = r'/r_C$ gives
+$\int_r^\infty \rho_C r'^2 dr' = \hbar\mathcal{C}_0 \int_x^\infty (u^2 + u^3)e^{-u}du$,
+and $\int_x^\infty u^2 e^{-u}du = (x^2+2x+2)e^{-x}$,
+$\int_x^\infty u^3 e^{-u}du = (x^3+3x^2+6x+6)e^{-x}$, so the value is
+\[
+\int_r^\infty \rho_C(r') r'^2 dr' = \hbar\mathcal{C}_0\left[x^3 + 4x^2 + 8x + 8\right]e^{-x}.
+\]
+Checked numerically against the printed form by direct quadrature on
+$[x, x+60]$ at $x = 0.5, 1, 2, 3$: the quadrature agrees with
+$(x^3+4x^2+8x+8)e^{-x}$ to ten significant figures at all four points, and the
+printed bracket $(1 + x + x^2/2)e^{-x}$ disagrees with it already at $x = 0.5$
+(0.9856 against 7.9607 in units of $\hbar\mathcal{C}_0$). The printed form is a
+degree-2 polynomial where the true one is degree 3, and it carries a factor
+$1/(8\pi G)$ that cannot arise: $G$ occurs nowhere in the integrand.
+
+And the box does not follow either way. In
+$f(r) = 1 - 2GM/r + (8\pi G/r)\int_r^\infty \rho_C r'^2 dr'$, the true integral
+gives a correction scaling as $r^2 e^{-r/r_C}/r_C^3$ for $r \gg r_C$, and the
+\emph{printed} integral gives one scaling as $r\,e^{-r/r_C}$ --- neither is the
+boxed $\alpha_C\mathcal{C}_0 r^{-2}e^{-r/r_C}$, and $\alpha_C = \hbar G/c^3$
+appears in neither.
+
+\textbf{Disposition.} The integral display now carries its actual value, and the
+sentence after it says what that value leaves: a correction of order
+$r^2 e^{-r/r_C}/r_C^3$, ``not the boxed $r^{-2}e^{-r/r_C}$. The screened $1/r^2$
+form is therefore a \textbf{hypothesis} of this chapter, with
+$\alpha_C = \hbar G/c^3$, and not a consequence of this integral.'' The boxed
+metric function is left standing, because the rest of the chapter is built on it
+and replacing it is an authorial decision, not a correction; it now stands as a
+declared hypothesis rather than as a derived result.
+
+\subsection*{R13.3 --- the horizon radius: the degree, the sign, and the dimensions}
+
+\textbf{Published statements.}
+\begin{quote}
+``This is a cubic equation in $r_h^2$ (after multiplying through). For small
+consciousness charge:
+$r_h \approx 2GM\left[ 1 + \frac{G Q_C^2}{(2GM)^4} + O(Q_C^4) \right]$''
+
+``Consciousness charge \textit{increases} the horizon radius slightly. This is
+because $Q_C^2$ enters with a positive sign, providing a repulsive contribution
+similar to electric charge in the Reissner-Nordström solution.''
+\end{quote}
+
+\textbf{Three defects.}
+
+\emph{The degree.} Multiplying $0 = 1 - 2GM/r_h + GQ_C^2/r_h^2 -
+(\Lambda_{\text{eff}}/3)r_h^2$ through by $r_h^2$ gives
+$r_h^2 - 2GMr_h + GQ_C^2 - (\Lambda_{\text{eff}}/3)r_h^4 = 0$, which is quartic
+in $r_h$ and carries an odd power, so it is not a polynomial in $r_h^2$ at all.
+
+\emph{The sign.} With $\Lambda_{\text{eff}}$ dropped, $r_h^2 - 2GMr_h + GQ_C^2 = 0$
+gives $r_\pm = GM \pm \sqrt{(GM)^2 - GQ_C^2}$, so the outer root expands as
+$r_+ = 2GM - Q_C^2/(2M) + O(Q_C^4) = 2GM\left[1 - GQ_C^2/(2GM)^2\right] + O(Q_C^4)$.
+The correction is \emph{negative}. Verified at $G = c = M = 1$: $r_+ = 2$ at
+$Q_C = 0$, $1.9949874$ at $Q_C = 0.1$, $1.9539392$ at $Q_C = 0.3$ --- decreasing
+throughout, and reaching $r_+ = GM$, half the Schwarzschild value, at extremality
+$Q_C^2 = GM^2$. The Reissner--Nordström analogy is the right analogy and was
+stated backwards: there too the \emph{outer} horizon contracts as $|Q|$ grows.
+Charge resists collapse, which is why it reduces the horizon rather than
+enlarging it.
+
+\emph{The dimensions.} $GQ_C^2$ has units of length$^2$, because $GQ_C^2/r^2$ is
+added to $1$ in $f(r)$. So $GQ_C^2/(2GM)^4$ has
+length$^2/$length$^4 = $ length$^{-2}$ and cannot be added to $1$. The
+dimensionless combination is $GQ_C^2/(2GM)^2 = Q_C^2/(4GM^2)$.
+
+\textbf{Disposition.} The display now gives the exact outer root and its
+expansion with the negative, dimensionless correction; ``increases'' becomes
+``decreases'', and the explanation is replaced by the root that shrinks, with the
+extremal value named. This repair was already made in the project's 2026-10-03
+pass and is re-derived here independently.
+
+\subsection*{R13.4 --- the horizon shift: units, magnitude and scaling all wrong}
+
+\textbf{Published statement.}
+\begin{quote}
+``For a maximally conscious black hole formed from matter at consciousness
+threshold ($\text{ch}_2 \approx 1$), the correction is:
+$\frac{\Delta r_h}{r_h} \sim \frac{\hbar}{M c r_s^2} \sim 10^{-40}
+ \left( \frac{M_\odot}{M} \right)$''
+\end{quote}
+
+\textbf{The defect, in three parts.}
+
+\emph{Units.} $\hbar/(Mc\,r_s^2)$ has
+$[\mathrm{J\,s}]/([\mathrm{kg}][\mathrm{m\,s^{-1}}][\mathrm{m^2}]) =
+\mathrm{m^{-1}}$. It is a reciprocal length and cannot equal a ratio of two
+radii. This is the item the project's own 2026-10-05 chapter-audit ledger lists
+as still outstanding --- ``ch13's $\Delta r_h/r_h$ dimensions'' --- under
+\emph{found but not yet written into the manuscript}. It is written in now.
+
+\emph{Magnitude.} Evaluated anyway at $M = M_\odot$, with
+$\hbar = 1.054571817\times10^{-34}$~J\,s, $c = 2.99792458\times10^{8}$~m\,s$^{-1}$,
+$G = 6.67430\times10^{-11}$ and $r_s = 2GM_\odot/c^2 = 2953.34$~m, the expression
+is $2.03\times10^{-80}$~m$^{-1}$ --- forty orders from the printed $10^{-40}$,
+and in the wrong units.
+
+\emph{Scaling.} The ratio the corrected horizon condition of R13.3 actually
+gives is $\Delta r_h/r_h = -GQ_C^2/r_s^2 + O(Q_C^4)$. Since $r_s \propto M$, this
+falls as $M^{-2}$, not as the printed $M^{-1}$. For scale: at the Planck-area
+value $GQ_C^2 = \alpha_C = \hbar G/c^3 = 2.6123\times10^{-70}$~m$^2$ --- the one
+value of $GQ_C^2$ with length$^2$ that this chapter's own $\alpha_C$ supplies ---
+the ratio at $M_\odot$ is $2.995\times10^{-77}$.
+
+\textbf{Disposition.} The display is replaced by the ratio the horizon condition
+gives, $-GQ_C^2/r_s^2 + O(Q_C^4)$. No numerical magnitude is substituted for the
+withdrawn $10^{-40}$: fixing one needs a value of $Q_C$ at $\text{ch}_2 \approx 1$,
+and neither this chapter nor Chapter~\ref{ch:constants} supplies one. The text
+says so, and the published claim ``This is utterly negligible for astrophysical
+black holes'' is qualified to hold ``only where $G Q_C^2 \ll r_s^2$'', since at
+extremality the same ratio is of order unity.
+
+\subsection*{R13.5 --- the Hawking temperature: the second-order term is identically zero}
+
+\textbf{Published statements.}
+\begin{quote}
+``$T_H = \frac{\hbar c^3}{8\pi G M k_B}
+ \left[ 1 - \frac{G Q_C^2}{(2GM)^3} + O(Q_C^4) \right]$''
+
+``Consciousness charge \textit{increases} the Hawking temperature slightly,
+causing consciousness black holes to evaporate faster than Schwarzschild black
+holes of the same mass.''
+\end{quote}
+
+\textbf{The defect.} The prose contradicts the minus sign in its own equation,
+before anything else is considered. Beyond that, the displayed correction should
+not be there at all. For Reissner--Nordström,
+$T = (r_+ - r_-)/(4\pi r_+^2)$, and with $\epsilon := Q_C^2/(GM^2)$,
+\[
+\frac{T}{T_{\text{Schw}}}
+ = \frac{4\sqrt{1-\epsilon}}{\bigl(1+\sqrt{1-\epsilon}\bigr)^2}
+ = 1 - \frac{\epsilon^2}{16} + O(\epsilon^3),
+\]
+so the first-order term cancels exactly and the leading effect is fourth order in
+$Q_C$. Checked numerically: at $\epsilon = 0.01$ the exact ratio is $0.99999369$
+against $1 - \epsilon^2/16 = 0.99999375$; at $\epsilon = 0.1$, $0.99930652$
+against $0.99937500$. The printed expression is also dimensionally inconsistent:
+$GQ_C^2/(2GM)^3$ has length$^2/$length$^3 = $ length$^{-1}$.
+
+\textbf{Disposition.} The bracket becomes
+$1 - \frac{1}{16}(Q_C^2/GM^2)^2 + O(Q_C^6)$; ``increases'' becomes ``decreases''
+and ``faster'' becomes ``more slowly'', which is what a colder hole of equal mass
+implies; and the exact ratio above is given in the text so the
+cancellation is visible rather than asserted. Re-derived independently of the
+project's 2026-10-03 pass, which reached the same two corrections.
+
+\subsection*{R13.6 --- the equation of state: a postulate, and two wrong descriptors}
+
+\textbf{Published statements.} The statement of
+Theorem~\ref{thm:consciousness-eos} and the two cases under it:
+\begin{quote}
+``The consciousness field satisfies an equation of state:''
+
+``$\mathcal{C} = 0 \Rightarrow w_C = -1/3$ (between radiation and matter)''
+
+``$\mathcal{C} = \mathcal{C}_{\text{threshold}} \Rightarrow w_C = +1/3$ (stiff fluid)''
+\end{quote}
+
+\textbf{The defect.} The theorem has no proof under it and nothing derives the
+relation; it is a postulate. And both descriptors are wrong. Matter is $w = 0$
+and radiation is $w = +1/3$, so $-1/3$ lies \emph{below} both, not between them;
+it is the marginal case at which $\ddot a = 0$ and is curvature-like. A stiff
+fluid is $w = 1$; $w = +1/3$ is the radiation equation of state --- the value the
+first bullet mislabels as lying above matter.
+
+\textbf{Disposition.} The statement now reads ``The consciousness field satisfies
+an equation of state --- a \textbf{postulated} relation between $p_C$, $\rho_C$
+and $\text{ch}_2$, not a derived one''. The two parentheticals are replaced by
+the correct identifications, each naming the value it was confused with. The
+boxed formula is unchanged.
+
+\subsection*{R13.7 --- the dark-energy paragraph, which the chapter's own range forbids}
+
+\textbf{Published statements.} The \emph{Physical Interpretation} block under
+Theorem~\ref{thm:consciousness-eos}, in full:
+\begin{quote}
+``In the early universe, consciousness is suppressed (high temperature destroys
+coherent states). The consciousness field acts like a dark matter-like component
+with $w_C \approx -1/3$.''
+
+``As the universe cools and complexity increases (stars form, galaxies organize,
+life emerges), cosmic consciousness increases. The equation of state parameter
+$w_C$ increases toward positive values, corresponding to \textit{negative
+pressure} that opposes cosmic acceleration.''
+
+``This provides a dynamic mechanism for dark energy:
+$\Lambda_{\text{eff}}(t) = \Lambda_0 \exp\left[ -\int_{t_0}^t dt' \,
+ \Gamma_C(t') \right]$''
+\end{quote}
+
+\textbf{The defect, and why it is the worst kind.} This paragraph was diagnosed
+once already. The project's 2026-10-03 correction pass added a dated remark
+immediately above it, reading in part:
+\begin{quote}
+``Cosmic acceleration requires $\ddot a > 0 \iff \rho + 3p < 0 \iff w < -\tfrac13$
+\emph{strictly}. The infimum of $w_C$ is exactly the boundary value $-\tfrac13$,
+attained only at $\text{ch}_2 = 0$, so \textbf{the consciousness fluid never
+accelerates the expansion, for any value of $\text{ch}_2$}. The dark-energy
+mechanism claimed below does not follow from this equation of state, and that
+claim is withdrawn as stated. \dots\ increasing $w_C$ toward positive values gives
+$p_C = w_C\rho_C > 0$, i.e.\ \emph{positive} pressure, not the negative pressure
+the interpretation paragraph asserts.''
+\end{quote}
+and then left the paragraph it names standing, unedited, eleven lines below. The
+project's own ledger of 2026-10-05 catalogues this as the dominant defect class
+in the manuscript --- ``a correction that stopped one line short'' --- and lists
+this site, \texttt{ch13:325}, as one of its six instances. A correction block
+that names a paragraph and leaves it in place reads as settled. It is not
+settled; it is contradicted, in the same subsection, by its own neighbour.
+
+\textbf{The evidence.} Three independent facts.
+
+\emph{Sign.} $p_C = w_C\rho_C$ with $w_C > 0$ and $\rho_C > 0$ gives $p_C > 0$.
+``Increases toward positive values, corresponding to negative pressure'' is
+self-contradictory on its own terms. Kernel-checked:
+\texttt{positive\_w\_gives\_positive\_pressure} and
+\texttt{negative\_pressure\_needs\_negative\_w},
+\texttt{PF/Ch12Ch13Ch28Ch34PhysicsDefects.lean} lines 220 and 226, in a file
+carrying a live \texttt{\#print axioms} audit over all of its theorems and no
+\texttt{sorry}.
+
+\emph{Range.} $\text{ch}_2 \in [0,1]$ and $w_C = -\tfrac13 + \tfrac23\text{ch}_2$
+give $w_C \in [-\tfrac13, +\tfrac13]$. Acceleration needs $w < -\tfrac13$
+strictly, and the infimum is the boundary. The fluid never accelerates the
+expansion.
+
+\emph{The $\Lambda$ law, separately.} The displayed suppression law is not a
+consequence of the equation of state; it is a second postulate.
+\texttt{PF/EquationOfStateBridge\_r219.lean} proves what that postulate forces:
+if the dark-energy density is proportional to
+$\Lambda_{\text{eff}} = \Lambda_0\exp(-\int g)$ and obeys the one-fluid continuity
+equation $\rho' + 3H(1+w)\rho = 0$, then $w = -1 + g/(3H)$ exactly
+(\texttt{wEff\_of\_continuity}, line 167; it consumes
+\texttt{hasDerivAt\_lambdaEff} from \texttt{PF/ModifiedFriedmann\_r187.lean}
+rather than restating it), and for $g \geq 0$ --- which is the monotone-decay
+branch, i.e.\ $\Gamma_C \geq 0$ --- the equation of state never reaches
+$w < -1$ (\texttt{not\_phantom\_of\_nonneg\_rate}, line 264;
+\texttt{wEff\_lt\_neg\_one\_iff}, line 256, gives the biconditional). That file's
+header records the bar \texttt{[propext, Classical.choice, Quot.sound]} with no
+\texttt{sorry} and no project axioms, and its own scope paragraph states that it
+asserts nothing about physical spacetime.
+
+\textbf{Disposition.} The paragraph is edited, not annotated. ``dark matter-like
+component'' becomes ``curvature-like component'', with ``dark matter is $w = 0$''
+beside it. ``corresponding to \textit{negative pressure} that opposes cosmic
+acceleration'' becomes ``i.e.\ toward \textit{positive} pressure
+$p_C = w_C \rho_C > 0$, which decelerates the expansion''. ``This provides a
+dynamic mechanism for dark energy'' becomes ``This provides a dynamic mechanism
+for dark energy only as a separate \textbf{hypothesis}, not as a consequence of
+the equation of state above''. The display itself stays, as a hypothesis. One
+sentence is added after it carrying the two facts above: that the fluid never
+accelerates the expansion at any $\text{ch}_2$, and that for $\Gamma_C \geq 0$ the
+suppression law is pinned to $w \geq -1$, with the Lean theorem named.
+
+\subsection*{R13.8 --- the dark-energy equation of state: wrong sign, no factor of three}
+
+\textbf{Published statements.}
+\begin{quote}
+``$w_{\Lambda}(z) = \frac{d\ln\Lambda_{\text{eff}}}{d\ln a} - 1$''
+
+``Current constraints from SNe Ia and BAO give $w_{\Lambda} = -1.03 \pm 0.03$. Our
+framework predicts small deviations correlated with cosmic structure formation.''
+\end{quote}
+
+\textbf{The defect.} The formula has the wrong sign and omits a factor of three.
+From the one-fluid continuity equation, $\rho' = -3H(1+w)\rho$ gives
+$d\ln\rho/d\ln a = -3(1+w)$, hence
+$w = -1 - \tfrac13\,d\ln\rho/d\ln a$. With $\rho \propto \Lambda_{\text{eff}}$ and
+$\Lambda_{\text{eff}}' = -\Gamma_C\Lambda_{\text{eff}}$ this is
+$w_\Lambda = -1 + \Gamma_C/(3H)$ --- which is exactly
+\texttt{wEff}, $-1 + g/(3H)$, as defined and forced in
+\texttt{PF/EquationOfStateBridge\_r219.lean} (definition at line 144,
+\texttt{wEff\_of\_continuity} at line 167). The published formula instead gives
+$w_\Lambda = -1 - \Gamma_C/H$, which for $\Gamma_C \geq 0$ puts the framework on
+the phantom side at all times --- the one branch the same file proves the
+monotone-decay law cannot occupy. The two disagree in sign and by a factor of
+three, and only one of them is the continuity equation.
+
+Separately, ``our framework predicts'' is not available: the deviation is not
+derived anywhere in the chapter, and the quoted central value $-1.03$ itself lies
+on the phantom side of $-1$, outside the $\Gamma_C \geq 0$ branch (consistent with
+$-1$ only through its error bar).
+
+\textbf{Disposition.} The display becomes
+$w_\Lambda(z) = -1 - \tfrac13\,d\ln\Lambda_{\text{eff}}/d\ln a = -1 + \Gamma_C/(3H)$.
+The measured constraint is kept and its position relative to the $\Gamma_C \geq 0$
+branch is stated. ``Our framework predicts small deviations'' becomes ``Small
+deviations \dots\ are a \textbf{hypothesis} of this framework, not a derived
+prediction''. No dataset is added: the corpus has no citation for a later fit, and
+\texttt{EquationOfStateBridge\_r219} records its own DESI comparison as prose
+precisely because no number from any dataset enters any theorem there.
+
+\subsection*{R13.9 --- ``all of these are testable''}
+
+\textbf{Published statements.} Three sites --- the close of the cosmology
+predictions, the caption of Table~\ref{tab:observables-summary}, and a conclusion
+bullet:
+\begin{quote}
+``All of these are testable with current and near-future observations.''
+
+``Current and near-future experiments can test these predictions.''
+
+``All predictions are testable with current or near-future observations''
+\end{quote}
+
+\textbf{The defect.} The chapter's own magnitudes refute this for at least three
+rows of its own table. GW speed: predicted $|\Delta c/c| \sim 10^{-30}$ against
+the GW170817 bound of one part in $10^{15}$ quoted two paragraphs earlier --- a
+margin of fifteen orders. GW polarizations: predicted amplitude ratio $10^{-12}$
+against polarization constraints that are of order unity. Light deflection:
+predicted $10^{-12}$ arcsec against Gaia astrometry at the $10^{-5}$ arcsec
+level --- seven orders. The project's own 2026-10-03 verification note on this
+chapter says the same thing in one line: ``Every entry lies below current
+instrument sensitivity and is consistent with standard GR to date.''
+
+\textbf{Disposition.} None of the three sentences is deleted. Each is qualified
+where it stands: the first now ends ``only where the predicted magnitude exceeds
+the sensitivity of the experiment named beside it in
+Table~\ref{tab:observables-summary}; for GW speed, GW polarizations and light
+deflection it does not, by seven to fifteen orders of magnitude''; the caption now
+says the table reads row by row rather than as a block; the conclusion bullet now
+says ``in principle only'' and points at the rows that fall short. The CMB
+distortion row is left alone: $\mu_C \sim 10^{-8}$ is at the stated PIXIE
+sensitivity, and the chapter already says only that PIXIE ``may detect'' it.
+
+\subsection*{R13.10 --- the boson-star bound: a maximum, and sixteen orders}
+
+\textbf{Published statements.}
+\begin{quote}
+``Numerical solutions show that stable boson stars exist for masses:
+$M_{\text{min}} = 0.633 \frac{M_{\text{Planck}}^2}{m_C} \approx 10^{-5} M_\odot$''
+
+``Could these be dark matter candidates? If consciousness has a small mass
+($m_C \sim 10^{-22}$ eV), consciousness boson stars could account for primordial
+black holes and dark matter halos.''
+\end{quote}
+
+\textbf{The defect.} $0.633\,M_{\text{Planck}}^2/m$ is the Kaup \emph{maximum}
+mass of a stable mini-boson star --- the largest the configuration supports before
+collapse, not the smallest at which one exists --- and it \emph{decreases} with
+$m$, so calling it a minimum inverts the direction of the bound. The quoted value
+is also wrong. At the $m_C \sim 10^{-22}$~eV used two sentences later, with
+$M_{\text{Planck}} = 1.2209\times10^{28}$~eV,
+\[
+0.633\,\frac{(1.2209\times10^{28})^2}{10^{-22}}\ \mathrm{eV}
+ = 9.44\times10^{77}\ \mathrm{eV} = 1.68\times10^{42}\ \mathrm{kg}
+ = 8.5\times10^{11}\,M_\odot,
+\]
+a factor $8.5\times10^{16}$ above the printed $10^{-5}M_\odot$; reaching
+$10^{-5}M_\odot$ would need $m_C \approx 8.5\times10^{-6}$~eV, sixteen orders above
+the stated mass. The arithmetic strengthens the dark-matter reading rather than
+weakening it --- halo-scale is what fuzzy dark matter at $10^{-22}$~eV predicts ---
+but it removes the primordial-black-hole reading, which needs the small mass.
+
+\textbf{Disposition.} $M_{\text{min}}$ becomes $M_{\text{max}}$, ``exist for
+masses'' becomes ``exist up to the Kaup maximum'', the false $10^{-5}M_\odot$ is
+withdrawn from the display and the computed $8.5\times10^{11}M_\odot$ given in the
+text with the Planck mass it uses, and ``could account for primordial black holes
+and dark matter halos'' becomes ``are halo-scale at that bound and could account
+for dark matter halos''. Re-derived independently of the project's 2026-10-03
+pass, which reached the same figure.
+
+\subsection*{R13.11 --- the wormhole flare-out claim}
+
+\textbf{Published statement.}
+\begin{quote}
+``Consciousness satisfies this for $\text{ch}_2 > 0.9$. Thus, \textit{highly
+conscious systems can stabilize traversable wormholes}.''
+\end{quote}
+
+\textbf{The defect.} It satisfies it for no $\text{ch}_2$ at all. The flare-out
+condition stated immediately above is $\rho + p < 0$. From this chapter's own
+equation of state, $1 + w_C = \tfrac23(1 + \text{ch}_2)$, which on
+$\text{ch}_2 \in [0,1]$ runs from $0.667$ to $1.333$ and is strictly positive
+throughout; with $\rho_C > 0$ as assumed earlier in the chapter,
+$\rho_C + p_C = (1+w_C)\rho_C > 0$ always, so the null energy condition is never
+violated. Worse for the claim, $1 + w_C$ is \emph{increasing} in $\text{ch}_2$, so
+raising consciousness moves the fluid further from the condition. The positive
+sign is also what the stability analysis in the same subsection requires through
+$V_C(r) = 8\pi G[\rho_C(r) + p_C(r)]f(r)$: the same fluid cannot have both signs.
+
+\textbf{Disposition.} The claim is withdrawn and the sentence replaced by the
+inequality that refutes it. The wormhole metric and the stability condition
+following it are left standing; they are unaffected, and the positive sign is what
+the stability result rests on.
+
+\subsection*{R13.13 --- the wormhole threshold is seventy orders from what its own formula gives}
+
+\textbf{Published wording.} \emph{For our universe ($\Lambda_0 \approx 10^{-52}$
+m$^{-2}$), this gives $\mathcal{C}_{\text{crit}} \sim 10^{60}$---impossibly
+large.}
+
+\textbf{Defect.} The formula two lines above is $\mathcal{C}_{\text{crit}} =
+c^4/(G\hbar\Lambda_0)$. Evaluated in SI units with $c = 2.998\times10^8$,
+$G = 6.674\times10^{-11}$, $\hbar = 1.055\times10^{-34}$ and
+$\Lambda_0 = 10^{-52}$, it gives $1.1\times10^{130}$, not $10^{60}$ --- a
+discrepancy of about seventy orders of magnitude. The quantity that is
+$\sim 10^{60}$ here is $\sqrt{1/(\ell_P^2\Lambda_0)} = 6.2\times10^{60}$, a
+different expression; the printed formula and the printed number were not
+evaluated from one another. R13.11 left this subsection's metric and stability
+condition standing and did not examine this figure.
+
+\textbf{Revised to.} The value the printed formula actually gives. Which of the
+two expressions was intended is not decided here; the conclusion drawn in the
+text --- that the threshold is impossibly large --- holds either way.
+
+
+\subsection*{R13.12 --- verification status}
+
+A \emph{Verification status} section is added before the conclusion, matching
+Chapter~\ref{ch:field-equations}. What it records:
+
+\begin{itemize}
+\item \textbf{None of this chapter's five theorems is stated in Lean.} A sweep of
+\texttt{PF\_Lean4\_Code/PF} for this chapter's file name and label
+(\texttt{ch13\_solutions}, \texttt{ch:solutions-dynamics}) returns nothing, and no
+module declares the consciousness-modified Schwarzschild solution, the
+consciousness black hole or its thermodynamics, the modified gravitational-wave
+dispersion, or the stability result.
+
+\item \textbf{Two modules bear on the chapter, and both constrain it.}
+\texttt{PF/EquationOfStateBridge\_r219.lean} --- cited at R13.7 and R13.8 --- and
+\texttt{PF/Ch12Ch13Ch28Ch34PhysicsDefects.lean}~\S4, cited at R13.7. Neither
+supports a result of this chapter; the first pins the equation of state its
+$\Lambda$ law forces, the second the sign algebra its interpretation paragraph
+violated.
+
+\item \textbf{The chapter's results are consequences of a postulate}, per R13.1,
+and the two 2026-10-03 status notes carried by the master manuscript say the same:
+the solutions are ``exact solutions of a postulated modified gravity, not observed
+physics'', and every numeric $\text{ch}_2$ value in the chapter is
+framework-internal, since the Chern--Weil form the chapter's $\text{ch}_2(\mathcal{C})$
+denotes is proved sign-indefinite in
+\texttt{PF/ChernWeilDegree4SignIndefinite\_2026\_11\_26.lean} and its normaliser
+is not shown finite in
+\texttt{PF/ChernWeilDensityInvariantUnbounded\_2026\_11\_26.lean}. Those two notes
+are not reproduced in the chapter: the first is superseded site by site by R13.2
+through R13.11 above, and the second belongs to the book-wide $\text{ch}_2$
+settlement rather than to this chapter.
+\end{itemize}

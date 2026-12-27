@@ -1,0 +1,673 @@
+\section*{Chapter 34 --- Computational Verification Protocols}
+
+This is the chapter a referee follows, so every sentence in it is a claim about
+code. Four of its six protocols were run against their own listings for this
+revision; three of the four did not do what the surrounding text says they do,
+and one loads a file that is not published. The published resource budget for
+Protocol~P1 is the one the project's audit of 2026-10-05 recorded as unreached
+by the correction pass that fixed this chapter's siblings
+(\texttt{codex/CHAPTER\_AUDIT\_LEDGER\_2026-10-05.md}, chapter~34 rows), and it
+is corrected here. Eleven entries follow plus a status note; no protocol, listing,
+figure or checklist item is removed, and every withdrawn string is quoted below.
+
+\subsection*{R34.1 --- 150 digits was called proof}
+
+\textbf{Published statements.} Three sites --- the objectives box, the close of
+the opening \emph{intuitive} box, and the last line of the chapter:
+\begin{quote}
+``\textbf{Why this matters:} Science advances through reproducibility. This
+chapter provides everything needed to independently verify the 150-digit
+calculations supporting all claims in this book.''
+
+``At 150 digits, numerical verification becomes mathematical proof.''
+
+``Every claim in Principia Fractalis is computationally verifiable to 150-digit
+precision. This chapter provides the roadmap. Chapter 31 provides the
+implementation.''
+\end{quote}
+
+\textbf{The defect.} Numerical agreement at any precision fixes one value of one
+quantity. It does not quantify over the zeros, the instances or the patients,
+which is what the claims it is offered in support of do. The coincidence figures
+that lead to the sentence --- ``probability $\sim 10^{-150}$'', ``Smaller than
+$1/(\text{atoms in universe})^{10}$'' --- treat the digits of a Riemann zero as a
+random draw; they are not one. Separately, ``all claims in this book'' is not
+what the chapter delivers: it delivers six protocols, and R34.4 and R34.5 below
+show two of the six cannot reach the precision or the resources printed for
+them.
+
+\textbf{Disposition.} The three sites now say what the protocols do. The
+objectives box reads ``This chapter gives six protocols; two of them (R2, P1)
+are not reproducible at the precision or the resources printed, and the book's
+machine-checked claims are Lean~4 theorems, not 150-digit calculations.'' The
+\emph{intuitive} box closes ``At 150 digits, numerical verification is strong
+evidence and not proof'', with the reason, and reserves \textbf{proved} to a
+Lean~4 theorem meeting the bar at R34.10. The closing line states which three
+protocols run and which three do not. The two scenarios, the bullet lists and
+the 150-digit expansion of the first zero are unchanged.
+
+\subsection*{R34.2 --- Protocol R1 tested the ordinate instead of the zero}
+
+\textbf{Published statements.} The verification step of Protocol~R1, and the
+same construction twice more in the pytest listing:
+\begin{verbatim}
+for n, rho in enumerate(zeros, 1):
+    assert abs(rho.real - 0.5) < 1e-145
+    assert abs(zeta(rho)) < 1e-145
+    print(f"Zero {n}: t = {rho.imag}")
+\end{verbatim}
+\begin{verbatim}
+    rho = findroot(lambda t: zeta(0.5 + 1j*t), 14)
+
+    assert abs(rho.real - 0.5) < 1e-145
+    assert abs(zeta(rho)) < 1e-145
+\end{verbatim}
+
+\textbf{The evidence.} Run verbatim at \texttt{mp.dps = 150}:
+\texttt{findroot(lambda t: zeta(0.5 + 1j*t), 14)} returns
+\texttt{mpc(14.13472514173469379, -2.2706955662496504149e-158)} --- the ordinate
+$t$, not the zero $\rho = \tfrac12 + it$. So \texttt{rho.real} is
+$14.1347\ldots$, \texttt{abs(rho.real - 0.5)} is $13.6347\ldots$, the first
+assertion raises \texttt{AssertionError} on zero number one. Execution stops
+there, so the two statements after it never run; had they, \texttt{zeta(rho)}
+evaluates $\zeta$ on the real axis and returns $1.0000557770\ldots$, which fails
+the second assertion, and \texttt{rho.imag} is $-2.27\times10^{-158}$, so the
+print line would report an ordinate of zero. The checklist item ``All pytest
+tests pass'' was therefore unmeetable as printed.
+
+\textbf{Disposition.} Both listings bind the return value to \texttt{t} and form
+\texttt{rho = mp.mpc(mp.mpf('0.5'), t.real)}. Re-run at \texttt{mp.dps = 150}
+over $n = 1,\ldots,10$, the repaired form gives $|\Re\rho - 1/2| = 0$ exactly and
+$|\zeta(\rho)| < 10^{-145}$ for all ten, and the ordinates it prints agree with
+every digit of the ten rows in this protocol's own expected-output block ---
+$14.134725141734693790457251983562470270784257\ldots$ through
+$49.773832477672302181916784678563724057723178\ldots$. The expected-output
+table, the success criteria and the tolerances are unchanged --- they were
+right; the code that checked them was not.
+
+\subsection*{R34.3 --- the seed stride does not reach the hundredth zero}
+
+\textbf{Published statement.}
+\begin{verbatim}
+    t0 = 14 + (n-1)*9.5  # Initial guess
+\end{verbatim}
+with the success criterion ``All 100 zeros found''.
+
+\textbf{The defect.} $9.5$ is not the spacing of the zeros. At $n = 100$ the
+seed is $t_0 = 14 + 99 \times 9.5 = 954.5$, while the hundredth zero sits at
+$t = 236.5242296658$ (\texttt{mpmath.zetazero(100)}). The chapter's own expected
+output contradicts the stride: the first ten ordinates it prints are spaced by
+$6.9$, $4.0$, $5.4$, $2.5$, $4.7$, $3.3$, $2.4$, $4.7$ and $1.8$. As printed the
+loop returns a hundred zeros scattered out to $t \approx 954$, not the first
+hundred, so ``Spacing matches known results'' cannot be checked from its output
+either.
+
+\textbf{Disposition.} The seed is \texttt{t0 = mp.im(mp.zetazero(n))}, which is
+the $n$-th ordinate in order and is what makes the surrounding claim a claim
+about the \emph{first} hundred zeros. The withdrawn seed line is quoted above
+and the reason is stated in the text at the site. The criterion now reads ``The
+first 100 zeros found, in order''.
+
+\subsection*{R34.4 --- Protocol R2 promised 150 digits from a float64 path}
+
+\textbf{Published statements.}
+\begin{quote}
+``$\lambda_0 = 0.49999999999999999999...999$ \quad (150 nines)''
+
+``lambda\_0 = 0.49999999999999999999999999999999... (arbitrary precision)''
+
+``$|\lambda_0 - 0.5| < 10^{-145}$''
+
+``\# Implementation details in Chapter 31 code repository''
+\end{quote}
+
+\textbf{The defect.} The listing is \texttt{float64} from end to end:
+\texttt{x = np.linspace(0, 1, N, dtype=np.float64)}, then
+\texttt{eigsh} from \texttt{scipy.sparse.linalg}. A \texttt{float64} eigenvalue
+carries about 16 significant digits, so neither the arbitrary-precision line nor
+the $10^{-145}$ criterion can come out of it --- this is the same defect
+Chapter~35's correction of 2026-10-03 records for its own operator path
+(\texttt{Principia\_Fractalis\_master\_folder/chapters/ch35\_software.tex}:238):
+``the operator path below is float64 and does not consult this precision
+context, so the effective precision is $\sim$16 digits, not 150''. Nor can the
+protocol be run at all: \texttt{construct\_spectral\_operator} is not defined in
+the listing, and the location the comment sends the reader to does not hold it
+(R34.7).
+
+\textbf{Disposition.} A note at the site states the precision the listing
+delivers and labels the 150-nine display a \textbf{hypothesis} about
+$\hat{H}_\zeta$ rather than an output of this protocol. The criterion is
+$|\lambda_0 - 0.5| < 10^{-15}$, which is what the shown path can test. The
+display, the expected-output block and the two remaining criteria stand. The
+pointer comment is replaced by a statement that the constructor is neither in
+this chapter nor in the repository.
+
+\subsection*{R34.5 --- the P1 resource budget was low by five orders of magnitude}
+
+\textbf{Published statements.} Four sites --- the protocol, the troubleshooting
+list, the requirements table and the hardware list:
+\begin{quote}
+``\textbf{Estimated Time:} 4 hours (level 16), 10 minutes (level 12 for quick
+check)''
+
+``Reduce discretization level: Level 12 instead of 16 (quick check)''
+\end{quote}
+\begin{verbatim}
+P1: Fractal operators (L12) & 8 GB & 10 min & 100 MB \\
+P1: Fractal operators (L16) & 128 GB & 4 hours & 5 GB \\
+\end{verbatim}
+\begin{quote}
+``RAM: 32 GB minimum, 128 GB ideal''
+
+``GPU: Optional (can accelerate P1 by 10×)''
+\end{quote}
+
+\textbf{The evidence.} \texttt{fractal\_operator\_P} allocates
+\texttt{H = np.zeros((N, N))}, dense \texttt{float64}, and fills it with a
+Python double loop. On the point count the listing's own comment gives,
+$N = 3^{16} = 43\,046\,721$, the matrix needs
+$8N^2 = 14\,824\,161\,510\,814\,728$ bytes: \textbf{14.8 PB}, which is
+$115\,814$ times the tabulated 128~GB. The largest dimension that fits in
+128~GB is $126\,491$ --- level 10, since $3^{10} = 59\,049$ and
+$3^{11} = 177\,147$. Level 12 needs $2\,259$~GB and level 14 needs 183~TB, so
+the 8~GB row fails by a factor of 282 and the claim fails well before level 16.
+The fill at level 12 alone is $N^2 = 2.8\times10^{11}$ interpreted iterations,
+which is not a ten-minute computation. Every figure here is integer arithmetic
+reproduced for this revision; the same integers are stated in the kernel at
+\texttt{PF\_Lean4\_Code/PF/Ch12Ch13Ch28Ch34PhysicsDefects.lean}:
+\begin{quote}
+\texttt{theorem level16\_memory\_exceeds\_claim :}\\
+\texttt{\ \ dim3 16 = 43046721 $\wedge$}\\
+\texttt{\ \ denseBytes (dim3 16) = 14824161510814728 $\wedge$}\\
+\texttt{\ \ 115000 * 128000000000 < 14824161510814728}
+\end{quote}
+with \texttt{affordable\_dimension} (line 290) and
+\texttt{lower\_levels\_already\_exceed} (line 297); all three close by
+\texttt{decide} and the module carries live \texttt{\#print axioms} lines for
+each. \textbf{This is \emph{proved} on the project's own bar.} The module gated
+PRISTINE with no failed criterion in both recorded sweeps ---
+\texttt{codex/PRISTINE\_SWEEP\_2026-10-07.tsv} row 592 and
+\texttt{codex/PRISTINE\_SWEEP\_2026-12-03.tsv} row 621,
+\texttt{PF.Ch12Ch13Ch28Ch34PhysicsDefects\textbackslash tPRISTINE} --- and
+criterion (b) of that gate is \texttt{\#print axioms} inside
+\texttt{\{propext, Classical.choice, Quot.sound\}} (R34.10). Independently, the
+arithmetic was recomputed for this revision and is elementary. The
+corresponding correction for Chapter~35's own copy of these figures is dated
+2026-10-03 and carries the same 14.8~PB and $1.2\times10^{5}$
+(\texttt{Principia\_Fractalis\_master\_folder/chapters/ch35\_software.tex},
+lines 38--66); it did not reach this chapter, which is the finding the audit
+ledger records against chapter~34.
+
+\textbf{Disposition.} The \textbf{Estimated Time} item states the memory and the
+loop count and withdraws the two runtimes, quoting them. The two table rows
+carry the computed RAM, 2.26~TB and 14.8~PB, with the CPU-time cells blank
+because no run at those levels exists to time; a note under the table quotes the
+replaced row contents. The troubleshooting item keeps its advice and adds that
+level 12 is 2.26~TB and still past 128~GB. ``128 GB ideal'' now says which level
+that reaches. The GPU speed-up is labelled a \textbf{hypothesis}, the governing
+instruction's own word, rather than cut. The $\Delta$ conclusion of the protocol
+is untouched by all of this; what was false was the budget for reproducing it.
+
+\subsection*{R34.6 --- the printed gap was not the difference of the printed eigenvalues}
+
+\textbf{Published statements.}
+\begin{verbatim}
+  Gap:  Delta = 0.054021904545298...
+  Level 8:  lambda_P = 0.2221438, lambda_NP = 0.1680219
+  Level 12: lambda_P = 0.2221441, lambda_NP = 0.1680222
+\end{verbatim}
+with the success criterion ``Gap $\Delta > 0.054$'' and the checklist item
+``Protocol P1: Fractal operator ground states with $\Delta = 0.054$''.
+
+\textbf{The defect.} The two eigenvalues printed immediately above the gap line
+subtract to $0.222144146876543 - 0.168176418230312 = 0.053967728646231$. The
+printed $0.054021904545298$ is not that number, and its tail is the tail of
+$0.089121904545298$ --- the gap of the first printing, superseded by the
+November 2025 errata. The errata substituted leading digits and left the rest,
+which is why the level 8 and level 12 rows read $0.1680219$ and $0.1680222$:
+quoted to seven places, they differ from the level 16 value
+$0.168176418230$ in the fourth, so the block shown as ``convergence
+verification'' does not converge to its own limit. The consequence is in the
+criterion: $0.0539677287 > 0.054$ is \textbf{false}, so the chapter's own
+headline $\Delta$ fails the test the chapter sets for it. This is the defect
+class the audit ledger names for this very table --- a correction that stopped
+one line short.
+
+\textbf{Disposition.} The gap line carries the subtraction,
+$0.053967728646231$. The criterion reads $\Delta > 0.0539$ and states the value
+it is testing. The checklist reads $\Delta = 0.05397$. The level 8 and level 12
+rows are \emph{left standing} and labelled in the text as pre-errata figures
+that were not recomputed: no run exists from which to replace them, and
+inventing two numbers would be worse than marking two. The headline values
+$\lambda_0(H_P) = 0.2221441469$ and $\lambda_0(H_{NP}) = 0.168176418230$ are
+unchanged and agree with Chapter~21 and Appendix~H.
+
+\subsection*{R34.7 --- the repository and the data files were cited where they are not}
+
+\textbf{Published statements.}
+\begin{quote}
+``All code and data available at:'' \quad
+``\texttt{https://github.com/pcohen/principia-fractalis}''
+
+``Repository structure:''
+
+``\# Available at: https://github.com/pcohen/fractal-resonance-data''
+\end{quote}
+followed by the tree listing \texttt{code/riemann/}, \texttt{code/pvsnp/},
+\texttt{code/consciousness/}, \texttt{code/utilities/},
+\texttt{data/riemann\_zeros\_150digits.txt},
+\texttt{data/fractal\_eigenvalues\_level16.npz},
+\texttt{data/eeg\_consciousness\_dataset.mat},
+\texttt{tests/verification\_protocols.py} and
+\texttt{docs/verification\_guide.pdf}.
+
+\textbf{The evidence.} The project's own citation metadata gives the repository
+as \texttt{https://github.com/FractalDevTeam/Principia-Fractalis}
+(\texttt{CITATION.cff}, \texttt{url} and \texttt{repository-code};
+\texttt{README.md} line 7 agrees). Neither \texttt{pcohen/} address is it. A
+name sweep of the whole working tree returns no file called
+\texttt{verification\_protocols.py}, \texttt{verify\_all.py} or
+\texttt{test\_riemann.py}; nothing matching \texttt{*150digit*},
+\texttt{*fractal\_eigenvalues*}, \texttt{*level16*} or
+\texttt{*consciousness\_dataset*}; and no \texttt{.mat} file anywhere --- the
+only \texttt{.npz} files present are ten resolvent-attack arrays under
+\texttt{ARCHIVE/2026-06-08-cleanup/}. So a referee who follows this section
+finds neither the protocols nor the data. What is there: \texttt{PF\_Lean4\_Code/},
+\texttt{PF\_Coq\_Code/}, \texttt{codex/} and 381 Python files.
+
+\textbf{Disposition.} The address is corrected to the one in
+\texttt{CITATION.cff}, with the withdrawn address quoted at the site. The tree
+is retained and relabelled ``as planned'', and a note under it names the files
+that are absent, says how that was measured, and says what the repository does
+carry. The dataset comment in Protocol~C2 is replaced by ``\# NOT PUBLISHED''
+with the withdrawn address quoted beside it. Nothing in the tree is deleted: it
+is a plan, and it is now labelled as one.
+
+\subsection*{R34.8 --- Protocol C2 cannot be run, and its cohort disagrees with Chapter 30}
+
+\textbf{Published statement.}
+\begin{quote}
+``\textbf{Claim} (Chapter 26): Clinical EEG data distinguishes conscious from
+unconscious with 97.3\% accuracy using $\text{ch}_2 \geq 0.95$ threshold.''
+\end{quote}
+with ``\# Dataset: 500 patients (250 conscious, 250 unconscious)'' and the
+expected accuracy, sensitivity and specificity.
+
+\textbf{The defect.} The file the protocol loads is not published (R34.7), so
+none of the four expected outputs can be reproduced from this chapter. The
+cohort is also not the book's: Chapter~30 states 847 patients across 7 medical
+centres at four sites, and \texttt{main.tex}'s Part~VII epigraph says 847; this
+protocol says 500. The audit ledger of 2026-10-05 lists the clinical provenance
+as authorial --- it cannot be read off the text --- so the discrepancy is
+reported here and not adjudicated.
+
+\textbf{Disposition.} The claim line keeps its figure and attributes it: the
+97.3\% is quoted from Chapter~30 and is not reproduced here; the protocol cannot
+be run because the dataset is not published; and the 500-versus-847 discrepancy
+is stated. The listing, the thresholds and the success criteria are unchanged.
+
+\subsection*{R34.9 --- every chapter cross-reference pointed at the wrong chapter}
+
+\textbf{Published statements.} Ten sites, from an earlier numbering of the book:
+\begin{quote}
+``\textbf{Prerequisites:} Chapter 30 (Numerical Methods)''
+
+``\textbf{Claim} (Chapter 13): The first 100 Riemann zeros\ldots''
+
+``\textbf{Claim} (Chapter 13): Spectral operator $\hat{H}_\zeta$\ldots''
+
+``\# Implementation details in Chapter 31 code repository''
+
+``\textbf{Claim} (Chapter 17): Fractal operators $H_P$ and $H_{NP}$\ldots''
+
+``\textbf{Claim} (Chapter 17): Eigenvalues follow polylogarithmic structure\ldots''
+
+``\textbf{Claim} (Chapter 5): Neural network with weight matrix $W$\ldots''
+
+``\textbf{Claim} (Chapter 26): Clinical EEG data\ldots''
+
+``\textbf{Chapter 31}: Software implementation details and architecture''
+
+``\ldots Chapter 31 provides the implementation.''
+\end{quote}
+
+\textbf{The defect.} Under \texttt{main.tex} as it stands, numerical methods is
+Chapter~33, the Riemann Hypothesis is Chapter~20, P~vs~NP is Chapter~21,
+consciousness is Chapter~6, clinical consciousness is Chapter~30 and software is
+Chapter~35. A referee sent to Chapter~13 for the Riemann zeros arrives at
+\emph{Solutions and Dynamics}; one sent to Chapter~5 for $\text{ch}_2$ arrives at
+\emph{Peixoto}. In the chapter whose whole function is to be followed, these are
+not cosmetic.
+
+\textbf{Disposition.} Each is renumbered to the chapter that holds the claim:
+$30 \to 33$, $13 \to 20$ twice, $31 \to 35$ three times, $17 \to 21$ twice,
+$5 \to 6$, $26 \to 30$. No title or wording changes. The section label
+\texttt{sec:summary-ch30} is left as it stands: it is structure, nothing
+references it, and renaming it would buy nothing.
+
+\subsection*{R34.10 --- the verification bar was never stated}
+
+\textbf{The gap.} The chapter named three levels of verification --- 15, 50 and
+150 digits --- and called the third ``Rigorous Proof''. It said nothing about
+the standard the Lean companion is actually held to, and the word
+\texttt{PRISTINE} appears nowhere in Chapters 33, 34 or 35, the three chapters
+that tell a reader what is verified. The audit ledger of 2026-10-05 lists that
+absence among the findings not yet written into the manuscript. Since this is
+the chapter that defines what verification means in this book, the bar belongs
+here.
+
+\textbf{The evidence.} \texttt{PF\_Lean4\_Code/scripts/pristine\_gate.sh} states
+its own criteria in its header: (a) the \texttt{olean} is current against the
+source; (b) \texttt{\#print axioms} $\subseteq$
+\texttt{\{propext, Classical.choice, Quot.sound\}}; (c) no \texttt{sorry},
+\texttt{native\_decide} or \texttt{axiom} in code; (d) no dead binders, via
+Lean's own \texttt{linter.unusedVariables}; (e) non-vacuity --- every
+\texttt{def \_ : Prop} carries a satisfiability witness. All five are marked
+\texttt{[ENFORCED]}. The script adds (d2), a semantic dead-premise sweep through
+\texttt{PF/Audit/PremiseAudit.lean}, and (f), a semantic-hygiene check on
+conclusions and definition bodies which it runs ``DIAGNOSTIC BY DEFAULT \ldots
+only counted toward the verdict when \texttt{--semantic-strict} is given''. The
+most recent measurement is
+\texttt{codex/PRISTINE\_SWEEP\_FINDINGS\_2026-12-04.md}: the sweep ran
+2026-12-03T22:12 to 2026-12-04T05:02 over the closure, gated 1{,}811 modules and
+returned 1{,}221 PRISTINE, 67.5\% of those gated, against 909 of 1{,}455 on
+2026-10-07.
+
+\textbf{Disposition.} The \emph{Three-Level Verification} box now ends by
+stating that none of the three levels is a proof, naming the gate and its path,
+listing (a)--(e) as enforced and (d2) and (f) as what they are, and recording
+the dated sweep figure. It also states the gap the queue asked to be flagged:
+``zero axioms, zero \texttt{sorry}'' is criteria (b) and (c) only, and is
+narrower than the project's own bar. The three levels themselves are unchanged.
+
+\subsection*{R34.12 --- the two $\text{ch}_2$ protocols print figures their own formula cannot return}
+
+\textbf{Published statements.} The expected output of Protocol~C1,
+\begin{verbatim}
+Random network: ch_2 = 0.487 (proto-conscious)
+Trained network: ch_2 = 0.963 (conscious)
+Untrained: ch_2 = 0.112 (mechanical)
+\end{verbatim}
+with its first two success criteria, ``Random networks:
+$0.4 < \text{ch}_2 < 0.6$'' and ``Well-trained networks: $\text{ch}_2 > 0.95$'';
+and, in Protocol~C2, the four expected outputs --- the accuracy, the
+sensitivity, the specificity and the two group means --- together with the
+criteria ``Conscious group: mean $\text{ch}_2 > 0.95$'' and ``Unconscious group:
+mean $\text{ch}_2 < 0.85$''.
+
+\textbf{The ceiling, taken as settled.} R6.1 establishes that this formula
+cannot exceed $\tfrac12$ for any real $W$, and the kernel carries the statement:
+\texttt{ch2Matrix\_le\_half (W : Matrix n n $\mathbb{R}$) : ch2Matrix W $\leq$ 1
+/ 2} and \texttt{ch2Matrix\_lt\_threshold \ldots : ch2Matrix W $<$ 19 / 20}, in
+\texttt{PF/Cosmology/VortexCavitationBridgeChecks.lean} at lines 107 and 127,
+each with a live \texttt{\#print axioms} line beneath it. The derivation is not
+repeated here. What it costs this chapter is specific: $19/20$ is the threshold
+Protocol~C1 tests against, so the figure $0.963$ and the criterion
+$\text{ch}_2 > 0.95$ lie outside the range of the quantity the protocol
+measures, for every network and every training regime. Re-measured for this
+entry over 20{,}000 random matrices of orders 2 to 8 at three scales, the
+largest value reached was $0.499483$ --- the ceiling again, on a different
+sample from R6.1's.
+
+\textbf{What the C1 listing returns.} Run as printed --- \texttt{np.random.seed}
+set to $0,\ldots,7$ in turn, then the listing's own two lines ---
+\texttt{compute\_ch2(W1 @ W2)} gives $+0.0040$, $-0.0225$, $-0.0199$, $-0.0038$,
+$+0.0402$, $+0.0289$, $+0.0022$ and $+0.0066$. The eight straddle zero and none
+is within a factor of ten of $0.487$. The reason is structural: $W = W_1W_2$ is
+not symmetric, so the off-diagonal products in $\mathrm{Tr}(W^2)$ cancel against
+each other while those in $\|W\|_F^2$ do not, and the quotient sits near zero.
+The listing seeds nothing, so $0.487$ is not even a draw a reader could repeat.
+The third figure is the one of the three the formula can deliver: values near
+zero do satisfy ``Untrained (random init): $\text{ch}_2 < 0.3$'', which is why
+that criterion is left alone at the site.
+
+\textbf{What the C2 pipeline returns, and why its ceiling is $0$.}
+\texttt{phase\_coherence\_matrix} returns
+$C_{ij} = |\langle e^{\mathrm{i}(\phi_i - \phi_j)}\rangle|$ over 64 channels:
+symmetric, with $C_{ii} = 1$. Then $\mathrm{Tr}(C) = 64$ and
+$\mathrm{Tr}(C^2) = \|C\|_F^2$, the formula collapses to
+$\tfrac12\bigl(1 - 4096/\|C\|_F^2\bigr)$, and
+$64 \leq \|C\|_F^2 \leq 4096$ --- the lower bound from the unit diagonal, the
+upper from $|C_{ij}| \leq 1$ --- pins the entire reachable range to
+$-31.5 \leq \text{ch}_2(C) \leq 0$. Run on synthetic 64-channel input the
+pipeline lands at both ends of it: $-31.17$ on 64 channels of white noise and
+$-9.9\times10^{-13}$ on 64 near-identical copies of one sine wave, each
+agreeing with the closed form to every digit printed. A threshold at $0.95$ never fires, so
+\texttt{predictions} is identically zero, \texttt{accuracy} is whatever share of
+the labels reads ``unconscious'', and the two group means above $0.74$ are
+unreachable. The particular pair of numbers quoted at the site is one synthetic
+draw; the interval is not --- it is exact, and it excludes every expected output
+of this protocol.
+
+\textbf{What this entry is not.} R34.8 records that C2's dataset is not
+published and that its 500-patient cohort is not the book's. This entry is about
+the arithmetic the code would perform if the file arrived: the comparison it
+makes cannot come out true, so the protocol is unsound as well as unrunnable.
+
+\textbf{Disposition.} A note at each site states what the formula returns, with
+the bound and the measurement, and labels the printed figures a
+\textbf{hypothesis} --- the governing instruction's own word. The two notes
+differ in what they can attribute. C1's three figures occur nowhere else in the
+book --- $0.487$, $0.963$ and $0.112$ appear only in this protocol, and
+Chapter~\ref{ch:consciousness}'s own worked example gives $0.500$ --- so no
+source chapter is named for them. C2's four outputs are quoted from
+Chapter~\ref{ch:clinical-consciousness}, which is where they are asserted. The
+two C1 criteria keep their published numbers and carry the measurement beside
+them.
+Nothing is deleted: both expected-output blocks, both listings and all seven
+criteria stand. C2's criteria are not annotated individually --- the note above
+them carries the reason that the first of them is unsatisfiable --- and the
+formula itself, which is Chapter~\ref{ch:consciousness}'s and not this
+chapter's, is untouched.
+
+\subsection*{R34.15 --- the capstone theorem asserted the substrate's existence and called it forced}
+
+\textbf{Published wording.} Theorem~\ref{thm:substrate-as-toe-form}, opening:
+\emph{The substrate exists, is unique under the $13$-condition minimal
+hypothesis set with $\alpha_{Poincar\acute{e}} = 1$ as anchor, and forces
+parametrically\ldots}
+
+\textbf{Defect.} R34.13, five hundred lines further on in the same chapter,
+withdraws exactly this reading and ends: \emph{``nothing in this book says the
+substrate is forced.''} It states what the theorem actually gives ---
+conditional on \texttt{Substrate3Inf A}, uniqueness up to $\ast$-isomorphism,
+and \emph{not} an existence result. The sentence corrected here makes both
+claims the correction denies, in a theorem environment, in the chapter that
+carries the framework's capstone. The thirteen-condition set is a system of
+algebraic invariants that pins nine $\alpha$-\emph{values}; it says nothing
+about whether the operator algebra exists. This chapter's own ledger says the
+same thing again in its own words: \emph{``Accepting the implication is not
+accepting that a substrate exists or that it determines anything.''}
+
+\textbf{Revised to.} The hypotheses stated as hypotheses, the conclusion
+stated as parametric determination of the listed quantities, and an explicit
+sentence that neither existence nor forcing is asserted. The enumerated
+consequences, and every Lean name among them, are unchanged.
+
+
+\subsection*{R34.16 --- the build-job figures, brought current}
+
+\textbf{Published wording.} \emph{Build state at HEAD commit
+\texttt{42990ea}: $4030$ jobs clean under \texttt{lake build PF}};
+\emph{Expected output: Build completed successfully (4030 jobs)}; and the
+\emph{Currency} note recording $5{,}596$ jobs for \texttt{PFClosure} at
+2026-11-27.
+
+\textbf{Defect.} Three figures from three moments, and the one a reader is
+told to expect on their own screen was the oldest of them. The chapter's own
+Currency note already said the $4030$ was stale, and the reproduction step
+eleven pages earlier still printed it. Measured 2026-12-26 the count is
+$10{,}904$.
+
+A job count is also not the quantity the chapter is really asserting, and the
+series makes that plain: $4030 \to 8516 \to 5596 \to 10904$ is not monotone,
+because the figures are not all of the same build target and a count depends
+on the pinned mathlib revision as much as on this tree. The invariant claim
+--- exit $0$, zero \texttt{sorryAx}, zero project axioms --- held at every one
+of the four measurements.
+
+\textbf{Revised to.} The reproduction step carries $10{,}904$ and says
+plainly that the number tracks tree and mathlib size, so a reader on a
+different pin should match the exit status and the absence of
+\texttt{sorryAx} rather than the integer. The commit-stamped line keeps its
+figure, because it is a statement about a named commit and changing it would
+make it false; it now points forward to the Currency note. The Currency note
+carries the new measurement, the series, and the whole-tree census taken the
+same day: $10{,}930$ \texttt{.lean} files, zero \texttt{sorry} in code, zero
+\texttt{sorryAx}, zero project axioms in the closure.
+
+
+\subsection*{R34.11 --- verification status of this chapter}
+
+Dated 2026-12-18. Read from the listings by running them, and from the
+repository, not from this chapter's prose.
+
+\begin{itemize}
+\item \textbf{RUNS, as repaired.} Protocol~R1. Both assertions hold at
+  \texttt{mp.dps = 150} once \texttt{findroot}'s return value is used as the
+  ordinate it is (R34.2), and the first hundred zeros are enumerated in order
+  once the seed is \texttt{mp.zetazero} (R34.3). The expected-output ordinates
+  were correct as published and are confirmed to 45 places.
+\item \textbf{RUNS as published.} Protocol~P2 --- subject to its dependence on
+  \texttt{H\_P}, which R34.5 shows cannot be built at the level the chapter
+  specifies.
+\item \textbf{RUNS, AND RETURNS SOMETHING ELSE.} Protocol~C1. The listing
+  executes and produces a number, but not the number printed beneath it, and the
+  $\text{ch}_2 > 0.95$ criterion lies outside the formula's range (R34.12).
+  Protocol~C2's pipeline, run on synthetic channels in place of the dataset it
+  cannot load, is in the same position with a ceiling of $0$.
+\item \textbf{NOT REPRODUCIBLE AT THE PRECISION PRINTED.} Protocol~R2: a
+  \texttt{float64} path cannot deliver 150 digits, and its operator constructor
+  is not published (R34.4, R34.7).
+\item \textbf{NOT REPRODUCIBLE AT THE RESOURCES PRINTED.} Protocol~P1 at level
+  16: 14.8~PB dense, not 128~GB, and level 12 already needs 2.26~TB (R34.5).
+  The $\Delta$ conclusion is not implicated; the budget for reproducing it was.
+\item \textbf{CANNOT BE RUN.} Protocol~C2: the dataset is not published
+  (R34.7, R34.8).
+\item \textbf{CORRECTED ARITHMETIC.} The P1 gap line and success criterion
+  (R34.6). The published criterion $\Delta > 0.054$ was failed by the chapter's
+  own $\Delta = 0.0539677287$.
+\item \textbf{NOT PROVED, AND NOT CLAIMED AS PROVED.} The level-16 memory
+  integers are stated in the kernel at
+  \texttt{PF\_Lean4\_Code/PF/Ch12Ch13Ch28Ch34PhysicsDefects.lean} and close by
+  \texttt{decide}, but that module was not rebuilt for this revision and no
+  dated axiom output in the repository names it. The figures here rest on
+  recomputed integer arithmetic, which is what a referee can check.
+\item \textbf{OUT OF SCOPE OF THIS CHAPTER AS PUBLISHED.} The Lean4Lean
+  re-verification count, the ``committed at the repository root'' location
+  claim for the five \texttt{REFEREE\_PROOF\_*.md} audits, and the Mayer-trace
+  decimal. All three are defects of the master manuscript's longer ch34, which
+  carries sections this published chapter does not have. They are not corrected
+  here because the text that carries them is not here, and writing those
+  sections in order to correct them would be new prose.
+\item \textbf{AUTHORIAL.} Which cohort the 97.3\% belongs to, 500 or 847
+  (R34.8).
+\end{itemize}
+
+\subsection*{R34.13 --- Chapter~34A was carried forward into this revision, and
+two of its claims were repaired on the way}
+
+\textbf{What happened.} \texttt{chapters/ch34A\_substrate\_theorem.tex} --- 2,536
+lines carrying Theorem~\ref{thm:pf-substrate-theorem}, the strict-minimality and
+substrate-as-ToE-form theorems, the $\alpha$-substrate reference table and the
+nine consequence groups --- was \emph{absent from this revision entirely} while
+being \texttt{\textbackslash input} by the first printing. A release of this
+revision would therefore have dropped a compiled chapter, and specifically the
+substrate theorem, out of the book. It is restored here.
+
+Audited before being copied, not after: of its 62 labels, \textbf{none} collides
+with a label this revision already defines; of its 41 distinct references, two
+pointed at material this revision does not carry and are repaired below; and
+five of its nine citation keys were missing from this revision's bibliography
+and have been carried across from the first printing's.
+
+\textbf{Repair A --- ``the substrate is forced''.} The chapter stated that
+\texttt{T\_infinity\_rigidity} ``establishes that the substrate is forced rather
+than chosen''. It does not. Conditional on \texttt{Substrate3Inf A} it gives
+uniqueness up to $\ast$-isomorphism; it is not an existence result. This record
+already says so in terms --- \emph{rigid, not forced} --- and the same phrase was
+corrected twice earlier in this revision, in Chapter~\ref{ch:constants} and in
+this record's own preface. Carrying the chapter over unrepaired would have
+reinstated it a third time. The sentence now states what the theorem proves and
+withdraws the forcing claim.
+
+\emph{What was not changed, and why.} The word ``forced'' occurs 62 times in this
+chapter and is correct in every other instance. The chapter uses it for values
+\emph{determined} by named relations, and marks the conditionality itself:
+``\emph{Conditional on the (A3) anchor} $\alpha_{\text{Poincar\'e}} = 1$, the
+other two values are uniquely forced by the cross-Millennium invariant
+relations''. That is rigidity stated correctly, and normalising it away would
+have been a downgrade of sound mathematics.
+
+\textbf{Repair B --- the IBM pair are not Galois conjugates.} The chapter called
+$\alpha_{RH} = 3/2$ and $\alpha_{NP} = \varphi + \tfrac14$ ``conjugate roots'' of
+\[
+  P(a) = 4a^{2} - (9 + 2\sqrt5)\,a + (9 + 6\sqrt5)/2 .
+\]
+They are its two roots; they are not conjugates over $\mathbb{Q}(\sqrt5)$. Both
+lie in that field --- $3/2 \in \mathbb{Q}$ and
+$\varphi + \tfrac14 = \tfrac34 + \tfrac{\sqrt5}{2}$ --- so $P$ splits over it and
+its Galois group there is trivial. The passage refutes itself on its own line:
+it gives the discriminant as $(2\sqrt5 - 3)^2$, and a discriminant that is a
+perfect square in the base field is exactly the condition under which the roots
+fail to be conjugate. R9.20 settled this for the chapter that first carried it,
+and R9.17 settled separately that the Lean declaration's \emph{name}
+over-claims while no clause of its statement asserts conjugacy. The surviving
+content is the fibre reformulation, $(4a-3)^2 \in \{9, 20\}$, which is real and
+is unchanged.
+
+\textbf{Repair C --- two references that would not have resolved.}
+\texttt{app:lean-cross-reference} named an appendix this revision does not
+carry; it now points at Appendix~\ref{app:lean}, the Lean corpus appendix.
+\texttt{sec:openai-2026-corroboration} named a section of
+Chapter~\ref{ch:navier-stokes} that does not exist here --- this revision
+relocated that material to the record for that chapter, which the sentence now
+says.
+
+\textbf{Repair D --- two things the first build caught.} The chapter uses
+\texttt{\textbackslash Cstd}, a macro this revision had never defined, so every
+$C^{\mathrm{std}}_{\mathrm{X}}$ in its consequence list raised an undefined control
+sequence. It is now defined in \texttt{preamble.tex}, copied from the first
+printing. Separately, the chapter cites \texttt{beale1984}, which caused
+\textsc{bibtex} to emit a bibliography entry for the first time --- colliding with
+a hand-written \texttt{\textbackslash bibitem\{beale1984\}} inside
+Chapter~\ref{ch:hydrodynamic}'s chapter-local bibliography. That manual entry was
+redundant and unused: Chapter~\ref{ch:hydrodynamic} never cites it, and
+\texttt{bibliography.bib} already carries the same reference with volume, pages
+and DOI. It was removed, so the port \emph{reduced} the duplicate-label count
+rather than adding to it.
+
+\textbf{Flagged, not resolved.} The chapter's \emph{Unconditional Form}
+(Theorem~\ref{thm:pf-substrate-consequences-unconditional}) states that every
+consequence (C1)--(C25) ``is machine-verified, axiom-free''. That is a statement
+about the kernel, and it is true in the kernel; it is not a statement that every
+conjunct carries content. Several do not --- the \texttt{Prop := True} layer is
+disclosed elsewhere in the corpus, and the repository's own audit responses
+concede both the C16 typed-slot scaffolding and the C17 arithmetic. Settling how
+much of (C1)--(C25) is substantive requires running Lean against each conjunct,
+which this pass did not do and does not claim to have done. The question is
+recorded here rather than answered, and nothing in this entry should be read as
+having cleared it.
+
+\subsection*{R34.14 --- a verification protocol quoting a claim its source
+chapter no longer makes}
+
+\textbf{The defect.} Protocol~P1 quoted ``Claim (Chapter 21): Fractal operators
+$H_P$ and $H_{NP}$ have distinct ground states'', with both figures carrying
+$\pm 10^{-10}$, and set success criteria of the form
+$|\lambda_0(H_P) - 0.2221441469| < 10^{-9}$. After the 2026-12-24 pass
+Chapter~\ref{ch:p-vs-np} makes neither claim: it withdrew both bars and reserved
+$\lambda_0(H_P)$ and $\lambda_0(H_{NP})$ for ground-state eigenvalues it does
+not establish. A protocol cannot verify a quantity its source chapter declines
+to define, and a quotation has to track what is quoted.
+
+\textbf{Disposition.} The quoted claim is restated as what
+Chapter~\ref{ch:p-vs-np} now says, and the criteria are rewritten against the
+two formula values, which they can actually test: $g_P = \pi/(10\sqrt2)$ and
+$g_{NP} = \pi/[10(\varphi+\tfrac14)]$. The tolerance $10^{-9}$ is unchanged and
+the protocol still passes --- it now passes a statement that is true rather than
+one that is undefined.
+
+\textbf{Not changed.} R34.6's finding on the printed gap stands as recorded. The
+$\Delta$ line here is written as $g_P - g_{NP}$ with ``$\approx$'' before its
+decimal, which is the same correction R21.13 applied in the source chapter.

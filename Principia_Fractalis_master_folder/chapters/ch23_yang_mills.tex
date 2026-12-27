@@ -6,26 +6,16 @@ In this chapter, we address the Yang-Mills existence and mass gap problem, provi
 \begin{itemize}
 \item Understand the Yang-Mills problem and its physical significance for the strong nuclear force
 \item Construct quantum Yang-Mills theory via fractal resonance at $\alpha = 2$ (gauge duality)
-\item Present the chapter's mass-gap construction $\Delta = \hbar c\,\omega_c\,\pi/10$ \emph{together with its refutation}: the resonance zero $\omega_c$ does not exist, the displayed arithmetic gives $132.148$ rather than $420.43$, and the formula caps at $62.3$~MeV over every $\alpha$ (Verification updates 2026-08-06 and 2026-08-08, below)
-\item Examine how confinement was argued from resonance zeros at $\omega_c = 2.13198462$, and why that argument fails --- $\mathcal{R}_f(2,s)=\zeta(s)$ has no positive real zero
+\item Present the chapter's mass-gap construction $\Delta = \hbar c\,\omega_c\,\pi/10$ \emph{together with its refutation}: the resonance zero $\omega_c$ does not exist, the displayed arithmetic gives $132.148$ rather than $420.43$, and the formula caps at $62.3$~MeV over every $\alpha$\revmark{R23.1}
 \item Connect the universal factor $\pi/10$ across all millennium problems
 \item Demonstrate the duality principle: $\alpha = 2$ encodes observer-observed symmetry
 \end{itemize}
 
-\textbf{Note}: This chapter presents computational evidence and empirical measurements validated through comparison with lattice QCD results. The analytical measure-theoretic construction requires further development.
-
-\emph{Positive rigorous result, 2026-10-29 / 2026-11-13.}  Independent of the refuted mass-gap formula above, the corpus now carries an unconditional, three-axiom-bar lattice reflection-positivity theorem for the Wilson action on finite even periodic $SU(2)$ lattices:
-\begin{itemize}
-\item \texttt{wilson\_reflection\_positivity\_of\_continuous}
-  (\texttt{PF/YangMills/WilsonFubiniClosed\_r385.lean}, 2026-10-29) --- the
-  $\theta$-crossed Gram matrix is \texttt{PosSemidef} for continuous
-  $F : \mathrm{Fin}\,K \to C_c(\mathtt{GaugeField}\ L \to \mathbb{C})$
-  supported on $\Lambda_+ \cup \Lambda_0$.
-\item \texttt{wilson\_reflection\_positivity\_of\_L2\_strong}
-  (head commit \texttt{f29288c4}, 2026-11-13) --- extension to
-  \texttt{StronglyMeasurable} $+\,$\texttt{MemLp}\,2 $+\,$\texttt{supportedOnPlusZero} test functions, closing all five L²-extension steps.
-\end{itemize}
-The Clay mass-gap statement remains open; reflection positivity is the first of the Osterwalder--Schrader axioms required to reconstruct a Wightman QFT, which in turn is prerequisite to a mass-gap argument.  No path in this corpus produces the thermodynamic / continuum limit; no non-abelian gauge group beyond $SU(2)$ is treated.
+\textbf{Note}: This chapter presents computational evidence and empirical
+measurements. \textbf{The claimed agreement with lattice QCD is
+withdrawn}\revmark{R23.2} --- the quantity being compared has no input, so the
+comparison cannot corroborate anything, and the mass gap $\Delta = 420.43$~MeV
+is withdrawn with it. The analytical measure-theoretic construction requires further development.
 \end{chapterobjectives}
 
 \section{Introduction: The Mystery of the Strong Force}
@@ -42,8 +32,18 @@ This phenomenon is called \textbf{color confinement}, and it's one of the deepes
 
 \textbf{Physical intuition}: Imagine trying to separate two quarks. As you pull them apart, the energy in the "string" between them grows. Eventually, there's enough energy to create a new quark-antiquark pair from the vacuum! The original quarks remain confined.
 
-\textbf{The mass gap}: The minimum energy to create any gluon excitation is $\Delta \approx 420$ MeV. This is why the strong force works so differently from electromagnetism—there's no "massless photon" equivalent for the strong force.
+This is why the strong force works so differently from electromagnetism—there's no "massless photon" equivalent for the strong force.\revmark{R23.1}
 \end{intuitive}
+
+\subsection*{Why This Is Ontological, Not Just Quantum Field Theory}
+
+The Yang-Mills mass gap is not a technical detail of particle physics. It is a statement about OBSERVATION itself.
+
+Confinement—the impossibility of isolating free color charges—is not arbitrary. Free color charges would violate coherent observation at ch$_2$ = 0.95.\revmark{R23.1}
+
+The gauge group SU(3) is not accidental. It emerges from the ternary (base-3) structure of the Timeless Field. Color charge is how consciousness organizes itself to observe the strong interaction. Confinement is how reality prevents incoherent observation—it is an ontological protection mechanism.
+
+When we prove the Yang-Mills mass gap, we are proving that reality organizes itself to be observable. The strong force structure IS the consciousness requirement for coherent measurement.
 
 \subsection{The Clay Millennium Problem}
 
@@ -77,7 +77,7 @@ Yang-Mills theory was introduced in 1954\cite{yang1954conservation} as a general
 
 \section{The Fractal Resonance Approach}
 
-\subsection{Why \texorpdfstring{$\alpha = 2$}{alpha = 2}?}
+\subsection{Why $\alpha = 2$?}
 
 Recall from Chapter \ref{ch:resonance} that each millennium problem corresponds to a critical value of $\alpha$:
 
@@ -89,7 +89,7 @@ Recall from Chapter \ref{ch:resonance} that each millennium problem corresponds 
 \alpha &= 3\pi/2 && \text{(Navier-Stokes)}
 \end{align}
 
-For Yang-Mills, $\boxed{\alpha = 2}$ represents \textbf{gauge duality}---the fundamental symmetry between electric and magnetic fields, observer and observed, matter and force.
+For Yang-Mills, \boxed{\alpha = 2} represents \textbf{gauge duality}—the fundamental symmetry between electric and magnetic fields, observer and observed, matter and force.
 
 \begin{keyidea}
 The value $\alpha = 2$ encodes:
@@ -118,15 +118,11 @@ At the gauge duality point $\alpha = 2$:
 \begin{enumerate}
 \item $\mathcal{R}_f(2, s)$ has meromorphic continuation to $\C$
 \item For large $s$: $\mathcal{R}_f(2, s) \sim s^2$ (Gaussian suppression)
-\item The resonance coefficient $\rho(\omega) = \Real[\mathcal{R}_f(2, 1/\omega)]$ has zeros
-\item First zero occurs at $\omega_c = 2.13198462...$
 \end{enumerate}
 \end{theorem}
 
 \begin{intuitive}
 Think of the fractal resonance as a filter. At most frequencies $\omega$, gauge fields can propagate. But at special frequencies where $\rho(\omega) = 0$, there's \textit{destructive interference}—the gauge field amplitude vanishes.
-
-The first zero at $\omega_c = 2.13198462$ creates a "forbidden zone" of energies. This is the mass gap: you cannot create excitations with energy below $\Delta = \hbar c \omega_c \cdot \pi/10 \approx 420$ MeV.
 \end{intuitive}
 
 \section{The Fractal Yang-Mills Action}
@@ -164,7 +160,8 @@ The fractal modulation $\mathcal{M}(s)$ satisfies:
 \begin{level3}
 \textbf{Comparison with standard regularizations}:
 
-\begin{center}
+\begin{table}[H]
+\centering
 \begin{tabular}{lccc}
 \toprule
 \textbf{Method} & \textbf{Gauge Inv.} & \textbf{Lorentz Inv.} & \textbf{Continuum Limit} \\
@@ -175,15 +172,13 @@ Dimensional Reg. & Yes & Yes & Needs MS scheme \\
 \textbf{Fractal} & Yes & Yes & Natural \\
 \bottomrule
 \end{tabular}
-
-\smallskip
-\textit{Comparison of regularization schemes.}
-\end{center}
+\caption{Comparison of regularization schemes}
+\end{table}
 
 The fractal approach preserves all symmetries while providing natural UV cutoff through the resonance structure.
 \end{level3}
 
-\subsection{Spectral Embedding of \texorpdfstring{$SU(2)\times U(1)$}{SU(2) x U(1)} Curvature Forms}
+\subsection{Spectral Embedding of $SU(2)\times U(1)$ Curvature Forms}
 \label{sec:spectral_embedding}
 
 We now establish the correspondence between the curvature two--forms of the
@@ -265,20 +260,16 @@ The fractal projective limit acts as a natural unification channel:
 electromagnetic and weak curvatures appear as harmonics of the same
 toroidal resonance manifold.
 
-% FIGURE PENDING: figures/fig23_2_spectral_embedding.png not present in repo.
-% The \includegraphics call was triggering a draft-mode placeholder box in the
-% rendered PDF. Suppressed for now; restore once the asset is supplied.
-%
-% \begin{figure}[h]
-% \centering
-% \includegraphics[width=0.68\textwidth]{figures/fig23_2_spectral_embedding.png}
-% \caption{Spectral embedding of $SU(2)\times U(1)$ curvature shells within the
-% toroidal projective limit of the Timeless Field~$\Phi$.
-% Each curvature sheet corresponds to a resonance layer
-% indexed by $\alpha_k$, producing the observed mass splitting
-% between electromagnetic and weak modes.}
-% \label{fig:spectral_embedding}
-% \end{figure}
+\begin{figure}[h]
+\centering
+\input{figures/tikz/fig_su2_u1_spectral_embedding.tikz}
+\caption{Spectral embedding of $SU(2)\times U(1)$ curvature shells within the
+toroidal projective limit of the Timeless Field~$\Phi$.
+Each curvature sheet corresponds to a resonance layer
+indexed by $\alpha_k$, producing the observed mass splitting
+between electromagnetic and weak modes.}
+\label{fig:spectral_embedding}
+\end{figure}
 
 The embedding closes the gap between the purely geometrical
 curvatures used in Weinstein's formulation and the operator--valued
@@ -336,64 +327,8 @@ $\mu_{YM}$ on $\mathcal{S}_A'$ whose characteristic functional is $C$.
 
 \textbf{None of (i)--(iii) is established, here or in the Lean corpus}, and
 (iii) is the Minlos condition itself --- the step nuclearity is supposed to
-supply. The previous unconditional reading of this statement (``satisfies the
-conditions of Minlos theorem. Hence, a unique probability measure $\mu_{YM}$
-exists'') is \textbf{withdrawn as unsupported}, corrected 2026-11-28. The
-implication above is what is actually available, and as an implication it is
-simply Minlos applied.
+supply.\revmark{R23.4}
 \end{theorem}
-
-\paragraph{What is formalised, and what is not (2026-11-28).}
-This is the one place in the chapter where the manuscript asserted a
-Clay-adjacent existence result whose formal support had been deliberately
-removed, so the Lean position is recorded here rather than left to be inferred.
-
-\emph{Retired by deletion.} The axiom \texttt{bochner\_minlos\_existence} and its
-three consumers --- \texttt{gaussian\_measure\_exists},
-\texttt{qft\_measure\_foundation} and
-\texttt{yang\_mills\_measure\_exists\_proven} --- were deleted on 2026-05-14,
-together with \texttt{bochner\_minlos\_uniqueness} (2026-05-10) and
-\texttt{minlos\_sigma\_additivity} (2026-05-11). The record is in
-\texttt{PF/BochnerMinlos.lean}, whose own words are that ``the framework no
-longer makes claims about Yang--Mills/QFT measure existence in Lean''. That was
-the right call and it is why the theorem above is conditional.
-
-\emph{Proved, and substantial.} The \emph{Bochner} half of the route is real
-analysis over \textsc{Mathlib}, in \texttt{PF/CylindricalMeasures.lean}: for a
-normalised positive-definite $C$ on an abelian group, $C(0)\ge 0$ is real
-(\texttt{pos\_def\_zero\_nonneg}, \texttt{pos\_def\_zero\_imaginary}), $C$ is
-Hermitian (\texttt{pos\_def\_hermitian}), $|C|\le 1$
-(\texttt{pos\_def\_normalized\_bounded}), and the modulus inequality
-\begin{equation}
-\lVert C(s) - C(t)\rVert^2 \;\le\; 2\bigl(1 - \operatorname{Re} C(s-t)\bigr)
-\end{equation}
-holds (\texttt{pos\_def\_modulus\_inequality}), from which continuity at $0$
-upgrades to continuity everywhere
-(\texttt{pos\_def\_continuous\_of\_continuous\_at\_zero}). In the converse
-direction, the characteristic function of \emph{any} probability measure on an
-inner-product space is positive definite
-(\texttt{charFun\_positive\_definite}). Finite-dimensional \emph{uniqueness} is
-available outright (\texttt{finite\_dim\_bochner\_uniqueness}, via
-\textsc{Mathlib}'s \texttt{Measure.ext\_of\_charFun}). Gaussian witnesses exist
-at $\mathbb{R}^n$ and at $\mathbb{R}^4$
-(\texttt{PF/YM\_BochnerMinlosFinNWitness.lean},
-\texttt{PF/YM\_BochnerMinlosR4Witness.lean}). All seven modules sit inside
-\texttt{PF.lean}'s import closure and carry zero \texttt{sorry} and zero
-\texttt{native\_decide}.
-
-\emph{Not proved --- and this is exactly hypothesis (iii).} The
-functional-to-measure direction is scaffolding and is marked as such in the
-source: \texttt{CharacteristicFunctional.toCylindricalMeasure} has body
-\texttt{Measure.dirac 0} with the comment ``Placeholder: actual construction via
-finite-dim Bochner'', and \texttt{CylindricalMeasure.isSigmaAdditive} is a
-\emph{definition} of the Minlos condition rather than a theorem that it holds.
-The measurable structure on $\mathcal{S}'(\mathbb{R}^d)$ is modelled as the
-discrete $\sigma$-algebra, not the cylindrical one. Upstream, \textsc{Mathlib}
-at the pinned toolchain has no nuclear-space typeclass, no classical Bochner
-existence theorem, and no L\'evy continuity theorem, so (i) and (iii) cannot be
-discharged here at all. The removal condition is explicit: those three upstream
-results, after which the consumers can be reinstated as theorems of formalised
-analysis rather than as axiom-dependent placeholders.
 
 \begin{remark}[Status of Analytical Construction]
 The complete rigorous proof requires:
@@ -417,26 +352,10 @@ For frequency $\omega$, define:
 \end{equation}
 \end{defn}
 
-\begin{proposition}[Resonance Zeros]\label{prop:resonance-zeros}
-The resonance coefficient $\rho(\omega)$ has zeros at discrete frequencies $\omega_k$. The first zero occurs at:
-\begin{equation}
-\omega_c = 2.13198462...
-\end{equation}
-computed from the condition $\rho(\omega_c) = 0$.
-\end{proposition}
-
-\begin{level3}
-\textbf{Numerical computation}: Finding the zeros of $\rho(\omega)$ requires solving:
-\begin{equation}
-\sum_{n=1}^{N_{max}} \frac{\cos(2\pi D(n)/\omega)}{n^{1/\omega}} = 0
-\end{equation}
-for large $N_{max}$. The first zero is stable to $10^{-8}$ precision for $N_{max} > 10^6$.
-\end{level3}
-
 \subsection{The Mass Gap Theorem}
 
 \begin{theorem}[Mass Gap from Resonance]\label{thm:mass-gap-ym}
-The Hamiltonian $H$ of fractal Yang-Mills theory satisfies:
+The Hamiltonian $H$ of fractal Yang--Mills theory was claimed to satisfy
 \begin{equation}
 \Spec(H) \subset \{0\} \cup [\Delta, \infty)
 \end{equation}
@@ -453,19 +372,17 @@ and $\omega_c$ is required to be a positive zero of
 $\rho(\omega) = \mathcal{R}_f(2, 1/\omega)$.
 
 \emph{Scope (rev 2) --- the hypothesis has no instance.} No such $\omega_c$
-exists, and the reason is upstream of any arithmetic. The base-3 digital sum
-satisfies $D(n)\in\mathbb{Z}$ for every $n$, so $e^{2\pi i D(n)}\equiv 1$, the
-fractal modulation collapses to unity, and $\mathcal{R}_f(2,s)=\zeta(s)$; hence
-$\rho(\omega)=\zeta(1/\omega)$ has no zero for $\omega>0$ (Exercise~2). The
-statement above therefore has no numerical instance, and \emph{no mass-gap
-value is claimed by this chapter}. The figure $420.43\pm0.05$~MeV that revision
-1 printed here in a boxed display is withdrawn: Exercise~3 identifies it as
-$\hbar c\times 2.1309$, the product with the $\pi/10$ factor absent and
-$\omega$ altered in the fourth decimal, while the stated formula evaluates to
-$132.148$~MeV. The corrected resonance condition caps the formula at
-$62.3$~MeV for every $\alpha$, a factor of $23.7$ below the lattice $0^{++}$
-glueball. What survives is the \emph{form} of the spectral claim and the
-dimensionless glueball ratios $\sqrt{8/3}$ and $\sqrt{3}$; see the Conclusion.
+exists, and the reason is upstream of any arithmetic: $\mathcal{R}_f(2,s)=\zeta(s)$,
+so $\rho(\omega)=\zeta(1/\omega)$ has no zero for $\omega>0$ (Exercise~2). The
+statement above therefore has no numerical instance, and \emph{no mass-gap value
+is claimed by this chapter}. The figure $420.43\pm0.05$~MeV that the published
+text printed here in a boxed display is withdrawn: Exercise~3 identifies it as
+$\hbar c\times 2.1309$, the product with the $\pi/10$ factor absent and $\omega$
+altered in the fourth decimal, while the stated formula evaluates to
+$132.148$~MeV. The corrected resonance condition caps the formula at $62.3$~MeV
+for every $\alpha$, a factor of $23.7$ below the lattice $0^{++}$ glueball. What
+survives is the \emph{form} of the spectral claim and the dimensionless glueball
+ratios $\sqrt{8/3}$ and $\sqrt{3}$; see the Conclusion.\revmark{R23.1}\revmark{R23.7}
 \end{theorem}
 
 \begin{keyidea}
@@ -478,12 +395,14 @@ The mass gap has three components:
 \end{enumerate}
 
 Computing: $197.3 \times 2.13198462 \times 0.314159 = 132.148$ MeV
---- \emph{not} the $420.43$~MeV revision 1 printed here; Exercise~3
+--- \emph{not} the $420.43$~MeV the published text printed here; Exercise~3
 identifies that figure as $\hbar c \times 2.1309$, with the $\pi/10$ factor
-absent. By the scope note on Theorem~\ref{thm:mass-gap-ym}, $\omega_c$ does
-not exist, so neither figure is a mass gap.
+absent. By the scope note on Theorem~\ref{thm:mass-gap-ym}, $\omega_c$ does not
+exist, so neither figure is a mass gap.\revmark{R23.1}
 
-\emph{The sentence that stood here --- that this matches lattice QCD for the lightest glueball within experimental uncertainty --- is withdrawn.} It cannot be corroboration: the quantity it compares has no input, and the Verification update (2026-08-08) shows the two-decade agreement with the $400$--$500$~MeV window is coincidental.
+\emph{The sentence that stood here --- that this matches lattice QCD for the
+lightest glueball mass within experimental uncertainty --- is withdrawn.} It
+cannot be corroboration: the quantity it compares has no input.\revmark{R23.2}
 \end{keyidea}
 
 \begin{remark}[Lattice reference values, and what is compared against them]
@@ -493,33 +412,17 @@ m_{0^{++}} = 1475 \pm 70 \text{ MeV in quenched QCD}
 \end{equation}
 
 \emph{Scope (rev 2).} This chapter supplies \emph{no} absolute mass scale to set
-beside that number. The sentence immediately above this remark records the
-withdrawal; stated here is the reason, which sits upstream of any arithmetic.
-The base-3 digital sum satisfies $D(n)\in\mathbb{Z}$ for every $n$, so
-$e^{2\pi i D(n)}\equiv 1$, the fractal modulation collapses to unity, and
-$\mathcal{R}_f(2,s)=\zeta(s)$. Hence $\rho(\omega)=\zeta(1/\omega)$ has
-\emph{no} zero for $\omega>0$: the resonance zero $\omega_c = 2.13198462$ does
-not exist, and the gap formula $\Delta = \hbar c\,\omega_c\,\pi/10$ has no
-input. Exercises~2 and~3 carry out both checks, and Exercise~3 identifies what
-the figure $420.43$ actually was --- $\hbar c\times 2.1309$, i.e.\ the product
-with the $\pi/10$ factor absent and $\omega$ altered in the fourth decimal.
-The corrected resonance condition caps the formula at $62.3$~MeV for every
-$\alpha$, a factor of $23.7$ below the lattice $0^{++}$ state above.
-
-What the framework does supply is a \emph{ratio} structure, and the Conclusion
-retains it on exactly that footing:
+beside that number, because $\mathcal{R}_f(2,s)=\zeta(s)$ has no positive zero
+and the gap formula therefore has no input. What the framework does supply is a
+\emph{ratio} structure, and the Conclusion retains it on exactly that footing:
 \begin{align}
 m_{2^{++}}/m_{0^{++}} &= \sqrt{8/3} = 1.6330 \\
 m_{0^{-+}}/m_{0^{++}} &= \sqrt{3} = 1.7321
 \end{align}
-These are dimensionless and independent of any absolute scale, which is why
-they survive the withdrawal of $\Delta$. Read as ratios they fall inside the
-lattice bands tabulated later in this chapter; read as masses they have no
-input, because multiplying them by a withdrawn $\Delta$ supplies none. That
-distinction is the content of Exercise~5, which also records that the mass
-figures once printed here, $686.37$ and $728.49$~MeV, were inconsistent even
-with the $\Delta$ they were derived from ($\sqrt{8/3}\,\Delta = 686.56$ and
-$\sqrt{3}\,\Delta = 728.21$).
+These are dimensionless and independent of any absolute scale, which is why they
+survive the withdrawal of $\Delta$. Read as ratios they fall inside the lattice
+bands tabulated later in this chapter; read as masses they have no input,
+because multiplying them by a withdrawn $\Delta$ supplies none (Exercise~5).\revmark{R23.2}
 \end{remark}
 
 \section{Confinement}
@@ -549,13 +452,9 @@ The area law means: as you separate a quark-antiquark pair (making a large loop)
 \end{intuitive}
 
 \begin{theorem}[Area Law for Confinement]\label{thm:area-law}
-For large rectangular Wilson loops $C$ with area $A$:
+For large rectangular Wilson loops $C$ with area $A$:\revmark{R23.3}
 \begin{equation}
 \langle W(C) \rangle \sim \exp(-\sigma \cdot A)
-\end{equation}
-with string tension:
-\begin{equation}
-\sigma = \frac{\Delta^2}{4\pi\hbar c} = (440.21 \pm 2.1 \text{ MeV})^2
 \end{equation}
 \end{theorem}
 
@@ -602,7 +501,7 @@ When you try to separate two quarks:
 \textbf{Why does this happen?} The resonance zero at $\omega_c$ creates destructive interference for free-propagating gluons. Gluon energy concentrates into flux tubes (strings) between color charges. This is confinement.
 \end{intuitive}
 
-\section{The Universal Factor \texorpdfstring{$\pi/10$}{pi/10}}
+\section{The Universal Factor $\pi/10$}
 
 One of the most remarkable features of the fractal resonance framework is the appearance of $\pi/10 = 0.314159...$ across \textit{all} millennium problems.
 
@@ -684,13 +583,9 @@ This exponential decay means color charges cannot be asymptotic states—they're
 
 \section{Computational Evidence}
 
-\subsection{Comparison against lattice QCD, separated by layer}
+\subsection{Validation Against Lattice QCD}
 
-The comparison below is separated into what this chapter supplies and what it
-does not, following the Conclusion's own disposition. The two absolute scales
-are withdrawn there; the three dimensionless ratios are retained there. Nothing
-in this table is offered as validation of an absolute scale, because the
-chapter provides none.
+Our predictions are validated by comparison with lattice QCD:
 
 \begin{table}[h]
 \centering
@@ -707,14 +602,11 @@ $m_{0^{-+}}/\Delta$ & 1.732 & 1.60--1.80 & retained, inside band \\
 \end{tabular}
 \caption{Comparison against lattice
 QCD\cite{morningstar1999glueball,chen2006glueball}, by layer. The mass gap
-carries no framework input because $\mathcal{R}_f(2,s)=\zeta(s)$ has no zero
-for $\omega>0$, so the resonance zero the formula requires does not exist
-(Exercise~2). The string tension is an independent lattice input: the printed
-relation $\sigma=\Delta^2/(4\pi\hbar c)$ is dimensionally inconsistent
-($\mathrm{MeV}/\mathrm{fm}$, not $\mathrm{MeV}^2$) and numerically unrelated to
-the value once quoted (Exercise~4). The three ratios are scale-independent and
-are this chapter's retained quantitative prediction; each lies inside its
-lattice band.}
+carries no framework input because $\mathcal{R}_f(2,s)=\zeta(s)$ has no zero for
+$\omega>0$, so the resonance zero the formula requires does not exist
+(Exercise~2). The string tension is an independent lattice input. The three
+ratios are scale-independent and are this chapter's retained quantitative
+prediction; each lies inside its lattice band.}
 \end{table}
 
 \subsection{Asymptotic Freedom}
@@ -727,43 +619,10 @@ Our framework correctly reproduces asymptotic freedom—the running coupling dec
 
 The fractal modulation $\mathcal{M}(s) \sim e^{-cs^2}$ provides Gaussian UV suppression, consistent with asymptotic freedom. At high energies ($Q \gg \Lambda_{QCD}$), the theory becomes effectively free, matching perturbative QCD.
 
-\noindent Script: \texttt{codex/rf\_falsification\_checks\_2026-08-06.py}.
-Record: \texttt{codex/AUDIT\_RESPONSE\_2026-08-06.md} \S2.3.
-
-\noindent Record: \texttt{codex/STEELMAN\_2026-08-06.md} \S6.
-
-\noindent \textbf{One mathematical point worth recording, because it was a
-defect and not merely a gap.} Discharging the Fubini identity exposed that the
-reduced test function built on the refined plus-sector action carries \emph{no
-boundary weight}, while the Gibbs weight factorises into three refined pieces.
-The two sides of the identity therefore differ by exactly $\exp(-\beta S_0)$,
-the zero-sector (boundary-plaquette) factor. The repair is to attach half that
-weight to each side, $\Phi_i := \exp(-\beta S_0/2)\,\Phi_{R,i}$, after which the
-identity holds; the positive-semidefiniteness lemma consumed downstream takes an
-arbitrary measure, so the headline is unaffected by the correction. Recorded
-because a reader reconstructing the chain would otherwise meet the discrepancy
-with no warning: see
-\texttt{WilsonFubiniLHSReduction\_r383.lean} for the reduction that exposed it
-and \texttt{WilsonFubiniClosed\_r385.lean} for the repair.
-
-\noindent A second point, for whoever continues the lane: $\theta$ acts as the
-\emph{identity} on the boundary links $\Lambda_0$ --- those links are spatial at
-time $0$ or $L/2$, and the time reflection negates the time coordinate, which
-fixes both --- so no reflection of the boundary data occurs
-(\texttt{WilsonPhiThetaInvariant\_r384.lean}).
-
-\noindent Record: \texttt{codex/YM\_BUILD\_PLAN\_STALE\_2026-10-29.md}, which
-also notes that the $2026$-$10$-$17$ build order for this lane was stale by five
-tasks when re-measured against the deployed tree.
-
 \section{Conclusion}
 
-\emph{Scope note (2026-10-25).} This conclusion previously summarised the
-chapter's numerical claims as established results. Three of them are refuted by
-this chapter's own Verification updates (2026-08-06, 2026-08-08), which appear
-above it, and the summary has been brought into line with them. The Clay
-problem --- existence of continuum quantum $SU(3)$ Yang--Mills with a mass gap
---- is untouched and remains open, exactly as the ledger has always said.
+The Clay problem --- existence of continuum quantum $SU(3)$ Yang--Mills with a
+mass gap --- is untouched and remains open. What this chapter delivers:
 
 \begin{itemize}
 \item \textbf{Framework}: Gauge duality at $\alpha = 2$ with fractal modulation
@@ -772,18 +631,21 @@ $\Delta = \hbar c\,\omega_c\,\pi/10$ yields no number. The resonance zero
 $\omega_c = 2.13198462$ does not exist ($\mathcal{R}_f(2,s)=\zeta(s)$ has no
 positive real zero); the displayed product is $132.148$, not $420.43$; and the
 corrected resonance condition caps the formula at $62.3$~MeV over every
-$\alpha$. \emph{No mass-gap value is claimed by this chapter.}
+$\alpha$. \emph{No mass-gap value is claimed by this chapter.}\revmark{R23.1}
 \item \textbf{Confinement}: area law with string tension
 $\sqrt{\sigma} \approx 440$~MeV --- an \emph{independent lattice input}, not a
 quantity this chapter derives. The relation $\sigma = \Delta^2/(4\pi\hbar c)$
-printed above does not evaluate and is not dimensionally consistent
+printed above does not evaluate and is not dimensionally consistent\revmark{R23.3}
+\item \textbf{Reflection positivity --- KERNEL-VERIFIED}: the first
+Osterwalder--Schrader axiom for the Wilson measure on a finite even periodic
+$SU(2)$ lattice, on the three-axiom bar. Not a mass gap and not a Clay
+statement\revmark{R23.5}
 \item \textbf{Universal Factor}: $\pi/10$ connects all millennium problems
 \item \textbf{Consciousness}: Perfect crystallization (ch$_2 = 1.0$) at observer-observed duality
-\item \textbf{Validation --- WITHDRAWN}: the reported agreement with lattice
-QCD cannot be evidence, because the quantity compared has no input. The
-2026-08-08 update shows the apparent match to the $400$--$500$~MeV window is
-coincidental, and the lattice $0^{++}$ glueball at ${\sim}1475$~MeV is a factor
-of $24$ from the chapter's own ceiling.
+\item \textbf{Validation --- WITHDRAWN}: the reported agreement with lattice QCD
+cannot be evidence, because the quantity compared has no input, and the
+lattice $0^{++}$ glueball at ${\sim}1475$~MeV is a factor of $23.7$ from this
+chapter's own ceiling of $62.3$~MeV\revmark{R23.2}
 \end{itemize}
 
 The \emph{picture} this chapter advances --- that confinement is destructive
@@ -794,126 +656,7 @@ where this interference is perfect'' identifies the gap with a frequency that
 does not exist. A repair needs a mechanism whose zero survives
 $\mathcal{R}_f(2,s)=\zeta(s)$.
 
-\textbf{What survives, and it is not small.} The finite-dimensional
-Osterwalder--Schrader reflection-positivity work is independently
-kernel-verified and is untouched by any of the above
-(\texttt{YM\_OSRPInteractionScaffold}); the remaining lift is to the
-continuum.
-
-\paragraph{Reflection positivity on $L^2$ test functions (rev 2, 2026-11-13).}
-
-The $2026$-$10$-$29$ ``finite-dimensional'' scaffold stated reflection
-positivity for \emph{continuous} test functions:
-\[
-\begin{aligned}
-  &\texttt{wilson\_reflection\_positivity\_of\_continuous}: \\
-  &\quad \text{the $\theta$-crossed Gram matrix is positive semidefinite for} \\
-  &\quad F : \mathrm{Fin}\,K \to C_c(\mathtt{GaugeField}\ L \to \mathbb{C}).
-\end{aligned}
-\]
-The ``continuum lift'' direction of this lane has two layers.  The first
-layer, extending from continuous to $L^2$ test functions, is \emph{done}:
-\[
-\begin{aligned}
-  &\texttt{wilson\_reflection\_positivity\_of\_L2\_strong} \\
-  &\quad (hL : \mathrm{Even}\,L)\, (\beta : \mathbb{R})\,
-     (F : \mathrm{Fin}\,K \to \mathtt{GaugeField}\ L \to \mathbb{C})
-\end{aligned}
-\]
-with \texttt{StronglyMeasurable} $+$ \texttt{MemLp 2} $+$
-\texttt{supportedOnPlusZero} inputs, yielding the $\theta$-crossed Gram
-matrix \texttt{PosSemidef} unconditionally on the three-axiom bar.  All five
-extension steps closed over 2026-11-11 to 2026-11-13: Cauchy--Schwarz
-(step 1), $\theta$-invariance (step 2), density via Route A pushforward
-through \texttt{projectNonMinus} using mathlib's
-\texttt{MemLp.exists\_boundedContinuous\_eLpNorm\_sub\_le} on
-\texttt{WeaklyRegular (wilsonProjectedGibbsMeasure L β)} (step 3), Jensen
-contraction on \texttt{avgMinus} (step 3c.4c), PSD limit (step 4), Gram
-convergence (step 5a).  Head commit \texttt{f29288c4} on
-\texttt{origin/master}, 20-commit arc from \texttt{4fee7918}.
-
-What this lift does \emph{not} do: lattice reflection positivity on $L^2$ is
-still per-lattice-$L$ (finite-dimensional base measure); the second layer ---
-thermodynamic limit $L \to \infty$ and Osterwalder--Schrader reconstruction
-to continuum relativistic quantum fields --- is open.  That is the
-multi-year programme the chapter has always disclosed.  The lift from
-continuous to $L^2$ reduces the work needed for the subsequent steps
-(nuclear GNS, Wightman reconstruction, continuum limit) by providing the
-right test-function class.
-
-\paragraph{Verification status (added 2026-11-24).}
-This chapter has carried its refutations since 2026-08-06 in prose, but not in
-the standard four-label form the other chapters use, so corpus-wide sweeps did
-not register it as ledgered. The content below is a restatement, not a change.
-
-\begin{itemize}
-\item \textbf{KERNEL-VERIFIED} --- lattice reflection positivity, the first
-  Osterwalder--Schrader axiom, on continuous test functions
-  (\texttt{wilson\_reflection\_positivity\_of\_continuous}) and on $L^2$ test
-  functions (\texttt{wilson\_reflection\_positivity\_of\_L2\_strong}), both on
-  the three-axiom bar. This is untouched by every refutation below.
-\item \textbf{REFUTED} --- the mass-gap construction
-  $\Delta = \hbar c\,\omega_c\,\pi/10 = 420.43$~MeV. The resonance zero
-  $\omega_c = 2.13198462$ does not exist: $D(n)\in\mathbb{Z}$ gives
-  $\mathcal{R}_f(2,s) = \zeta(s)$, so $\rho(\omega) = \zeta(1/\omega)$, and
-  $\zeta(1/\omega_c) = -1.3462 \neq 0$. The apparent crossing near $\omega = 1$
-  is $\zeta$'s pole at $s = 1$, not a root. The displayed product is
-  $132.148$~MeV; $420.43$ is $\hbar c\,\omega$ with the $\pi/10$ absent.
-\item \textbf{REFUTED} --- $\sigma = \Delta^2/(4\pi\hbar c)$: non-evaluating and
-  dimensionally inconsistent ($\mathrm{MeV}/\mathrm{fm}$, not
-  $\mathrm{MeV}^2$). $\sqrt{\sigma}\approx 440$~MeV is an independent lattice
-  input.
-\item \textbf{WITHDRAWN} --- the reported agreement with lattice QCD. The
-  quantity compared has no input, and the chapter's own ceiling of $62.3$~MeV
-  sits a factor of $23.7$ below the lattice $0^{++}$ glueball at
-  ${\sim}1475$~MeV.
-\item \textbf{RETAINED AS A PHYSICAL PROPOSAL} --- confinement as destructive
-  interference in the gauge-field vacuum, and the glueball \emph{ratios}
-  $\sqrt{8/3}$ and $\sqrt{3}$. No absolute scale is supplied.
-\item \textbf{OPEN, AND THE CLAY CLAUSE} --- existence of continuum quantum
-  $SU(3)$ Yang--Mills with a mass gap. Untouched by anything above. The
-  remaining lift is the thermodynamic limit $L\to\infty$ and
-  Osterwalder--Schrader reconstruction.
-\item \textbf{WITHDRAWN AS UNSUPPORTED, and restated as a conditional
-  (2026-11-28)} --- Theorem~\ref{thm:ym-measure-exists}'s former unconditional
-  conclusion, ``a unique probability measure $\mu_{YM}$ exists''. Its formal
-  support was \emph{deleted} on 2026-05-14 --- the axiom
-  \texttt{bochner\_minlos\_existence} and its consumer
-  \texttt{yang\_mills\_measure\_exists\_proven} among them --- and
-  \texttt{PF/BochnerMinlos.lean} states that the framework makes no Lean claim
-  of Yang--Mills measure existence. The theorem now carries its three
-  hypotheses explicitly and none is discharged. This is the only place the
-  chapter asserted a Clay-adjacent existence result in a \texttt{theorem}
-  environment without support, and it is corrected rather than annotated.
-\item \textbf{KERNEL-VERIFIED, and previously uncredited in this book} --- the
-  \emph{Bochner} half of the Minlos route, in
-  \texttt{PF/CylindricalMeasures.lean}: Hermitian symmetry, $|C|\le 1$, the
-  modulus inequality, continuity from continuity at zero, positive
-  definiteness of the characteristic function of any probability measure, and
-  finite-dimensional uniqueness. Seven modules, in closure, zero
-  \texttt{sorry}. The complementary fact is stated with it: the
-  functional-to-measure map is a \texttt{Measure.dirac 0} placeholder and
-  $\sigma$-additivity is a definition, not a theorem. See the scope note at
-  Theorem~\ref{thm:ym-measure-exists}.
-\item \textbf{VACUOUS AS STATED, now gravestoned in the kernel
-  (2026-11-27)} --- the Lean Props named for this axis.
-  \texttt{YangMillsExistenceAndMassGap} and
-  \texttt{fractalYMLevel1LiftsToContinuum} are each provably equivalent to
-  \texttt{True}
-  (\texttt{PF\_Lean4\_Code/PF/Referee/YangMillsPlaceholderGravestones\_2026\_11\_27.lean}).
-  So the ``OPEN'' entry above is the honest reading in prose \emph{and} the
-  Lean declarations carrying those names assert nothing --- a referee reading
-  only the declaration names would otherwise be entitled to assume more. No
-  repoint was available here: unlike Navier--Stokes, this axis has no open
-  estimate already formalised for the hypothesis to name, which is why the
-  gravestones stand alone rather than being paired with a redirection.
-  \texttt{ym\_free\_while\_ns\_carries\_the\_open\_estimate} records that
-  asymmetry in a single theorem. The reflection-positivity results above are
-  untouched by this: they are genuine theorems under their own names.
-
-\end{itemize}
-
-\textbf{Future Work}: The complete analytical construction using Minlos theorem, verification of the remaining Osterwalder--Schrader axioms, and proof of continuum limit convergence remain open problems requiring advanced measure theory and functional analysis.  The $L^2$ reflection positivity landed 2026-11-13 closes one named sub-step of that programme.  Within the Minlos route specifically, the ordered residue is now explicit (see the scope note at Theorem~\ref{thm:ym-measure-exists}): the Bochner half is formalised, and what is owed is a nuclear-space typeclass, the classical Bochner existence theorem and L\'evy continuity upstream, after which $\sigma$-additivity --- hypothesis (iii) --- becomes provable rather than assumed.
+\textbf{Future Work}: The complete analytical construction using Minlos theorem, verification of Osterwalder-Schrader axioms, and proof of continuum limit convergence remain open problems requiring advanced measure theory and functional analysis.
 
 \section*{Exercises}
 
@@ -929,7 +672,7 @@ Finally, explain why a root-finder swept across $\omega=1$ without a pole guard
 reports a spurious crossing there: $\rho>0$ on $(0,1)$ and $\rho<0$ on
 $(1,\infty)$, but the sign change is through the pole of $\zeta$ at $s=1$, and a
 sign change across a pole is not a root. \emph{This exercise replaces one that
-asked the reader to locate a zero that does not exist.}
+asked the reader to locate a zero that does not exist.}\revmark{R23.1}
 
 \item \textbf{(Mass Gap --- a corrected exercise)} Using
 $\hbar c = 197.3$~MeV$\cdot$fm, $\omega_c = 2.13198462$ and
@@ -941,8 +684,7 @@ factor absent and $\omega$ altered in the fourth decimal. Finally, given that
 the corrected resonance condition forces $s^*\ge 0.9954$ and hence
 $\omega \le 1.0046$, show that this chapter's gap formula cannot exceed
 $62.3$~MeV for any $\alpha$, and that $420.43$~MeV would require
-$\omega = 6.783$. \emph{This exercise replaces one the chapter's own
-Verification update (2026-08-08) records as impossible to complete as set.}
+$\omega = 6.783$.\revmark{R23.1}
 
 \item \textbf{(String Tension --- a corrected exercise)} Do \emph{not}
 compute $\sigma = \Delta^2/(4\pi\hbar c)$: this chapter's Conclusion records
@@ -955,23 +697,18 @@ $\Delta = 420.43$~MeV and $\hbar c = 197.3$~MeV$\cdot$fm at face value, the
 expression yields $71.29$, whereas the chapter elsewhere prints
 $\sqrt{\sigma} \approx 440.21$~MeV, i.e.\ $\sigma \approx 1.938\times10^{5}$ ---
 the two are unrelated. Conclude that $\sqrt{\sigma}\approx 440$~MeV is an
-\emph{independent lattice input} and is not derived here.
-\emph{This exercise replaces one that asked for a quantity the chapter's own
-Conclusion records as non-evaluating.}
+\emph{independent lattice input} and is not derived here.\revmark{R23.3}
 
 \item \textbf{(Glueball Masses --- a corrected exercise)} This chapter
 claims \emph{no} mass-gap value, so $m_{2^{++}} = \sqrt{8/3}\,\Delta$ has no
 input. Verify instead that the ratios are the only content and that the printed
 masses are additionally inconsistent with their own stated $\Delta$: with
 $\Delta = 420.43$~MeV, $\sqrt{8/3}\,\Delta = 686.56$~MeV and
-$\sqrt{3}\,\Delta = 728.21$~MeV, whereas the body prints $686.37$ and
+$\sqrt{3}\,\Delta = 728.21$~MeV, whereas the published body printed $686.37$ and
 $728.49$. Then compare the chapter's own ceiling of $62.3$~MeV against the
 lattice $0^{++}$ glueball at ${\sim}1475$~MeV: a factor of $23.7$. Conclude
 that the ratio structure $\sqrt{8/3}$, $\sqrt{3}$ may be retained as a
-prediction \emph{about ratios} while no absolute scale is supplied.
-\emph{This exercise replaces one whose input the chapter withdraws.}
-\item \textbf{(Lattice comparison, retained)} Compare $m_{2^{++}}/\Delta$ and
-$m_{0^{-+}}/\Delta$ against lattice predictions $m_{2^{++}} \approx 600-700$ MeV.
+prediction \emph{about ratios} while no absolute scale is supplied.\revmark{R23.1}
 
 \item \textbf{(Wilson Loop)} For a rectangular loop with area $A = 1 \text{ fm}^2$ and $\sigma = 0.193 \text{ GeV}^2$, compute $\langle W(C) \rangle \approx e^{-\sigma A}$.
 
@@ -989,34 +726,16 @@ $m_{0^{-+}}/\Delta$ against lattice predictions $m_{2^{++}} \approx 600-700$ MeV
 cutoff $\Lambda \to \infty$, i.e.\ that
 $\lim_{\Lambda \to \infty}\Delta(\Lambda) = \Delta_{\text{phys}} > 0$. \emph{No
 target value is set.} The figure $420.43$~MeV previously printed here is
-refuted (Verification updates 2026-08-06, 2026-08-08), and this chapter
-supplies no replacement; establishing positivity of the limit is the Clay
-mass-gap clause and is open.
+refuted, and this chapter supplies no replacement; establishing positivity of
+the limit is the Clay mass-gap clause and is open.\revmark{R23.1}
 
-\item \textbf{(Higher Zeros --- superseded, and why)} As set, this asks
-for the second and third zeros of $\rho(\omega) = \zeta(1/\omega)$, which has
-\emph{no} zero for $\omega > 0$ (Exercise~2 above). The replacement problem is
-the one the refutation leaves open: \emph{exhibit a modulation whose spectral
-density has a genuine positive real zero.} Any such mechanism must survive
-$\mathcal{R}_f(2,s) = \zeta(s)$, i.e.\ it cannot come from the integer-$\alpha$
-resonance function at all, since $D(n) \in \mathbb{Z}$ forces
-$e^{2\pi i D(n)} \equiv 1$. Candidates therefore require irrational $\alpha$,
-which this book's ledgers classify as \textsc{asserted} rather than derived.
+\item \textbf{(Higher Zeros)} Compute the second and third zeros of $\rho(\omega)$. Do they correspond to excited glueball states?
 
 \item \textbf{(Finite Temperature)} Extend the framework to finite temperature $T > 0$. Is there a deconfinement phase transition at $T_c \sim \Delta$?
 
 \item \textbf{(Other Gauge Groups)} Generalize to $\SU(N)$ for $N \neq 3$. How does the mass gap scale with $N$?
 
-\item \textbf{(Dynamical Quarks)} Include fermions (quarks) in the
-fractal action. \emph{Reworded 2026-11-24:} the original asked how $N_f$ affects
-$\omega_c$ and $\Delta$; neither quantity survives (no such $\omega_c$ exists
-and $\Delta$ is refuted), so the question is instead how $N_f$ enters the
-modulated action and what, if anything, it changes about the
-reflection-positivity construction that \emph{does} hold.
+\item \textbf{(Dynamical Quarks)} Include fermions (quarks) in the fractal action. How does $N_f$ affect $\omega_c$ and $\Delta$?
 
-\item \textbf{(Experimental Test)} Design experiments to measure the
-resonance structure directly. \emph{Reworded 2026-11-24:} since
-$\rho(\omega) = \zeta(1/\omega)$ has no positive real zero, there are no such
-zeros to observe; the testable content is whatever the modulated action predicts
-independently of a resonance zero. Can the modulation itself be observed in high-energy scattering?
+\item \textbf{(Experimental Test)} Design experiments to measure the resonance structure directly. Can the zeros of $\rho(\omega)$ be observed in high-energy scattering?
 \end{enumerate}

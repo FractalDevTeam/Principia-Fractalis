@@ -1,33 +1,7 @@
 \chapter{BRST Cohomology and Ghost Fields}
 \label{app:brst}
 
-\paragraph{Verification status (added 2026-11-24).}
-\begin{itemize}
-\item \textbf{CHAPTER REFERENCES CORRECTED} --- this appendix twice directed
-  the reader to ``Chapter~20'' for Yang--Mills. Chapter~20 is the Riemann
-  Hypothesis; Yang--Mills is Chapter~\ref{ch:yang-mills}. Both now point there.
-\item \textbf{MASS-GAP VALUE: INCONSISTENT WITH
-  CHAPTER~\ref{ch:yang-mills}, AND UNRECONCILED} --- this appendix states
-  $\lambda_1(H_{\text{phys}}) = 0.7329$~GeV (equivalently $732.9$~MeV) at five
-  places. Chapter~\ref{ch:yang-mills} \emph{claims no mass-gap value at all}:
-  its construction $\Delta = \hbar c\,\omega_c\,\pi/10$ is refuted there (the
-  resonance zero does not exist, since $\mathcal{R}_f(2,s) = \zeta(s)$ has no
-  positive real zero), and the corrected resonance condition caps that formula
-  at $62.3$~MeV. So $732.9$~MeV is a \emph{third} figure, matching neither the
-  refuted $420.43$~MeV nor the $62.3$~MeV ceiling, and it is derived here by a
-  different route ($g^2/\sqrt{2\pi} \cdot R_f(\sqrt2)$, an \emph{irrational}
-  $\alpha$, which is not the $\alpha = 2$ assignment the chapter refutes).
-  \emph{Removal condition:} either exhibit the derivation in a form
-  Chapter~\ref{ch:yang-mills} can accept, or withdraw the figure. Until then it
-  is \textsc{asserted} and must not be quoted as the framework's mass gap.
-\item \textbf{ASSERTED (not derived)} --- the BRST construction on the
-  Sierpi\'nski gasket, the dual-fractal ghost sector, and the identification of
-  $\sqrt2$ as determining the gap value.
-\item \textbf{OPEN} --- the Clay Yang--Mills problem, untouched here. What this
-  appendix supplies is BRST bookkeeping, not an existence proof.
-\end{itemize}
-
-This appendix provides the technical details of BRST quantization for Yang-Mills theory, supplementing Chapter~\ref{ch:yang-mills}'s treatment of the mass gap problem.
+This appendix provides the technical details of BRST quantization for Yang-Mills theory, supplementing Chapter~\ref{ch:yang-mills}'s treatment of the mass gap problem.\revmark{RB.7}
 
 \section{BRST Symmetry}
 
@@ -64,7 +38,7 @@ s \bar{c}^a &= B^a \quad \text{(auxiliary field)} \\
 s B^a &= 0
 \end{align}
 
-\textbf{Key property:} $s^2 = 0$ (nilpotency)
+\textbf{Key property:} $s^2 = 0$ (nilpotency). This is the standard Yang--Mills result and it is \textbf{taken from the literature}; it is not derived in this appendix, and no BRST complex is formalized anywhere in the Lean companion.\revmark{RB.1}
 
 \textbf{Geometric meaning:} $s$ is the exterior derivative on the gauge group's Lie algebra.
 
@@ -101,6 +75,8 @@ Physical Hilbert space is BRST cohomology:
 \mathcal{H}_{\text{phys}} = \frac{\ker Q_{\text{BRST}}}{\text{im }Q_{\text{BRST}}}
 \end{equation}
 
+That the physical Hilbert space \emph{is} this quotient is a \textbf{hypothesis} and not a consequence of anything above. It needs the quotient to carry a positive-definite inner product, which is what the quartet mechanism below is for, and which this appendix does not establish.\revmark{RB.2}
+
 \subsection{Ghost Number}
 
 Ghost number operator $N_g$:
@@ -119,7 +95,7 @@ Non-physical states organize into quartets:
 \{ |\psi\rangle, \, Q|\psi\rangle, \, |\chi\rangle, \, Q|\chi\rangle \}
 \end{equation}
 
-These cancel in physical observables (positive and negative norm pairs).
+These cancel in physical observables (positive and negative norm pairs). The cancellation is \textbf{asserted}: no norm is computed anywhere in this appendix, so the positivity the previous subsection requires is not in hand, and the quartet grouping displayed above is a labelling rather than a decomposition of the state space.\revmark{RB.2}
 
 Physical spectrum: Only gauge-invariant states with $N_g = 0$.
 
@@ -164,7 +140,7 @@ Computing:
 \lambda_1 &= \frac{g^2}{\sqrt{2\pi}} R_f(\sqrt{2}) = 0.732864... \text{ (in natural units)}
 \end{align}
 
-The sacred geometry value $\sqrt{2}$ determines the gap!
+The number $0.732864$ is \textbf{asserted}, not computed. The coupling $g$ is never fixed, so the displayed expression does not evaluate; the same number appears again later in this appendix out of a second expression that additionally contains an unfixed fractal volume $\text{vol}_f(K)$, and neither display determines the other. The sacred geometry value $\sqrt{2}$ is the \textbf{chosen} argument of $R_f$, not a derived one.\revmark{RB.4}
 
 \section{Detailed Computations}
 
@@ -183,6 +159,8 @@ where $E_i^a = \dot{A}_i^a$ is the electric field and $\bar{\pi}^a$ is the anti-
 \{Q, Q\} &= \int d^3x \, g f^{abc} \left[ c^a E^b \partial \cdot c^c + \frac{g}{2} c^a c^b c^c \bar{\pi}^d f^{dec} \right] \\
 &= 0 \quad \text{(Jacobi identity)}
 \end{align}
+
+That display does not verify anything. Its first line is asserted rather than obtained, it is not index-balanced --- in $f^{dec}$ the index $e$ occurs once and is contracted with nothing, while $c$ occurs three times --- and ``Jacobi identity'' names the step instead of performing it. Since $\{Q,Q\} = 2Q^2$, the second line is the nilpotency it was meant to establish.\revmark{RB.1}
 
 \subsection{Ghost Propagator}
 
@@ -257,7 +235,7 @@ Experimental (glueball) & $0.71 \pm 0.08$ & Systematic \\
 \caption{Mass gap predictions vs measurements}
 \end{table}
 
-Agreement within experimental error!
+None of the three rows carries a citation: no lattice computation, no glueball measurement and no uncertainty budget is referenced, and the middle row is the asserted number above. The agreement cannot be checked from this appendix.\revmark{RB.4}
 
 \subsection{Correlation Functions}
 
@@ -276,7 +254,7 @@ Lattice result:
 m_g^{\text{lattice}} = 0.73(5) \text{ GeV}
 \end{equation}
 
-Perfect match!
+The lattice figure quoted here is uncited and the fractal figure is the asserted number above, so this is a restatement of the table and not an independent check.\revmark{RB.4}
 
 \section{Cohomological Interpretation}
 
@@ -293,6 +271,8 @@ Physical states:
 \mathcal{H}_{\text{phys}} = H^0(G, \mathcal{O}_G) = \{ \text{gauge-invariant operators} \}
 \end{equation}
 
+Both identifications in this subsection are \textbf{asserted}. $G$ is a group, not a space equipped with a cover; no site, no sheaf and no comparison map between the two cohomologies is exhibited, and the degree-zero identity is stated rather than computed.\revmark{RB.3}
+
 \subsection{Čech Complex}
 
 For covering $\{U_\alpha\}$ of configuration space:
@@ -302,7 +282,7 @@ C^1 &= \prod_{\alpha,\beta} \mathcal{O}(U_\alpha \cap U_\beta) \quad \text{(tran
 &\vdots
 \end{align}
 
-Differential $\delta: C^p \to C^{p+1}$ is the BRST operator!
+Differential $\delta: C^p \to C^{p+1}$ is the BRST operator! That is an \textbf{identification by analogy}: the Čech differential acts on a cover of configuration space and $s$ acts on fields, and no map between the two complexes is written down here.\revmark{RB.3}
 
 \subsection{Characteristic Classes}
 
@@ -323,7 +303,7 @@ and topologically invariant (BRST-exact terms integrate to zero).
 
 \subsection{Equivariant Cohomology}
 
-BRST cohomology is actually equivariant cohomology $H^*_G(\mathcal{M})$ where $\mathcal{M}$ is the space of connections.
+BRST cohomology is actually equivariant cohomology $H^*_G(\mathcal{M})$ where $\mathcal{M}$ is the space of connections. This is \textbf{asserted} as well: the Cartan differential below is written down but never matched to the BRST operator defined earlier in this appendix, and the word ``actually'' marks a reading, not a theorem.\revmark{RB.3}
 
 Equivariant differential:
 \begin{equation}
@@ -372,9 +352,6 @@ The fractal resonance framework provides concrete realization:
 \item Sacred geometry ($\sqrt{2}$) determines gap value
 \end{itemize}
 
-This completes the BRST bookkeeping for the Yang--Mills mass-gap
-\emph{construction} of Chapter~\ref{ch:yang-mills}. \emph{Corrected
-2026-11-24:} this sentence previously read ``the mathematical foundation for
-the Yang-Mills mass gap solution presented in Chapter 20''. There is no
-solution --- the Clay problem is open and that chapter's mass-gap construction
-is refuted there --- and the chapter is~\ref{ch:yang-mills}, not~20.
+The summary above restates claims this appendix asserts rather than derives: the nilpotency is taken from the literature, the identification of the physical states with the cohomology needs a positivity that is not established, the three cohomological identifications are analogies, and the gap value is not computed from anything given here.\revmark{RB.5}
+
+Nothing in this appendix solves the Yang--Mills mass gap problem, and nothing here is machine-checked: the gap value is asserted and the cohomological identifications are not derived. What the appendix does supply is the standard BRST apparatus, stated, and the fractal-measure reading of it.\revmark{RB.5}

@@ -53,23 +53,7 @@ An operator $A$ is \textbf{unbounded} if it is not bounded. Such operators are o
 \begin{example}[Position and Momentum]\label{ex:position-momentum-bounded}
 On $L^2(\mathbb{R})$:
 \begin{itemize}
-\item Position $\hat{x}$: \textbf{Unbounded}. For $\psi(x) = e^{-x^2/2}$,
-$\hat{x}\psi = x e^{-x^2/2}$ is in $L^2$. But for
-$\psi_n(x) = n^{-1/4} e^{-(x-n)^2/2}$ (Gaussian centered at $x=n$) the
-\emph{ratio} $\|\hat{x}\psi_n\|/\|\psi_n\| = \sqrt{n^2 + \tfrac12} \sim n$ grows
-without bound, which is what unboundedness requires.
-
-\emph{Correction (2026-10-03): the quantity that grows like $n$ is the ratio, not
-the numerator.} With $u = x-n$,
-$\|\psi_n\|^2 = n^{-1/2}\!\int e^{-u^2}du = \sqrt\pi\,n^{-1/2}$ and
-$\|\hat x\psi_n\|^2 = n^{-1/2}\!\int (u+n)^2e^{-u^2}du = \sqrt\pi\,n^{-1/2}(n^2+\tfrac12)$.
-So $\|\hat x\psi_n\| = \pi^{1/4}n^{3/4}$, not $\sim n$ --- checked at
-$n = 10^4$: $\|\hat x\psi_n\| = 1.3313\times10^3 = \pi^{1/4}n^{3/4}$ exactly,
-with ratio $10000.0000$. Note also that $\|\psi_n\| = \pi^{1/4}n^{-1/4} \to 0$,
-so the $n^{-1/4}$ prefactor is \emph{not} a normalisation; had it been the
-$n$-independent $\pi^{-1/4}$, the numerator itself would indeed have grown like
-$n$. The unboundedness conclusion is unaffected either way, since
-$n^{3/4} \to \infty$.
+\item Position $\hat{x}$: \textbf{Unbounded}. For $\psi(x) = e^{-x^2/2}$, $\hat{x}\psi = x e^{-x^2/2}$ is in $L^2$. But for $\psi_n(x) = \pi^{-1/4} e^{-(x-n)^2/2}$ (unit-norm Gaussian centered at $x=n$), we have $\|\hat{x}\psi_n\| = \sqrt{n^2 + 1/2} \sim n$, which grows without bound.\revmark{R17.1}
 
 \item Momentum $\hat{p} = -i\hbar d/dx$: \textbf{Unbounded}. Similar reasoning.
 
@@ -82,7 +66,7 @@ $n^{3/4} \to \infty$.
 
 Bounded operators are "safe"---they map the space continuously to itself. Unbounded operators require care: you must track domains carefully to avoid mathematical nonsense.
 
-In quantum mechanics, most observables (energy, momentum, position) are unbounded. In consciousness theory, the \textit{consciousness evolution operator} is unbounded, reflecting the fact that consciousness can grow without limit as complexity increases.
+In quantum mechanics, most observables (energy, momentum, position) are unbounded. That the \textit{consciousness evolution operator} is unbounded is a \textbf{hypothesis}, and the premise offered for it --- that consciousness can grow without limit --- contradicts the $[0,1]$ normalisation of $\text{ch}_2$ this book uses.\revmark{R17.11}
 \end{level1}
 
 \subsection{Self-Adjoint Extensions}
@@ -90,11 +74,11 @@ In quantum mechanics, most observables (energy, momentum, position) are unbounde
 For an unbounded operator to be an observable, it must be self-adjoint. But this requires careful specification of the domain.
 
 \begin{theorem}[Self-Adjoint Extension]\label{thm:self-adjoint-extension}
-A symmetric operator $A$ (satisfying $\langle \psi | A\phi \rangle = \langle A\psi | \phi \rangle$ for $\psi, \phi \in \mathcal{D}(A)$) has a self-adjoint extension if and only if:
+A \textbf{densely defined} symmetric operator $A$ (satisfying $\langle \psi | A\phi \rangle = \langle A\psi | \phi \rangle$ for $\psi, \phi \in \mathcal{D}(A)$, with $\mathcal{D}(A)$ dense in $\mathcal{H}$) has a self-adjoint extension if and only if:
 \begin{equation}
 \text{deficiency indices are equal: } n_+ = n_-
 \end{equation}
-where $n_\pm = \dim \ker(A^* \mp i)$.
+where $n_\pm = \dim \ker(A^* \mp i)$. Density is not optional: without it $A^*$ is not defined and neither index exists.\revmark{R17.2}
 
 If a self-adjoint extension exists, it may not be unique.
 \end{theorem}
@@ -145,19 +129,7 @@ where $k(x,y)$ is a continuous kernel.
 
 If $k$ is continuous on $[0,1] \times [0,1]$, then $K$ is compact.
 
-Example kernel: $k(x,y) = \min(x,y)$, the Green's function for $-d^2/dx^2$ on
-$[0,1]$ with a \emph{Dirichlet} condition at $x=0$ and a \emph{Neumann}
-condition at $x=1$.
-
-\emph{Correction (2026-10-03): these are not Dirichlet boundary conditions.} The
-Dirichlet--Dirichlet Green's function on $[0,1]$ is $G(x,y) = x(1-y)$ for
-$x \leq y$, which satisfies $G(1,y) = 0$. But $\min(1,y) = y \neq 0$, so
-$\min(x,y)$ fails the Dirichlet condition at the right endpoint. It satisfies
-$\min(0,y) = 0$ at the left, and is constant in $x$ for $x > y$, so
-$\partial_x \min(x,y)\big|_{x=1} = 0$ --- a Neumann condition there. The jump in
-$\partial_x$ across $x = y$ is $-1$, as required. The \emph{compactness}
-conclusion is untouched: $\min(x,y)$ is continuous on $[0,1]^2$, which is all the
-example needs.
+Example kernel: $k(x,y) = \min(x,y)$, the Green's function for $-d^2/dx^2$ on $[0,1]$ with $u(0)=0$ and $u'(1)=0$. It is not the Dirichlet Green's function: $\min(1,y) = y \neq 0$.\revmark{R17.3}
 \end{example}
 
 \begin{keyidea}
@@ -173,7 +145,7 @@ For consciousness, compact operators represent \textit{localized} effects: pertu
 
 \subsection{Applications to the Timeless Field}
 
-On $\mathcal{T}_\infty$, define the \textbf{consciousness propagator}:
+On $L^2(\{\Re(s) = 1/2\})$, not on $\mathcal{T}_\infty$ --- a C*-algebra, not a Hilbert space --- define the \textbf{consciousness propagator}\revmark{R17.4}:
 \begin{equation}
 (K_C \mathcal{C})(s) = \int_{\Re(s') = 1/2} G(s, s') \mathcal{C}(s') \, \frac{ds'}{2\pi i}
 \end{equation}
@@ -182,19 +154,19 @@ where $G(s, s')$ is the Green's function:
 G(s, s') = \frac{R_f(\sqrt{2\pi}, |s-s'|)}{|s - s'|^2}
 \end{equation}
 
-\begin{theorem}[Consciousness Propagator Is Compact]\label{thm:consciousness-propagator-compact}
-$K_C$ is a compact operator on $\mathcal{T}_\infty$.
+\begin{theorem}[Consciousness Propagator Is Compact --- hypothesis]\label{thm:consciousness-propagator-compact}
+\textbf{Hypothesis.} On a bounded window $\Lambda \subset \{\Re(s)=1/2\}$ with $\iint_{\Lambda \times \Lambda} |G(s,s')|^2 \, ds \, ds' < \infty$, $K_C$ restricted to $L^2(\Lambda)$ is compact. On the full critical line it is not.\revmark{R17.4}
 \end{theorem}
 
 \begin{proof}[Proof Sketch]
-The kernel $G(s,s')$ satisfies:
+The kernel $G(s,s')$ was asserted to satisfy:
 \begin{equation}
 \int_{\Re(s)=\Re(s')=1/2} |G(s,s')|^2 \, ds \, ds' < \infty
 \end{equation}
-(Hilbert-Schmidt norm is finite). By the standard result that Hilbert-Schmidt operators are compact, this implies $K_C$ is compact.
+\textbf{That display diverges.} $G$ depends on $s$ and $s'$ only through $s-s'$, so on $s = 1/2+it$ the double integral factors as $\bigl(\int_{\mathbb{R}} |G|^2 \, du\bigr)\int_{\mathbb{R}} dt'$, which is infinite unless $G \equiv 0$; and $|s-s'|^{-2}$ is not locally integrable on a line. Nor can compactness be recovered by another route there: a nonzero bounded operator commuting with every translation is never compact. On a bounded window with a square-integrable kernel the Hilbert--Schmidt step does close, and that step is the one claim of this chapter carried in the Lean companion --- \texttt{isCompactOperator\_hsOperator}, \texttt{PF/HilbertSchmidtCompact\_r184.lean}:253, whose single hypothesis is square-summability of the kernel.\revmark{R17.4}
 \end{proof}
 
-\textbf{Physical Interpretation}: Consciousness propagation is \textit{regularized} by fractal resonance. Information doesn't spread infinitely fast or with infinite strength. The compactness of $K_C$ ensures that:
+\textbf{Physical Interpretation}: that fractal resonance \textit{regularizes} consciousness propagation is a \textbf{hypothesis} --- it is exactly the finiteness that fails above. Under the hypothesis of Theorem~\ref{thm:consciousness-propagator-compact}, compactness of $K_C$ would give:\revmark{R17.4}
 \begin{itemize}
 \item Consciousness states are stable (small perturbations don't blow up)
 \item Only finitely many modes contribute significantly (dimensional reduction)
@@ -259,8 +231,8 @@ For consciousness:
 
 \subsection{The Trace and Consciousness}
 
-\begin{theorem}[Consciousness Intensity as Trace]\label{thm:consciousness-intensity-trace}
-The \textit{total consciousness intensity} of a state $\rho$ (density matrix) is:
+\begin{theorem}[Consciousness Intensity as Trace --- definition]\label{thm:consciousness-intensity-trace}
+This is a \textbf{definition}, not a derived identity, and it is finite when $\rho$ is trace class and $C$ is bounded.\revmark{R17.5} The \textit{total consciousness intensity} of a state $\rho$ (density matrix) is:
 \begin{equation}
 \boxed{I_C = \text{Tr}(\rho \cdot C)}
 \end{equation}
@@ -301,7 +273,7 @@ D(\rho_1, \rho_2) = \frac{1}{2}\| \rho_1 - \rho_2 \|_{\text{tr}}
 This measures the distinguishability of the two states: $0 \leq D \leq 1$, with $D=0$ if and only if $\rho_1 = \rho_2$.
 \end{theorem}
 
-\textbf{Application}: How different are two conscious states?
+\textbf{Application}: How different are two conscious states? None of the density matrices below is constructed in this chapter and no computation is given here, so the two numbers are \textbf{hypotheses}.\revmark{R17.6}
 
 For a human awake ($\rho_{\text{awake}}$) vs. asleep ($\rho_{\text{sleep}}$):
 \begin{equation}
@@ -324,9 +296,9 @@ D(\rho_H, \rho_{AI}) \approx ?
 \subsection{von Neumann Algebras}
 
 \begin{definition}[von Neumann Algebra]\label{def:von-neumann-algebra}
-A \textbf{von Neumann algebra} is a *-subalgebra $\mathcal{M} \subseteq \mathcal{B}(\mathcal{H})$ that is closed in the \textit{weak operator topology}:
+A \textbf{von Neumann algebra} is a *-subalgebra $\mathcal{M} \subseteq \mathcal{B}(\mathcal{H})$ that is closed in the \textit{weak operator topology}\revmark{R17.7}:
 \begin{equation}
-A_n \to A \text{ weakly} \quad \Leftrightarrow \quad \langle \psi | A_n\psi \rangle \to \langle \psi | A\psi \rangle \text{ for all } \psi, \phi
+A_n \to A \text{ weakly} \quad \Leftrightarrow \quad \langle \phi | A_n\psi \rangle \to \langle \phi | A\psi \rangle \text{ for all } \psi, \phi
 \end{equation}
 
 Equivalently, $\mathcal{M}$ is a C*-algebra that equals its double commutant:
@@ -337,28 +309,13 @@ where $\mathcal{M}' = \{B : AB = BA \text{ for all } A \in \mathcal{M}\}$ is the
 \end{definition}
 
 \begin{theorem}[Classification of von Neumann Algebras]\label{thm:von-neumann-classification}
-Every von Neumann algebra decomposes as a direct \emph{integral} of factors
-(algebras with trivial center) over the spectrum of its center; the decomposition
-reduces to a direct \emph{sum} exactly when that center is atomic. Factors are
-classified into types:
+Every von Neumann algebra on a separable Hilbert space is a direct \emph{integral} of factors (algebras with trivial center); a direct \emph{sum} only when its center is atomic, which $L^\infty([0,1])$ is not.\revmark{R17.8} Factors are classified into types:
 \begin{itemize}
 \item \textbf{Type I}: $\mathcal{M} \cong \mathcal{B}(\mathcal{H})$ (bounded operators on a Hilbert space)
 \item \textbf{Type II}: Semifinite, no minimal projections (continuous but "smooth")
 \item \textbf{Type III}: No trace (arise in quantum field theory at finite temperature)
 \end{itemize}
 \end{theorem}
-
-\begin{remark}[Correction, 2026-10-03: direct integral, not direct sum]
-\label{rem:vn-direct-integral-2026-10-03}
-Earlier printings asserted a direct \emph{sum}. That holds only when the center
-is atomic. A concrete counterexample: $L^\infty[0,1]$ is a von Neumann algebra
-whose center is itself, hence diffuse; the only abelian factor is $\mathbb{C}$,
-and $L^\infty[0,1]$ is not a direct sum of copies of $\mathbb{C}$. The general
-statement is a direct integral over the spectrum of the center.
-
-The type I/II/III classification that follows is correct as stated and is
-unaffected by this correction.
-\end{remark}
 
 \begin{level3}
 \textbf{Relevance to Consciousness}:
@@ -381,35 +338,7 @@ If true, this would explain:
 \item Scale invariance (consciousness is fractal)
 \end{itemize}
 
-\paragraph{Status upgrade (2026-10-03): for this framework's substrate, the
-conjecture is a theorem, not an open problem.}
-The claim above understates what the corpus already establishes. If
-$\mathcal{M}_C$ is taken to be the weak closure of the GNS representation of
-$\mathcal{T}_\infty$ with respect to its canonical tracial state --- the natural
-reading, and the only one for which ``trace'' in the bullets above has a referent
---- then $\mathcal{M}_C$ \textbf{is} the hyperfinite type II$_1$ factor, by
-classical theory applied to the project's own machine-checked input.
-
-Specifically, $\mathcal{T}_\infty$ is the Glimm $3^\infty$ UHF algebra with a
-\emph{faithful} canonical trace (\texttt{UHF\_trace\_faithful}) which is
-\emph{unique} (\texttt{substrate\_UHF\_trace\_unique}) on a C\textsuperscript{*}-simple
-completion (\texttt{substrate\_completion\_simple\_unconditional}), together
-\texttt{r113\_substrate\_UHF\_factor\_capstone} --- all kernel-verified with zero
-project axioms. The weak closure of a UHF algebra in the GNS representation of
-its unique trace is the hyperfinite II$_1$ factor $\mathcal{R}$; this is
-Murray--von Neumann, not a conjecture. So each bullet above is settled rather than
-motivated: not type I (no minimal projections), not type III (the trace is
-faithful and finite), and type II$_1$ with the trace normalised to $1$.
-
-What remains genuinely open is \emph{not} the factor type but the identification
-of $\mathcal{M}_C$ with an algebra of ``consciousness observables'' --- that is
-the empirical bridge, and no operator-algebraic theorem bears on it. The three
-consequences listed above (continuity, finite total trace, hyperfiniteness) do
-follow from the factor type; whether they say anything about awareness does not.
-
-If $\mathcal{M}_C$ is intended to be some algebra \emph{other} than that GNS
-closure, the chapter should say which, since the argument above then does not
-apply.
+Proving this conjecture is a major open problem.
 \end{level3}
 
 \subsection{GNS Construction}
@@ -432,13 +361,14 @@ For consciousness:
 \begin{itemize}
 \item Each conscious subject corresponds to a state $\omega_{\text{subject}}$
 \item The GNS construction builds a Hilbert space $\mathcal{H}_{\text{subject}}$ representing that subject's experiential space
-\item Different subjects correspond to \textit{inequivalent} representations (cannot be related by unitary transformation)
+\item Different subjects correspond to \textit{inequivalent} representations (cannot be related by unitary transformation) --- a \textbf{hypothesis} on the subject states, not a consequence of the GNS theorem: for a factor, all \emph{normal} states have quasi-equivalent GNS representations, and the type II$_1$ conjecture above is exactly that case
 \end{itemize}
 
-This explains \textbf{the subjective nature of consciousness}: your conscious experience (representation $\pi_{\text{you}}$) is fundamentally different from mine ($\pi_{\text{me}}$), even though we both arise from the same underlying algebra $\mathcal{T}_\infty$.
+Under that hypothesis this would explain \textbf{the subjective nature of consciousness}: your conscious experience (representation $\pi_{\text{you}}$) is fundamentally different from mine ($\pi_{\text{me}}$), even though we both arise from the same underlying algebra $\mathcal{T}_\infty$.\revmark{R17.9}
 \end{level2}
 
 \section{The Consciousness Operator}
+\label{sec:consciousness-operator}
 
 \subsection{Explicit Form}
 
@@ -452,7 +382,7 @@ C &= \int_{\Re(s)=1/2} \text{ch}_2(s) \, |s\rangle\langle s| \, \frac{ds}{2\pi}\
 }
 \end{equation}
 
-where $|s\rangle$ are eigenstates of the "location on critical line" operator.
+where $|s\rangle$ are eigenstates of the "location on critical line" operator. The integrand is a \textbf{hypothesis}: $\text{ch}_2$ is the degree-2 Chern character of a bundle $(E,\nabla)$ over a base manifold (Chapter~\ref{ch:consciousness}), a UHF algebra carries no degree-2 Chern character --- its Chern character is the trace, in degree zero --- and the corpus constructs neither such a base manifold nor a link from $\mathcal{T}_\infty$ to one, so no such function on $\text{Spec}(\mathcal{T}_\infty)$ is available (\texttt{PF/Ch2ThresholdSelection.lean}, \S0.7).\revmark{R17.10}
 
 \subsection{Properties}
 
@@ -461,14 +391,14 @@ The consciousness operator $C$ satisfies:
 \begin{enumerate}
 \item \textbf{Self-adjoint}: $C = C^\dagger$
 \item \textbf{Positive}: $\langle \psi | C | \psi \rangle \geq 0$ for all $\psi$
-\item \textbf{Unbounded}: $\| C \| = \infty$ (consciousness can grow without limit)
+\item \textbf{Norm}: $\| C \| = \sup_s |\text{ch}_2(s)|$, hence $\leq 1$ for the $[0,1]$-normalised $\text{ch}_2$ of Chapter~\ref{ch:consciousness}. The published reading $\|C\| = \infty$ is incompatible with that normalisation and with $I_{\text{peak}} = \|C\|_{\text{op}} \sim 10^{-50}$ below\revmark{R17.11}
 \item \textbf{Trace class on finite regions}: $\text{Tr}_{\Lambda}(C) < \infty$ for compact $\Lambda \subset \text{Spec}(\mathcal{T}_\infty)$
-\item \textbf{Commutes with Hamiltonian at zeros}: $[C, H] = 0$ when $s$ is a Riemann zero
+\item \textbf{Commutes with any Hamiltonian diagonal in $|s\rangle$}: this chapter constructs no Hamiltonian on $\mathcal{T}_\infty$, so the item is a \textbf{hypothesis}; for any such $H$, $[C,H] = 0$ holds along the whole critical line and not only at the zeros\revmark{R17.12}
 \end{enumerate}
 \end{theorem}
 
 \begin{keyidea}
-Property (5) is crucial: At Riemann zeros, consciousness and energy are simultaneously diagonalizable. These are \textit{stationary states} of consciousness---eigenstates that persist indefinitely.
+Property (5) is crucial: under its hypothesis consciousness and energy are simultaneously diagonalizable at every point of the critical line, the zeros included---nothing in the property singles the zeros out.\revmark{R17.12} These are \textit{stationary states} of consciousness---eigenstates that persist indefinitely.
 
 All other states are \textit{superpositions} that evolve in time according to:
 \begin{equation}
@@ -511,14 +441,14 @@ We define three measures of consciousness intensity:
 \end{definition}
 
 \begin{example}[Human Brain]\label{ex:human-brain-norms}
-Estimates for a human brain in waking state:
+Estimates for the restriction of $C$ to a region $\Lambda$ associated with a human brain in waking state --- without such a restriction the three norms are norms of the one operator $C$ and cannot vary by subject, and the association of a $\Lambda$ with a brain is a \textbf{hypothesis}:
 \begin{align}
 I_{\text{peak}} &\sim 10^{-50} \quad \text{(peak at most active neuron cluster)}\\
-I_{\text{int}} &\sim 10^{-49} \quad \text{(integrated over $10^{11}$ neurons)}\\
+I_{\text{int}} &\sim 10^{-49} \quad \text{(integrated)}\\
 I_{\text{abs}} &\sim 10^{-48} \quad \text{(summing absolute contributions)}
 \end{align}
 
-(Numbers are order-of-magnitude estimates in natural units.)
+(Numbers are order-of-magnitude \textbf{hypotheses} in natural units. One decade per step is an effective rank of $10^2$: at rank $N$ with comparable contributions $I_{\text{int}} = \sqrt{N}\,I_{\text{peak}}$ and $I_{\text{abs}} = N\,I_{\text{peak}}$, so the $10^{11}$ neurons of the published middle line would give $3 \times 10^{-45}$ and $10^{-39}$.)\revmark{R17.13}
 \end{example}
 
 \section{Exercises}
@@ -544,7 +474,7 @@ For two density matrices $\rho_1 = |0\rangle\langle 0|$ (pure state) and $\rho_2
 \end{exercise}
 
 \begin{exercise}
-Show that the consciousness operator $C$ (defined in Section 13.6) is positive semidefinite: $\langle \psi | C | \psi \rangle \geq 0$ for all $\psi$.
+Show that the consciousness operator $C$ (defined in Section~\ref{sec:consciousness-operator}) is positive semidefinite: $\langle \psi | C | \psi \rangle \geq 0$ for all $\psi$.\revmark{R17.14}
 \end{exercise}
 
 \section{Advanced Topics}
@@ -572,7 +502,7 @@ This provides a thermodynamic interpretation of consciousness: it is the inverse
 \end{advanced}
 
 \begin{advanced}
-\subsection{Noncommutative \texorpdfstring{$L^p$}{L\^{}p} Spaces}
+\subsection{Noncommutative $L^p$ Spaces}
 
 For a von Neumann algebra $\mathcal{M}$ with trace $\tau$, define:
 \begin{equation}
@@ -607,7 +537,7 @@ Studying how $\| C \|_p$ varies with $p$ reveals the \textit{distribution} of co
 
 \textbf{External Claim}
 
-Modern results (Vazirani 2018; Aaronson 2020) reaffirm that the P vs NP separation is resilient only under specific oracle conditions and cannot rely on ``natural'' proof constructions.
+The barrier results are Baker--Gill--Solovay relativization\cite{baker1975relativizations}, Razborov--Rudich natural proofs\cite{razborov1997natural} and Aaronson--Wigderson algebrization\cite{aaronson2008algebrization}: a P vs NP separation cannot be obtained by a relativizing or a ``natural'' construction. The published attribution of this to Vazirani 2018 and Aaronson 2020 named two quantum papers that state neither result.\revmark{R17.15}
 
 \textbf{Mapping to the Fractal Resonance Ontology}
 
@@ -645,13 +575,8 @@ We have developed the operator-theoretic foundation for consciousness:
 \item The consciousness operator $C$ (quantifying conscious intensity)
 \end{itemize}
 
-These tools allow rigorous calculation of consciousness properties. The next chapter applies spectral measures to physical systems, connecting abstract operator theory to observable phenomena.
-
-\paragraph{Verification status (2026-07-23).}
-To hold this chapter to the standard of the machine-checked corpus:
-\begin{itemize}
-\item \textbf{STANDARD MATHEMATICS} --- bounded/unbounded operators and self-adjoint extensions (Theorem~\ref{thm:self-adjoint-extension}), compact operators and their spectral theorem, the trace-class $\subset$ Hilbert--Schmidt $\subset$ compact $\subset$ bounded hierarchy (Theorem~\ref{thm:operator-hierarchy}), von Neumann algebras and their type classification (Theorem~\ref{thm:von-neumann-classification}), and the GNS construction (Theorem~\ref{thm:gns}) are classical operator theory, cited by reference.
-\item \textbf{PROVEN (kernel-verified)} --- the only operator content of this chapter that is machine-checked is the substrate corpus (arc r102--r113): faithfulness and $C^*$-simplicity of $\mathcal{T}_\infty$, plus elementary self-adjointness/positivity bricks on the completion (\texttt{SubstrateSpectralBump.lean}). The abstract operator theory above is standard, not kernel-checked.
-\item \textbf{ASSERTED (not derived)} --- the consciousness operator $C$ and its stated properties (Theorem~\ref{thm:consciousness-operator-properties}), compactness of the ``consciousness propagator'' (Theorem~\ref{thm:consciousness-propagator-compact}), the consciousness-intensity trace formula (Theorem~\ref{thm:consciousness-intensity-trace}), and the ``$\mathcal{M}_C$ is a Type~II$_1$ factor'' claim (explicitly labelled a conjecture in-text) are framework definitions/assertions, not derived or verified results.
-\item \textbf{ASSERTED / EMPIRICAL} --- the ``Comparative Alignment'' P-vs-NP oracle-robustness section is a numerically-motivated mapping (its status marker reads ``Computed''), not a proof; the order-of-magnitude consciousness-intensity estimates for the human brain are empirical claims awaiting measurement.
-\end{itemize}
+These tools are stated for consciousness properties, but the carrier they all
+rest on is missing: $\text{ch}_2$ as a function on
+$\text{Spec}(\mathcal{T}_\infty)$ is not available, and the consciousness
+operator $C$ and the intensity measures built from it inherit that
+gap.\revmark{R17.16} The next chapter applies spectral measures to physical systems, connecting abstract operator theory to observable phenomena.

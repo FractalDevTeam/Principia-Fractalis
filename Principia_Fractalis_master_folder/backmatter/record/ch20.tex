@@ -1,0 +1,568 @@
+\section*{Chapter 20 --- The Riemann Hypothesis via Fractal Resonance}
+
+This chapter was published as a resolution of the Riemann Hypothesis. Its own
+dated ledger, reproduced in full at R20.4, files the route as a
+\textbf{conditional reduction}, and the published proof says so itself: it ends
+at the $N \to \infty$ limit. These entries carry that correction into the text.
+The operator, the spectrum and the numbers are untouched.
+
+\subsection*{R20.1 --- the chapter promised a resolution}
+
+\textbf{Published statements.} Four sites promised a proof. The chapter
+objectives opened:
+\begin{quote}
+In this chapter, we apply Fractal Resonance Mathematics to resolve the most famous unsolved problem in mathematics: the Riemann Hypothesis. We will:
+\end{quote}
+\noindent and listed among its aims
+\begin{quote}
+\begin{itemize}
+\item Demonstrate 150-digit precision verification of the critical line
+\end{itemize}
+\end{quote}
+\noindent The opening intuitive box closed with
+\begin{quote}
+Why does this matter? Because knowing where the zeros are tells us \textbf{exactly} how primes are distributed. And we're going to prove it using consciousness and fractal resonance.
+\end{quote}
+\noindent and the key-idea box that follows the historical survey with
+\begin{quote}
+We're going to prove this by constructing a \textbf{self-adjoint operator} whose eigenvalues ARE the Riemann zeros.
+\end{quote}
+
+\textbf{The defect.} No proof of the Riemann Hypothesis appears in this
+chapter, and the chapter does not claim one anywhere its claim is checkable:
+the proof of the corollary that states it (R20.2) ends ``Completion requires
+extending to the $N \to \infty$ limit''. The ledger's register for the route is
+\textbf{CONDITIONAL REDUCTION}. The 150-digit figure is the precision of the
+eigenvalue computation, not of any agreement with a zero: the chapter's own
+$N = 20$ correspondence table reports distances of $0.092$, $0.157$ and
+$1.104$ between predicted ordinates and actual zeros. (The ledger at R20.4
+quotes the range $0.018$ to $0.092$ for the same table; it was written against
+a later printing of the chapter, and the figures above are this edition's own.)
+A fourth site made the claim inside the theorem that states the
+correspondence, Theorem~\ref{thm:empirical-scaling}:
+\begin{quote}
+This correspondence is verified at 150-digit precision.
+\end{quote}
+\noindent It now says that the eigenvalues are computed at that precision and
+that the correspondence is not verified, pointing at the table of distances
+immediately below it.
+
+\textbf{Disposition.} The objectives now say that nothing in the chapter closes
+the Clay statement and that what it presents is a conditional reduction whose
+proof ends at the $N \to \infty$ limit; the 150-digit aim is restated as what
+it is, a computation and a table of distances. The two promises of a proof are
+withdrawn --- the first by deletion of its final clause, the second by replacing
+it with what the chapter does construct. Nothing else in either box changed.
+
+\subsection*{R20.2 --- RH Resolution: a corollary whose own proof ends at the limit}
+
+\textbf{Published statement.} A corollary environment,
+
+\verb|\begin{corollary}[RH Resolution]\label{cor:rh-resolution}|
+
+\noindent stating ``All non-trivial zeros of the Riemann zeta function lie on
+the critical line $\Real(s) = 1/2$.'', with this proof:
+\begin{quote}
+Follows from Theorem \ref{thm:spectral-rigidity} and the complete N$\to\infty$ convergence proof in Appendix~\ref{app:riemann-convergence}. The proof establishes that as $N \to \infty$, the eigenvalues $\lambda_k^{(N)}$ of the truncated operator $\tilde{T}_3|_N$ converge to limiting values $\lambda_k$ that correspond bijectively to the non-trivial Riemann zeros via $\rho_k = 1/2 + i \cdot g(\lambda_k)$, with convergence rate $|\lambda_k^{(N)} - \lambda_k| = O(N^{-1})$. Numerical verification at 150-digit precision for $N = 20$ combined with the proven O($1/N$) scaling confirms the correspondence.
+\end{quote}
+
+\noindent\emph{A correction to this record, 2026-12-19.} This entry previously
+quoted a shorter proof here, ending ``Completion requires extending to the
+$N \to \infty$ limit''. That wording is the working manuscript's, not the
+published edition's, and it understated what the book claimed --- it read as an
+admission of incompleteness where the published proof asserts completeness. The
+bytes above are the published ones, checked against the 2025-11-08 edition.
+
+\textbf{The defect.} The proof asserts the limit rather than reducing to it, and
+three of its four supports do not hold. \emph{First}, the chapter contradicts the
+proof twice in its own pages: the same limit is listed as open work at Open
+Problem~2 and at Research Problem~2, both headed ``Convergence as
+$N \to \infty$''. A proof and two statements that its central step is unfinished
+cannot all be right. \emph{Second}, ``the proven O($1/N$) scaling'' names no
+surviving theorem. The declaration that carried it,
+\texttt{eigenvalue\_convergence\_rate\_proven}, was deleted from the formal corpus
+on 2026-05-13, and the note left in its place
+(\texttt{PF/TransferOperator.lean}:3786) records that its statement had by then
+been reduced to $\exists A > 0,\ \forall N\,k,\ \mathrm{True}$, witnessed by
+$A = 0.812$ taken from measurement, with no downstream consumers --- the figure
+$0.812$ being this book's own $N \times$ deviation column, so the rate entered
+Lean as a witness to a vacuous existential and was then withdrawn. Entry RH.3
+of Appendix~H records the deletion. \emph{Third}, the appendix the proof rests
+on was itself missing from this revision until 2026-12-19; see RJ.1.
+\emph{What does hold} is the numerical verification at $N = 20$, which is a
+computation and is reported as one.
+
+\textbf{A second overstatement in the same proof.} The closing paragraph of
+Theorem~\ref{thm:spectral-rigidity}'s proof sketch read:
+\begin{quote}
+Complete rigorous proof with convergence analysis for $N \in \{10, 20, 30, 40, 50, 60, 80, 100\}$, showing exponential convergence to the critical line $\sigma = 0.5$ with limiting spectral gap $\Delta = 0.08127$, is presented in \cite{cohen2025riemannproof}. High-precision verification to 100 digits confirms the eigenvalue-zero correspondence across all tested basis dimensions.
+\end{quote}
+\noindent The ledger at R20.4 names this phrase: the reference is an
+unpublished computational manuscript whose own note disclaims the critical
+line, no Lean declaration covers $N$-convergence, and ``the phrase `complete
+rigorous proof' there overstates its own reference''. The citation is kept and
+every figure in the sentence is kept; what is withdrawn is the description of
+it as a complete rigorous proof.
+
+\textbf{Disposition.} The environment becomes a remark headed ``Status of the
+reduction'' and states the reduction; the label \texttt{cor:rh-resolution} is
+kept so no cross-reference is lost. The published statement and its proof are
+reproduced above. Theorem~\ref{thm:spectral-rigidity} itself is untouched,
+including its own ``Proof sketch'' heading.
+
+\subsection*{R20.3 --- the conclusion, and the external settlement of 2026-11-20}
+
+\textbf{Published statements.} The conclusion opened
+\begin{quote}
+We have presented a resolution of the Riemann Hypothesis through Fractal Resonance Mathematics:
+\end{quote}
+\noindent over four bullets, of which two are withdrawn:
+\begin{quote}
+\begin{itemize}
+\item \textbf{Constructed} a self-adjoint operator $\tilde{T}_3$ whose eigenvalues correspond to Riemann zeros
+\item \textbf{Verified} correspondence at 150-digit precision
+\end{itemize}
+\end{quote}
+\noindent and closed
+\begin{quote}
+The Riemann Hypothesis is not an isolated problem—it's a manifestation of how consciousness structures prime numbers through fractal resonance at $\alpha = 3/2$. Primes are not random; they are \textbf{consciousness crystallization events} in the Timeless Field.
+\end{quote}
+
+\textbf{What is \emph{not} withdrawn.} That the transfer operator was
+constructed, and that the \emph{symmetrised} operator carries the identity the
+spectral argument needs. That stands. The corpus defines
+$T_3^{\mathrm{sym}} = (\widetilde{T}_3 + \widetilde{T}_3^{*})/2$ at
+\texttt{PF/TransferOperator.lean}:3051 and states, at :3578, that
+$\langle T_3^{\mathrm{sym}} f, f\rangle$ has zero imaginary part for every $f$
+in the $L^2$ domain (\texttt{T3\_sym\_inner\_self\_im}, resting on
+\texttt{T3\_self\_adjoint\_conj\_via\_MemLp2}); that is the identity from which
+real eigenvalues follow, and no declaration in that file asserts
+\texttt{IsSelfAdjoint} of either operator.
+
+\noindent\emph{A correction to this record, 2026-12-19.} This paragraph
+previously read ``That $\tilde{T}_3$ was constructed and is self-adjoint. That
+stands, and softening it would be a downgrade, not a repair.'' Both halves were
+wrong. The claim names the \emph{unsymmetrised} operator, and
+\texttt{PF/SpectralBijection.lean}:405--407 records that exact claim as ``the
+pre-rev-3 false claim (about the unsymmetrised $\widetilde{T}_3$)'' and says it
+``has been retired''. The primary evidence is a computation, recorded in
+\texttt{PF/TransferOperator.lean}:3119--3126: a 2026-04-26 pass (sympy with
+40-digit mpmath), with the operator and inner product transcribed from this
+chapter and the Lean source verbatim, returned
+$\langle \widetilde{T}_3 x, x\rangle \approx -0.110 + 0.162i$, which self-adjointness
+requires to be real. The file's conclusion is stated there in those words:
+the unsymmetrised $\widetilde{T}_3$ is \emph{not} self-adjoint on
+$L^2([0,1], dx/x)$. The same note records that the manuscript fix preserved
+the \texttt{Theorem} keyword while replacing the broken proof with the
+symmetrisation --- repair the claim, keep the name, which is the rule this
+revision follows throughout. Withdrawing what the corpus has itself called false is a
+repair, not a downgrade; the no-downgrade rule protects a result that holds, and
+it must not be used to keep one that does not. What changed in the first bullet is the clause asserting that its
+eigenvalues correspond to Riemann zeros, which is the chapter's open problem;
+the second bullet is restated as the computation and the distances it produced.
+The closing paragraph keeps its content and is marked as the framework
+hypothesis the ledger files it as --- ``empirical hypothesis, untested; awaits
+experiment''.
+
+\textbf{And a fact that postdates publication.} On 2026-11-20 Levent
+Alp\"oge released a Lean~4 archive claiming the Riemann Hypothesis and the
+generalized Riemann Hypothesis for Dirichlet $L$-functions, developed with an
+unreleased Claude model; on 2026-11-21 the Lean and \textsc{Mathlib}
+communities, endorsed by the Lean FRO and the \textsc{Mathlib} Initiative,
+stated full confidence in the classical-RH proof. The statement proved is
+\textsc{Mathlib}'s own \texttt{RiemannHypothesis}, compared against
+\textsc{Mathlib}'s statement by two independent tools and matching exactly. The
+conclusion now records it, with the four caveats the ledger attaches, each
+load-bearing: it is \textbf{not Clay-certified}, a different register from
+Poincar\'e, which Clay \emph{awarded} in 2010; no complete human-readable
+account has been published; the archive is \textbf{not merged into
+\textsc{Mathlib}} and needs a current \textsc{Mathlib}, which this corpus's
+pinned toolchain cannot import, so nothing here can cite it as an available
+theorem; and this corpus's own RH predicate is strip-restricted and therefore
+strictly weaker than \textsc{Mathlib}'s, so no \texttt{rfl} relates them. The
+bridge that does exist is a theorem, \texttt{mathlib\_rh\_implies\_pf\_rh}, on
+the three-axiom bar; its converse needs \texttt{NoZerosOutsideStrip}, proved
+nowhere in this corpus. The external result changes the status of RH as a
+\emph{hypothesis} and discharges no theorem of this chapter. \emph{This corpus}
+does not prove the Riemann Hypothesis, and this entry is not a claim that it
+does.
+
+\subsection*{R20.6 --- the high-precision block does not produce its own result}
+
+\textbf{Published statement.} The verbatim block headed ``150-digit precision''
+displays \texttt{s\_predicted = 10 / (pi * eigenvalue * alpha)} with
+\texttt{eigenvalue = 0.143333957275062618978826534396} and
+\texttt{alpha = 5e-6}, and reports \texttt{\# Result: 14.226730417712656}.
+
+\textbf{Defect.} That expression evaluates to $4\,441\,513.96$, larger than the
+reported value by a factor of $312\,195$. The same formula heads the boxed
+statement above the block, so no row of the correspondence table is reachable
+from the route given for it.
+
+\textbf{Disposition.} The ordinates themselves are correct and are not changed:
+$|\zeta(\tfrac12+14.226730417712656\,i)| = 0.073510206193052$ reproduces the
+value printed in the block to all fifteen figures. What fails is the stated
+derivation, not the numbers. The scaling constant consistent with the three rows
+is $t\cdot\lambda = 2.0391736$; no claim is made here as to what that constant
+is, and in particular it is not $10/(\pi\alpha)$ at the stated $\alpha$. The
+block is retained verbatim as the record of what was displayed, with the
+correction following it.
+
+One figure inside the block is inconsistent with the block's own two ordinates,
+and is likewise left as printed: the distance is given as
+$0.092005275976562$, whereas
+$14.226730417712656 - 14.134725141734693 = 0.092005275977963$. The discrepancy
+is $1.4\times10^{-12}$ and bears on nothing; it is noted so that a reader who
+checks the subtraction is not left wondering.
+
+\subsection*{R20.5 --- withdrawn passages of this chapter, reproduced in full}
+
+The gap this entry fills is of an unusual kind. R20.2 above reproduces the proof
+of the RH Resolution corollary --- but not in the wording the published book
+carried. The text quoted there rests on the $N = 20$ eigenvalue computation and
+concedes in its own last sentence that ``completion requires extending to the
+$N \to \infty$ limit''. The published proof concedes nothing of the sort: it
+cites that limit as already proved, in an appendix. So the sentence the 2025
+edition actually printed went unrecorded at both ends --- out of the chapter,
+and never into this record --- and it is the stronger of the two claims. It
+appears below byte for byte, and its
+cross-reference resolves: the appendix it names,
+\texttt{appJ\_riemann\_convergence}, had been dropped from this edition and has
+since been restored, so the line points at a live appendix and not a dangling
+label. The proof is not reinstated; the limit it asserts remains this chapter's
+open work.
+
+\begin{quote}
+Follows from Theorem \ref{thm:spectral-rigidity} and the complete N$\to\infty$ convergence proof in Appendix~\ref{app:riemann-convergence}. The proof establishes that as $N \to \infty$, the eigenvalues $\lambda_k^{(N)}$ of the truncated operator $\tilde{T}_3|_N$ converge to limiting values $\lambda_k$ that correspond bijectively to the non-trivial Riemann zeros via $\rho_k = 1/2 + i \cdot g(\lambda_k)$, with convergence rate $|\lambda_k^{(N)} - \lambda_k| = O(N^{-1})$. Numerical verification at 150-digit precision for $N = 20$ combined with the proven O($1/N$) scaling confirms the correspondence.
+\end{quote}
+
+\noindent\emph{The published proof of Corollary~\texttt{cor:rh-resolution}.
+R20.2 is the entry that withdrew it, converting the corollary into the remark
+now headed ``Status of the reduction''; its objection holds a fortiori against
+this stronger form. Where the version quoted at R20.2 at least names the limit
+as outstanding, this one calls the convergence proven and the correspondence
+with the zeros bijective. The chapter contradicts itself twice over on that
+point, in the two lists of unfinished work that still carry the convergence as
+outstanding, and R20.4 below records that no Lean declaration in this corpus
+covers $N$-convergence. What the published line does supply, and what the
+appendix it
+cites still supplies, is the shape of the missing step: a convergence rate
+$O(N^{-1})$ and the map $\rho_k = 1/2 + i\,g(\lambda_k)$ the limit would have to
+realise.}
+
+\medskip
+
+\subsection*{R20.7 --- the self-adjointness proof has an algebra error, and its conclusion is contradicted by this record}
+
+\textbf{Published wording.} Theorem~\ref{thm:self-adjoint-transfer}: \emph{The
+modified transfer operator $\tilde{T}_3$\ldots is self-adjoint on its domain};
+the proof's closing line \emph{Therefore $\tilde{T}_3$ is self-adjoint}; and
+Corollary~\ref{cor:real-eigenvalues}, \emph{All eigenvalues of $\tilde{T}_3$
+are real}.
+
+\textbf{Defect, first: the algebra.} The substitution $u = (x+k)/3$ gives
+$dx = 3\,du$, and the integrand carries
+$\sqrt{(3u-k)/u}\cdot\frac{3\,du}{3u-k}$. The next line rewrites that as
+$\sqrt{(3u-k)/u}\cdot\frac{du}{u}$. Those differ by a factor of
+$\frac{3u}{3u-k}$, which is $1$ only when $k = 0$; for $k = 1, 2$ the step is
+false. Carried through correctly the expression is
+$3\,/\sqrt{u(3u-k)}\;du$. So the chain of equalities that is supposed to show
+$\langle \tilde{T}_3 f, g\rangle = \langle f, \tilde{T}_3 g\rangle$ is broken
+at its second step, and the two sides are in any case structurally different
+objects --- a weighted sum over three preimage branches against a single
+pullback --- which is the ordinary situation for a transfer operator and its
+Koopman adjoint, and the ordinary reason they are \emph{not} equal.
+
+\textbf{Defect, second: the conclusion is already known to be false here.}
+R20.3 records a check of 2026-04-26, sympy with 40-digit mpmath, with the
+operator and inner product transcribed from this chapter and from the Lean
+source: it returns $\langle \tilde{T}_3 x, x\rangle \approx -0.110 + 0.162i$,
+which self-adjointness requires to be real, and concludes in those words that
+the unsymmetrised $\tilde{T}_3$ is not self-adjoint on $L^2([0,1], dx/x)$.
+That is the operator this theorem names; the chapter introduces no symmetrised
+version and uses none. R20.3's disposition reached the chapter's conclusion
+bullets and did not reach the theorem, its proof or the corollary, which stood
+in the body unmarked.
+
+\textbf{Revised to.} The theorem, the broken step, the proof's closing line
+and the corollary are each marked. Nothing is renamed and no label is changed,
+so every cross-reference still resolves. What self-adjointness was invoked for
+elsewhere in the chapter is a conditional reduction already recorded as such.
+
+
+\subsection*{R20.4 --- verification status of this chapter}
+
+The dated ledger that governs this chapter, reproduced in full and unabridged.
+It is the authority for R20.1--R20.3; where it and the chapter prose disagreed,
+the prose was wrong.
+
+\begin{quote}
+\par\medskip\noindent \textbf{Verification status (2026-11-27).}
+Every claim the chapter makes, set beside the Lean declaration it cites. The
+chapter states four times that the Clay statement remains open; this
+block says precisely what is delivered instead.
+\begin{itemize}
+
+\item \textbf{EXTERNAL SETTLEMENT (2026-11-20), NOT Clay-certified ---
+and it is not this corpus's result} (entry added 2026-11-28; the kernel's
+claim ledger has carried it since 2026-11-21 as
+\texttt{entry\_rh\_external}, register \texttt{external}).
+
+On 2026-11-20 Levent Alp\"oge released a 175{,}187-file Lean~4 archive
+claiming the Riemann Hypothesis and the generalized Riemann Hypothesis for
+Dirichlet $L$-functions, developed with an unreleased Claude model. On
+2026-11-21 the Lean and \textsc{Mathlib} communities, endorsed by the Lean FRO
+and the \textsc{Mathlib} Initiative, stated full confidence in the
+classical-RH proof. The checks that carry weight are mechanical: the statement
+proved is \textsc{Mathlib}'s own \texttt{RiemannHypothesis}, compared against
+\textsc{Mathlib}'s statement by two independent tools and matching exactly;
+many parties reproduced the compilation to the same proof export; and the
+archive depends directly only on \textsc{Mathlib}.
+
+\emph{Four caveats, each load-bearing.} (i) It is \textbf{not Clay-certified}
+--- publication, two years, and general acceptance are all still required, so
+this is a different register from Poincar\'e, which Clay \emph{awarded} in
+2010; the anchor set of this book is unchanged. (ii) No complete
+human-readable account of the proof has been published; the verification is
+machine-level. (iii) The archive is a downstream library and is \textbf{not
+merged into \textsc{Mathlib}}, and it requires a current \textsc{Mathlib},
+which this corpus's pinned toolchain cannot import --- so nothing here can
+cite it as an available theorem. (iv) This corpus's own RH predicate is
+\emph{not} \textsc{Mathlib}'s: \texttt{PF/SpectralBijection.lean}'s
+\texttt{RiemannHypothesis} is restricted to the critical strip
+$0 < \Re s < 1$, while \textsc{Mathlib}'s quantifies over the whole plane and
+excludes the trivial zeros by naming them. \textsc{Mathlib}'s is strictly
+stronger; the two are classically equivalent only through the
+no-zeros-outside-the-strip theorem, which is not definitional.
+
+\emph{Landed 2026-11-30.} The implication from \textsc{Mathlib}'s statement to
+this corpus's is no longer a remark that it ``elaborates in a few lines'' --- it
+is a named theorem, \texttt{mathlib\_\allowbreak rh\_\allowbreak implies\_\allowbreak pf\_\allowbreak rh}
+in \texttt{ExternalRH\allowbreak Bridge\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 30},
+on the three-axiom bar. A zero strictly inside the strip discharges both of
+\textsc{Mathlib}'s side conditions from the strip bounds alone: a trivial zero
+$-2(n{+}1)$ has real part $\leq -2 < 0$, and $s = 1$ has real part $1$, which is
+not $< 1$. Both statements are additionally pinned by \texttt{rfl}
+(\texttt{pf\_\allowbreak rh\_\allowbreak unfolds},
+\texttt{mathlib\_\allowbreak rh\_\allowbreak unfolds}) so the comparison above
+is machine-checked and not merely asserted. It follows for
+\texttt{Clay\_\allowbreak RiemannHypothesis\_\allowbreak Standard} as well,
+since \texttt{StandardClayStatements} defines that to \emph{be} this corpus's
+predicate.
+
+The converse remains unavailable, and is now \emph{named}:
+\texttt{NoZeros\allowbreak Outside\allowbreak Strip} is the single classical
+input it needs, and the converse is proved from it and from nothing else. That
+proposition is not proved anywhere in this corpus. Note also that the bridge changes no
+status here, because caveat~(iii) still applies --- \textsc{Mathlib}'s
+predicate has no proof term available at this pin, so what the bridge delivers
+is a \emph{reduction} and not a discharge.
+
+\emph{What it changes, and what it does not.} Every theorem in this corpus
+that takes RH as a hypothesis becomes conditional on an externally
+\emph{verified} statement rather than on an open conjecture --- which is a
+change in the status of the hypothesis, not in any theorem of this chapter.
+It does not close the Clay statement, it does not discharge the three
+right-edge sign facts that \texttt{rh\_below\_15\_conditional} rests on, and
+it does not retroactively prove anything the chapter's three strands left
+conditional. The chapter's own route remains independent and conditional, as
+the registers below record.
+
+\item \textbf{PROVEN (kernel-verified), and inside the build gate} --- the
+Dirichlet eta extension and its zero structure: the pointwise zero
+equivalence, the extra family on $\Re s = 1$, non-vanishing on
+$\Re s \ge 1$, and the Euler values, including
+\texttt{dirichletEtaExt\_at\_two} ($\eta(2) = \pi^2/12$). Thirty
+\texttt{DirichletEta} modules sit in \texttt{PF.lean}'s import closure
+(counted 2026-12-09 over the transitive closure, not by grep: the import
+lines carry long trailing comments, several of which name a
+\texttt{DirichletEta} declaration while importing something else). As the
+chapter already says, this \emph{transposes} the Riemann Hypothesis rather
+than closing it.
+
+\item \textbf{PROVEN (kernel-verified), unconditional} ---
+\texttt{xi\_positive\_at\_15\_certified\_direct\_r120}, giving
+$\Xi$-positivity at $t = 15$ with no hypotheses.
+
+\item \textbf{PROVEN per panel, but OUTSIDE the build gate} --- the zero-free
+box march to $c = 829/64 \approx 12.84$. The three hundred
+\texttt{FourierPanels} modules compile individually and are unconditional, but
+\texttt{FourierPanels} appears \textbf{zero} times in \texttt{PF.lean}, so no
+CI target compiles them, and there is no single capstone theorem. The chapter
+states this itself; it is a deliberate, cost-measured exclusion, and it should
+be read as scope rather than as a defect.
+
+\item \textbf{CONDITIONAL REDUCTION --- and the reduction is
+non-informative} --- the Hilbert--P\'olya route to the literal Clay statement.
+\texttt{clay\_riemann\_hypothesis\_standard\_framework\_standard} concludes
+\texttt{Clay\_RiemannHypothesis\_Standard}, which unfolds to the literal
+critical-strip statement about mathlib's \texttt{riemannZeta} --- a faithful
+target, not an analogue --- from two premises. The first,
+\texttt{Hardy1914\_published\_theorem\_substrate\_citation}, is the
+nonemptiness of the positive on-line zero ordinates, a faithful encoding of a
+genuine published theorem. The second,
+\texttt{Mayer1991\_Cohen2025\_substrate\_HP\_program\_citation}, unfolds to
+\texttt{HilbertPolyaProgramConjecture\_Positive}, whose own definition site
+labels it \emph{``PUBLISHED CONJECTURE; not a theorem''}.
+
+\emph{And there is now a second, sharper reason the reduction is
+non-informative, added 2026-11-30.} That conjecture has the shape
+$A \to \mathrm{RH}$. Taking \textsc{Mathlib}'s RH as given, the bridge supplies
+this corpus's RH, and an implication whose \emph{consequent} is available holds
+for every antecedent whatsoever --- so the conjecture becomes simply true and
+says nothing at all about the operator. This is proved rather than observed:
+\texttt{provable\_\allowbreak consequent\_\allowbreak is\_\allowbreak inert} is
+axiom-free, the exact dual of the
+\texttt{provable\_\allowbreak antecedent\_\allowbreak is\_\allowbreak inert}
+used elsewhere in this corpus for the O-DET edge, and
+\texttt{every\_\allowbreak rh\_\allowbreak conditional\_\allowbreak is\_\allowbreak inert}
+generalises it to \emph{every} theorem of this corpus whose conclusion is the
+critical-strip statement. The honest reading is that the external settlement
+subsumes this chapter's Hilbert--P\'olya route: the mathematics stands, and it
+is no longer a contribution to an open problem.
+
+\emph{And the two do not combine into new information.}
+\texttt{hp\_positive\_iff\_countable\_nonempty} shows
+\texttt{PF\_T3SymIsHilbertPolyaOperator\_Positive} is equivalent to
+countability together with nonemptiness, and
+\texttt{positive\_on\_line\_zeta\_zero\_ordinates\_countable\_discharged}
+discharges countability \emph{unconditionally}. So the operator premise follows
+from the first premise alone, and the second premise is therefore logically
+equivalent to the Riemann Hypothesis itself. The discharge is honest, and it
+transports nothing.
+
+\emph{And a third reason, older than both and independent of the external
+settlement: the unrestricted form of the operator premise is not open but
+false.} On 2026-10-06 this corpus refuted
+\texttt{PF\_\allowbreak{}T3Sym\allowbreak{}Is\allowbreak{}Hilbert\allowbreak{}Polya\allowbreak{}Operator} ---
+the \emph{un}restricted Prop, not the positive variant discussed above ---
+together with seven siblings, axiom-free, from two results it already held.
+One argument kills all eight: r324 supplies an unconditional on-line zero with
+$1 < t < 15$; this tree's own \texttt{riemannZeta\allowbreak \_conj} turns it
+into a zero at $1/2 - it$; and no everywhere-positive oracle can enumerate a
+zero of negative ordinate. The other seven are
+\texttt{StripComplete\allowbreak PositiveOracle\allowbreak Exists},
+\texttt{OnLineOrdinate\allowbreak OracleExists}, the Berry--Keating, Connes and
+Bost--Connes encodings, and the two Mayer spectrum Props.
+
+Two consequences follow, and the second is sharp. Every implication fronted by
+one of the eight is a statement about an empty hypothesis class. And PF's
+\texttt{Hilbert\allowbreak{}Polya\allowbreak{}Program\allowbreak{}Conjecture}, which is \emph{defined} as
+that refuted Prop implying RH and whose docstring read ``PUBLISHED
+CONJECTURE'', is therefore a \textbf{theorem} --- discharged in three tokens by
+\texttt{hp\_\allowbreak program\_\allowbreak conjecture\_\allowbreak is\_\allowbreak provable}.
+That is a fact about this \emph{encoding} and not about the published
+Hilbert--P\'olya conjecture, which is untouched: the published conjecture
+concerns an operator whose spectrum is the $\zeta$-zero ordinate set, where the
+encoding demanded an oracle simultaneously complete on the whole critical line
+and everywhere positive. The corpus's repaired
+\texttt{\_Positive} variants are untouched and the refutation module proves it,
+exhibiting the refuting witness as lying outside their domain.
+
+\emph{Nothing true became false.} No theorem in this corpus \emph{proves} any
+of the eight, so every occurrence was a hypothesis or one side of a
+biconditional between two false Props. This is the removal of a vacuity, not
+the withdrawal of a result, and it says nothing whatever about the Riemann
+Hypothesis: refuting a false hypothesis neither proves nor disproves it. A free
+upgrade came with it --- the \emph{partial} Berry--Keating form carries no
+completeness clause, so the constant oracle at r324's zero satisfies it
+outright, replacing a vacuous conditional with a theorem.
+
+So this chapter's Hilbert--P\'olya route is closed from \textbf{both} ends, for
+reasons that do not depend on each other: the antecedent of the unrestricted
+form is false (2026-10-06, internal arithmetic), and the consequent of every
+form is available (2026-11-20, external settlement). The single citable record
+is
+\texttt{rh\_\allowbreak conditional\_\allowbreak chain\_\allowbreak closed\_\allowbreak from\_\allowbreak both\_\allowbreak ends}.
+It also carries the one direction that is neither vacuous nor inert: an
+implication $\mathrm{RH} \to X$ with $X$ other than RH is live content, and for
+the spectral route the external result collapses strip-surjectivity into
+on-line surjectivity --- the forward half needing no hypothesis at all --- so
+what remains open there is \texttt{OnLine\allowbreak Surjectivity\allowbreak Conjecture}
+alone. Ledger entries \texttt{rh-positive-complete-oracle-refuted} and
+\texttt{ch20-rh-conditional-chain-closed}; the coverage gate moves to $76$.
+
+\item \textbf{CONDITIONAL REDUCTION, module outside the gate} ---
+\texttt{rh\_below\_15\_conditional}, which places every $\Xi$-zero in the
+$[-15,15]$ box on the critical line given three right-edge sign facts. Those
+facts are substantive quantified inequalities, each labelled open at its
+definition. The module is imported by no other module and is outside
+\texttt{PF.lean}'s closure.
+
+\item \textbf{ASSERTED (not derived)} --- Theorem~\ref{thm:alpha-three-halves}.
+It is stated in a theorem environment, asserting among other things that
+$\alpha = 3/2$ ``forces all zeros to $\Re(s) = 1/2$'', and it carries
+\emph{no proof} --- the following line gives a motivation, not an argument. No
+Lean declaration proves any of its three parts. Read it as the chapter's
+motivating choice of exponent, which is what it is.
+
+\item \textbf{EMPIRICAL --- numerical, not machine-checked} --- the
+convergence study for $N \in \{10,\dots,100\}$ invoked inside the
+spectral-rigidity proof. Its source is an unpublished computational manuscript
+whose own note disclaims the critical line, no Lean declaration covers
+$N$-convergence, and the $N = 20$ table it rests on shows eigenvalue-to-zero
+distances of $0.018$ to $0.092$. The phrase ``complete rigorous proof'' there
+overstates its own reference and should be read as this entry.
+
+\item \textbf{ASSERTED (not derived)} --- $\alpha_{\textsf{RH}} = 3/2$, an
+empirical reading, as the chapter's opening scope note already states.
+
+\end{itemize}
+\end{quote}
+
+\subsection*{R20.8 --- the Dirichlet eta strand was absent from this chapter}
+
+\textbf{Published wording.} The chapter carried no statement of the Dirichlet
+eta extension and no reference to the 2026-11-18 chain.
+
+\textbf{Defect.} An omission rather than an error. The 2026-11-18 session
+established the full pointwise zero-structure of
+$\widetilde{\eta}_{\mathrm{ext}}(s) = (1 - 2^{1-s})\zeta(s)$ on the three-axiom
+bar, and the chapter that states this book's position on the Riemann
+Hypothesis did not mention it. The strand is the one result in this chapter's
+territory that is unconditional: it characterises the zero set completely,
+rather than reducing RH to an open hypothesis.
+
+\textbf{Revised to.} The chapter carries the strand as a subsection before
+\emph{Open Problems}, with its own scope paragraph stating that it
+\emph{transposes} RH rather than closing it, and a matching objective. Three
+figures were checked against the corpus before the text was carried: the module
+count is \textbf{15} under \texttt{PF/DirichletEta*\_2026\_11\_18.lean},
+counted on disk --- a companion listing gave 16 and was wrong; the
+\texttt{PF/Analytic/\_buildorder.txt} it depends on carries \textbf{211}
+ordered module names; and the $c = 829/64$ panel certification behind the
+$\xi$-box march is \textbf{300} files, 298 of them under
+\texttt{PF/Analytic/FourierPanels/}. That box march is \emph{not} carried in
+this chapter, so the text names it as living in the companion corpus and
+counts the eta strand as the second route presented here, not the third.
+
+\subsection*{R20.9 --- the chapter's own conclusion still called the operator self-adjoint}
+
+\textbf{Published wording.} The Conclusion's first bullet, as it stood after the
+earlier pass: \emph{Constructed a self-adjoint operator $\tilde{T}_3$}.
+
+\textbf{Defect.} R20.7 records that the self-adjointness proof has an algebra
+error and that its conclusion does not follow, and the entry above states that
+the unsymmetrised $\tilde{T}_3$ is \emph{not} self-adjoint: a 40-digit
+evaluation gives $\langle \tilde{T}_3 x, x\rangle \approx -0.110 + 0.162i$,
+which a self-adjoint operator cannot produce. The mark was attached to the
+proof itself at the point where the conclusion is drawn. It did not reach the
+chapter's own summary, four sections later, which went on asserting the
+property as something the chapter delivered. The published bullet read
+\emph{Constructed a self-adjoint operator $\tilde{T}_3$ whose eigenvalues
+correspond to Riemann zeros}; the earlier pass trimmed the eigenvalue clause
+and left the self-adjointness claim standing.
+
+\textbf{Revised to.} The bullet now states that the operator was constructed,
+that the self-adjointness proof does not go through, quotes the 40-digit
+evaluation that refutes it, and withdraws the claim. The same assertion was
+repaired the same day in the glossary's \emph{Self-Adjoint Operator} entry,
+which had ended ``The Riemann operator is self-adjoint.''
+
+\textbf{Also in this pass.} The Dirichlet eta strand (R20.8) was first placed as
+a subsection inside \emph{Implications and Open Questions}, where it printed at
+the third level between \emph{Prime Number Distribution} and \emph{Open
+Problems}. It is a result carrying fifteen kernel-verified modules, not an
+implication, and it is now a section of its own ahead of that material. Its
+summary bullet was added to the Conclusion, the placement the companion
+manuscript used.

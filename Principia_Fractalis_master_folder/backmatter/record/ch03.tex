@@ -1,0 +1,375 @@
+\section*{Chapter 3 --- The Fractal Resonance Function}
+
+This chapter's headline theorem is false, and the correction is the most
+consequential in the revision: a chain of later chapters was built on it. Every
+figure quoted below was recomputed for this edition before the text was
+changed.
+
+\subsection*{R3.1 --- the RH resonance equivalence is REFUTED}
+
+\textbf{Published theorem.} \emph{RH Resonance. At $\alpha = 3/2$, the fractal
+resonance function satisfies $R_f(3/2, 1/2 + it) = 0 \Leftrightarrow
+\zeta(1/2 + it) = 0$. The zeros coincide on the critical line
+$\mathrm{Re}(s) = 1/2$.} Followed by: \emph{``This remarkable connection means
+that studying $R_f(3/2, s)$ is equivalent to studying the Riemann zeta function
+on the critical line''}, and \emph{``Proof deferred to Chapter 7.''}
+
+\textbf{Defect.} The equivalence is false in both directions. At
+$\alpha = 3/2$ the phase is $(-i)^{D_3(n)}$, and the digit-block identity
+$\sum_{n<3^k}\omega^{D_3(n)} = (1+\omega+\omega^2)^k$ gives partial sums of
+modulus $1$, so the abscissa of convergence is $0$ and direct summation on the
+critical line is valid. Recomputed for this edition, summing $n < 3^{13} =
+1{,}594{,}323$ terms:
+\[
+\bigl|R_f(3/2,\ \tfrac12+i\gamma)\bigr| =
+0.6189,\ 1.5462,\ 1.7966,\ 1.1359,\ 1.6267
+\]
+at $\gamma = 14.134725,\ 21.022040,\ 25.010858,\ 30.424876,\ 32.935062$. None is
+zero. These agree with the corpus's own 2026-08-06 figures to four decimals.
+Conversely $R_f(3/2,\cdot)$ has near-zeros on the line that are not zeta
+ordinates.
+
+\textbf{In Lean.} The statement was never discharged: it exists as
+\texttt{def rh\_resonance\_at\_three\_halves : Prop} in
+\texttt{PF/Consciousness/FractalResonance.lean} --- a definition, not a theorem.
+Nothing machine-checked depended on it. (The corpus ledger cites line 323 for
+this declaration; line 323 is a docstring. The declaration is at line 420.
+Corrected here.)
+
+\textbf{Consequence, and it is the reason this entry matters.} The chain
+Chapter 3 $\to$ Chapter~\ref{ch:spectral_unity} $\to$
+Chapter~\ref{ch:riemann-hypothesis} rested on this theorem. Chapter~9's
+``spectral unity'' bridge is therefore not merely unproved; its stated form is
+refuted.
+
+\textbf{Replaced by.} A statement of the refutation in the chapter text, with
+the computed values, and a pointer to what $\alpha = 3/2$ does give:
+$\sigma(3/2) = 0$, which places the \emph{abscissa} on the critical line and
+says nothing about vanishing.
+
+\subsection*{R3.2 --- three wrong rows in the canonical $\alpha$ table}
+
+Published: Navier--Stokes $5/3$, BSD $\varphi + 1/3$, Hodge $\pi/2$. The
+framework's own canonical values are $3\pi/2$, $3\pi/4$ and $\varphi$; the
+published rows did not match the values used in the corresponding chapters. The
+caption also described the table as ``sacred geometry resonance values''
+without recording that the assignments are choices. Corrected, with the
+assignment stated as an assignment.
+
+\subsection*{R3.3 --- the complexity-separation theorem is withdrawn}
+
+\textbf{Published theorem.} \emph{Complexity Separation. At $\alpha = \sqrt2$,
+$\Delta_P = 0.0539677287$; at $\alpha = \varphi + 1/4$,
+$\Delta_{NP} = 0.1687359842$. The gap separation is
+$\Delta_{NP} - \Delta_P = 0.0446140796$. This irreducible gap provides evidence
+for $P \neq NP$.} With \emph{``Full proof in Chapter 8.''}
+
+\textbf{Defect 1 --- the quantity is undefined.} $R_f(\alpha,\cdot)$ is a
+Dirichlet series. No operator, spectrum or gap is constructed for it in this
+chapter or anywhere in the book, so $\Delta_P$ names nothing.
+
+\textbf{Defect 2 --- the arithmetic does not close.} Recomputed:
+$0.1687359842 - 0.0539677287 = 0.1147682555$, against the stated
+$0.0446140796$ --- an error of $0.0701541759$.
+
+\textbf{Defect 3 --- the cross-reference.} Chapter 8 is the field-equations
+chapter and contains no treatment of complexity.
+
+\textbf{A note on the first revision pass.} It repaired this by changing
+\emph{both} values --- to $\Delta_P = 0.0891219046$ and
+$\Delta_{NP} = 0.1337359842$ --- so that the stated difference closes. It does:
+$0.1337359842 - 0.0891219046 = 0.0446140796$ exactly. But that is back-solving
+to a stated answer, and the imported $0.0891219046$ is the corpus's
+\emph{empirical IBM-hardware} gap, a different object from either published
+figure. Neither version is derived, so the numbers are cut rather than repaired.
+
+\textbf{What survives.} $\pi/10/\sqrt2 = 0.2221441469$ and
+$\pi/10/(\varphi+\tfrac14) = 0.1681764182$ are real closed forms whose
+difference $0.0539677287$ is machine-verified to within $10^{-8}$. That is a
+fact about two constants; it mentions no complexity class.
+
+\subsection*{R3.4 --- an impossible phase factor, and a false periodicity claim}
+
+Neither of these was noted in the first revision pass; both were found for this
+edition.
+
+\textbf{Published wording.} \emph{``The pattern oscillates: $-1, 1, -1, 1, 0, 1,
+-1, 1, -1, \ldots$ (not purely periodic!)''}
+
+\textbf{Defect 1.} The fifth entry is $0$. A phase factor
+$\omega_n(\alpha) = e^{i\pi\alpha D_3(n)}$ has modulus $1$ and can never be
+zero. $5 = 12_3$, so $D_3(5) = 3$ and $\omega_5(1) = (-1)^3 = -1$.
+
+\textbf{Defect 2.} ``Not purely periodic'' is false at $\alpha = 1$. By this
+book's own parity theorem, $D_3(n) \equiv n \pmod 2$, so
+$\omega_n(1) = (-1)^{D_3(n)} = (-1)^n$ exactly --- verified with zero
+mismatches over $n = 1,\ldots,20{,}000$. The sequence has period $2$, and
+\[
+R_f(1,s) = \sum_{n\ge1}\frac{(-1)^n}{n^s} = -\eta(s) = -\bigl(1-2^{1-s}\bigr)\zeta(s),
+\]
+the Dirichlet eta function. Checked at $s = 2$: partial sum $-0.822467033$
+against $-\pi^2/12 = -0.822467033$. The chapter now states this identity, which
+is both true and more useful than the claim it replaces, and it is consistent
+with $\sigma(1) = 0$.
+
+\subsection*{R3.5 --- the $\alpha = 3/2$ orbit is finite, not a spiral}
+
+Published: \emph{``For $\alpha = 3/2$, the phases create a more complex spiral
+in the complex plane''}, followed by a figure placeholder specifying a ``spiral
+pattern on unit circle''. Since $e^{3\pi i/2} = -i$, the orbit is
+$\omega_n(3/2) = (-i)^{D_3(n)}$, which attains exactly four values --- the
+fourth roots of unity --- selected by $D_3(n) \bmod 4$. Every rational
+$\alpha = p/q$ gives a finite orbit; spirals require irrational $\alpha$. The
+placeholder is replaced by that sentence rather than by a figure.
+
+\subsection*{R3.6 --- cross-references to the wrong chapters}
+
+``Proof deferred to Chapter 7'' (Chapter 7 is \emph{Constants}, and the
+$R_f(3/2,s)$ development is in Chapter~\ref{ch:spectral_unity}), ``Full proof in
+Chapter 8'' (field equations), and a forward list promising ``Chapter 7:
+Riemann Hypothesis via $R_f(3/2,s)$'' --- the route R3.1 refutes. All corrected
+to resolved references.
+
+\subsection*{R3.7 --- the result that IS proved, and exactly how far it reaches}
+
+The same digit-block identity that refutes R3.1 yields a theorem. With
+$1 + e^{i\pi\alpha} + e^{2i\pi\alpha} = e^{i\pi\alpha}(1 + 2\cos\pi\alpha)$, the
+abscissa of convergence of $R_f(\alpha,\cdot)$ is
+$\sigma(\alpha) = \log_3|1 + 2\cos(\pi\alpha)|$.
+
+\textbf{Verified for this edition, at source rather than from a header:}
+\texttt{noncomputable def sigma} at \texttt{PF/SigmaAbscissa\_r212.lean} line
+235, matching \eqref{eq:sigma-abscissa} exactly; 33 theorems in the file; 31
+\texttt{\#print axioms} directives; no real \texttt{sorry} --- the single
+occurrence of the string is the docstring line ``No \texttt{sorry}, no
+\texttt{native\_decide}\ldots''; compiled olean present; and the module is
+imported at \texttt{PF.lean} line 1204, so it lies inside the gated build
+closure. Numerically: $\sigma(0) = 1$, $\sigma(1) = 0$, $\sigma(3/2) = 0$,
+$\sigma(2) = 1$.
+
+This is the framework's first non-circular $\alpha$-selection mechanism, and
+its reach is exactly one third of the table: $\sigma(\alpha) \in \{0,1\}$ forces
+$\alpha$ rational, so the six irrational canonical values cannot arise this way.
+
+\textbf{Guard rail.} $\sigma(\varphi) = 0.4961550$, within $0.77\%$ of
+$\tfrac12$ --- a coincidence. The exact solution of $\sigma(\alpha) = \tfrac12$
+is $\alpha = 1.6192817$ (where $\sigma = 0.5000001$), against
+$\varphi = 1.6180340$: a separation of $1.25\times10^{-3}$. The inequality is
+machine-checked as \texttt{sigma\_goldenRatio\_ne\_half}. It is not a derivation
+of $\alpha_{\mathrm{Hodge}}$.
+
+\subsection*{R3.9 --- withdrawn passages of this chapter, reproduced in full}
+
+Ten lines of published text, grouped into the five passages below, left this
+chapter during earlier passes of the revision without being recorded anywhere:
+the revised chapter no longer carries them and no entry above quotes them. The
+governing rule for this edition puts every withdrawal at the back in full and
+leaves a marker in the text, so the omission is a defect of the revision and not
+of the published book. Each passage is given in its published wording, followed
+by the entry that withdrew it and what that entry found. Nothing returns to the
+chapter. Float, theorem and box delimiters, together with the caption and label,
+are shown as literal text, and the two numbered displays are reproduced
+unnumbered, so that quoting a passage creates no second table, no second theorem
+and no duplicate label.
+
+\begin{quote}
+[FIGURE PLACEHOLDER: Complex plane showing phase factors $\omega_n(\alpha)$ for $n=1$ to 100, with $\alpha = 3/2$. Shows spiral pattern on unit circle.]
+\end{quote}
+
+\noindent\emph{The placeholder for a figure of the $\alpha = 3/2$ phase orbit.
+R3.5 withdrew it together with the sentence above it: $e^{3\pi i/2} = -i$, so
+the orbit $\omega_n(3/2) = (-i)^{D_3(n)}$ attains exactly four values and there
+is no spiral for the figure to draw. The chapter now carries that finding where
+the placeholder stood.}
+
+\medskip
+
+\begin{quote}
+\verb|\begin{table}[h]|
+
+\centering
+\begin{tabular}{|l|c|l|}
+\hline
+\textbf{Phenomenon} & \textbf{$\alpha$ value} & \textbf{Geometric Significance} \\
+\hline
+Riemann Hypothesis & $3/2$ & Half-step resonance \\
+P complexity class & $\sqrt{2} \approx 1.414$ & Diagonal of unit square \\
+NP complexity class & $\phi + 1/4 \approx 1.868$ & Golden ratio shift \\
+Yang-Mills mass gap & $2$ & Integer resonance \\
+Navier-Stokes regularity & $5/3 \approx 1.667$ & Kolmogorov scaling \\
+BSD Conjecture & $\phi + 1/3 \approx 1.951$ & Golden arithmetic \\
+Hodge Conjecture & $\pi/2 \approx 1.571$ & Quarter circle \\
+\hline
+\end{tabular}
+
+\verb|\caption{Sacred geometry resonance values of $R_f(\alpha, s)$}|
+
+\verb|\label{tab:resonance-values}|
+
+\verb|\end{table}|
+\end{quote}
+
+\noindent\emph{The $\alpha$ table as published, carrying the three rows R3.2
+withdrew: Navier--Stokes $5/3$, BSD $\varphi + 1/3$, Hodge $\pi/2$. That entry
+records the framework's own canonical values for those three as $3\pi/2$,
+$3\pi/4$ and $\varphi$, so the published rows disagreed with the chapters they
+point at. The four rows above them are unaltered and still stand.}
+
+\medskip
+
+\begin{quote}
+\verb|\begin{keyidea}[The Unification Principle]|
+
+The central claim of the Fractal Resonance Framework is this:
+
+\textit{All fundamental phenomena in mathematics, physics, and consciousness are manifestations of the same underlying function $R_f(\alpha, s)$ at different resonance frequencies $\alpha$.}
+
+Different values of $\alpha$ create different resonance patterns, and these patterns encode:
+\begin{itemize}
+\item \textbf{Number theory} ($\alpha = 3/2$): Distribution of prime numbers via Riemann zeros
+\item \textbf{Complexity theory} ($\alpha = \sqrt{2}, \phi+1/4$): Separation between P and NP
+\item \textbf{Quantum field theory} ($\alpha = 2$): Mass gap in Yang-Mills theory
+\item \textbf{Fluid dynamics} ($\alpha = 5/3$): Regularity of Navier-Stokes equations
+\item \textbf{Algebraic geometry} ($\alpha = \pi/2, \phi+1/3$): Hodge and BSD conjectures
+\end{itemize}
+
+This is not merely analogy—each application has rigorous mathematical content that we will develop in subsequent chapters.
+
+\verb|\end{keyidea}|
+\end{quote}
+
+\noindent\emph{The Unification Principle box. Its last two bullets carry the
+same three assignments R3.2 corrected in the table, and its closing sentence
+promised that ``each application has rigorous mathematical content''. R3.2's
+remedy was to state the association of an $\alpha$ with a problem as an
+assignment rather than a derivation, and that is the sentence closing the box in
+this edition.}
+
+\medskip
+
+\begin{quote}
+\verb|\begin{theorem}[Complexity Separation]\index{P vs NP!spectral gap}|
+
+\verb|\label{thm:complexity-gap}|
+
+The fractal resonance function at different complexity-related frequencies exhibits spectral gaps:
+\begin{align*}
+\text{At } \alpha = \sqrt{2}: \quad &\Delta_P = 0.0539677287 \\
+\text{At } \alpha = \phi + 1/4: \quad &\Delta_{NP} = 0.1687359842
+\end{align*}
+
+The gap separation is:
+\[
+\Delta_{NP} - \Delta_P = 0.0446140796
+\]
+
+This irreducible gap provides evidence for $P \neq NP$.
+
+\verb|\end{theorem}|
+\end{quote}
+
+\noindent\emph{The Complexity Separation theorem as published. R3.3 withdraws
+it on three counts: no operator or spectrum is constructed for
+$R_f(\alpha,\cdot)$ in this chapter or anywhere in the book, so $\Delta_P$ names
+nothing; the stated difference does not close, $0.1687359842 - 0.0539677287$
+being $0.1147682555$; and the proof is deferred to a chapter that contains no
+treatment of complexity.}
+
+\medskip
+
+\begin{quote}
+\textbf{What we established:}
+\begin{enumerate}
+\item \textbf{Rigorous definition:} Absolute convergence for $\text{Re}(s) > 1$
+\item \textbf{Generalization:} $R_f(0, s) = \zeta(s)$ connects to classical theory
+\item \textbf{Resonance values:} Different $\alpha$ encode different phenomena
+\item \textbf{Universal factor:} The $\pi/10$ constant appears everywhere
+\item \textbf{Computational verification:} 150-digit precision achieved
+\end{enumerate}
+\end{quote}
+
+\noindent\emph{The chapter's own summary of what it established. Two of the five
+items were withdrawn. ``Different $\alpha$ encode different phenomena'' went
+with R3.2, which replaced \emph{encode} by \emph{assigned} and recorded that
+only the three rational values are derived; ``The $\pi/10$ constant appears
+everywhere'' went with the ledger reproduced in R3.8, which files the factor as
+an empirical observation whose derivation from first principles the chapter
+itself calls an open problem.}
+
+\medskip
+
+\subsection*{R3.8 --- verification status of this chapter}
+
+The two status blocks the first revision pass bolted into the chapter body are
+reproduced here in full, unaltered. The second of them is where the refutation
+of R3.1 was first recorded.
+
+\begin{quote}
+\par\medskip\noindent \textbf{Verification status (2026-07-23).}
+Per the per-chapter verification protocol, the status of this chapter's principal claims:
+\begin{itemize}
+\item \textbf{STANDARD MATHEMATICS} --- absolute convergence of $R_f(\alpha,s)$ for $\text{Re}(s)>1$ (Theorem~\ref{thm:rf-convergence}) and the identity $R_f(0,s)=\zeta(s)$ are correct and elementary (comparison with the $p$-series). The claimed analytic continuation to $\mathbb{C}\setminus\{1\}$ is stated by analogy with $\zeta$; a complete continuation/functional-equation proof is not given here.
+\item \textbf{ASSERTED (not derived)} --- the canonical resonance values in Table~\ref{tab:resonance-values} (e.g.\ $\alpha_P=\sqrt2$, $\alpha_{NP}=\varphi+\tfrac14$, $\alpha=3/2$ for RH) are \emph{chosen/assigned}, not derived from first principles. Per the framework's own \texttt{DERIVATION\_ANALYSIS\_alpha\_NP.md}, $\alpha_{NP}=\varphi+\tfrac14$ is a conjecture supported by numerics: the golden-ratio term is heuristic and the additive $1/4$ is unexplained. The Lean corpus proves only \emph{algebraic identities among these defined constants}, not that the constants solve the Millennium problems.
+\item \textbf{CONDITIONAL / DEFERRED} --- the RH resonance equivalence (Theorem~\texttt{thm:rh-resonance}) and the P-vs-NP spectral-gap claim (Theorem~\texttt{thm:complexity-gap}) are stated with proofs deferred to later chapters, where they are conditional reductions resting on open framework hypotheses, not settled theorems. The quoted gap digits $\Delta_P,\Delta_{NP}$ are numerical outputs, not a proof of $P\neq NP$.
+\item \textbf{EMPIRICAL / OPEN} --- the ``universal $\pi/10$ factor'' is an empirical observation; the text itself notes its ``theoretical derivation from first principles is an open problem.'' It is not machine-verified.
+\end{itemize}
+\end{quote}
+
+\begin{quote}
+\par\medskip\noindent \textbf{Verification update (2026-08-06): Theorem~\texttt{thm:rh-resonance} is
+FALSE as stated --- and the same digit structure yields a real theorem in its
+place.}
+The 2026-07-23 ledger above filed the RH resonance equivalence under
+\textbf{CONDITIONAL / DEFERRED}. That was too generous. The claim has now been
+computed and it does not hold.
+
+\begin{itemize}
+\item \textbf{REFUTED} --- Theorem~\texttt{thm:rh-resonance} asserts
+$R_f(3/2,\,1/2+it)=0 \Leftrightarrow \zeta(1/2+it)=0$. At $\alpha=3/2$ the
+phase is $(-i)^{D_3(n)}$, and the exact digit-block identity
+$\sum_{n<3^k}\omega^{D_3(n)}=(1+\omega+\omega^2)^k$ gives partial sums of
+modulus~$1$; the abscissa of convergence is therefore $0$ and direct summation
+\emph{on} the critical line is valid. Evaluated at the first five zeta zeros,
+$|R_f(3/2,\tfrac12+i\gamma)| = 0.6187,\ 1.5462,\ 1.7966,\ 1.1359,\ 1.6266$
+for $\gamma = 14.1347,\ 21.0220,\ 25.0109,\ 30.4249,\ 32.9351$, stable across
+$n<3^{13}$ and $n<3^{15}$. None is zero. Conversely $R_f(3/2,\cdot)$ has its
+own near-zeros on the line near $t \approx 2.75,\ 11.0,\ 19.75,\ 29.0,\ 31.75$,
+and none of these is a zeta ordinate. So neither direction of the claimed
+equivalence survives. $R_f$ is not a deformation of $\zeta$.
+In Lean the statement was never discharged: it is a bare \texttt{Prop} at
+\texttt{PF/Consciousness/FractalResonance.lean:323}.
+Script: \texttt{codex/rf\_falsification\_checks\_2026-08-06.py}.
+\item \textbf{CONSEQUENCE} --- the chain
+ch03 $\to$ ch09 (\S\ref{ch:spectral_unity}) $\to$ ch20 rests on this theorem.
+Chapter~9's ``spectral unity'' bridge is therefore not merely unproved; its
+stated form is refuted. Nothing in the machine-checked corpus depended on it.
+\item \textbf{NEW, and kernel-verified (r212)} --- the same digit-block
+identity that refutes the theorem also \emph{proves} something. Since
+$1+e^{i\pi\alpha}+e^{2i\pi\alpha}=e^{i\pi\alpha}(1+2\cos\pi\alpha)$, the
+abscissa of convergence of $R_f(\alpha,\cdot)$ is
+\[
+  \sigma(\alpha) \;=\; \log_3\bigl|1+2\cos(\pi\alpha)\bigr|.
+\]
+Checks: $\sigma(0)=1$ (the pole of $\zeta$), $\sigma(2)=1$, $\sigma(3/2)=0$.
+This is the framework's first \emph{non-circular} $\alpha$-selection
+mechanism: it is derived from the base-3 digit structure rather than assigned.
+Run against the nine canonical values, it derives exactly the three
+\emph{rational} ones --- $\sigma(1)=0$, $\sigma(3/2)=0$, $\sigma(2)=1$ --- and
+provably misses all six irrational ones, because $\sigma(\alpha)\in\{0,1\}$
+forces $\alpha$ rational. So $\sqrt2$, $\varphi$, $\varphi+\tfrac14$,
+$\sqrt{2\pi}$, $3\pi/4$ and $3\pi/2$ cannot arise this way. This complements
+r123, which refutes the substrate trace / K-theory route to $\alpha$: the
+digit route works, and reaches exactly one third of the table.
+Lean: \texttt{PF/SigmaAbscissa\_r212.lean}, 31 declarations, axioms exactly
+$[\texttt{propext},\texttt{Classical.choice},\texttt{Quot.sound}]$.
+\item \textbf{GUARD RAIL} --- $\sigma(\varphi)=0.4962$, which is within $0.8\%$
+of $\tfrac12$. This is a \emph{coincidence} and must not be read as a
+derivation of $\alpha_{\mathrm{Hodge}}$: the exact solution of
+$\sigma(\alpha)=\tfrac12$ is $\alpha=1.6192817$, not $\varphi=1.6180340$, and
+they differ by $1.25\times10^{-3}$. The separation is kernel-verified
+(\texttt{sigma\_goldenRatio\_ne\_half}), not merely numerical.
+\end{itemize}
+
+\noindent Record: \texttt{codex/AUDIT\_RESPONSE\_2026-08-06.md} \S2.1, \S3.
+\end{quote}
+

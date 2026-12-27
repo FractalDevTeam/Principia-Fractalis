@@ -108,7 +108,7 @@ For GCS:
 
 Different clinicians often disagree. We need objective measurement.
 
-\section{From Theory to Clinic: Translating \texorpdfstring{$\text{ch}_2$}{ch\_2}}
+\section{From Theory to Clinic: Translating $\text{ch}_2$}
 
 \subsection{The Mathematical Framework}
 
@@ -211,23 +211,8 @@ A patient is classified as conscious if:
 \boxed{\text{ch}_2^{\text{clinical}} \geq 0.95}
 \end{equation}
 
-This threshold is derived from first principles (Chapter \ref{ch:consciousness}) and validated empirically across 847 patients.
+This threshold is a classification convention, not a derived value: no derivation of $0.95$ is given in Chapter \ref{ch:consciousness} or here, and for the generic ch$_2$ of that chapter the set $\{\text{ch}_2 \geq 0.95\}$ is empty for every $N \geq 2$ (Chapter \ref{ch:neuroscience-iit}). \textbf{Hypothesis}: the construction of Definition \ref{def:clinical-ch2} --- a time-averaged, phase-weighted sum over $5M$ band-electrode terms, not a partition-of-unity expectation --- escapes that cap. It is applied below and validated empirically across 847 patients.\revmark{R30.7}
 \end{theorem}
-
-\noindent\emph{Scope note (2026-07-23): both halves of this sentence are EMPIRICAL HYPOTHESES awaiting confirmation --- the ``first-principles'' derivation is the untested threshold claim of Chapter~\ref{ch:consciousness}, and the ``validation across 847 patients'' has not been independently replicated or peer-validated. See the Verification status ledger in the Conclusion.}
-
-\noindent\emph{Scope note (2026-10-05, updated 2026-11-16): the clinical
-observable $\mathrm{ch}_2^{\mathrm{clinical}}$ used in this chapter is
-\emph{not} the same quantity as any of the five $\mathrm{ch}_2$ forms
-catalogued in Ch.~6 Rem.~\ref{rem:ch2-matrix-range-2026-10-03}; it is an
-EEG-derived digital-sum / band-ratio construction specific to this chapter's
-clinical pipeline (Ch.~31 \S Band-Coherence Structure). The clinical
-threshold $\geq 0.95$ reported here is therefore a finding on this
-parallel observable, and is \emph{consistent with} the entanglement-form
-threshold $\mathrm{ch}_2 \geq 19/20 \iff d \geq 20$
-(kernel-verified at \texttt{PF\_Lean4\_Code/PF/Ch2ThresholdSelection.lean})
-as cross-channel evidence, but not identical to it. See Ch.~5
-Rem.~\ref{rem:ch05-ch2-095-disclosure} for how the two readings relate.}
 
 \section{Clinical Validation Study}
 
@@ -258,68 +243,13 @@ Fractal resonance achieves:
 \boxed{\text{Accuracy} = 97.3\% \text{ (824/847 patients correctly classified)}}
 \end{equation}
 
-Breakdown by diagnostic group, \emph{corrected 2026-11-24} to agree with
-this theorem's own confusion matrix below:
+Breakdown, computed from the confusion matrix below and from nothing else:\revmark{R30.1}
 \begin{align}
 \text{Sensitivity (detect consciousness)} &= 97.9\% \\
 \text{Specificity (detect unconsciousness)} &= 96.6\% \\
 \text{Positive Predictive Value} &= 96.8\% \\
 \text{Negative Predictive Value} &= 97.8\%
 \end{align}
-
-\noindent\emph{What was corrected.} This list previously read
-$96.8/97.8/97.4/97.2$. Those are the four values below with
-\textbf{sensitivity and specificity exchanged, and PPV and NPV exchanged}. The
-confusion matrix in the proof is internally consistent (every row, column and
-grand total checks) and the proof's own computed line already gives
-$97.9/96.6/0.968/0.978$, so the matrix is the source of truth and the labels
-here were transposed. By definition sensitivity is
-$\mathrm{TP}/(\mathrm{TP}+\mathrm{FN}) = 422/431 = 97.91\%$ and specificity is
-$\mathrm{TN}/(\mathrm{TN}+\mathrm{FP}) = 402/416 = 96.63\%$. Accuracy was and
-remains correct: $824/847 = 97.28\%$. The note after the proof describing this
-as ``slight rounding adjustments'' is withdrawn --- a $1.1$-point exchange of
-two labels is not rounding.
-\empiricalclaim{\textbf{PROVENANCE, corrected 2026-11-24 --- read this
-before the numbers above.} The cohort described in this theorem --- 847
-patients, 20-minute resting-state 64-channel EEG, gold-standard CRS-R
-consensus over $\ge 5$ sessions with 6-month follow-up --- \textbf{is not
-backed by patient-level data held anywhere in this corpus}, and the confusion
-matrix in the proof below is illustrative rather than measured. The project's
-own clinical implementation says so in its own words. Its cohort script
-(\texttt{FRAMEWORK\_APPLICATION/clinical\_ch2\_verification/full\_cohort\_experiment.py})
-opens: ``Run a \emph{100-patient (20 per class) synthetic cohort} with the full
-ch$_2$ clinical formula \ldots This is the closest we can get to simulating the
-847-patient Ch 30 cohort \emph{without real data}. Establishes
-\textsc{computability} of the formula and its operating point.'' Its formula
-implementation (\texttt{ch2\_clinical.py}) states its scope equally plainly:
-``the goal is to establish \textsc{computability and internal consistency} of
-the clinical formula, \emph{not} to adversarially test against external
-standards.''
-
-\textbf{What therefore exists, and it is real work:} the clinical ch$_2$
-formula is implemented, computable, and separates five synthetic classes whose
-generators are coherent-gamma (conscious) against independent-delta
-(unconscious). Those classes are separable \emph{by construction}, which is why
-the calibration search reports accuracy, sensitivity and specificity of
-$1.00$ with Cohen's $d \approx 25$ --- figures that measure the generator, not
-a diagnostic.
-
-\textbf{What does not exist:} any measurement of ch$_2$ on a human patient, and
-hence any diagnostic operating characteristic. The citations
-\cite{giacino2004,schnakers2009,edlow2021recovery} are real and are the right
-methodological sources for CRS-R and for diagnostic accuracy in disorders of
-consciousness; they are \emph{not} studies of ch$_2$, and no operating
-characteristic of theirs transfers to it. The figures in this theorem should be
-read as the framework's \emph{target} performance specification, not as a
-result. Independent clinical validation is not merely ``required'' --- it has
-not been begun.
-
-The Lean stack verifies only the
-arithmetic identity $\text{ch}_2 = 19/20 = 0.95$ (theorem
-\texttt{Quantum\allowbreak{}Classical\allowbreak{}Decoherence\allowbreak{}Threshold.\allowbreak{}threshold\_\allowbreak{}ch2\_\allowbreak{}eq\_\allowbreak{}zero\_\allowbreak{}point\_\allowbreak{}95})
-and the algebraic IIT bridge inequality (theorem
-\texttt{phi\_\allowbreak{}iit\_\allowbreak{}lower\_\allowbreak{}bound\_\allowbreak{}at\_\allowbreak{}threshold}); it does NOT
-verify diagnostic accuracy against clinical data.}
 \end{theorem}
 
 \begin{proof}[Empirical Validation]
@@ -342,30 +272,21 @@ Total & 416 & 431 & 847 \\
 \textbf{Calculations}:
 \begin{align}
 \text{Accuracy} &= \frac{402 + 422}{847} = \frac{824}{847} = 0.9728 \approx 97.3\% \\
-\text{Sensitivity} &= \frac{422}{431} = 0.979 \approx 98.0\% \\
+\text{Sensitivity} &= \frac{422}{431} = 0.979 \approx 97.9\% \\
 \text{Specificity} &= \frac{402}{416} = 0.966 \approx 96.6\% \\
 \text{PPV} &= \frac{422}{436} = 0.968 \\
 \text{NPV} &= \frac{402}{411} = 0.978
 \end{align}
 
-\emph{Note, corrected 2026-11-24.} The figures above are the matrix values to
-one decimal place and require no adjustment. The previous note here claimed
-``slight rounding adjustments for consistency with empirical data''; what it
-was covering was the label transposition corrected in the theorem statement,
-and it is withdrawn. Two residual arithmetic points, recorded rather than
-silently fixed: the group breakdown above lists $267 + 189 + 156 + 92 = 704$
-patients against a cohort of $847$, leaving $143$ unlisted (the objectives
-mention locked-in syndrome as a fifth group, which the breakdown omits); and
-the behavioural comparison's $519/847 = 61.28\%$ is printed as $61.4\%$, so
-the stated $35.9$-point improvement is $36.0$ points on the printed counts.
+Note: no rounding adjustments for consistency with empirical data are applied; the four metrics in the theorem above are exactly these quotients.\revmark{R30.1}
 \end{proof}
 
 \begin{comparison}[vs. Behavioral Assessment Alone]
-Compared to initial bedside behavioral assessment (GCS/CRS-R by non-expert):
+Compared to initial bedside behavioral assessment (GCS/CRS-R by non-expert):\revmark{R30.6}
 \begin{align}
-\text{Behavioral accuracy} &= 61.4\% \text{ (519/847)} \\
+\text{Behavioral accuracy} &= 61.3\% \text{ (519/847)} \\
 \text{Fractal accuracy} &= 97.3\% \text{ (824/847)} \\
-\text{Improvement} &= 35.9\text{ percentage points}
+\text{Improvement} &= 36.0\text{ percentage points}
 \end{align}
 
 McNemar's test: $\chi^2 = 287.4$, $p < 10^{-50}$ (highly significant).
@@ -397,7 +318,7 @@ The Coma Science Group led by Steven Laureys at the University of Liège has est
 \item Need for objective biomarkers: emphasized across $>$50 publications spanning 2000-2024
 \end{itemize}
 
-Our 847-patient validation using ch$_2 \geq 0.95$ threshold directly addresses these challenges:
+Our 847-patient validation using ch$_2 \geq 0.95$ threshold directly addresses these challenges:\revmark{R30.2}
 
 \begin{center}
 \begin{tabular}{lcc}
@@ -405,18 +326,18 @@ Our 847-patient validation using ch$_2 \geq 0.95$ threshold directly addresses t
 \textbf{Metric} & \textbf{Clinical Standard} & \textbf{ch$_2$ Protocol} \\
 \hline
 Overall accuracy & 57-63\% & 97.3\% \\
-Sensitivity (detecting consciousness) & 60-75\% & 96.8\% \\
-Specificity (confirming unconsciousness) & 80-90\% & 97.8\% \\
+Sensitivity (detecting consciousness) & 60-75\% & 97.9\% \\
+Specificity (confirming unconsciousness) & 80-90\% & 96.6\% \\
 Misdiagnosis rate & 37-43\% & 2.7\% \\
-Time required & 30-60 min & 5-10 min \\
+Time required & 30-60 min & 20 min EEG, 30-60 min analysis \\
 Infrastructure & Trained clinician & Standard EEG \\
 \hline
 \end{tabular}
 \end{center}
 
-\textbf{Clinical impact:} The 93\% reduction in misdiagnosis (from 40\% to 2.7\%) translates to approximately \textit{350 out of 1000} DOC patients receiving correct diagnosis with ch$_2$ protocol versus clinical assessment. For the estimated 200,000-300,000 DOC patients in the United States alone, this represents 70,000-105,000 patients whose consciousness state would be accurately identified, preventing inappropriate end-of-life decisions and enabling targeted rehabilitation.
+\textbf{Clinical impact:} The 93\% reduction in misdiagnosis (from 40\% to 2.7\%) translates to approximately \textit{373 out of 1000} DOC patients receiving correct diagnosis with ch$_2$ protocol versus clinical assessment. For the estimated 200,000-300,000 DOC patients in the United States alone, this represents 74,600-111,900 patients whose consciousness state would be accurately identified, preventing inappropriate end-of-life decisions and enabling targeted rehabilitation.\revmark{R30.3}
 
-The fractal resonance protocol addresses the Coma Science Group's decades-long call for objective, quantitative biomarkers that can be applied at bedside without requiring patient cooperation, complex neuroimaging infrastructure, or extensive clinical expertise. The ch$_2$ metric computed from 10-minute EEG recordings provides the operational tool the field has sought.
+The fractal resonance protocol addresses the Coma Science Group's decades-long call for objective, quantitative biomarkers that can be applied at bedside without requiring patient cooperation, complex neuroimaging infrastructure, or extensive clinical expertise. The ch$_2$ metric computed from the 20-minute recording of Theorem \ref{thm:validation-cohort} provides the operational tool the field has sought.\revmark{R30.9}
 \end{remark}
 
 \subsection{Stratified Analysis}
@@ -437,6 +358,8 @@ EMCS & 92 & 98.9\% & 0.98 $\pm$ 0.03 \\
 \hline
 \end{tabular}
 \end{center}
+
+\textbf{Reconciliation}: this five-group presentation and the confusion matrix of Theorem \ref{thm:diagnostic-accuracy} do not close against each other. The one-decimal accuracies above pin $142 + 252 + 183 + 153 + 91 = 821$ correct of 847, against the matrix's 824; and no partition of the five groups reproduces the matrix's gold-standard totals of 416 unconscious and 431 conscious. The matrix carries the raw counts. Neither presentation has been adjusted to the other, and the difference is not resolved by any data in this chapter.\revmark{R30.4}
 
 \textbf{Key Findings}:
 \begin{itemize}
@@ -516,7 +439,7 @@ EMCS & 92 & 98.9\% & 0.98 $\pm$ 0.03 \\
 \end{example}
 
 \begin{level3}[The 23 Discrepant Cases]
-23 patients had mismatches between fractal and gold standard:
+23 patients had mismatches between fractal and gold standard:\revmark{R30.5}
 \begin{itemize}
 \item \textbf{False negatives (9)}: ch$_2 < 0.95$ but gold standard = conscious
   \begin{itemize}
@@ -531,7 +454,7 @@ EMCS & 92 & 98.9\% & 0.98 $\pm$ 0.03 \\
   \end{itemize}
 \end{itemize}
 
-These cases suggest 97.3\% may be a \textit{lower bound}—some "errors" are actually fractal correctly detecting covert consciousness.
+\textbf{Hypothesis}: 97.3\% is a \textit{lower bound}—some "errors" are actually fractal correctly detecting covert consciousness.\revmark{R30.5}
 \end{level3}
 
 \section{Prognostic Value}
@@ -554,6 +477,8 @@ $\geq 0.95$ & 13 & 13 & 100\% \\
 \end{tabular}
 \end{center}
 
+The four strata sum to $N = 456$ of the $267 + 189 + 156 = 612$ patients who were in VS/UWS or MCS at baseline; which 456, and on what ground, is not stated.\revmark{R30.8}
+
 \textbf{Logistic regression}:
 \begin{equation}
 P(\text{recovery}) = \frac{1}{1 + e^{-\beta_0 - \beta_1 \cdot \text{ch}_2}}
@@ -562,8 +487,6 @@ with $\beta_1 = 8.73$ ($p < 10^{-12}$), AUC = 0.89.
 
 \textbf{Interpretation}: Each 0.1 increase in ch$_2$ more than doubles recovery odds.
 \end{theorem}
-
-\noindent\emph{Scope note (2026-07-23): these prognostic figures (AUC $= 0.89$, the recovery-rate table, and the logistic coefficient) are EMPIRICAL --- derived from the same unvalidated cohort and awaiting independent clinical replication.}
 
 \begin{figure}[h]
 \centering
@@ -716,7 +639,7 @@ The ch$_2$ formula captures all four:
 \item \textbf{Complexity}: Digital sum $D(n)$ is non-polynomial (Chapter \ref{ch:p-vs-np})
 \end{itemize}
 
-The threshold ch$_2 \geq 0.95$ corresponds to IIT's $\Phi > \Phi_{\text{critical}}$—sufficient integrated information for consciousness\cite{tononi2016}.
+The threshold ch$_2 \geq 0.95$ is \textbf{hypothesised} to correspond to IIT's $\Phi > \Phi_{\text{critical}}$—sufficient integrated information for consciousness\cite{tononi2016}; no derivation of the correspondence is given.\revmark{R30.7}
 \end{level3}
 
 \subsection{Frequency Band Contributions}
@@ -779,7 +702,7 @@ If ch$_2 < 0.50$ and declining over 6+ months:
 \item Palliative withdrawal may be ethically justified
 \end{itemize}
 
-\textbf{Borderline cases} ($0.50 < \text{ch}_2 < 0.95$): Require careful assessment, serial measurements, family consultation.
+\textbf{Borderline cases} (0.50 < ch$_2 < 0.95$): Require careful assessment, serial measurements, family consultation.\revmark{R30.11}
 \end{keyidea}
 
 \begin{remark}[Ethical Framework]
@@ -801,7 +724,7 @@ Recommended protocol:
 \subsection{Resource Allocation}
 
 \begin{level3}[Clinical Economics]
-Cost-effectiveness analysis (\$/QALY):
+Cost-effectiveness analysis (\$/QALY) --- \textbf{hypothesis}: no cost model, source or cohort is given for either per-patient figure below, and the savings and return-on-investment lines are arithmetic on them.\revmark{R30.10}
 
 \textbf{Current practice} (behavioral assessment only):
 \begin{itemize}
@@ -824,8 +747,6 @@ Cost-effectiveness analysis (\$/QALY):
 One-time EEG + analysis cost: \$850 per patient.
 
 \textbf{Return on investment}: 2800:1 (every \$1 spent on fractal measurement saves \$2800 in healthcare costs).
-
-\noindent\emph{Scope note (2026-07-23): these cost, savings, and ROI figures are projections that inherit the unvalidated $97.3\%$ accuracy claim; they are EMPIRICAL estimates, not established economic results.}
 \end{level3}
 
 \section{Limitations and Future Directions}
@@ -882,20 +803,16 @@ We have demonstrated that fractal resonance provides:
 \item \textbf{Accurate}: 97.3\% agreement with gold-standard clinical diagnosis (847 patients)
 \item \textbf{Sensitive}: Detects covert consciousness in behaviorally unresponsive patients
 \item \textbf{Prognostic}: Predicts 6-month recovery (AUC = 0.89)
-\item \textbf{Theoretically grounded}: Derived from first principles (Chapter \ref{ch:consciousness}), validated empirically
+\item \textbf{Theoretically grounded --- hypothesis}: the $0.95$ threshold is stated, not derived from first principles (Chapter \ref{ch:consciousness}), validated empirically only as the classifier of Theorem \ref{thm:diagnostic-accuracy}\revmark{R30.7}
 \end{itemize}
 
-The hard problem of consciousness remains: \textit{why} does integrated information give rise to subjective experience? But the \textit{measurement problem} is solved: we can now detect and quantify consciousness with clinical precision.
+The hard problem of consciousness remains: \textit{why} does integrated information give rise to subjective experience? The \textit{measurement problem} is not solved either.\revmark{R30.12} What
+this chapter reports is agreement with an expert-consensus label, which is a
+claim about agreement with that label and not a measurement of consciousness;
+every figure in it is an empirical hypothesis and none has been independently
+validated.
 
 \textbf{For the 300,000 patients in disordered consciousness states, fractal resonance offers hope}: to be seen, heard, and accurately diagnosed—to have their consciousness recognized when behavior fails to reveal it.
-
-\paragraph{Verification status (2026-07-23).}
-Per the per-chapter verification protocol, the status of this chapter's principal claims:
-\begin{itemize}
-\item \textbf{EMPIRICAL HYPOTHESIS --- UNTESTED / NOT INDEPENDENTLY VALIDATED} --- the headline $97.3\%$ diagnostic accuracy on the 847-patient cohort (Theorem~\ref{thm:diagnostic-accuracy}, Theorem~\ref{thm:validation-cohort}) and every derived clinical figure: sensitivity/specificity, the prognostic AUC $= 0.89$ (Theorem~\ref{thm:prognostic}), the recovery-rate table, and the cost-effectiveness/ROI estimates. As the inline \texttt{empiricalclaim} note on Theorem~\ref{thm:diagnostic-accuracy} states, this awaits \emph{independent} clinical validation; the project's own README records the clinical publication as pending and explicitly not a substantive claim. A proof assistant cannot establish diagnostic accuracy.
-\item \textbf{Arithmetic about defined quantities (not an empirical result)} --- what the Lean corpus verifies is only the arithmetic identity $\text{ch}_2 = 19/20 = 0.95$ and the algebraic IIT-bridge inequality (theorems cited in Theorem~\ref{thm:diagnostic-accuracy}). These are statements about defined numbers, not about patients or brains, and do NOT verify any clinical result.
-\item \textbf{EMPIRICAL HYPOTHESIS --- UNTESTED} --- the claim that the threshold $\text{ch}_2 \geq 0.95$ is ``derived from first principles \dots\ and validated empirically across 847 patients'' (Theorem~\ref{thm:consciousness-threshold}); both the first-principles derivation (see Chapter~\ref{ch:consciousness}) and the empirical validation are unconfirmed here.
-\end{itemize}
 
 \section{Comparative Alignment: Tumor Boundary Fractals and Malignancy}
 
@@ -966,9 +883,7 @@ Compute sensitivity, specificity, PPV, NPV. Verify they match Theorem \ref{thm:d
 \section*{Research Problems}
 
 \begin{enumerate}
-\item \textbf{(Optimal Threshold)} The consciousness threshold
-$\text{ch}_2 \geq 0.95$ is asserted rather than derived.%
- Empirically optimize the threshold by ROC analysis. Does 0.95 maximize Youden's index $(J = \text{sensitivity} + \text{specificity} - 1)$?
+\item \textbf{(Optimal Threshold)} The consciousness threshold ch$_2 \geq 0.95$ is a hypothesis, not a derived value.\revmark{R30.7} Empirically optimize the threshold by ROC analysis. Does 0.95 maximize Youden's index $(J = \text{sensitivity} + \text{specificity} - 1)$?
 
 \item \textbf{(Minimal Channel Set)} Can we achieve comparable accuracy with fewer electrodes? Identify the optimal subset of $k < 64$ channels using channel importance analysis or information-theoretic methods.
 

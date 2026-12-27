@@ -1,5 +1,5 @@
-% (Chapter declared by main.tex; see main.tex \chapter*{Notation and Conventions} + \addcontentsline)
-\markboth{Notation and Conventions}{Notation and Conventions}
+\chapter*{Notation and Conventions}
+\addcontentsline{toc}{chapter}{Notation and Conventions}
 
 This chapter establishes the mathematical notation used throughout the book. Symbols are organized by category for easy reference.
 
@@ -142,7 +142,7 @@ $\nabla_\mu$ & Covariant derivative \\
 \toprule
 \textbf{Symbol} & \textbf{Meaning} \\
 \midrule
-$\Phi$ or $\mathcal{T}_\infty$ & The Timeless Field (projective limit of C*-algebras) \\
+$\Phi$ or $\mathcal{T}_\infty$ & The Timeless Field: the UHF algebra $M_{3^\infty}$ \\
 $\Omega$ & Ω-space (Ocean of Timeless Existence, substrate beyond $\Phi$) \\
 $H_k$ & $k$-th level Hilbert space: $\mathbb{C}^{3^k}$ \\
 $\mathcal{N}(H_k)$ & Nuclear operators on $H_k$ \\
@@ -152,6 +152,8 @@ $\mathcal{C}$ & Crystallization operator: $\Omega \to \Phi$ \\
 \bottomrule
 \end{tabular}
 \end{center}
+
+The published entry read ``projective limit of C*-algebras''; taken literally that limit is the zero object, and Chapter~\ref{ch:timeless-field} now defines $\mathcal{T}_\infty$ as the direct limit.\revmark{R4.1}
 
 \section*{Constants}
 
@@ -194,21 +196,17 @@ $i$ & Imaginary unit: $i^2 = -1$ \\
 \toprule
 \textbf{Symbol} & \textbf{Value/Meaning} \\
 \midrule
-$\omega_c$ & \emph{Withdrawn.} No first resonance zero exists:
-  $\mathcal{R}_f(2,s) = \zeta(s)$ has no positive real zero (Ch.~23). The
-  value $2.13198462$ previously printed here is refuted there. \\
-$\text{ch}^2_{\text{crit}}$ & Consciousness crystallization threshold: $0.95$ \\
+$\omega_c$ & Reported value $2.13198462\ldots$; that it is a zero of the resonance coefficient is a conjecture, not a theorem\revmark{R23.6} \\
+$\text{ch}^2_{\text{crit}}$ & Consciousness crystallization threshold, hypothesis: $0.95$ \\
 $\kappa$ & Riemann operator scaling factor: $5 \times 10^{-6}$ \\
-$\Delta_{\text{YM}}$ & \emph{Withdrawn.} No mass-gap value is claimed by
-  this book. The $420.43$ MeV previously printed here is refuted three
-  independent ways in Ch.~23 and in the revision summary. \\
-$\Delta_{\text{P vs NP}}$ & \emph{Uncertified.} The $0.0891219046$
-  previously printed here matches no certified value in the formal corpus; the
-  certified endpoints differ by $0.0539677287$ (Ch.~7, Ch.~21). \\
-$\pi/10$ & Universal coupling factor: $0.314159265...$ \\
+$\Delta_{\text{YM}}$ & $\Lambda_{\text{QCD}}\cdot\omega_c = 420.43$ MeV --- a product of a measured QCD scale and a conjectural zero; withdrawn as a mass gap\revmark{R23.6} \\
+$\Delta_{\text{P vs NP}}$ & Spectral gap: $0.0539677287$ \\
+$\pi/10$ & Coupling factor: $0.314159265...$ \\
 \bottomrule
 \end{tabular}
 \end{center}
+
+The threshold $0.95$ is a phenomenological anchor satisfying a sufficient condition, not a value this book derives.\revmark{R6.3} The published entry for $\pi/10$ called it the \emph{universal} coupling factor; the $\pi$ is derived and the $10$ is not, so the word is withdrawn.\revmark{R7.1}
 
 \section*{Notation Conventions}
 
@@ -291,7 +289,7 @@ $:=$ & Defined as \\
 \item \textbf{Emphasis} uses italics: \textit{this is important}
 \item \textbf{Strong emphasis} uses bold: \textbf{this is very important}
 \item \texttt{Code} and \texttt{filenames} use monospace font
-\item Theorems, definitions, etc. are numbered by chapter: Theorem 3.5 is the 5th theorem in Chapter 3
+\item Theorems, definitions, lemmas, corollaries, propositions, examples, remarks and notes share one sequence per chapter, so Theorem 3.5 is the 5th numbered statement in Chapter 3 --- not necessarily its 5th theorem. The kind of object is given by the word, the position by the number.\revmark{RF0.12}
 \item Equations are numbered by chapter: Equation (7.12) is the 12th numbered equation in Chapter 7
 \end{itemize}
 
@@ -319,4 +317,4 @@ CMB & Cosmic Microwave Background \\
 
 \section*{Chapter-Specific Notation}
 
-Additional notation specific to certain chapters is introduced as needed and summarized at the chapter beginning. See also the complete Symbol Index at the end of this book.
+Additional notation specific to certain chapters is introduced as needed and summarized at the chapter beginning. See also Appendix~\ref{app:notation}; the published sentence promised a complete Symbol Index, and this edition has no symbol index.\revmark{RF0.6}

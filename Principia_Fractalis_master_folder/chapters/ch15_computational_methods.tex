@@ -11,6 +11,13 @@ In this chapter, we develop computational techniques for solving consciousness-m
 \item Establish verification and validation procedures
 \item Provide complete worked examples with code
 \end{itemize}
+
+The methods themselves --- ADM and BSSN, finite differences, Runge--Kutta,
+Fourier differentiation, Metropolis, convergence testing --- are standard
+computational physics and are correct on their own terms. Everything
+consciousness-specific that they are applied to here is a \textbf{hypothesis},
+and the four Python listings are tutorials: not one of the three that carries a
+displayed equation solves it.\revmark{R15.18}
 \end{chapterobjectives}
 
 \section{Introduction: From Theory to Computation}
@@ -32,7 +39,9 @@ Numerical methods serve three purposes:
 \item \textbf{Build Intuition}: Visualize how consciousness affects spacetime
 \end{enumerate}
 
-All code in this chapter is available in the companion repository at \url{https://github.com/pablocohen/fractal-resonance-code}.
+The four Python listings in this chapter are printed here in full. None of them
+is tracked anywhere in the project repository, whose address is
+\url{https://github.com/FractalDevTeam/Principia-Fractalis}.\revmark{R15.1}
 
 \section{3+1 Decomposition with Consciousness}
 
@@ -87,6 +96,13 @@ The Einstein equations decompose into:
 \end{align}
 
 where $K_{ij}$ is the extrinsic curvature, $\rho_C$ and $S^C_{ij}$ are consciousness energy and stress densities, and $j^i_C$ is consciousness momentum density.
+
+\textbf{Scope.} $\Lambda_{\text{eff}}(\mathcal{C})$, the term that makes the
+equation at the head of this chapter a \emph{modified} field equation, is absent
+from both displays. Carrying it adds a further $-2\Lambda_{\text{eff}}$ to
+$\mathcal{H}$ and a further $-\alpha\Lambda_{\text{eff}}\gamma_{ij}$ to
+$\partial_t K_{ij}$. As printed this is the decomposition of the
+$\Lambda_{\text{eff}} = 0$ equation.\revmark{R15.2}
 \end{theorem}
 
 \begin{level2}
@@ -95,6 +111,12 @@ The key modification is the inclusion of consciousness terms ($\rho_C, S^C_{ij},
 C^{\mu\nu} = \text{ch}_2(\mathcal{C}) \cdot R_f(\alpha, \mathbf{x}) \cdot T^{\mu\nu}_{\text{template}}
 \end{equation}
 where $T^{\mu\nu}_{\text{template}}$ is a stress-energy template (e.g., perfect fluid).
+This display is a \textbf{hypothesis} about the source, not a definition of one:
+$R_f(\alpha,\cdot)$ is complex-valued, so the right-hand side is not in general
+the real symmetric tensor the field equation requires, and which real part or
+modulus is meant, the units, the conservation law, and the map from a spatial
+point $\mathbf{x}$ to the Dirichlet-series argument are all
+unspecified.\revmark{R15.3}
 
 The constraint equations (\ref{eq:hamiltonian-constraint}, \ref{eq:momentum-constraint}) must be satisfied at all times. In practice, numerical errors cause constraint violations, which grow exponentially unless controlled.
 \end{level2}
@@ -113,7 +135,10 @@ K &= \gamma^{ij}K_{ij} \quad &\text{(trace of extrinsic curvature)}\\
 \end{align}
 \end{definition}
 
-The BSSN evolution equations are more complex but vastly more stable. All modern numerical relativity codes\cite{loffler2012,baumgarte2010} (Einstein Toolkit, SpEC, BAM) use BSSN or variants.
+The BSSN evolution equations are more complex but vastly more stable. Einstein
+Toolkit and BAM use BSSN or variants\cite{loffler2012,baumgarte2010}. SpEC is
+withdrawn from that list, and the universal quantifier with it: no source in
+this book places SpEC's evolution system in the BSSN family.\revmark{R15.4}
 
 \section{Finite Difference Methods}
 
@@ -147,6 +172,7 @@ f^{n+1} &= f^n + \frac{1}{6}(k_1 + 2k_2 + 2k_3 + k_4)
 \end{definition}
 
 \subsection{Code Example: 1D Wave Equation}
+\label{subsec:wave-consciousness}
 
 As a warm-up, solve the 1D wave equation with consciousness damping:
 \begin{equation}
@@ -204,10 +230,19 @@ plt.title('Wave propagation with consciousness damping')
 plt.show()
 \end{lstlisting}
 
+\textbf{This loop does not discretize the equation above it.} One factor of
+$\Delta t$ is missing from the damping term, so at the printed parameters it is
+applied $1/\Delta t = 200$ times too strongly, and two grid details are
+inconsistent with it. The listing is retained as printed; the derivation is at
+the back.\revmark{R15.5}
+
 \begin{keyidea}
 Consciousness acts as a \textit{damping term} in wave propagation. Regions with high $\text{ch}_2$ absorb energy from waves, converting it to consciousness energy.
+The damping coefficient $\gamma_C$ was \emph{written into} the displayed equation
+by hand; it is not derived anywhere in this book, and no energy balance
+accounting for where the absorbed energy goes appears anywhere either.\revmark{R15.6}
 
-This has profound implications:
+Three \textbf{hypotheses} follow, none of them derived here:
 \begin{itemize}
 \item Gravitational waves passing through conscious systems lose energy
 \item Electromagnetic waves interact with neural tissue via consciousness coupling
@@ -236,6 +271,7 @@ Derivatives become multiplications in Fourier space:
 Spectral methods achieve \textit{exponential convergence} for smooth functions: errors decrease as $\sim e^{-N}$ rather than $\sim N^{-p}$ (polynomial convergence of finite differences).
 
 \subsection{Code Example: Spectral Solution of Poisson Equation}
+\label{subsec:spectral-poisson}
 
 Solve the consciousness Poisson equation:
 \begin{equation}
@@ -286,6 +322,13 @@ plt.show()
 error = np.max(np.abs(phi - phi_analytic))
 print(f'Maximum error: {error:.2e}')
 \end{lstlisting}
+
+\textbf{\texttt{phi\_analytic} is not a solution of the displayed equation.} The
+second derivative of a Gaussian is not a multiple of that Gaussian except at its
+centre, and the periodic problem is in any case solvable only for a zero-mean
+source. The printed ``Maximum error'' therefore measures the disagreement of two
+different problems, not a discretization error; the ratios are at the
+back.\revmark{R15.7}
 
 \subsection{Pseudospectral Methods}
 
@@ -383,6 +426,15 @@ print(f'Mean consciousness: {np.mean(C_mean):.3f}')
 print(f'Correlation: {C_corr:.3f}')
 \end{lstlisting}
 
+\textbf{What this samples is not the path integral above it.} \texttt{action}
+integrates in one dimension, over a free real scalar, with \texttt{beta}
+inserted separately; the prose specifies a four-dimensional action in units of
+$\hbar$. A real-time phase $e^{iS/\hbar}$ is not a probability weight, and Wick
+rotation does not by itself make a generic Lorentz-tensor action
+positive-definite --- only the free scalar actually coded is positive-definite.
+This is a correct Metropolis tutorial and it is evidence about nothing
+else.\revmark{R15.8}
+
 \begin{level3}
 Monte Carlo methods are essential for:
 \begin{itemize}
@@ -392,7 +444,8 @@ Monte Carlo methods are essential for:
 \item Exploring high-dimensional parameter spaces
 \end{itemize}
 
-For consciousness, Monte Carlo can reveal:
+For consciousness, Monte Carlo could in principle reveal the
+following\revmark{R15.8} --- none of it computed in this book:
 \begin{itemize}
 \item Phase transitions (e.g., spontaneous symmetry breaking)
 \item Correlation lengths (how far consciousness effects propagate)
@@ -427,7 +480,11 @@ CCTK_REAL dt_C_energy = -div(C_momentum) + source_terms;
 \item Couple to Einstein equations via \texttt{TmunuBase} infrastructure
 \end{enumerate}
 
-Full implementation details are in Appendix D.
+\textbf{The thorn does not exist, and the two lines above are incomplete
+pseudocode} --- \texttt{m\_C} where $m_C^2$ is needed, \texttt{source\_terms}
+undefined. Appendix~\ref{app:software}, which this chapter formerly sent the
+reader to for the implementation, is an API quick reference for a Python package
+and names no Einstein Toolkit material at all.\revmark{R15.9}
 
 \subsection{Python Libraries}
 
@@ -472,6 +529,14 @@ sp.pprint(T)
 \subsection{Convergence Testing}
 
 A code is \textit{correct} if it converges to the continuum limit as $\Delta x, \Delta t \to 0$.
+Necessary, not sufficient, and this chapter is its own counterexample: refined
+in $\Delta x$ at the fixed $\Delta t = 0.005$ of Exercise~3, the wave listing of
+Section~\ref{subsec:wave-consciousness} converges cleanly --- to a differently
+damped equation; refined in $\Delta t$ as well, its damping coefficient diverges
+and it is consistent with no equation at all. Convergence tests the
+discretization against \emph{some} continuum limit, never against the intended
+one, so a passing convergence test is not a verification of the
+physics.\revmark{R15.20}
 
 \begin{definition}[Convergence Order]\label{def:convergence-order}
 A numerical method has \textbf{convergence order} $p$ if:
@@ -509,6 +574,12 @@ Test against exact solutions:
 \item \textbf{Schwarzschild}: Vacuum solution with $M = 1 M_\odot$
 \item \textbf{Gaussian consciousness pulse}: Analytic solution for linearized equations
 \end{itemize}
+
+The first two are standard. The third is \textbf{not supplied}: no analytic
+solution for a Gaussian consciousness pulse is written down in this chapter or
+anywhere else in this book, and the one analytic comparison the chapter does
+attempt is not a solution of its own equation
+(Section~\ref{subsec:spectral-poisson}).\revmark{R15.20}
 
 Compare numerical solution to exact solution at $t = T$:
 \begin{equation}
@@ -555,9 +626,24 @@ The consciousness contribution is suppressed by:
 
 for $Q_C \sim 10^{-50}$ and $M \sim 10 M_\odot$. This is utterly negligible for astrophysical systems.
 
+\textbf{The exponent does not follow from those inputs.} In solar-mass units
+$Q_C^2/M^2 = 10^{-100}/10^{2} = 10^{-102}$; in Planck units
+$10 M_\odot = 9.14\times 10^{38}\,m_{\text{Pl}}$ and
+$Q_C^2/M^2 = 1.2\times 10^{-178}$. No convention stated in this chapter gives
+$10^{-60}$. The scaling $h_C/h_{\text{GR}} \sim Q_C^2/M^2$ is retained as a
+\textbf{hypothesis}; the printed value of the exponent is
+withdrawn.\revmark{R15.10}
+
 \textbf{However}: For dense, highly conscious systems (hypothetical AI supercomputers, megastructures housing trillions of minds), $Q_C$ could be much larger, making $h_C$ potentially observable.
 
 \subsection{Numerical Results}
+
+The coordinates below are hand-entered illustrations, not the output of an
+evolution: no source masses and no constraint-satisfying orbital initial data
+are specified anywhere in this chapter, and no code in it evolves the system.
+The plotted separation is also eighteen orders of magnitude larger than the
+caption's own exaggeration factor allows. The section keeps its name for
+cross-reference.\revmark{R15.11}
 
 \begin{figure}[h]
 \centering
@@ -596,7 +682,9 @@ Key observations:
 \section{Exercises}
 
 \begin{exercise}
-Implement the 1D wave equation with consciousness damping (Section 11.4.2). Vary the consciousness profile $\text{ch}_2(x)$ and observe how it affects wave propagation. What happens when $\text{ch}_2$ is:
+Implement the 1D wave equation with consciousness damping
+(Section~\ref{subsec:wave-consciousness}, whose listing needs the $\Delta t$
+repair noted there first).\revmark{R15.12} Vary the consciousness profile $\text{ch}_2(x)$ and observe how it affects wave propagation. What happens when $\text{ch}_2$ is:
 \begin{itemize}
 \item Constant everywhere?
 \item Localized to a small region?
@@ -629,7 +717,10 @@ Use SymPy to compute the Riemann tensor for a spherically symmetric metric with 
 \begin{equation}
 ds^2 = -f(r) dt^2 + \frac{dr^2}{f(r)} + r^2 d\Omega^2
 \end{equation}
-where $f(r) = 1 - 2M/r + \alpha_C e^{-r/r_C}/r^2$. Verify that $R^{\mu\nu}_{\mu\nu} = 0$ in vacuum.
+where $f(r) = 1 - 2M/r + \alpha_C e^{-r/r_C}/r^2$. Show that the Ricci scalar is
+$R = -\alpha_C e^{-r/r_C}/(r_C^2 r^2)$, so the screened term is \emph{not} a
+vacuum solution; $R$ vanishes only when $\alpha_C = 0$, which is
+Schwarzschild.\revmark{R15.13}
 \end{exercise}
 
 \section{Advanced Topics}
@@ -692,12 +783,17 @@ This is an active research area. See \cite{raissi_physics_2019} for details.
 
 \textbf{External Claim}
 
-Recent ternary CMOS and balanced-ternary logic prototypes (Zhirnov 2024) show superior energy efficiency and compact data representation relative to binary systems.
+Recent ternary CMOS and balanced-ternary logic prototypes\cite{zhirnov2024ternary} show superior energy efficiency and compact data representation relative to binary systems.\revmark{R15.14}
 
 \textbf{Mapping to the Fractal Resonance Ontology}
 
 The radix-economy theorem identifies base 3 as the optimal compromise between information density and energy cost.
-Thus ternary ALUs naturally implement the same $D_3$ structure that defines $R_f(\alpha,s)$.
+Whether ternary ALUs thereby implement the same $D_3$ structure that defines
+$R_f(\alpha,s)$ is a \textbf{hypothesis}, and the ``thus'' is withdrawn: radix
+economy and the base-3 digit sum are separate facts, and in the Lean companion
+\texttt{ternary\_optimality} has no consumers --- three modules import
+\texttt{PF/RadixEconomy.lean} and none of them uses it outside a
+comment.\revmark{R15.15}
 
 \textbf{Mechanism}
 
@@ -705,29 +801,19 @@ Given energy budget $E$, the relevant cost is the radix economy
 $b\,\log_b N \propto b/\ln b$, which \emph{is} minimised at $b = e$ and, among
 integers, at $b = 3$: the values are $2.885$, $\mathbf{2.731}$, $2.885$ for
 $b = 2,3,4$. Ternary logic therefore minimises the radix economy, aligning with
-the minimal-entropy code predicted by the fractal operator algebra.
-
-\emph{Correction (2026-10-03): the previously stated objective was the wrong
-function, and in the wrong direction.} $Q(b) = (\ln b)/b$ has
-$Q'(b) = (1 - \ln b)/b^2$, so $b = e$ is a \textbf{maximum} of $Q$, not a
-minimum, and $Q \to 0$ as $b \to \infty$ (e.g.\ $Q(2) = 0.3466$,
-$Q(3) = 0.3662$, $Q(100) = 0.0461$). Base $3$ maximises $(\ln b)/b$ among small
-integers. The quantity that is genuinely minimised at $b = e$ is its reciprocal
-form $b/\ln b$, used above, and that is the standard statement of radix
-economy.
+the minimal-entropy code predicted by the fractal operator algebra. In the Lean
+companion the same fact is stated in its reciprocal form:
+\texttt{ternary\_optimality} (\texttt{PF/RadixEconomy.lean}) concludes
+$Q(3) \geq Q(b)$ for every integer $b \geq 2$ --- base 3 \emph{maximises}
+$Q(b) = (\ln b)/b$.\revmark{R15.16}
 
 \textbf{Predicted Observables}
 
-Measured energy per operation for ternary gates $<$ binary. The advantage is a
-\emph{ratio}, not a difference: $Q(3)/Q(2) = 0.3662/0.3466 = 1.0566$, i.e.\
-about $5.7\%$ in the radix-economy measure
-($2/\ln 2 = 2.885$ against $3/\ln 3 = 2.731$).
-\emph{Correction (2026-10-03):} the previously printed $\approx 0.09$ did not
-follow from either convention --- $2/\ln 2 - 3/\ln 3 = 0.1547$, and the
-base-$2$ and base-$10$ readings give $0.1072$ and $0.3561$ --- and a
-base-dependent \emph{difference} of reciprocals is not a dimensionless factor in
-any case.
-\texttt{pf-compute radix --compare binary ternary} reproduces this result.
+Predicted energy per operation for ternary gates $<$ binary. The advantage is a
+\emph{ratio}, not a difference: $Q(3)/Q(2) = 0.3662/0.3466 = 1.0566$, i.e.\ about
+$5.7\%$ in the radix-economy measure ($2/\ln 2 = 2.885$ against
+$3/\ln 3 = 2.731$). No tool in this project computes
+it.\revmark{R15.17}
 
 \textbf{Falsification Test}
 
@@ -737,47 +823,12 @@ If normalized energy/op in physical ternary hardware exceeds binary under equal 
 
 $\diamond$ \textit{Predicted} --- pending large-scale hardware verification.
 
-\paragraph{Verification status (2026-07-23).}
-Held to the standard of the machine-checked corpus:
-\begin{itemize}
-\item \textbf{PROVEN-as-arithmetic / standard numerics} --- the underlying numerical machinery (ADM and BSSN formulations, finite-difference and spectral discretisations, Runge--Kutta integration, Metropolis Monte Carlo, convergence testing) is established computational physics, correct on its own terms. It is not project-specific Lean-verified content, and its \emph{correctness as code} is independent of whether consciousness gravity is real.
-\item \textbf{EMPIRICAL HYPOTHESIS --- UNTESTED} --- everything these methods are applied to that is consciousness-specific: the ADM evolution with consciousness source terms (Theorem~\ref{thm:adm-consciousness}), the ``binary consciousness merger'' waveform, and the stress-energy template $C^{\mu\nu}=\text{ch}_2\cdot R_f\cdot T^{\mu\nu}_{\text{template}}$. These inherit the unverified physics of Ch~\ref{ch:field-equations}; the predicted signal ratios ($h_C/h_{\text{GR}}\sim10^{-60}$) are unobservable and unconfirmed.
-\item \textbf{ASSERTED (not derived)} --- the ternary-computing ``comparative alignment'' rests on the base-3 radix-economy fact (true arithmetic, Ch~\ref{ch:constants}); the claimed energy-per-operation advantage is self-labelled \emph{Predicted} and awaits hardware verification.
-\end{itemize}
-\emph{No consciousness-coupled result computed here is kernel-verified physics; the operator-algebra substrate of $\mathcal{T}_\infty$ (Ch~\ref{ch:timeless-field}) is machine-checked.}
-
-\paragraph{The $\text{ch}_2$ form this chapter uses, named (2026-11-28).}
-Per the 2026-10-05 settlement (Rem.~\ref{rem:ch2-matrix-range-2026-10-03}), the
-\emph{name} $\text{ch}_2$ and the \emph{threshold} $0.95$ belong to different ones
-of five distinct forms, so a chapter using $\text{ch}_2$ must say which it means.
-Measured 2026-11-28: this chapter writes $\text{ch}_2$ 7 times, and every one of them as $\text{ch}_2(\mathcal{C})$ or $\text{ch}_2(x)$, with no threshold anywhere in the chapter
---- of a consciousness \emph{state}, field or spectral parameter, not of a
-bipartite quantum state. Under the settlement's ground (A) that argument is the
-Chern--Weil datum $(E,\nabla)$ this framework identifies with $C_X$, so
-\textbf{the form here is the normalised Chern--Weil density: the name form}.
-
-\noindent \textbf{The consequence has to be stated plainly, because it is the
-reason this declaration matters.} That form \emph{cannot carry a number as
-written}. Its $\mathrm{Tr}(F_\nabla \wedge F_\nabla)$ is not sign-definite, so the
-range $[0,1]$ used here requires $\mathrm{Ch}_2 \geq 0$ as a \textbf{hypothesis};
-that it cannot be derived is machine-checked as
-\texttt{nonnegativity\_must\_be\_hypothesised} in
-\texttt{PF/ChernWeilDegree4SignIndefinite\_2026\_11\_26.lean}, where the
-degree-$4$ invariant is pinned to \texttt{Matrix.det} by proof and shown to take
-both signs at equal determinant. And its normaliser is a supremum fixing neither
-rank nor dimension; the rank-$r$ admissible family of
-\texttt{PF/ChernWeilDensityInvariantUnbounded\_2026\_11\_26.lean} has degree-$4$
-invariant exactly $2r$ with every component bounded by $1$, so the normaliser is
-\emph{not shown to be finite}. Every numeric $\text{ch}_2$ value in this chapter
-is therefore framework-internal --- assumed, not computed from the definition.
-The settlement's own two repairs apply: fix $r$ in the admissible class, and
-either establish $\mathrm{Ch}_2 \geq 0$ on it or normalise by
-$\sup|\mathrm{Ch}_2|$ over that fixed class.
-
-
 \section{Conclusion}
 
-Computational methods transform consciousness theory from abstract mathematics to concrete predictions. In this chapter, we have:
+Computational methods are what would turn consciousness theory from abstract
+mathematics into concrete predictions. This chapter assembles the standard
+machinery for that and demonstrates it on toy problems; it does not deliver a
+solver for the consciousness-modified field equations.\revmark{R15.19} In this chapter, we have:
 
 \begin{itemize}
 \item Formulated numerical relativity with consciousness (ADM, BSSN)
@@ -787,7 +838,9 @@ Computational methods transform consciousness theory from abstract mathematics t
 \item Explored advanced techniques (AMR, PINNs)
 \end{itemize}
 
-With these tools, you can:
+What a reader with these tools would still have to build\revmark{R15.19} --- no
+code in this chapter does any of it, and none is tracked in the project
+repository:
 \begin{itemize}
 \item Solve the consciousness-modified Einstein equations for arbitrary systems
 \item Compute gravitational wave signals including consciousness effects
@@ -796,4 +849,3 @@ With these tools, you can:
 \end{itemize}
 
 This completes Part II: Field Equations. Part III begins our exploration of spectral theory, showing how the Timeless Field's spectrum encodes the structure of mathematics and consciousness.
-

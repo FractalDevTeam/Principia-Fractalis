@@ -1,0 +1,519 @@
+\section*{Chapter 33 --- High-Precision Numerical Methods}
+
+This chapter's algorithms are classical and correctly described. What failed
+audit is the arithmetic around them: a bits-to-digits conversion wrong by a
+factor of eleven, an Euler--Maclaurin formula that converges to a value wrong in
+the second decimal, digit counts that do not match their own truncation errors,
+and a set of runtimes and precisions attached to computations that were never
+run. A correction pass dated 2026-10-03 repaired four of these in the working
+manuscript (\texttt{Principia\_Fractalis\_master\_folder/chapters/ch33\_numerical\_methods.tex});
+it never reached the published text, which is byte-identical to the 2025-11-08
+baseline and in which \texttt{grep 2026-10-03} returns nothing. Those four are
+re-landed here as R33.2, R33.5, R33.6 and R33.9, each recomputed independently
+rather than carried over. Eleven further entries follow. No algorithm,
+derivation or display is removed; where wording is withdrawn it is quoted below.
+
+\subsection*{R33.1 --- what is verified, and at what precision}
+
+\textbf{Published statements.} Two sites, the objectives box and the closing
+paragraph of the Summary:
+\begin{quote}
+``\textbf{Why this matters:} Every result in this book can be verified
+computationally.''
+
+``All results in this book were computed to 150-digit precision using these
+methods. Chapter 30 provides complete verification protocols.''
+\end{quote}
+
+\textbf{The defect.} Three things are wrong at once.
+
+\emph{Precision.} Across the 381 Python files in the companion repository
+(\texttt{pf-push-20261120}), \texttt{mpmath}'s working precision is set 145
+times and never above 100 decimal digits: \texttt{mp.dps = 50} occurs 44 times,
+\texttt{30} 33 times, \texttt{40} 26 times, \texttt{60} 14 times, \texttt{100}
+12 times, \texttt{25} 11 times and \texttt{80} 5 times. \texttt{mp.prec},
+\texttt{workdps}, \texttt{workprec} and \texttt{extradps} are set nowhere;
+\texttt{decimal.getcontext().prec} is set once, to 50. No value of 150 or above
+appears. The book's own Part~VII opening states 50-digit precision for the
+10{,}000 Riemann zeros, which agrees with the code and not with this sentence.
+
+\emph{``Verified''.} Recomputation at any precision is numerical evidence. It is
+not the standard this project applies to the Lean companion, which is the
+\texttt{PRISTINE} gate of
+\texttt{PF\_Lean4\_Code/scripts/pristine\_gate.sh}: (a)~the \texttt{olean} is
+current by Lake's content hash, (b)~\texttt{\#print axioms} is contained in
+$\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$, (c)~no
+\texttt{sorry}, \texttt{native\_decide} or \texttt{axiom} in code, (d)~no dead
+binders, and (e)~a satisfiability witness for every \texttt{Prop}-valued
+definition, with a semantic premise sweep and a conclusion-hygiene check
+alongside. That bar is stated in full in Chapter~\ref{ch:verification}; this
+chapter now points at it rather than restating it, and says plainly that nothing
+in this chapter is measured against it. The chapter cites no Lean declaration
+and no \texttt{.lean} file, so under the project's rule the word ``proved'' is
+not available to it anywhere.
+
+\emph{Cross-reference.} ``Chapter 30'' is the clinical-consciousness chapter.
+The verification protocols are Chapter~\ref{ch:verification}.
+
+\textbf{Disposition.} The objectives sentence now reads ``Every result in this
+book can be recomputed; recomputation is evidence, not proof, and the
+machine-checked standard is stated once, in Chapter~\ref{ch:verification}.'' The
+Summary sentence now reads ``Working precision in the shipped code is set per
+script, between 25 and 100 decimal digits and most often 50; 150 digits is this
+chapter's target, not a property of every result in the book.
+Chapter~\ref{ch:verification} states the verification standard, and nothing in
+this chapter is measured against it.'' The 150-digit framing of the chapter
+itself --- its title, its objectives, the ``Why 150 Digits?'' box --- is
+retained: 150-digit arithmetic is what the chapter teaches, and the defect was
+the claim that the whole book was computed at it.
+
+\subsection*{R33.2 --- bits to decimal digits, wrong by a factor of eleven}
+
+\textbf{Published statement.}
+\begin{quote}
+``For precision $p$ bits (approximately $p/\log 2$ decimal digits), the time
+complexity of basic operations is:''
+\end{quote}
+
+\textbf{The defect.} $p$ bits carry $p\log_{10} 2 = 0.30103\,p$ decimal digits.
+The printed $p/\log 2$ is wrong whichever base the bare $\log$ is read in: base
+ten gives $3.3219\,p$, too large by a factor $3.3219/0.30103 = 11.04$; natural
+log gives $1.4427\,p$, too large by $4.79$. The chapter uses the correct
+conversion six paragraphs later, where it takes 150 digits to need about 500
+bits --- and $150/\log_{10} 2 = 498.29$, so the conversion the chapter
+\emph{computes} with is not the one it prints.
+
+\textbf{Disposition.} The parenthesis now reads ``approximately
+$p\log_{10} 2 \approx p/3.32$ decimal digits''. The complexity statements below
+it are classical and unchanged. First repaired in the working manuscript on
+2026-10-03; re-derived here.
+
+\subsection*{R33.3 --- the $10^9$ slowdown compares a whole computation to one multiplication}
+
+\textbf{Published statements.}
+\begin{quote}
+``Speedup: $\sim 3 \times 10^9$ times faster''
+
+``High-precision is $10^9$ times slower, but enables mathematical discovery
+impossible with standard precision.''
+\end{quote}
+
+\textbf{The defect.} The ratio is formed between two quantities of different
+kinds: a complete 150-digit $\zeta(s)$ evaluation, which the same example puts
+at $10^6$ multiplications and about one second, and a \emph{single} double
+multiplication at $0.3$\,ns. Per operation, on the example's own figures: one
+500-bit multiplication costs $500\log_2 500 = 4483 \approx 4{,}500$ bit
+operations, and $10^6$ of them in one second fixes the machine at
+$4.5\times10^9$ bit operations per second, so one high-precision multiplication
+takes $4500/(4.5\times10^9) = 1.0\,\mu$s. Against $0.3$\,ns that is a factor of
+$3.3\times10^3$. The printed $3\times10^9$ overstates it by $9\times10^5$,
+which is the $10^6$ multiplications of the $\zeta$ evaluation.
+
+\textbf{Disposition.} The bullet now reads ``Speedup per multiplication:
+$\sim 3 \times 10^3$ times faster'' and the sentence ``High-precision is
+$\sim 3 \times 10^3$ times slower per operation, but enables mathematical
+discovery impossible with standard precision.'' The four cost bullets above,
+including the $4{,}500$ bit operations, are correct and unchanged.
+
+\subsection*{R33.4 --- the $N = 2^{16}$ Arnoldi recipe is not a measured run}
+
+\textbf{Published statement.} The opening of the implementation remark and its
+first bullet:
+\begin{quote}
+``\textbf{Remark (Implementation for Fractal Operators).} For the fractal
+operators $H_P, H_{NP}$ from Chapter 17:''
+
+``Discretize fractal on $N = 2^{16}$ points ($N \times N$ matrix)''
+\end{quote}
+
+\textbf{The defect.} A dense $2^{16}\times 2^{16}$ matrix at 500 bits per entry
+is $4.295\times10^9 \times 62.5$ bytes $= 250$\,GiB, and the remark does not say
+so while prescribing \texttt{mpmath} as the backend, whose objects carry
+considerably more overhead than the bare mantissa. The recipe also has no
+counterpart in the shipped code: over the 381 Python files, case-insensitive
+searches for \texttt{arnoldi}, \texttt{krylov} and \texttt{inverse\_iter} return
+zero files, and \texttt{2\textbf{16}, \texttt{65536}, \texttt{2}20} and
+\texttt{1048576} appear in none of them. (\texttt{eigsh} appears in one file and
+\texttt{eigs(} in ten --- SciPy's double-precision solvers, not a 150-digit
+path.) Nothing here is false as a prescription; it is presented as practice.
+
+\textbf{Disposition.} The remark is retitled ``Implementation for Fractal
+Operators --- recipe, not a measured run'' and the bullet now carries the
+storage figure. The shift $\sigma = 0.2$, $m = 100$ and the $\sim 50$
+iterations are retained as written. The chapter reference is corrected under
+R33.14.
+
+\subsection*{R33.5 --- the Euler--Maclaurin formula converges to the wrong number}
+
+\textbf{Published statement.} Theorem (Euler--Maclaurin for $\zeta(s)$), for
+$\Re(s) > 1$:
+\begin{quote}
+$\zeta(s) = \sum_{n=1}^{N} \frac{1}{n^s} + \frac{N^{1-s}}{s-1} +
+\frac{N^{-s}}{2} - \sum_{k=1}^{K} \frac{B_{2k}}{(2k)!} \binom{s}{2k-1}
+N^{1-s-2k} + R_K$
+
+``where $B_{2k}$ are Bernoulli numbers and remainder
+$|R_K| \leq C N^{1-\Re(s)-2K}$.''
+\end{quote}
+
+\textbf{The defect.} Three errors in the display, and two in the remainder.
+
+\begin{enumerate}
+\item The sign of $N^{-s}/2$. With the sum taken to $N$ inclusive the term is
+  $-N^{-s}/2$; the $+$ form belongs with $\sum_{n=1}^{N-1}$.
+\item The sign of the Bernoulli sum, which is $+$.
+\item The coefficient. The binomial
+  $\binom{s}{2k-1} = s(s-1)\cdots(s-2k+2)/(2k-1)!$ stands where the rising
+  factorial $(s)_{2k-1} = s(s+1)\cdots(s+2k-2)$ belongs. They agree only at
+  $k = 1$.
+\end{enumerate}
+
+\noindent Derivation: for $f(x) = x^{-s}$ one has
+$f^{(m)}(x) = (-1)^m (s)_m x^{-s-m}$, so
+$f^{(2k-1)}(N) = -(s)_{2k-1} N^{1-s-2k}$, and Euler--Maclaurin applied to the
+tail $\sum_{n \geq N}$ produces the signs above.
+
+\textbf{Evidence (recomputed at 60 digits with \texttt{mpmath}, $N = 4$).} The
+corrected form converges: $\zeta(3) \to 1.20205690783$ at $K = 5$ and
+$1.20205690303$ at $K = 10$, against the true $1.20205690316$; $\zeta(2) \to
+1.64493406982$ and $1.6449340668$ against $1.64493406685$. The published form
+gives $\mathbf{1.21574831362}$ for $\zeta(3)$ and $\mathbf{1.70225694444}$ for
+$\zeta(2)$ --- wrong in the second decimal --- and \emph{stays} at those values
+as $K$ grows from 1 to 10, because the error is in the formula and not in the
+truncation. For $s = 2$ it is already fixed at $K = 1$, since
+$\binom{2}{2k-1} = 0$ for every $k \geq 2$.
+
+The remainder bound is wrong in two further ways. The exponent is
+$N^{-\Re(s)-2K-1}$, not $N^{1-\Re(s)-2K}$ --- the latter is the magnitude of the
+last term actually \emph{included} --- and $C$ cannot be treated as
+$K$-independent, because $(s)_{2K+1}$ grows superexponentially. At $s = 3$,
+$N = 10^6$, $K = 100$ the first omitted term is $3.81\times10^{-1004}$ while
+$N^{1-s-2K} = 10^{-1212}$, so a $K$-independent $C$ would have to be
+$3.81\times10^{208}$.
+
+\textbf{Disposition.} The display now reads
+\[
+\zeta(s) = \sum_{n=1}^{N} \frac{1}{n^s} + \frac{N^{1-s}}{s-1} -
+\frac{N^{-s}}{2} + \sum_{k=1}^{K} \frac{B_{2k}}{(2k)!}\,(s)_{2k-1}\,
+N^{1-s-2k} + R_K
+\]
+and the where-clause defines the rising factorial and bounds $|R_K|$ by the
+first omitted term $\bigl|B_{2K+2}/(2K+2)!\bigr|\,(s)_{2K+1}\,
+N^{-\Re(s)-2K-1}$. First repaired in the working manuscript on 2026-10-03;
+every figure above was recomputed for this revision.
+
+\subsection*{R33.6 --- the digit accounting in the $\zeta(3)$ example}
+
+\textbf{Published statements.} Two bullets of the 150-digit $\zeta(3)$ example:
+\begin{quote}
+``Direct sum: $\sum_{n=1}^{10^6} 1/n^3$ (6 digits correct)''
+
+``Asymptotic correction: $+\frac{N^{-2}}{2} - \sum_{k=1}^{100} \ldots$ (adds 144
+digits)''
+\end{quote}
+
+\textbf{The defect.} The truncation error of the direct sum is
+$\sum_{n>N} n^{-3} \approx 1/(2N^2) = 5.0\times10^{-13}$, which against
+$\zeta(3) = 1.2021$ is a relative error of $4.16\times10^{-13}$, i.e.\ 12.4
+correct decimal digits, not 6. Six digits is the $\zeta(2)$ tail,
+$\sum_{n>N} n^{-2} \approx 1/N = 10^{-6}$, applied to $\zeta(3)$ by mistake. The
+correction therefore supplies the remaining $150 - 12.4 = 137.6$ digits, not
+144. The bullet also carries R33.5's two sign errors and, at $s = 3$, the wrong
+exponent: the term is $-N^{-3}/2$, not $+N^{-2}/2$.
+
+$K = 100$ is not an error but is eight times more terms than needed: with the
+corrected remainder, the first omitted term at $N = 10^6$, $s = 3$ is
+$7.12\times10^{-140}$ at $K = 10$ and $1.08\times10^{-150}$ at $K = 11$, so
+$K = 11$ already clears 150 digits relative to $\zeta(3)$.
+
+\textbf{Disposition.} The bullets now read ``(12 digits correct)'' and
+``Asymptotic correction: $-\frac{N^{-3}}{2} + \sum_{k=1}^{100} \ldots$ (adds the
+remaining $\approx 138$ digits; $K = 11$ already suffices)''. The choice
+$N = 10^6$, $K = 100$, the error bound bullet and the 10-second timing are left
+as published. The printed expansion
+$\zeta(3) = 1.202056903159594285399738\ldots$ was checked digit for digit and is
+correct.
+
+\subsection*{R33.7 --- Riemann--Siegel cannot deliver 150 digits at $t = 14.13$}
+
+\textbf{Published statement.} Third bullet of the Riemann--Siegel
+implementation remark:
+\begin{quote}
+``Achieves 150 digits in $< 1$ second''
+\end{quote}
+
+\textbf{The defect.} $R(t)$ in the theorem just above is an asymptotic
+expansion, not a convergent one, so no digit count follows from it by taking
+more terms. The bound the theorem states, $|R(t)| < C t^{-1/4}$, gives
+$14.134725^{-1/4} = 0.516$ at this height --- under one correct digit even with
+$C = 1$. Adding the standard correction terms improves that, but the expansion
+floors at optimal truncation near $e^{-\pi t} = 5.19\times10^{-20}$, about 19
+digits. A 150-digit value at this height comes from a convergent method, which
+is what the Euler--Maclaurin section of this same chapter supplies.
+
+\textbf{Disposition.} The bullet now reads ``Not a 150-digit route: $R(t)$ is an
+asymptotic expansion, and at $t = 14.13$ the stated bound $t^{-1/4} = 0.52$
+gives under one digit while optimal truncation floors near
+$e^{-\pi t} \approx 5 \times 10^{-20}$.'' The theorem, the one-term sum
+$\sqrt{14.13/(2\pi)} = 1.4999$ and the Stirling remark are correct and
+unchanged.
+
+\subsection*{R33.8 --- an enclosure containing zero does not verify a zero, and the stated enclosure is impossible}
+
+\textbf{Published statements.} The example ``Rigorous Riemann Zero
+Verification'', steps 2 and 3 and its opening line:
+\begin{quote}
+``To prove $\zeta(1/2 + 14.134725\ldots i) = 0$ rigorously:''
+
+``Result: $\zeta(s) \in [-10^{-150}, 10^{-150}] + [-10^{-150}, 10^{-150}]i$''
+
+``Since interval contains zero, zero is rigorously verified''
+\end{quote}
+
+\textbf{The defect.} This is the chapter's one claim of rigour and it fails
+twice.
+
+\emph{The logic.} An enclosure containing $0$ is a necessary condition for a
+zero in the box, never a sufficient one: it is exactly the outcome an enclosure
+produces when it is too wide to decide. Rigorous location of $\rho_1$ runs
+through a sign change of the real function $Z(t)$ over the interval --- with
+Turing's method to account for the zero count --- or through an interval Newton
+or Krawczyk step that proves existence and uniqueness. Neither is a containment
+test.
+
+\emph{The number.} Over $t \in [14.134724, 14.134726]$ the enclosure cannot be
+$10^{-150}$ wide. With $\rho_1 = 1/2 + 14.134725141734693790457\ldots i$ and
+$|\zeta'(\rho_1)| = 0.7932$, the endpoints evaluate (60-digit \texttt{mpmath})
+to $|\zeta(1/2 + 14.134724i)| = 9.06\times10^{-7}$ and
+$|\zeta(1/2 + 14.134726i)| = 6.81\times10^{-7}$. Any interval enclosure over
+that box therefore has radius at least about $7\times10^{-7}$ --- 143 orders of
+magnitude wider than printed. Shrinking the box to make the printed enclosure
+true would need a half-width near $10^{-150}$, at which point the box no longer
+contains the stated endpoints.
+
+\textbf{Disposition.} ``To prove'' becomes ``To enclose''. Step 2 now reads
+``Result: an enclosure of radius $\gtrsim 7 \times 10^{-7}$, fixed by
+$|\zeta'(\rho_1)| \approx 0.79$ across a box of half-width $10^{-6}$'' and step
+3 ``An enclosure containing zero is necessary, not sufficient; existence
+follows from a sign change of $Z(t)$, not from the enclosure''. Step 1, the
+example's title and the \texttt{arb} attribution are kept: the computation in
+step 1 is right, and \texttt{arb} does automate it.
+
+\subsection*{R33.9 --- Richardson extrapolation gains under one digit, not ten}
+
+\textbf{Published statement.} The closing line of the ground-state-energy
+example:
+\begin{quote}
+``Achieves 10 additional digits of precision.''
+\end{quote}
+
+\textbf{The defect.} The example's own error model is
+$\lambda_0(H_m) = \lambda_0(H_\infty) + c\,m^{-p} + O(m^{-2p})$ with
+$p = d_H/2 = \sqrt2/2 = 0.70711$. One Richardson step cancels the $m^{-p}$ term
+and leaves $O(m^{-2p})$. At $m = 16$ that is $16^{-p} = 0.14079$ against
+$16^{-2p} = 0.019821$: a gain of $7.103$, which is $\log_{10} 7.103 = 0.851$ of
+a decimal digit. Ten digits would require a factor of $10^{10}$, which one
+two-point extrapolation at $m = 8, 16$ with exponent $0.707$ cannot produce. (At
+$m = 8$ the same calculation gives $4.351$, or $0.639$ of a digit.)
+
+A second mismatch sits in the definition above: it quotes the post-step order as
+$O(h^{p+1})$, while this example's error model yields $O(m^{-2p})$, and
+$2p = 1.4142$ is not $p + 1 = 1.7071$. The two agree only at $p = 1$. The
+definition is left as published --- $O(h^{p+1})$ is the standard statement for
+an error series in integer powers of $h$ --- and the mismatch is recorded here
+as the reason the example's own exponent governs.
+
+\textbf{Disposition.} The line now reads ``Achieves $0.85$ of a decimal digit:
+one step trades $m^{-p}$ for $m^{-2p}$, a factor $16^{-p}/16^{-2p} = 7.10$ at
+$m = 16$ with $p = \sqrt2/2$.'' The extrapolation display is unchanged. First
+repaired in the working manuscript on 2026-10-03; recomputed here.
+
+\subsection*{R33.10 --- linear speedup stated as a result}
+
+\textbf{Published statement.}
+\begin{quote}
+``Linear speedup: 1000 cores $\rightarrow$ 1000× faster''
+\end{quote}
+
+\textbf{The defect.} Stated as an outcome of the batching scheme, with no
+measurement behind it and no accounting for the aggregation the bullet above it
+names. Perfect linear speedup is the idealisation, reached only when the serial
+fraction is zero.
+
+\textbf{Disposition.} The bullet now reads ``Linear speedup, 1000 cores
+$\rightarrow$ 1000× faster --- hypothesis; aggregation cost is not measured
+here''. The batching scheme itself is sound and unchanged. The $10^{10}$ zeros
+of the example's premise are a published external computation, not one performed
+for this book; the example does not claim otherwise and is left as written.
+
+\subsection*{R33.11 --- the distributed-Arnoldi optimum does not follow from its own bullets}
+
+\textbf{Published statement.} Theorem (Scalability of Distributed Arnoldi),
+third bullet:
+\begin{quote}
+``Optimal: $P \sim \sqrt{N}$ balances communication vs. computation''
+\end{quote}
+
+\textbf{The defect.} Taking the two costs the theorem states, communication
+$O(Nm/P)$ and computation $O(N^2/P)$, their ratio is
+$(Nm/P)/(N^2/P) = m/N$. The $P$ cancels identically, so no choice of $P$
+balances the two and $P \sim \sqrt N$ cannot be derived from them. The result is
+also labelled a theorem and carries no proof and no citation; as printed it is a
+cost model.
+
+\textbf{Disposition.} The theorem is retitled ``Scalability of Distributed
+Arnoldi --- cost model, hypothesis'' and the third bullet now reads ``These two
+have ratio $m/N$, independent of $P$: no choice of $P$ balances them, so
+$P \sim \sqrt{N}$ does not follow from them''. The two cost bullets are kept
+exactly as published, since they are what the ratio is computed from.
+
+\subsection*{R33.12 --- the 1024-processor runtime, and the 69\,TB it does not mention}
+
+\textbf{Published statement.} Final bullet of the message-passing
+implementation remark:
+\begin{quote}
+``Achieves 150-digit ground state in $\sim 1$ hour wall-clock time''
+\end{quote}
+
+\textbf{The defect.} On the chapter's own cost model --- $N^2m$ high-precision
+multiplications at $1.0\,\mu$s each, from R33.3 --- the $N = 2^{20}$, $m = 100$
+problem is $1.0995\times10^{14}$ multiplications, which over 1024 processors is
+$29.8$ hours, not one. The remark is also silent on storage: a dense
+$2^{20}\times2^{20}$ matrix at 500 bits per entry is $68.7$\,TB, i.e.\ $67$\,GB
+on each of the 1024 processors. Nor was the run performed: \texttt{mpi4py}
+appears in none of the 381 Python files, and neither does any of
+\texttt{2**20}, \texttt{1048576} or \texttt{65536}.
+
+\textbf{Disposition.} The bullet now reads ``Wall-clock time is not measured: on
+this chapter's own cost model ($N^2 m$ multiplications at $10^{-6}$\,s each) it
+is $\sim 30$ hours on 1024 cores, and the dense matrix alone is $\sim 69$\,TB.''
+The processor grid, MPI and the ScaLAPACK/PETSc recommendation are unchanged.
+
+\subsection*{R33.13 --- the complexity table's runtimes}
+
+\textbf{Published statement.} Two rows of the Computational Complexity table,
+column ``Time (150 digits)'':
+\begin{quote}
+``$N \times N$ eigenvalue \quad $O(N^2 m + m^3)$ \quad $\sim 1$ hour
+($N=2^{16}$)''
+
+``Consciousness $\ch_2$ \quad $O(N^4)$ \quad $\sim 1$ day ($N=256$ mesh)''
+\end{quote}
+
+\textbf{The defect.} Both runtimes contradict the table's own complexity column
+once the chapter's own per-operation cost is applied ($1.0\,\mu$s per
+high-precision multiplication, R33.3). For the eigenvalue row with $m = 100$ as
+the chapter prescribes, $N^2m = 4.295\times10^{11}$ multiplications is
+$4.295\times10^5$ seconds $= 119.3$ hours, a factor of 119 longer than
+``$\sim 1$ hour''. For the $\ch_2$ row, $256^4 = 4.295\times10^9$ is
+$4{,}295$ seconds $= 1.19$ hours, a factor of 20 \emph{shorter} than
+``$\sim 1$ day'' --- the two rows err in opposite directions, so no single
+machine or constant reconciles them.
+
+Separately, the complexity column is inconsistent with the chapter's own
+Theorem~\ref{thm:arith-complexity}: $O(p^2)$ for $\zeta(s)$ at one point is the
+schoolbook-multiplication count, while that theorem states multiplication as
+$O(p\log p\log\log p)$ via FFT, under which the row would be
+$\tilde{O}(p)$ per multiplication.
+
+\textbf{Disposition.} The two runtimes become $\sim 120$ hours and
+$\sim 1.2$ hours. The two $\zeta$ rows now read ``$O(p^2)$, schoolbook $M(p)$''
+and ``$O(p^2 \log t)$, schoolbook'', which is the assumption under which they
+are right. The complexity expressions and the two sub-second/10-second entries
+are unchanged.
+
+\subsection*{R33.14 --- four stale chapter cross-references}
+
+\textbf{Published statements.}
+\begin{quote}
+``For the fractal operators $H_P, H_{NP}$ from Chapter 17:''
+
+``Computing consciousness functional (Chapter 5):''
+
+``For fractal operator $H_P$ (Chapter 17), ground state energy at level $m$:''
+
+``All code examples in Chapter 31 use these libraries, available open-source.''
+\end{quote}
+
+\textbf{The defect.} All four point at the wrong chapter, a residue of
+renumbering. $H_P$ and $H_{NP}$ do not occur in Chapter~17 at all (zero matches
+in \texttt{ch17\_operator\_theory.tex}); they occur 70 times in
+Chapter~\ref{ch:p-vs-np}. The $\ch_2$ bundle functional is defined in
+Chapter~\ref{ch:consciousness}, not Chapter~5, which is the Peixoto chapter. The
+code examples are Chapter~\ref{ch:software}; Chapter~31 is the IIT chapter. The
+fourth stale pointer, ``Chapter 30 provides complete verification protocols'',
+is repaired under R33.1.
+
+\textbf{Disposition.} All four become \verb|\ref| cross-references to
+\texttt{ch:p-vs-np}, \texttt{ch:consciousness}, \texttt{ch:p-vs-np} and
+\texttt{ch:software}, so they cannot go stale again. The section label
+\texttt{sec:summary-ch29} inside this chapter is a matching residue; it is left
+alone because nothing in the book references it and a label is a target, not a
+claim.
+
+\subsection*{R33.15 --- Gauss--Kronrod and Filon timings with no implementation}
+
+\textbf{Published statements.}
+\begin{quote}
+``Typical: $10^4$ function evaluations for 150-digit result''
+
+``Use Filon quadrature for the integral, achieving 150 digits in $\sim 1$
+second.''
+\end{quote}
+
+\textbf{The defect.} Neither figure is a measurement: case-insensitive searches
+for \texttt{kronrod} and \texttt{filon} return zero of the 381 Python files in
+the companion repository. The Filon claim is additionally incompatible with the
+error term printed in the theorem it invokes: $O(h^3)$ reaches $10^{-150}$ only
+at $h \leq 10^{-50}$, which on a unit interval is at least $10^{50}$ nodes. (The
+$10^4$-evaluation figure for adaptive Gauss--Kronrod is plausible for a smooth
+integrand, since Gauss--Kronrod error falls superalgebraically; it is still not
+something this book measured.)
+
+\textbf{Disposition.} Both now carry the word hypothesis and the reason: ``---
+hypothesis; no Gauss--Kronrod routine ships with this book'' and ``---
+hypothesis; no Filon routine ships with this book, and the $O(h^3)$ error stated
+above needs $h \leq 10^{-50}$, hence $\geq 10^{50}$ nodes, for $150$ digits''.
+The quadrature rules, the node counts and the adaptive-refinement scheme are
+classical and unchanged.
+
+\subsection*{R33.16 --- verification status of this chapter}
+
+Dated 2026-12-18. Read from the companion repository and from recomputation, not
+from this chapter's prose.
+
+\begin{itemize}
+\item \textbf{PROVED (three-axiom bar): nothing in this chapter.} It cites no
+  Lean declaration and names no \texttt{.lean} file --- zero matches for either
+  in the chapter source --- so the word is not available to it. The project's
+  machine-checked standard is the \texttt{PRISTINE} gate, stated in
+  Chapter~\ref{ch:verification} and quoted in R33.1.
+\item \textbf{CLASSICAL, correct, by reference.} The power method and its
+  convergence rate, inverse iteration, the Arnoldi recursion and the Ritz
+  bound, the Euler--Maclaurin formula \emph{as corrected} under R33.5, the
+  Riemann--Siegel formula and its $\theta(t)$, the Gauss and Kronrod rules
+  including the degree-$2n-1$ exactness and the $2n+1$ node count, Filon's
+  method, interval arithmetic, and Richardson extrapolation. These are textbook
+  numerical analysis, are stated correctly, and are not claims of this
+  framework. The one proof the chapter gives --- geometric convergence of the
+  power method --- is correct as written.
+\item \textbf{RECOMPUTED AND CORRECTED.} R33.2, R33.3, R33.5, R33.6, R33.7,
+  R33.8, R33.9, R33.11, R33.13. Each is arithmetic, each was recomputed at 60
+  digits with \texttt{mpmath} for this revision, and R33.5 and R33.8 were
+  load-bearing: a $\zeta$ value wrong in the second decimal, and the chapter's
+  only assertion of rigour.
+\item \textbf{NOT MEASURED.} Every wall-clock time and evaluation count in the
+  chapter. Of this chapter's named algorithms, none appears by name in the 381
+  Python files of the companion repository --- \texttt{arnoldi},
+  \texttt{krylov}, \texttt{inverse\_iter}, \texttt{kronrod}, \texttt{filon},
+  \texttt{euler\_maclaurin} and \texttt{mpi4py} all return zero files --- and
+  the discretization sizes $2^{16}$ and $2^{20}$ appear in none. R33.4, R33.10,
+  R33.12 and R33.15 mark the four sites where a runtime or a count was presented
+  as practice.
+\item \textbf{PRECISION, as shipped.} 25 to 100 decimal digits, most often 50,
+  over 145 settings; never 150. R33.1.
+\item \textbf{UNCHANGED BY DESIGN.} The ``Why 150 Digits?'' box, including its
+  false-positive and atoms-in-the-universe comparison. It is an intuition box
+  and reads as one; no quantitative claim elsewhere in the book rests on it, and
+  replacing an author's framing with a hedge is not a correction.
+\end{itemize}

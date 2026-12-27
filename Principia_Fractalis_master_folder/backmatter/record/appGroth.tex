@@ -1,0 +1,430 @@
+\section*{Appendix Grothendieck --- The Grothendieck Bridge: Topos Theory and Consciousness Architecture}
+
+This appendix's central object, Theorem~\ref{thm:timeless_topos}, is the one
+place in the book where a named mathematical structure was asserted and then
+actually built. Between 2026-11-29 and 2026-11-30 the companion constructed the
+site, identified the topology with the one this appendix prescribes, and then
+settled the remaining two requirements \emph{negatively}. So the revision here is
+not a retreat: two of the four things this appendix needed are done, and the
+other two are closed, which is a sharper position than the published text's
+``complete proof in [the literature]'' ever was. Eight entries follow. Not one
+line of mathematics is deleted, and the register of the opening letter, the
+difficulty glyphs and the artistic sections is untouched.
+
+\medskip
+\noindent\textbf{What ``kernel-checked'' means in this part.} The family under
+\texttt{PF/Grothendieck/} is thirteen modules; \emph{seven} of them are cited
+below by theorem name and line. All thirteen contain zero \texttt{sorry}, zero
+\texttt{native\_decide} and zero \texttt{axiom} declarations, and every one has a
+current \texttt{olean} on the Legion verification tree, dated 2026-12-03. Each
+theorem cited carries an in-file \texttt{\#print axioms}, and each was read as a
+\emph{statement} --- signature and hypotheses --- and not from its name or its
+docstring. \textbf{The printed axiom lists were not
+captured in this pass}: no \texttt{PF.Grothendieck} declaration appears in
+\texttt{codex/OUTCLOSURE\_AXIOM\_CHECK\_2026-12-08.txt}, and this revision ran
+no build. The text below therefore says what each theorem \emph{states} and
+reserves the word ``proved''.
+
+\subsection*{RGroth.1 --- the topos theorem had a proof sketch whose route is closed at two of its four steps}
+
+\textbf{Published statements.} The lead-in, and the last line of the proof:
+\begin{quote}
+``We now recognize $\mathcal{T}_\infty$ as a \textbf{Grothendieck topos}:''
+
+``Complete proof in \cite{zalamea2012}, adapted to FRO context.''
+\end{quote}
+
+\textbf{The defect.} Neither sentence is supportable. ``Recognize'' names a
+derivation that was never performed, and the proof could not be in Zalamea:
+$\mathcal{T}_\infty$, $\mathcal{C}_{\text{FRO}}$ and $J_{\text{fractal}}$ are
+this book's own objects, so no external work can contain a proof about them.
+Worse, the three-step sketch beneath it is not merely incomplete. Its Step~1 is
+\emph{false}. \texttt{PF/Grothendieck/FractalLevelAlgebra\_2026\_11\_30.lean}
+places both of Step~1's sides in one category --- the topos is replaced by the
+algebra of functions on its points, which is how a Grothendieck topos is
+compared with an algebra at all --- and then measures them: the level-$k$ site's
+leaves are the $3^k$ ternary words of length $k$ and a section is freely
+specified on them, so its function algebra \texttt{LeafFun k} is commutative of
+dimension $3^k$, while $A_k$ is $M_{3^k}(\mathbb{C})$, noncommutative of
+dimension $9^k$. Two independent routes kill the isomorphism: \texttt{no\_linearEquiv}
+(line~174) rules out even a linear equivalence by rank, and \texttt{no\_algEquiv}
+(line~205) rules out an algebra equivalence by noncommutativity, dimension-free.
+The boundary is sharp --- at $k = 0$ both sides are $\mathbb{C}$ and Step~1 is
+\emph{true}, so the hypothesis $1 \leq k$ is doing work. Step~2's limit fails for
+a different reason, and a stronger one:
+\texttt{FractalLimitObstruction\_2026\_11\_30.lean} \texttt{no\_algEquiv\_substrate}
+(line~123) uses \texttt{gelfandSpectrum\_eq\_empty}
+(\texttt{PF/SubstrateNotCommutative\_r217.lean}:404), which states
+$\mathrm{Spec}(\mathcal{T}_\infty) = \emptyset$ unconditionally. A function
+algebra on a nonempty set has a character for every point; the substrate has
+none. So no site is the Gelfand dual of $\mathcal{T}_\infty$, at \emph{every}
+level including $m = 0$, for a reason that has nothing to do with dimensions.
+
+\textbf{Disposition.} ``Recognize'' becomes ``state, as a \textbf{hypothesis}'',
+and the Zalamea sentence is \emph{cut}; it is quoted above and no hedged
+replacement is written for it. A paragraph after the theorem now sets out the
+four requirements in the order the companion took them --- category, topology
+axioms, finite level, limit --- and records (1) and (2) \textbf{done} and (3) and
+(4) \textbf{obstructed}, with the two obstructions distinguished, since they are
+not the same failure. The proof sketch keeps all three of its steps and now ends
+by saying which of them is false and which is closed. \textbf{The theorem is not
+refuted}: an equivalence of categories is neither constructed nor refuted by any
+of this, and what is closed is every comparison that runs through functions on
+points --- which is the only comparison the sketch offers and the only one under
+which the two sides are comparable at all. What replaces Step~1 positively is
+also recorded in the companion and is worth more than the lost claim:
+\texttt{leafFun\_embeds\_as\_diagonal} (line~146) exhibits the level-$k$ site as
+the Gelfand dual of the \emph{diagonal MASA} of $A_k$. The site sees the
+commutative core exactly; the off-diagonal $9^k - 3^k$ dimensions, which carry
+all of the noncommutativity, are not in $\text{Sh}(\mathcal{C}_k, J_k)$ at all.
+
+\subsection*{RGroth.2 --- the covering condition, read literally, forces the trivial topology}
+
+\textbf{Published statement.} The second bullet of
+Theorem~\ref{thm:timeless_topos}, specifying the topology:
+\begin{quote}
+``$J_{\text{fractal}}$ is the Grothendieck topology generated by covers
+$\{U_i \to U\}$ satisfying the fractal coherence condition:
+$R_f(\alpha, s, U) = \sum_i R_f(\alpha, s, U_i) \cdot \Psi_{\text{RQG}}(U_i)$.''
+\end{quote}
+
+\textbf{The defect.} The displayed identity is a \emph{measure} identity and it
+presupposes, without saying so, that the pieces of a cover do not overlap. Drop
+that and the condition admits families which pay for a missing branch out of
+redundancy elsewhere: \texttt{FractalJIdentification\_2026\_11\_30.lean} exhibits
+$S = \{w1, w2, w10, w11, w12\}$, whose weights sum to
+$1/3 + 1/3 + 3 \cdot (1/9) = 1$ exactly, while $w0$ and every refinement of $w0$
+is absent, so the generated sieve pulled back along $w0 \to w$ is \emph{empty}
+(\texttt{gappy\_mass}, \texttt{gappy\_pullback\_le\_bot}). Since the two digits
+kept can be chosen at any word, transitivity carries the empty sieve to every
+object, and \texttt{literal\_reading\_forces\_trivial} (line~448) states the
+consequence exactly: a Grothendieck topology in which \emph{every} literally
+coherent family generates a covering sieve satisfies $J = \top$ --- the discrete
+topology, in which every sieve on every object covers. $\text{Sh}(\mathcal{C}_{\text{FRO}},
+\top)$ is the trivial topos, so under the literal reading the appendix's own
+theorem is vacuous. A second defect sits beside it: the published text never
+fixes $\Psi_{\text{RQG}}$, which reads as a free function and is not one.
+
+\textbf{Disposition.} The bullet and its display are unchanged. A paragraph
+after the theorem now states that the condition is a measure identity
+presupposing non-overlap, that the literal reading collapses the topology, and
+that with the side condition restored the specification is \emph{exact}:
+\texttt{fractalJ\_eq\_JFractal} (line~315) states that the topology generated by
+the coherent covers is the topology whose covering sieves contain a full level
+of refinements. The content is Kraft equality --- a prefix-free family of
+relative paths with weights summing to $1$ is a complete ternary prefix code,
+so a coherent cover must exhaust a level --- and the weight identity is
+therefore not a constraint laid on top of the covers, it \emph{is} the covering
+condition. This also supersedes the companion's first attempt:
+\texttt{fractalTopology} of \texttt{TernaryFractalSite\_2026\_11\_29.lean} is a
+genuine Grothendieck topology, but it was specified by refinement-density
+because that made the three axioms cheap, and its own scope note records that it
+was never shown equal to $J_{\text{fractal}}$. \textbf{It is scaffolding};
+\texttt{fractalJ} replaced it, and anything built on the earlier object is built
+on the wrong one. Finally, $\Psi_{\text{RQG}}$ is now stated to be forced once an
+observable is named: \texttt{FractalChurnGluing\_2026\_11\_30.lean}
+\texttt{coherentW\_const\_iff} (line~174) gives coherence at constant
+$\Psi \equiv c$ exactly when $3rc = 1$, where $r$ is the observable's scaling
+under one refinement. The substrate weight $3^{-k}$ has $r = 1/3$ and glues at
+$\Psi = 1$ (\texttt{weight\_psi\_one\_forced}, line~196); the Frobenius churn has
+$r = 3$, by \texttt{churnFrobenius\_substrateEmbedMatrix}
+(\texttt{PF/Consciousness/ChurnUHFScaling\_2026\_11\_26.lean}:160), and glues at
+$\Psi = 1/9$
+(\texttt{churn\_psi\_one\_ninth\_forced}, line~187). \textbf{$\Psi = 1$ and
+$\Psi = 1/9$ are not a contradiction and never were}: the exponent reads off the
+observable's degree in the state, $1/9 = (1/3)^2$ because churn is a squared
+distance, and the appendix's $\Psi_{\text{RQG}} \equiv 1$ is the condition for
+degree one.
+
+\subsection*{RGroth.3 --- the consciousness sheaf does not glue, and what does glue is the measure under it}
+
+\textbf{Published statements.} The second coherence axiom of
+Definition~\ref{def:consciousness_sheaf}, and the sentence that closes the
+subsection:
+\begin{quote}
+``\textbf{Gluing:} If $\{\text{ch}_2^{(i)}\}$ are consciousness fields on
+regions $\{U_i\}$ covering $U$, and they agree on overlaps, they glue to a
+global field''
+
+``Thus, \textbf{consciousness is a sheaf}. It is not a "thing" at a point but a \textbf{pattern of coherence across regions}.''
+\end{quote}
+
+\textbf{The defect.} Stated as an axiom the gluing clause is a hypothesis, and
+as a hypothesis about $\text{ch}_2$ it is false on the site this appendix itself
+constructs. \texttt{FractalCh2Gate\_2026\_11\_30.lean} computes both halves.
+The purity is a measure: \texttt{purityBelow\_additive} (line~115) states, under
+the hypothesis \texttt{w.len < n}, that the depth-$n$ purity of a word's subtree
+equals the sum over its three children, by the partition argument, so the purity
+is a section of the coherent-weight sheaf --- the appendix's own condition at
+$\Psi_{\text{RQG}} \equiv 1$. But $\text{ch}_2$ is an \emph{affine} function of
+that section, and the offset is exactly what breaks it:
+\texttt{ch2Below\_defect} (line~146) states, under the same hypothesis
+\texttt{w.len < n}, that the three children's $\text{ch}_2$ values exceed the
+parent's by precisely $2$ --- a universal constant, independent of the leaf
+amplitudes, carrying no information about the state --- whence
+\texttt{ch2Below\_not\_coherent} (line~155). \textbf{Both statements are scoped
+to a region strictly shallower than the depth the leaves are taken at}, which is
+the only depth at which a word has children inside the truncation, and the
+revised prose is scoped the same way. Summing three copies of
+the $1$ in $1 - \mathrm{Tr}(\rho_A^2)$ triples a constant that additivity
+requires to vanish. So the normalisation that puts $\text{ch}_2$ into $[0,1]$,
+and thereby lets it carry a threshold at all, is the same step that takes it off
+the sheaf.
+
+\textbf{Disposition.} The axiom and the definition are unchanged, and nothing is
+deleted but the four words ``consciousness is a sheaf'', quoted above; the
+sentence now reads that consciousness is here \emph{modelled} as a sheaf, and
+Pablo's own ``pattern of coherence across regions'' is kept verbatim. The new
+prose states both halves, because the negative half comes with a positive one
+that is better than the claim it replaces: the \emph{gate} survives even though
+$\text{ch}_2$ is not a section. \texttt{threshold\_iff\_purity}
+(\texttt{PF/Ch2ThresholdSelection.lean}:242) turns $0.95 \leq \text{ch}_2$ into
+$\text{purity} \leq 1/20$, which is a condition on a quantity that \emph{is} a
+section, so the threshold is a sublevel set of a coherent weight on the fractal
+site (\texttt{gate\_iff\_purity\_section}), attained at relative depth three on
+$27$ leaves. That is the honest form of ``consciousness is a sheaf'': the
+observable is not a section, the gate is a condition on one.
+
+\subsection*{RGroth.4 --- three attributions the appendix cannot support}
+
+\textbf{Published statements.} One cut sentence and two quotations reproduced in
+full:
+\begin{quote}
+``Complete proof in \cite{tononi2016}, reinterpreted via topos theory.''
+
+``There is a threshold—we sense it without seeing it—beyond which the familiar categories dissolve. The topos is the mathematics of this threshold.''
+\hfill --- attributed to Grothendieck
+
+``Mathematics is not a game. It is an exploration of the infinite, an encounter
+with the divine. The topos is the vessel for this encounter.''
+\hfill --- attributed to Grothendieck
+\end{quote}
+
+\textbf{The defect.} The first hands a proof of this book's own identification
+$\Phi = H^1(\mathcal{C}, \mathbb{R})$ to a \emph{Nature Reviews Neuroscience}
+review and to its four living authors. The argument above the citation is an
+analogy --- $\Phi$ is information present globally and not locally, $H^1$ is
+cochains globally non-trivial and locally trivial --- and an analogy between two
+descriptions is not a proof that the two numbers are equal. The two quotations
+are given as direct speech from a named mathematician and carry no located
+source: neither is traced to \cite{grothendieck1985}, which the bibliography
+itself lists as an unpublished manuscript, nor to any letter or text this book
+can cite. \textbf{An attribution is the one thing a revision after publication
+cannot repair}, so it is the one class corrected without hedging.
+
+\textbf{Disposition.} The Tononi sentence is \emph{cut} and quoted above. The
+proof sketch now says that \cite{tononi2016} is cited for integrated information
+theory and not for the equality, that no proof of the equality is given there or
+here, and that the identification is this book's hypothesis and not a claim of
+its authors. \textbf{Both quotations are kept}, because deleting a quotation
+hides the problem rather than fixing it; each now carries a sentence saying it is
+reproduced as unsourced. Three further quotations in this appendix are the same
+class and are \emph{not} individually marked, because nothing at those sites was
+changed: the Gehry and the Kiefer quotations, both from living authors, carry
+bibliography entries (\cite{gehry2001}, \cite{kiefer2009}) but no in-text
+citation and no located page, and the Zalamea quotation likewise names
+\cite{zalamea2012} in its attribution line without a page. Locating all five is
+owed; writing a page number this revision has not verified would be the same
+defect in a smaller font.
+
+\subsection*{RGroth.5 --- which $\text{ch}_2$ this appendix is about}
+
+\textbf{Published statement.} From the opening section:
+\begin{quote}
+``Consciousness quantification via $\text{ch}_2$ is a sheaf. The threshold
+$\text{ch}_2 = 0.95$ marks the transition between material (crystallized) and
+non-material (potential) reality''
+\end{quote}
+
+\textbf{The defect.} The symbol is overloaded and the published text does not
+say which form it means. The 2026-10-05 settlement splits them: the \emph{name}
+$\text{ch}_2$ goes to the normalised Chern--Weil density, and the
+\emph{threshold} $0.95$ goes to the entanglement form $1 - \mathrm{Tr}(\rho_A^2)$,
+which is the only one of the five that lands in $[0,1]$ and attains $0.95$. The
+Chern--Weil form cannot carry the number as written: $\mathrm{Tr}(F \wedge F)$
+is not sign-definite, and
+\texttt{PF/ChernWeilDegree4SignIndefinite\_2026\_11\_26.lean} formalises the
+degree-4 invariant as $\mathrm{pf}$, pinned to mathlib's determinant by
+\texttt{pf\_sq\_eq\_det\_on\_twoPlane} rather than posited, on exactly the
+two-plane family where this book's own witnesses $e_{12} \pm e_{34}$ live. Nor
+can the two forms be bridged.
+\texttt{PF/Ch2ChernWeilEntanglementJoin\_2026\_11\_28.lean} reports the join
+\textbf{obstructed} twice over: the Chern--Weil invariant is pinned on
+\emph{skew} matrices and the entanglement identification needs \emph{symmetric}
+ones of trace $1$, and a matrix that is both is zero
+(\texttt{skew\_and\_symm\_imp\_zero}, \texttt{no\_density\_shape\_is\_skew}), so
+there is no argument on which both halves evaluate; and on the skew class the
+matrix form is the \emph{constant} $-1/2$
+(\texttt{ch2Matrix\_eq\_neg\_half\_of\_skew}) while $\mathrm{pf}$ is surjective,
+so \texttt{pf\_is\_not\_a\_function\_of\_ch2Matrix} --- no function
+$g$ satisfies $\mathrm{pf}\,\theta = g(\text{ch2Matrix}\,\theta)$ at all.
+
+\textbf{Disposition.} Nothing is deleted. The opening paragraph now names the
+entanglement form explicitly as the referent of $\text{ch}_2$ throughout this
+appendix, says that the Chern--Weil density of the gauge-theoretic chapters
+cannot carry $0.95$, and states that the bridge between the two forms is
+obstructed, so that nothing proved here about $\text{ch}_2$ transfers to the
+Chern--Weil form. Two standing cautions are carried rather than restated: the
+clinical chapters compute none of the five forms, and their
+$\geq 0.95$ findings are a different observable again.
+
+\subsection*{RGroth.6 --- the three numerical justifications, and none of them is one}
+
+\textbf{Published statements.} Three sites:
+\begin{quote}
+``This provides a \textbf{logical justification} for the numerical value 0.95: it's the point where contradictions cease to be  meaningful, where reality "crystallizes" into consistency.''
+
+``The factor $\pi/10$ is the \textbf{transition rate} between these regimes—it governs how quickly the topos "flows" from one state to another.''
+
+$\dim(\mathcal{S}_t) = 4 - \frac{\pi}{10} \cdot \frac{1 - t}{0.05}$
+\end{quote}
+
+\textbf{The defect.} The first is circular: the consistency operator
+$\circ_{\text{ch}_2}$ above it is \emph{defined} by cases at $0.95$ and $0.85$,
+so a phase transition at $0.95$ is the definition read back, not a justification
+of it. The kernel points the other way. \texttt{PF/Ch2ThresholdSelection.lean}
+records at line~37 that the tower does not select $0.95$ --- every threshold in
+$(8/9,\,26/27]$ has first-crossing level $3$, and $26/27 - 8/9 = 2/27$ is the
+width of the band that behaves identically --- and the earlier claim that
+``$0.95$ is not a free parameter'' was withdrawn there as overstated. The second
+and third posit $\pi/10$ and then read consequences off it: the three tabulated
+dimensions $4$, $3.37$ and $\approx 1.8$ are arithmetic in the posited formula,
+not checks of it, and no topos flow is constructed anywhere in the book.
+
+\textbf{Disposition.} The first sentence is \emph{cut} and quoted above; its
+replacement states that Theorem~\ref{thm:logic_phase_transition} is a hypothesis
+whose consistency operator is posited, and records the $(8/9,\,26/27]$ band and
+the withdrawal. The theorem itself, its title and the case display are all kept.
+The second sentence is rewritten to say that the transition-rate reading is a
+hypothesis and that no topos flow is constructed. A sentence after the strata
+definition says the formula is posited --- factor, divisor and linear dependence
+alike --- and that the tabulated values are consequences of the choice. The
+absence claim is scoped to this appendix on purpose: $\pi/10$ appears in eight
+chapters of this book and this revision did not read them, so no statement is
+made here about what they do or do not derive.
+
+\subsection*{RGroth.7 --- the central thesis, and the bridge that was said to be built}
+
+\textbf{Published statements.} The Synthesis and the last three sentences of the
+Conclusion:
+\begin{quote}
+``\textbf{The Grothendieck Bridge:} Consciousness is the sheaf cohomology of the
+Timeless Field topos. The threshold $\text{ch}_2 = 0.95$ is the logical phase
+transition where paraconsistent (quantum) logic crystallizes into classical
+(material) logic. Dimensional emergence is stratification in
+$\mathcal{T}_\infty$. All physical law is topos logic in
+$\text{Sh}(\mathcal{C}_{\text{FRO}}, J_{\text{fractal}})$.''
+
+``This unifies:''
+
+``FRO completes his vision by quantifying the threshold, deriving the
+dimensions, and predicting the observable signatures.''
+
+``The bridge is built. We can now cross.''
+\end{quote}
+
+\textbf{The defect.} The thesis block is honestly introduced --- the text calls
+it the central thesis --- but each of its four clauses is one of the claims the
+entries above have just qualified, and ``This unifies'' then states the
+unification as achieved. ``Deriving the dimensions'' is the plainest error of
+the four: the dimension formula is posited (RGroth.6). And ``the bridge is
+built'' is the summary claim of the whole appendix, asserted at the one place a
+reader stops.
+
+\textbf{Disposition.} The thesis block is unchanged and nothing is cut from it.
+A sentence after it traces each clause to its theorem and marks all four as
+hypotheses, and ``This unifies:'' becomes ``What the thesis would unify, if it
+held:''. The two closing sentences are \emph{withdrawn} and quoted above; what
+replaces them says what the appendix actually adds --- a site and a topology,
+both constructed and both kernel-checked, and two obstructions where the
+equivalence was expected --- and states that the threshold is posited, the
+dimensions are not derived, and the observable signatures await measurement.
+Grothendieck's ``architecture of mind'' sentence and the whole of the artistic
+register stay.
+
+\subsection*{RGroth.9 --- the three worked dimensions, a wrong chapter pointer, and unconverted markdown}
+
+\textbf{Published wording.} \emph{At $t = 0.95$\ldots $= 4$}; \emph{At
+$t = 0.85$\ldots $4 - \pi/10\cdot2 = 3.37$}; \emph{At $t = 0.60$\ldots
+$4 - \pi/10\cdot7 \approx 1.8$}; \emph{Chapter 27 proposes EEG-based
+methods}; and the title \emph{*R\'ecoltes et Semailles*}.
+
+\textbf{Defect.} The formula printed above the three worked cases is
+$\dim(\mathcal{S}_t) = 4 - \frac{\pi}{10}\cdot\frac{1-t}{0.05}$. At $t=0.95$
+the multiplier $(1-t)/0.05$ is $1$, giving $3.686$, not $4$; at $t=0.85$ it is
+$3$, giving $3.058$, not the $3.37$ that a multiplier of $2$ would give; at
+$t=0.60$ it is $8$, giving $1.487$, not the $\approx1.8$ that a multiplier of
+$7$ would give. All three worked cases use one unit less than the displayed
+formula requires. RGroth.6 states that ``the three tabulated dimensions $4$,
+$3.37$ and $\approx1.8$ are arithmetic in the posited formula, not checks of
+it'' --- that is itself wrong, and is corrected here: they are not arithmetic
+consequences of the formula at any of the three points.
+
+Chapter~27 is Dark Energy and Hubble Expansion. The EEG measurement of
+$\text{ch}_2$ is Chapter~\ref{ch:clinical-consciousness}.
+
+The Grothendieck title was written with markdown asterisks, which \LaTeX{}
+sets as literal \texttt{*} characters. This is the same defect RF0.11 found
+across the front matter.
+
+\textbf{Revised to.} The \emph{formula}, not the worked cases. The text calls
+$t = 0.95$ the material threshold at which spacetime is full $4$D, so the
+expression must return $4$ there; with $(0.95 - t)/0.05$ in place of
+$(1 - t)/0.05$ all three printed values follow exactly --- $4$, $3.372$ and
+$1.80$ against the printed $4$, $3.37$ and $1.8$. The three worked cases were
+right and the numerator was the typo. An earlier pass of this revision had
+it backwards and changed the three values; that is reverted. A
+\texttt{\textbackslash ref} for the chapter pointer and \texttt{\textbackslash emph} for the title stand.
+
+
+\subsection*{RGroth.8 --- verification status of this appendix}
+
+Dated 2026-12-18. Read from the kernel and the dated obstruction files, not from
+this appendix's prose. Axiom lists were not captured in this pass; see the note
+at the head of this part.
+
+\begin{itemize}
+\item \textbf{DONE, requirement (1).} $\mathcal{C}_{\text{FRO}}$ is a category:
+  the poset of ternary words under prefix refinement, which is the substrate's
+  UHF tower at $3^\infty$ read as a site, not a free choice of model
+  (\texttt{PF/Grothendieck/TernaryFractalSite\_2026\_11\_29.lean}).
+\item \textbf{DONE, requirement (2), and the object changed.} The topology
+  generated by the base-3 subdivision covers discharges \texttt{top\_mem'},
+  \texttt{pullback\_stable'} and \texttt{transitive'}, is non-trivial, and
+  \emph{is} the appendix's $J_{\text{fractal}}$ once the non-overlap side
+  condition is supplied (\texttt{fractalJ\_eq\_JFractal},
+  \texttt{FractalJIdentification\_2026\_11\_30.lean}:315). The presheaf of
+  coherent weights is a sheaf on it (\texttt{isSheaf\_fractalJ},
+  \texttt{FractalJSheaf\_2026\_11\_30.lean}:188). \textbf{The earlier
+  \texttt{fractalTopology} is scaffolding} and must not be cited for this.
+\item \textbf{OBSTRUCTED, requirement (3).} $A_k \cong \text{Sh}(\mathcal{C}_k,
+  J_k)$ fails for every $k \geq 1$, by rank and by noncommutativity
+  independently; true at $k = 0$. What holds instead is a positive result: the
+  site is the Gelfand dual of the diagonal MASA of $A_k$ (RGroth.1).
+\item \textbf{OBSTRUCTED, requirement (4).} $\mathrm{Spec}(\mathcal{T}_\infty) =
+  \emptyset$, so the substrate is not the function algebra of any site, at every
+  level. \emph{Not a refutation of the theorem}: nothing here constructs or
+  refutes an equivalence of categories.
+\item \textbf{CONDITIONAL, and it is the honest form of the gluing claim.} The
+  observables glue if and only if the quantity is additive across subdivision
+  --- a measure. The purity is one and glues; the churn is one at $\Psi = 1/9$;
+  $\text{ch}_2$ is not one and never glues, by a defect of exactly $2$
+  (RGroth.3). \textbf{Gluing is not achieved for $\text{ch}_2$} and this
+  appendix no longer says it is.
+\item \textbf{SETTLED, not a tension.} $\Psi = 1$ and $\Psi = 1/9$ are the
+  coherence weights of two different observables, forced by $3rc = 1$ (RGroth.2).
+\item \textbf{OBSTRUCTED, and it bears on this appendix's symbol.} The
+  Chern--Weil $\leftrightarrow$ entanglement join, 2026-11-28 (RGroth.5). The
+  $\text{ch}_2$ of this appendix is the entanglement form only.
+\item \textbf{ASSERTED.} Theorem~\ref{thm:consciousness_cohomology}
+  ($\Phi = H^1$), Theorem~\ref{thm:logic_phase_transition}, the paraconsistent
+  topos and its consistency operator, Definition~\ref{def:materiality_threshold},
+  Proposition~\ref{prop:graded_existence}, the strata dimension formula and the
+  dimensional ladder. No Lean module addresses any of them.
+\item \textbf{UNSOURCED, five quotations.} RGroth.4. Two are marked in the text;
+  three are recorded there and not marked, nothing at those sites having changed.
+\item \textbf{NOT TOUCHED.} The artistic sections, the opening letter, the
+  difficulty glyphs and the margin-icon legend. Tarkovsky, Gehry and Kiefer are
+  read as threshold-dwellers, which the text presents as reading and not as
+  physics, and this revision leaves that register alone.
+\end{itemize}

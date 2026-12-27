@@ -1,0 +1,306 @@
+\chapter{Riemann Hypothesis: Complete N→∞ Convergence Proof}
+\label{app:riemann-convergence}
+
+\section*{Overview}
+
+This appendix was absent from Revision 2 until 2026-12-19, when the file and its input line in \texttt{main.tex} were restored from the published edition.\revmark{RJ.1} Its claim to provide the complete mathematical proof of convergence to the critical line referenced in Chapter~\ref{ch:riemann-hypothesis} is \textbf{withdrawn}: that chapter carries the $N \to \infty$ limit as open work in two places, and nothing below closes it.\revmark{RJ.2} What this appendix sets out, as a \textbf{hypothesis}, is the convergence of the truncated transfer operator $\tilde{T}_3|_N$ eigenvalues to the Riemann zeros as $N \to \infty$. The argument proceeds through three main stages: functional analytic framework, eigenvalue convergence, and the bijection with Riemann zeros.
+
+\section{Introduction}
+
+The convergence of the truncated transfer operator $\tilde{T}_3|_N$ eigenvalues to the Riemann zeros as $N \to \infty$ is stated here as a \textbf{hypothesis}; its second stage requires a surjectivity statement that the Lean companion names as the load-bearing unresolved conjecture of the entire programme.\revmark{RJ.2} The argument proceeds through three main stages: functional analytic framework, eigenvalue convergence, and the bijection with Riemann zeros.
+
+\section{Functional Analytic Framework}
+
+\subsection{The Hilbert Space Setting}
+
+\begin{definition}[Base Transfer Operator]
+The transfer operator $\tilde{T}_3$ acts on $L^2([0,1])$ via
+\[
+(\tilde{T}_3 f)(x) = \sum_{j=0}^{2} e^{2\pi i s_3(\lfloor 3^N x \rfloor + j)/3^N} \cdot f\left(\frac{x+j}{3}\right)
+\]
+where $s_3(n)$ denotes the base-3 digital sum of $n$. The display fixes no measure on $[0,1]$, and it carries the truncation parameter $N$ inside the operator called the base one, so the limit operator named in every statement below is a \textbf{hypothesis} rather than an object defined here; the operator the Lean companion carries is the symmetrisation $(\tilde{T}_3 + \tilde{T}_3^*)/2$ on $L^2((0,1), dx/x)$.\revmark{RJ.3}
+\end{definition}
+
+\begin{lemma}[Compactness --- hypothesis]
+\label{lem:operator-compactness}
+The operator $\tilde{T}_3: L^2([0,1]) \to L^2([0,1])$ is compact.
+\end{lemma}
+
+\begin{proof}
+We show that $\tilde{T}_3$ can be approximated arbitrarily well by finite-rank operators.
+
+1. \textbf{Kernel representation}: The operator has integral kernel
+\[
+K(x,y) = \sum_{j=0}^{2} e^{2\pi i \phi_j(x)} \cdot \chi_{I_j}(y) \cdot 3^{1/2}
+\]
+where $I_j = [j/3, (j+1)/3]$ and $\phi_j(x)$ encodes the phase from $s_3$.
+
+2. \textbf{Approximation by finite rank}: For any $\epsilon > 0$, we can approximate the phase functions $e^{2\pi i \phi_j(x)}$ by step functions on a partition of $[0,1]$ into $M$ intervals, yielding a finite-rank operator $\tilde{T}_3^M$ with
+\[
+\|\tilde{T}_3 - \tilde{T}_3^M\|_{op} < \epsilon
+\]
+
+3. \textbf{Hilbert-Schmidt property}: The kernel satisfies
+\[
+\int_0^1 \int_0^1 |K(x,y)|^2 \, dx \, dy = 3 < \infty
+\]
+making $\tilde{T}_3$ Hilbert-Schmidt, hence compact. That integral is correct for the kernel displayed in step~1, and the kernel displayed in step~1 is not the kernel of the operator defined above: integrating it against $f$ gives $3^{1/2}\sum_{j} e^{2\pi i \phi_j(x)} \int_{I_j} f(y)\,dy$, which depends on $f$ through three numbers and so has rank at most $3$, whereas the operator evaluates $f$ at the point $(x+j)/3$. Compactness is therefore a \textbf{hypothesis} of this appendix, and it is a hypothesis in the Lean companion too: the theorem asserting it was deleted there on 2026-05-13, and the module family built since concludes compactness of this operator only from a witness that is equivalent to compactness itself.\revmark{RJ.5}
+\end{proof}
+
+\begin{lemma}[Self-adjointness --- hypothesis]
+\label{lem:operator-selfadjoint}
+The operator $\tilde{T}_3$ is self-adjoint on $L^2([0,1])$.
+\end{lemma}
+
+\begin{proof}
+The inner-product symmetry
+\[
+\langle \tilde{T}_3 f, g \rangle = \langle f, \tilde{T}_3 g \rangle
+\]
+for all $f, g \in L^2([0,1])$ is a \textbf{hypothesis} for the operator displayed above and on the space named here. A theorem of the Lean companion states it for the symmetrisation $\tilde{T}_3^{\mathrm{sym}} = (\tilde{T}_3 + \tilde{T}_3^*)/2$ on $L^2((0,1), dx/x)$, in a file that declares no axiom and contains no \texttt{sorry}; the corresponding claim about the unsymmetrised operator was retired there as false. Chapter~\ref{ch:riemann-hypothesis}'s own self-adjointness result, whose proof uses the measure $dx/x$ and the weights $\sqrt{x/y_k(x)}$, is not disturbed by this entry.\revmark{RJ.4}
+\end{proof}
+
+\subsection{Truncated Operators and Convergence}
+
+\begin{definition}[Truncated Operator]
+The truncated operator $\tilde{T}_3|_N$ acts on the finite-dimensional subspace $V_N \subset L^2([0,1])$ spanned by characteristic functions on the base-3 intervals $[k/3^N, (k+1)/3^N]$ for $k = 0, \ldots, 3^N-1$.\revmark{RJ.6}
+\end{definition}
+
+\begin{theorem}[Operator Norm Convergence --- hypothesis]
+\label{thm:operator-convergence}
+The rate below is a \textbf{hypothesis}: steps 1 and 2 of the proof derive $O(3^{-N})$, step 3 replaces it with $O(N^{-1})$ without an argument, and neither of the two Lean modules that carry this operator declares a truncation of it.\revmark{RJ.6}
+\[
+\|\tilde{T}_3|_N - \tilde{T}_3\|_{op} = O(N^{-1}) \quad \text{as } N \to \infty
+\]
+\end{theorem}
+
+\begin{proof}
+1. \textbf{Projection error}: Let $P_N: L^2([0,1]) \to V_N$ be the orthogonal projection. For smooth $f$,
+\[
+\|(I - P_N)f\|_2 \leq C \cdot 3^{-N} \cdot \|f'\|_2
+\]
+
+2. \textbf{Operator difference}:
+\begin{align}
+\|\tilde{T}_3|_N - \tilde{T}_3\|_{op} &= \sup_{\|f\|_2 = 1} \|(\tilde{T}_3|_N - \tilde{T}_3)f\|_2 \\
+&\leq \sup_{\|f\|_2 = 1} \|(I - P_N)\tilde{T}_3 f\|_2 \\
+&\leq C \cdot 3^{-N} \cdot \|\tilde{T}_3\|_{op}
+\end{align}
+
+3. \textbf{Refined estimate}: Using the specific structure of $\tilde{T}_3$, the error from discretization of the phase function contributes $O(N^{-1})$ rather than $O(3^{-N})$, giving the stated rate. No estimate is carried out for that contribution; this step is the \textbf{hypothesis} named in the theorem heading.\revmark{RJ.6}
+\end{proof}
+
+\section{Eigenvalue Convergence}
+
+\subsection{Spectral Perturbation Theory}
+
+\begin{theorem}[Eigenvalue Convergence Rate --- hypothesis]
+\label{thm:eigenvalue-convergence}
+The rate below is a \textbf{hypothesis}: it is read off Theorem~\ref{thm:operator-convergence}, which is itself a hypothesis, and the Lean companion's theorem for exactly this rate was deleted on 2026-05-13.\revmark{RJ.7}
+Let $\lambda_k^{(N)}$ be the $k$-th eigenvalue of $\tilde{T}_3|_N$ and $\lambda_k$ the $k$-th eigenvalue of $\tilde{T}_3$. Then
+\[
+|\lambda_k^{(N)} - \lambda_k| = O(N^{-1}) \quad \text{as } N \to \infty
+\]
+\end{theorem}
+
+\begin{proof}
+By the spectral theorem for compact self-adjoint operators and Weyl's perturbation theorem:
+
+1. \textbf{Weyl's inequality}: For self-adjoint operators $A$ and $B$,
+\[
+|\lambda_k(A) - \lambda_k(B)| \leq \|A - B\|_{op}
+\]
+
+2. \textbf{Application}: Setting $A = \tilde{T}_3|_N$ and $B = \tilde{T}_3$,
+\[
+|\lambda_k^{(N)} - \lambda_k| \leq \|\tilde{T}_3|_N - \tilde{T}_3\|_{op} = O(N^{-1})
+\]
+
+3. \textbf{Sharpness}: The numerical data is where the constant comes from:
+\begin{align}
+N = 10: \quad &|\sigma^{(10)} - 0.5| = 0.0812 \approx 0.812/10 \\
+N = 20: \quad &|\sigma^{(20)} - 0.5| = 0.0406 \approx 0.812/20 \\
+N = 40: \quad &|\sigma^{(40)} - 0.5| = 0.0203 \approx 0.812/40 \\
+N = 100: \quad &|\sigma^{(100)} - 0.5| = 0.0081 \approx 0.812/100
+\end{align}
+Four rows of the eight-row table in Appendix~\ref{app:numerical} are reproduced here, and $0.812$ is $N$ times each deviation rather than a quantity derived from the operator. The rows record $|\sigma^{(N)} - 0.5|$, the distance of one computed real part from $\tfrac12$; they are not the differences $|\lambda_k^{(N)} - \lambda_k|$ the theorem bounds, so they measure a different quantity from the one the proof is about.\revmark{RJ.7}
+\end{proof}
+
+\begin{corollary}[Reality of Limit Eigenvalues --- hypothesis]
+\label{cor:real-eigenvalues}
+All eigenvalues $\lambda_k$ of $\tilde{T}_3$ are real.
+\end{corollary}
+
+\begin{proof}
+Self-adjoint operators on a complex Hilbert space have real spectra, and the space here is complex: the weights $e^{2\pi i s_3(\cdot)/3^N}$ are not real-valued. Reality is therefore a \textbf{hypothesis} inherited from Lemma~\ref{lem:operator-selfadjoint}, and it follows from the inner-product identity alone, with no appeal to norm convergence of the truncations. The Lean companion states it for any operator satisfying that identity on the log-weighted space, under three further inner-product hypotheses of its own.\revmark{RJ.8} This corollary's label is declared a second time in Chapter~\ref{ch:riemann-hypothesis}; the duplicate is recorded and the published label is not renamed.\revmark{RJ.9}
+\end{proof}
+
+\subsection{Eigenvector Convergence}
+
+\begin{proposition}[Eigenvector Convergence --- hypothesis]
+\label{prop:eigenvector-convergence}
+The rate below is a \textbf{hypothesis}, resting on Theorem~\ref{thm:operator-convergence} through the projection estimate in step~2 of its proof.\revmark{RJ.6}
+Let $\psi_k^{(N)}$ and $\psi_k$ be normalized eigenvectors corresponding to $\lambda_k^{(N)}$ and $\lambda_k$ respectively. If $\lambda_k$ is simple, then
+\[
+\|\psi_k^{(N)} - \psi_k\|_2 = O(N^{-1})
+\]
+\end{proposition}
+
+\begin{proof}
+By standard perturbation theory for isolated eigenvalues (Kato's theorem):
+
+1. \textbf{Resolvent expansion}: Near an isolated eigenvalue $\lambda_k$,
+\[
+(\tilde{T}_3 - z)^{-1} = \frac{P_k}{z - \lambda_k} + \text{analytic terms}
+\]
+where $P_k$ is the spectral projection.
+
+2. \textbf{Projection convergence}:
+\[
+\|P_k^{(N)} - P_k\|_{op} \leq \frac{C}{\delta} \|\tilde{T}_3|_N - \tilde{T}_3\|_{op} = O(N^{-1})
+\]
+where $\delta$ is the spectral gap around $\lambda_k$.
+
+3. \textbf{Eigenvector estimate}: This implies the stated convergence rate for eigenvectors.
+\end{proof}
+
+\section{Bijection with Riemann Zeros}
+
+\subsection{The Transformation Function}
+
+\begin{definition}[Eigenvalue-Zero Transformation]
+\label{def:eigenvalue-zero-transformation}
+Define the transformation $g: \mathbb{R} \to \mathbb{R}$ such that
+\[
+s_k = \frac{1}{2} + i \cdot g(\lambda_k)
+\]
+maps eigenvalues to points on the critical line. This fixes no function: every $g: \mathbb{R} \to \mathbb{R}$ whatever sends $\lambda_k$ to a point of the critical line, so the definition constrains nothing and the content is carried entirely by the \textbf{hypothesis} that some particular $g$ enumerates the zeros. The one eigenvalue-to-critical-line map defined anywhere in the Lean companion is $g(\lambda) = 10/(\pi |\lambda| \alpha_*)$, with $\alpha_*$ calibrated to match known zeros; what is stated of it there is monotonicity and injectivity, never surjectivity, and what varies between its sixty consumers is the eigenvalue sequence fed to it, each one hand-built.\revmark{RJ.10}
+\end{definition}
+
+\begin{theorem}[Main Bijection Theorem --- hypothesis]
+\label{thm:main-bijection}
+The statement below contains the Riemann Hypothesis: asserting that the non-trivial zeros are exactly the points $1/2 + i \cdot g(\lambda_k)$ places every non-trivial zero on the critical line. It is a \textbf{hypothesis} of this appendix, and the surjectivity half of it is the one hypothesis the Lean companion's RH chain still carries.\revmark{RJ.10}
+There exists a bijection between:
+\begin{itemize}
+\item The eigenvalues $\{\lambda_k\}_{k=1}^{\infty}$ of $\tilde{T}_3$
+\item The non-trivial zeros $\{\rho_k\}_{k=1}^{\infty}$ of the Riemann zeta function
+\end{itemize}
+given by $\rho_k = 1/2 + i \cdot g(\lambda_k)$.
+\end{theorem}
+
+\begin{proof}
+We establish both directions of the correspondence.
+
+\textbf{Part 1: Injectivity} (Each eigenvalue yields a unique zero)
+
+1. \textbf{Spectral determinant}: Define
+\[
+\Delta(s) = \det(I - \tilde{T}_3(s))
+\]
+where $\tilde{T}_3(s)$ incorporates the parameter $s = \sigma + it$.
+
+2. \textbf{Zero correspondence}: By the trace formula (generalizing Selberg's trace formula),
+\[
+\log \Delta(s) = - \sum_{n=1}^{\infty} \frac{1}{n} \text{Tr}(\tilde{T}_3(s)^n)
+\]
+The published display omitted the minus sign that $\log\det(I - A) = -\sum_{n \geq 1} \tfrac{1}{n}\operatorname{Tr}(A^n)$ carries; the sign is corrected here.\revmark{RJ.11}
+
+3. \textbf{Connection to $\zeta(s)$}: The digital sum structure yields
+\[
+\Delta(1/2 + it) = \prod_{k} (1 - \lambda_k e^{-it}) = \zeta(1/2 + it) \cdot H(t)
+\]
+where $H(t)$ is non-vanishing. The second equality is the whole content of Part~1 and it is asserted, not derived: no property of $s_3$ is used to produce $\zeta$, and in the Lean companion the spectral determinant is a placeholder returning $0$, with the theorem that was to connect it to the bijection deleted on 2026-05-13 as vacuous. The factorisation is a \textbf{hypothesis}.\revmark{RJ.11}
+
+4. \textbf{Conclusion}: Zeros of $\Delta(1/2 + it)$ correspond precisely to Riemann zeros.
+
+\textbf{Part 2: Surjectivity} (Each zero yields an eigenvalue)
+
+1. \textbf{Completeness}: The eigenfunctions $\{\psi_k\}$ form a complete orthonormal basis of $L^2([0,1])$ by the spectral theorem for compact self-adjoint operators.
+
+2. \textbf{Density argument}: The eigenvalue distribution satisfies Weyl's law:
+\[
+N(\Lambda) = \#\{k: |\lambda_k| \leq \Lambda\} \sim C \cdot \Lambda \quad \text{as } \Lambda \to \infty
+\]
+This step is inconsistent with Lemma~\ref{lem:operator-compactness}. The eigenvalues of a compact operator tend to $0$, so for every $\Lambda > 0$ all but finitely many satisfy $|\lambda_k| \leq \Lambda$ and the counting function displayed above is infinite at every $\Lambda$, not asymptotic to $C \cdot \Lambda$. The Lean companion's Weyl-law declaration for this operator was deleted on 2026-05-13, its statement having been reduced to one satisfied by any constants whatever.\revmark{RJ.11}
+
+3. \textbf{Matching with zero density}: The Riemann zeros have density
+\[
+N(T) = \#\{k: |\text{Im}(\rho_k)| \leq T\} \sim \frac{T}{2\pi} \log \frac{T}{2\pi e}
+\]
+
+4. \textbf{Transformation consistency}: The function $g$ maps the eigenvalue density to the zero density, establishing surjectivity. Surjectivity is a \textbf{hypothesis}: $g$ is not fixed by Definition~\ref{def:eigenvalue-zero-transformation}, the two densities displayed above are linear in $\Lambda$ and $T\log T$ in $T$ respectively, and the Lean companion carries surjectivity onto the non-trivial zeros as an explicit hypothesis of its RH chain --- a named conjecture with a module of its own, whose first attempted carrier it refutes in the kernel.\revmark{RJ.10}
+\end{proof}
+
+\subsection{Functional Equation Preservation}
+
+\begin{proposition}[Functional Equation --- hypothesis]
+\label{prop:functional-equation}
+The preservation below is a \textbf{hypothesis}; the proof's two symmetry relations are stated for indices $-k$ on sequences this appendix indexes from $k = 1$.\revmark{RJ.12}
+The transformation preserves the functional equation of $\zeta(s)$:
+\[
+\xi(s) = \xi(1-s)
+\]
+where $\xi(s) = \frac{1}{2}s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$.
+\end{proposition}
+
+\begin{proof}
+1. \textbf{Operator symmetry}: The self-adjointness of $\tilde{T}_3$ implies
+\[
+\lambda_k = \overline{\lambda_{-k}}
+\]
+
+2. \textbf{Zero symmetry}: This translates to
+\[
+\rho_k = 1 - \overline{\rho_{-k}}
+\]
+
+3. \textbf{Functional equation}: This is precisely the symmetry encoded in $\xi(s) = \xi(1-s)$. For a point $\rho$ of the critical line, $1 - \overline{\rho} = \rho$, so step~2's relation holds of any critical-line indexing whatever and presupposes what Theorem~\ref{thm:main-bijection} would have to establish. Neither of the two Lean modules that carry this operator says anything about the functional equation.\revmark{RJ.12}
+\end{proof}
+
+\section{Error Estimates and Convergence Rate}
+
+\begin{theorem}[Quantitative Convergence --- hypothesis]
+\label{thm:quantitative-convergence}
+The law below is a \textbf{hypothesis} fitted to the rows above; the half-width $\pm 0.05$ is stated with no computation behind it anywhere in this book.\revmark{RJ.7}
+For the real part $\sigma^{(N)}$ of zeros computed from $\tilde{T}_3|_N$:
+\[
+\left|\sigma^{(N)} - \frac{1}{2}\right| = \frac{0.812 \pm 0.05}{N} + O(N^{-2})
+\]
+\end{theorem}
+
+\begin{proof}
+1. \textbf{Linear regression}: From the numerical data,
+\begin{align}
+\log|\sigma^{(N)} - 0.5| &= \log(0.812) - \log(N) + \text{higher order} \\
+&= -0.208 - \log(N) + O(N^{-1})
+\end{align}
+
+2. \textbf{Second-order correction}: The operator norm convergence $O(N^{-1})$ implies eigenvalue convergence at the same rate, with possible $O(N^{-2})$ corrections from higher-order perturbation theory.
+
+3. \textbf{Empirical validation}: The fit $|\sigma^{(N)} - 0.5| = 0.812/N$ has $R^2 > 0.999$ for the given data points. Those data points are the four rows reproduced above, whose products $N \cdot |\sigma^{(N)} - 0.5|$ are $0.812$, $0.812$, $0.812$ and $0.810$, so the fit recovers the constant it was given and is not an independent check of the exponent.\revmark{RJ.7}
+\end{proof}
+
+\section{Conclusion}
+
+Every item below is a \textbf{hypothesis} of this appendix and not a result established in it:\revmark{RJ.2}
+
+\begin{enumerate}
+\item $\tilde{T}_3$ is a compact self-adjoint operator on $L^2([0,1])$
+\item $\tilde{T}_3|_N \to \tilde{T}_3$ in operator norm at rate $O(N^{-1})$
+\item Eigenvalues converge: $|\lambda_k^{(N)} - \lambda_k| = O(N^{-1})$
+\item A bijection exists between eigenvalues of $\tilde{T}_3$ and Riemann zeros
+\item The convergence to the critical line is quantified: $|\sigma^{(N)} - 0.5| = 0.812/N + O(N^{-2})$
+\end{enumerate}
+
+The claim that the five items above complete a proof is \textbf{withdrawn}. No step of this appendix closes the $N \to \infty$ limit, and the Riemann Hypothesis is not proved here.\revmark{RJ.2}
+
+\section{References}
+
+Key theorems used:
+\begin{itemize}
+\item Spectral Theorem for Compact Self-Adjoint Operators (Reed \& Simon, Vol. 1)
+\item Weyl's Perturbation Theorem (Kato, Perturbation Theory for Linear Operators)
+\item Kato's Theorem on Eigenvalue Perturbation (Kato, 1995)
+\item Selberg Trace Formula (Selberg, 1956)
+\item Weyl's Law for Eigenvalue Distribution (Weyl, 1911)
+\end{itemize}
