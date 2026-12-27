@@ -917,3 +917,91 @@ being written by hand, not generated.
 3. Remaining book judgement calls: appB's third mass-gap figure `0.7329 GeV`,
    appC's `Tr(F Fᵀ)` sign, ch25's abelian 4-fold label, appH↔appC scale
    reconciliation, ch03:313-320's `Δ_P` vs `Δ` notation collision.
+
+---
+
+# Legion — 2026-12-26, Revision 2 source is in master
+
+**`origin/master` = `fa85ff7ea02fa40285351034ba19046a3a439a4b`** (verified by
+`git ls-remote`). Two commits:
+
+- `042cac377` — Revision 2 source replaces the master manuscript folder
+  (172 files, +68,403 / -13,658)
+- `fa85ff7ea` — the Grothendieck appendix duplicated every bibliography key
+  it declared (RGroth.10)
+
+## What changed, and why it matters to anyone editing the book
+
+`Principia_Fractalis_master_folder/` **no longer holds master's old
+manuscript.** It now holds Revision 2's tree — the one with the revision
+markers and the per-chapter Record of Revisions. Before this commit that folder
+had **zero** revmarks while `README:252` called it "revision 2", and Revision
+2's source existed only on Legion's WSL at `/home/xluxx/pf-rev2-20261213`,
+never in git. The repository shipped a revision-2 PDF beside source that could
+not produce it.
+
+The folder's own build now reproduces the committed `main.pdf` exactly:
+**1,453 pages, 14,297,384 bytes, 0 errors, 0 undefined control sequences,
+0 undefined citations, 0 undefined references.**
+
+**Build recipe changed — the index was empty for every build ever run.** The
+manuscript loads `makeidx`, calls `\makeindex`, prints `\printindex`, and
+carries 127 live `\index` entries, but no recipe had a `makeindex` pass, so
+`main.ind` never existed. The recipe is now:
+
+    pdflatex main && bibtex main && makeindex main \
+      && pdflatex main && pdflatex main && pdflatex main
+
+Four pdflatex passes, not three. README has it.
+
+## Checked against Acer before pushing
+
+Acer (`xluxx-Nitro-AN515-58`, up 5 days, idle) had 29 uncommitted files, of
+which 27 are `.pre-*` / `.before-*` backups or vendored directories and one is
+`verify_l4l.sh`. Two branches carried unpushed manuscript commits —
+`lean/hygiene-tokens-2026-12-19` and `lean/acer-runner-switch-2026-11-20`,
+touching `ch07_constants.tex` (+95/-20) and `ch09_spectral_unity.tex`.
+
+**Both are subsumed by Revision 2 and nothing was lost.** Acer's ch07 work
+marked the fine-structure theorem "SUPERSEDED" and reconciled the heuristic
+`R_f(1,2) ~ 0.0233812` against the Lean-proved `-pi^2/12`; Revision 2's R7.11
+does the same reconciliation, **retitles** the theorem to "Resonance at
+alpha = 1", marks it refuted, and withdraws the downstream "Fine Structure
+Running" prediction. Acer's ch09 edit removed the phrase "complete resolution";
+Revision 2 removes it and adds "*It does not prove P != NP*" with the withdrawn
+gap figure and a pointer to R9.7.
+
+Acer's local `master` is **283 behind** `origin/master` with nothing ahead.
+Rebase before touching the manuscript.
+
+## Deliberate retentions — do not "fix" these
+
+The build reports **4 multiply-defined labels and 2 duplicate destinations**,
+and all of them are decisions the book made on purpose:
+
+- `cor:real-eigenvalues` is declared twice. `appJ_riemann_convergence.tex`
+  states in its own text that "the duplicate is recorded and the published label
+  is not renamed" (RJ.9).
+- Chapter 9's local `thebibliography` is "retained as printed" (R9.15), which is
+  where `odlyzko1987` and `riemann1859` come from.
+
+The Grothendieck appendix's local bibliography **was** removed in `fa85ff7ea`
+(RGroth.10) on Pablo's instruction: all twelve of its keys already existed in
+`bibliography.bib`, and under `gehry2001` the two lists named **different
+books** — local "Conversations with Frank Gehry, Knopf" versus central
+"Friedman, Gehry Talks, Thames & Hudson" — while the appendix quotes Gehry,
+a living author, through that entry. The full list is reproduced inside
+RGroth.10 so nothing is hidden.
+
+## Still owed
+
+- The Gehry and Kiefer quotations have no located page and no in-text citation
+  (RGroth.4 owes "locating all five"). **Do not add a citation to close this** —
+  RGroth.4's own reasoning is that writing an unverified page number "would be
+  the same defect in a smaller font", and adding an unverified `\cite` is that
+  same class.
+- Indexing stops after chapter 6: 102 of the 127 `\index` entries are in
+  ch01-ch06. Authoring gap, not a defect.
+- `ch32` has had one revision pass, not an exhaustive one; its own record says so.
+- Two sites were left as published because they have more than one reading, and
+  are named in RF0.18 rather than guessed at.
