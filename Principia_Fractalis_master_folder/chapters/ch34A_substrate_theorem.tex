@@ -2411,9 +2411,20 @@ result. What is invariant across all four measurements, and is the claim
 that matters, is exit $0$ with zero \texttt{sorryAx} and zero project
 axioms. Measured the same day over the whole tree with comments and string
 literals stripped: \textbf{10{,}930} \texttt{.lean} files, \textbf{zero}
-occurrences of \texttt{sorry} in code, \textbf{zero} \texttt{sorryAx}, and
-\textbf{zero} project axioms anywhere in the import
-closure.\revmark{R34.16}
+occurrences of \texttt{sorry} in code and \textbf{zero}
+\texttt{sorryAx}.\revmark{R34.16}
+
+\noindent\emph{Project axioms, with the scope stated.} \textbf{Zero in the
+import closure} --- that is what the build checks, what every zero-axiom claim
+in this book means, and the figure that matters, since a theorem can depend only
+on what it imports. A reader grepping the whole tree will nonetheless find
+\textbf{21}, all of them in a single root module,
+\texttt{IntervalArithmetic.lean}, which \emph{nothing imports}: not
+\texttt{PF.lean}, not any module in the live tree. Eleven are numerical
+interval bounds on $\pi$ and the logarithms; ten are framework statements, of
+which three are refuted and are documented as eliminated in
+\texttt{PF/IntervalArithmetic.lean}. They are named here rather than left for
+the grep to find.\revmark{R34.17}
 
 \paragraph{Verification status addendum: the three joins (2026-12-03).}
 \label{par:three-joins-addendum}

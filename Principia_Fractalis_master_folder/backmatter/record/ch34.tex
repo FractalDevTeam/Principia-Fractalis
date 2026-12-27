@@ -671,3 +671,42 @@ one that is undefined.
 \textbf{Not changed.} R34.6's finding on the printed gap stands as recorded. The
 $\Delta$ line here is written as $g_P - g_{NP}$ with ``$\approx$'' before its
 decimal, which is the same correction R21.13 applied in the source chapter.
+
+\subsection*{R34.17 --- the axiom count needed its scope, and a deletion needed undoing}
+
+\textbf{Published wording.} The currency note above read, in one sentence:
+\emph{``Measured the same day over the whole tree with comments and string
+literals stripped: 10{,}930 \texttt{.lean} files, zero occurrences of
+\texttt{sorry} in code, zero \texttt{sorryAx}, and zero project axioms anywhere
+in the import closure.''}
+
+\textbf{Defect.} The last clause is correctly scoped to the import closure and
+the three before it are tree-wide, so the sentence invites a reader to take all
+four as tree-wide. They are not the same measurement. A referee who greps the
+tree for \texttt{axiom} finds \textbf{21}, and a book that did not say so first
+looks as though it had something to hide.
+
+The 21 are all in one root module, \texttt{IntervalArithmetic.lean}, which
+nothing imports --- not \texttt{PF.lean}, not any module in the live tree ---
+so no theorem in this book depends on any of them, and the closure figure of
+zero is exact. Eleven are numerical interval bounds on $\pi$ and the
+logarithms. Ten are framework statements, of which three --- an axiom of type
+\texttt{True}, one that is mathematically false, and one too general to hold ---
+are refuted and documented as eliminated in \texttt{PF/IntervalArithmetic.lean}.
+
+\textbf{A correction to this revision's own history.} During this revision the
+module was \emph{deleted}, in a commit whose message said it ``published three
+axioms the project has itself refuted''. It published twenty-one. The count in
+that message was wrong, the eleven numerical bounds were not refuted anything,
+and of those eleven the replacement module proves only the $\log 3$ bounds, so
+the $\pi$ and $\log 2, 4, 5, 6$ bounds left the tree for no stated reason. The
+deletion broke nothing --- the only modules importing the root are archived
+orphans --- and it was not needed for any claim this book makes, since every
+zero-axiom claim here is build-scoped and was already true. The module is
+\textbf{restored}. The project's own remedy for an unwanted axiom is to prove it
+away, as was done for the three; removing the file was not that.
+
+\textbf{Revised to.} The census sentence now separates the two measurements: the
+tree-wide counts of \texttt{sorry} and \texttt{sorryAx}, and then the axiom
+count with its scope given --- zero in the closure, 21 in an unimported root
+module, named and characterised in place.
