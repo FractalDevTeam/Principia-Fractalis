@@ -22867,6 +22867,87 @@ it backwards and changed the three values; that is reverted. A
 \texttt{\textbackslash ref} for the chapter pointer and \texttt{\textbackslash emph} for the title stand.
 
 
+\subsection*{RGroth.10 --- the local bibliography duplicated every key it declared, and one key named two different books}
+
+\textbf{Published wording.} The appendix closed with its own
+\texttt{thebibliography} list of twelve entries, reproduced here in full so that
+removing it hides nothing:
+
+\begin{quote}\small
+A. Grothendieck, \textit{R\'ecoltes et Semailles}, unpublished manuscript,
+1985--1986. \textbullet{} F. Zalamea, \textit{Synthetic Philosophy of
+Contemporary Mathematics}, Urbanomic, 2012. \textbullet{} \textit{Grothendieck
+Topoi: Architectural and Philosophical Perspectives}, manuscript, 2024.
+\textbullet{} P.~T. Johnstone, \textit{Sketches of an Elephant: A Topos Theory
+Compendium}, Oxford University Press, 2002. \textbullet{} S.~Mac Lane,
+I.~Moerdijk, \textit{Sheaves in Geometry and Logic}, Springer, 1992.
+\textbullet{} F.~W. Lawvere, R.~Rosebrugh, \textit{Sets for Mathematics},
+Cambridge University Press, 2003. \textbullet{} A.~Tarkovsky, \textit{Sculpting
+in Time: Reflections on the Cinema}, University of Texas Press, 1989.
+\textbullet{} F.~Gehry, \textit{Conversations with Frank Gehry}, Alfred A.
+Knopf, 2001. \textbullet{} A.~Kiefer, \textit{Anselm Kiefer}, Phaidon Press,
+2009. \textbullet{} G.~Tononi, M.~Boly, M.~Massimini, C.~Koch, ``Integrated
+information theory: from consciousness to its physical substrate,''
+\textit{Nature Reviews Neuroscience}, 2016. \textbullet{} G.~Priest,
+``Paraconsistent logic,'' \textit{Handbook of Philosophical Logic}, 2002.
+\textbullet{} J.~Lurie, \textit{Higher Topos Theory}, Annals of Mathematics
+Studies, Princeton University Press, 2009.
+\end{quote}
+
+\textbf{Defect.} Two defects, one mechanical and one not.
+
+\emph{The mechanical one.} All twelve keys already exist in the book's central
+\texttt{bibliography.bib}, each of them more completely there --- with ISBNs,
+volume and page numbers, an editor, a translator. The appendix's own body cites
+two of the twelve: \texttt{grothendieck1985} twice and \texttt{tononi2016} once.
+Of the twelve, exactly the five that are cited \emph{anywhere} in the book
+collided, because \textsc{Bib}\TeX{} emits a cited key into the generated
+bibliography where it meets the local \texttt{\textbackslash bibitem} of the same
+name: \texttt{grothendieck1985} (13 citations book-wide),
+\texttt{tononi2016} (41), \texttt{zalamea2012} (10), \texttt{gehry2001} (5) and
+\texttt{kiefer2009} (5). Those were five of the nine multiply-defined labels and
+five of the seven duplicate PDF destinations the build reported. The remaining
+seven entries are cited nowhere in the book, so they never collided and never
+printed.
+
+\emph{The one that matters.} Under the single key \texttt{gehry2001} the two
+bibliographies named \emph{different works}:
+
+\begin{quote}
+local: \ F.~Gehry, \textit{Conversations with Frank Gehry}, Alfred A. Knopf,
+2001 \\
+central: \ M.~Friedman, \textit{Gehry Talks: Architecture + Process}, Thames
+\& Hudson, 2001, ISBN 978-0-500-51010-2
+\end{quote}
+
+\noindent Different title, different author, different publisher. RGroth.4
+records that this appendix quotes Gehry and Kiefer --- both living authors ---
+and attributes them through these bibliography entries, with no in-text citation
+and no located page, and that \emph{``locating all five is owed''}. The Gehry
+source was not merely unlocated. It was \textbf{ambiguous between two different
+books}, and which one a reader was sent to depended on the order in which
+\LaTeX{} happened to read the two declarations. RGroth.4 states that an
+attribution is the one thing a revision after publication cannot repair; this is
+that class.
+
+\textbf{Revised to.} The local list is removed. It was wholly redundant --- no
+entry in it is absent from the central bibliography --- so the appendix's two
+citations now resolve centrally, as every other citation in this book does, and
+the ambiguous key resolves to the one entry that carries an ISBN. The list is
+reproduced above rather than deleted silently, in the manner RGroth.4 used for
+the quotations it kept.
+
+What this does \emph{not} do is locate the Gehry quotation. That debt stands,
+and is now sharper than RGroth.4 could state it: the page is not merely missing,
+the book it would be a page of was not settled.
+
+Two duplications elsewhere in the manuscript are deliberate and are left alone:
+the label \texttt{cor:real-eigenvalues}, which Appendix~\ref{app:riemann-convergence}
+states in its own text is recorded and not renamed (RJ.9), and
+Chapter~\ref{ch:spectral_unity}'s local list, retained as printed (R9.15).
+After this entry the build reports four multiply-defined labels and two
+duplicate destinations, and all six are those two retentions.
+
 \subsection*{RGroth.8 --- verification status of this appendix}
 
 Dated 2026-12-18. Read from the kernel and the dated obstruction files, not from
