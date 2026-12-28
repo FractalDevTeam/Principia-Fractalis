@@ -256,13 +256,19 @@ the papers.
 | `Papers/RETIRED/2026-07-23-itp-notes-superseded/` | Retired short ITP notes (07-11, 07-20), superseded by the full paper above |
 | `Papers/principia_fractalis_clean_2026-06-29.{tex,pdf}` | Back-pocket algebraic-skeleton-only exposition (20 pp, companion) |
 | `Papers/Data/principia_fractalis_143_problems_IBM_dataset.csv` | The 143-problem panel data |
-| `Papers/PriorWork_*/` | Seven Pabs-authored prior-work manuscripts (substrate-tier named anchors) |
+| `Papers/PriorWork_*/` | **Eight** Pabs-authored prior-work manuscripts predating the book (substrate-tier named anchors), including `PriorWork_CorroboratingEvidence_2026/` --- a PRISMA-2020 systematic review of external peer-reviewed literature bearing on the framework's predictions: 2,400+ records screened, 35+ studies included, 15 core claims, 7 at HIGH certainty under a GRADE-adapted rubric |
 | `PF_Lean4_Code/` | Lean 4 verification (mathlib4 pin `eed770a4`, toolchain `v4.24.0-rc1`). Targets and their sizes are in [Building from source](#building-from-source); job counts are cache-dependent and are deliberately not quoted here. |
 | `PF_Lean4Lean/` | Lean4Lean third layer — **quarantined, 0 build artifacts, re-verification not currently claimed**; see [`L4L_ARCHITECTURAL_DECISION.md`](PF_Lean4Lean/L4L_ARCHITECTURAL_DECISION.md) (2026-04-28) |
 | `PF_Coq_Code/` | Coq 8.18 cross-prover structural-shape parity. The load-bearing mathematical verification lives in the Lean 4 + Lean4Lean kernels; the Coq layer is a declaration-level structural-shape mirror, not an independent mathematical verification |
 | `websites/` | Four public-facing companion sites (see below) |
 | `docs/` | [Referee quickstart](docs/REFEREE_QUICKSTART.md), [per-axis citation cards](docs/CLAY_PER_AXIS_CITATION_CARDS.md), and [pre-loaded responses to common audit attacks](docs/AUDIT_FINDINGS_AND_RESPONSES.md) |
 | `ARCHIVE/` | Preserved historical development trees (do not delete) |
+| `Principia_Fractalis_Revision2.pdf` | The book as a single file at the repository root --- byte-identical to `Principia_Fractalis_master_folder/main.pdf`, provided so a reader can open it without descending into the source tree |
+| `verify.sh` | The verification entry point. `.github/workflows/verify.yml` runs `bash ./verify.sh`; run it the same way locally |
+| `codex/` | Dated audit instruments and status notes --- the project's working record of what was measured and when. Instruments, not deliverables: every finding that bears on the book lands as a correction inside the book and in its Record of Revisions |
+| `mathlib_candidates/`, `mathlib_submission/` | Lemmas prepared for upstream submission to mathlib4, and the submission packaging |
+| `scripts/`, `vendor/` | Build helpers and vendored third-party sources |
+| `workspace/` | Operational files for maintaining the repository --- task lists, handoff notes, assistant orientation. Nothing here is part of the book or the verification layer, and nothing in either cites it |
 
 ---
 
