@@ -55,7 +55,7 @@
 
 <p>One book, and the machine-checked proof layer that backs it.</p>
 
-<p>The book runs 1,163 pages. It proposes a single structure and follows it the whole
+<p>The book runs 1,456 pages. It proposes a single structure and follows it the whole
 way: from an undifferentiated substrate, through distinguishability, to the
 operator-algebraic limit <em>T</em><sub>∞</sub>, then to emergent locality, modified
 relativity, churn, consciousness, and Grothendieck gluing. The claim is not that these
@@ -67,7 +67,7 @@ be audited at all:</p>
 
 <table>
   <tr><th>Layer</th><th>Contents</th></tr>
-  <tr><td>Lean 4</td><td>10,928 modules under <code>PF/</code></td></tr>
+  <tr><td>Lean 4</td><td>10,930 modules under <code>PF/</code></td></tr>
   <tr><td>Coq</td><td>766 files</td></tr>
   <tr><td>Lean4Lean</td><td>41 modules</td></tr>
 </table>
@@ -207,7 +207,7 @@ environment failure, <code>2</code> an axiom outside the contract, <code>3</code
 </div>
 
 <p class="sub"><strong>Do not run <code>lake build PF</code>.</strong> That target globs all
-10,928 modules under <code>PF/</code> — the 1,811-module closure plus 9,117 modules nothing in
+10,930 modules under <code>PF/</code> — the 6,658-module transitive closure of <code>PF.lean</code> plus 4,272 modules nothing in
 the book or the closure imports, of which 8,296 are standalone numerical panels. It does not
 finish on ordinary hardware and it is not what any gate here certifies. Even
 <code>lake build PFClosure</code> is dedicated-hardware work: the <code>XiPanels</code>
@@ -228,7 +228,7 @@ verdicts.</p>
   <tr><td><a href="https://github.com/FractalDevTeam/Principia-Fractalis/tree/master/Papers">Papers/</a></td>
       <td>The canonical paper (above) and prior-work archive.</td></tr>
   <tr><td><a href="https://github.com/FractalDevTeam/Principia-Fractalis/tree/master/Principia_Fractalis_master_folder">Principia_Fractalis_master_folder/</a></td>
-      <td>The book, revision 2 — LaTeX source and <code>main.pdf</code>, 1,163 pp. Its claims
+      <td>The book, revision 2 — LaTeX source and <code>main.pdf</code>, 1,456 pp. Its claims
       are typed in the kernel by
       <a href="https://github.com/FractalDevTeam/Principia-Fractalis/blob/master/PF_Lean4_Code/PF/Referee/BookClaimLedger_2026_11_21.lean"><code>PF/Referee/BookClaimLedger_2026_11_21.lean</code></a>
       as faithful statement, conditional result, or analogue — and an analogue cannot be
