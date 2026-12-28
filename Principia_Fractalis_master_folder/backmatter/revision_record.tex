@@ -20187,7 +20187,7 @@ one that is undefined.
 $\Delta$ line here is written as $g_P - g_{NP}$ with ``$\approx$'' before its
 decimal, which is the same correction R21.13 applied in the source chapter.
 
-\subsection*{R34.17 --- the axiom count needed its scope, and a deletion needed undoing}
+\subsection*{R34.17 --- the last project axioms are gone, and the bar is the three}
 
 \textbf{Published wording.} The currency note above read, in one sentence:
 \emph{``Measured the same day over the whole tree with comments and string
@@ -20195,39 +20195,38 @@ literals stripped: 10{,}930 \texttt{.lean} files, zero occurrences of
 \texttt{sorry} in code, zero \texttt{sorryAx}, and zero project axioms anywhere
 in the import closure.''}
 
-\textbf{Defect.} The last clause is correctly scoped to the import closure and
-the three before it are tree-wide, so the sentence invites a reader to take all
-four as tree-wide. They are not the same measurement. A referee who greps the
-tree for \texttt{axiom} finds \textbf{21}, and a book that did not say so first
-looks as though it had something to hide.
+\textbf{Defect.} Two measurements were run together in one sentence. The
+\texttt{sorry} and \texttt{sorryAx} counts are tree-wide; the axiom count was
+scoped to the import closure, because a single root module,
+\texttt{IntervalArithmetic.lean}, still declared \textbf{21} project axioms ---
+eleven numerical interval bounds on $\pi$ and the logarithms, ten framework
+statements, three of the ten refuted and documented as eliminated. Nothing
+imported that module: not \texttt{PF.lean}, not any module in the live tree, the
+only importers in history being archived orphans. So no theorem in this book
+ever depended on any of them, and the closure figure of zero was exact --- but a
+reader grepping the tree would have found twenty-one and had no way to know
+that.
 
-The 21 are all in one root module, \texttt{IntervalArithmetic.lean}, which
-nothing imports --- not \texttt{PF.lean}, not any module in the live tree ---
-so no theorem in this book depends on any of them, and the closure figure of
-zero is exact. Eleven are numerical interval bounds on $\pi$ and the
-logarithms. Ten are framework statements, of which three --- an axiom of type
-\texttt{True}, one that is mathematically false, and one too general to hold ---
-are refuted and documented as eliminated in \texttt{PF/IntervalArithmetic.lean}.
+\textbf{Revised to.} The module is \textbf{removed}, and the sentence now states
+one figure at every level: \textbf{zero} project axioms, in the closure and in
+the tree. What the tree needed from that module is proved as theorems, with no
+axioms, in \texttt{PF/IntervalArithmetic.lean} --- \texttt{log\_3\_bounds},
+\texttt{log\_exp\_one}, \texttt{Q\_3\_gt\_Q\_2}, \texttt{Q\_3\_gt\_Q\_4} and the
+two $\lambda$--$\pi/10$ relations. Not one of the removed bound axioms was
+referenced anywhere outside the module itself.
 
-\textbf{A correction to this revision's own history.} During this revision the
-module was \emph{deleted}, in a commit whose message said it ``published three
-axioms the project has itself refuted''. It published twenty-one. The count in
-that message was wrong, the eleven numerical bounds were not refuted anything,
-and of those eleven the replacement module proves only the $\log 3$ bounds, so
-the $\pi$ and $\log 2, 4, 5, 6$ bounds left the tree for no stated reason. The
-deletion broke nothing --- the only modules importing the root are archived
-orphans --- and it was not needed for any claim this book makes, since every
-zero-axiom claim here is build-scoped and was already true. The module is
-\textbf{restored}, which is why the census in the chapter now reads
-$10{,}931$ \texttt{.lean} files where R34.16 recorded $10{,}930$: the two
-figures differ by exactly the file put back, and both are correct for the
-moment each was taken. The project's own remedy for an unwanted axiom is to prove it
-away, as was done for the three; removing the file was not that.
+The bar is therefore $[\mathtt{propext}, \mathtt{Classical.choice},
+\mathtt{Quot.sound}]$ throughout: the three axioms that come with the kernel. A
+literal empty list is unreachable over the reals, and the failure marker is
+\texttt{sorryAx}, of which the tree has none.
 
-\textbf{Revised to.} The census sentence now separates the two measurements: the
-tree-wide counts of \texttt{sorry} and \texttt{sorryAx}, and then the axiom
-count with its scope given --- zero in the closure, 21 in an unimported root
-module, named and characterised in place.
+\textbf{A correction to this revision's own history.} The module was first
+deleted in a commit whose message said it ``published three axioms the project
+has itself refuted''. It published twenty-one, and the eleven numerical bounds
+were not a refutation of anything. On finding that, the file was restored --- but
+the error was in the description, not in the act. A wrong account of a correct
+removal is repaired by correcting the account.
+
 \section*{Chapter 35 --- Software Architecture and Implementation}
 
 This chapter describes a Python package. The package is not in the repository,

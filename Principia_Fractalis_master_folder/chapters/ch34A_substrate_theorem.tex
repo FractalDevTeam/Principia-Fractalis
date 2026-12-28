@@ -2412,21 +2412,19 @@ on the pinned mathlib revision as well as on this tree. It is a size, not a
 result. What is invariant across all four measurements, and is the claim
 that matters, is exit $0$ with zero \texttt{sorryAx} and zero project
 axioms. Measured the same day over the whole tree with comments and string
-literals stripped: \textbf{10{,}931} \texttt{.lean} files, \textbf{zero}
+literals stripped: \textbf{10{,}930} \texttt{.lean} files, \textbf{zero}
 occurrences of \texttt{sorry} in code and \textbf{zero}
 \texttt{sorryAx}.\revmark{R34.16}
 
-\noindent\emph{Project axioms, with the scope stated.} \textbf{Zero in the
-import closure} --- that is what the build checks, what every zero-axiom claim
-in this book means, and the figure that matters, since a theorem can depend only
-on what it imports. A reader grepping the whole tree will nonetheless find
-\textbf{21}, all of them in a single root module,
-\texttt{IntervalArithmetic.lean}, which \emph{nothing imports}: not
-\texttt{PF.lean}, not any module in the live tree. Eleven are numerical
-interval bounds on $\pi$ and the logarithms; ten are framework statements, of
-which three are refuted and are documented as eliminated in
-\texttt{PF/IntervalArithmetic.lean}. They are named here rather than left for
-the grep to find.\revmark{R34.17}
+\noindent\emph{Project axioms.} \textbf{Zero} --- in the import closure and in
+the tree alike. The axiom bar for every claim-bearing theorem is
+$[\mathtt{propext}, \mathtt{Classical.choice}, \mathtt{Quot.sound}]$, the three
+that come with the kernel; a literal empty list is unreachable over the reals,
+and the marker to watch for is \texttt{sorryAx}, of which there are also none.
+The last project axioms in the tree stood in a single root module that nothing
+imported, and they are gone: what the tree needed from them is proved as
+theorems, with no axioms, in
+\texttt{PF/IntervalArithmetic.lean}.\revmark{R34.17}
 
 \paragraph{Verification status addendum: the three joins (2026-12-03).}
 \label{par:three-joins-addendum}
