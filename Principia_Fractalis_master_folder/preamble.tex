@@ -896,4 +896,63 @@
 \renewcommand*\l@subsubsection{\@dottedtocline{3}{7.7em}{4.1em}}
 \makeatother
 
+% --- Breakable typewriter tokens -------------------------------------------
+% Lean declaration names and repository paths are set in \texttt and offer TeX
+% no breakpoint, so a long one is set PAST the right margin rather than moved
+% to the next line. Measured 2026-12-28 by word bounding box over the whole
+% book: 123 pages carried text off the paper edge, cut mid-word, and not one
+% of the offending tokens was too wide to fit -- the widest was 359pt against
+% a 468pt text block. They only needed somewhere to break.
+%
+% No hyphen is inserted. A hyphen would corrupt a declaration name a reader
+% copies out of the book, which is the point of printing these names at all.
+% The redefinition is confined to \texttt, so \index, \label and the PDF
+% bookmarks are untouched.
+%
+% \LetLtxMacro, not \let: \texttt is robust, so its name holds only the
+% wrapper "\protect\texttt " while the body lives in "\texttt " (trailing
+% space). A plain \let copies the wrapper, \DeclareRobustCommand then
+% repoints the body it calls, and the "original" calls the new definition --
+% infinite recursion. That failure is on record: it killed the 2026-12-28
+% build at frontmatter/copyright.tex:48, "grouping levels=255", no PDF.
+\usepackage{letltxmacro}
+\LetLtxMacro{\PForigtexttt}{\texttt}
+\DeclareRobustCommand{\texttt}[1]{%
+  \begingroup
+  \let\PForigunderscore\_
+  \def\_{\PForigunderscore\allowbreak}%
+  \PForigtexttt{#1}%
+  \endgroup}
+
+% A line that still cannot be broken is better set loose than set past the
+% margin, so allow the paragraph breaker more room before it gives up.
+\setlength{\emergencystretch}{3em}
+\tolerance=2000
+
+% --- Verbatim that stays on the page ---------------------------------------
+% verbatim never breaks a line, and 126 verbatim lines in this book are wider
+% than the paper -- the longest is 568 characters. They ran off the right edge
+% and the reader lost the end of each one. The worst case was RF0.11 in the
+% Record of Revisions, which prints the original Acknowledgments under the
+% words "reproduced in full" and was losing the end of every long line.
+%
+% fancyvrb's Verbatim wraps and preserves the bytes exactly, so the quotation
+% stays verbatim AND stays on the page. breakanywhere is needed as well as
+% breaklines: some of these lines carry long unbroken runs with no space to
+% break at.
+\usepackage{fancyvrb}
+% fancyvrb alone has NO breaklines key -- the fancyvrb shipped with this
+% TeX Live does not define it at all, and the first attempt threw 277
+% "Package keyval Error: breaklines undefined" while the verbatim text
+% carried on running off the page. fvextra is the package that adds line
+% breaking to fancyvrb; without it those keys are rejected.
+\usepackage{fvextra}
+\RecustomVerbatimEnvironment{verbatim}{Verbatim}{%
+  breaklines=true,
+  breakanywhere=true,
+  fontsize=\small,
+  xleftmargin=0pt,
+  frame=none,
+  samepage=false}
+
 % End of preamble

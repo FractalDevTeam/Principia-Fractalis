@@ -491,7 +491,7 @@ question distinct from what the Lean kernel has verified.
 ## Repository navigation
 
 - `Papers/principia_fractalis_clean_2026-06-29.{tex,pdf}` --- the substrate's exposition paper (20 pp). The longer hostile-referee-defended exhibition paper has been retired to `ARCHIVE/2026-06-24-bait-paper-retired/`. *(Corrected 2026-12-23: this entry read `2026-06-23` and "8 pp". No file with that date exists; the file on disk is dated 06-29 and measures 20 pages, matching `README.md`.)*
-- `Principia_Fractalis_master_folder/` --- textbook source (LaTeX, revision 2, 1,457 pages) *(corrected 2026-12-23 from "V2.6.1, 915 pages"; measured on the committed `main.pdf`)*
+- `Principia_Fractalis_master_folder/` --- textbook source (LaTeX, revision 2, 1,465 pages) *(corrected 2026-12-23 from "V2.6.1, 915 pages"; measured on the committed `main.pdf`)*
 - `PF_Lean4_Code/PF/Referee/` --- the typed Clay-standard contracts and load-bearing capstones
 - `PF_Lean4_Code/PF/Referee/PrincipiaFractalisSubstrateTheorem.lean` --- the substrate-tier headline `PrincipiaFractalisSubstrateConsequences_holds_unconditionally` (25-field bundle, kernel-only)
 - `PF_Lean4_Code/PF/CrossMillenniumSharedInvariants.lean` --- the 12 algebraic invariants (note: the corpus has eleven cross-Millennium invariants here plus the `α_QG² = (8/3)·α_BSD` QG–BSD pin elsewhere, twelve total per the paper)
