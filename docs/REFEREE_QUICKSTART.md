@@ -49,13 +49,21 @@ to `master`:
 ```
 
 It fetches the prebuilt mathlib cache, builds the **AxiomCheck closure**
-(501 modules), self-tests its own axiom classifier, then runs
+(542 modules), self-tests its own axiom classifier, then runs
 `#print axioms` on the theorems those modules name and inspects every
 token. A clean run ends with a line of the form:
 
 ```
 PASS: 2515 axiom-checked theorem(s) inspected, token by token
 ```
+
+> **That number is output, not a constant (note added 2026-12-28).** It is one
+> record per `#print axioms` the closure carries, so it tracks the closure.
+> 2,515 is the figure from the clean-clone run of 2026-12-03 at commit
+> `748976ee`, recorded verbatim at
+> `codex/REFEREE_CLEAN_CLONE_EVIDENCE_2026-12-03.txt`. The closure now carries
+> 2,571 such commands, so expect a larger number. What is invariant is the
+> verdict and the bar, not the count.
 
 Exit codes: `0` pass, `1` build or environment failure, `2` an axiom
 outside the contract, `3` inconclusive. An empty axiom log is reported
@@ -101,7 +109,7 @@ is 0.
 >    `defaultTargets = ["pf"]`, and `pf` is a `lean_exe` rooted at
 >    `Main.lean`, which is `import PF` plus a hello-world `main`. So bare
 >    `lake build` elaborates PF.lean's transitive closure — the
->    1,811-module `PFClosure` — and then compiles and links native code
+>    6,658-module `PFClosure` — and then compiles and links native code
 >    for it. The `lake build PF` job figures quoted here described a
 >    different target: the `PF` `lean_lib`, whose `globs = ["PF.+"]`
 >    sweep all 10,930 modules under `PF/`.
@@ -120,7 +128,12 @@ is 0.
 > place, so the trap stayed live for four and a half months. This
 > revision replaces the command instead. Full-closure evidence, run on
 > dedicated hardware, is committed at
-> `codex/FULL_CLOSURE_BUILD_EVIDENCE_2026-12-07.txt`.
+> `codex/FULL_CLOSURE_BUILD_EVIDENCE_2026-12-07.txt` — which covers the closure
+> as it stood at that commit, 1,811 modules. On 2026-12-09 commit `31489d1b2`
+> added one import to `PF.lean` and brought 4,846 further modules into the
+> closure, taking it to 6,658, so that evidence covers 1,811 of today's 6,658.
+> The modules that joined were already kernel-checked individually; no
+> closure-level run has been committed since.
 
 ---
 

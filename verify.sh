@@ -427,7 +427,7 @@ fi
 
 # --- Build the AXIOMCHECK CLOSURE --------------------------------------
 # 2026-11-26, approved by Pablo. This step previously built the whole
-# 1,653-module closure, which CANNOT complete on a free GitHub-hosted runner:
+# 1,685-module closure (6,658 today), which CANNOT complete on a free runner:
 # run 45769782449 built for 2h53m and was then terminated with "The runner has
 # received a shutdown signal" (exit 143), well inside the declared 350-minute
 # budget -- not a timeout and not an OOM. Runner reclamation also SKIPS every
@@ -435,16 +435,20 @@ fi
 # progress survives; incremental caching cannot fix this failure mode.
 #
 # So the gate now builds the three AxiomCheck modules. Lake pulls their
-# imports, which IS the AxiomCheck closure: 501 modules, measured as a clean
-# SUBSET of the full 1,653 (30% of it; 0.14 GiB of artifacts against 0.45 GiB).
+# imports, which IS the AxiomCheck closure: 542 modules, a clean SUBSET of the
+# full closure (501 of the then-1,685 when this was written on 2026-11-26, at
+# 0.14 GiB of artifacts against 0.45 GiB; re-measured 2026-12-28 as 542 of 6,658).
 #
 # WHAT THIS BADGE ASSERTS: the modules the headline theorems live in elaborate,
 # and every axiom token `#print axioms` reports on them is inside the contract.
-# WHAT IT NO LONGER ASSERTS: that all 1,653 closure modules build. That claim
+# WHAT IT NO LONGER ASSERTS: that all 6,658 closure modules build. That claim
 # keeps its evidence at codex/FULL_CLOSURE_BUILD_EVIDENCE_2026-11-26.txt --
-# 1,653 modules, 0 unbuilt, "Build completed successfully (5398 jobs)" on
-# Legion, captured verbatim.
-echo "[3/5] Building the AxiomCheck closure (501 modules)..."
+# 1,685 modules, 0 unbuilt, "Build completed successfully (5502 jobs)" on
+# Legion, captured verbatim -- and at the 2026-12-07 file, 1,811 modules. Both
+# predate commit 31489d1b2 (2026-12-09), which added one import to PF.lean and
+# brought 4,846 further modules into the closure. (This comment said "1,653
+# modules ... 5398 jobs"; neither figure is in the file it cites.)
+echo "[3/5] Building the AxiomCheck closure (542 modules)..."
 BUILD_LOG="$(mktemp)"
 if ! "${LAKE_BIN}" env lake build \
       PF.AxiomCheck_2026_06_23:olean \

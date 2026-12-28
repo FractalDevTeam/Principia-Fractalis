@@ -163,15 +163,19 @@ axioms and zero sorries.</p>
 cd Principia-Fractalis
 ./verify.sh</code></pre>
 <p><code>verify.sh</code> fetches the prebuilt mathlib cache, builds the
-<strong>AxiomCheck closure</strong> (501 modules), then runs <code>#print axioms</code>
+<strong>AxiomCheck closure</strong> (542 modules), then runs <code>#print axioms</code>
 on the theorems those modules name and classifies every axiom token it finds. A clean
 run ends with a line of the form:</p>
 <pre><code>PASS: 2515 axiom-checked theorem(s) inspected, token by token</code></pre>
+<p class="sub">That count is output, not a constant: it is one record per
+<code>#print axioms</code> the closure carries, so it tracks the closure. 2,515 is the
+figure from the clean-clone run of 2026-12-03 at commit <code>748976ee</code>; the
+closure now carries 2,571 such commands, so expect a larger number today.</p>
 <p><strong>Note what that gate does and does not reach.</strong> The AxiomCheck closure
 covers the α-skeleton, cosmology, RH-framework and Referee modules — it does
 <em>not</em> import the substrate-completion arc, so the UHF theorem this page leads with
 is <em>not</em> among the theorems <code>verify.sh</code> inspects, and the badge above does
-not certify it. It <em>is</em> inside the 1,811-module <code>PFClosure</code> —
+not certify it. It <em>is</em> inside the 6,658-module <code>PFClosure</code> —
 <code>PF.lean</code> imports <code>PF.SubstrateCompletionFaithful</code> directly — so the
 dedicated-hardware full-closure run recorded below does cover it, at 0 unbuilt modules with
 every axiom token inside the three-axiom bar. To check the headline theorem yourself,
@@ -196,19 +200,23 @@ environment failure, <code>2</code> an axiom outside the contract, <code>3</code
 
 <div class="card">
   <strong>The full closure, and where its evidence lives.</strong><br>
-  <span class="sub">The badge does not assert that all 1,811 modules of
+  <span class="sub">The badge does not assert that all 6,658 modules of
   <code>PFClosure</code> build. That larger claim is true and is kept with its evidence
   rather than dropped:
   <a href="https://github.com/FractalDevTeam/Principia-Fractalis/blob/master/codex/FULL_CLOSURE_BUILD_EVIDENCE_2026-12-07.txt"><code>codex/FULL_CLOSURE_BUILD_EVIDENCE_2026-12-07.txt</code></a>
   records 1,811 modules, 0 unbuilt, exit 0, zero <code>sorryAx</code>, every axiom token
   inside the three-axiom bar — run on dedicated hardware, because a free GitHub-hosted
   runner cannot finish the full closure. A smaller badge that is honest about its scope is
-  worth more than one that cannot go green.</span>
+  worth more than one that cannot go green. That evidence covers the closure <em>as it
+  stood at that commit</em>: 1,811 modules. On 2026-12-09 one added import
+  (<code>31489d1b2</code>) brought 4,846 further modules in, taking the closure to 6,658, so
+  the committed end-to-end run covers 1,811 of today's 6,658 — the rest were kernel-checked
+  individually, and no closure-level run has been committed since.</span>
 </div>
 
 <p class="sub"><strong>Do not run <code>lake build PF</code>.</strong> That target globs all
 10,930 modules under <code>PF/</code> — the 6,658-module transitive closure of <code>PF.lean</code> plus 4,272 modules nothing in
-the book or the closure imports, of which 8,296 are standalone numerical panels. It does not
+the book or the closure imports, of which 4,154 are standalone numerical panels. It does not
 finish on ordinary hardware and it is not what any gate here certifies. Even
 <code>lake build PFClosure</code> is dedicated-hardware work: the <code>XiPanels</code>
 quadrature chain inside the closure takes 8–10 GB resident per panel with two elaborating

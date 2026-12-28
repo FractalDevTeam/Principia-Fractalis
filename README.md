@@ -104,7 +104,7 @@ where it exists and misses are reported as misses.
 ```
 
 Fetches the prebuilt mathlib cache, builds the **AxiomCheck closure** — the
-three `AxiomCheck_*` modules and their transitive imports, 501 modules — then
+three `AxiomCheck_*` modules and their transitive imports, 542 modules — then
 runs `#print axioms` on the headline theorems and classifies every axiom token
 it finds. Kernel axioms pass; `sorryAx` and project-level axioms fail. The gate
 self-tests its own classifier first, so a classifier that has stopped working
@@ -115,7 +115,7 @@ than clean.
 
 The badge asserts that the modules the headline theorems live in elaborate, and
 that every axiom token reported on them is inside the contract. **It does not
-assert that all 1,811 modules of PF.lean's closure build.**
+assert that all 6,658 modules of PF.lean's closure build.**
 
 That larger claim is true and is kept with its evidence, not dropped: the full
 closure is verified on dedicated hardware and the verbatim output is committed.
@@ -126,8 +126,19 @@ zero `sorryAx`, every axiom token inside the three-axiom bar. That file also
 records the one reproducibility detail that is easy to get wrong:
 `LEAN_NUM_THREADS` is what caps Lake's parallelism, not `taskset`.
 
+**Scope of that evidence, stated precisely.** It covers the closure *as it
+stood at that commit* -- 1,811 modules. On 2026-12-09 commit `31489d1b2` added
+one import to `PF.lean` (`PF.Analytic.RiemannXiT15Endgame`) and brought 4,846
+further modules into the closure, taking it to its present 6,658. So the
+committed end-to-end evidence covers 1,811 of today's 6,658. The modules that
+joined were already kernel-checked individually, but no closure-level run has
+been committed since. Removal condition for this note: one `lake build
+PFClosure` on hardware that can finish it, recorded the way the two files here
+are.
+
 **Earlier record:** [`codex/FULL_CLOSURE_BUILD_EVIDENCE_2026-11-26.txt`](codex/FULL_CLOSURE_BUILD_EVIDENCE_2026-11-26.txt)
-— 1,653 modules, 0 unbuilt, `Build completed successfully (5398 jobs)`.
+— 1,685 modules, 0 unbuilt, `Build completed successfully (5502 jobs)`.
+*(Corrected 2026-12-28: this line read "1,653 modules" and "5398 jobs". Neither figure appears in the file it cites, which records 1,685 and 5,502; 1,653 was `verify.sh`'s comment, not the evidence.)*
 
 The reason for the split is measured rather than assumed. A free GitHub-hosted
 runner cannot finish the full closure: the run of 2026-11-26 built for 2 h 53 m
@@ -136,7 +147,7 @@ and was then terminated with `The runner has received a shutdown signal`
 nor an out-of-memory. Runner reclamation also skips every remaining step, so an
 `if: always()` cache save never executes and no partial progress carries to the
 next run. A badge that cannot go green is worth less than a smaller badge that
-is honest about its scope, so the gate certifies the 501-module subset and this
+is honest about its scope, so the gate certifies the 542-module subset and this
 section says so.
 
 Exit codes: `0` pass, `1` build or environment failure, `2` axiom outside
@@ -148,19 +159,21 @@ contract, `3` inconclusive.
 |---|---|
 | `lake build PFClosure` (full closure, Legion) | `Build completed successfully (5636 jobs)`, exit 0 |
 | full closure modules | 1,811, of which 0 unbuilt |
-| AxiomCheck closure (what CI gates) | 501 modules |
+| AxiomCheck closure (what CI gates) | 501 modules, as that run printed it |
 | Sorries | 0 |
 | Project axioms | 0 |
 | Axiom bar | `[propext, Classical.choice, Quot.sound]` |
 | mathlib pin | `eed770a4` |
 | toolchain | `leanprover/lean4:v4.24.0-rc1` |
 
-The closure is what this gate certifies. The corpus also contains 8,296
-standalone numerical panels, across 23 families, that nothing in the book or
+The closure is what this gate certifies. The corpus also contains 4,154
+standalone numerical panels, across 4 families, that nothing in the book or
 the closure imports; those are built on dedicated hardware and are not part of
-the badge. (Measured 2026-12-07: 10,928 modules under `PF/`, of which 1,811 are
-in the closure and 9,117 outside it -- 8,296 panels and 821 other modules. A
-further 126 panels *are* inside the closure and are built.)
+the badge. (Measured 2026-12-28: 10,930 modules under `PF/`, of which 6,658 are
+in the closure and 4,272 outside it -- 4,154 panels and 118 other modules. A
+further 4,167 panels *are* inside the closure, the 126
+`XiPanels`/`XiPanelsT15` quadrature panels among them; most of those entered
+on 2026-12-09, after the full-closure evidence above was taken.)
 
 **Build history.** Figures in this README dated 2026-07-23 and 2026-08 are historical and have been superseded; `git log` is authoritative. The arcs recorded in those notes — Mordell–Weil ranks r129–r182, the transfer-operator/Lefschetz arc r183–r194, Friedmann r187, the universal rank pipeline r193–r203, and Hausdorff dimension r205–r209 — are all still in the corpus.
 
@@ -301,9 +314,9 @@ lake build PFClosure
 Expected: 5,386 jobs clean. Every theorem in the summit chain reports kernel-only axioms
 `[propext, Classical.choice, Quot.sound]`.
 
-`PFClosure` is PF.lean and its transitive imports -- 1,811 modules. `lake build PF` globs
-**all 10,928** modules under `PF/`: that same closure *plus* 9,117 modules nothing in the book
-or the closure imports, of which 8,296 are standalone numerical panels. It does not finish on
+`PFClosure` is PF.lean and its transitive imports -- 6,658 modules. `lake build PF` globs
+**all 10,930** modules under `PF/`: that same closure *plus* 4,272 modules nothing in the book
+or the closure imports, of which 4,154 are standalone numerical panels. It does not finish on
 this hardware, and it is not what any gate here certifies.
 
 **Corrected 2026-12-03: `PFClosure` is itself dedicated-hardware work, not a laptop build.**
@@ -315,7 +328,7 @@ toolchain has **no `--jobs` flag** with which to cap the parallelism. On 16 GB i
 finish. Budget hours, not minutes.
 
 **Use `./verify.sh` instead unless you specifically want the full closure.** It builds the
-501-module AxiomCheck closure, needs no special hardware, and is what CI gates — verified
+542-module AxiomCheck closure, needs no special hardware, and is what CI gates — verified
 2026-12-03 from a clean `--depth 1` clone on a 15 GB / 12-core laptop: clone 794 MB, mathlib
 cache 7,199 files, `Build completed successfully (4123 jobs)`, then
 `PASS: 2515 axiom-checked theorem(s) inspected`, exit 0. Verbatim output:
