@@ -248,7 +248,7 @@ where:
 For each fixed $(\alpha, n)$ the quantity $\mathcal{R}_f(\alpha, n)$ is a
 complex \emph{number}, not an operator, so the $C^*$-algebra it generates is a
 subalgebra of $\mathbb{C}$ of dimension at most one
-(\texttt{scalar\_algebra\_is\_one\_dimensional}). The tensor factor $F_\alpha$
+(\nolinkurl{scalar_algebra_is_one_dimensional}). The tensor factor $F_\alpha$
 was intended to carry $\alpha$-dependence into every level and hence into
 $\mathcal{T}_\infty$; through this route it carries none, and
 $\mathcal{T}_\infty$ is the UHF algebra $M_{3^\infty}$ independently of
@@ -307,9 +307,9 @@ $a_0 = 3^k a_k$ for every $k$. An integer divisible by every power of $3$ is
 $0$; so $a_0 = 0$, and the same argument at every index gives $a_j = 0$ for all
 $j$. The three steps are machine-checked in
 \texttt{PF/Ch01Ch03Ch04Ch06\-FoundationDefects.lean} as
-\texttt{inverse\_limit\_gives\_divisibility},
-\texttt{divisible\_by\_all\_powers\_is\_zero} and
-\texttt{inverse\_limit\_collapses\_everywhere}.
+\nolinkurl{inverse_limit_gives_divisibility},
+\nolinkurl{divisible_by_all_powers_is_zero} and
+\nolinkurl{inverse_limit_collapses_everywhere}.
 
 \textbf{The $K$-theory values are not affected.}
 $K_0(\mathcal{T}_\infty) \cong \mathbb{Z}[1/3]$ and $K_1 \cong 0$ are standard
@@ -329,7 +329,7 @@ in $M_{3^k}$, and \texttt{levelTower\_injective} shows the tower determines $x$,
 so the completion injects into the sequence space the old definition used.
 Identifying the two requires exactly one further equation --- that the
 connecting morphisms $\phi_{k,k'}$ agree with the conditional expectations
-$E_k$ --- which is stated as \texttt{CarrierBridgeCompatibility} and is
+$E_k$ --- which is stated as \nolinkurl{CarrierBridgeCompatibility} and is
 \emph{not} proved. The implication is proved; the equation is a
 hypothesis.\revmark{R4.7}
 \end{remark}
@@ -415,7 +415,7 @@ printings asserted it in passing. It is the deep part of the statement,
 equivalent to the $C^*$-simplicity of $\mathcal{T}_\infty$ (Glimm 1960). Both
 are machine-verified, unconditional theorems of this project's corpus:
 \texttt{UHF\_trace\_faithful} and
-\texttt{substrate\_completion\_simple\_unconditional}, with axioms exactly
+\nolinkurl{substrate_completion_simple_unconditional}, with axioms exactly
 $[\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}]$. The proof
 builds the trace-preserving conditional expectations $E_k$, establishes their
 contractivity, and concludes $\tau(x^*x) = 0 \Rightarrow E_k x = 0$ for all $k$
@@ -536,7 +536,7 @@ the trace $\tau$.
 \textbf{This identification is a hypothesis, and as formalized it collapses.}
 In the corpus the spacetime-emergence marker and the force-unification marker
 are the \emph{same proposition}:
-\texttt{spacetimeEmergence\_eq\_forceUnification} proves
+\nolinkurl{spacetimeEmergence_eq_forceUnification} proves
 $\texttt{SpacetimeEmergence} = \texttt{ForceUnification}$ by \texttt{rfl}, both
 being $\texttt{Nonempty}\,(\mathcal{T} \to \mathcal{T})$ and witnessed by the
 identity map. A proposition satisfied by the identity distinguishes nothing, so
@@ -594,8 +594,8 @@ the UHF trace, so it lies inside the $\mathrm{Aut}_0$ that
 Theorem~\ref{thm:spacetime-emergence} divides out. The forces would be
 quotiented away by the construction meant to produce the spacetime they act on.
 A family can be trace-invisible while non-trivial:
-\texttt{gauge\_family\_collapses\_but\_is\_nontrivial}
-(\texttt{PF/SubstrateGaugeSubgroupsCollapse.lean}, line~157) exhibits one whose
+\nolinkurl{gauge_family_collapses_but_is_nontrivial}
+(\nolinkurl{PF/SubstrateGaugeSubgroupsCollapse.lean}, line~157) exhibits one whose
 induced trace is constant in its parameter though the family is not. Gauge-group
 emergence from a local net is a real programme --- the
 Doplicher--Haag--Roberts route, through superselection structure rather than by
@@ -720,7 +720,7 @@ topology is a Polish group but is \emph{not locally compact} --- a locally
 compact Polish group is a Lie group, and this one is not finite-dimensional ---
 and Haar measure requires local compactness. The corpus records the
 $\text{ch}_2$ form built from this operator as \emph{void pending the Haar
-measure} (\texttt{PF/Ch2ThresholdSelection.lean}).
+measure} (\nolinkurl{PF/Ch2ThresholdSelection.lean}).
 
 This is a \textbf{pending construction with a removal condition}, not a
 refutation: supply an invariant mean or a suitable measure on a subgroup and the

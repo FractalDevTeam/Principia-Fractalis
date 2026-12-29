@@ -481,7 +481,7 @@ landed the full pointwise zero-structure of the Dirichlet eta extension
 with the removable singularity at $s = 1$ filled to Euler's classical
 value $\widetilde{\eta}_{\mathrm{filled}}(1) = \log 2$.  Every theorem
 below carries axioms exactly
-$[\mathtt{propext}, \mathtt{Classical.choice}, \mathtt{Quot.sound}]$;
+$[\mathtt{propext}, \mathtt{Classical.choice},\allowbreak \mathtt{Quot.sound}]$;
 no \texttt{sorry}, no \texttt{native\_decide}, no project axioms.
 The 15 Lean modules under \texttt{PF/DirichletEta*\_2026\_11\_18.lean}
 and the generic Weierstrass Selmer helpers are the
@@ -491,20 +491,20 @@ architecture.\revmark{R20.8}
 Commits \texttt{7b2f9946}, \texttt{6131c331}, \texttt{35ef6f1f},
 \texttt{4f603cc4}:
 \begin{itemize}
-\item \texttt{dirichletEtaExtFilled\_differentiableAt\_atOne}
+\item \nolinkurl{dirichletEtaExtFilled_differentiableAt_atOne}
   --- removable-singularity closure at $s = 1$ via mathlib's
-  \texttt{analyticAt\_of\_differentiable\_on\_punctured\_nhds\_of\_continuousAt},
+  \nolinkurl{analyticAt_of_differentiable_on_punctured_nhds_of_continuousAt},
   routing the derivative of the factor $(1 - 2^{1-s})$ at $s = 1$
   (equal to $\log 2$) through \texttt{HasDerivAt.const\_cpow} and
   pairing it with \texttt{riemannZeta\_residue\_one}.
-\item \texttt{dirichletEtaExtFilled\_differentiable} ---
+\item \nolinkurl{dirichletEtaExtFilled_differentiable} ---
   $\mathrm{Differentiable}\,\mathbb{C}\,\widetilde{\eta}_{\mathrm{filled}}$,
   i.e.\ honestly entire.
-\item \texttt{dirichletEtaExtFilled\_analyticOnNhd} and
-  \texttt{dirichletEtaExtFilled\_analyticAt} --- analyticity
-  everywhere via \texttt{DifferentiableOn.analyticOnNhd} on
+\item \nolinkurl{dirichletEtaExtFilled_analyticOnNhd} and
+  \nolinkurl{dirichletEtaExtFilled_analyticAt} --- analyticity
+  everywhere via \nolinkurl{DifferentiableOn.analyticOnNhd} on
   $\mathtt{Set.univ}$.
-\item \texttt{dirichletEtaExtFilled\_eventually\_ne\_zero\_near\_one}
+\item \nolinkurl{dirichletEtaExtFilled_eventually_ne_zero_near_one}
   --- the filled value $\log 2$ is nonzero, so the extension is
   nonzero in a neighbourhood of~$s = 1$.
 \end{itemize}
@@ -513,14 +513,14 @@ Commits \texttt{7b2f9946}, \texttt{6131c331}, \texttt{35ef6f1f},
 Commits \texttt{4ee47adb}, \texttt{e0f0bed6}, \texttt{1e0d9e42},
 \texttt{32fdd85c}:
 \begin{itemize}
-\item \texttt{dirichletEtaExt\_eq\_zero\_of\_two\_cpow\_eq\_one} ---
+\item \nolinkurl{dirichletEtaExt_eq_zero_of_two_cpow_eq_one} ---
   pointwise: whenever $2^{1-s} = 1$, $\widetilde{\eta}_{\mathrm{ext}}(s) = 0$.
-\item \texttt{dirichletEtaExt\_eq\_zero\_iff\_riemannZeta\_eq\_zero}
+\item \nolinkurl{dirichletEtaExt_eq_zero_iff_riemannZeta_eq_zero}
   --- off the extra family ($2^{1-s} \ne 1$),
   $\widetilde{\eta}_{\mathrm{ext}}(s) = 0 \Longleftrightarrow \zeta(s) = 0$.
-\item \texttt{dirichletEtaExt\_eq\_zero\_iff} --- the full iff:
+\item \nolinkurl{dirichletEtaExt_eq_zero_iff} --- the full iff:
   $\widetilde{\eta}_{\mathrm{ext}}(s) = 0 \iff 2^{1-s} = 1 \lor \zeta(s) = 0$.
-\item \texttt{two\_cpow\_eq\_one\_iff\_mem\_extraFamily} --- the
+\item \nolinkurl{two_cpow_eq_one_iff_mem_extraFamily} --- the
   factor's zero set is exactly the explicit image of
   $\mathtt{extraFamily} : \mathbb{Z} \to \mathbb{C}$,
   $\mathtt{extraFamily}\,k = 1 + 2\pi i k / \log 2$.
@@ -535,8 +535,8 @@ Commits \texttt{fbde4a18}, \texttt{32b066cb}, \texttt{795a62f7}:
 \item \texttt{extraFamily\_re} --- every member satisfies
   $(\mathtt{extraFamily}\,k).\mathtt{re} = 1$, i.e.\ the family
   lies exactly on the critical line $\mathrm{Re}\,s = 1$.
-\item \texttt{extraFamily\_not\_riemannZeta\_zero} --- combined with
-  mathlib's \texttt{riemannZeta\_ne\_zero\_of\_one\_le\_re}, no
+\item \nolinkurl{extraFamily_not_riemannZeta_zero} --- combined with
+  mathlib's \nolinkurl{riemannZeta_ne_zero_of_one_le_re}, no
   extra-family point is a $\zeta$-zero.  The full iff is therefore
   a \emph{disjoint} union of two sources.
 \end{itemize}
@@ -544,17 +544,17 @@ Commits \texttt{fbde4a18}, \texttt{32b066cb}, \texttt{795a62f7}:
 \paragraph{Half-plane geography.}
 Commits \texttt{5b3e6aa7}, \texttt{36b12c27}:
 \begin{itemize}
-\item \texttt{dirichletEtaExt\_ne\_zero\_of\_one\_lt\_re} --- no
+\item \nolinkurl{dirichletEtaExt_ne_zero_of_one_lt_re} --- no
   zeros on the open half-plane $\mathrm{Re}\,s > 1$.  Proof route:
   the factor satisfies $|1 - 2^{1-s}| \ge 1 - 2^{1 - \mathrm{Re}\,s}
   > 0$ for $\mathrm{Re}\,s > 1$ (via
   $\mathtt{norm\_cpow\_eq\_rpow\_re\_of\_pos}$ +
   $\mathtt{Real.rpow\_lt\_one\_of\_one\_lt\_of\_neg}$), and
   $\zeta(s) \ne 0$ there by the Euler product.
-\item \texttt{dirichletEtaExt\_eq\_zero\_iff\_mem\_extraFamily\_of\_one\_le\_re}
+\item \nolinkurl{dirichletEtaExt_eq_zero_iff_mem_extraFamily_of_one_le_re}
   --- on the closed half-plane $\mathrm{Re}\,s \ge 1$, zeros of
   $\widetilde{\eta}_{\mathrm{ext}}$ are \emph{exactly} the extra
-  family.  Hence \texttt{lt\_one\_of\_dirichletEtaExt\_zero\_of\_not\_extra}:
+  family.  Hence \nolinkurl{lt_one_of_dirichletEtaExt_zero_of_not_extra}:
   every nontrivial $\eta$-zero (not in the extra family) has
   $\mathrm{Re}\,s < 1$.
 \end{itemize}
@@ -573,8 +573,8 @@ Commits \texttt{f59d10f9}, \texttt{8104e64a}, \texttt{b55bfa92}:
 \widetilde{\eta}_{\mathrm{ext}}(4) &= 7\pi^4/720
   &&\text{(via }\zeta(4) = \pi^4/90).
 \end{align*}
-Lean names: \texttt{dirichletEtaExt\_at\_neg\_one},
-\texttt{dirichletEtaExt\_at\_zero}, \texttt{dirichletEtaExtFilled\_at\_one}
+Lean names: \nolinkurl{dirichletEtaExt_at_neg_one},
+\texttt{dirichletEtaExt\_at\_zero}, \nolinkurl{dirichletEtaExtFilled_at_one}
 (the $\log 2$ value is pinned in the disclosure file at commit
 \texttt{fb0dfa05}, prior to this session), \texttt{dirichletEtaExt\_at\_two},
 \texttt{dirichletEtaExt\_at\_four}.
@@ -669,7 +669,7 @@ it is restricted to the critical strip $0 < \Real(s) < 1$, where
 \textsc{Mathlib}'s quantifies over the whole plane, so \textsc{Mathlib}'s is
 strictly stronger and no \texttt{rfl} relates the two. The implication from
 \textsc{Mathlib}'s statement to this corpus's is a named theorem,
-\texttt{mathlib\_rh\_implies\_pf\_rh}, on the three-axiom bar; the converse
+\nolinkurl{mathlib_rh_implies_pf_rh}, on the three-axiom bar; the converse
 needs \texttt{NoZerosOutsideStrip}, which is proved nowhere in this corpus. What
 the external result changes is the status of RH as a \emph{hypothesis}. It
 discharges no theorem of this chapter, and this chapter's own route remains

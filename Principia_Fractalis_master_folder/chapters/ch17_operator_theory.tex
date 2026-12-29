@@ -165,7 +165,7 @@ The kernel $G(s,s')$ was asserted to satisfy:
 \begin{equation}
 \int_{\Re(s)=\Re(s')=1/2} |G(s,s')|^2 \, ds \, ds' < \infty
 \end{equation}
-\textbf{That display diverges.} $G$ depends on $s$ and $s'$ only through $s-s'$, so on $s = 1/2+it$ the double integral factors as $\bigl(\int_{\mathbb{R}} |G|^2 \, du\bigr)\int_{\mathbb{R}} dt'$, which is infinite unless $G \equiv 0$; and $|s-s'|^{-2}$ is not locally integrable on a line. Nor can compactness be recovered by another route there: a nonzero bounded operator commuting with every translation is never compact. On a bounded window with a square-integrable kernel the Hilbert--Schmidt step does close, and that step is the one claim of this chapter carried in the Lean companion --- \texttt{isCompactOperator\_hsOperator}, \texttt{PF/HilbertSchmidtCompact\_r184.lean}:253, whose single hypothesis is square-summability of the kernel.\revmark{R17.4}
+\textbf{That display diverges.} $G$ depends on $s$ and $s'$ only through $s-s'$, so on $s = 1/2+it$ the double integral factors as $\bigl(\int_{\mathbb{R}} |G|^2 \, du\bigr)\int_{\mathbb{R}} dt'$, which is infinite unless $G \equiv 0$; and $|s-s'|^{-2}$ is not locally integrable on a line. Nor can compactness be recovered by another route there: a nonzero bounded operator commuting with every translation is never compact. On a bounded window with a square-integrable kernel the Hilbert--Schmidt step does close, and that step is the one claim of this chapter carried in the Lean companion --- \nolinkurl{isCompactOperator_hsOperator}, \nolinkurl{PF/HilbertSchmidtCompact_r184.lean}:253, whose single hypothesis is square-summability of the kernel.\revmark{R17.4}
 \end{proof}
 
 \textbf{Physical Interpretation}: that fractal resonance \textit{regularizes} consciousness propagation is a \textbf{hypothesis} --- it is exactly the finiteness that fails above. Under the hypothesis of Theorem~\ref{thm:consciousness-propagator-compact}, compactness of $K_C$ would give:\revmark{R17.4}
@@ -384,7 +384,7 @@ C &= \int_{\Re(s)=1/2} \text{ch}_2(s) \, |s\rangle\langle s| \, \frac{ds}{2\pi}\
 }
 \end{equation}
 
-where $|s\rangle$ are eigenstates of the "location on critical line" operator. The integrand is a \textbf{hypothesis}: $\text{ch}_2$ is the degree-2 Chern character of a bundle $(E,\nabla)$ over a base manifold (Chapter~\ref{ch:consciousness}), a UHF algebra carries no degree-2 Chern character --- its Chern character is the trace, in degree zero --- and the corpus constructs neither such a base manifold nor a link from $\mathcal{T}_\infty$ to one, so no such function on $\text{Spec}(\mathcal{T}_\infty)$ is available (\texttt{PF/Ch2ThresholdSelection.lean}, \S0.7).\revmark{R17.10}
+where $|s\rangle$ are eigenstates of the "location on critical line" operator. The integrand is a \textbf{hypothesis}: $\text{ch}_2$ is the degree-2 Chern character of a bundle $(E,\nabla)$ over a base manifold (Chapter~\ref{ch:consciousness}), a UHF algebra carries no degree-2 Chern character --- its Chern character is the trace, in degree zero --- and the corpus constructs neither such a base manifold nor a link from $\mathcal{T}_\infty$ to one, so no such function on $\text{Spec}(\mathcal{T}_\infty)$ is available (\nolinkurl{PF/Ch2ThresholdSelection.lean}, \S0.7).\revmark{R17.10}
 
 \subsection{Properties}
 

@@ -3,7 +3,7 @@
 This chapter's mass gap, $\Delta = 420.43 \pm 0.05$~MeV, is refuted three times
 over, and two of the three refutations are arithmetic the chapter itself
 displays. The governing audit is
-\texttt{codex/INSTRUCTIONS\_FOR\_EVERY\_AI\_2026-10-21.md}~\S0.5: ``ch23's
+\nolinkurl{codex/INSTRUCTIONS_FOR_EVERY_AI_2026-10-21.md}~\S0.5: ``ch23's
 $\Delta = 420.43$~MeV is refuted inside the chapter itself: $\omega_c$ does not
 exist ($R_f(2,s) = \zeta(s)$); the displayed arithmetic gives $132.148$; the
 formula caps at $62.3$~MeV. The conclusion and exercises still print $420.43$
@@ -188,8 +188,8 @@ space of gauge field configurations.''
 \textbf{The defect.} This is the one place the chapter asserted a Clay-adjacent
 existence result in a \texttt{theorem} environment without support, and the
 support had been deliberately removed: the axiom
-\texttt{bochner\_minlos\_existence} and its consumer
-\texttt{yang\_mills\_measure\_exists\_proven} were deleted on 2026-05-14, and
+\nolinkurl{bochner_minlos_existence} and its consumer
+\nolinkurl{yang_mills_measure_exists_proven} were deleted on 2026-05-14, and
 \texttt{PF/BochnerMinlos.lean} records that the framework makes no Lean claim of
 Yang--Mills measure existence. The chapter's own following remark already listed
 the three things the proof required, so the theorem asserted what the remark
@@ -212,17 +212,17 @@ Dated 2026-12-18. Status is read from the kernel, not from this chapter's prose.
 \item \textbf{KERNEL-VERIFIED, and untouched by every refutation above.}
   Lattice reflection positivity --- the first Osterwalder--Schrader axiom ---
   for the Wilson measure on a finite even periodic lattice with gauge group
-  $SU(2)$: \texttt{wilson\_reflection\_positivity\_of\_continuous},
-  \texttt{PF/YangMills/WilsonFubiniClosed\_r385.lean} line 415, verified
+  $SU(2)$: \nolinkurl{wilson_reflection_positivity_of_continuous},
+  \nolinkurl{PF/YangMills/WilsonFubiniClosed_r385.lean} line 415, verified
   2026-12-17 at exactly
-  $[\mathtt{propext}, \mathtt{Classical.choice}, \mathtt{Quot.sound}]$. Its
+  $[\mathtt{propext}, \mathtt{Classical.choice},\allowbreak \mathtt{Quot.sound}]$. Its
   three hypotheses --- \texttt{hL : Even L}, support on the non-negative time
   half-space, and continuity of the test functions --- are structural: the
   statement is false without the support condition, which is reflection
   positivity's own premise, and \texttt{Even L} is a genuine restriction on the
   lattice. \textbf{Zero open Props.} The supporting measure fact,
   \texttt{IsInvInvariant SU2\_haar}, is proved by Haar uniqueness in
-  \texttt{PF/YangMills/SU2HaarUnimodular\_2026\_10\_21.lean}. This is
+  \nolinkurl{PF/YangMills/SU2HaarUnimodular_2026_10_21.lean}. This is
   \emph{not} a mass gap and \emph{not} a Clay statement, and is not offered as
   either.
 \item \textbf{OPEN, and it is the Clay clause.} Existence of continuum quantum
@@ -245,7 +245,7 @@ All three are corrected and their wording is reproduced here.
 \medskip
 \noindent\textbf{What the Lean companion actually establishes.} This is narrower
 than either the withdrawn claim or a flat refutation, and the distinction is the
-whole point. \texttt{PF/MillenniumSixReductions.lean:352} introduces
+whole point. \nolinkurl{PF/MillenniumSixReductions.lean:352} introduces
 \texttt{omega\_c\_YM} as a \emph{definition} with the literal right-hand side
 $2.13198462$, and its own docstring says so: ``Defined as a SPECIFIC named real
 (the manuscript's reported numerical value to 8 digits). The claim
@@ -257,7 +257,7 @@ derivation of a mass gap, and the companion does not claim one: the existence of
 the zero is carried as a hypothesis in \texttt{fractalYMMassGap} (\texttt{:431}),
 never discharged.
 
-\noindent Separately, \texttt{PF/Consciousness/RfAtAlphaTwoIsZeta.lean}
+\noindent Separately, \nolinkurl{PF/Consciousness/RfAtAlphaTwoIsZeta.lean}
 formalises $R_f(2,s) = \zeta(s)$, and $\zeta$ has no real zero near $2.13$ ---
 which is why the 2026-10-21 audit records that $\omega_c$ does not exist. So the
 product is real arithmetic over a factor the corpus has not shown to exist.
@@ -265,7 +265,7 @@ product is real arithmetic over a factor the corpus has not shown to exist.
 \medskip
 \noindent\textbf{Withdrawn wording, reproduced verbatim.}
 \begin{quote}
-\texttt{frontmatter/notation.tex}: ``$\omega_c$ \& First resonance zero:
+\nolinkurl{frontmatter/notation.tex}: ``$\omega_c$ \& First resonance zero:
 $2.13198462...$'' and ``$\Delta_{\text{YM}}$ \& Yang-Mills mass gap: $420.43$
 MeV''.
 
@@ -279,8 +279,8 @@ here}: $\Delta_{YM} = 420.43$ MeV.''
 solved what the chapter it summarises withdraws, and a reader consulting the
 glossary alone would never reach the chapter's scope note. What survives, and is
 cited in its place, is
-\texttt{PF.YangMills.wilson\_reflection\_positivity\_of\_continuous}
-(\texttt{PF/YangMills/WilsonFubiniClosed\_r385.lean:415}), verified
+\nolinkurl{PF.YangMills.wilson_reflection_positivity_of_continuous}
+(\nolinkurl{PF/YangMills/WilsonFubiniClosed_r385.lean:415}), verified
 2026-12-17 at \texttt{[propext, Classical.choice, Quot.sound]} with hypotheses
 $L$ even, support, and continuity --- all structural, no open propositions. That
 is reflection positivity, not a mass gap, and not a Clay statement.

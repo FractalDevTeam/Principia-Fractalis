@@ -130,8 +130,8 @@ $g_0t_0 = 828.93$, and at $H_0t_0 = 0.964$ (flat $\Lambda$CDM,
 $\Omega_m = 0.315$), $g_0/H_0 = 859.9$. The equation of state forced on a dark
 energy proportional to $\Lambda_{\text{eff}}$ is $w = -1 + g/(3H)$ exactly ---
 \texttt{wEff\_of\_continuity} and
-\texttt{wEff\_of\_continuity\_proportional} in
-\texttt{PF/EquationOfStateBridge\_r219.lean}, proved from the single-component
+\nolinkurl{wEff_of_continuity_proportional} in
+\nolinkurl{PF/EquationOfStateBridge_r219.lean}, proved from the single-component
 continuity equation. Hence $w_0 = -1 + 859.9/3 = +285.6$, where supernova data
 read through the same bridge give $w_0 = -0.752 \pm 0.057$. A positive $w_0$ of
 that size is not a marginal failure. The alternative branch --- suppression
@@ -187,12 +187,12 @@ with ``$R_f(\sqrt{2\pi}, |x|)$: Fractal resonance weight function''.
 
 \textbf{The defect.} Two things are true at once and the chapter states
 neither. First, there is real formal content: in
-\texttt{PF/LambdaEffFromAction.lean} the law appears as
+\nolinkurl{PF/LambdaEffFromAction.lean} the law appears as
 $\Lambda_{\text{eff}} = \Lambda_0 e^{-\varphi/M}$ from
 $V(\varphi) = (\Lambda_0/\kappa)e^{-\varphi/M}$, and
-\texttt{lambda\_eff\_pos}, \texttt{lambda\_eff\_strictly\_decreasing},
-\texttt{suppression\_factor\_is\_scaled\_difference} and
-\texttt{slow\_roll\_relative\_error} prove strict positivity, strict decrease
+\texttt{lambda\_eff\_pos}, \nolinkurl{lambda_eff_strictly_decreasing},
+\nolinkurl{suppression_factor_is_scaled_difference} and
+\nolinkurl{slow_roll_relative_error} prove strict positivity, strict decrease
 in $\varphi$, dependence on the single scaled difference $(\psi-\varphi)/M$,
 and a slow-roll error bounded by the kinetic density. Second, that module
 defines no action, metric, scalar field, covariant derivative, variation or
@@ -202,7 +202,7 @@ and the vanishing of $\alpha_3$ are prose there, and the law is a hypothesis
 here. The kernel is a separate and specific debt. The static equation
 $\nabla^2\varphi = V'(\varphi) - \text{ch}_2/f$ has a Green's-function
 solution whose kernel must diverge like $1/r$ at the origin ---
-\texttt{greens\_kernel\_is\_unbounded} proves that $1/(4\pi r)$ exceeds any
+\nolinkurl{greens_kernel_is_unbounded} proves that $1/(4\pi r)$ exceeds any
 proposed bound --- whereas $R_f(\sqrt{2\pi},r)$ has abscissa of convergence
 $\log_3|1+2\cos(\pi\sqrt{2\pi})| \approx -0.0387 < 0$, so its series converges
 for every $r > 0$ and stays near $1$. They cannot be the same kernel. And the
@@ -424,7 +424,7 @@ civilization---then $\rho_\Lambda$ would be far smaller, possibly even negative
 every $\Lambda_0 > 0$; an exponential suppression cannot change the sign of
 what it suppresses, however large the exponent. The same holds of the kernel
 form: \texttt{lambda\_eff\_pos} in
-\texttt{PF/LambdaEffFromAction.lean} proves
+\nolinkurl{PF/LambdaEffFromAction.lean} proves
 $0 < \Lambda_0 e^{-\varphi/M}$ whenever $0 < \Lambda_0$. The Big Crunch branch
 is unreachable from this mechanism.
 

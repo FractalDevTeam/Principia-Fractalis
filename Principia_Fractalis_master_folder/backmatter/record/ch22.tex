@@ -3,7 +3,7 @@
 The published chapter opened by saying it resolved the third Millennium Problem
 and closed by saying it had. It had not, and the project's own referee report
 recorded that on 2026-10-12. The governing audit is
-\texttt{codex/INSTRUCTIONS\_FOR\_EVERY\_AI\_2026-10-21.md}~\S0.2: Clay lists
+\nolinkurl{codex/INSTRUCTIONS_FOR_EVERY_AI_2026-10-21.md}~\S0.2: Clay lists
 Navier--Stokes \emph{Active}; the only Clay-aimed claim (OpenAI, September 2026)
 is contested and unverified and the correspondence between its Lean artifact and
 its manuscript is disputed in print (arXiv:2610.08144); every earlier result in
@@ -28,10 +28,10 @@ because of vortex emergence mechanisms.''
 
 \textbf{The defect.} Neither is supported at the layer it claims. In the Lean
 companion the Clay statement decomposes into three slots
-(\texttt{PF/NavierStokes/Fefferman2000\_Faithful\_Slots\_2026\_11\_21.lean}):
-\texttt{FujitaKato\_Faithful} (line 307), \texttt{BKMContinuation\_Faithful}
+(\nolinkurl{PF/NavierStokes/Fefferman2000_Faithful_Slots_2026_11_21.lean}):
+\texttt{FujitaKato\_Faithful} (line 307), \nolinkurl{BKMContinuation_Faithful}
 (line 325) and \texttt{VorticityAPrioriBound} (line 347), composed by
-\texttt{clay\_from\_the\_three\_slots} (line 373). \textbf{None of the three is
+\nolinkurl{clay_from_the_three_slots} (line 373). \textbf{None of the three is
 discharged}, and the third is the open problem: the file's own header says
 ``This is open. It is the Clay problem. Everything unknown about 3D
 Navier--Stokes sits here and nowhere else in this chain.'' The first two are
@@ -63,14 +63,14 @@ conditional'' and now reads ``Conditional on the uniform-in-$T$ vorticity
 Navier--Stokes equations with smooth initial data cannot develop finite-time
 singularities.'' That antecedent is the one this section's own argument reasons
 towards, and since 2026-11-27 it is what the kernel hypothesis
-\texttt{fractalEmergenceNoBlowup} means: at
-\texttt{PF/MillenniumSixReductions.lean} line 220 that Prop is \emph{defined} as
+\nolinkurl{fractalEmergenceNoBlowup} means: at
+\nolinkurl{PF/MillenniumSixReductions.lean} line 220 that Prop is \emph{defined} as
 $\alpha = 3\pi/2 \Rightarrow \texttt{VorticityAPrioriBound}$, where it had been a
 \texttt{Unit}-carrier placeholder whose collapse to \texttt{True} is proved in
 the same file. A separate hypothesis on which still
-earlier revisions rested, \texttt{VortexStretchingBoundedHypothesis}, is a
-\emph{theorem} --- \texttt{vortex\_stretching\_bounded\_all\_n},
-\texttt{PF/NS3DVortexStretchingObstruction.lean} line 388, proved for every
+earlier revisions rested, \nolinkurl{VortexStretchingBoundedHypothesis}, is a
+\emph{theorem} --- \nolinkurl{vortex_stretching_bounded_all_n},
+\nolinkurl{PF/NS3DVortexStretchingObstruction.lean} line 388, proved for every
 dimension with $K = 1$. That discharge is necessary, not sufficient, and it does
 not move the bar.
 
@@ -182,7 +182,7 @@ diminishes it; what is withdrawn is the claim that it settles a Millennium
 problem or anchors $\alpha_{\text{NS}}$. The forced problem is not the unforced
 one: Fefferman's alternative~(C), breakdown in the presence of an admissible
 external force, is stated separately and faithfully in the kernel as
-\texttt{Clay\_NS\_BreakdownWithForce\_Fefferman2000\_C}, and that is the
+\nolinkurl{Clay_NS_BreakdownWithForce_Fefferman2000_C}, and that is the
 alternative the external work addresses.
 
 \subsection*{R22.7 --- verification status of this chapter}
@@ -197,16 +197,16 @@ from this chapter's prose.
   \texttt{VorticityAPrioriBound}.
 \item \textbf{PROVED (three-axiom bar).} The vortex-stretching bilinear bound,
   at every Galerkin truncation and at the faithful PDE level, with constant
-  $K = 1$ (\texttt{vortex\_stretching\_bounded\_all\_n},
-  \texttt{PF/NS3DVortexStretchingObstruction.lean}:388). \emph{Necessary, not
+  $K = 1$ (\nolinkurl{vortex_stretching_bounded_all_n},
+  \nolinkurl{PF/NS3DVortexStretchingObstruction.lean}:388). \emph{Necessary, not
   sufficient}: an implication whose consequent is a theorem carries no
   information about its antecedent, so this cannot advance the Clay problem.
 \item \textbf{PROVED (three-axiom bar).} The steady vorticity transport
   equation, \emph{derived} from the steady momentum equation and $\nabla\cdot
   \mathbf{u} = 0$ for $C^4$ velocity and $C^2$ pressure, with no
   differentiability side conditions
-  (\texttt{steady\_vorticity\_transport\_of\_contDiff},
-  \texttt{PF/NavierStokes/Fefferman2000\_Faithful\_SteadyTransport\_2026\_11\_21.lean}:288).
+  (\nolinkurl{steady_vorticity_transport_of_contDiff},
+  \nolinkurl{PF/NavierStokes/Fefferman2000_Faithful_SteadyTransport_2026_11_21.lean}:288).
   Steady only, and not an existence result: no part of the Clay problem.
 \item \textbf{REAL MATHEMATICS, zero \texttt{sorry}.} The Fujita--Kato
   formalization layer: the nine \texttt{PF/NavierStokes/FujitaKato1964*.lean}

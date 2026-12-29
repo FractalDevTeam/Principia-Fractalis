@@ -955,4 +955,18 @@
   frame=none,
   samepage=false}
 
+% --- Break opportunities inside typewriter paths and Lean names ------------
+% Paths and namespace-qualified names are set with \nolinkurl rather than
+% \texttt so they can break: url.sty's \UrlBreaks already covers . / _ and -,
+% and \nolinkurl sets in \urlstyle{tt} with no colour and no hyperlink, so
+% the page looks exactly as it did.
+%
+% What \UrlBreaks does NOT cover is capitals, and a run-together Lean name
+% has no other separator: LSeriesAbsConvergenceForReSGreaterThanThreeHalves
+% is 48 characters with nowhere to break, and sat 68pt into a 72pt margin.
+% These are break OPPORTUNITIES -- a name that fits is set unchanged.
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\A\do\B\do\C\do\D\do\E\do\F\do\G\do\H\do\I\do\J\do\K\do\L\do\M\do\N\do\O\do\P\do\Q\do\R\do\S\do\T\do\U\do\V\do\W\do\X\do\Y\do\Z}
+\makeatother
+
 % End of preamble

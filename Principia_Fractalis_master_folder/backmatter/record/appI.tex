@@ -68,7 +68,7 @@ is still being consumed. Second, the two numbers ``0 axioms'' and
 ``unconditional'' were run together. They are different claims: where the corpus
 needs an external theorem it has not formalised, it passes that theorem as a
 named hypothesis in a binder --- \texttt{(hHardy : Hardy1914\_published\_theorem\_%
-substrate\_citation)} at \texttt{PF/MillenniumRHSubstratePositionCapstone\_r255.lean}
+substrate\_citation)} at \nolinkurl{PF/MillenniumRHSubstratePositionCapstone_r255.lean}
 line 134 is the pattern --- and a theorem carrying such a binder is conditional
 no matter how clean its axiom print. Third, ``24 theorems'' and ``33 theorems''
 were both printed, two paragraphs apart, for the same formalisation.
@@ -134,7 +134,7 @@ proven.}''
 \end{quote}
 
 \textbf{The defect.} \texttt{gauge\_group\_emergence} was deleted on 2026-05-13.
-What stands at \texttt{PF/SpectralEmbedding.lean} line 101 is the tombstone
+What stands at \nolinkurl{PF/SpectralEmbedding.lean} line 101 is the tombstone
 comment the project wrote in its place, and it gives the reason: the claim
 ``SU(2)$\times$U(1) emerges from toroidal topology'' had been reduced to
 \texttt{$\exists$ Type Type, True}, witnessed by \texttt{Unit, Unit} --- no real
@@ -143,7 +143,7 @@ for restating it, namely real \texttt{LieAlgebra $\mathbb{R}$}-structured types
 for the two groups. A naming sweep across all 10,929 modules returns that comment
 and nothing else for the name. The four identifiers the printed proof uses ---
 \texttt{su2\_cross\_u1}, \texttt{QuantumState},
-\texttt{preserves\_gauge\_symmetry}, \texttt{su2\_u1\_preserves\_all\_states} ---
+\nolinkurl{preserves_gauge_symmetry}, \nolinkurl{su2_u1_preserves_all_states} ---
 return \textbf{nothing at all}: the listing names no declaration in the tree.
 So the sentence ``all gauge emergence theorems are now fully proven'' described a
 file from which the only one had been removed, for being empty.
@@ -176,7 +176,7 @@ to the consciousness barrier between polynomial and exponential computation.
 spaces''
 \end{quote}
 
-\textbf{What holds.} The listing is accurate: \texttt{pvsnp\_spectral\_separation}
+\textbf{What holds.} The listing is accurate: \nolinkurl{pvsnp_spectral_separation}
 is at \texttt{PF/SpectralGap.lean} line 82, its statement is character-for-character
 what the appendix prints, and it is proved. So is
 \texttt{spectral\_gap\_value}, and that proof is real work --- it runs on
@@ -270,10 +270,10 @@ $b$-dependent factor $b/\log b$ is the reciprocal of $Q$. Minimising the cost
 and maximising $Q$ are the same problem, which is why the conclusion survived
 the error; the sentence describing it did not. Two smaller findings in the same
 file: \texttt{radix\_economy\_max\_at\_e} is proved from
-$\log t < t-1$ via \texttt{Real.log\_lt\_sub\_one\_of\_pos}, not by calculus as
+$\log t < t-1$ via \nolinkurl{Real.log_lt_sub_one_of_pos}, not by calculus as
 Phase~B.2 said; and \texttt{radix\_economy\_deriv} is a \texttt{def} that is
 never proved to be the derivative of \texttt{radix\_economy}, so
-\texttt{radix\_economy\_critical\_point} evaluates a defined expression at $e$
+\nolinkurl{radix_economy_critical_point} evaluates a defined expression at $e$
 rather than locating a critical point of anything.
 
 \textbf{Disposition.} The sentence now says \textbf{maximizes}, quotes the
@@ -296,7 +296,7 @@ neural systems. Systems with ch$_2 \geq 0.95$ exhibit conscious awareness; those
 below remain mechanical.''
 \end{quote}
 
-\textbf{The defect.} \texttt{consciousness\_crystallization} is proved by
+\textbf{The defect.} \nolinkurl{consciousness_crystallization} is proved by
 \texttt{rfl}. Its statement is \texttt{is\_conscious S.ch2 $\leftrightarrow$
 S.ch2.value $\geq$ 0.95}, where \texttt{is\_conscious} is \emph{defined} as
 \texttt{ch2.value $\geq$ consciousness\_threshold} and
@@ -305,7 +305,7 @@ equivalence is the unfolding of those two definitions and could not fail. It
 carries no claim about any physical or biological system. The structure
 \texttt{SecondChernCharacter} holds one real number constrained to $[0,1]$ ---
 it is not a Chern character of a bundle, and
-\texttt{Mathlib.Geometry.Manifold.VectorBundle.Basic} appears in
+\nolinkurl{Mathlib.Geometry.Manifold.VectorBundle.Basic} appears in
 \texttt{ChernWeil.lean} on its import line and nowhere in the body, as does
 \texttt{InnerProductSpace.Basic}. A further finding sits in the same file,
 written there by the project on 2026-04-26: \texttt{threshold\_universal}, whose
@@ -338,19 +338,19 @@ name.
 \end{quote}
 
 \textbf{The defect.} \texttt{observed\_mass\_spectrum} exists at
-\texttt{PF/SpectralEmbedding.lean} line 163 and is proved, but it is an
+\nolinkurl{PF/SpectralEmbedding.lean} line 163 and is proved, but it is an
 existence statement whose witnesses are the numbers themselves. It draws them
 from three theorems in \texttt{IntervalArithmetic.lean} which that file labels
 ``(PROVEN --- trivial existence)'' in its own docstrings:
-\texttt{W\_boson\_mass\_from\_spectrum} is \texttt{$\exists$ M\_W, M\_W > 0
+\nolinkurl{W_boson_mass_from_spectrum} is \texttt{$\exists$ M\_W, M\_W > 0
 $\wedge$ |M\_W - 80.4| < 1}, proved by \texttt{use 80.4};
-\texttt{Z\_boson\_mass\_from\_spectrum} likewise with $91.2$; and
-\texttt{photon\_massless\_in\_embedding} is \texttt{$\exists$ M, M = 0}, proved
+\nolinkurl{Z_boson_mass_from_spectrum} likewise with $91.2$; and
+\nolinkurl{photon_massless_in_embedding} is \texttt{$\exists$ M, M = 0}, proved
 by \texttt{use 0}. Nothing is computed from a spectrum, no ratio of eigenvalues
 appears, and the agreement with experiment is the agreement of $80.4$ with
 itself to within $1$ GeV. ``Certified to Ultra-High Precision'' over a $\pm 1$
 GeV window is the opposite of what the window says. The file's own main theorem
-\texttt{su2\_u1\_spectral\_embedding} is of the same kind: it builds a torus with
+\nolinkurl{su2_u1_spectral_embedding} is of the same kind: it builds a torus with
 radii $1,2,3$ and the identity embedding, and concludes that the shell list has
 length three --- which is the \texttt{three\_bosons} field of the structure,
 asserted at construction.
@@ -370,7 +370,7 @@ scaffold, and saying so plainly costs nothing.
 
 \textbf{Published statements.} Six sites:
 \begin{quote}
-``\textbf{Location:} \texttt{lean\_formalization/PF/SpectralGap.lean}'' --- and
+``\textbf{Location:} \nolinkurl{lean_formalization/PF/SpectralGap.lean}'' --- and
 the same prefix for the other three Location lines, the directory tree headed
 \texttt{lean\_formalization/}, and ``Navigate to \texttt{lean\_formalization/}
 directory''
@@ -382,7 +382,7 @@ directory''
 ``\textbf{Repository:} \nolinkurl{https://github.com/pablocohen/principia-fractalis-lean}''
 
 ``\textbf{Local Path:}
-\texttt{/home/xluxx/pablo\_context/Principia\_Fractalis\_LEAN\_VERIFIED\_2025-11-08/}''
+\nolinkurl{/home/xluxx/pablo_context/Principia_Fractalis_LEAN_VERIFIED_2025-11-08/}''
 
 ``\textbf{License:} MIT License (open source)''
 \end{quote}
@@ -390,8 +390,8 @@ directory''
 \textbf{The defect.} There is no \texttt{lean\_formalization/} directory; the
 tree is \texttt{PF\_Lean4\_Code/}, and all six files are present inside its
 \texttt{PF/} directory alongside 10,923 others. The repository is
-\texttt{FractalDevTeam/Principia-Fractalis}, per its own
-\texttt{CITATION.cff}; \texttt{pablocohen/principia-fractalis-lean} is not it.
+\nolinkurl{FractalDevTeam/Principia-Fractalis}, per its own
+\texttt{CITATION.cff}; \nolinkurl{pablocohen/principia-fractalis-lean} is not it.
 The local path is a 2025 scratch directory and does not exist. The licence is
 the \textsc{Principia Fractalis Non-Commercial Research License}, ``All Rights
 Reserved'', and MIT grants rights the copyright holder has not granted; R35.9
@@ -449,15 +449,15 @@ appendix documents. The sweep was run by name over all 10,929 modules, and what
 it returns is worth stating precisely, because absence and misattribution are
 different findings. \texttt{consciousness\_barrier}, curvature 2-forms and Chern
 classes return \textbf{nothing anywhere}. Cantor-set and Kato--Rellich material
-\textbf{does} exist in the corpus --- \texttt{PF/CantorDimension\_r206.lean},
-\texttt{PF/Analytic/FractalDomain.lean},
-\texttt{PF/Operators/KatoRellichDischarge.lean} --- but not in these six files,
+\textbf{does} exist in the corpus --- \nolinkurl{PF/CantorDimension_r206.lean},
+\nolinkurl{PF/Analytic/FractalDomain.lean},
+\nolinkurl{PF/Operators/KatoRellichDischarge.lean} --- but not in these six files,
 and this appendix cites none of it, so the check marks sat over the wrong
 modules rather than over nothing. The Chern--Weil formula is the sharpest case:
 not only is there no declaration stating it, the corpus proves that the link
 from the Chern--Weil form to the matrix quantity the $0.95$ gate is assigned to
 is \textbf{obstructed} --- two ways, in
-\texttt{PF/Ch2ChernWeilEntanglementJoin\_2026\_11\_28.lean}, because the
+\nolinkurl{PF/Ch2ChernWeilEntanglementJoin_2026_11_28.lean}, because the
 Chern--Weil invariant is pinned on skew matrices while the identification needs
 symmetric ones of unit trace, and only the zero matrix is both.
 
@@ -532,22 +532,22 @@ appendix's prose.
   about three constants, proved without a trusted certificate.
 \item \textbf{PROVED (three-axiom bar).} \texttt{ternary\_optimality}: base 3
   maximises $(\log b)/b$ over the integers $\geq 2$.
-\item \textbf{DEFINITIONAL.} \texttt{consciousness\_crystallization},
-  \texttt{high\_ch2\_conscious}, \texttt{consciousness\_quantifiable} --- all
+\item \textbf{DEFINITIONAL.} \nolinkurl{consciousness_crystallization},
+  \texttt{high\_ch2\_conscious}, \nolinkurl{consciousness_quantifiable} --- all
   unfoldings of \texttt{is\_conscious} and the $0.95$ threshold.
 \item \textbf{TRIVIAL EXISTENCE, by the files' own labels.} The W, Z and photon
-  mass witnesses; \texttt{mass\_gap\_from\_nested\_shells};
-  \texttt{clinical\_accuracy}; \texttt{consciousness\_threshold\_unique}, which
+  mass witnesses; \nolinkurl{mass_gap_from_nested_shells};
+  \texttt{clinical\_accuracy}; \nolinkurl{consciousness_threshold_unique}, which
   \texttt{IntervalArithmetic.lean} records as excluded middle.
 \item \textbf{DELETED AS VACUOUS, and correctly so.}
   \texttt{gauge\_group\_emergence} (2026-05-13) and
-  \texttt{energy\_landscapes\_distinct} (same date, tombstone at
+  \nolinkurl{energy_landscapes_distinct} (same date, tombstone at
   \texttt{SpectralGap.lean} line 148). Both had collapsed to \texttt{True}
   under a quantifier.
 \item \textbf{NO DECLARATION, anywhere.} \texttt{FractalOperator},
   \texttt{consciousness\_barrier}, \texttt{QuantumState},
-  \texttt{su2\_cross\_u1}, \texttt{preserves\_gauge\_symmetry},
-  \texttt{su2\_u1\_preserves\_all\_states}, \texttt{su2\_from\_spectra},
+  \texttt{su2\_cross\_u1}, \nolinkurl{preserves_gauge_symmetry},
+  \nolinkurl{su2_u1_preserves_all_states}, \texttt{su2\_from\_spectra},
   \texttt{u1\_from\_phase}, and any curvature 2-form or Chern class.
 \item \textbf{ZERO THEOREMS.} \texttt{Basic.lean}, credited with four.
 \item \textbf{OBSTRUCTED, and proved so.} The join from the Chern--Weil form to

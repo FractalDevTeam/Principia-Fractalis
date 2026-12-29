@@ -7,8 +7,8 @@ against the chapter's \emph{own} data --- the confusion matrix at
 recomputed here from those inputs before the text was touched. Four of the
 corrections are also carried in the kernel as integer and rational facts about
 the printed figures, in
-\texttt{PF/Ch30Ch31Ch32ClinicalStatistics.lean} (namespace
-\texttt{PrincipiaTractalis.Ch30Ch31Ch32Clinical}, 2026-10-05, seventeen
+\nolinkurl{PF/Ch30Ch31Ch32ClinicalStatistics.lean} (namespace
+\nolinkurl{PrincipiaTractalis.Ch30Ch31Ch32Clinical}, 2026-10-05, seventeen
 declarations, a live \texttt{\#print axioms} block at the foot of the file);
 the theorem names are given at the entries they belong to. That module says
 nothing about whether the measurements themselves are sound. Its own header
@@ -59,12 +59,12 @@ The boxed $96.8\%$ is the correct \emph{PPV}, sitting in the sensitivity slot,
 and the boxed $97.8\%$ is the correct \emph{NPV}, sitting in the specificity
 slot --- each is within half a unit of the last printed place of the quantity
 one row away, and more than twenty such units from the quantity it is labelled
-with (\texttt{boxed\_sens\_is\_actually\_ppv},
-\texttt{boxed\_spec\_is\_actually\_npv}). The boxed PPV $97.4\%$ and NPV
+with (\nolinkurl{boxed_sens_is_actually_ppv},
+\nolinkurl{boxed_spec_is_actually_npv}). The boxed PPV $97.4\%$ and NPV
 $97.2\%$ match \emph{none} of the four: each is more than $0.004$ in the rate
 from every one of them, the closest pairings being $97.4$ against the NPV
 $97.8102$ at $0.004102$ and $97.2$ against the PPV $96.7889$ at $0.004111$
-(\texttt{boxed\_ppv\_and\_npv\_match\_nothing}). Two values displaced into each
+(\nolinkurl{boxed_ppv_and_npv_match_nothing}). Two values displaced into each
 other's neighbouring slots and two unaccounted for is the signature of a
 transposed table, so all four are re-derived rather than nudged.
 
@@ -130,13 +130,13 @@ $1000$. Then
 \[
 973 - 600 = 373 \text{ per } 1000, \qquad \text{not } 350
 \]
-(\texttt{per\_thousand\_gain\_is\_373}). The figure $373$ is also exactly the
+(\nolinkurl{per_thousand_gain_is_373}). The figure $373$ is also exactly the
 $37.3$ percentage points of misdiagnosis the sentence's own ``from 40\% to
 2.7\%'' removes, so the two halves of the sentence disagreed with each other.
 The national range is not an independent estimate: $350 \times 200 = 70{,}000$
 and $350 \times 300 = 105{,}000$ reproduce the printed endpoints to the digit,
 so it was computed from the wrong per-1000 figure and inherits it
-(\texttt{national\_figure\_inherits\_the\_error}). With $373$:
+(\nolinkurl{national_figure_inherits_the_error}). With $373$:
 $373 \times 200 = 74{,}600$ and $373 \times 300 = 111{,}900$.
 
 \textbf{Disposition.} The sentence now reads ``approximately \textit{373 out of
@@ -168,7 +168,7 @@ slack to hide in. For the coma row, a count $c$ prints as $99.3\%$ only if
 $c/143 \in [0.99250, 0.99350)$, i.e. $c \in [141.93, 142.07)$, so $c = 142$ and
 nothing else; $143 \times 0.993 = 141.999$, and $142$ is off by $1$ part in
 $143{,}000$ where the neighbouring $141$ is off by $999$
-(\texttt{first\_stratum\_count\_is\_nearest}). The same bracketing run on the
+(\nolinkurl{first_stratum_count_is_nearest}). The same bracketing run on the
 other four rows gives one admissible count each:
 \[
 142 + 252 + 183 + 153 + 91 = 821,
@@ -468,7 +468,7 @@ delimiters.
 
 Dated 2026-12-18. Read from the chapter's own data, from the kernel module
 named at the head of this part, and from
-\texttt{codex/CHAPTER\_AUDIT\_LEDGER\_2026-10-05.md}; not from this chapter's
+\nolinkurl{codex/CHAPTER_AUDIT_LEDGER_2026-10-05.md}; not from this chapter's
 prose.
 
 \begin{itemize}
@@ -482,7 +482,7 @@ prose.
   $416$ and $431$, $824$ correct, $23$ errors. Every figure corrected in R30.1,
   R30.2, R30.3, R30.5 and R30.6 is now the matrix's.
 \item \textbf{RECORDED IN THE KERNEL, as arithmetic about printed figures
-  only.} \texttt{PF/Ch30Ch31Ch32ClinicalStatistics.lean}: the permutation
+  only.} \nolinkurl{PF/Ch30Ch31Ch32ClinicalStatistics.lean}: the permutation
   (R30.1), the stratified total (R30.4), the discrepant-case count (R30.5) and
   the per-1000 gain (R30.3). The module decides nothing about the measurements;
   it compares numbers the chapter printed.

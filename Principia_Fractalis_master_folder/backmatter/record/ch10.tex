@@ -1,12 +1,12 @@
 \section*{Chapter 10 --- Hydrodynamic Manifestations of the $\Phi$-Field}
 
 This chapter \emph{had} been audited, twice, and the published text shows no
-sign of either pass. \texttt{codex/MANUSCRIPT\_READING\_LEDGER\_2026-10-07.md}
+sign of either pass. \nolinkurl{codex/MANUSCRIPT_READING_LEDGER_2026-10-07.md}
 carries two ch10 findings (:3011, :3016), a pending author decision on its $d_f$
 (:4395) and a build failure at its critical-Reynolds display (:128);
-\texttt{codex/PF\_VORTEX\_CAVITATION\_WHOLE\_TOE\_INVESTIGATION.md} \S2.3,
+\nolinkurl{codex/PF_VORTEX_CAVITATION_WHOLE_TOE_INVESTIGATION.md} \S2.3,
 dated 2026-10-03, works the Regularization Lemma and the $\omega_c$ units out by
-hand; and \texttt{PF/Ch10FractalDimensionRelationAudit.lean} settles the
+hand; and \nolinkurl{PF/Ch10FractalDimensionRelationAudit.lean} settles the
 fractal-dimension premise on 2026-10-05. Every repair they authorise landed in a
 file this edition does not contain --- the ledger inventories
 \texttt{ch10\_hydrodynamic.tex} at 730 lines, the published chapter is 613, and
@@ -28,16 +28,16 @@ sentence is quoted below.
 \noindent\textbf{What the kernel has on this chapter, and what it does not.}
 Two Lean modules bear on it directly and both contain zero \texttt{sorry} and
 zero \texttt{axiom} declarations:
-\texttt{PF/Ch10FractalDimensionRelationAudit.lean}, recorded
-\texttt{PRISTINE} at \texttt{codex/PRISTINE\_SWEEP\_2026-12-03.tsv}:617, and
-the Chapter 10 section of \texttt{PF/MillenniumSixReductions.lean}. That second
+\nolinkurl{PF/Ch10FractalDimensionRelationAudit.lean}, recorded
+\texttt{PRISTINE} at \nolinkurl{codex/PRISTINE_SWEEP_2026-12-03.tsv}:617, and
+the Chapter 10 section of \nolinkurl{PF/MillenniumSixReductions.lean}. That second
 module is \texttt{FAILED} in the same sweep at :988, but on criteria
 \texttt{(d),(d2),(e),(f)} charged there to dead
-\texttt{MillenniumSix.HodgeAmbient} declarations --- a different section of a
+\nolinkurl{MillenniumSix.HodgeAmbient} declarations --- a different section of a
 file of some three thousand lines, and not the arithmetic relied on below.
 \textbf{Neither module's axiom print could be read in this pass.} Looking for
 one found nothing twice over: the axiom-check listing of 2026-12-08
-(\texttt{codex/OUTCLOSURE\_AXIOM\_CHECK\_2026-12-08.txt}) carries no row for
+(\nolinkurl{codex/OUTCLOSURE_AXIOM_CHECK_2026-12-08.txt}) carries no row for
 either module, and the push tree holds no compiled artifact for either. Accordingly nothing below is
 called proved; the entries report what each theorem \emph{states}.
 
@@ -77,10 +77,10 @@ chapter's own theorem, and the chapter's own \emph{Open question} box contradict
 them: it asks whether classical Navier--Stokes admits global smooth solutions
 and answers that it may still admit blow-up. On the kernel side, Fefferman's
 statement is reached in
-\texttt{PF/NavierStokes/Fefferman2000\_Faithful\_Slots\_2026\_11\_21.lean} only
-through \texttt{clay\_from\_the\_three\_slots} (line 373), a theorem that takes
+\nolinkurl{PF/NavierStokes/Fefferman2000_Faithful_Slots_2026_11_21.lean} only
+through \nolinkurl{clay_from_the_three_slots} (line 373), a theorem that takes
 \emph{three} undischarged propositions as explicit hypotheses:
-\texttt{FujitaKato\_Faithful} (line 307), \texttt{BKMContinuation\_Faithful}
+\texttt{FujitaKato\_Faithful} (line 307), \nolinkurl{BKMContinuation_Faithful}
 (line 325), \texttt{VorticityAPrioriBound} (line 347). The last of those is the
 unsolved question itself, as that file's own \S4 header says. An implication
 with three open antecedents asserts nothing about its conclusion, and this
@@ -156,8 +156,8 @@ rate set by the flow's own gradient.
 
 \textbf{And the dissipation is exactly zero --- prior finding, 2026-10-03,
 confirmed here.} The ledger entry at
-\texttt{MANUSCRIPT\_READING\_LEDGER\_2026-10-07.md}:3011 reads: ``ch10:
-\texttt{lem:consciousness\_regularization} refuted by its own 2026-10-03 remark
+\nolinkurl{MANUSCRIPT_READING_LEDGER_2026-10-07.md}:3011 reads: ``ch10:
+\nolinkurl{lem:consciousness_regularization} refuted by its own 2026-10-03 remark
 --- under the lemma's own closure the force is a pure gradient, which does zero
 work on a divergence-free field, so the claimed dissipation is 0.
 \texttt{nu\_eff} relabelled a postulate. The global-regularity chain is
@@ -179,7 +179,7 @@ rescue it: $\Phi\nabla\Phi\Psi = \nabla(\Psi\Phi^2/2) - (\Phi^2/2)\nabla\Psi$,
 leaving a term still linear in $\mathbf{u}$ and of no fixed sign.
 
 \textbf{Worked out by hand once before, to the same digits.}
-\texttt{PF\_VORTEX\_CAVITATION\_WHOLE\_TOE\_INVESTIGATION.md} \S2.3 reaches all
+\nolinkurl{PF_VORTEX_CAVITATION_WHOLE_TOE_INVESTIGATION.md} \S2.3 reaches all
 three defects independently on 2026-10-03: the Step~1 extra term ``comes from
 writing $\partial_i|\nabla\Phi|^2$ where $\tfrac12\partial_i|\nabla\Phi|^2$
 belongs''; the Step~3 force $f = -(5/\pi)\,\text{ch}_2\,
@@ -344,20 +344,20 @@ value $1.353$ at $\text{ch}_2 = 0.95$ is the \emph{minimum}. The chapter says so
 itself twenty lines later --- ``$d_f$ approaches but never exceeds $5/3$''.
 
 \textbf{The kernel record, and it goes further.}
-\texttt{PF/Ch10FractalDimensionRelationAudit.lean} (dated 2026-10-05, zero
+\nolinkurl{PF/Ch10FractalDimensionRelationAudit.lean} (dated 2026-10-05, zero
 \texttt{sorry}, zero \texttt{axiom}) states that the premise itself is
 unestablished. \texttt{assertedRelation} (line 119) is
-$d_f = 3 - \zeta_2/2$; \texttt{asserted\_fails\_K41\_baseline} (line 169)
+$d_f = 3 - \zeta_2/2$; \nolinkurl{asserted_fails_K41_baseline} (line 169)
 states \texttt{assertedRelation zeta2\_K41 = 8/3} together with
 \texttt{assertedRelation zeta2\_K41 $\neq$ dimension\_K41}, where
 \texttt{dimension\_K41} is $3$ --- K41 is the space-filling case, $D(1/3) = 3$,
 so the formalism returns the full space.
-\texttt{asserted\_inverse\_sends\_spacefilling\_to\_zero} (line 180) states
+\nolinkurl{asserted_inverse_sends_spacefilling_to_zero} (line 180) states
 that $d_f = 3$ forces $\zeta_2 = 0$ under the premise, whereas K41 has
-$\zeta_2 = 2/3$. \texttt{relations\_agree\_only\_at\_four\_fifths} (line 189)
+$\zeta_2 = 2/3$. \nolinkurl{relations_agree_only_at_four_fifths} (line 189)
 states that the premise and the $\beta$-model relation $D = 5 - 3\zeta_2$
 coincide only at $\zeta_2 = 4/5$, which K41 is not. The capstone is
-\texttt{Ch10FractalDimensionAudit\_capstone} (line 243).
+\nolinkurl{Ch10FractalDimensionAudit_capstone} (line 243).
 
 \textbf{And the earlier repair is itself withdrawn --- prior finding, 2026-10-05,
 confirmed here.} The reading ledger states it at :3016 --- ``ch10:
@@ -478,7 +478,7 @@ gradient (R10.2), so it merges with $-\partial_i p$ into $-\partial_i(p + g)$:
 \eqref{eq:ns_consciousness} then has exactly the velocity solutions of
 \eqref{eq:ns_classical}, and the modification is a pressure offset and nothing
 more --- the consequence drawn at
-\texttt{PF\_VORTEX\_CAVITATION\_WHOLE\_TOE\_INVESTIGATION.md} \S2.3. So either
+\nolinkurl{PF_VORTEX_CAVITATION_WHOLE_TOE_INVESTIGATION.md} \S2.3. So either
 the theorem is about $\mathbf{u}$-solutions identical to the classical ones, in
 which case it \emph{is} the open Clay statement, or the closure fails and the
 lemma has no Step~3. The chapter cannot have it both ways, and neither way is a
@@ -532,17 +532,17 @@ not $2.13 \times 10^5$; reaching $0.213$ would need the exponent $-1.5455$. So
 the two displays give $1.00 \times 10^5$ and $3.28 \times 10^5$, they disagree
 with each other by a factor of $3.3$, and neither is the printed figure.
 
-\textbf{The kernel record.} \texttt{PF/MillenniumSixReductions.lean} carries
+\textbf{The kernel record.} \nolinkurl{PF/MillenniumSixReductions.lean} carries
 both facts as theorems: \texttt{ch10\_pi\_cancellation} (line 2693) states
 $(10/\pi)\cdot(\pi/10) = 1$, and
-\texttt{ch10\_re\_c\_crit\_arithmetic\_error} (line 2699) states
+\nolinkurl{ch10_re_c_crit_arithmetic_error} (line 2699) states
 $(10/\pi)\cdot(\pi/10)\cdot 10^5 \neq 213198$. The section header above them,
 at line 2683, names this chapter and this line, and offers the provenance:
 ``The factor 2.13198 appears to be a confusion with the Yang-Mills resonance
 zero $\omega_c = 2.13198462$ (Ch 23).'' That constant is in the corpus under
 the same symbol --- \texttt{def omega\_c\_YM : $\mathbb{R}$ := 2.13198462},
-\texttt{PF/YangMillsMassGapBracket.lean}:79, and again at
-\texttt{MillenniumSixReductions.lean}:524 --- while this chapter's $\omega_c$
+\nolinkurl{PF/YangMillsMassGapBracket.lean}:79, and again at
+\nolinkurl{MillenniumSixReductions.lean}:524 --- while this chapter's $\omega_c$
 is $\pi/10 = 0.31416$. The header's reading is offered there as a conjecture
 and is reported here as one.
 
@@ -614,7 +614,7 @@ to come out a Reynolds number. Then $[\nu_c/\omega_c] =
 $\mathrm{m}\,\mathrm{s}^{-1/2}$, which is not a length. Reading $\ell_c$ as a
 length requires $\omega_c = (\pi/10)\,\mathrm{s}^{-1}$, and that assignment is
 nowhere made --- the same symbol cannot be dimensionless in one display and a
-frequency in the other. \texttt{PF\_VORTEX\_CAVITATION\_WHOLE\_TOE\_INVESTIGATION.md}
+frequency in the other. \nolinkurl{PF_VORTEX_CAVITATION_WHOLE_TOE_INVESTIGATION.md}
 \S2.3 records both halves of this entry and adds the point that makes it bite:
 the phrase ``units where $\nu = 1$'' fixes one combination of length and time,
 not both, so the value is unit-dependent --- for water at $\text{ch}_2 = 0.60$ it
@@ -764,7 +764,7 @@ dimensionless Reynolds number beside an energy and invites the reader to notice
 that both read $213$; the agreement is an artefact of expressing the second in
 MeV, and the Lean companion carries
 \texttt{def Lambda\_QCD : $\mathbb{R}$ := 197.2}
-(\texttt{PF/YangMillsMassGapBracket.lean}:73), not $213$. The row's left entry
+(\nolinkurl{PF/YangMillsMassGapBracket.lean}:73), not $213$. The row's left entry
 is the figure R10.9 refutes.
 
 \textbf{Disposition.} ``for 170 years'' becomes ``for 180 years---since Stokes
@@ -852,15 +852,15 @@ against the chapter's prose.
 \item \textbf{STILL UNSOLVED, and it is the prize question.} Whether every
   smooth divergence-free datum on $\mathbb{R}^3$ yields a smooth solution for
   all time. The kernel reaches that conclusion only under the three hypotheses
-  at \texttt{Fefferman2000\_Faithful\_Slots\_2026\_11\_21.lean}:307, :325 and
+  at \nolinkurl{Fefferman2000_Faithful_Slots_2026_11_21.lean}:307, :325 and
   :347, none supplied; this chapter engages none of the three, since it changes
   the equation instead.
 
 \item \textbf{ARITHMETIC ERROR, MACHINE-CHECKED.}
   $(10/\pi)\cdot(\pi/10)\cdot 10^5 = 10^5 \neq 2.13198 \times 10^5$
   (\texttt{ch10\_pi\_cancellation} and
-  \texttt{ch10\_re\_c\_crit\_arithmetic\_error},
-  \texttt{PF/MillenniumSixReductions.lean}:2693 and :2699). Zero
+  \nolinkurl{ch10_re_c_crit_arithmetic_error},
+  \nolinkurl{PF/MillenniumSixReductions.lean}:2693 and :2699). Zero
   \texttt{sorry}, zero \texttt{axiom}; three-axiom print not captured in this
   pass.
 
@@ -874,10 +874,10 @@ against the chapter's prose.
 
 \item \textbf{PREMISE UNESTABLISHED, AND THE EARLIER REPAIR WITHDRAWN BY ITS
   OWN AUTHOR.} $d_f = 3 - \zeta_2/2$ fails the K41 baseline forward and
-  backward (\texttt{asserted\_fails\_K41\_baseline} :169,
-  \texttt{asserted\_inverse\_sends\_spacefilling\_to\_zero} :180, capstone
-  :243, \texttt{PF/Ch10FractalDimensionRelationAudit.lean}; \texttt{PRISTINE}
-  at \texttt{PRISTINE\_SWEEP\_2026-12-03.tsv}:617). That file's own \S5 forbids
+  backward (\nolinkurl{asserted_fails_K41_baseline} :169,
+  \nolinkurl{asserted_inverse_sends_spacefilling_to_zero} :180, capstone
+  :243, \nolinkurl{PF/Ch10FractalDimensionRelationAudit.lean}; \texttt{PRISTINE}
+  at \nolinkurl{PRISTINE_SWEEP_2026-12-03.tsv}:617). That file's own \S5 forbids
   both the $5/3 \to 8/3$ substitution and the $\beta$-model as replacements and
   rules the choice of multifractal model an \textbf{authorial item}. No $d_f$
   value is changed in this revision. \textbf{The twelve-site substitution of
@@ -929,8 +929,8 @@ against the chapter's prose.
   $\nu_{\text{eff}} = \nu[1 + (\pi/10)(0.95 - \text{ch}_2)]$ is a
   \textbf{postulate} and the whole global-regularity chain rests on it
   (R10.2). Established 2026-10-03 at
-  \texttt{MANUSCRIPT\_READING\_LEDGER\_2026-10-07.md}:3011 and
-  \texttt{PF\_VORTEX\_CAVITATION\_WHOLE\_TOE\_INVESTIGATION.md} \S2.3,
+  \nolinkurl{MANUSCRIPT_READING_LEDGER_2026-10-07.md}:3011 and
+  \nolinkurl{PF_VORTEX_CAVITATION_WHOLE_TOE_INVESTIGATION.md} \S2.3,
   recomputed here, agreeing to the digit.
 
 \item \textbf{PRIOR REPAIRS THAT NEVER REACHED THE READER, and this is the

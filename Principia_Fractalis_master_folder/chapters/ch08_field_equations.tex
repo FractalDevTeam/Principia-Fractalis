@@ -105,7 +105,7 @@ nonlinear evolution on density matrices generically permits superluminal
 signalling. \textbf{That hazard is a serious concern and not a proved
 impossibility} --- the corpus is explicit that the source-gate version has not
 been proved, and that citing its collapse-rate result as already settling it was
-an error (\texttt{PF/Ch2ThresholdSelection.lean}). Which reading is intended is
+an error (\nolinkurl{PF/Ch2ThresholdSelection.lean}). Which reading is intended is
 an authorial decision this edition does not take.
 
 Two further gaps in the definition itself. The measure $d\mu(\omega)$ is
@@ -360,7 +360,7 @@ counter-rotating vortices create zero-energy states''. There are no such states:
 the emergence-point energy is $\tfrac12\mathcal{I}(r_0) > 0$, not zero
 (Chapter~\ref{ch:constants}, where the published $\mathcal{E} = 0 + 0 + V(0) = 0$
 is corrected --- cancelling order parameters cancels the \emph{potential} term,
-not the gradient energy, and \texttt{counter\_rotation\_energy\_pos} proves
+not the gradient energy, and \nolinkurl{counter_rotation_energy_pos} proves
 counter-rotation cancels no energy).\revmark{R8.6} The statement below is
 retained with its label so cross-references resolve, but the mechanism it names
 is not available.
@@ -950,7 +950,7 @@ is incomplete.\revmark{R8.16} What it sets out is a proposal: \emph{if}
 consciousness is a fundamental field, these are the equations it would satisfy.
 The equations below are postulates. No derivation of them exists here or in the
 machine-checked corpus, and the one machine-checked result that bears directly
-on the chapter's own regime --- \texttt{order\_unity\_effect\_is\_excluded} ---
+on the chapter's own regime --- \nolinkurl{order_unity_effect_is_excluded} ---
 constrains it rather than supports it: the experimental PPN bound
 $\alpha_3 \lesssim 10^{-20}$ is twenty orders below an order-unity effect, which
 is the natural scale if $\Lambda_{\text{eff}}$ varies appreciably between slices.
@@ -986,7 +986,7 @@ equations above are \textbf{postulates}: no derivation of them exists here or in
 the machine-checked corpus, and the corpus's binding on this chapter is a
 consistency perimeter rather than a derivation --- including one hard constraint
 against the chapter's own regime, since
-\texttt{order\_unity\_effect\_is\_excluded} verifies the \emph{arithmetic} of
+\nolinkurl{order_unity_effect_is_excluded} verifies the \emph{arithmetic} of
 that comparison --- that a supplied $\alpha_3 = 10^{-20}$ is twenty orders below
 unity. It does not compute an $\alpha_3$ for this framework, and no declaration
 here does.\revmark{R8.17}
@@ -1005,37 +1005,37 @@ consistency perimeter, and most of it is negative, which is the useful part.
 
 \begin{itemize}
 \item \textbf{The three Props named for this chapter carry no content.}
-\texttt{ModifiedEinsteinWithConsciousnessHypothesis},
-\texttt{EnergyInformationEquivalenceHypothesis} and
-\texttt{DarkEnergyAsLambdaEffHypothesis} are discharged, but their bodies are
+\nolinkurl{ModifiedEinsteinWithConsciousnessHypothesis},
+\nolinkurl{EnergyInformationEquivalenceHypothesis} and
+\nolinkurl{DarkEnergyAsLambdaEffHypothesis} are discharged, but their bodies are
 \emph{True-equivalent} --- each is satisfied by a trivial witness. They are not
 evidence for the field equations.
 
 \item \textbf{What is genuinely proved is in}
-\texttt{PF/GeneralRelativityContentful\_2026\_10\_08.lean}, and it constrains
-rather than confirms: \texttt{matter\_divergence\_not\_forced} exhibits a
+\nolinkurl{PF/GeneralRelativityContentful_2026_10_08.lean}, and it constrains
+rather than confirms: \nolinkurl{matter_divergence_not_forced} exhibits a
 configuration in which matter divergence is not forced;
-\texttt{combined\_divergence\_needs\_metric\_compatibility} and
-\texttt{combined\_divergence\_needs\_bianchi} prove the combined conservation law
+\nolinkurl{combined_divergence_needs_metric_compatibility} and
+\nolinkurl{combined_divergence_needs_bianchi} prove the combined conservation law
 \emph{fails} without those inputs;
-\texttt{classical\_energy\_not\_forced\_conserved} likewise. The modified
+\nolinkurl{classical_energy_not_forced_conserved} likewise. The modified
 continuity equation is proved both satisfiable and refutable
-(\texttt{modifiedContinuity\_satisfiable} and
-\texttt{modifiedContinuity\_refutable}), so it is a genuine constraint rather
+(\nolinkurl{modifiedContinuity_satisfiable} and
+\nolinkurl{modifiedContinuity_refutable}), so it is a genuine constraint rather
 than a tautology, and
-\texttt{consciousness\_modification\_vanishes\_at\_zero} shows the modification
+\nolinkurl{consciousness_modification_vanishes_at_zero} shows the modification
 is trivial at $\text{ch}_2 = 0$.
 
 \item \textbf{One hard constraint against this chapter's own regime.}
-\texttt{PF/Ch08Ch14ModifiedRelativity.lean} proves
-\texttt{order\_unity\_effect\_is\_excluded}: with $\alpha_3$ \emph{defined in
+\nolinkurl{PF/Ch08Ch14ModifiedRelativity.lean} proves
+\nolinkurl{order_unity_effect_is_excluded}: with $\alpha_3$ \emph{defined in
 the file} as the literal $10^{-20}$, it satisfies $\alpha_3 < 1$ and
 $1/\alpha_3 = 10^{20}$ --- two facts of arithmetic about a hand-entered
 experimental bound, proved by \texttt{norm\_num}. \textbf{No PF observable is
 computed by it}, and the framework supplies no $\alpha_3$ of its own. So an
 order-unity
 modification of general relativity is excluded by twenty orders of magnitude, and
-\texttt{alpha3\_is\_the\_binding\_bound} identifies $\alpha_3$ as the binding one
+\nolinkurl{alpha3_is_the_binding_bound} identifies $\alpha_3$ as the binding one
 of the three PPN bounds. Any effect this chapter predicts must fit inside that
 perimeter.
 \end{itemize}

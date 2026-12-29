@@ -17,7 +17,7 @@ wrapped around it.
 \medskip
 \noindent\textbf{Provenance, and a correction to the brief for this chapter.}
 This audit was commissioned as the first for Chapter~15. It is not. Items
-44--52 of \texttt{codex/MANUSCRIPT\_READING\_LEDGER\_2026-10-07.md} are a
+44--52 of \nolinkurl{codex/MANUSCRIPT_READING_LEDGER_2026-10-07.md} are a
 nine-point adjudication of this chapter, and the master manuscript already
 carries two repairs to its ternary section dated 2026-10-03. The derivations
 below were made independently before that ledger was found and then agreed with
@@ -40,7 +40,7 @@ book's own canonical repository, named in \texttt{CITATION.cff} and in the first
 lines of \texttt{README.md}, is
 \url{https://github.com/FractalDevTeam/Principia-Fractalis}, and
 Appendix~\ref{app:software} gives a fourth,
-\texttt{github.com/pcohen/principia-fractalis}. The string
+\nolinkurl{github.com/pcohen/principia-fractalis}. The string
 \texttt{fractal-resonance-code} occurs nowhere in the project tree. And the
 claim is false whichever address is meant. The project's Python layer --- $319$
 \texttt{.py} files, $105$ under \texttt{codex/}, $15$ under \texttt{Papers/} and
@@ -288,7 +288,7 @@ book:''; the four items under it are untouched.
 \end{quote}
 
 \textbf{The defect.} Appendix~D is \emph{Software API Quick Reference}
-(\texttt{appendices/appD\_software.tex}, 192 lines). It was read in full for
+(\nolinkurl{appendices/appD_software.tex}, 192 lines). It was read in full for
 this entry: it contains no occurrence of \texttt{thorn}, \texttt{Cactus},
 \texttt{interface.ccl}, \texttt{TmunuBase} or ``Einstein Toolkit'', and it
 documents a Python package instead. Ledger item~362 further records that the
@@ -304,7 +304,7 @@ derivative is set against \texttt{m\_C * chi} rather than $m_C^2\chi$,
 reduction of the tensor equation the section claims to couple (ledger
 item~49). The two Einstein Toolkit identifiers in the listing,
 \texttt{ConsciousnessField} and \texttt{TmunuBase}, were adjudicated on
-2026-12-09 in \texttt{codex/CITATION\_RESIDUE\_2026-12-09.txt} as a thorn to be
+2026-12-09 in \nolinkurl{codex/CITATION_RESIDUE_2026-12-09.txt} as a thorn to be
 created and as toolkit infrastructure respectively, not as project code, and
 that adjudication stands.
 
@@ -462,10 +462,10 @@ $R_f(\alpha,s)$.''
 \textbf{The defect.} Radix economy is a statement about representation cost;
 $D_3$ is the base-3 digital sum. Neither is derived from the other here or
 anywhere. The project's own measurement is stronger than an absence:
-\texttt{codex/SUBSTRATE\_FORCES\_WHAT\_2026-07-26.md} records three modules
+\nolinkurl{codex/SUBSTRATE_FORCES_WHAT_2026-07-26.md} records three modules
 importing \texttt{PF/RadixEconomy.lean} --- \texttt{PF.lean}:30,
-\texttt{PF/Analytic/FractalDomain.lean}:53,
-\texttt{PF/Referee/FractalMathematicsCore.lean}:31 --- in which the only
+\nolinkurl{PF/Analytic/FractalDomain.lean}:53,
+\nolinkurl{PF/Referee/FractalMathematicsCore.lean}:31 --- in which the only
 \emph{uses} of it are in comments, and zero downstream theorem uses. The imports
 themselves are real \texttt{import} lines; it is the consumption that is
 absent. Confirmed here by a tree-wide
@@ -535,7 +535,7 @@ large-scale hardware verification'': nothing here was measured. And no
 is tracked anywhere in the repository outside \texttt{ARCHIVE/} (R15.9), there
 is no \texttt{radix} subcommand in Appendix~\ref{app:software}'s own listing of
 \texttt{pf-compute}, and no file matching \texttt{*radix*} exists in the tree
-other than \texttt{PF\_Lean4\_Code/PF/RadixEconomy.lean} and its Coq mirror.
+other than \nolinkurl{PF_Lean4_Code/PF/RadixEconomy.lean} and its Coq mirror.
 
 \textbf{Disposition.} ``Measured'' becomes ``Predicted'', matching the section's
 own marker. The factor is replaced, again in the master manuscript's 2026-10-03
@@ -705,20 +705,20 @@ from the dated sweeps --- not from this chapter's prose.
 \item \textbf{LEAN: STATED, PRISTINE ON 2026-12-03, AND A LEAF.}
   \texttt{ternary\_optimality}, \texttt{PF/RadixEconomy.lean} --- the only Lean
   result this chapter leans on. Zero \texttt{sorry} and zero \texttt{axiom}
-  declarations in that file and in \texttt{PF/IntervalArithmetic.lean}, which
+  declarations in that file and in \nolinkurl{PF/IntervalArithmetic.lean}, which
   supplies its six numeric facts as theorems, not axioms, despite in-file
   comments still calling three of them axioms. Both modules are
-  \texttt{PRISTINE} in \texttt{codex/PRISTINE\_SWEEP\_2026-12-03.tsv} at
+  \texttt{PRISTINE} in \nolinkurl{codex/PRISTINE_SWEEP_2026-12-03.tsv} at
   lines~1260 and~951, whose criteria including the axiom print are stated in
   full in Chapter~\ref{ch:software}'s part of this record. \textbf{What is not
   in hand today:} the module does not appear in
-  \texttt{codex/OUTCLOSURE\_AXIOM\_CHECK\_2026-12-08.txt}, no \texttt{olean} for
+  \nolinkurl{codex/OUTCLOSURE_AXIOM_CHECK_2026-12-08.txt}, no \texttt{olean} for
   it exists in the push tree as of this date, and the full-corpus build is still
   running, so the three-axiom print for this theorem is dated 2026-12-03 and is
   not reconfirmed here. \textbf{And it carries nothing:} zero downstream
   theorem uses --- three modules import the file and none uses anything in it
   outside a comment --- and the Coq mirror at
-  \texttt{PF\_Coq\_Code/PF/RadixEconomyCoq.v} is
+  \nolinkurl{PF_Coq_Code/PF/RadixEconomyCoq.v} is
   \texttt{Theorem ternary\_optimality : True. Proof. exact I. Qed.} --- a
   placeholder, not a second check.
 

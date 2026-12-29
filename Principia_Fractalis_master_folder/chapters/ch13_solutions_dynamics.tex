@@ -260,7 +260,7 @@ This provides a dynamic mechanism for dark energy only as a separate \textbf{hyp
 \end{equation}
 where $\Gamma_C(t)$ is the cosmic consciousness production rate.
 
-With $\text{ch}_2 \in [0,1]$ the equation of state above has range $w_C \in [-1/3, +1/3]$, while cosmic acceleration requires $\rho + 3p < 0$, i.e.\ $w < -1/3$ \emph{strictly}: the consciousness fluid never accelerates the expansion, at any $\text{ch}_2$. And for $\Gamma_C \geq 0$ the suppression law above is pinned to $w \geq -1$, so it cannot be phantom either --- \texttt{not\_phantom\_of\_nonneg\_rate}, \texttt{PF/EquationOfStateBridge\_r219.lean} line 264.
+With $\text{ch}_2 \in [0,1]$ the equation of state above has range $w_C \in [-1/3, +1/3]$, while cosmic acceleration requires $\rho + 3p < 0$, i.e.\ $w < -1/3$ \emph{strictly}: the consciousness fluid never accelerates the expansion, at any $\text{ch}_2$. And for $\Gamma_C \geq 0$ the suppression law above is pinned to $w \geq -1$, so it cannot be phantom either --- \nolinkurl{not_phantom_of_nonneg_rate}, \nolinkurl{PF/EquationOfStateBridge_r219.lean} line 264.
 \end{level1}
 
 \subsection{Observable Consequences for Cosmology}
@@ -536,20 +536,20 @@ rather than confirm it, so every result here is a consequence of the postulated
 field equations of Chapter \ref{ch:field-equations}.\revmark{R13.12}
 
 \begin{itemize}
-\item \texttt{PF/EquationOfStateBridge\_r219.lean} proves that if the dark-energy
+\item \nolinkurl{PF/EquationOfStateBridge_r219.lean} proves that if the dark-energy
 density is proportional to $\Lambda_{\text{eff}} = \Lambda_0 \exp(-\int g)$ and
 obeys the one-fluid continuity equation, then $w = -1 + g/(3H)$ is forced
 (\texttt{wEff\_of\_continuity}, line 167), and that for $g \geq 0$ the equation of
-state never reaches $w < -1$ (\texttt{not\_phantom\_of\_nonneg\_rate}, line 264).
+state never reaches $w < -1$ (\nolinkurl{not_phantom_of_nonneg_rate}, line 264).
 Its header records the bar \texttt{[propext, Classical.choice, Quot.sound]}, no
 \texttt{sorry}, no project axioms. Its own scope paragraph is explicit that this
 is a theorem about the framework's postulated law and asserts nothing about
 physical spacetime.
 
-\item \texttt{PF/Ch12Ch13Ch28Ch34PhysicsDefects.lean} \S4 carries the sign algebra
+\item \nolinkurl{PF/Ch12Ch13Ch28Ch34PhysicsDefects.lean} \S4 carries the sign algebra
 behind the correction recorded at \textbf{R13.7}: $w > 0$ with $\rho > 0$ gives
-$p > 0$ (\texttt{positive\_w\_gives\_positive\_pressure}, line 220), and negative
-pressure requires $w < 0$ (\texttt{negative\_pressure\_needs\_negative\_w}, line
+$p > 0$ (\nolinkurl{positive_w_gives_positive_pressure}, line 220), and negative
+pressure requires $w < 0$ (\nolinkurl{negative_pressure_needs_negative_w}, line
 226). The file carries a live \texttt{\#print axioms} audit over every theorem in
 it and contains no \texttt{sorry}.
 \end{itemize}

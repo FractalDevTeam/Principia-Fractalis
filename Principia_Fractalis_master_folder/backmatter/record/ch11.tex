@@ -21,7 +21,7 @@ deleted; withdrawn wording is quoted in full below.
 \noindent\textbf{What the formal corpus says about this chapter, and the word
 ``proved''.} The chapter text cites no Lean declaration anywhere, and the
 corpus binds it in the register that means exactly that:
-\texttt{PF/Referee/BookClaimLedger\_2026\_11\_21.lean} line 1755 defines
+\nolinkurl{PF/Referee/BookClaimLedger_2026_11_21.lean} line 1755 defines
 \texttt{entry\_ch11\_unformalised} with \texttt{register := .unformalised},
 which that file's own inductive (line 197) glosses as ``The chapter makes
 claims and there is NO Lean counterpart at all -- zero citations in the
@@ -31,17 +31,17 @@ and names two declarations the binding ``FLAGS RATHER THAN CITES AS SUPPORT''.
 What the kernel does hold for Chapter 11 is arithmetic about the chapter's own
 formulas at the chapter's own inputs --- and in four cases that arithmetic runs
 \emph{against} the chapter rather than for it. Five modules carry that content:
-\texttt{PF/Consciousness/WeinsteinGUResonantRescue.lean},
-\texttt{PF/Ch11PredictionsFormalized\_r349.lean},
-\texttt{PF/Consciousness/MuonG2Prediction.lean},
-\texttt{PF/Consciousness/XENONExactMatch.lean} and
-\texttt{PF/GravitomagneticRescue.lean}. All five contain zero \texttt{sorry}
+\nolinkurl{PF/Consciousness/WeinsteinGUResonantRescue.lean},
+\nolinkurl{PF/Ch11PredictionsFormalized_r349.lean},
+\nolinkurl{PF/Consciousness/MuonG2Prediction.lean},
+\nolinkurl{PF/Consciousness/XENONExactMatch.lean} and
+\nolinkurl{PF/GravitomagneticRescue.lean}. All five contain zero \texttt{sorry}
 and zero \texttt{axiom} declarations; four are \texttt{PRISTINE} in
-\texttt{codex/PRISTINE\_SWEEP\_2026-12-03.tsv} (lines 620, 684, 703, 878) and
-\texttt{WeinsteinGUResonantRescue} is \texttt{FAILED (d2),(f),(f)} at line 702,
+\nolinkurl{codex/PRISTINE_SWEEP_2026-12-03.tsv} (lines 620, 684, 703, 878) and
+\nolinkurl{WeinsteinGUResonantRescue} is \texttt{FAILED (d2),(f),(f)} at line 702,
 for two dead structure fields. \textbf{No three-axiom print was captured for
 any of the five}: none appears in
-\texttt{codex/OUTCLOSURE\_AXIOM\_CHECK\_2026-12-08.txt}. So the entries below
+\nolinkurl{codex/OUTCLOSURE_AXIOM_CHECK_2026-12-08.txt}. So the entries below
 say what each declaration \emph{states}, and the word ``proved'' is not used of
 them.
 
@@ -221,7 +221,7 @@ measure argument and no $d_f$. So the displayed $e^{\pi/10}$ is both unproved
 and weaker than what the definition hands over for free, and the $d_f$
 computation the proof spends its first display on is never used. (iii) No such
 operator exists in the corpus. What
-\texttt{PF/Consciousness/WeinsteinGUResonantRescue.lean} carries under this
+\nolinkurl{PF/Consciousness/WeinsteinGUResonantRescue.lean} carries under this
 heading is, at line 242, \texttt{def ShiabOperatorRegularized : Prop :=
 \ensuremath{\exists}~K~:~\ensuremath{\mathbb{R}}, 0 < K \ensuremath{\wedge} K =
 Real.exp (Real.pi / 10)} --- the positivity of $e^{\pi/10}$, discharged at line
@@ -307,7 +307,7 @@ than three orders of magnitude in opposite directions. The substitution display
 also drops the minus sign the line above it supplies for
 $\langle\Delta\Phi\rangle$. And $A_{14}$ itself is the uncomputed input of
 R11.2, so the route begins and ends in assumption. In the corpus $0.95$ is
-definitional, not derived: \texttt{WeinsteinGUResonantRescue.lean} line 119
+definitional, not derived: \nolinkurl{WeinsteinGUResonantRescue.lean} line 119
 defines \texttt{ch\_2\_threshold\_GU : \ensuremath{\mathbb{R}} := 0.95} and the
 structure witness at line 134 discharges its own constraint
 \texttt{amp\_squared\_eq\_ch2} by \texttt{rfl}.
@@ -414,7 +414,7 @@ the $4 + 9\cdot 0.95$ of \S4 at all: it equals $13 - 9\pi/10 = 10.17$, which is
 identically Step 2's $\dim_f(\mathcal{V})$ --- so the ``$\approx 4$'' of the
 signature list is the very number the proof computed before abandoning it. The corpus
 does not supply what the proof does not: what
-\texttt{WeinsteinGUResonantRescue.lean} has under this heading is, at line 193,
+\nolinkurl{WeinsteinGUResonantRescue.lean} has under this heading is, at line 193,
 \texttt{def holographicProjection (y : Fin 13 \ensuremath{\to}
 \ensuremath{\mathbb{R}}) : Fin 4 \ensuremath{\to} \ensuremath{\mathbb{R}} :=
 fun i \ensuremath{\Rightarrow} y (Fin.castLE (by decide : 4 \ensuremath{\le}
@@ -533,7 +533,7 @@ adds a graviton, which is not in the adjoint of a gauge group at all. The 26 of
 Step 4 is imported from the \S5.1 tally; nothing in Step 3 yields it. So the
 theorem's 78 is R11.12's target arriving at its destination unchanged, and the
 closing sentence calls the arrival evidence. The corpus records exactly this
-and does not improve on it. \texttt{WeinsteinGUResonantRescue.lean} line 172 is
+and does not improve on it. \nolinkurl{WeinsteinGUResonantRescue.lean} line 172 is
 \texttt{theorem brst\_H2\_eq\_78 : (78 : \ensuremath{\mathbb{N}}) = 78 := rfl},
 line 176 is \texttt{theorem brst\_H2\_sm\_decomposition : 78 = 48 + 26 + 4 := by
 decide}, and the module's scope note says ``The literal BRST complex algebra of
@@ -571,7 +571,7 @@ decreases monotonically in $M$, no heavier mediator can help. The quoted
 $(2.47 \pm 0.12)\times10^{-9}$ corresponds to $M$ between $1100$ and $1200$
 GeV --- thirteen orders of magnitude below the chapter's own $M_{\text{GU}}$. The corpus has worked this
 out and says where the number comes from:
-\texttt{PF/Consciousness/MuonG2Prediction.lean} line 79 defines \texttt{def
+\nolinkurl{PF/Consciousness/MuonG2Prediction.lean} line 79 defines \texttt{def
 M\_X\_TeV\_corrected : \ensuremath{\mathbb{R}} := 1161} with the docstring
 ``Framework-relevant scale for muon g-2 (TeV scale, NOT GUT 10\textasciicircum
 16 as manuscript Ch 11 states). The TeV value comes from REQUIRING the
@@ -608,7 +608,7 @@ $\sqrt{1.2089159\ldots} = 1.0995071\ldots$, and $67.4 \times 1.0995071 =
 74.107$. The local band is $73.04 \pm 1.04$, topping out at $74.08$. The
 prediction is above it --- $1.03\sigma$ --- and the display reaches ``within
 $1\sigma$'' by rounding $\sqrt{1.209}$ to $1.10$ and then not re-checking the
-band. \texttt{PF/Ch11PredictionsFormalized\_r349.lean} carries the chain: line
+band. \nolinkurl{PF/Ch11PredictionsFormalized_r349.lean} carries the chain: line
 108 brackets the radicand, line 119 the square root, line 133 \texttt{theorem
 H\_eff\_bracket : (74.106 : \ensuremath{\mathbb{R}}) < H\_eff \ensuremath{\wedge}
 H\_eff < (74.108 : \ensuremath{\mathbb{R}})}, and line 144 \texttt{theorem
@@ -655,7 +655,7 @@ happen away from the ladder rather than on it. Separately, the prediction is
 not a hit: $1.8 = 3\times 0.6$ exactly, one rung of the base-3 ladder, so the
 predicted energy is structurally consistent with the mechanism and is not the
 observed energy. That is what the corpus states and all it states:
-\texttt{Ch11PredictionsFormalized\_r349.lean} line 237, \texttt{theorem
+\nolinkurl{Ch11PredictionsFormalized_r349.lean} line 237, \texttt{theorem
 ANITA\_ratio\_eq\_three : E\_ANITA\_predicted = 3 * E\_ANITA\_observed}, with
 the module's note calling it ``structural consistency with base 3, \textbf{not}
 a hit on the observed value''.
@@ -688,7 +688,7 @@ $1.6\times10^{-10}$, a ratio of $1.6/5.24 = 0.3053$. A rate factor of $0.70$ is
 a reduction of about $1.43\times$, not $3\times$, and getting from a rate
 change to an abundance change is a statement about the BBN reaction network's
 response --- not arithmetic. Neither this chapter nor the corpus supplies that
-network. \texttt{Ch11PredictionsFormalized\_r349.lean} line 191 brackets the
+network. \nolinkurl{Ch11PredictionsFormalized_r349.lean} line 191 brackets the
 factor at $0.70154 < \text{lithiumRateFactor} < 0.70156$, line 207 brackets the
 required ratio at $0.305 < \text{requiredAbundanceRatio} < 0.306$, and line 221
 is \texttt{theorem lithium\_factor\_ne\_required\_ratio :
@@ -728,7 +728,7 @@ $X^4$ with consciousness threshold $\text{ch}_2 = 0.95$.''
 ``Exactly matches'': $1 + (\pi/10)(0.95) = 1.29845$ against a reported $1.30$ is
 a $0.12\%$ relative agreement, and reproducing $1.30$ exactly would need
 $0.9549$, not $0.95$. The corpus brackets it honestly ---
-\texttt{PF/Consciousness/XENONExactMatch.lean} line 81, \texttt{theorem
+\nolinkurl{PF/Consciousness/XENONExactMatch.lean} line 81, \texttt{theorem
 Gamma\_ratio\_predicted\_bracket : (1.297 : \ensuremath{\mathbb{R}}) <
 Gamma\_ratio\_predicted \ensuremath{\wedge} Gamma\_ratio\_predicted < (1.299 :
 \ensuremath{\mathbb{R}})}, with the agreement stated at line 90 as within
@@ -877,8 +877,8 @@ wrong place rather than at a gap. Quantum field theory is
 \texttt{ch12\_qft\_consciousness}; Chapter 18 is \texttt{ch18\_spectral\_measures}.
 Yang--Mills is \texttt{ch23\_yang\_mills}; Chapter 20 is
 \texttt{ch20\_riemann\_hypothesis}. The cosmology run begins at Chapter 26
-(\texttt{ch26\_cosmological\_constant}, \texttt{ch27\_dark\_energy\_expansion},
-\texttt{ch28\_early\_universe}, \texttt{ch29\_observational\_tests}), while 24
+(\nolinkurl{ch26_cosmological_constant}, \nolinkurl{ch27_dark_energy_expansion},
+\texttt{ch28\_early\_universe}, \nolinkurl{ch29_observational_tests}), while 24
 and 25 are Birch--Swinnerton-Dyer and Hodge. The $H_0$ pointer of \S6.2 missed
 the same way (R11.15), which is how the range was found.
 
@@ -914,7 +914,7 @@ gravitomagnetism, Lense--Thirring --- and that half is untouched. The closed
 timelike curves are not: Olum and Everett (2005) showed the solution carries a
 line singularity on the axis and that the CTCs persist as the light intensity
 goes to zero, so they come from the singularity and not from the light.
-\texttt{PF/GravitomagneticRescue.lean} records this at lines 49--54 and draws
+\nolinkurl{PF/GravitomagneticRescue.lean} records this at lines 49--54 and draws
 the conclusion that it ``should not be cited as support''. Of the chapter's own
 two claims, the first reads an equation as a demonstration: $\nabla_\mu
 \nabla^\mu \Phi = i\alpha R_f(\alpha,x)\Phi$ is posited, not derived from the
@@ -949,7 +949,7 @@ three-axiom print exists for any of these modules (see the head of this part).
 \begin{itemize}
 \item \textbf{UNFORMALISED, and that is the ledger's own register.} The rescue
   claim itself. \texttt{entry\_ch11\_unformalised},
-  \texttt{PF/Referee/BookClaimLedger\_2026\_11\_21.lean}:1755, register
+  \nolinkurl{PF/Referee/BookClaimLedger_2026_11_21.lean}:1755, register
   \texttt{.unformalised}, meaning zero Lean citations in the per-file audit.
   The chapter and Appendix~E were \emph{bound} on 2026-12-01 --- the register
   stayed, because binding a chapter to modules that check its arithmetic is not
@@ -959,11 +959,11 @@ three-axiom print exists for any of these modules (see the head of this part).
   (R11.4) and $\dim H^2 = 78$ (R11.12, R11.13) are inputs of this chapter. In
   the corpus $0.95$ is definitional: \texttt{ch\_2\_threshold\_GU :
   \ensuremath{\mathbb{R}} := 0.95},
-  \texttt{PF/Consciousness/WeinsteinGUResonantRescue.lean}:119, with the
+  \nolinkurl{PF/Consciousness/WeinsteinGUResonantRescue.lean}:119, with the
   structure constraint discharged by \texttt{rfl} at line 136.
 \item \textbf{A NUMERICAL COINCIDENCE, and the binding says so rather than
   citing it.} \texttt{brst\_H2\_eq\_78} is $(78 : \mathbb{N}) = 78$ by
-  \texttt{rfl} and \texttt{brst\_H2\_sm\_decomposition} is $78 = 48 + 26 + 4$
+  \texttt{rfl} and \nolinkurl{brst_H2_sm_decomposition} is $78 = 48 + 26 + 4$
   by \texttt{decide} (same file, lines 172 and 176). No BRST complex for
   $\text{Spin}(13,1)$ exists in the corpus.
 \item \textbf{A COORDINATE TRUNCATION, not a bundle reduction.}
@@ -972,22 +972,22 @@ three-axiom print exists for any of these modules (see the head of this part).
   stated for it; none of that is \S4's dimension count, which the module
   declines to formalise.
 \item \textbf{STATED, and it is about $e^{\pi/10}$ alone.}
-  \texttt{ShiabOperatorRegularized} (line 242) is the existence of a positive
+  \nolinkurl{ShiabOperatorRegularized} (line 242) is the existence of a positive
   $K$ equal to $\exp(\pi/10)$. It mentions no operator. It is the only typed
   Prop in that module carrying no quantitative content, by the module's own
   reckoning.
 \item \textbf{WITHDRAWN, and not to be cited as support anywhere.} The muon
   g-2 prediction (R11.14). \texttt{M\_X\_TeV\_corrected = 1161} is back-solved
   from the measurement it reproduces
-  (\texttt{PF/Consciousness/MuonG2Prediction.lean}:79, 193). Zero degrees of
+  (\nolinkurl{PF/Consciousness/MuonG2Prediction.lean}:79, 193). Zero degrees of
   freedom.
 \item \textbf{FAILS at the chapter's own numbers.} The lithium prediction
-  (R11.17). \texttt{lithium\_factor\_ne\_required\_ratio},
-  \texttt{PF/Ch11PredictionsFormalized\_r349.lean}:221 --- rate factor
+  (R11.17). \nolinkurl{lithium_factor_ne_required_ratio},
+  \nolinkurl{PF/Ch11PredictionsFormalized_r349.lean}:221 --- rate factor
   $0.7015$, required abundance ratio $0.3053$, no BBN network supplied.
 \item \textbf{OUTSIDE ITS BAND, and inconsistent with Chapter 27.} The Hubble
-  figure (R11.15). \texttt{H\_eff\_exceeds\_local\_one\_sigma} (:144) and
-  \texttt{H\_eff\_ch27\_disagreement\_exceeds\_five\_sigma} (:179). Which
+  figure (R11.15). \nolinkurl{H_eff_exceeds_local_one_sigma} (:144) and
+  \nolinkurl{H_eff_ch27_disagreement_exceeds_five_sigma} (:179). Which
   mechanism the book keeps --- RQG enhancement or $\text{ch}_2(z)$ evolution
   --- is not settled here; it is an authorial decision.
 \item \textbf{A MISS, stated as a ratio.} ANITA (R11.16).
@@ -995,23 +995,23 @@ three-axiom print exists for any of these modules (see the head of this part).
   the base-3 ladder, consistent with the mechanism, not the observed energy.
 \item \textbf{A FIT, to a tenth of a percent, on an uncited observation.}
   XENON (R11.18).
-  \texttt{Gamma\_ratio\_predicted\_bracket},
-  \texttt{PF/Consciousness/XENONExactMatch.lean}:81 gives $(1.297, 1.299)$
+  \nolinkurl{Gamma_ratio_predicted_bracket},
+  \nolinkurl{PF/Consciousness/XENONExactMatch.lean}:81 gives $(1.297, 1.299)$
   against a reported $1.30$. One adjustable constant, one target.
 \item \textbf{REAL PHYSICS, at the wrong scale.} Optical frame dragging
-  (R11.22). \texttt{optical\_frame\_drag\_bracket},
-  \texttt{PF/GravitomagneticRescue.lean}:206 --- below $10^{-28}$ rad/s at a
+  (R11.22). \nolinkurl{optical_frame_drag_bracket},
+  \nolinkurl{PF/GravitomagneticRescue.lean}:206 --- below $10^{-28}$ rad/s at a
   petawatt and a metre. The mechanism is standard gravitomagnetism; the
   laboratory is fifteen orders short. The closed-timelike-curve half is
   withdrawn on Olum and Everett.
 \item \textbf{CLEAN, as files.} All five modules named in this part contain
   zero \texttt{sorry} and zero \texttt{axiom} declarations.
-  \texttt{Ch11PredictionsFormalized\_r349}, \texttt{MuonG2Prediction},
+  \nolinkurl{Ch11PredictionsFormalized_r349}, \texttt{MuonG2Prediction},
   \texttt{XENONExactMatch} and \texttt{GravitomagneticRescue} are
-  \texttt{PRISTINE} in \texttt{codex/PRISTINE\_SWEEP\_2026-12-03.tsv} at lines
-  620, 684, 703 and 878; \texttt{WeinsteinGUResonantRescue} is
+  \texttt{PRISTINE} in \nolinkurl{codex/PRISTINE_SWEEP_2026-12-03.tsv} at lines
+  620, 684, 703 and 878; \nolinkurl{WeinsteinGUResonantRescue} is
   \texttt{FAILED (d2),(f),(f)} at line 702, for two dead fields of
-  \texttt{ResonantQuantumGeometryCorrection}. A clean file is not a verified
+  \nolinkurl{ResonantQuantumGeometryCorrection}. A clean file is not a verified
   claim, and none of this upgrades the register above.
 \item \textbf{UNTOUCHED BY THIS REVISION.} Weinstein's 14D construction and the
   three obstacles; Mallett's two papers and the ring-laser metric; the ANITA

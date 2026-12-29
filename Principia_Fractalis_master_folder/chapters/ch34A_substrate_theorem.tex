@@ -137,13 +137,13 @@ two values are uniquely forced by the cross-Millennium invariant
 relations of Chapter~\ref{ch:constants} (e.g.\ $\alpha_{\text{YM}}
 = \alpha_{\text{Poincar\'e}} + 1$ and $\alpha_{\text{RH}}
 \cdot \alpha_{\text{YM}} = 3$), and this is machine-checked:
-\texttt{unified\_alpha\_skeleton\_forced\_by\_minimal\_invariants}
+\nolinkurl{unified_alpha_skeleton_forced_by_minimal_invariants}
 is stated over an arbitrary assignment, so it is non-vacuous, and
-\texttt{minimal\_invariants\_are\_strictly\_independent} shows no proper
+\nolinkurl{minimal_invariants_are_strictly_independent} shows no proper
 subset of the invariants suffices.
 
 The anchor itself, however, is \emph{not} forced --- it is (A3)'s own
-postulate, and \texttt{perelman\_anchor\_is\_strictly\_necessary} shows it
+postulate, and \nolinkurl{perelman_anchor_is_strictly_necessary} shows it
 is strictly necessary: a different anchor value propagates cleanly to a
 different consistent skeleton. So the reading is that the invariant
 system is \emph{exactly determined} --- ten relations in ten unknowns, with
@@ -196,7 +196,7 @@ inhabited by an existing axiom-free theorem in the project:
 (Chapter~\ref{ch:constants});
 \item (A3) by the second projection of (A2);
 \item (A4) by \texttt{IBM\_\allowbreak{}hardware\_\allowbreak{}nine\_\allowbreak{}way\_\allowbreak{}random\_\allowbreak{}match\_\allowbreak{}probability\_\allowbreak{}bound};
-\item (A5) by \texttt{universal\_fractal\_coherence}.
+\item (A5) by \nolinkurl{universal_fractal_coherence}.
 \end{itemize}
 Consequently the antecedents are not merely postulated~--- they
 are themselves machine-verified, axiom-free, at HEAD commit
@@ -286,7 +286,7 @@ $\nabla u$ mathlib gap; substrate composite is axiom-free
 under Fujita-Kato hypothesis.
 
 \emph{Rev 2 addition (2026-11-10): the previously-named
-\texttt{VortexStretchingBoundedHypothesis} is discharged at
+\nolinkurl{VortexStretchingBoundedHypothesis} is discharged at
 every Galerkin truncation $n$ on the three-axiom bar.} File
 \texttt{PF/\allowbreak{}NS3DVortexStretchingBoundedDischarge.lean},
 commit \texttt{909d944f}.  Remaining Clay bar: Route A three-item
@@ -369,7 +369,7 @@ $\alpha_{\text{Poincar\'e}} = 1$) together with the framework's
 \emph{asserted} $\alpha_{\text{NS}} = 3\pi/2$ --- for which the
 C\'ordoba--Mart\'inez-Zoroa finite-time-blowup mathematics, Lean-verified by
 Buckmaster--Alp\"oge 2026-08-22 and by OpenAI 2026-09-08 in
-\texttt{openai/NavierStokesAndEuler}, is cited as context and not as an anchor;
+\nolinkurl{openai/NavierStokesAndEuler}, is cited as context and not as an anchor;
 see \S\ref{sec:two-anchor-cascade} --- the framework's nine $\alpha$-values
 have the following status:
 
@@ -404,8 +404,8 @@ corpus). Any
 future externally-verified Millennium result whose $\alpha$-classification
 disagrees with the fourth-column entry refutes at least one anchor or
 identity; this is the content of
-\texttt{framework\_falsifiable\_at\_five\_points} in
-\texttt{PF/FiveWayFalsifiability.lean}.
+\nolinkurl{framework_falsifiable_at_five_points} in
+\nolinkurl{PF/FiveWayFalsifiability.lean}.
 
 \subsection{Two Complementary Cascade Views: Constraint-Satisfaction
 vs.\ Parameterized Deduction}
@@ -418,7 +418,7 @@ others'', and a careful referee deserves both of them named
 separately. The 2026-06-04 referee review correctly observed that
 the older meta-closure file's per-axis entailments
 (\texttt{entailment\_from\_RH}, $\ldots$,
-\texttt{entailment\_from\_Perelman}) are not literally deductive
+\nolinkurl{entailment_from_Perelman}) are not literally deductive
 implications at the Lean level: the framework's $\alpha$-values
 in \texttt{Cross\allowbreak{}Millennium\allowbreak{}Shared\allowbreak{}Invariants} are concrete
 \texttt{def}s (e.g.\ \texttt{\(\alpha\)\_RH := 3/2}), so a
@@ -471,7 +471,7 @@ Load-bearing Lean witnesses (in
 \texttt{PF.\allowbreak{}Referee.\allowbreak{}Cross\allowbreak{}Millennium\allowbreak{}Cascade\allowbreak{}Parameterized.Alpha\allowbreak{}Assignment}.
 \item Invariant predicate:
 \texttt{PF.\allowbreak{}Referee.\allowbreak{}Cross\allowbreak{}Millennium\allowbreak{}Cascade\allowbreak{}Parameterized.Satisfies\allowbreak{}Invariants}.
-\item Per-axis entailments: \texttt{entailment\_from\_a\_Poincare},
+\item Per-axis entailments: \nolinkurl{entailment_from_a_Poincare},
 \texttt{entailment\_from\_a\_RH}, \texttt{entailment\_from\_a\_YM},
 \texttt{entailment\_from\_a\_PvNP},
 \texttt{entailment\_from\_a\_NS},
@@ -588,7 +588,7 @@ relative to the naive vacuum-energy estimate of standard QFT
 (Chapter~\ref{ch:cosmological-constant}). Lean witness:
 \texttt{Lambda\allowbreak{}CDMRebuttal\allowbreak{}Energy\allowbreak{}Conservation.naive\_\allowbreak{}vs\_\allowbreak{}observed\_\allowbreak{}ratio\_\allowbreak{}log}.
 A companion theorem (C9$'$)
-\texttt{framework\_density\_lt\_naive} asserts strict inequality
+\nolinkurl{framework_density_lt_naive} asserts strict inequality
 $\rho_{\Lambda,\text{framework}} < \rho_{\Lambda,\text{naive}}$.
 
 \item[\textnormal{(C10) Dark-energy density in bracket [0.65, 0.75].}]
@@ -669,7 +669,7 @@ vortex pair's zero-point free-energy content. Lean witness:
 Re-states (A5) as a consequence: $\forall p \in
 \text{the143Problems},\;\alpha_{\text{measured}}(p)
 \in \{\sqrt{2}, \varphi + 1/4\}$. Lean witness:
-\texttt{universal\_fractal\_coherence}.
+\nolinkurl{universal_fractal_coherence}.
 
 \item[\textnormal{(C21) IBM 9-way joint random-match probability bound.}]
 Re-states (A4) as a consequence:
@@ -874,7 +874,7 @@ Beale-Kato-Majda criterion of~\cite{beale1984}:
 \end{aligned}
 \]
 Both sub-clauses are axiom-free:
-\texttt{bkm\_criterion\_axiom\_free} encodes the 1984 bidirectional
+\nolinkurl{bkm_criterion_axiom_free} encodes the 1984 bidirectional
 iff $\texttt{SolutionBlowsUpAt}\,T\,u \leftrightarrow
 \neg \texttt{FiniteVorticityIntegral}\,u\,T$, and
 \texttt{finite\allowbreak{}Vorticity\allowbreak{}Integral\_\allowbreak{}axiom\_\allowbreak{}free} routes the precise
@@ -891,7 +891,7 @@ gap.
 \item \textbf{Hodge representation V2.}
 \texttt{PF.\allowbreak{}Algebraic\allowbreak{}Geometry.\allowbreak{}Hodge\allowbreak{}Algebraic\allowbreak{}Representation\allowbreak{}V2}.
 Strictly strengthens the V1 3-existential placeholder
-\texttt{HodgeAlgebraicRepresentation} by composing it with the
+\nolinkurl{HodgeAlgebraicRepresentation} by composing it with the
 existing axiom-free Hodge content. Three branches are axiom-free
 discharged:
 \begin{itemize}
@@ -923,7 +923,7 @@ $\text{Fin}\,6$ LMFDB-restricted carrier with the universal mathlib
 carrier \texttt{WeierstrassCurve~$\mathbb{Q}$}. The V2 ranks
 \texttt{algebraicRankV2} and \texttt{analyticRankV2} are routed
 through \emph{structurally distinct} typed Props from
-\texttt{BSD\_RankWitnessTypedUpgrade}
+\nolinkurl{BSD_RankWitnessTypedUpgrade}
 (\texttt{RankWitnessTyped} vs \texttt{SelmerRankEquals}) per
 \texttt{algebraic\allowbreak{}Rank\allowbreak{}V2\_\allowbreak{}routed\_\allowbreak{}via\_\allowbreak{}Rank\allowbreak{}Witness\allowbreak{}Typed} and
 \texttt{analyticRankV2\_\allowbreak{}routed\_\allowbreak{}via\_\allowbreak{}Selmer\allowbreak{}Rank\allowbreak{}Equals}. The
@@ -938,7 +938,7 @@ Kolyvagin~\cite{kolyvagin1988finiteness},
 Wiles~\cite{wiles1995modular}); mathlib gap unchanged.
 
 \item \textbf{YM continuum Wightman V2.}
-\texttt{PF.YM\_ContinuumWightmanV2}. Provides an inf-dim
+\nolinkurl{PF.YM_ContinuumWightmanV2}. Provides an inf-dim
 $\ell^2(\mathbb{R})$ continuum gauge-group carrier and a 4-dim
 Gaussian Osterwalder-Schrader measure on the canonical YM
 encoding. The substrate-level capstone
@@ -988,7 +988,7 @@ G\"odel numbering, $2^{\mathrm{state}} \cdot 3^{\mathrm{headPos}}
 \texttt{DeterministicMachineV3} now carries an
 \texttt{encodeRun~:~Input~$\to$~TMConfig} field and the constraint
 \texttt{computability~:~$\forall$~x,~encodeConfig~(encodeRun~x)~>~0};
-\texttt{NondeterministicMachineV3} mirrors on
+\nolinkurl{NondeterministicMachineV3} mirrors on
 \texttt{(input,~certificate)} pairs. Cook~1971 $P \subseteq NP$ is
 re-ported on V3 via \texttt{class\_\allowbreak{}P\_\allowbreak{}subset\_\allowbreak{}class\_\allowbreak{}NP\_\allowbreak{}V3}; the
 reduction analog is
@@ -1093,7 +1093,7 @@ splits across the two sectors:
 \texttt{framework\_\allowbreak{}alpha\_\allowbreak{}unique\_\allowbreak{}under\_\allowbreak{}perelman\_\allowbreak{}anchor\_\allowbreak{}minimal}
 which derives $\alpha_{YM} = 2$ from~(M2) and the anchor, then forces
 the remaining sector-1 values via the parameterised cascade
-(\texttt{entailment\_from\_a\_Poincare}).
+(\nolinkurl{entailment_from_a_Poincare}).
 \item Sector~2 is closed by
 \texttt{sector2\_\allowbreak{}minimal\_\allowbreak{}rigidity\_\allowbreak{}capstone}. The square-root
 forced values $\alpha_{P} = \sqrt{2}$ and $\alpha_{QG} = \sqrt{2\pi}$
@@ -1675,7 +1675,7 @@ Berry-Keating 1999, Connes 1999, or Bost-Connes 1995, via
 (\texttt{PF/\allowbreak{}Referee/\allowbreak{}RHPvs\allowbreak{}NPPaired\allowbreak{}Closure.\allowbreak{}lean}). Mayer 1991
 $\equiv$ \texttt{PF\_\allowbreak{}T3Sym\allowbreak{}Is\allowbreak{}Hilbert\allowbreak{}Polya\allowbreak{}Operator} by \texttt{Iff.rfl}
 (\texttt{PF\_\allowbreak{}RH\_\allowbreak{}Mayer1991\_\allowbreak{}iff\_\allowbreak{}PF\_\allowbreak{}T3sym}).
-\item \textbf{NS} (C4) --- \texttt{PF\_NS3DEncodingV4.Velocity}
+\item \textbf{NS} (C4) --- \nolinkurl{PF_NS3DEncodingV4.Velocity}
 $:= \texttt{SchwartzMap (Fin 3 → \ensuremath{\mathbb{R}}) (Fin 3 → \ensuremath{\mathbb{R}})}$
 (mathlib standard). Discharge axiom-free on encoding with
 substrate-PROVEN scaffolds
@@ -1697,7 +1697,7 @@ axiom-free via Heegner / Gross-Zagier 1986 / Kolyvagin chain.
 
 \textbf{Three axes use substrate-restricted encodings.}
 \begin{itemize}
-\item \textbf{YM} (C2) --- \texttt{PF\_YMEncodingV4.GaugeGroup}
+\item \textbf{YM} (C2) --- \nolinkurl{PF_YMEncodingV4.GaugeGroup}
 $:= \texttt{L2RInf}$ ($\ell^{2}(\mathbb{R})$ Hilbert-space
 substrate, NOT a compact simple gauge group). The mass gap
 $\Delta = 3/2$ is discharged axiom-free on the
@@ -1714,19 +1714,19 @@ axiom-free on \texttt{FermatQuinticConcrete} via
 \texttt{c.rank\_one}.
 \textbf{Scope, corrected 2026-10-05:} that proof is a tautology and the
 label above refers to a Lean fact, not a geometric one. The bare \textbf{PROVEN} that stood here until 2026-10-05 is now qualified to \textbf{PROVEN-as-Lean-tautology (only)}, by the same construction this chapter already applies to its numerical brackets (\textbf{PROVEN-as-arithmetic (only)}, below). A precision fix, not a withdrawal: the Lean fact is real and axiom-free, and what is corrected is the impression a bare \textbf{PROVEN} beside ``Hodge'' gives a reader scanning the Millennium-status list.
-\texttt{AlgebraicCyclesOnQuintic} \emph{ignores its variety argument}
+\nolinkurl{AlgebraicCyclesOnQuintic} \emph{ignores its variety argument}
 (declared \texttt{(\_Q : FermatQuinticConcrete)}), and
 \texttt{c.rank\_one} proves only that every integer equals itself times one.
 The Lean file says so itself: the Prop is ``definitionally \texttt{True}'' at
 substrate level and ``the GEOMETRIC content \ldots{} is the open question'',
-and \texttt{PF/AlgebraicGeometry/VoisinObstructionTypedUpgrade.lean} calls
+and \nolinkurl{PF/AlgebraicGeometry/VoisinObstructionTypedUpgrade.lean} calls
 this and its companion ``\texttt{True}-shaped Props'' that are ``NOT proven
 unconditionally''. Consequently the phrase that followed --- that the result is
 open \emph{only} outside the Dwork locus --- was wrong in its implication: the
 geometric content is open for \textbf{every} instance, the Fermat and Dwork
 cases included, exactly as at the trivialisation noted for the Hodge chapter.
 The open target is the typed
-\texttt{Voisin2007GeneralQuinticCycleClassExistsHypothesis}, which does carry
+\nolinkurl{Voisin2007GeneralQuinticCycleClassExistsHypothesis}, which does carry
 the Voisin 2007 obstruction. Nothing is withdrawn: the Lean theorem stands and
 is correctly described in its own file; this sentence is what had drifted.
 Still open on the generic non-CM smooth
@@ -1835,13 +1835,13 @@ forced parametrically.
   Earlier revisions called it ``the next blind empirical test''. It was executed
   on 2026-06-21, before this correction, and did not meet its own
   pre-registered criterion. Two runs are on record in
-  \texttt{Papers/Data/ForwardPrediction/}:
-  \texttt{gi\_144th\_exploratory\_run\_2026-06-21} reports a fine
+  \nolinkurl{Papers/Data/ForwardPrediction/}:
+  \nolinkurl{gi_144th_exploratory_run_2026-06-21} reports a fine
   \texttt{peak\_alpha} of $1.0000000000$ against a predicted
   $\varphi + 1/4 \approx 1.8680$, i.e.\ $|\Delta| \approx 0.868$ versus the
   pre-registered tolerance of $10^{-4}$, and records
   \texttt{VERDICT (pure-coherence sweep): FAIL}; and
-  \texttt{gi\_directed\_spectral\_2026-06-21} finds
+  \nolinkurl{gi_directed_spectral_2026-06-21} finds
   \texttt{peak\_alpha} $= 1.0000$ on \emph{all ten} seeds, reporting the result
   as closer to the P-class value than to the NP-class one
   ($\Delta_{NP} = 0.8680$, $\Delta_{P} = 0.4142$). The prediction is therefore
@@ -2079,10 +2079,10 @@ now machine-verified without residuals. The July 2026 development arc
 r102--r112 established, kernel-only and with zero project axioms, that the
 substrate UHF $C^*$-algebra $\mathcal{T}_\infty = M_{3^\infty}$ carries a
 canonical \emph{faithful} tracial state (\texttt{UHF\_trace\_faithful})
-and is $C^*$-simple (\texttt{substrate\_completion\_simple\_unconditional},
+and is $C^*$-simple (\nolinkurl{substrate_completion_simple_unconditional},
 the Glimm 1960 theorem), via a formalized trace-preserving conditional
 expectation. This closes what had previously been a named residual
-(\texttt{SubstrateUHFCompletionPositiveFaithfulnessSubstrateConjecture})
+(\nolinkurl{SubstrateUHFCompletionPositiveFaithfulnessSubstrateConjecture})
 and is documented in full in Chapter~\ref{ch:timeless-field} and the
 companion paper \emph{Formalizing a Faithful Tracial State on the UHF
 Algebra $M_{3^\infty}$}. This is a self-contained operator-algebra result
@@ -2157,7 +2157,7 @@ and Alp\"oge landed a Lean-verified Euler blow-up proof on
 2026-08-22~\cite{buckmaster-alpoge2026euler}. OpenAI independently
 Lean-formalized the Navier--Stokes and Euler blow-up results on
 2026-09-08~\cite{openai2026navierstokes,openai2026navierstokeslean}
-in the \texttt{openai/NavierStokesAndEuler} repository
+in the \nolinkurl{openai/NavierStokesAndEuler} repository
 (Lean 4.34.0-rc2, mathlib). The Clay Institute's formal prize review
 is deliberately unhurried and OpenAI declined to claim the prize on
 the basis that the formalized statements address the (C)/(D)
@@ -2191,7 +2191,7 @@ are \emph{uniquely forced}:
 \alpha_{\text{NP}} &= \varphi + 1/4 &&\text{(forced by Hodge-NP link)}
 \end{align*}
 This is proved axiom-free in
-\texttt{PF/FiveWayFalsifiability.lean}, theorem
+\nolinkurl{PF/FiveWayFalsifiability.lean}, theorem
 \texttt{five\_way\_falsifiability}, kernel-clean with only
 \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}.
 \end{keyidea}
@@ -2199,7 +2199,7 @@ This is proved axiom-free in
 \subsection{Falsifiability at Five Open Millennium Points}
 
 The companion theorem
-\texttt{framework\_falsifiable\_at\_five\_points} is the direct
+\nolinkurl{framework_falsifiable_at_five_points} is the direct
 contrapositive of the above: any future externally-verified Millennium
 result yielding a value inconsistent with the framework's forced
 $\alpha_X$ for $X \in \{\text{RH}, \text{YM}, \text{Hodge},
@@ -2287,7 +2287,7 @@ research task.
 Kernel-clean, all with only
 \texttt{[propext, Classical.choice, Quot.sound]}:
 \begin{itemize}
-\item \texttt{PF/TwoAnchorCascadeCapstone.lean} ---
+\item \nolinkurl{PF/TwoAnchorCascadeCapstone.lean} ---
 \texttt{two\_anchor\_cascade} and \texttt{two\_anchor\_zero\_dof}.
 Derives $\alpha_{\text{YM}}$, $\alpha_{\text{RH}}$, $\alpha_{\text{BSD}}$,
 $\alpha_{\text{QG}}$ from the Perelman anchor and the framework's asserted
@@ -2296,23 +2296,23 @@ with \texttt{perelman\allowbreak{}\_only\_cascade},
 \texttt{bsd\allowbreak{}\_from\_ns\_leg},
 \texttt{two\allowbreak{}\_anchor\_cascade\allowbreak{}\_factors} and
 \texttt{bsd\allowbreak{}\_free\allowbreak{}\_without\_ns\_leg}.
-\item \texttt{PF/HodgeQuadraticFromTwoAnchors.lean} ---
+\item \nolinkurl{PF/HodgeQuadraticFromTwoAnchors.lean} ---
 \texttt{hodge\_from\_two\_anchors}. Derives $\alpha_{\text{Hodge}} =
 \varphi$ from I8 + positivity.
-\item \texttt{PF/PvsNPAnchorReduction.lean} ---
-\texttt{alpha\_P\_from\_two\_anchors},
-\texttt{alpha\_NP\_from\_two\_anchors},
+\item \nolinkurl{PF/PvsNPAnchorReduction.lean} ---
+\nolinkurl{alpha_P_from_two_anchors},
+\nolinkurl{alpha_NP_from_two_anchors},
 \texttt{pvsnp\_from\_two\_anchors}. Derives $\alpha_P = \sqrt{2}$ and
 $\alpha_{\text{NP}} = \varphi + 1/4$.
-\item \texttt{PF/FiveWayFalsifiability.lean} ---
+\item \nolinkurl{PF/FiveWayFalsifiability.lean} ---
 \texttt{five\_way\_falsifiability} (all 7 forced) and
-\texttt{framework\_falsifiable\_at\_five\_points} (contrapositive).
+\nolinkurl{framework_falsifiable_at_five_points} (contrapositive).
 \end{itemize}
 
 For the manuscript-adjacent write-up including scope disclaimers on
 the Clay non-acceptance and the full C\'ordoba/Mart\'inez-Zoroa /
 Buckmaster--Alp\"oge / OpenAI citation chain, see
-\texttt{codex/TWO\_ANCHOR\_STRATEGIC\_UPDATE\_2026-09-25.md}.
+\nolinkurl{codex/TWO_ANCHOR_STRATEGIC_UPDATE_2026-09-25.md}.
 
 \paragraph{Verification status (2026-11-27).}
 To hold this chapter to the standard of the machine-checked corpus, here is the
@@ -2324,21 +2324,21 @@ declaration it names.
 operator-algebraic properties, on $\mathcal{T}_\infty$ in its completion form
 (see Remark~\ref{rem:two-carriers}): faithfulness of the canonical trace
 (\texttt{UHF\_trace\_faithful}), $C^*$-simplicity
-(\texttt{substrate\_completion\_simple\_unconditional}, Glimm 1960), uniqueness
+(\nolinkurl{substrate_completion_simple_unconditional}, Glimm 1960), uniqueness
 of the tracial state
-(\texttt{substrate\_tracial\_state\_space\_singleton}) and the
+(\nolinkurl{substrate_tracial_state_space_singleton}) and the
 \texttt{CStarAlgebra} instance. Three-axiom bar, no hypotheses. This is the
 chapter's load-bearing result and it is real.
 
 \item \textbf{PROVEN (kernel-verified)} --- \emph{minimal substrate rigidity}:
-\texttt{unified\_alpha\_skeleton\_forced\_by\_minimal\_invariants} really does
+\nolinkurl{unified_alpha_skeleton_forced_by_minimal_invariants} really does
 force all ten $\alpha$-values. The carrier is ten genuine real unknowns (six in
 sector~1, four in sector~2), the invariant bundle is nine genuine real
 equations (five plus four), no field is \texttt{True}, and the conclusion is
 proved by algebraic rewriting rather than \texttt{rfl}. Necessity companions
-exist and are proved: \texttt{minimal\_invariants\_are\_strictly\_independent},
-\texttt{positivity\_hypotheses\_are\_strictly\_necessary},
-\texttt{perelman\_anchor\_is\_strictly\_necessary}.
+exist and are proved: \nolinkurl{minimal_invariants_are_strictly_independent},
+\nolinkurl{positivity_hypotheses_are_strictly_necessary},
+\nolinkurl{perelman_anchor_is_strictly_necessary}.
 
 \emph{And the scope of that, stated here because it is the question a referee
 will ask.} Nine invariants plus the Perelman anchor is ten equations in ten
@@ -2359,15 +2359,15 @@ problems or about physics, as
 \S\ref{subsec:substrate-consequences-invariants} records.
 
 \item \textbf{CONDITIONAL REDUCTION --- documentary only} --- the Substrate
-Theorem \texttt{PrincipiaFractalisSubstrateTheorem} \
+Theorem \nolinkurl{PrincipiaFractalisSubstrateTheorem} \
 ($\texttt{PFSubstrateAntecedents} \to \texttt{PFSubstrateConsequences}$). Its
 proof discards the antecedent, and we recorded why on 2026-08-08 in
-\texttt{PF/SubstrateTheoremContent\_r216.lean}: the consequences hold under
+\nolinkurl{PF/SubstrateTheoremContent_r216.lean}: the consequences hold under
 \emph{any} hypothesis
-(\texttt{consequences\_hold\_under\_any\_hypothesis}), under an unrelated one
-(\texttt{consequences\_hold\_under\_an\_unrelated\_hypothesis}), and the
+(\nolinkurl{consequences_hold_under_any_hypothesis}), under an unrelated one
+(\nolinkurl{consequences_hold_under_an_unrelated_hypothesis}), and the
 implication follows from its own conclusion
-(\texttt{substrate\_implication\_from\_conclusion}). The implication therefore
+(\nolinkurl{substrate_implication_from_conclusion}). The implication therefore
 carries no information about the antecedents, and the theorem's own docstring
 directs the reader to the unconditional form,
 \texttt{Prin\-cipia\-Fractalis\-Substrate\-Consequences\_holds\_}\allowbreak
@@ -2385,7 +2385,7 @@ count $78 = 48+26+4$, which is arithmetic and involves no BRST complex.
 \item \textbf{ASSERTED (not derived)} --- the $\alpha$-values themselves,
 $\alpha_P = \sqrt 2$, $\alpha_{NP} = \varphi + 1/4$, $\alpha_{RH} = 3/2$ and
 the rest. They are the inputs the rigidity theorem is stated over, not outputs
-of it; see \texttt{codex/DERIVATION\_ANALYSIS\_alpha\_NP.md} for the four named
+of it; see \nolinkurl{codex/DERIVATION_ANALYSIS_alpha_NP.md} for the four named
 derivation gaps that remain open.
 
 \item \textbf{EMPIRICAL HYPOTHESIS --- UNTESTED / NOT INDEPENDENTLY
@@ -2418,13 +2418,13 @@ occurrences of \texttt{sorry} in code and \textbf{zero}
 
 \noindent\emph{Project axioms.} \textbf{Zero} --- in the import closure and in
 the tree alike. The axiom bar for every claim-bearing theorem is
-$[\mathtt{propext}, \mathtt{Classical.choice}, \mathtt{Quot.sound}]$, the three
+$[\mathtt{propext}, \mathtt{Classical.choice},\allowbreak \mathtt{Quot.sound}]$, the three
 that come with the kernel; a literal empty list is unreachable over the reals,
 and the marker to watch for is \texttt{sorryAx}, of which there are also none.
 The last project axioms in the tree stood in a single root module that nothing
 imported, and they are gone: what the tree needed from them is proved as
 theorems, with no axioms, in
-\texttt{PF/IntervalArithmetic.lean}.\revmark{R34.17}
+\nolinkurl{PF/IntervalArithmetic.lean}.\revmark{R34.17}
 
 \paragraph{Verification status addendum: the three joins (2026-12-03).}
 \label{par:three-joins-addendum}

@@ -36,7 +36,7 @@ $|R_f(3/2,\tfrac12+i\gamma)| = 0.6187,\ 1.5462,\ 1.7966,\ 1.1359,\ 1.6266$ ---
 none zero, stable across $n < 3^{13}$ and $n < 3^{15}$. Conversely
 $R_f(3/2,\cdot)$ has near-zeros at $t \approx 2.75,\ 11.0,\ 19.75,\ 29.0,
 \ 31.75$, none a zeta ordinate. The structural reason is that
-$\sigma(3/2) = 0$ (\texttt{PF/SigmaAbscissa\_r212.lean}): at this chapter's own
+$\sigma(3/2) = 0$ (\nolinkurl{PF/SigmaAbscissa_r212.lean}): at this chapter's own
 critical coupling $R_f$ and $\zeta$ do not even share an abscissa of
 convergence.
 
@@ -87,13 +87,13 @@ questions them.
 
 What is at issue is an \emph{identification}.
 \texttt{groundStateValue $\alpha$ := $\pi$/(10$\alpha$)}
-(\texttt{PF/Operators/VAlphaExplicit.lean}) is a definition rather than a
+(\nolinkurl{PF/Operators/VAlphaExplicit.lean}) is a definition rather than a
 computed spectrum, and the literal spectral reading --- that this expression is
 the ground-state energy of the corpus's formalised operator family --- is
 refuted in the kernel at exactly the two $\alpha$-values in question:
-\texttt{spectral\_reading\_refuted\_at\_sqrt2} and
-\texttt{spectral\_reading\_refuted\_at\_phi\_quarter}
-(\texttt{PF/PolylogViaHilbertSchmidtCompactness.lean}, Wave 17). So what
+\nolinkurl{spectral_reading_refuted_at_sqrt2} and
+\nolinkurl{spectral_reading_refuted_at_phi_quarter}
+(\nolinkurl{PF/PolylogViaHilbertSchmidtCompactness.lean}, Wave 17). So what
 is unproved is that the \emph{formalised} operator family has $\pi/(10\alpha)$
 as its spectrum --- not that $0.2221441469$ and $0.1681764182$ are the measured
 ground-state energies, which they are. The gap is between the spectral data and
@@ -192,7 +192,7 @@ $\eta = \exp((\pi/10)\Delta N)$ at $N = 1000$ gives exponent $16.95$ and
 $\eta = 2.308\times10^{7}$, not the printed $1.31$; $\eta = 1.31$ corresponds to
 $N = 15.93$ qubits. The exponential law survives, the pairing does not. The
 corpus carries bounds on this in
-\texttt{PF/Ch09QuantumEnhancementRefutationAttempt.lean}.
+\nolinkurl{PF/Ch09QuantumEnhancementRefutationAttempt.lean}.
 
 \subsection*{R9.13 --- $\text{ch}_2$ at a zeta zero, and the mean zero spacing}
 
@@ -232,7 +232,7 @@ nothing in this edition rests on those entries.
 \subsection*{R9.17 --- a withdrawal made in this revision, itself withdrawn}
 
 An earlier pass of this revision removed the paragraph above on the ground that
-the declaration \texttt{IBM\_peaks\_are\_Galois\_conjugates\_in\_Q\_sqrt5}
+the declaration \nolinkurl{IBM_peaks_are_Galois_conjugates_in_Q_sqrt5}
 asserts that $3/2$ and $\varphi+\tfrac14$ are Galois conjugates of one another,
 which they are not: $3/2$ is rational and so fixed by the non-trivial
 automorphism of $\mathbb{Q}(\sqrt5)$, whose value at $\varphi+\tfrac14$ is
@@ -259,7 +259,7 @@ label mattered. The restored paragraph states the correct pair.
 \noindent\textbf{On the minimal-polynomial observation.} It remains true that
 $16a^2-24a-11$ is the minimal polynomial of $\varphi+\tfrac14$ over
 $\mathbb{Q}$, so exhibiting it is not by itself a derivation of the value. What
-\texttt{fibre\_20\_iff\_NP\_quadratic} establishes is narrower and is not that
+\nolinkurl{fibre_20_iff_NP_quadratic} establishes is narrower and is not that
 claim: the fibre equation $(4a-3)^2 = 20$ and the chapter's self-adjointness
 equation are the same polynomial. Two routes arriving at one equation is a
 consistency check the corpus passes; it is recorded here as such, neither more
@@ -282,15 +282,15 @@ companion on 2026-06-06, axiom-free and inside \texttt{PF.lean}'s closure, and
 this chapter had never cited it.
 
 \paragraph{What was already proved, and where.}
-\texttt{PF/TuringEncoding/DigitalSumUnitCircle.lean} carries the unit-circle
-factorisation \texttt{one\_add\_exp\_add\_exp\_two\_factor}, its $K$-th power
-\texttt{one\_add\_exp\_add\_exp\_two\_pow\_factor}, and the generating identity
+\nolinkurl{PF/TuringEncoding/DigitalSumUnitCircle.lean} carries the unit-circle
+factorisation \nolinkurl{one_add_exp_add_exp_two_factor}, its $K$-th power
+\nolinkurl{one_add_exp_add_exp_two_pow_factor}, and the generating identity
 $\sum_{n<3^N} z^{D_3(n)} = (1+z+z^2)^N$ as
-\texttt{digitalSum3\_generating\_at\_exp\_I}.
-\texttt{PF/TuringEncoding/WeightedDigitalSumGeneratingFunction.lean} carries the
+\nolinkurl{digitalSum3_generating_at_exp_I}.
+\nolinkurl{PF/TuringEncoding/WeightedDigitalSumGeneratingFunction.lean} carries the
 reality criterion \texttt{betaIm\_zero\_iff}:
 $\operatorname{Im}\beta = 0 \iff \sin(\pi\alpha) = 0 \lor \cos(\pi\alpha) =
--\tfrac12$, and \texttt{bare\_route\_structural\_finding}. Both files declare a
+-\tfrac12$, and \nolinkurl{bare_route_structural_finding}. Both files declare a
 zero project-axiom budget, both are imported by \texttt{PF.lean} (lines 81--91),
 and oleans for both are present on the verification tree.
 
@@ -302,19 +302,19 @@ $\alpha_{\text{Poincar\'e}} = 1$. The tight necessary condition covering both
 branches is $3\alpha \in \mathbb{Z}$.
 
 \paragraph{Three steps that were documentation rather than theorem.}
-\texttt{bare\_route\_structural\_finding} proves
+\nolinkurl{bare_route_structural_finding} proves
 $\operatorname{Im}\beta = 0 \to (\sin = 0 \lor \cos = -\tfrac12)$ and no more.
 Its docstring goes further --- ``(i) $\sin(\pi\alpha)=0$ forces $\alpha$ to be
 an integer; (ii) $\cos(\pi\alpha) = -1/2$ forces $\alpha = 2/3+2k$ or
 $4/3+2k$ \ldots\ Neither sub-case includes $\sqrt2$ or $\varphi+1/4$'' --- and
-\texttt{PF/AlphaLayerSeparation.lean} relies on the conclusion that the bare
+\nolinkurl{PF/AlphaLayerSeparation.lean} relies on the conclusion that the bare
 route ``forces $\alpha \in \mathbb{Q}$, which excludes every member of the
 twisted triple''. Integrality, the $2/3$--$4/3$ classification, and the two
 exclusions are load-bearing for that capstone and were carried in comments. They
 are stated and proved, with the sufficient direction added, in
-\texttt{PF/TuringEncoding/BetaRealityForcesRationalAlpha\_2026\_12\_16.lean}.
+\nolinkurl{PF/TuringEncoding/BetaRealityForcesRationalAlpha_2026_12_16.lean}.
 That file was elaborated on 2026-12-16 against the warm olean tree, toolchain
-\texttt{leanprover/lean4:v4.24.0-rc1}, with zero errors and zero warnings; all
+\nolinkurl{leanprover/lean4:v4.24.0-rc1}, with zero errors and zero warnings; all
 eleven theorems report \texttt{[propext, Classical.choice, Quot.sound]} and no
 project axioms. It is not yet imported by \texttt{PF.lean}, because a
 multi-day closure build was in flight on the verification box; the import is
@@ -377,7 +377,7 @@ $0.1557\ldots$ belongs to the $\mathbb{Q}(\sqrt5)$ quadratic, not to the rationa
 minimal polynomial.
 
 \textbf{Disposition.} The underlying theorem is real and is about a
-\emph{different} pair. \texttt{PF/IBMPeaksGaloisPair.lean} proves that
+\emph{different} pair. \nolinkurl{PF/IBMPeaksGaloisPair.lean} proves that
 $\alpha_{RH} = 3/2$ and $\alpha_{NP} = \varphi+\tfrac14$ are the two roots of
 $P$, equivalently the $c = 9$ and $c = 20$ fibres of $(4a-3)^2 = c$, with
 \texttt{\#print axioms} at the three-axiom bar. Both root identities, the fibre
@@ -400,7 +400,7 @@ fail to be conjugate. Second, and for the same reason, ``the two values are the
 roots of a single $\mathbb{Q}(\sqrt5)$ quadratic'' carries no information on its
 own: any two elements of a field are the two roots of a quadratic over that
 field. The content of the file is the fibre reformulation, and in particular
-\texttt{fibre\_20\_iff\_NP\_quadratic}, that $(4a-3)^2 = 20$ is equivalent to
+\nolinkurl{fibre_20_iff_NP_quadratic}, that $(4a-3)^2 = 20$ is equivalent to
 $16a^2-24a-11 = 0$ --- which is the defining relation of $\varphi+\tfrac14$.
 Whether that equation is reached in this chapter independently of setting
 $\alpha_{NP} := \varphi+\tfrac14$ is the question R9.18 addresses, and this entry
@@ -496,7 +496,7 @@ the correspondence it claims cannot hold.
 \par\medskip\noindent \textbf{Verification status (2026-07-23).}
 To hold this chapter to the standard of the machine-checked corpus:
 \begin{itemize}
-\item \textbf{ASSERTED (not derived)} --- the self-adjointness values $\alpha_P=\sqrt{2}$ and $\alpha_{NP}=\varphi+\tfrac14$ (Theorem~\ref{thm:self_adjoint_fractal}) and the universal factor $\pi/10$ (Theorem~\ref{thm:universal_frequency}). Per \texttt{codex/DERIVATION\_ANALYSIS\_alpha\_NP.md}, $\varphi+1/4$ is a numerically-supported conjecture with four open derivation gaps (no explicit $G_{NP}(z)$, no first-principles reality condition, no derivation of the additive $1/4$, no formal $\varphi$--certificate link).
+\item \textbf{ASSERTED (not derived)} --- the self-adjointness values $\alpha_P=\sqrt{2}$ and $\alpha_{NP}=\varphi+\tfrac14$ (Theorem~\ref{thm:self_adjoint_fractal}) and the universal factor $\pi/10$ (Theorem~\ref{thm:universal_frequency}). Per \nolinkurl{codex/DERIVATION_ANALYSIS_alpha_NP.md}, $\varphi+1/4$ is a numerically-supported conjecture with four open derivation gaps (no explicit $G_{NP}(z)$, no first-principles reality condition, no derivation of the additive $1/4$, no formal $\varphi$--certificate link).
 \item \textbf{CONDITIONAL REDUCTION (not a proof)} --- ``$\mathbf{P}\neq\mathbf{NP}$ via spectral gap'' (Theorem~\ref{thm:pvsnp_spectral}). The theorem's own text is explicit: the conclusion holds only \emph{conditional on} the empirical spectral-truncation value $\lambda_0(H_{NP})\approx0.1330$, which does \emph{not} match the certified closed form $\pi/(10(\varphi+1/4))\approx0.1682$. This is not a resolution of the Millennium problem.
 \item \textbf{CONDITIONAL REDUCTION (not a proof)} --- the Spectral--Zeta correspondence and the Critical-Line constraint (Theorems~\ref{thm:spectral_zeta}, \ref{thm:critical_line}). They reduce the Riemann Hypothesis to unproven propositions about the consciousness-modified operator $T_N$ at $\text{ch}_2=0.95$; RH is not established here.
 \item \textbf{EMPIRICAL / ASSERTED} --- the consciousness scaling factor $\alpha=5\times10^{-6}$ ``from CMB'' (Lemma~\ref{lem:alpha_scaling}) chains several estimated cosmological inputs and is not a derivation. The barrier-circumvention claim (Theorem~\ref{thm:barrier_bypass}) is a framework-internal argument, not machine-checked.
@@ -507,7 +507,7 @@ at the chapter's own $\Delta = 0.0891219046$ and $N = 1000$ gives
 $1.444\times10^{12}$, not the printed $\eta\approx1.31$ --- an error of twelve
 orders of magnitude, in the direction of \emph{understating} the chapter's own
 formula. Six axiom-free theorems in
-\texttt{PF/Ch09QuantumEnhancementRefutationAttempt.lean} establish
+\nolinkurl{PF/Ch09QuantumEnhancementRefutationAttempt.lean} establish
 $\eta(1000) > 10^{11}$, strict monotonicity in the qubit count, and
 $1.31 < \eta(10)$, which together place the qubit count yielding $1.31$ strictly
 below ten. The conclusion is unchanged under the certified closed-form $\Delta =
@@ -576,14 +576,14 @@ identity is stated and checked.
 digit structure this chapter invokes does yield a genuine theorem, just not
 this one. The same identity gives the abscissa of convergence of
 $R_f(\alpha,\cdot)$ in closed form, $\sigma(\alpha)=\log_3|1+2\cos(\pi\alpha)|$
-(r212, \texttt{PF/SigmaAbscissa\_r212.lean}, kernel-verified). Note
+(r212, \nolinkurl{PF/SigmaAbscissa_r212.lean}, kernel-verified). Note
 $\sigma(3/2)=0$: at the chapter's own critical coupling, $R_f(3/2,\cdot)$ has
 its rightmost singularity at $\Real(s)=0$, \emph{not} a pole at $s=1$ like
 $\zeta$. The two functions do not even share an abscissa, which is the
 structural reason no identity of the above shape can hold.
 
-\noindent Script: \texttt{codex/rf\_falsification\_checks\_2026-08-06.py}.
-Record: \texttt{codex/AUDIT\_RESPONSE\_2026-08-06.md} \S2.1, \S3.
+\noindent Script: \nolinkurl{codex/rf_falsification_checks_2026-08-06.py}.
+Record: \nolinkurl{codex/AUDIT_RESPONSE_2026-08-06.md} \S2.1, \S3.
 
 \end{quote}
 
@@ -617,12 +617,12 @@ geometric series in $j$ gives, for every $\alpha$ and every $\Real(s)>1$,
     \;=\; \sum_{n\ge 1,\ 3\nmid n} \frac{e^{i\pi\alpha D_3(n)}}{n^{s}}\;}
 \]
 Verified numerically to $2\times10^{-16}$, and now \textbf{kernel-verified}:
-\texttt{euler\_factor\_three\_nat}, \texttt{PF/EulerFactorThree\_r214.lean},
+\texttt{euler\_factor\_three\_nat}, \nolinkurl{PF/EulerFactorThree_r214.lean},
 axioms exactly $[\texttt{propext},\texttt{Classical.choice},\texttt{Quot.sound}]$.
 The $\alpha$-independence is a theorem in the same file
-(\texttt{euler\_ratio\_independent\_of\_alpha},
+(\nolinkurl{euler_ratio_independent_of_alpha},
 \texttt{euler\_factor\_unique}), and the contradiction with Step~2 is
-discharged unconditionally by \texttt{ch09Factor\_not\_alpha\_free}.
+discharged unconditionally by \nolinkurl{ch09Factor_not_alpha_free}.
 At $\alpha=0$ it reduces to the classical
 $(1-3^{-s})\zeta(s)=\sum_{3\nmid n} n^{-s}$ against mathlib's own
 \texttt{riemannZeta} (\texttt{euler\_factor\_three\_zeta}).
@@ -630,7 +630,7 @@ $(1-3^{-s})\zeta(s)=\sum_{3\nmid n} n^{-s}$ against mathlib's own
 other primes, because $D_3$ is additive on base-3 \emph{digits} and never on
 prime factorisations: $D_3(6)=2$ while $D_3(2)+D_3(3)=3$, and $D_3(10)=2$ while
 $D_3(2)+D_3(5)=5$. This too is in the kernel
-(\texttt{rfTerm\_not\_multiplicative}).
+(\nolinkurl{rfTerm_not_multiplicative}).
 \item \textbf{SCOPE OF THE REPAIR.} Step~2 is one load-bearing step of
 Theorem~\ref{thm:spectral_zeta}, which also rests on the ``consciousness
 correction factor'' $\Phi_c(s)$. Fixing Step~2 does \emph{not} rescue the
@@ -639,7 +639,7 @@ unchanged. What is recovered is a correct, $\alpha$-uniform structural identity
 that the chapter was reaching for.
 \end{itemize}
 
-\noindent Record: \texttt{codex/STEELMAN\_2026-08-06.md} \S1.
+\noindent Record: \nolinkurl{codex/STEELMAN_2026-08-06.md} \S1.
 
 \textbf{Summary and Forward Connections}
 

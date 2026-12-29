@@ -6,7 +6,7 @@ revision; three of the four did not do what the surrounding text says they do,
 and one loads a file that is not published. The published resource budget for
 Protocol~P1 is the one the project's audit of 2026-10-05 recorded as unreached
 by the correction pass that fixed this chapter's siblings
-(\texttt{codex/CHAPTER\_AUDIT\_LEDGER\_2026-10-05.md}, chapter~34 rows), and it
+(\nolinkurl{codex/CHAPTER_AUDIT_LEDGER_2026-10-05.md}, chapter~34 rows), and it
 is corrected here. Eleven entries follow plus a status note; no protocol, listing,
 figure or checklist item is removed, and every withdrawn string is quoted below.
 
@@ -127,10 +127,10 @@ first 100 zeros found, in order''.
 carries about 16 significant digits, so neither the arbitrary-precision line nor
 the $10^{-145}$ criterion can come out of it --- this is the same defect
 Chapter~35's correction of 2026-10-03 records for its own operator path
-(\texttt{Principia\_Fractalis\_master\_folder/chapters/ch35\_software.tex}:238):
+(\nolinkurl{Principia_Fractalis_master_folder/chapters/ch35_software.tex}:238):
 ``the operator path below is float64 and does not consult this precision
 context, so the effective precision is $\sim$16 digits, not 150''. Nor can the
-protocol be run at all: \texttt{construct\_spectral\_operator} is not defined in
+protocol be run at all: \nolinkurl{construct_spectral_operator} is not defined in
 the listing, and the location the comment sends the reader to does not hold it
 (R34.7).
 
@@ -174,7 +174,7 @@ the 8~GB row fails by a factor of 282 and the claim fails well before level 16.
 The fill at level 12 alone is $N^2 = 2.8\times10^{11}$ interpreted iterations,
 which is not a ten-minute computation. Every figure here is integer arithmetic
 reproduced for this revision; the same integers are stated in the kernel at
-\texttt{PF\_Lean4\_Code/PF/Ch12Ch13Ch28Ch34PhysicsDefects.lean}:
+\nolinkurl{PF_Lean4_Code/PF/Ch12Ch13Ch28Ch34PhysicsDefects.lean}:
 \begin{quote}
 \texttt{theorem level16\_memory\_exceeds\_claim :}\\
 \texttt{\ \ dim3 16 = 43046721 $\wedge$}\\
@@ -182,19 +182,19 @@ reproduced for this revision; the same integers are stated in the kernel at
 \texttt{\ \ 115000 * 128000000000 < 14824161510814728}
 \end{quote}
 with \texttt{affordable\_dimension} (line 290) and
-\texttt{lower\_levels\_already\_exceed} (line 297); all three close by
+\nolinkurl{lower_levels_already_exceed} (line 297); all three close by
 \texttt{decide} and the module carries live \texttt{\#print axioms} lines for
 each. \textbf{This is \emph{proved} on the project's own bar.} The module gated
 PRISTINE with no failed criterion in both recorded sweeps ---
-\texttt{codex/PRISTINE\_SWEEP\_2026-10-07.tsv} row 592 and
-\texttt{codex/PRISTINE\_SWEEP\_2026-12-03.tsv} row 621,
+\nolinkurl{codex/PRISTINE_SWEEP_2026-10-07.tsv} row 592 and
+\nolinkurl{codex/PRISTINE_SWEEP_2026-12-03.tsv} row 621,
 \texttt{PF.Ch12Ch13Ch28Ch34PhysicsDefects\textbackslash tPRISTINE} --- and
 criterion (b) of that gate is \texttt{\#print axioms} inside
 \texttt{\{propext, Classical.choice, Quot.sound\}} (R34.10). Independently, the
 arithmetic was recomputed for this revision and is elementary. The
 corresponding correction for Chapter~35's own copy of these figures is dated
 2026-10-03 and carries the same 14.8~PB and $1.2\times10^{5}$
-(\texttt{Principia\_Fractalis\_master\_folder/chapters/ch35\_software.tex},
+(\nolinkurl{Principia_Fractalis_master_folder/chapters/ch35_software.tex},
 lines 38--66); it did not reach this chapter, which is the finding the audit
 ledger records against chapter~34.
 
@@ -255,23 +255,23 @@ unchanged and agree with Chapter~21 and Appendix~H.
 \end{quote}
 followed by the tree listing \texttt{code/riemann/}, \texttt{code/pvsnp/},
 \texttt{code/consciousness/}, \texttt{code/utilities/},
-\texttt{data/riemann\_zeros\_150digits.txt},
-\texttt{data/fractal\_eigenvalues\_level16.npz},
-\texttt{data/eeg\_consciousness\_dataset.mat},
-\texttt{tests/verification\_protocols.py} and
-\texttt{docs/verification\_guide.pdf}.
+\nolinkurl{data/riemann_zeros_150digits.txt},
+\nolinkurl{data/fractal_eigenvalues_level16.npz},
+\nolinkurl{data/eeg_consciousness_dataset.mat},
+\nolinkurl{tests/verification_protocols.py} and
+\nolinkurl{docs/verification_guide.pdf}.
 
 \textbf{The evidence.} The project's own citation metadata gives the repository
 as \nolinkurl{https://github.com/FractalDevTeam/Principia-Fractalis}
 (\texttt{CITATION.cff}, \texttt{url} and \texttt{repository-code};
 \texttt{README.md} line 7 agrees). Neither \texttt{pcohen/} address is it. A
 name sweep of the whole working tree returns no file called
-\texttt{verification\_protocols.py}, \texttt{verify\_all.py} or
+\nolinkurl{verification_protocols.py}, \texttt{verify\_all.py} or
 \texttt{test\_riemann.py}; nothing matching \texttt{*150digit*},
 \texttt{*fractal\_eigenvalues*}, \texttt{*level16*} or
 \texttt{*consciousness\_dataset*}; and no \texttt{.mat} file anywhere --- the
 only \texttt{.npz} files present are ten resolvent-attack arrays under
-\texttt{ARCHIVE/2026-06-08-cleanup/}. So a referee who follows this section
+\nolinkurl{ARCHIVE/2026-06-08-cleanup/}. So a referee who follows this section
 finds neither the protocols nor the data. What is there: \texttt{PF\_Lean4\_Code/},
 \texttt{PF\_Coq\_Code/}, \texttt{codex/} and 381 Python files.
 
@@ -356,7 +356,7 @@ absence among the findings not yet written into the manuscript. Since this is
 the chapter that defines what verification means in this book, the bar belongs
 here.
 
-\textbf{The evidence.} \texttt{PF\_Lean4\_Code/scripts/pristine\_gate.sh} states
+\textbf{The evidence.} \nolinkurl{PF_Lean4_Code/scripts/pristine_gate.sh} states
 its own criteria in its header: (a) the \texttt{olean} is current against the
 source; (b) \texttt{\#print axioms} $\subseteq$
 \texttt{\{propext, Classical.choice, Quot.sound\}}; (c) no \texttt{sorry},
@@ -364,11 +364,11 @@ source; (b) \texttt{\#print axioms} $\subseteq$
 Lean's own \texttt{linter.unusedVariables}; (e) non-vacuity --- every
 \texttt{def \_ : Prop} carries a satisfiability witness. All five are marked
 \texttt{[ENFORCED]}. The script adds (d2), a semantic dead-premise sweep through
-\texttt{PF/Audit/PremiseAudit.lean}, and (f), a semantic-hygiene check on
+\nolinkurl{PF/Audit/PremiseAudit.lean}, and (f), a semantic-hygiene check on
 conclusions and definition bodies which it runs ``DIAGNOSTIC BY DEFAULT \ldots
 only counted toward the verdict when \texttt{--semantic-strict} is given''. The
 most recent measurement is
-\texttt{codex/PRISTINE\_SWEEP\_FINDINGS\_2026-12-04.md}: the sweep ran
+\nolinkurl{codex/PRISTINE_SWEEP_FINDINGS_2026-12-04.md}: the sweep ran
 2026-12-03T22:12 to 2026-12-04T05:02 over the closure, gated 1{,}811 modules and
 returned 1{,}221 PRISTINE, 67.5\% of those gated, against 909 of 1{,}455 on
 2026-10-07.
@@ -399,7 +399,7 @@ mean $\text{ch}_2 < 0.85$''.
 cannot exceed $\tfrac12$ for any real $W$, and the kernel carries the statement:
 \texttt{ch2Matrix\_le\_half (W : Matrix n n $\mathbb{R}$) : ch2Matrix W $\leq$ 1
 / 2} and \texttt{ch2Matrix\_lt\_threshold \ldots : ch2Matrix W $<$ 19 / 20}, in
-\texttt{PF/Cosmology/VortexCavitationBridgeChecks.lean} at lines 107 and 127,
+\nolinkurl{PF/Cosmology/VortexCavitationBridgeChecks.lean} at lines 107 and 127,
 each with a live \texttt{\#print axioms} line beneath it. The derivation is not
 repeated here. What it costs this chapter is specific: $19/20$ is the threshold
 Protocol~C1 tests against, so the figure $0.963$ and the criterion
@@ -549,7 +549,7 @@ repository, not from this chapter's prose.
   own $\Delta = 0.0539677287$.
 \item \textbf{NOT PROVED, AND NOT CLAIMED AS PROVED.} The level-16 memory
   integers are stated in the kernel at
-  \texttt{PF\_Lean4\_Code/PF/Ch12Ch13Ch28Ch34PhysicsDefects.lean} and close by
+  \nolinkurl{PF_Lean4_Code/PF/Ch12Ch13Ch28Ch34PhysicsDefects.lean} and close by
   \texttt{decide}, but that module was not rebuilt for this revision and no
   dated axiom output in the repository names it. The figures here rest on
   recomputed integer arithmetic, which is what a referee can check.
@@ -567,7 +567,7 @@ repository, not from this chapter's prose.
 \subsection*{R34.13 --- Chapter~34A was carried forward into this revision, and
 two of its claims were repaired on the way}
 
-\textbf{What happened.} \texttt{chapters/ch34A\_substrate\_theorem.tex} --- 2,536
+\textbf{What happened.} \nolinkurl{chapters/ch34A_substrate_theorem.tex} --- 2,536
 lines carrying Theorem~\ref{thm:pf-substrate-theorem}, the strict-minimality and
 substrate-as-ToE-form theorems, the $\alpha$-substrate reference table and the
 nine consequence groups --- was \emph{absent from this revision entirely} while
@@ -695,7 +695,7 @@ that.
 \textbf{Revised to.} The module is \textbf{removed}, and the sentence now states
 one figure at every level: \textbf{zero} project axioms, in the closure and in
 the tree. What the tree needed from that module is proved as theorems, with no
-axioms, in \texttt{PF/IntervalArithmetic.lean} --- \texttt{log\_3\_bounds},
+axioms, in \nolinkurl{PF/IntervalArithmetic.lean} --- \texttt{log\_3\_bounds},
 \texttt{log\_exp\_one}, \texttt{Q\_3\_gt\_Q\_2}, \texttt{Q\_3\_gt\_Q\_4} and the
 two $\lambda$--$\pi/10$ relations. Not one of the removed bound axioms was
 referenced anywhere outside the module itself.

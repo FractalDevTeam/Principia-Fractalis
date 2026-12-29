@@ -6,11 +6,11 @@ it claimed. The audit found more than that.
 The chapter opens its measurement theory by recalling the consciousness operator
 from Chapter~\ref{ch:operator-theory} in the form that integrates over
 $\mathrm{Spec}(\mathcal{T}_\infty)$ --- the set Chapter~\ref{ch:spectral-foundations}
-and \texttt{gelfandSpectrum\_eq\_empty} establish to be \emph{empty} for the
+and \nolinkurl{gelfandSpectrum_eq_empty} establish to be \emph{empty} for the
 substrate --- so under the reading this chapter actually uses, the operator it
 spends the rest of the chapter measuring is the zero operator. That finding is
 not new to the corpus: the companion file
-\texttt{PF/Ch17Ch18ConsciousnessOperatorDomain.lean}, dated 2026-10-05, names
+\nolinkurl{PF/Ch17Ch18ConsciousnessOperatorDomain.lean}, dated 2026-10-05, names
 this chapter's line by number, and it never reached the chapter. Eighteen entries
 follow. Two Lean modules carry work addressed to this chapter and the chapter
 cites neither; one of them is a scalar measure the chapter never mentions, and it
@@ -21,8 +21,8 @@ mechanism --- is standard and survives intact once its hypotheses are named.
 \medskip
 \noindent\textbf{This chapter was adjudicated once before, and the adjudication
 did not reach the published text.} Items 65--71 of
-\texttt{codex/MANUSCRIPT\_READING\_LEDGER\_2026-10-07.md} address
-\texttt{ch18\_spectral\_measures.tex} directly, seven findings in all, and that
+\nolinkurl{codex/MANUSCRIPT_READING_LEDGER_2026-10-07.md} address
+\nolinkurl{ch18_spectral_measures.tex} directly, seven findings in all, and that
 file's closing review of the chapter (line 3092) names six defects outright. That pass read a $673$-line
 ch18; the published chapter this revision starts from is $509$ lines and carries
 none of the corrections the ledger refers to as ``the chapter's own''. So the
@@ -41,15 +41,15 @@ because the finding is not ours first.
 \noindent\textbf{On the word ``proved'', which this part does not use of any
 Lean result.} Nine Lean declarations are cited below by name and line. All four
 modules they live in ---
-\texttt{PF/SubstrateNotCommutative\_r217.lean},
-\texttt{PF/Ch17Ch18ConsciousnessOperatorDomain.lean},
-\texttt{PF/Collapse/RateModulation.lean} and
-\texttt{PF/Wave58/Ch18SpectralMeasureConcrete.lean} --- are \texttt{PRISTINE} in
-\texttt{codex/PRISTINE\_SWEEP\_2026-12-03.tsv} at rows 1494, 622, 653 and 1672,
+\nolinkurl{PF/SubstrateNotCommutative_r217.lean},
+\nolinkurl{PF/Ch17Ch18ConsciousnessOperatorDomain.lean},
+\nolinkurl{PF/Collapse/RateModulation.lean} and
+\nolinkurl{PF/Wave58/Ch18SpectralMeasureConcrete.lean} --- are \texttt{PRISTINE} in
+\nolinkurl{codex/PRISTINE_SWEEP_2026-12-03.tsv} at rows 1494, 622, 653 and 1672,
 with no failed criterion, as are the two further modules cited at R18.14 and
 R18.16 (rows 643 and 725). \textbf{No axiom print was captured for any of
 them}: not one appears in
-\texttt{codex/OUTCLOSURE\_AXIOM\_CHECK\_2026-12-08.txt}, and none has an
+\nolinkurl{codex/OUTCLOSURE_AXIOM_CHECK_2026-12-08.txt}, and none has an
 \texttt{olean} in the push tree, which holds $36$ under \texttt{PF/}. Each
 source carries a live \texttt{\#print axioms} block, which is an instruction to
 a future build and not a record of one. Every citation below therefore reports
@@ -171,18 +171,18 @@ measure $E_C$.''
 
 \textbf{The first defect, and it was already in the kernel.} For the
 substrate built in Chapter~\ref{ch:timeless-field}, that set has no elements:
-\texttt{gelfandSpectrum\_eq\_empty},
-\texttt{PF/SubstrateNotCommutative\_r217.lean}:404, states
+\nolinkurl{gelfandSpectrum_eq_empty},
+\nolinkurl{PF/SubstrateNotCommutative_r217.lean}:404, states
 $\texttt{GelfandSpectrum} = \varnothing$, where \texttt{GelfandSpectrum} (:390)
 is the set of nonzero multiplicative $\mathbb{C}$-linear functionals --- the
 object Chapter~\ref{ch:spectral-foundations}'s definition writes down, and whose
 emptiness that chapter's R16.5 records with the full chain. An integral over the
-empty set is zero (\texttt{integral\_over\_empty\_is\_zero},
-\texttt{PF/Ch17Ch18ConsciousnessOperatorDomain.lean}:117), so under this reading
+empty set is zero (\nolinkurl{integral_over_empty_is_zero},
+\nolinkurl{PF/Ch17Ch18ConsciousnessOperatorDomain.lean}:117), so under this reading
 $C = 0$ and the intensity $\mathrm{Tr}(\rho C)$ of
 Chapter~\ref{ch:operator-theory} vanishes for every state rather than
 distinguishing states (\texttt{infoMeasure\_vanishes}, :149). That module is
-Pablo's, dated 2026-10-05; its header names \texttt{ch18\_spectral\_measures.tex}
+Pablo's, dated 2026-10-05; its header names \nolinkurl{ch18_spectral_measures.tex}
 line 121 --- this display --- as the site, and records that the fact ``never
 reached the two chapters that depend on it most''. It still had not. This is the
 character space, not the operator-theoretic spectrum of an element, which the
@@ -196,9 +196,9 @@ $C = \text{ch}_2(C)$: a fixed-point condition on $C$, not a definition of it. Th
 chapter's own spectral-theorem display integrates $\lambda$, not an arbitrary
 function of it. Chapter~\ref{ch:operator-theory} carries a second, boxed
 definition of $C$ over the critical line $\{\Re(s) = 1/2\}$, which is not empty
-(\texttt{critical\_line\_is\_nonempty}, :205), and the two are never reconciled;
+(\nolinkurl{critical_line_is_nonempty}, :205), and the two are never reconciled;
 two integrals over different domains need not agree
-(\texttt{different\_domains\_give\_different\_integrals}, :176). Which is
+(\nolinkurl{different_domains_give_different_integrals}, :176). Which is
 intended is an authorial decision and is not taken here.
 
 \textbf{Disposition.} The display stands exactly as published. What follows it is
@@ -530,11 +530,11 @@ $\text{ch}_2(P) = -\frac{1}{2}\text{Tr}(P[dP \wedge dP])$''
 \end{quote}
 
 \textbf{The defects.} Step 2: $K_0$ is not formalized as operator $K$-theory
-anywhere in the corpus. \texttt{PF/Consciousness/TimelessFieldKTheoryUpgrade.lean}
+anywhere in the corpus. \nolinkurl{PF/Consciousness/TimelessFieldKTheoryUpgrade.lean}
 defines a hand-rolled \texttt{KZeroCarrier} as pairs $(n,k)$ with a
 \texttt{mulByThree} map and proves injectivity and nontriviality of \emph{that
 model}, not that $K_0$ of the C*-algebra is anything
-(\texttt{PF/Ch2ThresholdSelection.lean}, \S0.7). Step 3, and this is the
+(\nolinkurl{PF/Ch2ThresholdSelection.lean}, \S0.7). Step 3, and this is the
 structural one: \textbf{the display is $\text{ch}_1$, not $\text{ch}_2$}. It
 carries two first-order differentials, hence is a $2$-form --- the shape of the
 first Chern character of a projection --- while $\text{ch}_2$ as
@@ -555,11 +555,11 @@ Appendix~\ref{app:software} documents \texttt{compute\_ch2(W)} on a connectivity
 matrix as ``Returns: float in [0,1]''. The corpus's matrix form of $\text{ch}_2$
 is $(\mathrm{Tr}(W^2) - (\mathrm{Tr}\,W)^2)/(2\|W\|_F^2)$, and that form is
 bounded above by $1/2$ (\texttt{ch2Matrix\_le\_half},
-\texttt{PF/Cosmology/VortexCavitationBridgeChecks.lean}:107) with the bound
+\nolinkurl{PF/Cosmology/VortexCavitationBridgeChecks.lean}:107) with the bound
 attained on a pure strain (\texttt{ch2Matrix\_pureStrain} :164); the kernel
 states it is strictly below $19/20$
 (\texttt{ch2Matrix\_lt\_threshold} :127, re-exported as
-\texttt{matrix\_form\_excluded}, \texttt{PF/Ch2ThresholdSelection.lean}:380);
+\texttt{matrix\_form\_excluded}, \nolinkurl{PF/Ch2ThresholdSelection.lean}:380);
 and it attains $-1/2$ on a pure rotation (\texttt{ch2Matrix\_pureRotation}
 :157). Whether the appendix's routine is that form is nowhere stated in the
 book.
@@ -601,20 +601,20 @@ $\text{ch}_2(\phi_n) = 1$ at every $n$ with $c_n \neq 0$. Two outcomes with
 $|c_1|^2 = |c_2|^2 = 1/2$ and $\text{ch}_2 = 0.9, 0.3$ total $0.6$. Where
 $\text{ch}_2$ does not depend on the outcome the display is literally
 $\texttt{stepOutcome}\ \lambda\ p\ i = \lambda \cdot p_i$ of
-\texttt{PF/Collapse/RateModulation.lean}:68, whose total is $\lambda$, here
+\nolinkurl{PF/Collapse/RateModulation.lean}:68, whose total is $\lambda$, here
 $\text{ch}_2$ (\texttt{sum\_stepOutcome} :72). The display also contradicts the
 chapter's own Theorem~\ref{thm:consciousness-measurement-outcomes} and its
 opening \emph{intuitive} box, both of which give $|\alpha|^2$.
 
 \textbf{Renormalising removes the content.} Conditional on a collapse having
 occurred the outcome distribution is exactly Born
-(\texttt{collapse\_conditional\_eq\_born} :81) and ratios of outcome
+(\nolinkurl{collapse_conditional_eq_born} :81) and ratios of outcome
 probabilities are independent of the factor
-(\texttt{collapse\_ratio\_rate\_independent} :91), so the $\text{ch}_2$ factor
+(\nolinkurl{collapse_ratio_rate_independent} :91), so the $\text{ch}_2$ factor
 is invisible to any measurement of relative frequencies. Under the entanglement
 reading $\text{ch}_2 = 1 - \mathrm{Tr}(\rho_A^2)$ the same module proves a rate
 of that kind fails to commute with mixing, with the explicit two-outcome witness
-$1/4$ against $1/2$ (\texttt{state\_dependent\_rate\_not\_affine} :154); its own
+$1/4$ against $1/2$ (\nolinkurl{state_dependent_rate_not_affine} :154); its own
 scope note is that field and geometric readings survive that argument, and this
 chapter never says which reading it uses.
 
@@ -671,7 +671,7 @@ thresholds, phase transitions)''
 theorem, and no dataset from which $\alpha$ was fitted is cited anywhere in the
 chapter; the only numbers available are the framework's own predictions of
 R18.12. The non-integer exponent requires $\text{ch}_2 \geq 0$, recorded as an
-unsupplied hypothesis in \texttt{PF/Ch2ThresholdSelection.lean}~\S1(A), and the
+unsupplied hypothesis in \nolinkurl{PF/Ch2ThresholdSelection.lean}~\S1(A), and the
 corpus's matrix form attains $-1/2$ (\texttt{ch2Matrix\_pureRotation}), where
 $[\text{ch}_2]^{1.2}$ is not real. The chapter states two incompatible laws for
 the same pair --- $\Phi \propto \text{ch}_2$ in the fMRI section, this power law
@@ -753,8 +753,8 @@ chapter's prose.
 \item \textbf{CONDITIONAL ON AN OPERATOR THE BOOK HAS NOT FIXED.} Everything
   from Theorem~\ref{thm:consciousness-measurement-outcomes} onward. Under the
   reading this chapter uses, $C$ is the zero operator
-  (\texttt{gelfandSpectrum\_eq\_empty} with
-  \texttt{integral\_over\_empty\_is\_zero}); under
+  (\nolinkurl{gelfandSpectrum_eq_empty} with
+  \nolinkurl{integral_over_empty_is_zero}); under
   Chapter~\ref{ch:operator-theory}'s boxed reading the domain is nonempty but
   the ``location on critical line'' operator it needs is defined nowhere. The
   named hypothesis inserted at R18.5 is what the rest of the chapter runs on.
@@ -775,37 +775,37 @@ chapter's prose.
   exercise gives $\tau = 1.3\times10^{-10}$~s against a millisecond (R18.11).
 
 \item \textbf{IN THE KERNEL, STATED NOT PROVED HERE.}
-  \texttt{gelfandSpectrum\_eq\_empty}
-  (\texttt{PF/SubstrateNotCommutative\_r217.lean}:404);
-  \texttt{integral\_over\_empty\_is\_zero} :117,
+  \nolinkurl{gelfandSpectrum_eq_empty}
+  (\nolinkurl{PF/SubstrateNotCommutative_r217.lean}:404);
+  \nolinkurl{integral_over_empty_is_zero} :117,
   \texttt{infoMeasure\_vanishes} :149,
-  \texttt{different\_domains\_give\_different\_integrals} :176 and
-  \texttt{critical\_line\_is\_nonempty} :205
-  (\texttt{PF/Ch17Ch18ConsciousnessOperatorDomain.lean});
-  \texttt{sum\_stepOutcome} :72, \texttt{collapse\_conditional\_eq\_born} :81,
-  \texttt{collapse\_ratio\_rate\_independent} :91 and
-  \texttt{state\_dependent\_rate\_not\_affine} :154
-  (\texttt{PF/Collapse/RateModulation.lean}). All four modules
+  \nolinkurl{different_domains_give_different_integrals} :176 and
+  \nolinkurl{critical_line_is_nonempty} :205
+  (\nolinkurl{PF/Ch17Ch18ConsciousnessOperatorDomain.lean});
+  \texttt{sum\_stepOutcome} :72, \nolinkurl{collapse_conditional_eq_born} :81,
+  \nolinkurl{collapse_ratio_rate_independent} :91 and
+  \nolinkurl{state_dependent_rate_not_affine} :154
+  (\nolinkurl{PF/Collapse/RateModulation.lean}). All four modules
   \texttt{PRISTINE}; no axiom print captured, per the note above.
 
 \item \textbf{TWO RESULTS THAT RESTATE THEIR OWN DEFINITIONS AND SO DECIDE
   NOTHING.} Theorem~\ref{thm:consciousness-measurement-outcomes}, whose second
   clause \emph{defines} the object its first clause is about (R18.6). And in the
-  kernel, \texttt{Mayer1991SpectralMeasureCorrespondenceHypothesis}
-  (\texttt{PF/Wave58/Ch18SpectralMeasureConcrete.lean}:377), a \texttt{Prop}
+  kernel, \nolinkurl{Mayer1991SpectralMeasureCorrespondenceHypothesis}
+  (\nolinkurl{PF/Wave58/Ch18SpectralMeasureConcrete.lean}:377), a \texttt{Prop}
   whose codomain is \texttt{True} and whose discharge
-  \texttt{mayer1991\_correspondence\_holds} (:387) is
+  \nolinkurl{mayer1991_correspondence_holds} (:387) is
   \texttt{intro \_ \_ \_; trivial}. Two further fields of that file's capstone
   bundle --- the finiteness field and the Wave 53 bridge field --- are declared
   as \texttt{True} and carry nothing.
 
 \item \textbf{THE ONE LEAN MODULE WRITTEN FOR THIS CHAPTER IS NOT ITS $E_C$, and
   the chapter must not cite it as one.}
-  \texttt{PF/Wave58/Ch18SpectralMeasureConcrete.lean} builds
+  \nolinkurl{PF/Wave58/Ch18SpectralMeasureConcrete.lean} builds
   $\mu = \delta_1 + \delta_2 + \delta_3$ on $\mathbb{R}$ and proves it finite,
   concentrated on $\{1,2,3\}$ and positive at each atom
   (\texttt{spectralMeasure\_univ} :156,
-  \texttt{spectralMeasure\_support\_in\_eigenvalues} :262). Its own header says
+  \nolinkurl{spectralMeasure_support_in_eigenvalues} :262). Its own header says
   it is ``NOT a literal projection-valued measure'', is ``constructed by hand,
   not derived from the framework's transfer operator'', and is a scalar measure on
   $\mathbb{R}$ rather than an operator-valued one. Three further mismatches with this
@@ -819,7 +819,7 @@ chapter's prose.
   different object.
 
 \item \textbf{NOT CHECKED, because it is not in the read-only tree.}
-  \texttt{PF/LevelThreeImpliesSelfAdjoint\_2026\_12\_16.lean}, which bears on
+  \nolinkurl{PF/LevelThreeImpliesSelfAdjoint_2026_12_16.lean}, which bears on
   whether $C$ is self-adjoint and so on whether the spectral theorem applies to
   it at all, postdates the 2026-11-20 pin of the tree this audit read and is
   absent from it. Self-adjointness of $C$ enters this chapter only as item 1 of
@@ -828,7 +828,7 @@ chapter's prose.
 
 \item \textbf{ALREADY ADJUDICATED IN OCTOBER 2026, AND IT NEVER SHIPPED.} Items
   65--71 and the closing review of
-  \texttt{codex/MANUSCRIPT\_READING\_LEDGER\_2026-10-07.md} cover seven of the
+  \nolinkurl{codex/MANUSCRIPT_READING_LEDGER_2026-10-07.md} cover seven of the
   eighteen entries here. That pass read a $673$-line ch18 whose corrections the
   $509$-line published chapter does not carry. The gap between the master
   manuscript and the published book is the real defect behind R18.4, R18.6,

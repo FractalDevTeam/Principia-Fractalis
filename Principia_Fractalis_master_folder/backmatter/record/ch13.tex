@@ -24,7 +24,7 @@ equations established in Chapter~\ref{ch:field-equations}.''
 Its own revision entry R8.14 states the finding plainly: ``This chapter's field
 equations are \textbf{postulates}. No Lean declaration derives them and none is
 claimed to.'' The three Props named for those equations in
-\texttt{PF/GeneralRelativity.lean} are discharged but \emph{True}-equivalent.
+\nolinkurl{PF/GeneralRelativity.lean} are discharged but \emph{True}-equivalent.
 A chapter that solves a postulate inherits its status.
 
 \textbf{Disposition.} ``established'' becomes ``postulated'' at both sites.
@@ -262,9 +262,9 @@ settled; it is contradicted, in the same subsection, by its own neighbour.
 \emph{Sign.} $p_C = w_C\rho_C$ with $w_C > 0$ and $\rho_C > 0$ gives $p_C > 0$.
 ``Increases toward positive values, corresponding to negative pressure'' is
 self-contradictory on its own terms. Kernel-checked:
-\texttt{positive\_w\_gives\_positive\_pressure} and
-\texttt{negative\_pressure\_needs\_negative\_w},
-\texttt{PF/Ch12Ch13Ch28Ch34PhysicsDefects.lean} lines 220 and 226, in a file
+\nolinkurl{positive_w_gives_positive_pressure} and
+\nolinkurl{negative_pressure_needs_negative_w},
+\nolinkurl{PF/Ch12Ch13Ch28Ch34PhysicsDefects.lean} lines 220 and 226, in a file
 carrying a live \texttt{\#print axioms} audit over all of its theorems and no
 \texttt{sorry}.
 
@@ -275,15 +275,15 @@ expansion.
 
 \emph{The $\Lambda$ law, separately.} The displayed suppression law is not a
 consequence of the equation of state; it is a second postulate.
-\texttt{PF/EquationOfStateBridge\_r219.lean} proves what that postulate forces:
+\nolinkurl{PF/EquationOfStateBridge_r219.lean} proves what that postulate forces:
 if the dark-energy density is proportional to
 $\Lambda_{\text{eff}} = \Lambda_0\exp(-\int g)$ and obeys the one-fluid continuity
 equation $\rho' + 3H(1+w)\rho = 0$, then $w = -1 + g/(3H)$ exactly
 (\texttt{wEff\_of\_continuity}, line 167; it consumes
-\texttt{hasDerivAt\_lambdaEff} from \texttt{PF/ModifiedFriedmann\_r187.lean}
+\texttt{hasDerivAt\_lambdaEff} from \nolinkurl{PF/ModifiedFriedmann_r187.lean}
 rather than restating it), and for $g \geq 0$ --- which is the monotone-decay
 branch, i.e.\ $\Gamma_C \geq 0$ --- the equation of state never reaches
-$w < -1$ (\texttt{not\_phantom\_of\_nonneg\_rate}, line 264;
+$w < -1$ (\nolinkurl{not_phantom_of_nonneg_rate}, line 264;
 \texttt{wEff\_lt\_neg\_one\_iff}, line 256, gives the biconditional). That file's
 header records the bar \texttt{[propext, Classical.choice, Quot.sound]} with no
 \texttt{sorry} and no project axioms, and its own scope paragraph states that it
@@ -318,7 +318,7 @@ $w = -1 - \tfrac13\,d\ln\rho/d\ln a$. With $\rho \propto \Lambda_{\text{eff}}$ a
 $\Lambda_{\text{eff}}' = -\Gamma_C\Lambda_{\text{eff}}$ this is
 $w_\Lambda = -1 + \Gamma_C/(3H)$ --- which is exactly
 \texttt{wEff}, $-1 + g/(3H)$, as defined and forced in
-\texttt{PF/EquationOfStateBridge\_r219.lean} (definition at line 144,
+\nolinkurl{PF/EquationOfStateBridge_r219.lean} (definition at line 144,
 \texttt{wEff\_of\_continuity} at line 167). The published formula instead gives
 $w_\Lambda = -1 - \Gamma_C/H$, which for $\Gamma_C \geq 0$ puts the framework on
 the phantom side at all times --- the one branch the same file proves the
@@ -336,7 +336,7 @@ The measured constraint is kept and its position relative to the $\Gamma_C \geq 
 branch is stated. ``Our framework predicts small deviations'' becomes ``Small
 deviations \dots\ are a \textbf{hypothesis} of this framework, not a derived
 prediction''. No dataset is added: the corpus has no citation for a later fit, and
-\texttt{EquationOfStateBridge\_r219} records its own DESI comparison as prose
+\nolinkurl{EquationOfStateBridge_r219} records its own DESI comparison as prose
 precisely because no number from any dataset enters any theorem there.
 
 \subsection*{R13.9 --- ``all of these are testable''}
@@ -468,8 +468,8 @@ consciousness black hole or its thermodynamics, the modified gravitational-wave
 dispersion, or the stability result.
 
 \item \textbf{Two modules bear on the chapter, and both constrain it.}
-\texttt{PF/EquationOfStateBridge\_r219.lean} --- cited at R13.7 and R13.8 --- and
-\texttt{PF/Ch12Ch13Ch28Ch34PhysicsDefects.lean}~\S4, cited at R13.7. Neither
+\nolinkurl{PF/EquationOfStateBridge_r219.lean} --- cited at R13.7 and R13.8 --- and
+\nolinkurl{PF/Ch12Ch13Ch28Ch34PhysicsDefects.lean}~\S4, cited at R13.7. Neither
 supports a result of this chapter; the first pins the equation of state its
 $\Lambda$ law forces, the second the sign algebra its interpretation paragraph
 violated.
@@ -480,9 +480,9 @@ the solutions are ``exact solutions of a postulated modified gravity, not observ
 physics'', and every numeric $\text{ch}_2$ value in the chapter is
 framework-internal, since the Chern--Weil form the chapter's $\text{ch}_2(\mathcal{C})$
 denotes is proved sign-indefinite in
-\texttt{PF/ChernWeilDegree4SignIndefinite\_2026\_11\_26.lean} and its normaliser
+\nolinkurl{PF/ChernWeilDegree4SignIndefinite_2026_11_26.lean} and its normaliser
 is not shown finite in
-\texttt{PF/ChernWeilDensityInvariantUnbounded\_2026\_11\_26.lean}. Those two notes
+\nolinkurl{PF/ChernWeilDensityInvariantUnbounded_2026_11_26.lean}. Those two notes
 are not reproduced in the chapter: the first is superseded site by site by R13.2
 through R13.11 above, and the second belongs to the book-wide $\text{ch}_2$
 settlement rather than to this chapter.

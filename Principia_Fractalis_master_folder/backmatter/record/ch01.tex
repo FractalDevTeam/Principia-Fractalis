@@ -52,7 +52,7 @@ one sentence in the text because it is the only claim in Chapter 1 with a
 machine proof behind it.
 
 \textbf{Verified for this revision, from the source and not from a header:}
-\texttt{PF/CantorFunction\_r207.lean} line 	extbf{666} declares
+\nolinkurl{PF/CantorFunction_r207.lean} line 	extbf{666} declares
 \texttt{theorem dimH\_cantorSet : dimH cantorSet = ENNReal.ofReal (Real.logb 3 2)}
 --- this revision first recorded line 687, which was wrong, and the
 number is corrected here against the file on 	exttt{origin/master};
@@ -64,7 +64,7 @@ docstring sentence asserting its absence, and after the hygiene rewrite of
 compiled olean exists, and the module is imported at
 \texttt{PF.lean} line 1076, so it lies inside the gated build closure. The
 axiom audit for the arc is recorded in
-\texttt{codex/FRACTAL\_DIMENSION\_2026-08-05.md}, which reports only
+\nolinkurl{codex/FRACTAL_DIMENSION_2026-08-05.md}, which reports only
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} and no
 \texttt{sorryAx}. The \texttt{\#print axioms} directive was not re-executed for
 this revision because the toolchain was held by a running build; the evidence
@@ -79,21 +79,21 @@ Cantor set is now kernel-certified (arc r205--r209).}
 The value $\log 2/\log 3$ quoted informally in this chapter --- and in the
 box-counting remark of Section~\ref{sec:digital-sum-patterns} --- is, for the Cantor
 set itself, now a machine-checked theorem rather than a citation. The record
-is \texttt{codex/FRACTAL\_DIMENSION\_2026-08-05.md}. Every result below is
+is \nolinkurl{codex/FRACTAL_DIMENSION_2026-08-05.md}. Every result below is
 Lean~4 with axioms exactly $[\texttt{propext}, \texttt{Classical.choice},
 \texttt{Quot.sound}]$, no \texttt{sorry}, no \texttt{native\_decide}, no
 project axioms.
 
 \begin{itemize}
 \item \textbf{The Moran/Falconer upper bound (r205).} A general covering
-engine \texttt{dimH\_le\_of\_bounded\_covers}, with no dynamics in it, and
+engine \nolinkurl{dimH_le_of_bounded_covers}, with no dynamics in it, and
 above it the classical iterated-function-system bound: for a bounded set
 covered by the images of its contracting Lipschitz branches,
 $\sum_j \mathrm{Lip}(\varphi_j)^d \le 1$ implies $\dim_H \le d$. mathlib has
 \texttt{dimH} but no IFS, Moran, or thermodynamic-formalism theory at the pin;
 that layer was built here.
 \item \textbf{The mass distribution principle and H\"older transfer (r206).}
-\texttt{le\_dimH\_of\_massDistribution} restates mathlib's
+\nolinkurl{le_dimH_of_massDistribution} restates mathlib's
 \texttt{le\_hausdorffMeasure} with a constant, and
 \texttt{le\_dimH\_of\_holder\_surj} gives $r \cdot \dim_H F \le \dim_H E$ for a
 H\"older-$r$ surjection $E \to F$. The arithmetic identity
@@ -152,22 +152,22 @@ makes the claim in the present tense.
 \emph{The priority itself stands, and is dated and public.} The declaration
 was pushed in commit \texttt{f927e54a}, committer date
 \textbf{2026-08-06T02:02:45Z}, to the public repository
-\texttt{FractalDevTeam/Principia-Fractalis}; the commit message carries the
+\nolinkurl{FractalDevTeam/Principia-Fractalis}; the commit message carries the
 priority sentence, so the disclosure is timestamped by a third party.
-\texttt{dimH\_cantorSet} is at \texttt{PF/CantorFunction\_r207.lean:666}.
+\texttt{dimH\_cantorSet} is at \nolinkurl{PF/CantorFunction_r207.lean:666}.
 
 \emph{What has appeared since, in date order.} An independent Lean~4
 formalisation of the same statement --- together with the symmetric Moran case
 $\dim_H(\mathcal{C}_a) = \log 2/\log a^{-1}$ --- was committed by Sascha
 Troscheit, a fractal-geometry researcher, at
-\texttt{sascha2718/lean-geometric-measure-theory},
-\texttt{GeometricMeasureTheory/Hausdorff/CantorSets.lean}, first commit
+\nolinkurl{sascha2718/lean-geometric-measure-theory},
+\nolinkurl{GeometricMeasureTheory/Hausdorff/CantorSets.lean}, first commit
 \textbf{2026-09-16}, which is \textbf{42 days} after this one. Also since:
 homogeneous Moran sets with a Frostman lower-bound stack
-(\texttt{123yhxie-a11y/moran-lean}, 2026-09-08); the exact Hausdorff and
+(\nolinkurl{123yhxie-a11y/moran-lean}, 2026-09-08); the exact Hausdorff and
 box dimensions of the Sierpi\'nski gasket (2026-09-22, with
 \texttt{arXiv:2609.30235}); a Rocq port of Federer (2026-11-02); and
-\texttt{google-deepmind/formal-papers} (2026-12-04), which contains both
+\nolinkurl{google-deepmind/formal-papers} (2026-12-04), which contains both
 \texttt{dimH\_cantorSet} and a full iterated-function-system library with
 Moran's equation and the Mauldin--Urba\'nski pressure formula. On the evidence
 assembled, this remains the \emph{first} such formalisation, by those 42 days
@@ -179,20 +179,20 @@ search returns Troscheit.
 \textbf{no} fractional dimension anywhere: \texttt{dimH} occurs in two files,
 \texttt{logb 3 2} and \texttt{log 2 / log 3} are absent tree-wide, and there
 are no hits for Moran, Hutchinson, IFS or self-similar.
-\texttt{CantorSet.lean} states \texttt{cantorSet\_eq\_union\_halves} --- the
+\texttt{CantorSet.lean} states \nolinkurl{cantorSet_eq_union_halves} --- the
 self-similarity identity itself --- and draws no dimension from it.
 Box-counting dimension (PR \#42041) and the Frostman mass-distribution
 principle (PR \#43599) are open and unmerged. And
-\texttt{Mathlib.Analysis.SpecialFunctions.CantorFunction} \textbf{does not
+\nolinkurl{Mathlib.Analysis.SpecialFunctions.CantorFunction} \textbf{does not
 exist and never has}: the only \texttt{cantorFunction} in \textsc{Mathlib} is
-\texttt{Cardinal.cantorFunction} in \texttt{Mathlib/Analysis/Real/Cardinality.lean},
+\texttt{Cardinal.cantorFunction} in \nolinkurl{Mathlib/Analysis/Real/Cardinality.lean},
 a different object on $\mathbb{N} \to \mathrm{Bool}$ whose headline property is
 injectivity --- which the devil's staircase provably lacks. The sentence
 ``which mathlib does not have'' therefore stands unweakened.
 
 \emph{What this arc does not establish, and must not be read as.} r205 is an
 \emph{upper}-bound Moran/Falconer covering engine
-(\texttt{dimH\_le\_of\_bounded\_covers}), with a separate lower-bound address
+(\nolinkurl{dimH_le_of_bounded_covers}), with a separate lower-bound address
 engine in r209/r210. There is no sharp Moran equality under the open set
 condition here and no attractor is constructed, so no general Moran priority
 is claimed --- only the dimension of the specific sets named above.
@@ -379,7 +379,7 @@ details, see Mandelbrot and Falconer.}
 
 \noindent Every line above was checked character for character against the
 published file
-\texttt{Principia\_Fractalis\_FINAL\_PUBLICATION\_2025-11-08/chapters/ch01\_numbers.tex};
+\nolinkurl{Principia_Fractalis_FINAL_PUBLICATION_2025-11-08/chapters/ch01_numbers.tex};
 the only departure is that the two \texttt{{\textbackslash}cite} keys of the
 last sentence are rendered here as the authors' names.
 
@@ -441,11 +441,11 @@ did not follow from it.
 \subsection*{R1.10 --- a computed figure for the self-similarity}
 
 \textbf{Added, nothing removed.} Section~\ref{sec:fractal-structure} carried one
-hand-drawn Ti\emph{k}Z staircase, \texttt{figures/ch01\_fractal\_staircase}
+hand-drawn Ti\emph{k}Z staircase, \nolinkurl{figures/ch01_fractal_staircase}
 (Figure~\ref{fig:fractalstaircase}). It is unchanged and still typeset. A second
-figure now follows it, \texttt{figures/fractal/d3\_staircase\_hires.png}
+figure now follows it, \nolinkurl{figures/fractal/d3_staircase_hires.png}
 (Figure~\ref{fig:d3-staircase-computed}), generated from the definition by
-\texttt{tools/make\_fractal\_figures.py}: $D_3$ on all $3^5$ integers
+\nolinkurl{tools/make_fractal_figures.py}: $D_3$ on all $3^5$ integers
 below $3^5$, then the three blocks of length $3^4$, each shifted down by its own
 leading digit and drawn on a single axis.
 
@@ -498,14 +498,14 @@ falling at $\alpha = 0.380718\ldots$ where $|c| = \sqrt{3}$. And the similarity
 dimension equals the Hausdorff dimension only under the open set condition,
 which is \textbf{not} established here; absent it, Moran's value is an upper
 bound. The general Moran/Falconer covering bound
-\texttt{dimH\_le\_of\_bounded\_covers} is machine-checked in this project's
+\nolinkurl{dimH_le_of_bounded_covers} is machine-checked in this project's
 corpus (arc r205, recorded at R1.3); these particular curves are not, and the
 text says so.
 
-\textbf{Figures.} \texttt{figures/fractal/phase\_walk\_attractors\_hires.png}
+\textbf{Figures.} \nolinkurl{figures/fractal/phase_walk_attractors_hires.png}
 (Figure~\ref{fig:phase-walk-attractors}), the path at six values of $\alpha$
 over all $3^{11} = 177{,}147$ steps, and
-\texttt{figures/fractal/phase\_walk\_3d\_hires.png}
+\nolinkurl{figures/fractal/phase_walk_3d_hires.png}
 (Figure~\ref{fig:phase-walk-3d}), the same path in three dimensions at
 $\alpha = 1/3$ beside $\sigma(\alpha)$. In both, the closed form
 $|S_{3^K}| = |1+2\cos\pi\alpha|^K$ was recomputed against the summed path in
@@ -522,7 +522,7 @@ connection is drawn here between them and any $\alpha$ value appearing
 elsewhere in the book.
 
 \textbf{A figure generated and deliberately not used.}
-\texttt{figures/fractal/d3\_generating\_identity.png} plots both sides of
+\nolinkurl{figures/fractal/d3_generating_identity.png} plots both sides of
 $\sum_{n<3^K} x^{D_3(n)} = (1+x+x^2)^K$, summed independently, agreeing to
 $1.5\times 10^{-11}$. It is not typeset in Chapter 1, whose text states the
 identity in one line and does not need a page for it; it is left in the

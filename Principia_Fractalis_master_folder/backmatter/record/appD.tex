@@ -12,7 +12,7 @@ everything withdrawn is quoted below. Where a signature is named after a
 declaration in the Lean companion, this part gives the file and line and says
 what that declaration \emph{states}. ``Proved'' is used only where the project's
 own gate certifies the axiom bar:
-\texttt{PF\_Lean4\_Code/scripts/pristine\_gate.sh} defines criterion~(b) at its
+\nolinkurl{PF_Lean4_Code/scripts/pristine_gate.sh} defines criterion~(b) at its
 lines 13--14 as \texttt{\#print axioms} contained in \{\texttt{propext},
 \texttt{Classical.choice}, \texttt{Quot.sound}\} and marks it
 \texttt{[ENFORCED]}, probing every theorem and lemma in the module, so a
@@ -32,7 +32,7 @@ relation, which the sources write in Unicode.
 \end{quote}
 
 \textbf{The defect, first site.} Chapter~32 of this edition is
-\texttt{ch32\_consciousness\_quantification}, titled ``Consciousness
+\nolinkurl{ch32_consciousness_quantification}, titled ``Consciousness
 Quantification: Measurement Protocols''; it documents a clinical measurement
 protocol and no software at all. The software chapter is Chapter~35, ``Software
 Architecture and Implementation'', and it carries the label
@@ -52,10 +52,10 @@ excluding \texttt{.git}: 381 \texttt{.py} files are present;
 \texttt{def process\_eeg} occur in none of the 381. \texttt{compute\_ch2} occurs
 in exactly three, which is the sweep's own positive control --- a matcher
 answering ``nothing'' to every query would not have returned them --- and the
-nearest of the three, \texttt{codex/check\_appC\_pipeline\_bound.py}, is an
+nearest of the three, \nolinkurl{codex/check_appC_pipeline_bound.py}, is an
 audit of a listing in Appendix~\ref{app:clinical}, not a module of a package.
 Exactly one directory in the tree is named \texttt{tests},
-\texttt{PF\_Lean4\_Code/scripts/tests}, and it contains no
+\nolinkurl{PF_Lean4_Code/scripts/tests}, and it contains no
 \texttt{test\_riemann.py}. Chapter~\ref{ch:software} reached the same verdict
 from its own side (R35.2); the identifiers printed in this appendix were swept
 again for this entry rather than inherited.
@@ -64,7 +64,7 @@ again for this entry rather than inherited.
 and the published number is quoted beside it. A ``What this appendix is''
 paragraph now opens the appendix: it states that the package, the test tree and
 the two console entry points are not in the repository, names
-\texttt{docs/REFEREE\_QUICKSTART.md} and \texttt{lake build PFClosure} as what a
+\nolinkurl{docs/REFEREE_QUICKSTART.md} and \texttt{lake build PFClosure} as what a
 referee can run instead, and labels everything that follows a design reference
 rather than a release. The Installation block gains one sentence saying that no
 distribution of that name is published from this repository. The two withdrawn
@@ -112,7 +112,7 @@ line~50 as
 \[
 R_f(\alpha, s) = \sum_{n=1}^{\infty} \frac{e^{i\pi\alpha D_3(n)}}{n^s},
 \]
-and \texttt{chapters/ch03\_resonance.tex}:108 prints the same display. Each
+and \nolinkurl{chapters/ch03_resonance.tex}:108 prints the same display. Each
 summand is real only when $\alpha D_3(n)$ is an integer for every $n$, which
 holds at the integer $\alpha$ and fails at the two the book assigns to the
 complexity classes, $\sqrt2$ and $\varphi + 1/4$, and at the $2/\pi$ of
@@ -138,7 +138,7 @@ unchanged.
 
 \textbf{The evidence, opened.} The corpus's matrix form is \texttt{ch2Matrix},
 defined under \texttt{PF/Cosmology/} at line~59 of the module
-\texttt{VortexCavitationBridgeChecks.lean}; its own docstring attributes the
+\nolinkurl{VortexCavitationBridgeChecks.lean}; its own docstring attributes the
 formula to Chapter~6's ``Neural Consciousness Formula'':
 \begin{verbatim}
 noncomputable def ch2Matrix (W : Matrix n n R) : R :=
@@ -151,13 +151,13 @@ Two bounds on it, in that file and in a second one:
   \texttt{ch2Matrix\_pureRotation : ch2Matrix pureRotation = -(1 / 2)},
   line~157, which exhibits a value below zero. The documented range $[0,1]$ is
   therefore wrong at both ends, not merely too generous at the top.
-\item \texttt{matrix\_form\_excluded}, \texttt{PF/Ch2ThresholdSelection.lean}:380,
+\item \texttt{matrix\_form\_excluded}, \nolinkurl{PF/Ch2ThresholdSelection.lean}:380,
   states \texttt{ch2Matrix W < 19 / 20}; its whole proof is the single term
   \texttt{ch2Matrix\_lt\_threshold W}, the first file's own corollary of the
   half-bound, at its line~127.
 \end{enumerate}
 Both modules carry a \texttt{PRISTINE} verdict in
-\texttt{codex/PRISTINE\_SWEEP\_2026-12-03.tsv}, at lines 725 and 643, so
+\nolinkurl{codex/PRISTINE_SWEEP_2026-12-03.tsv}, at lines 725 and 643, so
 criterion~(b) holds across each file and the appendix's word ``proved'' is
 carried by that gate.
 
@@ -192,7 +192,7 @@ noncomputable def lambda_0_NP : R :=
   pi_10 / (phi + 1/4)
 \end{verbatim}
 with \texttt{phi := (1 + Real.sqrt 5) / 2} and \texttt{pi\_10 := Real.pi / 10}
-at \texttt{PF/IntervalArithmetic.lean}:22 and~25. Numerically,
+at \nolinkurl{PF/IntervalArithmetic.lean}:22 and~25. Numerically,
 $\varphi + 1/4 = 1.8680339887498948482$ while $\pi/3 = 1.0471975511965977462$;
 the two are not near each other and no limiting argument in the book connects
 them. Chapter~\ref{ch:p-vs-np} settles the intended value in its own third
@@ -254,7 +254,7 @@ and these, withdrawn:
 
 \textbf{Disposition.} The configuration listing is unchanged and a sentence
 after it records the 16-digit ceiling. The documentation list is rebuilt from
-the repository: the canonical repository, \texttt{docs/REFEREE\_QUICKSTART.md}
+the repository: the canonical repository, \nolinkurl{docs/REFEREE_QUICKSTART.md}
 as the referee entry point, the matching issues address, and the Lean companion
 with its build command. The \texttt{@software} entry takes the
 \texttt{CITATION.cff} values and a sentence records the transcription and the
@@ -284,20 +284,20 @@ sweeps, and arithmetic performed for this entry.
 
 \item \textbf{LEAN STATEMENTS, AXIOM BAR CERTIFIED BY THE SWEEP, PRINT NOT
   CAPTURED.} \texttt{ch2Matrix\_le\_half}, at line~107 of
-  \texttt{VortexCavitationBridgeChecks.lean};
-  \texttt{matrix\_form\_excluded} (\texttt{PF/Ch2ThresholdSelection.lean}:380);
+  \nolinkurl{VortexCavitationBridgeChecks.lean};
+  \texttt{matrix\_form\_excluded} (\nolinkurl{PF/Ch2ThresholdSelection.lean}:380);
   and the two constants of \texttt{PF/SpectralGap.lean}:21 and~25. Those three
   modules are \texttt{PRISTINE} at lines 725, 643 and 1462 of
-  \texttt{codex/PRISTINE\_SWEEP\_2026-12-03.tsv}, which is criterion~(b)
+  \nolinkurl{codex/PRISTINE_SWEEP_2026-12-03.tsv}, which is criterion~(b)
   enforced over every declaration in each. No separate axiom print for any of
   them appears in
-  \texttt{codex/OUTCLOSURE\_AXIOM\_CHECK\_2026-12-08.txt}, which carries no row
+  \nolinkurl{codex/OUTCLOSURE_AXIOM_CHECK_2026-12-08.txt}, which carries no row
   for any module cited in this part.
 
 \item \textbf{STALE AT THE ENTRY POINT, with a removal condition.} This appendix
-  now sends a referee to \texttt{docs/REFEREE\_QUICKSTART.md} and
+  now sends a referee to \nolinkurl{docs/REFEREE_QUICKSTART.md} and
   \texttt{lake build PFClosure}. \texttt{PFClosure} is a real target ---
-  \texttt{PF\_Lean4\_Code/lakefile.toml}:24 --- but the string does not occur in
+  \nolinkurl{PF_Lean4_Code/lakefile.toml}:24 --- but the string does not occur in
   the quickstart, which instructs a reader to run \texttt{lake build PF} and
   reports ``\texttt{lake build PF} = \textbf{4,701 jobs} clean at r194
   (2026-08-04)''. The sweep's own first row records that \texttt{lake build PF}

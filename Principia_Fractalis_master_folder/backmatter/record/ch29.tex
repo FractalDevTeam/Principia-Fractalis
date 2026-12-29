@@ -42,15 +42,15 @@ actually substituted, $\Delta\chi^2/\chi^2_{\text{mod}} = 333.1/354.2$, lies
 between $94.040\%$ and $94.045\%$ and is therefore already strictly below
 $94.3\%$, so no penalty whatsoever reaches the printed value --- and $94.3\%$ is
 further still above the correctly normalised $48.5\%$. In the kernel:
-\texttt{penalty\_strictly\_decreases\_improvement},
+\nolinkurl{penalty_strictly_decreases_improvement},
 \texttt{unadjusted\_lt\_printed}, \texttt{unadjusted\_bracket} and
-\texttt{printed\_adjusted\_not\_a\_penalised\_value}, in
-\texttt{PF/Ch29AdjustedImprovementRefutation.lean}, axioms exactly
+\nolinkurl{printed_adjusted_not_a_penalised_value}, in
+\nolinkurl{PF/Ch29AdjustedImprovementRefutation.lean}, axioms exactly
 \texttt{[propext, Classical.choice, Quot.sound]} and no project axiom. In that
 file \texttt{unadjustedImprovement} is \emph{defined} as the ratio the chapter
 substituted, $333.1/354.2$; the refutation kills $94.3\%$ as a penalised version
 of that quantity, and a fortiori as a penalised version of the corrected
-$48.5\%$. \texttt{required\_inputs\_absent\_from\_chapter} brackets what
+$48.5\%$. \nolinkurl{required_inputs_absent_from_chapter} brackets what
 $94.3\%$ would have required of the inputs: $\Delta\chi^2$ between $334.00$ and
 $334.02$ at fixed $\chi^2_{\text{mod}}$, or $\chi^2_{\text{mod}}$ between
 $353.22$ and $353.24$ at fixed $\Delta\chi^2$. Neither number appears anywhere
@@ -58,11 +58,11 @@ in this chapter.
 
 \textbf{What is \emph{not} withdrawn.} The ordering.
 $\chi^2_{\text{mod}} = 354.2 < 687.3 = \chi^2_{\Lambda\text{CDM}}$ and
-$\Delta\chi^2 = 333.1$ are Lean-checked --- \texttt{chiSq\_figures\_consistent}
-in the file above, and \texttt{framework\_chi2\_lt\_lambdaCDM},
-\texttt{lambdaCDM\_chi2\_improvement} and
-\texttt{framework\_chi2\_per\_dof\_lt\_lambdaCDM} in
-\texttt{PF/Cosmology/LambdaCDMRebuttalEnergyConservation.lean} --- and the
+$\Delta\chi^2 = 333.1$ are Lean-checked --- \nolinkurl{chiSq_figures_consistent}
+in the file above, and \nolinkurl{framework_chi2_lt_lambdaCDM},
+\nolinkurl{lambdaCDM_chi2_improvement} and
+\nolinkurl{framework_chi2_per_dof_lt_lambdaCDM} in
+\nolinkurl{PF/Cosmology/LambdaCDMRebuttalEnergyConservation.lean} --- and the
 consciousness-modified fit remains the better fit at every site in this book.
 What this revision removes is one specific number, $94.3\%$, that no computation
 in the manuscript produces.

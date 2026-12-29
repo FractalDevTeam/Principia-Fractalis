@@ -3,7 +3,7 @@
 
 This appendix is a quick reference for the Principia Fractalis software API. For full details see Chapter~\ref{ch:software} --- the published cross-reference said Chapter 32, which is the consciousness-measurement protocol chapter and documents no software.\revmark{RD.1}
 
-\textbf{What this appendix is.} \textbf{The package it documents is not in the repository.} There is no \texttt{principia\_fractalis} package, no \texttt{setup.py}, no \texttt{pyproject.toml}, no test tree, and no console entry point for \texttt{pf-verify} or \texttt{pf-compute}; the sweep behind that statement, over all 381 \texttt{.py} files in the published tree, is recorded at R35.2, and every identifier printed below was swept again for this appendix with the same result. Read what follows as a \textbf{design reference}: an interface the author intends, not one a reader can call today. Nothing in it has been removed, and no number it prints is a recorded run. What the repository does hold, and what a referee can run, is \texttt{docs/REFEREE\_QUICKSTART.md} and \texttt{lake build PFClosure} inside \texttt{PF\_Lean4\_Code/}.
+\textbf{What this appendix is.} \textbf{The package it documents is not in the repository.} There is no \texttt{principia\_fractalis} package, no \texttt{setup.py}, no \texttt{pyproject.toml}, no test tree, and no console entry point for \texttt{pf-verify} or \texttt{pf-compute}; the sweep behind that statement, over all 381 \texttt{.py} files in the published tree, is recorded at R35.2, and every identifier printed below was swept again for this appendix with the same result. Read what follows as a \textbf{design reference}: an interface the author intends, not one a reader can call today. Nothing in it has been removed, and no number it prints is a recorded run. What the repository does hold, and what a referee can run, is \nolinkurl{docs/REFEREE_QUICKSTART.md} and \texttt{lake build PFClosure} inside \texttt{PF\_Lean4\_Code/}.
 
 \section{Installation}
 
@@ -173,7 +173,7 @@ config.enable_checkpointing(True)   # Save progress
 
 \section{Testing}
 
-The intended test invocations. The only \texttt{tests} directory in the published tree is \texttt{PF\_Lean4\_Code/scripts/tests}; no \texttt{tests/test\_riemann.py} exists, and no coverage figure has been measured.\revmark{RD.1}
+The intended test invocations. The only \texttt{tests} directory in the published tree is \nolinkurl{PF_Lean4_Code/scripts/tests}; no \texttt{tests/test\_riemann.py} exists, and no coverage figure has been measured.\revmark{RD.1}
 
 \begin{verbatim}
 pytest tests/                    # All tests
@@ -186,7 +186,7 @@ pytest tests/ --cov              # With coverage report
 
 \begin{itemize}
 \item Repository: \nolinkurl{https://github.com/FractalDevTeam/Principia-Fractalis}
-\item Referee entry point: \texttt{docs/REFEREE\_QUICKSTART.md} in that repository
+\item Referee entry point: \nolinkurl{docs/REFEREE_QUICKSTART.md} in that repository
 \item Issues: \nolinkurl{https://github.com/FractalDevTeam/Principia-Fractalis/issues}
 \item Lean companion: \texttt{PF\_Lean4\_Code/}, built with \texttt{lake build PFClosure}
 \end{itemize}

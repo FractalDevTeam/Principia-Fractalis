@@ -10,10 +10,10 @@ verbatim below; nothing is deleted.
 \textbf{One point of provenance first, because it governs how these entries read.}
 The project's master manuscript carries a dated \emph{Correction (2026-10-03)}
 in its copy of this chapter, and the chapter-audit ledger
-(\texttt{codex/CHAPTER\_AUDIT\_LEDGER\_2026-10-05.md}, line~149) cites that
+(\nolinkurl{codex/CHAPTER_AUDIT_LEDGER_2026-10-05.md}, line~149) cites that
 correction as settled fact against Chapter~34. Revision~2 is rebuilt from the
 2025-11-08 published text, and
-\texttt{diff} of \texttt{chapters/ch35\_software.tex} against that baseline is
+\texttt{diff} of \nolinkurl{chapters/ch35_software.tex} against that baseline is
 \emph{empty}: this chapter carried no such correction, and
 \texttt{grep '2026-10-03'} over the Revision~2 chapter tree returns zero
 matches. The arithmetic of that correction is independently re-derived here and
@@ -83,7 +83,7 @@ module files this chapter's directory tree lists --- \texttt{precision.py},
 and \texttt{sierpinski\_gasket} appear in \textbf{zero} of them;
 \texttt{compute\_ch2} appears in three, none inside a package of that name. The
 only \texttt{tests} directory in the tree is
-\texttt{PF\_Lean4\_Code/scripts/tests}. There is therefore no source for ``47
+\nolinkurl{PF_Lean4_Code/scripts/tests}. There is therefore no source for ``47
 passed in 124.3s'', for ``47 unit tests'', or for ``90\%+ coverage'': those are
 not measurements of anything that exists. Example~1 additionally calls
 \texttt{zeta} without importing it, so it would raise \texttt{NameError} at its
@@ -92,7 +92,7 @@ last print even if the package were present.
 \textbf{What is \emph{not} claimed.} That there is no Python. The repository
 holds a substantial numerics layer --- \texttt{Papers/Data/}, the forward-%
 prediction pipeline, and a dozen independent experimental attacks under
-\texttt{ARCHIVE/.../experimental/}. What is absent is specifically the installable
+\nolinkurl{ARCHIVE/.../experimental/}. What is absent is specifically the installable
 package, the pinned \texttt{requirements.txt}, the \texttt{pytest} suite and the
 Sphinx build that this chapter tells a referee to run.
 
@@ -101,7 +101,7 @@ as what they are. The objectives box now says ``What this chapter provides is a
 design description, not a released implementation.'' A line before the Quick
 Start block records that the package, \texttt{requirements.txt} and
 \texttt{tests/} are not in the repository and that its entry point is
-\texttt{docs/REFEREE\_QUICKSTART.md} with \texttt{lake build} inside
+\nolinkurl{docs/REFEREE_QUICKSTART.md} with \texttt{lake build} inside
 \texttt{PF\_Lean4\_Code/}. The module tree carries ``No file in this tree exists
 in the repository; it is a design layout.'' The Sphinx line becomes ``The
 repository carries no Sphinx configuration, so no such build exists; what
@@ -188,7 +188,7 @@ this path has been measured.'' after the listing.
 \textbf{The defect.} The precision context manager is correct and does what it
 says. Nothing in the operator path reads it: \texttt{discretize} allocates
 \texttt{np.zeros((N,N))}, which is float64, and \texttt{eigenvalues} calls
-\texttt{scipy.sparse.linalg.eigsh}, which is double-precision ARPACK over LAPACK.
+\nolinkurl{scipy.sparse.linalg.eigsh}, which is double-precision ARPACK over LAPACK.
 Neither consults \texttt{mp.dps}. The attainable precision on that path is
 $\log_{10}(2^{53}) = 15.95$, about 16 digits, against the 150 this book claims
 for the same computation in Chapter~\ref{ch:numerical-methods}. Reaching 150
@@ -220,7 +220,7 @@ decimals: \texttt{lambda\_0\_P\_approx} ($<10^{-10}$, line~94),
 \texttt{lambda\_0\_NP\_approx} ($<10^{-9}$, line~100) and
 \texttt{spectral\_gap\_value} ($<10^{-8}$, line~33). The module is
 \textbf{PRISTINE} in the project's own 2026-12-03 sweep
-(\texttt{codex/PRISTINE\_SWEEP\_2026-12-03.tsv}), whose criterion~(b) is exactly
+(\nolinkurl{codex/PRISTINE_SWEEP_2026-12-03.tsv}), whose criterion~(b) is exactly
 $\text{axioms} \subseteq \{\texttt{propext}, \texttt{Classical.choice},
 \texttt{Quot.sound}\}$. Recomputed here to 40 digits:
 $\pi/(10\sqrt2) = 0.22214414690791831\ldots$,
@@ -238,7 +238,7 @@ understates its own module.
 (i) The listing constructs $H_{NP}$ with $\alpha = \pi/3 \approx 1.047$, while
 the printed value is $\pi/(10(\varphi+1/4))$ with $\varphi + 1/4 \approx 1.868$;
 the corpus's own reconciliation table
-(\texttt{docs/ALPHA\_DICTIONARY.md}, 2026-08-04) lists canonical $\alpha_{NP} =
+(\nolinkurl{docs/ALPHA_DICTIONARY.md}, 2026-08-04) lists canonical $\alpha_{NP} =
 \varphi + 1/4$ --- ``calibration, not derivation'' --- and records
 ``$\alpha_{NP} = \pi/3$ in code'' as \textbf{CONFLICTING}, naming this chapter's
 listing. Under the project's canonical $\lambda_0(\alpha) = \pi/(10\alpha)$,
@@ -252,7 +252,7 @@ here.} It replaced the published $\lambda_0(H_{NP}) = 0.168176418230$ and
 $\Delta = 0.0539677287$ with $0.1330222423$ and $0.0891219046$. The published
 pair is what the kernel certifies; $0.0891219046$ is a different object --- the
 IBM-hardware measured gap $\Delta_{\text{emp}}$, recorded at
-\texttt{PF/TuringEncoding/SpectralGapInconsistencyAnalysis.lean} line~43, whose
+\nolinkurl{PF/TuringEncoding/SpectralGapInconsistencyAnalysis.lean} line~43, whose
 three-way clash with the closed form is open and deliberately not discharged
 there. Chapter~\ref{ch:constants}'s R7.3 and R7.4 adjudicate that split and this
 entry does not reopen it. The published values stand.
@@ -286,7 +286,7 @@ $\geq 0.95$ Conscious, $\geq 0.50$ Proto-conscious, otherwise Mechanical. The
 printed output is unchanged and both labels remain correct under the single
 rule. The repair is the author's own, carried from the master manuscript's
 2026-10-03 pass; the two bands match the $\text{ch}_2$-ladder of
-\texttt{docs/ALPHA\_DICTIONARY.md}~\S2.
+\nolinkurl{docs/ALPHA_DICTIONARY.md}~\S2.
 
 \subsection*{R35.8 --- the custom-verification example does not parse, and its assertion could never pass}
 
@@ -392,8 +392,8 @@ license: MIT
 \end{verbatim}
 
 \textbf{The defect.} Every identifying field is wrong against the repository's
-own \texttt{CITATION.cff}. Repository: \texttt{FractalDevTeam/Principia-Fractalis},
-not \texttt{pcohen/principia-fractalis}. ORCID:
+own \texttt{CITATION.cff}. Repository: \nolinkurl{FractalDevTeam/Principia-Fractalis},
+not \nolinkurl{pcohen/principia-fractalis}. ORCID:
 \texttt{0009-0002-0734-5565}; the published \texttt{0000-0000-0000-0000} is the
 placeholder pattern, which resolves to nothing. Version \texttt{2.6.1} released
 \texttt{2026-06-23}, not \texttt{1.0.0} released \texttt{2025-11-05}. Licence
@@ -427,7 +427,7 @@ numbers. Reproducing a number is not proving a theorem, and the chapter nowhere
 distinguishes the two. Worse, the standard the book states for its
 machine-checked layer, zero \texttt{sorry} and the three-axiom check, is
 \emph{narrower than the project's own gate}:
-\texttt{PF\_Lean4\_Code/scripts/pristine\_gate.sh} enforces six criteria --- (a)
+\nolinkurl{PF_Lean4_Code/scripts/pristine_gate.sh} enforces six criteria --- (a)
 olean current by Lake's content hash, (b) axioms $\subseteq$ the three, (c) no
 \texttt{sorry} / \texttt{native\_decide} / \texttt{axiom} in code, (d) no dead
 binders, with a semantic dead-premise sweep (d2), (e) a satisfiability witness
@@ -435,11 +435,11 @@ for every \texttt{Prop}-valued definition, and (f) conclusion and
 definition-body hygiene. (d), (e) and (f) are the three the book's stated bar
 was silent about, and the gap was flagged nowhere. The real sweep bites: of the
 \texttt{SpectralGap}-family modules alone, three of eight are \texttt{FAILED} in
-\texttt{codex/PRISTINE\_SWEEP\_2026-12-03.tsv}, on (d2), (e) and (f).
+\nolinkurl{codex/PRISTINE_SWEEP_2026-12-03.tsv}, on (d2), (e) and (f).
 
 \textbf{Disposition.} The design-principle item now reads ``reproducing a number
 is not proving a theorem. The machine-checked layer is the Lean~4 companion, and
-the gate it must pass --- \texttt{scripts/pristine\_gate.sh}, criteria
+the gate it must pass --- \nolinkurl{scripts/pristine_gate.sh}, criteria
 (a)--(f) --- is stated in Chapter~\ref{ch:verification}.'' It points at that
 chapter rather than restating the criteria; Chapter~34 is where the bar is
 stated in full, and the same paragraph in two chapters would be duplication, not
@@ -470,11 +470,11 @@ chapter's prose.
   and from nothing else (R35.3, R35.4, R35.5).
 \item \textbf{OPEN, and named as open by the corpus.} $\alpha_{NP}$: the
   canonical pin is $\varphi + 1/4$ (``calibration, not derivation'') and this
-  chapter's code passes $\pi/3$. \texttt{docs/ALPHA\_DICTIONARY.md} records the
+  chapter's code passes $\pi/3$. \nolinkurl{docs/ALPHA_DICTIONARY.md} records the
   clash and names this listing. Not resolved here.
 \item \textbf{OPEN, and not this chapter's to close.} Which of the three
   spectral-gap values is physical.
-  \texttt{PF/TuringEncoding/SpectralGapInconsistencyAnalysis.lean} proves the
+  \nolinkurl{PF/TuringEncoding/SpectralGapInconsistencyAnalysis.lean} proves the
   three are distinct reals and deliberately does not discharge the
   inconsistency; Chapter~\ref{ch:constants}'s R7.3 adjudicates the split.
 \item \textbf{CORRECTED, and it had consequences outside the book.} R35.9.
@@ -487,7 +487,7 @@ chapter's prose.
   placement of the precision defect on \texttt{find\_riemann\_zero} rather than
   on the float64 operator path (R35.5).
 \item \textbf{OUTSIDE THIS CHAPTER, reported not repaired.}
-  \texttt{appendices/appD\_software.tex} is a second copy of the same absent
+  \nolinkurl{appendices/appD_software.tex} is a second copy of the same absent
   API --- \texttt{pip install principia-fractalis}, \texttt{pf-verify},
   \texttt{pf-compute}, the \texttt{readthedocs} and \texttt{pcohen} URLs,
   \texttt{version = \{1.0.0\}}, \texttt{alpha=np.pi/3} --- and its first line

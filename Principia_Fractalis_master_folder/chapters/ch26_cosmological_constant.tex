@@ -192,10 +192,10 @@ of a volume is undefined. Exercise 5 asks for the opposite and cannot be done.
 Lean companion the suppression appears as
 $\Lambda_{\text{eff}} = \Lambda_0 e^{-\varphi/M}$ for a scalar $\varphi$ with
 potential $V(\varphi) = (\Lambda_0/\kappa)e^{-\varphi/M}$, and
-\texttt{lambda\_eff\_pos}, \texttt{lambda\_eff\_strictly\_decreasing},
-\texttt{suppression\_factor\_is\_scaled\_difference} and
-\texttt{slow\_roll\_relative\_error} in
-\texttt{PF/LambdaEffFromAction.lean} prove that it is strictly positive,
+\texttt{lambda\_eff\_pos}, \nolinkurl{lambda_eff_strictly_decreasing},
+\nolinkurl{suppression_factor_is_scaled_difference} and
+\nolinkurl{slow_roll_relative_error} in
+\nolinkurl{PF/LambdaEffFromAction.lean} prove that it is strictly positive,
 strictly decreasing in $\varphi$, governed by the single scale $M$, and that the
 slow-roll error is bounded by the kinetic density. That module defines no
 action, metric, variation or stress tensor: the variational derivation, the
@@ -203,7 +203,7 @@ Bianchi step and the vanishing of $\alpha_3$ are prose there, so the law is a
 \textbf{hypothesis} here. The kernel is a separate debt. The static solution of
 $\nabla^2\varphi = V'(\varphi) - \text{ch}_2/f$ requires the Laplacian Green's
 function $1/(4\pi|x-x'|)$, which is unbounded at the origin
-(\texttt{greens\_kernel\_is\_unbounded}), whereas $R_f(\sqrt{2\pi},r)$ has
+(\nolinkurl{greens_kernel_is_unbounded}), whereas $R_f(\sqrt{2\pi},r)$ has
 abscissa of convergence $\approx -0.0387$ and stays near $1$ for every $r>0$;
 and $r$ sits in a Dirichlet exponent, where a length cannot go. Neither
 $M$, $f$, nor a value of $\Lambda_0$ matching observation is derived anywhere
@@ -334,7 +334,7 @@ own target $\beta(t_0) = 120\ln 10 = 276.31$ gives $g_0t_0 = 828.93$ and, at
 $H_0t_0 = 0.964$, $g_0/H_0 = 859.9$. The equation of state forced on a dark
 energy proportional to $\Lambda_{\text{eff}}$ is $w = -1 + g/3H$ exactly
 (\texttt{wEff\_of\_continuity},
-\texttt{PF/EquationOfStateBridge\_r219.lean}), so $w_0 = +285.6$ where
+\nolinkurl{PF/EquationOfStateBridge_r219.lean}), so $w_0 = +285.6$ where
 supernova data read through the same bridge give $-0.752 \pm 0.057$. Making the
 suppression primordial and static instead gives $g \approx 0$ and $w = -1$
 exactly, degenerate with a bare $\Lambda$. Both branches fail.

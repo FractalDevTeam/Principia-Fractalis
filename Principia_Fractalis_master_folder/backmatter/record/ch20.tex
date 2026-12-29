@@ -80,9 +80,9 @@ Problem~2 and at Research Problem~2, both headed ``Convergence as
 $N \to \infty$''. A proof and two statements that its central step is unfinished
 cannot all be right. \emph{Second}, ``the proven O($1/N$) scaling'' names no
 surviving theorem. The declaration that carried it,
-\texttt{eigenvalue\_convergence\_rate\_proven}, was deleted from the formal corpus
+\nolinkurl{eigenvalue_convergence_rate_proven}, was deleted from the formal corpus
 on 2026-05-13, and the note left in its place
-(\texttt{PF/TransferOperator.lean}:3786) records that its statement had by then
+(\nolinkurl{PF/TransferOperator.lean}:3786) records that its statement had by then
 been reduced to $\exists A > 0,\ \forall N\,k,\ \mathrm{True}$, witnessed by
 $A = 0.812$ taken from measurement, with no downstream consumers --- the figure
 $0.812$ being this book's own $N \times$ deviation column, so the rate entered
@@ -132,10 +132,10 @@ The Riemann Hypothesis is not an isolated problem—it's a manifestation of how 
 constructed, and that the \emph{symmetrised} operator carries the identity the
 spectral argument needs. That stands. The corpus defines
 $T_3^{\mathrm{sym}} = (\widetilde{T}_3 + \widetilde{T}_3^{*})/2$ at
-\texttt{PF/TransferOperator.lean}:3051 and states, at :3578, that
+\nolinkurl{PF/TransferOperator.lean}:3051 and states, at :3578, that
 $\langle T_3^{\mathrm{sym}} f, f\rangle$ has zero imaginary part for every $f$
 in the $L^2$ domain (\texttt{T3\_sym\_inner\_self\_im}, resting on
-\texttt{T3\_self\_adjoint\_conj\_via\_MemLp2}); that is the identity from which
+\nolinkurl{T3_self_adjoint_conj_via_MemLp2}); that is the identity from which
 real eigenvalues follow, and no declaration in that file asserts
 \texttt{IsSelfAdjoint} of either operator.
 
@@ -143,10 +143,10 @@ real eigenvalues follow, and no declaration in that file asserts
 previously read ``That $\tilde{T}_3$ was constructed and is self-adjoint. That
 stands, and softening it would be a downgrade, not a repair.'' Both halves were
 wrong. The claim names the \emph{unsymmetrised} operator, and
-\texttt{PF/SpectralBijection.lean}:405--407 records that exact claim as ``the
+\nolinkurl{PF/SpectralBijection.lean}:405--407 records that exact claim as ``the
 pre-rev-3 false claim (about the unsymmetrised $\widetilde{T}_3$)'' and says it
 ``has been retired''. The primary evidence is a computation, recorded in
-\texttt{PF/TransferOperator.lean}:3119--3126: a 2026-04-26 pass (sympy with
+\nolinkurl{PF/TransferOperator.lean}:3119--3126: a 2026-04-26 pass (sympy with
 40-digit mpmath), with the operator and inner product transcribed from this
 chapter and the Lean source verbatim, returned
 $\langle \widetilde{T}_3 x, x\rangle \approx -0.110 + 0.162i$, which self-adjointness
@@ -180,7 +180,7 @@ account has been published; the archive is \textbf{not merged into
 pinned toolchain cannot import, so nothing here can cite it as an available
 theorem; and this corpus's own RH predicate is strip-restricted and therefore
 strictly weaker than \textsc{Mathlib}'s, so no \texttt{rfl} relates them. The
-bridge that does exist is a theorem, \texttt{mathlib\_rh\_implies\_pf\_rh}, on
+bridge that does exist is a theorem, \nolinkurl{mathlib_rh_implies_pf_rh}, on
 the three-axiom bar; its converse needs \texttt{NoZerosOutsideStrip}, proved
 nowhere in this corpus. The external result changes the status of RH as a
 \emph{hypothesis} and discharges no theorem of this chapter. \emph{This corpus}
@@ -227,7 +227,7 @@ edition actually printed went unrecorded at both ends --- out of the chapter,
 and never into this record --- and it is the stronger of the two claims. It
 appears below byte for byte, and its
 cross-reference resolves: the appendix it names,
-\texttt{appJ\_riemann\_convergence}, had been dropped from this edition and has
+\nolinkurl{appJ_riemann_convergence}, had been dropped from this edition and has
 since been restored, so the line points at a live appendix and not a dangling
 label. The proof is not reinstated; the limit it asserts remains this chapter's
 open work.
@@ -328,7 +328,7 @@ machine-level. (iii) The archive is a downstream library and is \textbf{not
 merged into \textsc{Mathlib}}, and it requires a current \textsc{Mathlib},
 which this corpus's pinned toolchain cannot import --- so nothing here can
 cite it as an available theorem. (iv) This corpus's own RH predicate is
-\emph{not} \textsc{Mathlib}'s: \texttt{PF/SpectralBijection.lean}'s
+\emph{not} \textsc{Mathlib}'s: \nolinkurl{PF/SpectralBijection.lean}'s
 \texttt{RiemannHypothesis} is restricted to the critical strip
 $0 < \Re s < 1$, while \textsc{Mathlib}'s quantifies over the whole plane and
 excludes the trivial zeros by naming them. \textsc{Mathlib}'s is strictly
@@ -381,7 +381,7 @@ chapter already says, this \emph{transposes} the Riemann Hypothesis rather
 than closing it.
 
 \item \textbf{PROVEN (kernel-verified), unconditional} ---
-\texttt{xi\_positive\_at\_15\_certified\_direct\_r120}, giving
+\nolinkurl{xi_positive_at_15_certified_direct_r120}, giving
 $\Xi$-positivity at $t = 15$ with no hypotheses.
 
 \item \textbf{PROVEN per panel, but OUTSIDE the build gate} --- the zero-free
@@ -394,15 +394,15 @@ be read as scope rather than as a defect.
 
 \item \textbf{CONDITIONAL REDUCTION --- and the reduction is
 non-informative} --- the Hilbert--P\'olya route to the literal Clay statement.
-\texttt{clay\_riemann\_hypothesis\_standard\_framework\_standard} concludes
-\texttt{Clay\_RiemannHypothesis\_Standard}, which unfolds to the literal
+\nolinkurl{clay_riemann_hypothesis_standard_framework_standard} concludes
+\nolinkurl{Clay_RiemannHypothesis_Standard}, which unfolds to the literal
 critical-strip statement about mathlib's \texttt{riemannZeta} --- a faithful
 target, not an analogue --- from two premises. The first,
-\texttt{Hardy1914\_published\_theorem\_substrate\_citation}, is the
+\nolinkurl{Hardy1914_published_theorem_substrate_citation}, is the
 nonemptiness of the positive on-line zero ordinates, a faithful encoding of a
 genuine published theorem. The second,
-\texttt{Mayer1991\_Cohen2025\_substrate\_HP\_program\_citation}, unfolds to
-\texttt{HilbertPolyaProgramConjecture\_Positive}, whose own definition site
+\nolinkurl{Mayer1991_Cohen2025_substrate_HP_program_citation}, unfolds to
+\nolinkurl{HilbertPolyaProgramConjecture_Positive}, whose own definition site
 labels it \emph{``PUBLISHED CONJECTURE; not a theorem''}.
 
 \emph{And there is now a second, sharper reason the reduction is
@@ -422,10 +422,10 @@ subsumes this chapter's Hilbert--P\'olya route: the mathematics stands, and it
 is no longer a contribution to an open problem.
 
 \emph{And the two do not combine into new information.}
-\texttt{hp\_positive\_iff\_countable\_nonempty} shows
-\texttt{PF\_T3SymIsHilbertPolyaOperator\_Positive} is equivalent to
+\nolinkurl{hp_positive_iff_countable_nonempty} shows
+\nolinkurl{PF_T3SymIsHilbertPolyaOperator_Positive} is equivalent to
 countability together with nonemptiness, and
-\texttt{positive\_on\_line\_zeta\_zero\_ordinates\_countable\_discharged}
+\nolinkurl{positive_on_line_zeta_zero_ordinates_countable_discharged}
 discharges countability \emph{unconditionally}. So the operator premise follows
 from the first premise alone, and the second premise is therefore logically
 equivalent to the Riemann Hypothesis itself. The discharge is honest, and it
@@ -529,10 +529,10 @@ rather than reducing RH to an open hypothesis.
 figures were checked against the corpus before the text was carried: the module
 count is \textbf{15} under \texttt{PF/DirichletEta*\_2026\_11\_18.lean},
 counted on disk --- a companion listing gave 16 and was wrong; the
-\texttt{PF/Analytic/\_buildorder.txt} it depends on carries \textbf{211}
+\nolinkurl{PF/Analytic/_buildorder.txt} it depends on carries \textbf{211}
 ordered module names; and the $c = 829/64$ panel certification behind the
 $\xi$-box march is \textbf{300} files, 298 of them under
-\texttt{PF/Analytic/FourierPanels/}. That box march is \emph{not} carried in
+\nolinkurl{PF/Analytic/FourierPanels/}. That box march is \emph{not} carried in
 this chapter, so the text names it as living in the companion corpus and
 counts the eta strand as the second route presented here, not the third.
 

@@ -225,8 +225,8 @@ that follows it states that the conjectural framework provides a
 chapter derives either energy analytically, and the chapter says so twice.
 Beyond the chapter, the identification of the closed form with the formalised
 operator family's spectrum is refuted in the kernel at both $\alpha$-values in
-question (\texttt{spectral\_reading\_refuted\_at\_sqrt2},
-\texttt{spectral\_reading\_refuted\_at\_phi\_quarter}), and
+question (\nolinkurl{spectral_reading_refuted_at_sqrt2},
+\nolinkurl{spectral_reading_refuted_at_phi_quarter}), and
 \texttt{groundStateValue} is a definition rather than a computed spectrum --- the
 account is at R9.7. The measured energies themselves are not in question.
 
@@ -253,7 +253,7 @@ This yields the ground state relation:
 $H_{NP} = U H_P U^\dagger$ then $\lambda_0(H_{NP}) = \lambda_0(H_P)$ and the
 spectral gap is zero, contradicting the gap this chapter is built on. The
 refutation is in the kernel as
-\texttt{unitary\_conjugation\_incompatible\_with\_spectral\_gap}, and the
+\nolinkurl{unitary_conjugation_incompatible_with_spectral_gap}, and the
 chapter's ledger files the conjecture as \textbf{REFUTED}, adding: ``Where the
 chapter's closing list still presents it as a live conjecture, this entry
 governs''.
@@ -487,9 +487,9 @@ its limit is withdrawn; the surviving provenance for the figure is R9.7's, not
 this table's. No claim is made here about how the rows were produced.
 
 \textbf{Which formal result applies to which operator.} The kernel refutations
-\texttt{spectral\_reading\_refuted\_at\_sqrt2} and
-\texttt{spectral\_reading\_refuted\_at\_phi\_quarter}
-(\texttt{PF/PolylogViaHilbertSchmidtCompactness.lean}:448 and :460) refute
+\nolinkurl{spectral_reading_refuted_at_sqrt2} and
+\nolinkurl{spectral_reading_refuted_at_phi_quarter}
+(\nolinkurl{PF/PolylogViaHilbertSchmidtCompactness.lean}:448 and :460) refute
 $\lambda_0 = \pi/(10\alpha)$ for \texttt{arxivHalpha}, a densely-defined
 symmetric operator on $\ell^2(\mathbb{N};\mathbb{C})$ carrying a kinetic
 off-diagonal $-\tfrac12$; the witness is $\theta = \pi/4$, where the Rayleigh
@@ -502,11 +502,11 @@ not that operator. So the identification is \emph{refuted} for the formalised
 $\ell^2$ operator and \emph{neither proved nor refuted} for the chapter's own ---
 which, per the above, has no defined ground-state eigenvalue for it to be an
 identification of. The corpus states the same scope itself:
-\texttt{PF/Operators/VAlphaExplicitFromArxiv.lean} says it ``does not perform the
+\nolinkurl{PF/Operators/VAlphaExplicitFromArxiv.lean} says it ``does not perform the
 operator-theoretic SPECTRAL identification''.
 
 \textbf{Preserved at full strength.} \texttt{b\_clean\_phase\_identity}
-(\texttt{PF/Analytic/BCleanPhaseIdentity.lean}:235) proves, for every
+(\nolinkurl{PF/Analytic/BCleanPhaseIdentity.lean}:235) proves, for every
 $\alpha > 1/2$ and axiom-free, that
 $\pi/(10\alpha) = \tfrac15\left(\tfrac{\pi}{2} - \Im R_f^{\text{principal}}(\alpha)\right)$.
 That is an algebraic identity about a monodromy phase deficit, it makes no
@@ -535,10 +535,10 @@ from fields that share no common technique}; and \emph{all 143 problems in the
 dataset achieve $\chi_P = \chi_{NP} = 1.0000$}.
 
 \textbf{Defect.} The two preserved artefacts,
-\texttt{provenance/data\_143\_problems\_2025-05-23.csv} and
-\texttt{provenance/143\_problems\_IBM\_results.csv}, are $143$ lines each: one
+\nolinkurl{provenance/data_143_problems_2025-05-23.csv} and
+\nolinkurl{provenance/143_problems_IBM_results.csv}, are $143$ lines each: one
 header row and \textbf{142} data rows. The generator
-\texttt{provenance/143\_problems\_solved\_on\_IBM.py} emits $142$ problem
+\nolinkurl{provenance/143_problems_solved_on_IBM.py} emits $142$ problem
 entries whose ids run $1$ to $143$ with id $44$ absent. So $143$ is the
 panel's name and $142$ is what it measures. This chapter's own
 verification-status ledger already writes ``the coherence panel across $142$
@@ -550,7 +550,7 @@ defects without touching the count.
 including the boxed figure, which now reads $142/142$. Left as published
 wherever $143$ names the panel: the section and subsection titles, the CSV
 filename, the Lean module
-\texttt{PF.Empirical.HundredFortyThreeProblems}, and the noun phrase ``the
+\nolinkurl{PF.Empirical.HundredFortyThreeProblems}, and the noun phrase ``the
 143-problem panel''. Nothing about the uniformity of the response changes ---
 the coherence is $100\%$ on every row either way.
 
@@ -673,7 +673,7 @@ the chapter should be read against it.
 $H_{NP} = U(\varphi) H_P U^\dagger(\varphi)$. Unitary conjugation preserves
 spectrum, so this forces the gap to vanish, contradicting
 \texttt{spectral\_gap\_positive}; the refutation is in the kernel as
-\texttt{unitary\_conjugation\_incompatible\_with\_spectral\_gap}. Where the
+\nolinkurl{unitary_conjugation_incompatible_with_spectral_gap}. Where the
 chapter's closing list still presents it as a live conjecture, this entry
 governs.
 
@@ -747,7 +747,7 @@ chapter summary, which still printed the $H_P$ bar, is corrected in step.
 largest eigenvalue was not substituted for the smallest, the figures were not
 reinterpreted as eigenvalues of a finite truncation, and no new complexity or
 cryptographic argument was attempted. The Lean operator of
-\texttt{PF/PolylogViaHilbertSchmidtCompactness.lean} remains a separate object
+\nolinkurl{PF/PolylogViaHilbertSchmidtCompactness.lean} remains a separate object
 and the refutations proved about it are not transferred to these operators or
 away from them. Sites where $\lambda_0(H_\bullet)$ appears inside an explicitly
 conjectural statement \emph{about} the operator quantity --- the polylogarithm

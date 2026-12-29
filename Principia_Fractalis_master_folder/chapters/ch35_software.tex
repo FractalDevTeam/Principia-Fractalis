@@ -71,7 +71,7 @@ This chapter treats software with the same rigor as mathematics:
 
 \subsection{Quick Start Installation}
 
-The package, the \texttt{requirements.txt} and the \texttt{tests/} suite below are not in the repository, and the transcript is not a recorded run. The repository's entry point is \texttt{docs/REFEREE\_QUICKSTART.md}; its build is \texttt{lake build} inside \texttt{PF\_Lean4\_Code/}.\revmark{R35.2}
+The package, the \texttt{requirements.txt} and the \texttt{tests/} suite below are not in the repository, and the transcript is not a recorded run. The repository's entry point is \nolinkurl{docs/REFEREE_QUICKSTART.md}; its build is \texttt{lake build} inside \texttt{PF\_Lean4\_Code/}.\revmark{R35.2}
 
 \begin{verbatim}
 # Clone repository
@@ -784,15 +784,15 @@ Fields above are transcribed from the repository's own \texttt{CITATION.cff}.\re
 \begin{tcolorbox}[colback=blue!10!white, colframe=blue!75!black, title=Software Components]
 \textbf{Core Libraries:}
 \begin{itemize}
-\item \texttt{principia\_fractalis.core}: Precision arithmetic, operators, solvers
-\item \texttt{principia\_fractalis.riemann}: Riemann hypothesis verification
-\item \texttt{principia\_fractalis.pvsnp}: P vs NP fractal operators
-\item \texttt{principia\_fractalis.consciousness}: Consciousness measurement
+\item \nolinkurl{principia_fractalis.core}: Precision arithmetic, operators, solvers
+\item \nolinkurl{principia_fractalis.riemann}: Riemann hypothesis verification
+\item \nolinkurl{principia_fractalis.pvsnp}: P vs NP fractal operators
+\item \nolinkurl{principia_fractalis.consciousness}: Consciousness measurement
 \end{itemize}
 
 \textbf{Utilities:}
 \begin{itemize}
-\item \texttt{principia\_fractalis.utils}: Integration, parallelization, plotting
+\item \nolinkurl{principia_fractalis.utils}: Integration, parallelization, plotting
 \end{itemize}
 
 \textbf{Testing:}
@@ -810,7 +810,7 @@ Fields above are transcribed from the repository's own \texttt{CITATION.cff}.\re
 \subsection{Key Design Principles}
 
 \begin{enumerate}
-\item \textbf{Reproducibility First}: reproducing a number is not proving a theorem. The machine-checked layer is the Lean~4 companion, and the gate it must pass --- \texttt{scripts/pristine\_gate.sh}, criteria (a)--(f) --- is stated in Chapter~\ref{ch:verification}\revmark{R35.11}
+\item \textbf{Reproducibility First}: reproducing a number is not proving a theorem. The machine-checked layer is the Lean~4 companion, and the gate it must pass --- \nolinkurl{scripts/pristine_gate.sh}, criteria (a)--(f) --- is stated in Chapter~\ref{ch:verification}\revmark{R35.11}
 \item \textbf{Performance When Needed}: GPU/parallel only for large-scale
 \item \textbf{Clarity Over Cleverness}: Readable code > micro-optimizations
 \item \textbf{Test Everything}: a design goal; no coverage figure has been measured\revmark{R35.2}

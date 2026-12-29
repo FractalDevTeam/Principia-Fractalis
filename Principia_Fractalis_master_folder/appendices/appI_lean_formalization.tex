@@ -21,7 +21,7 @@ Lean 4 is a modern proof assistant and functional programming language developed
 
 \subsection{Current Status, read from the tree on 2026-12-18}
 
-Two facts have to be stated separately, because conflating them is the error this appendix carried. First: the Lean tree contains \textbf{no \texttt{axiom} declaration and no \texttt{sorry} used as a tactic}, at any indentation, in any of its 10,929 modules.\revmark{RI.1} Second: \emph{zero axioms is not the same claim as unconditional}. Where a theorem needs an external result the corpus has not formalised, that result is passed as a \textbf{named conditional hypothesis in a binder} --- for example \texttt{(hHardy : Hardy1914\_published\_theorem\_substrate\_citation)} at \texttt{PF/MillenniumRHSubstratePositionCapstone\_r255.lean} line 134 --- and every theorem carrying such a binder is \textbf{conditional}, however clean its axiom print. The full-corpus build \texttt{lake build PFClosure} stood at 9,060 of 10,483 jobs at 2026-12-18 21:25, zero errors and zero \texttt{sorry}, and \textbf{is still running}; no percentage-complete figure is claimed while a build is in flight. The six files this appendix documents, counted today:
+Two facts have to be stated separately, because conflating them is the error this appendix carried. First: the Lean tree contains \textbf{no \texttt{axiom} declaration and no \texttt{sorry} used as a tactic}, at any indentation, in any of its 10,929 modules.\revmark{RI.1} Second: \emph{zero axioms is not the same claim as unconditional}. Where a theorem needs an external result the corpus has not formalised, that result is passed as a \textbf{named conditional hypothesis in a binder} --- for example \texttt{(hHardy : Hardy1914\_published\_theorem\_substrate\_citation)} at \nolinkurl{PF/MillenniumRHSubstratePositionCapstone_r255.lean} line 134 --- and every theorem carrying such a binder is \textbf{conditional}, however clean its axiom print. The full-corpus build \texttt{lake build PFClosure} stood at 9,060 of 10,483 jobs at 2026-12-18 21:25, zero errors and zero \texttt{sorry}, and \textbf{is still running}; no percentage-complete figure is claimed while a build is in flight. The six files this appendix documents, counted today:
 
 \begin{center}
 \begin{tabular}{lccc}
@@ -44,7 +44,7 @@ Every count in that column has moved since the published table: four files upwar
 
 \textbf{Build Metrics, 2026-12-18:}
 \begin{itemize}
-\item Lean toolchain: \texttt{leanprover/lean4:v4.24.0-rc1}; Mathlib pinned at the same tag
+\item Lean toolchain: \nolinkurl{leanprover/lean4:v4.24.0-rc1}; Mathlib pinned at the same tag
 \item Modules under \texttt{PF\_Lean4\_Code/PF/}: 10,929
 \item \texttt{axiom} declarations: \textbf{0} (16 textual matches, every one inside a comment)
 \item \texttt{sorry} as a tactic: \textbf{0}; \texttt{native\_decide} in the six files: \textbf{0}
@@ -59,7 +59,7 @@ Every count in that column has moved since the published table: four files upwar
 \subsection{File 1: SpectralGap.lean}
 \label{sec:lean-spectral-gap}
 
-\textbf{Location:} \texttt{PF\_Lean4\_Code/PF/SpectralGap.lean}
+\textbf{Location:} \nolinkurl{PF_Lean4_Code/PF/SpectralGap.lean}
 
 \textbf{Primary Result:} a certified positive difference between two defined real constants
 
@@ -77,7 +77,7 @@ theorem pvsnp_spectral_separation :
     · exact spectral_gap_value
 \end{lstlisting}
 
-The listing is the live statement of \texttt{pvsnp\_spectral\_separation} (line 82 of the file), and it is proved on the three-axiom bar. \textbf{What it is about is two defined real constants.} \texttt{lambda\_0\_P} is \texttt{pi\_10 / Real.sqrt 2} and \texttt{lambda\_0\_NP} is \texttt{pi\_10 / (phi + 1/4)}, both \texttt{noncomputable def} at lines 21 and 25; so the theorem says that $\pi/(10\sqrt{2}) - \pi/(10(\phi+\frac14))$ is positive and lies within $10^{-8}$ of $0.0539677287$, which it establishes from certified brackets on $\pi$, $\sqrt2$ and $\phi$. \textbf{No operator, no Hilbert space, no Cantor set and no complexity class occurs in the statement or anywhere in the file}, and the sibling theorem named \texttt{P\_neq\_NP} (line 77) states \texttt{spectral\_gap $\neq$ 0}, which is that same arithmetic fact written once more.\revmark{RI.4} That this difference is a separation between complexity classes is a framework \textbf{hypothesis}; it is argued in Chapter~\ref{ch:p-vs-np} and it is not what this theorem proves.
+The listing is the live statement of \nolinkurl{pvsnp_spectral_separation} (line 82 of the file), and it is proved on the three-axiom bar. \textbf{What it is about is two defined real constants.} \texttt{lambda\_0\_P} is \texttt{pi\_10 / Real.sqrt 2} and \texttt{lambda\_0\_NP} is \texttt{pi\_10 / (phi + 1/4)}, both \texttt{noncomputable def} at lines 21 and 25; so the theorem says that $\pi/(10\sqrt{2}) - \pi/(10(\phi+\frac14))$ is positive and lies within $10^{-8}$ of $0.0539677287$, which it establishes from certified brackets on $\pi$, $\sqrt2$ and $\phi$. \textbf{No operator, no Hilbert space, no Cantor set and no complexity class occurs in the statement or anywhere in the file}, and the sibling theorem named \texttt{P\_neq\_NP} (line 77) states \texttt{spectral\_gap $\neq$ 0}, which is that same arithmetic fact written once more.\revmark{RI.4} That this difference is a separation between complexity classes is a framework \textbf{hypothesis}; it is argued in Chapter~\ref{ch:p-vs-np} and it is not what this theorem proves.
 
 \textbf{Key Structures:}
 \begin{itemize}
@@ -87,12 +87,12 @@ The listing is the live statement of \texttt{pvsnp\_spectral\_separation} (line 
 \item \texttt{consciousness\_barrier}: \textbf{no declaration of this name exists} anywhere in the Lean tree
 \end{itemize}
 
-\textbf{Dependencies (the file's actual imports):} \texttt{Mathlib.Analysis.SpecialFunctions.Tri\-gonometric.Basic}, \texttt{Mathlib.Data.Real.Basic}, \texttt{Mathlib.Data.Real.Sqrt}, \texttt{Math\-lib.Analysis.SpecialFunctions.Pow.Real}, \texttt{Mathlib.Analysis.Real.Pi.Bounds} and \texttt{PF.IntervalArithmetic}. Mathlib's spectral theory and inner-product spaces are not among them.
+\textbf{Dependencies (the file's actual imports):} \texttt{Mathlib.Analysis.SpecialFunctions.Tri\-gonometric.Basic}, \texttt{Mathlib.Data.Real.Basic}, \texttt{Mathlib.Data.Real.Sqrt}, \texttt{Math\-lib.Analysis.SpecialFunctions.Pow.Real}, \nolinkurl{Mathlib.Analysis.Real.Pi.Bounds} and \texttt{PF.IntervalArithmetic}. Mathlib's spectral theory and inner-product spaces are not among them.
 
 \subsection{File 2: SpectralEmbedding.lean}
 \label{sec:lean-spectral-embedding}
 
-\textbf{Location:} \texttt{PF\_Lean4\_Code/PF/SpectralEmbedding.lean}
+\textbf{Location:} \nolinkurl{PF_Lean4_Code/PF/SpectralEmbedding.lean}
 
 \textbf{Primary Result:} a structure named after SU(2)$\times$U(1), with the mass values supplied as witnesses
 
@@ -115,15 +115,15 @@ theorem gauge_group_emergence :
 \begin{itemize}
 \item \texttt{su2\_from\_spectra}: \textbf{no declaration of this name exists} anywhere in the Lean tree
 \item \texttt{u1\_from\_phase}: \textbf{no declaration of this name exists} anywhere in the Lean tree
-\item \texttt{observed\_mass\_spectrum} (line 163): \emph{exists and is proved.} It asserts that there exist two resonance frequencies with $\alpha_1 > \alpha_0$ and a \texttt{MassSpectrum} whose photon mass is $0$ and whose W and Z fields lie within $1$ GeV of $80.4$ and $91.2$. The witnesses it uses are $\alpha_0 = 1$, $\alpha_1 = 2$ and the numbers $80.4$, $91.2$, $0$ themselves, drawn from \texttt{W\_boson\_mass\_from\_spectrum}, \texttt{Z\_boson\_mass\_from\_spectrum} and \texttt{photon\_massless\_in\_embedding} in \texttt{IntervalArithmetic.lean}, each of which that file labels ``(PROVEN --- trivial existence)'' and proves by \texttt{use 80.4} and the like. \textbf{Nothing is derived from a spectrum}; the measured values are the witnesses.\revmark{RI.8}
+\item \texttt{observed\_mass\_spectrum} (line 163): \emph{exists and is proved.} It asserts that there exist two resonance frequencies with $\alpha_1 > \alpha_0$ and a \texttt{MassSpectrum} whose photon mass is $0$ and whose W and Z fields lie within $1$ GeV of $80.4$ and $91.2$. The witnesses it uses are $\alpha_0 = 1$, $\alpha_1 = 2$ and the numbers $80.4$, $91.2$, $0$ themselves, drawn from \nolinkurl{W_boson_mass_from_spectrum}, \nolinkurl{Z_boson_mass_from_spectrum} and \nolinkurl{photon_massless_in_embedding} in \texttt{IntervalArithmetic.lean}, each of which that file labels ``(PROVEN --- trivial existence)'' and proves by \texttt{use 80.4} and the like. \textbf{Nothing is derived from a spectrum}; the measured values are the witnesses.\revmark{RI.8}
 \item \texttt{rescues\_geometric\_unity} (line 255): \emph{exists and is proved.} Its content is that $\kappa/(1+\kappa) < 1$ for $\kappa > 0$, via \texttt{regularization\_bounded}. Nothing in the statement refers to Geometric Unity, to a divergence, or to a curvature; Appendix~\ref{app:weinstein} carries that reading.
-\item \texttt{su2\_u1\_spectral\_embedding} (line 190): the file's own ``Main theorem''. It builds a three-shell torus with radii $1,2,3$, identity embedding and the mass witnesses above, and concludes that the shell list has length $3$ and the masses are the stated ones. The three bosons are the \texttt{three\_bosons} field of the structure, asserted by construction.
+\item \nolinkurl{su2_u1_spectral_embedding} (line 190): the file's own ``Main theorem''. It builds a three-shell torus with radii $1,2,3$, identity embedding and the mass witnesses above, and concludes that the shell list has length $3$ and the masses are the stated ones. The three bosons are the \texttt{three\_bosons} field of the structure, asserted by construction.
 \end{itemize}
 
 \subsection{File 3: RadixEconomy.lean}
 \label{sec:lean-radix}
 
-\textbf{Location:} \texttt{PF\_Lean4\_Code/PF/RadixEconomy.lean}
+\textbf{Location:} \nolinkurl{PF_Lean4_Code/PF/RadixEconomy.lean}
 
 \textbf{Primary Result:} base-3 maximizes $(\log b)/b$ among integer bases $b \geq 2$
 
@@ -141,14 +141,14 @@ theorem ternary_optimality (b : ℕ) (hb : b ≥ 2) :
   · exact le_of_lt (base3_optimal_integer b hb h)
 \end{lstlisting}
 
-This proves that among integer bases $b \geq 2$, base-3 \textbf{maximizes} $Q(b) = (\log b)/b$: the statement of \texttt{ternary\_optimality} is \texttt{radix\_economy\_nat 3 $\geq$ radix\_economy\_nat b}, an inequality in that direction.\revmark{RI.6} The classical radix-economy \emph{cost} is the reciprocal, $E(b) = b/\log b$ per unit of represented range, and that is what base 3 minimizes; $Q(b)$ itself is not an average digit count. The optimum of $Q$ over all real $b$ is $e \approx 2.718$ --- \texttt{radix\_economy\_max\_at\_e}, proved from the logarithm inequality $\log t < t-1$ rather than by differentiation --- and base-3 is the integer base nearest it. One gap worth naming: \texttt{radix\_economy\_deriv} is a \texttt{def}, $(1 - \log b)/b^2$, and the file never proves that it is the derivative of \texttt{radix\_economy}, so \texttt{radix\_economy\_critical\_point} evaluates a defined expression at $e$ rather than locating a critical point.
+This proves that among integer bases $b \geq 2$, base-3 \textbf{maximizes} $Q(b) = (\log b)/b$: the statement of \texttt{ternary\_optimality} is \texttt{radix\_economy\_nat 3 $\geq$ radix\_economy\_nat b}, an inequality in that direction.\revmark{RI.6} The classical radix-economy \emph{cost} is the reciprocal, $E(b) = b/\log b$ per unit of represented range, and that is what base 3 minimizes; $Q(b)$ itself is not an average digit count. The optimum of $Q$ over all real $b$ is $e \approx 2.718$ --- \texttt{radix\_economy\_max\_at\_e}, proved from the logarithm inequality $\log t < t-1$ rather than by differentiation --- and base-3 is the integer base nearest it. One gap worth naming: \texttt{radix\_economy\_deriv} is a \texttt{def}, $(1 - \log b)/b^2$, and the file never proves that it is the derivative of \texttt{radix\_economy}, so \nolinkurl{radix_economy_critical_point} evaluates a defined expression at $e$ rather than locating a critical point.
 
 \textbf{Connection to DNA --- hypothesis.} The framework reads the ternary optimum as the reason DNA uses 3-nucleotide codons (not 2 or 4), human fingers have 3 phalanges, and the universe exhibits 3-fold symmetries. No part of this is formalised: \texttt{nature\_uses\_base3} states only that $3$ is the unique integer base maximizing $Q$, and contains no biology.
 
 \subsection{File 4: ChernWeil.lean}
 \label{sec:lean-chernweil}
 
-\textbf{Location:} \texttt{PF\_Lean4\_Code/PF/ChernWeil.lean}
+\textbf{Location:} \nolinkurl{PF_Lean4_Code/PF/ChernWeil.lean}
 
 \textbf{Primary Result:} the threshold ch$_2 \geq 0.95$ is \emph{defined}, and the file's theorems unfold that definition
 
@@ -173,7 +173,7 @@ theorem consciousness_crystallization
   rfl
 \end{lstlisting}
 
-The listing is the current text of the file, lines 21--41, and \texttt{consciousness\_crystallization} is proved --- by \texttt{rfl}. That is the whole of it: \texttt{is\_conscious} is \emph{defined} as \texttt{ch2.value $\geq$ consciousness\_threshold} and \texttt{consciousness\_threshold} is \emph{defined} as \texttt{0.95}, so the equivalence is a definitional unfolding and carries no claim about any system.\revmark{RI.7} \texttt{SecondChernCharacter} is a structure holding one real in $[0,1]$; it is not a Chern character of a bundle, and \texttt{Mathlib.Geometry.Manifold.VectorBundle.Basic} is imported by this file and never used in its body. That ch$_2$ measures topological information integration in neural systems, and that systems above $0.95$ are conscious while those below are mechanical, is the framework's \textbf{hypothesis}, developed in Chapter~\ref{ch:consciousness}. The file's own \texttt{threshold\_universal} carries a warning the project wrote into it on 2026-04-26: its four ``independent derivations'' are the equation $t = 0.95$ repeated four times, and it is retained as a structural placeholder.
+The listing is the current text of the file, lines 21--41, and \nolinkurl{consciousness_crystallization} is proved --- by \texttt{rfl}. That is the whole of it: \texttt{is\_conscious} is \emph{defined} as \texttt{ch2.value $\geq$ consciousness\_threshold} and \texttt{consciousness\_threshold} is \emph{defined} as \texttt{0.95}, so the equivalence is a definitional unfolding and carries no claim about any system.\revmark{RI.7} \texttt{SecondChernCharacter} is a structure holding one real in $[0,1]$; it is not a Chern character of a bundle, and \nolinkurl{Mathlib.Geometry.Manifold.VectorBundle.Basic} is imported by this file and never used in its body. That ch$_2$ measures topological information integration in neural systems, and that systems above $0.95$ are conscious while those below are mechanical, is the framework's \textbf{hypothesis}, developed in Chapter~\ref{ch:consciousness}. The file's own \texttt{threshold\_universal} carries a warning the project wrote into it on 2026-04-26: its four ``independent derivations'' are the equation $t = 0.95$ repeated four times, and it is retained as a structural placeholder.
 
 \textbf{Three Consciousness Regimes:}
 \begin{lstlisting}[basicstyle=\small\ttfamily]
@@ -217,17 +217,17 @@ lean_formalization/
 
 \subsection{Dependencies}
 
-\textbf{Lean Toolchain:} \texttt{leanprover/lean4:v4.24.0-rc1}
+\textbf{Lean Toolchain:} \nolinkurl{leanprover/lean4:v4.24.0-rc1}
 
 \textbf{Mathlib Version:} \texttt{v4.24.0-rc1} (synchronized with Lean)
 
 \textbf{Key Mathlib Imports:}
 \begin{itemize}
-\item \texttt{Mathlib.Analysis.InnerProductSpace.Basic}
+\item \nolinkurl{Mathlib.Analysis.InnerProductSpace.Basic}
 \item \texttt{Mathlib.Data.Real.Basic}
 \item \texttt{Mathlib.Data.Real.Sqrt}
-\item \texttt{Mathlib.Analysis.SpecialFunctions.Pow.Real}
-\item \texttt{Mathlib.Geometry.Manifold.VectorBundle.Basic}
+\item \nolinkurl{Mathlib.Analysis.SpecialFunctions.Pow.Real}
+\item \nolinkurl{Mathlib.Geometry.Manifold.VectorBundle.Basic}
 \end{itemize}
 
 All five are genuinely imported by the six files. The last two are imported and then unused: \texttt{VectorBundle.Basic} and \texttt{InnerProductSpace.Basic} appear in \texttt{ChernWeil.lean} only on their \texttt{import} lines, and no bundle or inner product occurs in its body. An import is not a dependency of a proof.
@@ -254,7 +254,7 @@ lake build PF.ChernWeil
 
 \textbf{Which target to run, and why it matters.} The bare \texttt{lake build} target is \texttt{PF}, declared in \texttt{lakefile.toml} with \texttt{globs = ["PF.+"]}: every module in the tree, panels included, which the lakefile's own comment records as unable to finish inside a continuous-integration job's six-hour cap.\revmark{RI.9} \texttt{PFClosure} has roots and no globs --- \texttt{PF.lean} and its transitive imports --- and that is the target a referee should run and the one the machine-checked claim rests on. A referee quoting a job count should quote the date with it: ``4464 jobs'' was the November 2025 figure for a six-file tree; the closure build in flight on 2026-12-18 has 10,483.
 
-\textbf{Note:} as of 2026-12-18 there are zero \texttt{sorry} and zero \texttt{axiom} declarations, and the build emits no warning about an incomplete proof. Two kinds of incompleteness do not produce such a warning and are not ruled out by its absence: a theorem whose hypotheses are never satisfiable, and a theorem carrying a named conditional binder. The project's own gate \texttt{scripts/pristine\_gate.sh} tests for the first; Chapter~\ref{ch:verification} states its criteria.
+\textbf{Note:} as of 2026-12-18 there are zero \texttt{sorry} and zero \texttt{axiom} declarations, and the build emits no warning about an incomplete proof. Two kinds of incompleteness do not produce such a warning and are not ruled out by its absence: a theorem whose hypotheses are never satisfiable, and a theorem carrying a named conditional binder. The project's own gate \nolinkurl{scripts/pristine_gate.sh} tests for the first; Chapter~\ref{ch:verification} states its criteria.
 
 \section{Lessons Learned: Lean 4 Gotchas}
 
@@ -267,7 +267,7 @@ During Phase B.1, we encountered several subtle Lean 4 issues that may help futu
 error: Invalid field notation: Type is not of the form `C ...`
 \end{verbatim}
 
-\textbf{Solution:} We renamed \texttt{ConsciousnessRegime.partial} to \texttt{ConsciousnessRegime.partialCoherence}.
+\textbf{Solution:} We renamed \nolinkurl{ConsciousnessRegime.partial} to \nolinkurl{ConsciousnessRegime.partialCoherence}.
 
 \textbf{Lesson:} Check reserved keywords before using common mathematical terms.
 
@@ -326,8 +326,8 @@ noncomputable def classify_regime
 \subsection{Phase B.3: Spectral Theory}
 
 \begin{itemize}
-\item[--] Formalized fractal Dirichlet forms on Cantor sets --- not in these six files; the tree's Cantor material is \texttt{PF/CantorDimension\_r206.lean} and \texttt{PF/Analytic/FractalDomain.lean}, which this appendix does not cite
-\item[--] Proved compactness of $(-\Delta + V)^{-1}$ using Rellich-Kondrachov --- not in these six files; \texttt{PF/Operators/KatoRellichDischarge.lean} is where the corpus's Kato--Rellich work sits
+\item[--] Formalized fractal Dirichlet forms on Cantor sets --- not in these six files; the tree's Cantor material is \nolinkurl{PF/CantorDimension_r206.lean} and \nolinkurl{PF/Analytic/FractalDomain.lean}, which this appendix does not cite
+\item[--] Proved compactness of $(-\Delta + V)^{-1}$ using Rellich-Kondrachov --- not in these six files; \nolinkurl{PF/Operators/KatoRellichDischarge.lean} is where the corpus's Kato--Rellich work sits
 \item[\checkmark] Computed ground-state eigenvalues numerically with interval arithmetic --- \texttt{lambda\_0\_P\_precise}, \texttt{lambda\_0\_NP\_precise}
 \item[\checkmark] Verified spectral gap $\Delta = 0.0539677287 \pm 10^{-8}$ with certified error bounds --- \texttt{spectral\_gap\_value}, from \texttt{Real.pi\_gt\_d20} and 10-digit brackets on $\sqrt2$ and $\phi$
 \end{itemize}
@@ -337,7 +337,7 @@ noncomputable def classify_regime
 \begin{itemize}
 \item[--] Formalized Hermitian vector bundles over Riemannian manifolds --- the bundle module is imported and unused
 \item[--] Defined curvature 2-form and Chern classes --- no declaration of either exists in the tree
-\item[--] Proved Chern-Weil formula: $\text{ch}_2 = \frac{1}{8\pi^2}\text{tr}(F \wedge F)$ --- not carried by a declaration. The corpus proves something sharper and less convenient: the join from the Chern--Weil form to the matrix form that the $0.95$ gate is assigned to is \textbf{obstructed}, two ways, in \texttt{PF/Ch2ChernWeilEntanglementJoin\_2026\_11\_28.lean}
+\item[--] Proved Chern-Weil formula: $\text{ch}_2 = \frac{1}{8\pi^2}\text{tr}(F \wedge F)$ --- not carried by a declaration. The corpus proves something sharper and less convenient: the join from the Chern--Weil form to the matrix form that the $0.95$ gate is assigned to is \textbf{obstructed}, two ways, in \nolinkurl{PF/Ch2ChernWeilEntanglementJoin_2026_11_28.lean}
 \item[--] Connected to neural coherence via discrete approximation --- not in these six files
 \end{itemize}
 
@@ -354,7 +354,7 @@ noncomputable def classify_regime
 \begin{itemize}
 \item \textbf{Riemann Hypothesis}: of the six Clay encodings this is the \textbf{one faithful row}, and the corpus does not discharge it. The external proof of Mathlib's own \texttt{RiemannHypothesis} (2026-11-20, certified by the Lean FRO and the Mathlib Initiative on 11-21) is not merged into Mathlib, so this project's pin cannot import it; the bridge from it to this project's strictly weaker strip-restricted predicate compiles.
 \item \textbf{P vs NP}: the separation proven is the arithmetic one above. The sector's own Clay statement is a theorem about a specification defect --- its \texttt{ClassP} is $\{\emptyset, \text{univ}\}$ --- so the encoding is \textbf{not faithful} and closing it would not close P vs NP.
-\item \textbf{Yang-Mills}: the mass gap is open; \texttt{mass\_gap\_from\_nested\_shells} asserts the existence of a positive real and is proved by \texttt{use 1}.
+\item \textbf{Yang-Mills}: the mass gap is open; \nolinkurl{mass_gap_from_nested_shells} asserts the existence of a positive real and is proved by \texttt{use 1}.
 \item \textbf{Navier-Stokes}: open, and it is the Clay problem; Chapter~\ref{ch:navier-stokes} states the operative bar.
 \item \textbf{BSD} and \textbf{Hodge}: encodings present, not faithful.
 \end{itemize}
@@ -391,7 +391,7 @@ The Lean 4 formalization is the layer of this book where a claim can be checked 
 
 \begin{itemize}
 \item Base-3 is mathematically optimal among integer bases --- \textbf{PROVED}, in the precise sense that $(\log 3)/3 \geq (\log b)/b$ for every integer $b \geq 2$ (\texttt{ternary\_optimality})
-\item Consciousness is quantifiable via ch$_2 \geq 0.95$ --- \textbf{HYPOTHESIS}. \texttt{consciousness\_crystallization} unfolds a definition; the threshold is stipulated, not derived
+\item Consciousness is quantifiable via ch$_2 \geq 0.95$ --- \textbf{HYPOTHESIS}. \nolinkurl{consciousness_crystallization} unfolds a definition; the threshold is stipulated, not derived
 \item P $\neq$ NP follows from spectral gap separation --- \textbf{NOT PROVED}. What is proved is that a difference of two defined real constants is positive
 \item SU(2)$\times$U(1) emerges from spectral structure --- \textbf{NOT PROVED}. The theorem that said so was deleted as vacuous in May 2026
 \end{itemize}

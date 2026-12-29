@@ -133,7 +133,7 @@ framework.
 \emph{The space.} Compactness is a property of an operator on a normed space,
 and $\mathcal{T}_\infty$ is a C*-algebra, not a Hilbert space. In the Lean
 companion it is \texttt{TimelessFieldCompletion}, the UHF algebra at $3^\infty$:
-\texttt{T\_infinity\_rigidity} (\texttt{PF/SubstrateRigidity.lean}:1541) takes a
+\texttt{T\_infinity\_rigidity} (\nolinkurl{PF/SubstrateRigidity.lean}:1541) takes a
 C*-algebra \texttt{A} with a \texttt{Substrate3Inf} witness and concludes
 \texttt{Nonempty (A $\simeq$ TimelessFieldCompletion)} as $*$-algebras over
 $\mathbb{C}$ --- uniqueness up to $*$-isomorphism, conditional on those
@@ -158,7 +158,7 @@ square-integrable kernel, the Hilbert--Schmidt step closes, and that step is the
 one piece of this chapter's mathematics this revision found carried in the Lean
 companion.
 
-\textbf{The evidence.} \texttt{PF/HilbertSchmidtCompact\_r184.lean}:253, with
+\textbf{The evidence.} \nolinkurl{PF/HilbertSchmidtCompact_r184.lean}:253, with
 \texttt{Nat} written for the natural-number type, \texttt{x} for the product and
 \texttt{norm} for the Unicode norm bars:
 \begin{quote}
@@ -166,7 +166,7 @@ companion.
 \texttt{\ \ IsCompactOperator (hsOperator hA)}
 \end{quote}
 with the single hypothesis defined at
-\texttt{PF/HilbertSchmidtL2\_r183.lean}:51 as
+\nolinkurl{PF/HilbertSchmidtL2_r183.lean}:51 as
 \begin{quote}
 \texttt{def HSSummable : Prop :=} \\
 \texttt{\ \ Summable fun p : Nat x Nat => norm (A p.1 p.2) \^{} 2}
@@ -178,13 +178,13 @@ the file does not formalise an integral kernel on $L^2$ of a line or the
 operator $K_C$. And the three-axiom print was not captured in this pass. The
 module is imported by \texttt{PF.lean} (line 1062), carries no \texttt{sorry}
 and no \texttt{axiom} declaration, is recorded \texttt{FAILED (d)} --- one
-unused binder --- in \texttt{codex/PRISTINE\_SWEEP\_2026-12-03.tsv}:909, and its
+unused binder --- in \nolinkurl{codex/PRISTINE_SWEEP_2026-12-03.tsv}:909, and its
 \texttt{olean} sits on the Legion verification tree
-(\texttt{.lake/build/lib/lean/PF/HilbertSchmidtCompact\_r184.olean},
+(\nolinkurl{.lake/build/lib/lean/PF/HilbertSchmidtCompact_r184.olean},
 $626{,}040$ bytes, 2026-12-03), so the module elaborated. What is absent is the
 print: the module appears in neither
-\texttt{codex/OUTCLOSURE\_AXIOM\_CHECK\_2026-12-08.txt} nor
-\texttt{codex/CAPSTONE\_AXIOM\_EVIDENCE\_2026-11-22.txt}. So this entry says
+\nolinkurl{codex/OUTCLOSURE_AXIOM_CHECK_2026-12-08.txt} nor
+\nolinkurl{codex/CAPSTONE_AXIOM_EVIDENCE_2026-11-22.txt}. So this entry says
 what the theorem \emph{states}.
 
 \textbf{Disposition.} The propagator is now defined on
@@ -355,7 +355,7 @@ the same integrand over $\text{Spec}(\mathcal{T}_\infty)$.
 substrate, and the companion's own adjudication of what $\text{ch}_2$ is says no
 such function is available.
 
-\textbf{The evidence.} \texttt{PF/Ch2ThresholdSelection.lean}, \S0 item 7 (lines
+\textbf{The evidence.} \nolinkurl{PF/Ch2ThresholdSelection.lean}, \S0 item 7 (lines
 67--78), which withdraws one of the grounds of its own naming decision, quoted
 with the source's bold removed:
 \begin{quote}
@@ -410,7 +410,7 @@ and the modular-theory box at the end of this chapter sets $\beta_C \to \infty$
 at ``full consciousness ($\text{ch}_2 = 1$)''. For the entanglement reading
 $1 - \mathrm{Tr}(\rho_A^2)$ the bound is a fact; for the Chern--Weil reading the
 normalisation is itself open, since
-\texttt{PF/Ch2ThresholdSelection.lean} \S1(A) records that the form ``still
+\nolinkurl{PF/Ch2ThresholdSelection.lean} \S1(A) records that the form ``still
 carries no number, because the normalizer is not shown finite'' and that
 $[0,1]$ ``needs \texttt{Ch2 $\geq$ 0} as an unsupplied hypothesis''. Under
 neither reading is an infinite norm supported. And the chapter refutes itself
@@ -573,15 +573,15 @@ ended rather than rediscovering them.
 
 \begin{itemize}
 \item \textbf{STATED, and narrower than the use made of it.}
-  \texttt{isCompactOperator\_hsOperator},
-  \texttt{PF/HilbertSchmidtCompact\_r184.lean}:253 --- the one declaration this
+  \nolinkurl{isCompactOperator_hsOperator},
+  \nolinkurl{PF/HilbertSchmidtCompact_r184.lean}:253 --- the one declaration this
   chapter cites. No \texttt{sorry}, no \texttt{axiom}, imported by
   \texttt{PF.lean}:1062, \texttt{olean} present on the Legion verification tree,
   \texttt{FAILED (d)} on one unused binder in the 2026-12-03 pristine sweep, and
   \emph{no captured three-axiom print}, so ``proved'' is reserved. It is about
   $\ell^2(\mathbb{N})$ matrix operators, not the integral kernel $K_C$ (R17.4).
 \item \textbf{CONDITIONAL, and uniqueness rather than existence.}
-  \texttt{T\_infinity\_rigidity}, \texttt{PF/SubstrateRigidity.lean}:1541. A
+  \texttt{T\_infinity\_rigidity}, \nolinkurl{PF/SubstrateRigidity.lean}:1541. A
   C*-algebra with a \texttt{Substrate3Inf} witness is $*$-isomorphic to
   \texttt{TimelessFieldCompletion}; the substrate is rigid under those
   hypotheses, and nothing is claimed to exist. This chapter draws one fact from
@@ -608,7 +608,7 @@ ended rather than rediscovering them.
   in Appendix~\ref{app:software} with no run reported here. The sector the
   section maps onto is also the one the companion's own verdict finds
   unfaithful: \texttt{j3\_pnp\_sector} in
-  \texttt{PF/Referee/ThreeJoinsVerdict\_2026\_12\_03.lean} carries
+  \nolinkurl{PF/Referee/ThreeJoinsVerdict_2026_12_03.lean} carries
   \texttt{ClassP = \{$\emptyset$, Set.univ\}} (line 116), so in the legacy
   encoding the separation holds because the class is the two trivial languages.
 \item \textbf{NOT REACHED --- two orphaned bibliography keys.} With the
@@ -623,7 +623,7 @@ ended rather than rediscovering them.
   real-valued function, and it is retained. The corpus's criterion ---
   $\operatorname{Im}\beta(\alpha) = 0$, together with its strictly stronger
   ternary level-3 partner, the two related for the first time in
-  \texttt{PF/LevelThreeImpliesSelfAdjoint\_2026\_12\_16.lean}, where level 3
+  \nolinkurl{PF/LevelThreeImpliesSelfAdjoint_2026_12_16.lean}, where level 3
   implies reality and the converse is false at $\alpha = 1$ --- governs the
   operator family of Chapter~\ref{ch:spectral_unity}, not $C$. That file is
   untracked work on the Acer box and is not in the push tree.

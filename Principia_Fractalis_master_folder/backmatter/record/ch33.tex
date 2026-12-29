@@ -6,7 +6,7 @@ factor of eleven, an Euler--Maclaurin formula that converges to a value wrong in
 the second decimal, digit counts that do not match their own truncation errors,
 and a set of runtimes and precisions attached to computations that were never
 run. A correction pass dated 2026-10-03 repaired four of these in the working
-manuscript (\texttt{Principia\_Fractalis\_master\_folder/chapters/ch33\_numerical\_methods.tex});
+manuscript (\nolinkurl{Principia_Fractalis_master_folder/chapters/ch33_numerical_methods.tex});
 it never reached the published text, which is byte-identical to the 2025-11-08
 baseline and in which \texttt{grep 2026-10-03} returns nothing. Those four are
 re-landed here as R33.2, R33.5, R33.6 and R33.9, each recomputed independently
@@ -40,7 +40,7 @@ appears. The book's own Part~VII opening states 50-digit precision for the
 \emph{``Verified''.} Recomputation at any precision is numerical evidence. It is
 not the standard this project applies to the Lean companion, which is the
 \texttt{PRISTINE} gate of
-\texttt{PF\_Lean4\_Code/scripts/pristine\_gate.sh}: (a)~the \texttt{olean} is
+\nolinkurl{PF_Lean4_Code/scripts/pristine_gate.sh}: (a)~the \texttt{olean} is
 current by Lake's content hash, (b)~\texttt{\#print axioms} is contained in
 $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$, (c)~no
 \texttt{sorry}, \texttt{native\_decide} or \texttt{axiom} in code, (d)~no dead
@@ -437,7 +437,7 @@ are unchanged.
 
 \textbf{The defect.} All four point at the wrong chapter, a residue of
 renumbering. $H_P$ and $H_{NP}$ do not occur in Chapter~17 at all (zero matches
-in \texttt{ch17\_operator\_theory.tex}); they occur 70 times in
+in \nolinkurl{ch17_operator_theory.tex}); they occur 70 times in
 Chapter~\ref{ch:p-vs-np}. The $\ch_2$ bundle functional is defined in
 Chapter~\ref{ch:consciousness}, not Chapter~5, which is the Peixoto chapter. The
 code examples are Chapter~\ref{ch:software}; Chapter~31 is the IIT chapter. The

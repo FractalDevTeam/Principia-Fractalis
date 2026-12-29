@@ -46,24 +46,24 @@ any $C^*$-algebra $A$ satisfying the four-clause
 \texttt{Substrate3Inf} predicate (matrix-block tower with unique
 tracial state), $A$ is $*$-isomorphic to
 \texttt{TimelessFieldCompletion}. Formalized as
-\texttt{PrincipiaTractalis.SubstrateRigidity.T\_infinity\_rigidity}
-in \texttt{PF/SubstrateRigidity.lean}; paired with the K-theoretic
+\nolinkurl{PrincipiaTractalis.SubstrateRigidity.T_infinity_rigidity}
+in \nolinkurl{PF/SubstrateRigidity.lean}; paired with the K-theoretic
 $\alpha$-obstruction from the 2026-07 arc (r123, r332) in the joint
 statement paper
-\texttt{Papers/pf\_substrate\_rigidity\_alpha\_obstruction\_2026-09-10.tex}.
+\nolinkurl{Papers/pf_substrate_rigidity_alpha_obstruction_2026-09-10.tex}.
 This is the first Lean~4 formalization of Glimm's~1960 UHF
 classification specialised to supernatural number $3^\infty$.
 \item \textbf{$R_f$ bridge to \texttt{riemannZeta}}
 (Ch.~\ref{ch:resonance}): the atomic identity
-\texttt{fractalResonance\_alpha\_zero\_eq\_riemannZeta}
-(\texttt{PF/Consciousness/FractalResonance.lean}) connects the
+\nolinkurl{fractalResonance_alpha_zero_eq_riemannZeta}
+(\nolinkurl{PF/Consciousness/FractalResonance.lean}) connects the
 $\alpha = 0$ Dirichlet-series form of $R_f$ to mathlib's
 analytically-continued \texttt{riemannZeta} on $\operatorname{Re} s
 > 1$.
 \item \textbf{$R_f$ analytic continuation at $\alpha = 0$}
 (Ch.~\ref{ch:resonance}, Prop.~3.4(2)-(3) special case):
-\texttt{exists\_analytic\_continuation\_fractalResonance\_alpha\_zero}
-and \texttt{fractalResonance\_alpha\_zero\_residue\_one} witness the
+\nolinkurl{exists_analytic_continuation_fractalResonance_alpha_zero}
+and \nolinkurl{fractalResonance_alpha_zero_residue_one} witness the
 $\alpha = 0$ meromorphic extension to $\mathbb{C} \setminus \{1\}$
 with simple pole of residue~1. The $\alpha \ne 0$ case is a genuine
 open research problem in the corpus and is deliberately not stated
@@ -96,7 +96,7 @@ row~7 of the ToE meta-capstone table previously described
 \texttt{Clay\_NavierStokes\_Standard PF\_NSEncodingSubstrate} as
 ``discharged'' and as reproducing the classical NS statement. It is neither;
 it is vacuous, and
-\texttt{PF/Referee/NavierStokesCapstoneDisclosure\_2026\_11\_21.lean} proves so
+\nolinkurl{PF/Referee/NavierStokesCapstoneDisclosure_2026_11_21.lean} proves so
 in the kernel. Both entries now state the vacuity and name the faithful
 encoding over which the same contract \emph{is} Fefferman's statement.
 
@@ -105,7 +105,7 @@ substantively closed at Young $L^1 \star L^2 \to L^2$'' is withdrawn. What is
 closed on that axis is the Young convolution bound itself and the 2D results.
 What is \textbf{open} is Fefferman~(A): global existence and smoothness for
 unforced 3D Navier--Stokes. It is reduced, not closed --- see
-\texttt{Fefferman2000\_Faithful\_Slots\_2026\_11\_21.lean} for the three-slot
+\nolinkurl{Fefferman2000_Faithful_Slots_2026_11_21.lean} for the three-slot
 reduction, in which local existence and BKM continuation are classical and the
 uniform-in-$T$ vorticity bound is the open estimate.
 
@@ -115,7 +115,7 @@ Current measured state: \textbf{10{,}862} Lean modules, of which
 \textbf{9{,}497} are compiled; substantive (non-march-panel) modules
 \textbf{5{,}955 of 5{,}956}; march panels \textbf{3{,}542 of 4{,}906}. The
 sole remaining substantive module is
-\texttt{PF/Analytic/Box900Bridge\_t14p5.lean}, which is not defective --- it
+\nolinkurl{PF/Analytic/Box900Bridge_t14p5.lean}, which is not defective --- it
 imports all 228 \texttt{RiemannXiBox900Panels} modules and is blocked on
 compute alone.
 
@@ -128,7 +128,7 @@ Adding \texttt{globs = ["PF.+"]} exposed them. The last clean full
 change.
 
 Independently of the build, the per-chapter citation gate
-(\texttt{codex/chapter\_lean\_gate.py}) reports, at 2026-11-24 over all 56
+(\nolinkurl{codex/chapter_lean_gate.py}) reports, at 2026-11-24 over all 56
 manuscript files: \textbf{778} cited Lean tokens, \textbf{428} of them PF
 theorem citations, and \textbf{428 of 428 resident in compiled modules} ---
 zero citations to an uncompiled module.
@@ -143,10 +143,10 @@ algebraic identities into one kernel-clean citation. See
 \begin{itemize}
 \item \textbf{NS substantively closed at Young L$^1 \star$ L$^2 \to$ L$^2$}
       (three residuals: pointwise Cauchy--Schwarz, Fubini--Tonelli swap,
-      integrable constant pull), via mathlib \texttt{ENNReal.lintegral\_mul\_le\_Lp\_mul\_Lq}
-      at $p = q = 2$ + \texttt{lintegral\_const\_mul''} + \texttt{MeasureTheory.lintegral\_lintegral\_swap}.
+      integrable constant pull), via mathlib \nolinkurl{ENNReal.lintegral_mul_le_Lp_mul_Lq}
+      at $p = q = 2$ + \texttt{lintegral\_const\_mul''} + \nolinkurl{MeasureTheory.lintegral_lintegral_swap}.
       The convolution squared bound
-      \texttt{convolution\_squared\_le\_L1\_sq\_mul\_L2\_sq} now holds unconditionally
+      \nolinkurl{convolution_squared_le_L1_sq_mul_L2_sq} now holds unconditionally
       under natural hypotheses.
 \item \textbf{RH 4 of 5 Dirichlet-1858 sub-ingredients closed} kernel-clean
       (Abel bridge via r275; analytic continuation + identity-template
@@ -154,8 +154,8 @@ algebraic identities into one kernel-clean citation. See
       of conditional convergence + universal-$s$ construction remain
       open and are both mathlib-upstreamable.
 \item \textbf{Hodge CY4 all three $(p,p)$ slices} + worked quintic 4-fold
-      instance kernel-clean via \texttt{hodge\_CY4\_full\_discharge\_at\_11/22/33}
-      from \texttt{PF/HodgeDim4CY4Substrate.lean}. Only Voisin 2007 R2 direction
+      instance kernel-clean via \nolinkurl{hodge_CY4_full_discharge_at_11/22/33}
+      from \nolinkurl{PF/HodgeDim4CY4Substrate.lean}. Only Voisin 2007 R2 direction
       remains open at the general-quintic branch.
 \item \textbf{BSD 10-curve rank-$\geq$1 LMFDB bundle} at HEAD: $E_{37.\text{a}1}$,
       $E_{43.\text{a}1}$, $E_{53.\text{a}1}$, $E_{61.\text{a}1}$,
@@ -177,7 +177,7 @@ algebraic identities into one kernel-clean citation. See
       conjunct is \texttt{rfl}, the Nonempty conjunct is
       \texttt{Nat.succ\_pos}, the distinctional conjunct uses
       \texttt{Fintype.card\_congr} on \texttt{Equiv.cast}. Discharged;
-      pivot to \texttt{YMContinuumLimit\_DeepSubstantiveCore} demanding
+      pivot to \nolinkurl{YMContinuumLimit_DeepSubstantiveCore} demanding
       \texttt{ProbabilityMeasure}~$\mathbb{R}$ sequence convergence
       (physical anchor: Wilson SU(2) plaquette $\langle P \rangle \approx 0.613$).
 \item \textbf{NS Clay-standard on the substrate encoding is VACUOUS
@@ -192,7 +192,7 @@ algebraic identities into one kernel-clean citation. See
         algebraic bound --- the Hadamard product is submultiplicative, so it
         holds for every $n$ at $K = 1$, and it is free for the genuine
         $(\omega\cdot\nabla)u$ too by the operator-norm inequality.
-        \texttt{PF/Referee/NavierStokesCapstoneDisclosure\_2026\_11\_21.lean}
+        \nolinkurl{PF/Referee/NavierStokesCapstoneDisclosure_2026_11_21.lean}
         proves \texttt{Clay\_NavierStokes\_Standard PF\_NSEncodingSubstrate
         $\leftrightarrow$ True}, and supplies the encoding that does carry
         content: over \texttt{PF\_NSEncodingFaithful} the same contract is
@@ -218,12 +218,12 @@ algebraic identities into one kernel-clean citation. See
       the geometric-series lemma. The cascade identity itself is
       genuine and worth keeping: $Z/S = 2/3$, so
       $\sum_n (2/3)^n = (1 - 2/3)^{-1} = 3$, kernel-verified as
-      \texttt{cascade\_geometric\_series\_value}. What is false is
+      \nolinkurl{cascade_geometric_series_value}. What is false is
       calling that a Poincar\'e discharge.
-      \texttt{PF/Referee/ToECapstoneVacuityDisclosure\_2026\_11\_22.lean}
-      proves \texttt{poincare\_contract\_unfolds\_to\_series\_identity}
-      and \texttt{PF\_PoincareEncoding.SmoothThreeManifold} $=
-      \mathbb{R}$ by \texttt{rfl}; \texttt{BookClaimLedger\_2026\_11\_21}
+      \nolinkurl{PF/Referee/ToECapstoneVacuityDisclosure_2026_11_22.lean}
+      proves \nolinkurl{poincare_contract_unfolds_to_series_identity}
+      and \nolinkurl{PF_PoincareEncoding.SmoothThreeManifold} $=
+      \mathbb{R}$ by \texttt{rfl}; \nolinkurl{BookClaimLedger_2026_11_21}
       records the entry as ``TRUE, and NOT the Poincar\'e conjecture''.
       Perelman remains exactly what this manuscript says elsewhere ---
       a settled \emph{external} anchor fixing
@@ -240,12 +240,12 @@ algebraic identities into one kernel-clean citation. See
       corrected 2026-11-24, the entry previously read ``in flight'');
       $n = 3$ (mathlib \texttt{fermatLastTheoremThree}); and all
       $n \geq 3$ with $3 \mid n \lor 4 \mid n$ via
-      \texttt{FermatLastTheoremFor.mono} lifting those two exponents.
+      \nolinkurl{FermatLastTheoremFor.mono} lifting those two exponents.
       \emph{Vacuous:} the typed Standard contract, because
       \texttt{PF\_FermatEncoding} sets \texttt{holds \_ := True} and the
       capstone's proof is \texttt{intro \_n \_h; trivial}. The
       disclosure is kernel-explicit in
-      \texttt{standard\_fermat\_at\_pf\_encoding\_iff}, which proves
+      \nolinkurl{standard_fermat_at_pf_encoding_iff}, which proves
       \texttt{Standard\_FermatLastTheorem\_Standard PF\_FermatEncoding}
       $\leftrightarrow$ \texttt{True}. The four genuine sub-conjuncts
       are untouched by this correction.
@@ -261,7 +261,7 @@ algebraic identities into one kernel-clean citation. See
       $\alpha_{\text{RH}} \cdot \alpha_{\text{NS}} = \alpha_{\text{NS}} + \alpha_{\text{BSD}}$,
       $\alpha_{\text{RH}} \cdot \alpha_{\text{YM}} = 3$.
       Each discharged axiom-free via existing theorems in
-      \texttt{PF/CrossMillenniumSharedInvariants.lean}.
+      \nolinkurl{PF/CrossMillenniumSharedInvariants.lean}.
 \item \textbf{CI gate repaired.} Verify workflow had 1,223 total runs
       with 0 successes before 2026-11-16 due to two stacked bugs:
       (i)~\texttt{cancel-in-progress: true} keyed only on
@@ -310,19 +310,19 @@ theorems into one citable meta-theorem.
 \midrule
 Ch~\ref{ch:numbers}
 & Base-3 arithmetic; digital-sum invariants.
-& \texttt{PrincipiaTractalis.Consciousness.digitalSum3\_one}, \texttt{digitalSum3\_two}, \texttt{digitalSum3\_three}, \texttt{digitalSum3\_four} (in \texttt{PF/Consciousness/FractalResonance.lean}).
+& \nolinkurl{PrincipiaTractalis.Consciousness.digitalSum3_one}, \texttt{digitalSum3\_two}, \texttt{digitalSum3\_three}, \texttt{digitalSum3\_four} (in \nolinkurl{PF/Consciousness/FractalResonance.lean}).
 & --- \\
 Ch~\ref{ch:complex}
 & Complex analysis; $\Phi$-bridge.
-& \texttt{PrincipiaTractalis.Consciousness.ch2\_phi\_bridge\_state\_holds}; \texttt{ch2\_phi\_bridge\_universal\_form\_unsatisfiable} (in \texttt{PF/Consciousness/Ch2PhiBridgeDischarge.lean}).
+& \nolinkurl{PrincipiaTractalis.Consciousness.ch2_phi_bridge_state_holds}; \nolinkurl{ch2_phi_bridge_universal_form_unsatisfiable} (in \nolinkurl{PF/Consciousness/Ch2PhiBridgeDischarge.lean}).
 & --- \\
 Ch~\ref{ch:resonance}
 & Fractal resonance function $R_f$; $\zeta$-bridge and $\alpha = 0$ analytic continuation.
-& \texttt{PrincipiaTractalis.Consciousness.chapter\_three\_headline}; \texttt{fractalResonance\_convergent\_of\_re\_gt\_one}; \texttt{fractalResonance\_alpha\_zero}; \texttt{fractalResonance\_alpha\_zero\_eq\_riemannZeta} (2026-09-12); \texttt{exists\_analytic\_continuation\_fractalResonance\_alpha\_zero} (2026-09-12); \texttt{fractalResonance\_alpha\_zero\_residue\_one} (2026-09-12) (all in \texttt{PF/Consciousness/FractalResonance.lean}).
+& \nolinkurl{PrincipiaTractalis.Consciousness.chapter_three_headline}; \nolinkurl{fractalResonance_convergent_of_re_gt_one}; \nolinkurl{fractalResonance_alpha_zero}; \nolinkurl{fractalResonance_alpha_zero_eq_riemannZeta} (2026-09-12); \nolinkurl{exists_analytic_continuation_fractalResonance_alpha_zero} (2026-09-12); \nolinkurl{fractalResonance_alpha_zero_residue_one} (2026-09-12) (all in \nolinkurl{PF/Consciousness/FractalResonance.lean}).
 & --- \\
 Ch~\ref{ch:timeless-field}
 & Timeless Field substrate; K-theory inhabitation; partial-trace projective compatibility; \textbf{substrate rigidity} (Glimm $3^\infty$ classification, 2026-09-12).
-& \texttt{PrincipiaTractalis.TimelessField.ktheory\_dim\_matches\_hilbert\_dim}; \texttt{PrincipiaTractalis.TimelessField.partialTraceMorphism\_projective\_compatible}; \texttt{PrincipiaTractalis.SubstrateRigidity.T\_infinity\_rigidity} (in \texttt{PF/SubstrateRigidity.lean}, 2026-09-12; joint statement paper \texttt{Papers/pf\_substrate\_rigidity\_alpha\_obstruction\_2026-09-10.tex}).
+& \nolinkurl{PrincipiaTractalis.TimelessField.ktheory_dim_matches_hilbert_dim}; \nolinkurl{PrincipiaTractalis.TimelessField.partialTraceMorphism_projective_compatible}; \nolinkurl{PrincipiaTractalis.SubstrateRigidity.T_infinity_rigidity} (in \nolinkurl{PF/SubstrateRigidity.lean}, 2026-09-12; joint statement paper \nolinkurl{Papers/pf_substrate_rigidity_alpha_obstruction_2026-09-10.tex}).
 & Y \\
 Ch~\ref{ch:peixoto}
 & Peixoto's theorem; structural stability.
@@ -330,19 +330,19 @@ Ch~\ref{ch:peixoto}
 & --- \\
 Ch~\ref{ch:consciousness}
 & Consciousness sheaf; second Chern character $\text{ch}_2$; crystallisation threshold $0.95$.
-& \texttt{QuantumClassicalDecoherenceThreshold.threshold\_ch2\_eq\_zero\_point\_95}; \texttt{decoherence\_threshold\_capstone}.
+& \nolinkurl{QuantumClassicalDecoherenceThreshold.threshold_ch2_eq_zero_point_95}; \nolinkurl{decoherence_threshold_capstone}.
 & Y \\
 Ch~\ref{ch:constants}
 & $\alpha$-rigidity skeleton; cross-Millennium invariants.
-& \texttt{CrossMillenniumDerivedConsequences.alpha\_system\_rigidity}; \texttt{CrossMillenniumSharedInvariants} (11 identities).
+& \nolinkurl{CrossMillenniumDerivedConsequences.alpha_system_rigidity}; \nolinkurl{CrossMillenniumSharedInvariants} (11 identities).
 & Y \\
 Ch~\ref{ch:field-equations}
 & Field equations; $\Lambda_{\text{eff}}$ typed PDE.
-& \texttt{Wave58.Ch08FieldEquationsConcrete.darkEnergyDensity\_in\_bracket}.
+& \nolinkurl{Wave58.Ch08FieldEquationsConcrete.darkEnergyDensity_in_bracket}.
 & Y \\
 Ch~\ref{ch:spectral_unity}
 & Spectral unity across axes.
-& Consumed by per-axis Millennium files; see \texttt{PF/SpectralGap.lean} and the cross-Millennium $\alpha$-invariants of \texttt{CrossMillenniumSharedInvariants}.
+& Consumed by per-axis Millennium files; see \texttt{PF/SpectralGap.lean} and the cross-Millennium $\alpha$-invariants of \nolinkurl{CrossMillenniumSharedInvariants}.
 & --- \\
 Ch~\ref{ch:hydrodynamic}
 & Hydrodynamic / NS background.
@@ -350,7 +350,7 @@ Ch~\ref{ch:hydrodynamic}
 & --- \\
 Ch~\ref{ch:geometric_unity}
 & Geometric Unity; Weinstein-GU rescue; BRST $H^2 = 78 = \dim E_6$.
-& \texttt{WeinsteinGUResonantRescue.weinstein\_GU\_rescued\_capstone}; \texttt{brst\_H2\_sm\_decomposition}.
+& \nolinkurl{WeinsteinGUResonantRescue.weinstein_GU_rescued_capstone}; \nolinkurl{brst_H2_sm_decomposition}.
 & Y \\
 Ch~\ref{ch:qft-consciousness}
 & QFT / consciousness bridge.
@@ -405,47 +405,47 @@ The six unsolved Clay axes plus the Perelman anchor.
 \midrule
 Ch~\ref{ch:riemann-hypothesis} (RH)
 & Four Hilbert-P\'olya formulations collapse; $\alpha_{\text{RH}} = 3/2$.
-& \texttt{HilbertPolyaIdentificationPrecise.hilbert\_polya\_implies\_RH}; \texttt{HilbertPolyaIdentificationPrecise.hilbert\_polya\_formulations\_equivalent}.
+& \nolinkurl{HilbertPolyaIdentificationPrecise.hilbert_polya_implies_RH}; \nolinkurl{HilbertPolyaIdentificationPrecise.hilbert_polya_formulations_equivalent}.
 & Y \\
 Ch~\ref{ch:riemann-hypothesis} (RH, \textbf{V2})
 & Sixth-axis V2 refactor (V2.1.1); twelve-parameter V1 signature reduced to two; 9 of 10 V1 hypotheses concretely discharged axiom-free; only \texttt{surjectivity} Prop exposed.
-& \texttt{PF.Referee.RHCapstoneTypedBridgeV2.PF\_RH\_capstone\_yields\_Clay\_RH\_standardV2}; \texttt{PF\_RH\_capstoneV2\_implies\_V1\_via\_pinned}; \texttt{PF\_RH\_V2\_refereeScope\_holds}.
+& \nolinkurl{PF.Referee.RHCapstoneTypedBridgeV2.PF_RH_capstone_yields_Clay_RH_standardV2}; \nolinkurl{PF_RH_capstoneV2_implies_V1_via_pinned}; \nolinkurl{PF_RH_V2_refereeScope_holds}.
 & --- \\
 Ch~\ref{ch:p-vs-np} (P vs NP)
 & Enum-to-class separation bridge $\leftrightarrow$ literal $P \ne NP$; $\alpha_{P\text{vs}NP} = 5/4$.
-& \texttt{PNPClassSeparationPrecisionBridge.enum\_to\_class\_separation\_bridge\_iff\_literal\_P\_neq\_NP}.
+& \nolinkurl{PNPClassSeparationPrecisionBridge.enum_to_class_separation_bridge_iff_literal_P_neq_NP}.
 & Y \\
 Ch~\ref{ch:p-vs-np} (P vs NP, \textbf{V2})
 & Bool-valued carrier refactor (V2.1.0); Iff-vs-Bool defect closed; Cook 1971 $P \subseteq NP$ on Bool carrier.
-& \texttt{PF.TuringEncoding.PNPClassSeparationCarrierV2.class\_P\_subset\_class\_NP\_V2}; \texttt{enum\_to\_class\_separation\_bridge\_V2\_iff\_literal\_P\_neq\_NP\_V2}; \texttt{pnp\_carrier\_V2\_referee\_scope\_capstone}.
+& \nolinkurl{PF.TuringEncoding.PNPClassSeparationCarrierV2.class_P_subset_class_NP_V2}; \nolinkurl{enum_to_class_separation_bridge_V2_iff_literal_P_neq_NP_V2}; \nolinkurl{pnp_carrier_V2_referee_scope_capstone}.
 & --- \\
 Ch~\ref{ch:p-vs-np} (P vs NP, \textbf{V3})
 & TMConfig wiring refactor (V2.1.1); V2 \texttt{computability~:~True} placeholder replaced by Ch~21~\S2 prime-power G\"odel numbering with \texttt{encodeConfig\_positive} constraint; Cook 1971 re-ported on V3 carrier.
-& \texttt{PF.TuringEncoding.PNPClassSeparationCarrierV3.class\_P\_subset\_class\_NP\_V3}; \texttt{enum\_to\_class\_separation\_bridge\_V3\_iff\_literal\_P\_neq\_NP\_V3}; \texttt{pnp\_carrier\_V3\_referee\_scope\_capstone}.
+& \nolinkurl{PF.TuringEncoding.PNPClassSeparationCarrierV3.class_P_subset_class_NP_V3}; \nolinkurl{enum_to_class_separation_bridge_V3_iff_literal_P_neq_NP_V3}; \nolinkurl{pnp_carrier_V3_referee_scope_capstone}.
 & --- \\
 Ch~\ref{ch:navier-stokes} (NS)
-& NS-3D substrate-level smoothness via $\alpha$-rigidity composite; Wave 33 \texttt{UniformHadamardBoundAllN} discharged.
-& \texttt{PF.NavierStokes.NSSmoothnessProofAttemptViaAlphaRigidity.ns\_smoothness\_composite\_substrate\_discharge}; \texttt{PF.NavierStokes.NSPDETypedUpgrade.UniformHadamardBoundAllN\_substrate\_clause}.
+& NS-3D substrate-level smoothness via $\alpha$-rigidity composite; Wave 33 \nolinkurl{UniformHadamardBoundAllN} discharged.
+& \nolinkurl{PF.NavierStokes.NSSmoothnessProofAttemptViaAlphaRigidity.ns_smoothness_composite_substrate_discharge}; \nolinkurl{PF.NavierStokes.NSPDETypedUpgrade.UniformHadamardBoundAllN_substrate_clause}.
 & Y \\
 Ch~\ref{ch:navier-stokes} (NS, \textbf{V2})
 & Literal Beale-Kato-Majda 1984 fifth conjunct (V2.1.0); trivial \texttt{True} placeholder replaced.
-& \texttt{PF.NavierStokes.NS3DRegularitySolutionV2.pf\_NS\_chain\_yields\_typed\_regularityV2}; \texttt{PF\_NS\_capstone\_yields\_Clay\_NavierStokes\_standardV2}; \texttt{NS3DRegularitySolutionV2\_implies\_V1}.
+& \nolinkurl{PF.NavierStokes.NS3DRegularitySolutionV2.pf_NS_chain_yields_typed_regularityV2}; \nolinkurl{PF_NS_capstone_yields_Clay_NavierStokes_standardV2}; \nolinkurl{NS3DRegularitySolutionV2_implies_V1}.
 & --- \\
 Ch~\ref{ch:yang-mills} (YM)
 & Infinite-dim mass gap $\Delta = 3/2$ on $\ell^2$; $\alpha_{\text{YM}} = 2$.
-& \texttt{YM\_ContinuumMassGapInfDimWitness.ym\_continuum\_mass\_gap\_three\_halves}; \texttt{YM\_WightmanContinuumGapsTypedUpgrade}.
+& \nolinkurl{YM_ContinuumMassGapInfDimWitness.ym_continuum_mass_gap_three_halves}; \nolinkurl{YM_WightmanContinuumGapsTypedUpgrade}.
 & Y \\
 Ch~\ref{ch:yang-mills} (YM, \textbf{V2})
 & Inf-dim $\ell^2(\mathbb{R})$ continuum carrier + 4-dim Gaussian OS measure (V2.1.0).
-& \texttt{PF.YM\_ContinuumWightmanV2.PF\_YM\_capstone\_yields\_Clay\_YangMillsMassGap\_standardV2}; \texttt{PF\_YMEncodingV2\_gaugeGroup\_eq\_L2RInf}; \texttt{PF\_YMEncodingV2\_massGap\_canonical}.
+& \nolinkurl{PF.YM_ContinuumWightmanV2.PF_YM_capstone_yields_Clay_YangMillsMassGap_standardV2}; \nolinkurl{PF_YMEncodingV2_gaugeGroup_eq_L2RInf}; \nolinkurl{PF_YMEncodingV2_massGap_canonical}.
 & --- \\
 Ch~\ref{ch:birch-swinnerton-dyer} (BSD)
 & Fin~6 LMFDB-restricted concordance + rank-1 Heegner cascade on $E_{37.\text{a}1}$ and $E_{43.\text{a}1}$.
-& \texttt{BSD\_HeegnerRank1Proof.bsd\_rank\_one\_E37a1\_via\_heegner\_and\_GZ\_K}; \texttt{BSD\_HeegnerRank1ProofE43a1.bsd\_rank\_one\_E43a1\_via\_heegner\_and\_GZ\_K}; \texttt{BSD\_LSeriesAbsConvergenceDischarge}; \texttt{BSD\_WilesModularityAnalyticContinuationDischarge}.
+& \nolinkurl{BSD_HeegnerRank1Proof.bsd_rank_one_E37a1_via_heegner_and_GZ_K}; \nolinkurl{BSD_HeegnerRank1ProofE43a1.bsd_rank_one_E43a1_via_heegner_and_GZ_K}; \nolinkurl{BSD_LSeriesAbsConvergenceDischarge}; \nolinkurl{BSD_WilesModularityAnalyticContinuationDischarge}.
 & Y \\
 Ch~\ref{ch:birch-swinnerton-dyer} (BSD, \textbf{V2})
 & \texttt{WeierstrassCurve $\mathbb{Q}$} universal carrier replaces V1 $\text{Fin}\,6$ (V2.1.0); ranks routed through structurally distinct typed Props.
-& \texttt{PF.Referee.BSDCapstoneTypedBridgeV2.PF\_BSD\_capstone\_yields\_Clay\_BSD\_standardV2}; \texttt{algebraicRankV2\_routed\_via\_RankWitnessTyped}; \texttt{analyticRankV2\_routed\_via\_SelmerRankEquals}; \texttt{PF\_BSD\_capstoneV2\_implies\_V1}.
+& \nolinkurl{PF.Referee.BSDCapstoneTypedBridgeV2.PF_BSD_capstone_yields_Clay_BSD_standardV2}; \nolinkurl{algebraicRankV2_routed_via_RankWitnessTyped}; \nolinkurl{analyticRankV2_routed_via_SelmerRankEquals}; \nolinkurl{PF_BSD_capstoneV2_implies_V1}.
 & --- \\
 Ch~\ref{ch:birch-swinnerton-dyer} (BSD, \textbf{Two exact rank-$0$ curves via Fermat descent}, 2026-10-17 + 2026-11-14)
 & Both rational $2$-isogenies of the congruent-number curve $E_1$ at
@@ -460,30 +460,30 @@ classical infinite descent.
 & \texttt{Principia\allowbreak{}Tractalis.\allowbreak{}Ch24Descent\allowbreak{}RatBridge20261017.\allowbreak{}Ecurve\_\allowbreak{}rank\_\allowbreak{}eq\_\allowbreak{}zero}
 (for $y^2 = x^3 + x$, mathlib's
 \texttt{not\_fermat\_42}~--- sum form);
-\texttt{PrincipiaTractalis.Ch24DescentSubRatBridge20261114.Ecurve32a2\_rank\_eq\_zero}
+\nolinkurl{PrincipiaTractalis.Ch24DescentSubRatBridge20261114.Ecurve32a2_rank_eq_zero}
 (for $y^2 = x^3 - x$, this corpus's \texttt{PF.not\_fermat\_42\_sub}~---
 difference form, staged for mathlib as
 \href{https://github.com/leanprover-community/mathlib4/pull/46025}{PR
 \#46025}, closed unmerged 2026-11-15).
-Supporting: \texttt{fermat42Double\_impossible\_unconditional}
+Supporting: \nolinkurl{fermat42Double_impossible_unconditional}
 (2026-11-14 full-day descent for $2a^2 = s^4 + t^4$).
 & --- \\
 Ch~\ref{ch:birch-swinnerton-dyer} (BSD, \textbf{Bounded encoding} + tree-state diagnostic, 2026-09-12)
-& \textbf{Two-rank-witness encoding} paired with \textbf{tree-completeness asymmetry diagnostics.} The encoding carries two independent rank-lower-bound fields with typed evidence; the diagnostics report that the current Lean tree exposes \texttt{RankWitnessTyped}-shape algebraic evidence via the Heegner cascade but no kernel-verified analytic-rank machinery. \emph{Not a Clay discharge; not a BSD proof; not a BSD gap on \(E_{37.a1}\).} The diagnostic theorems measure LEAN TREE state, not curve arithmetic: \texttt{RankWitnessTyped $E$ 1} ignores $E$ and reduces to $\exists$ one nonzero rational; \texttt{r\_an\_lb = 0} records absent tree machinery, not analytic rank zero (LMFDB records analytic rank of $E_{37.a1}$ equal to 1). Matches book Ch.~\ref{ch:birch-swinnerton-dyer} post-2026-07-31 falsification-cascade scoping: BSD remains open, Mestre--Nagao is the surviving substrate signal (\texttt{PF/EllipticTrace\_r194.lean}).
-& Structural: \texttt{PrincipiaTractalis.BSD.BoundedEncoding.StandardBSDEncoding\_Bounded}; \texttt{no\_analytic\_rank\_ge\_one\_evidence\_yet}; \texttt{bounded\_witness\_forces\_analytic\_zero}; \texttt{bounded\_encoding\_projectionAsymmetry\_from\_algebraic\_lb}; \texttt{bounded\_encoding\_ClayPredicate\_falsifiable\_via\_algebraic\_lb}. Tree-state diagnostics on $E_{37.a1}$: \texttt{treeStateInstance\_E37a1}; \texttt{boundedEncoding\_projectionAsymmetry\_at\_E37a1}; \texttt{boundedEncoding\_ClayPredicate\_falsified\_by\_treeAsymmetry} (all in \texttt{PF/BSD\_BoundedEncodingHonest.lean}; charter \texttt{codex/BSD\_HONEST\_REWRITE\_CHARTER\_2026-09-12.md}). Provenance aliases for the original commit-\texttt{b00cf776} names \texttt{bounded\_encoding\_exhibits\_bsd\_gap} and \texttt{bounded\_Clay\_BSD\_not\_provable\_under\_populated\_algebraic}, and for the original commit-\texttt{146c153d} names \texttt{witness\_E37a1}, \texttt{sigmaWitness\_E37a1}, \texttt{bounded\_encoding\_gap\_at\_E37a1}, \texttt{bounded\_Clay\_BSD\_fails\_unconditionally}, all retained as \texttt{@[deprecated]} (the pre-reclassification names were overclaims; see file docstring \S Epistemic Status).
+& \textbf{Two-rank-witness encoding} paired with \textbf{tree-completeness asymmetry diagnostics.} The encoding carries two independent rank-lower-bound fields with typed evidence; the diagnostics report that the current Lean tree exposes \texttt{RankWitnessTyped}-shape algebraic evidence via the Heegner cascade but no kernel-verified analytic-rank machinery. \emph{Not a Clay discharge; not a BSD proof; not a BSD gap on \(E_{37.a1}\).} The diagnostic theorems measure LEAN TREE state, not curve arithmetic: \texttt{RankWitnessTyped $E$ 1} ignores $E$ and reduces to $\exists$ one nonzero rational; \texttt{r\_an\_lb = 0} records absent tree machinery, not analytic rank zero (LMFDB records analytic rank of $E_{37.a1}$ equal to 1). Matches book Ch.~\ref{ch:birch-swinnerton-dyer} post-2026-07-31 falsification-cascade scoping: BSD remains open, Mestre--Nagao is the surviving substrate signal (\nolinkurl{PF/EllipticTrace_r194.lean}).
+& Structural: \nolinkurl{PrincipiaTractalis.BSD.BoundedEncoding.StandardBSDEncoding_Bounded}; \nolinkurl{no_analytic_rank_ge_one_evidence_yet}; \nolinkurl{bounded_witness_forces_analytic_zero}; \nolinkurl{bounded_encoding_projectionAsymmetry_from_algebraic_lb}; \nolinkurl{bounded_encoding_ClayPredicate_falsifiable_via_algebraic_lb}. Tree-state diagnostics on $E_{37.a1}$: \texttt{treeStateInstance\_E37a1}; \nolinkurl{boundedEncoding_projectionAsymmetry_at_E37a1}; \nolinkurl{boundedEncoding_ClayPredicate_falsified_by_treeAsymmetry} (all in \nolinkurl{PF/BSD_BoundedEncodingHonest.lean}; charter \nolinkurl{codex/BSD_HONEST_REWRITE_CHARTER_2026-09-12.md}). Provenance aliases for the original commit-\texttt{b00cf776} names \nolinkurl{bounded_encoding_exhibits_bsd_gap} and \nolinkurl{bounded_Clay_BSD_not_provable_under_populated_algebraic}, and for the original commit-\texttt{146c153d} names \texttt{witness\_E37a1}, \texttt{sigmaWitness\_E37a1}, \nolinkurl{bounded_encoding_gap_at_E37a1}, \nolinkurl{bounded_Clay_BSD_fails_unconditionally}, all retained as \texttt{@[deprecated]} (the pre-reclassification names were overclaims; see file docstring \S Epistemic Status).
 & --- \\
 Ch~\ref{ch:hodge-conjecture} (Hodge)
 & General-surface substrate; multi-substrate extension; Voisin~2007 obstruction isolated.
-& \texttt{Voisin2007GeneralQuinticPrecision.hodge\_clay\_gap\_isolated\_to\_voisin\_2007}; \texttt{VoisinObstructionTypedUpgrade}.
+& \nolinkurl{Voisin2007GeneralQuinticPrecision.hodge_clay_gap_isolated_to_voisin_2007}; \nolinkurl{VoisinObstructionTypedUpgrade}.
 & Y \\
 Ch~\ref{ch:hodge-conjecture} (Hodge, \textbf{V2})
 & Strict V1 strengthening (V2.1.0); real Chow dim-1 + abelian-3-fold + Dwork pencil branches discharged.
-& \texttt{PF.AlgebraicGeometry.HodgeAlgebraicRepresentationV2.HodgeAlgebraicRepresentationV2\_holds\_on\_dim\_one\_branch}; \texttt{HodgeAlgebraicRepresentationV2\_holds\_on\_abelian\_threefold\_branch}; \texttt{HodgeAlgebraicRepresentationV2\_holds\_on\_dwork\_pencil\_branch}; \texttt{hodgeAlgebraicRepresentationV2\_capstone}; \texttt{HodgeAlgebraicRepresentationV2\_implies\_V1}.
+& \nolinkurl{PF.AlgebraicGeometry.HodgeAlgebraicRepresentationV2.HodgeAlgebraicRepresentationV2_holds_on_dim_one_branch}; \nolinkurl{HodgeAlgebraicRepresentationV2_holds_on_abelian_threefold_branch}; \nolinkurl{HodgeAlgebraicRepresentationV2_holds_on_dwork_pencil_branch}; \nolinkurl{hodgeAlgebraicRepresentationV2_capstone}; \nolinkurl{HodgeAlgebraicRepresentationV2_implies_V1}.
 & --- \\
 \midrule
 \textit{(Perelman)}
 & $\alpha_{\text{Poincar\'e}} = 1$ (external anchor; Hamilton-Ricci flow).
-& Second projection of \texttt{framework\_alpha\_values\_match\_rigidity}.
+& Second projection of \nolinkurl{framework_alpha_values_match_rigidity}.
 & --- \\
 \bottomrule
 \end{tabular}
@@ -502,10 +502,10 @@ scientist who wants to check what the ToE claim amounts to in Lean
 should cite this one theorem:
 
 \begin{center}
-\texttt{PF.PrincipiaFractalisToEMetaCapstone.principia\_fractalis\_ToE\_substrate\_attack\_at\_HEAD\_2026\_11\_16\_EOD}
+\nolinkurl{PF.PrincipiaFractalisToEMetaCapstone.principia_fractalis_ToE_substrate_attack_at_HEAD_2026_11_16_EOD}
 \end{center}
 
-File: \texttt{PF/PrincipiaFractalisToEMetaCapstone\_2026\_11\_16.lean}.
+File: \nolinkurl{PF/PrincipiaFractalisToEMetaCapstone_2026_11_16.lean}.
 Axiom bar: $[\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}]$,
 i.e.\ pure kernel axioms, no project axioms.
 
@@ -522,33 +522,33 @@ the file is a pure composition surface.
 \toprule
 \textbf{\#} & \textbf{Axis} & \textbf{Discharging theorem} \\
 \midrule
-1 & YM (H$_3$ scaling) & \texttt{principia\_fractalis\_substrate\_positions\_at\_HEAD.1}
+1 & YM (H$_3$ scaling) & \nolinkurl{principia_fractalis_substrate_positions_at_HEAD.1}
   ($\alpha_{\text{YM}} = \pi / (10 \cdot (\pi / h(H_3))) + 1$) \\
-2 & RH (4/5 Dirichlet-1858) & \texttt{rh\_substrate\_attack\_HEAD\_bundle\_EXTENDED2\_2026\_11\_16}
+2 & RH (4/5 Dirichlet-1858) & \nolinkurl{rh_substrate_attack_HEAD_bundle_EXTENDED2_2026_11_16}
   (Abel bridge + analytic continuation + identity-template +
    point at $s = 1/2$ via r270) \\
-3 & BSD (10-curve rank-$\geq$1) & \texttt{bsd\_substantive\_partial\_discharge\_ten\_curve\_bundle}
+3 & BSD (10-curve rank-$\geq$1) & \nolinkurl{bsd_substantive_partial_discharge_ten_curve_bundle}
   ($E_{37.\text{a}1}, E_{43.\text{a}1}, E_{53.\text{a}1}, E_{61.\text{a}1},
    E_{79.\text{a}1}, E_{83.\text{a}1}, E_{89.\text{a}1}, E_{106.\text{a}1},
    E_{389.\text{a}1}, E_{5077.\text{a}1}$) \\
-4 & Hodge (CY4 + quintic 4-fold) & \texttt{hodge\_substrate\_attack\_HEAD\_bundle\_EXTENDED\_2026\_11\_16}
+4 & Hodge (CY4 + quintic 4-fold) & \nolinkurl{hodge_substrate_attack_HEAD_bundle_EXTENDED_2026_11_16}
   (Voisin R1/R3 partial + CY4 all three $(p,p)$ slices +
    quintic 4-fold worked instance) \\
-5 & P vs NP (V4 pivot) & \texttt{substrate\_P\_neq\_NP\_V4\_position\_at\_HEAD}
+5 & P vs NP (V4 pivot) & \nolinkurl{substrate_P_neq_NP_V4_position_at_HEAD}
   (V2 vacuity disclosed via \texttt{computability := True};
    V4 carrier non-vacuous with \texttt{L\_const\_true} /
    \texttt{L\_const\_false} witnesses) \\
-6 & YM (three-tier) & \texttt{ym\_substrate\_attack\_HEAD\_bundle\_EXTENDED\_2026\_11\_16}
+6 & YM (three-tier) & \nolinkurl{ym_substrate_attack_HEAD_bundle_EXTENDED_2026_11_16}
   (structural tag + 2026-11-15 substantive core + 2026-11-16
    \texttt{DeepSubstantiveCore}: \texttt{ProbabilityMeasure}~$\mathbb{R}$
    convergence, physical anchor Wilson SU(2) plaquette
    $\langle P \rangle \approx 0.613$) \\
-7 & NS (\textbf{disclosure, not a discharge}) & \texttt{clay\_standard\_substrate\_is\_vacuous}; \texttt{clay\_standard\_faithful\_iff}
+7 & NS (\textbf{disclosure, not a discharge}) & \nolinkurl{clay_standard_substrate_is_vacuous}; \nolinkurl{clay_standard_faithful_iff}
   (corrected 2026-11-24: the substrate contract is proved
    $\leftrightarrow$ \texttt{True}; the faithful contract over
    \texttt{PF\_NSEncodingFaithful} is proved equivalent to Fefferman's
    statement and is \emph{not} discharged) \\
-8 & Poincar\'e (\textbf{disclosure, not a discharge}) & \texttt{poincare\_contract\_unfolds\_to\_series\_identity}
+8 & Poincar\'e (\textbf{disclosure, not a discharge}) & \nolinkurl{poincare_contract_unfolds_to_series_identity}
   (corrected 2026-11-24: \texttt{Clay\_Poincare\_Standard
    PF\_PoincareEncoding} is true but carries no Poincar\'e content ---
    the encoding sets \texttt{SmoothThreeManifold} $:= \mathbb{R}$ and
@@ -557,16 +557,16 @@ the file is a pure composition surface.
    Perelman 2002--2003 is a settled \emph{external} anchor, not a
    corpus result and not reproduced here) \\
 9 & Fermat (non-Clay 8th axis; four genuine, one vacuous) & Five sub-conjuncts:
-  \texttt{PF\_Fermat\_capstone\_yields\_Standard\_FermatLastTheorem\_standard}
+  \nolinkurl{PF_Fermat_capstone_yields_Standard_FermatLastTheorem_standard}
   (\textbf{vacuous} --- \texttt{PF\_FermatEncoding} sets
   \texttt{holds \_ := True}; annotated 2026-11-24);
-  \texttt{fermat\_n\_four\_classically\_kernel\_verified}
+  \nolinkurl{fermat_n_four_classically_kernel_verified}
   (mathlib \texttt{not\_fermat\_42}, sum form);
-  \texttt{fermat\_n\_four\_difference\_form\_kernel\_verified}
+  \nolinkurl{fermat_n_four_difference_form_kernel_verified}
   (\texttt{PF.not\_fermat\_42\_sub}; mathlib PR \#46025 closed
   unmerged 2026-11-15, so the difference form is PF-only);
   \texttt{fermatLastTheoremThree} (mathlib $n = 3$);
-  \texttt{bsd\_substantive\_extended\_partial\_discharge} (all $n$
+  \nolinkurl{bsd_substantive_extended_partial_discharge} (all $n$
   divisible by $3$ or $4$) \\
 10 & $\alpha$-skeleton & Nine $\alpha$-identities:
   $\alpha_P^2 = \alpha_{\text{YM}}$;
@@ -591,7 +591,7 @@ Clay axes.  It asserts:
   \emph{are} substantively closed (NS Young L$^1 \star$L$^2 \to$L$^2$
   bound; RH 4 of 5 Dirichlet-1858 sub-ingredients; BSD rank-$\geq$1 for
   the ten LMFDB curves formally bundled in
-  \texttt{bsd\_substantive\_partial\_discharge\_ten\_curve\_bundle},
+  \nolinkurl{bsd_substantive_partial_discharge_ten_curve_bundle},
   with five further \texttt{\_RankOneCapstone} curves
   ($E_{80.\text{b}}$, $E_{91}$, $E_{102}$, $E_{131}$, $E_{141}$)
   proved and imported but not re-bundled --- fifteen rank-$\geq$1
@@ -633,11 +633,11 @@ appear in the files cited inside the table above.
 \midrule
 Ch~\ref{ch:cosmological-constant}
 & $\Lambda$ suppression by $120$ orders of magnitude; toy energy conservation.
-& \texttt{LambdaCDMRebuttalEnergyConservation.naive\_vs\_observed\_ratio\_log}; \texttt{framework\_density\_lt\_naive}; \texttt{energy\_conserved\_toy}.
+& \nolinkurl{LambdaCDMRebuttalEnergyConservation.naive_vs_observed_ratio_log}; \nolinkurl{framework_density_lt_naive}; \texttt{energy\_conserved\_toy}.
 & Y \\
 Ch~\ref{ch:dark-energy-expansion}
 & Hubble tension resolution $67.4 < 69.8 < 73.0$.
-& \texttt{LambdaCDMRebuttalEnergyConservation.hubble\_framework\_brackets\_local\_and\_cmb}.
+& \nolinkurl{LambdaCDMRebuttalEnergyConservation.hubble_framework_brackets_local_and_cmb}.
 & Y \\
 Ch~\ref{ch:early-universe}
 & Early-universe consistency.
@@ -645,7 +645,7 @@ Ch~\ref{ch:early-universe}
 & --- \\
 Ch~\ref{ch:observational-tests}
 & $\Omega_\Lambda$ in bracket $[0.65, 0.75]$.
-& \texttt{Wave58.Ch08FieldEquationsConcrete.darkEnergyDensity\_in\_bracket}.
+& \nolinkurl{Wave58.Ch08FieldEquationsConcrete.darkEnergyDensity_in_bracket}.
 & Y \\
 Ch~\ref{ch:clinical-consciousness}
 & Clinical EEG protocols for $\text{ch}_2$.
@@ -653,11 +653,11 @@ Ch~\ref{ch:clinical-consciousness}
 & --- \\
 Ch~\ref{ch:neuroscience-iit}
 & $\Phi_{\text{IIT}}$ bridge to framework $\text{ch}_2$.
-& \texttt{QuantumClassicalDecoherenceThreshold.phi\_iit\_lower\_bound\_at\_threshold}.
+& \nolinkurl{QuantumClassicalDecoherenceThreshold.phi_iit_lower_bound_at_threshold}.
 & --- \\
 Ch~\ref{ch:consciousness-quantification}
 & Quantum/classical regime dichotomy; sharp threshold.
-& \texttt{QuantumClassicalDecoherenceThreshold.regime\_dichotomy}; \texttt{decoherence\_threshold\_capstone}.
+& \nolinkurl{QuantumClassicalDecoherenceThreshold.regime_dichotomy}; \nolinkurl{decoherence_threshold_capstone}.
 & --- \\
 Ch~\ref{ch:numerical-methods}
 & High-precision numerical methods.
@@ -669,7 +669,7 @@ Ch~\ref{ch:verification}
 & --- \\
 \textbf{Ch~\ref{ch:substrate-theorem}}
 & \textbf{Substrate Theorem and unconditional companion.}
-& \texttt{PrincipiaFractalisSubstrateTheorem.\allowbreak PrincipiaFractalisSubstrateTheorem}; \texttt{PrincipiaFractalisSubstrateConsequences\_holds\_unconditionally}; \texttt{pfSubstrateAntecedents\_realised}.
+& \texttt{PrincipiaFractalisSubstrateTheorem.\allowbreak PrincipiaFractalisSubstrateTheorem}; \nolinkurl{PrincipiaFractalisSubstrateConsequences_holds_unconditionally}; \nolinkurl{pfSubstrateAntecedents_realised}.
 & Y \\
 Ch~\ref{ch:software}
 & Software architecture and implementation.
@@ -694,7 +694,7 @@ Ch~\ref{ch:software}
 \midrule
 App~\ref{app:weinstein}
 & Weinstein-GU resonant rescue; $|\Psi_{\text{RQG}}|^2 = \text{ch}_2 = 0.95$; holographic projection $\mathbb{R}^{13} \to \mathbb{R}^4$; BRST $H^2 = 78 = \dim E_6$.
-& \texttt{WeinsteinGUResonantRescue.weinstein\_GU\_rescued\_capstone}; \texttt{brst\_H2\_sm\_decomposition}.
+& \nolinkurl{WeinsteinGUResonantRescue.weinstein_GU_rescued_capstone}; \nolinkurl{brst_H2_sm_decomposition}.
 & Y \\
 App~\ref{app:lean-cross-reference}
 & This appendix (Lean cross-reference table itself).

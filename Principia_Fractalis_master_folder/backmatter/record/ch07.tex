@@ -34,11 +34,11 @@ a convention.
 $e^{i\pi\alpha D_3(n)}$. The $10$ is structural, and the corpus carries it as
 the icosahedral Coxeter number $h(H_3) = 10$ with $\tfrac15 = 2/h(H_3)$,
 $h(H_3)$ built from mathlib's \texttt{CoxeterMatrix.H3}
-(\texttt{PF/UniversalCouplingH3\_2026\_11\_29.lean},
-\texttt{H3CoxeterDiagramDerivation.lean}). That is a reparametrisation, not a
+(\nolinkurl{PF/UniversalCouplingH3_2026_11_29.lean},
+\nolinkurl{H3CoxeterDiagramDerivation.lean}). That is a reparametrisation, not a
 derivation: no theorem forces the analytic normalisation to be the icosahedral
 one, and the literal spectral reading $\lambda_0(H_\alpha) = \pi/(10\alpha)$ was
-refuted (\texttt{spectral\_reading\_refuted\_at\_sqrt2}).
+refuted (\nolinkurl{spectral_reading_refuted_at_sqrt2}).
 
 \subsection*{R7.2 --- the $\pi/10$ ``physical interpretations'' are asserted}
 
@@ -61,7 +61,7 @@ distinct objects: $0.0539677287$ is \texttt{spectral\_gap\_value}
 (\texttt{PF/SpectralGap.lean}, line~33), which certifies
 $|\texttt{spectral\_gap} - 0.0539677287| < 10^{-8}$ for a \emph{defined}
 quantity, while $0.0891219046$ is recorded in
-\texttt{PF/TuringEncoding/SpectralGapInconsistencyAnalysis.lean}, line~43, as
+\nolinkurl{PF/TuringEncoding/SpectralGapInconsistencyAnalysis.lean}, line~43, as
 ``the empirical IBM-hardware spectral gap measurement''.
 
 \textbf{Disposition.} The certified statement stands; it is about a defined
@@ -82,7 +82,7 @@ The superseded figure is not arbitrary. $0.0891219046$ is the
 inconsistency between it, a golden-modulation algebraic estimate
 $\Delta_{\text{gm}} \approx 0.131$, and the closed form
 $\Delta_{\text{lcf}} \approx 0.054$:
-\texttt{PF/TuringEncoding/SpectralGapInconsistencyAnalysis.lean} (r303,
+\nolinkurl{PF/TuringEncoding/SpectralGapInconsistencyAnalysis.lean} (r303,
 obstruction O2) proves rigorous bounds establishing that all three are distinct
 real numbers and deliberately does \emph{not} discharge the inconsistency.
 \textbf{Which gap is the physical one is an open question of this framework},
@@ -119,7 +119,7 @@ Chapter~\ref{ch:p-vs-np} for the complete proof.'' Positivity of a defined
 spectral quantity separates complexity classes only through a faithful encoding,
 and this corpus's encoding of $\mathbf{P}$ is not faithful:
 \texttt{legacy\_ClassP\_eq\_pair} proves \texttt{ClassP = \{$\emptyset$, univ\}}
-(\texttt{PF/TuringEncoding/InClassPRepair\_2026\_10\_08.lean}, line~152), a
+(\nolinkurl{PF/TuringEncoding/InClassPRepair_2026_10_08.lean}, line~152), a
 two-element set, with \texttt{legacy\_InClassP\_trivial} proving every member is
 $\emptyset$ or \texttt{univ}. A separation statement about that set is a theorem
 about a specification defect. $\mathbf{P}$ versus $\mathbf{NP}$ is open.
@@ -151,7 +151,7 @@ every supernatural number, and has nothing to do with base $3$. The first two ar
 analogy, and $4$ is not close to $e$ in any sense the argument uses.
 
 What the substrate does satisfy is a different statement from the one
-withdrawn: \texttt{T\_infinity\_rigidity} (\texttt{PF/SubstrateRigidity.lean})
+withdrawn: \texttt{T\_infinity\_rigidity} (\nolinkurl{PF/SubstrateRigidity.lean})
 proves that any C*-algebra satisfying \texttt{Substrate3Inf} is
 $*$-isomorphic to the Timeless Field completion, on the three-axiom bar. That is
 a conditional rigidity theorem about an algebra --- uniqueness up to
@@ -226,8 +226,8 @@ term; $\mathcal{E}(r_0) = \tfrac12\mathcal{I}(r_0) \neq 0$. The theorem's
 enumerated conclusions (``total energy at emergence point: $E = 0$'', ``new
 physics emerges from the zero-energy state'') and Exercise~5, which asked the
 reader to verify ``$E = 0$ but $\mathcal{I} > 0$'', are corrected with it. In the
-kernel, \texttt{counter\_rotation\_energy\_pos}
-(\texttt{PF/Cosmology/VortexCavitationBridgeChecks.lean}, line~195) proves that
+kernel, \nolinkurl{counter_rotation_energy_pos}
+(\nolinkurl{PF/Cosmology/VortexCavitationBridgeChecks.lean}, line~195) proves that
 two counter-rotating bodies with nonzero angular velocity have strictly positive
 total kinetic energy, for every pair of positive moments of inertia. The
 structural point --- a potential minimum carrying finite information density ---
@@ -246,7 +246,7 @@ $b-1$, and $b - 1 = 2$ here), so at $\alpha = 1$ the phase is exactly $(-1)^n$
 and $R_f(1,s) = -\eta(s) = -(1 - 2^{1-s})\zeta(s)$. Hence
 $R_f(1,2) = -\pi^2/12 = -0.8224670334\ldots$, machine-checked as
 \texttt{dirichletEtaExt\_at\_two}
-(\texttt{PF/DirichletEtaExtAtTwo\_2026\_11\_18.lean}, three-axiom bar). Summing
+(\nolinkurl{PF/DirichletEtaExtAtTwo_2026_11_18.lean}, three-axiom bar). Summing
 the exercise's own truncation, $n = 1\ldots10^4$, gives $-0.822467028$.
 Therefore $R_f(1,2)\cdot\pi/10 = -\pi^3/120 = -0.258385639$: negative, where
 $\alpha_{\text{EM}} = +0.007297353$, and larger in magnitude by a factor of
@@ -291,7 +291,7 @@ to converge for irrational $\alpha$''. It cannot. $\pi/10$ enters as a
 multiplicative prefactor, and multiplying a Dirichlet series by a nonzero
 constant leaves its abscissa of convergence unchanged; that abscissa is
 $\sigma(\alpha) = \log_3|1 + 2\cos(\pi\alpha)|$, computed in
-\texttt{PF/SigmaAbscissa\_r212.lean} from $|1 + 2\cos(\pi\alpha)|$ alone, with no
+\nolinkurl{PF/SigmaAbscissa_r212.lean} from $|1 + 2\cos(\pi\alpha)|$ alone, with no
 dependence on the normalisation. Cases~2--4 argue from consequences the authors
 find unacceptable (``the universe would be mechanical''; thermostats would be
 conscious; consciousness would be ``unstable and ephemeral''), which is not a
@@ -440,7 +440,7 @@ And the provenance section at the head of this record read ``only $23$ of the
 $142$ problems have any sacred-geometry point reachable on their grid at all''.
 
 \textbf{The measurement.} Checked row by row against
-\texttt{143\_problems\_IBM\_results.csv}, the law $\alpha = 2Dk/(D+\text{freq})$
+\nolinkurl{143_problems_IBM_results.csv}, the law $\alpha = 2Dk/(D+\text{freq})$
 reproduces $0$ of the $142$ measured peaks --- $3$ of $142$ if $D$ is held at
 $3$. The law the notebook actually implements reproduces $142$ of $142$. The
 sweep is \texttt{np.linspace(max(0.5, $\alpha_0$ $-$ 0.5), $\alpha_0$ $+$ 0.5,
@@ -497,7 +497,7 @@ $\varphi + \tfrac14 = 1.868033988749895$, a difference of
 $3.3989\times10^{-5}$ --- which is exactly $\varphi - 1.618$. That is not a
 coincidence and it is visible in the instrument: the notebook's own problem
 table assigns \texttt{"P vs NP": \{"fractal\_dimension": 1.618, \ldots\}}
-(\texttt{provenance/160\_problems\_colab\_export.py}, line~22), so the stored
+(\nolinkurl{provenance/160_problems_colab_export.py}, line~22), so the stored
 $\alpha_0$ is the golden ratio rounded to three decimals and the measured peak
 is that rounding plus $1/4$ on the grid of R7.19. The agreement is with a
 rounding of $\varphi$, to four decimal places, and not with $\varphi$. The same
@@ -555,7 +555,7 @@ route alone.
 
 \textbf{Published statement.} ``The real statement about the substrate is
 stronger than the one withdrawn, and it is proved:
-\texttt{T\_infinity\_rigidity} (\texttt{PF/SubstrateRigidity.lean}) shows that
+\texttt{T\_infinity\_rigidity} (\nolinkurl{PF/SubstrateRigidity.lean}) shows that
 any C*-algebra satisfying \texttt{Substrate3Inf} is $*$-isomorphic to the
 Timeless Field completion --- the $3^{\infty}$ substrate is forced rather than
 chosen, on the three-axiom bar.''
@@ -572,7 +572,7 @@ consequences follow. It is \emph{conditional}: everything rests on a
 \texttt{Substrate3Inf} witness. It is \emph{uniqueness, not existence}: nothing
 in the corpus has the form $\exists A,\ \texttt{Substrate3Inf}\ A$, and the class
 is inhabited by a hand-built exemplar ---
-\texttt{substrate3Inf\_TimelessFieldCompletion} is a \texttt{def} certifying that
+\nolinkurl{substrate3Inf_TimelessFieldCompletion} is a \texttt{def} certifying that
 the metric completion of an explicitly constructed direct limit belongs to the
 class, not a theorem that something must. And it does \emph{not} select base
 $3$: the literal $3$ sits inside the \emph{type} of the \texttt{tower\_matrix}
@@ -773,7 +773,7 @@ From a category-theoretic perspective, vortex pairs are \textit{morphisms} in th
 is defined as $\tfrac12|\nabla\mathcal{V}^+|^2 +
 \tfrac12|\nabla\mathcal{V}^-|^2 + V(\cdot)$, so at the emergence point
 $\mathcal{E}(r_0) = \tfrac12\mathcal{I}(r_0) \neq 0$, and
-\texttt{counter\_rotation\_energy\_pos} proves strict positivity in the kernel.
+\nolinkurl{counter_rotation_energy_pos} proves strict positivity in the kernel.
 For the category-theoretic framing itself no finding is recorded in this
 revision; the wording is preserved here without one. The cancellation of the
 winding numbers, which the surrounding passage also states, is retained in the
@@ -858,7 +858,7 @@ We prove by showing that alternative values lead to contradictions:
 enters as a multiplicative prefactor, and multiplying a Dirichlet series by a
 nonzero constant leaves its abscissa of convergence unchanged --- that abscissa
 is $\sigma(\alpha) = \log_3|1 + 2\cos(\pi\alpha)|$, computed in
-\texttt{PF/SigmaAbscissa\_r212.lean} from $|1 + 2\cos(\pi\alpha)|$ alone, with
+\nolinkurl{PF/SigmaAbscissa_r212.lean} from $|1 + 2\cos(\pi\alpha)|$ alone, with
 no dependence on the normalisation.}
 
 \medskip
@@ -1102,8 +1102,8 @@ structural point (a potential minimum coexisting with finite information density
 survives in the corrected form above.
 
 This is independently confirmed in the Lean corpus:
-\texttt{counter\_rotation\_energy\_pos} in
-\texttt{PF/Cosmology/VortexCavitationBridgeChecks.lean} proves that two
+\nolinkurl{counter_rotation_energy_pos} in
+\nolinkurl{PF/Cosmology/VortexCavitationBridgeChecks.lean} proves that two
 counter-rotating bodies with nonzero angular velocity have \emph{strictly
 positive} total kinetic energy, for every pair of positive moments of inertia.
 Counter-rotation cancels no energy.
@@ -1138,7 +1138,7 @@ R_f(1, s) \;=\; \sum_{n \geq 1} \frac{(-1)^{n}}{n^{s}}
 \end{equation}
 At $s = 2$ this gives $R_f(1,2) = -\eta(2) = -\pi^2/12 = -0.8224670334\ldots$,
 machine-checked in the corpus as
-\texttt{dirichletEtaExt\_at\_two} (\texttt{PF/DirichletEtaExtAtTwo\_2026\_11\_18.lean},
+\texttt{dirichletEtaExt\_at\_two} (\nolinkurl{PF/DirichletEtaExtAtTwo_2026_11_18.lean},
 $\eta(2) = \pi^2/12$, three-axiom bar). Hence
 $R_f(1,2)\cdot\pi/10 = -0.2583856\ldots$ --- negative, and larger than
 $\alpha_{\text{EM}}$ in magnitude by a factor of $35.4$. (The sign is the
@@ -1201,7 +1201,7 @@ equation~\texttt{eq:li1-closed-form}). What \emph{is} derived in
 Theorem~\ref{thm:pi-ten-scaling} is the factor $\pi$, by the chain rule on
 $e^{i\pi\alpha D_3(n)}$; only the ``$10$'' remains structural, being the
 icosahedral Coxeter number $h(H_3) = 10$. The necessity arguments remain
-heuristic. See \texttt{codex/DERIVATION\_ANALYSIS\_alpha\_NP.md}: the value $\varphi+1/4$ is a conjecture supported by numerics, with four named derivation gaps still open.
+heuristic. See \nolinkurl{codex/DERIVATION_ANALYSIS_alpha_NP.md}: the value $\varphi+1/4$ is a conjecture supported by numerics, with four named derivation gaps still open.
 \item \textbf{ASSERTED (not derived)} --- the spectral gap $\Delta = 0.0891219046\ldots$ (Theorem~\ref{thm:p-np-gap}). It is arithmetic about the two asserted values $\alpha_P,\alpha_{NP}$; it does \emph{not} establish $\mathbf{P}\neq\mathbf{NP}$, which remains an open Millennium problem (the identification of $\Delta$ with a complexity separation is a conditional reduction; see Ch~\ref{ch:spectral_unity}).
 \item \textbf{PROVEN-as-arithmetic (only)} --- base-3 radix optimality (Theorem~\ref{thm:base-3-optimal}): $Q[b]=(\ln b)/b$ is maximised at $b=e$ and, among integers, at $b=3$. This is an elementary calculus fact and is true. It is \emph{not} a proof that physical reality is ternary; that reading is framework-internal.
 \item \textbf{EMPIRICAL HYPOTHESIS --- UNTESTED / NOT INDEPENDENTLY VALIDATED} --- the consciousness threshold $\text{ch}_2=0.95$ and its ``four independent derivations.'' The percolation route is admitted in-text to require a sign reinterpretation, the information-theoretic and spectral routes assume the conclusion, and the EEG figure awaits independent replication. No proof assistant can settle this.

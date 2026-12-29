@@ -31,7 +31,7 @@ ordinates.
 
 \textbf{In Lean.} The statement was never discharged: it exists as
 \texttt{def rh\_resonance\_at\_three\_halves : Prop} in
-\texttt{PF/Consciousness/FractalResonance.lean} --- a definition, not a theorem.
+\nolinkurl{PF/Consciousness/FractalResonance.lean} --- a definition, not a theorem.
 Nothing machine-checked depended on it. (The corpus ledger cites line 323 for
 this declaration; line 323 is a docstring. The declaration is at line 420.
 Corrected here.)
@@ -138,7 +138,7 @@ abscissa of convergence of $R_f(\alpha,\cdot)$ is
 $\sigma(\alpha) = \log_3|1 + 2\cos(\pi\alpha)|$.
 
 \textbf{Verified for this edition, at source rather than from a header:}
-\texttt{noncomputable def sigma} at \texttt{PF/SigmaAbscissa\_r212.lean} line
+\texttt{noncomputable def sigma} at \nolinkurl{PF/SigmaAbscissa_r212.lean} line
 235, matching \eqref{eq:sigma-abscissa} exactly; 33 theorems in the file; 31
 \texttt{\#print axioms} directives; no real \texttt{sorry} --- the single
 occurrence of the string is the docstring line ``No \texttt{sorry}, no
@@ -155,7 +155,7 @@ $\alpha$ rational, so the six irrational canonical values cannot arise this way.
 $\tfrac12$ --- a coincidence. The exact solution of $\sigma(\alpha) = \tfrac12$
 is $\alpha = 1.6192817$ (where $\sigma = 0.5000001$), against
 $\varphi = 1.6180340$: a separation of $1.25\times10^{-3}$. The inequality is
-machine-checked as \texttt{sigma\_goldenRatio\_ne\_half}. It is not a derivation
+machine-checked as \nolinkurl{sigma_goldenRatio_ne_half}. It is not a derivation
 of $\alpha_{\mathrm{Hodge}}$.
 
 \subsection*{R3.9 --- withdrawn passages of this chapter, reproduced in full}
@@ -309,7 +309,7 @@ of R3.1 was first recorded.
 Per the per-chapter verification protocol, the status of this chapter's principal claims:
 \begin{itemize}
 \item \textbf{STANDARD MATHEMATICS} --- absolute convergence of $R_f(\alpha,s)$ for $\text{Re}(s)>1$ (Theorem~\ref{thm:rf-convergence}) and the identity $R_f(0,s)=\zeta(s)$ are correct and elementary (comparison with the $p$-series). The claimed analytic continuation to $\mathbb{C}\setminus\{1\}$ is stated by analogy with $\zeta$; a complete continuation/functional-equation proof is not given here.
-\item \textbf{ASSERTED (not derived)} --- the canonical resonance values in Table~\ref{tab:resonance-values} (e.g.\ $\alpha_P=\sqrt2$, $\alpha_{NP}=\varphi+\tfrac14$, $\alpha=3/2$ for RH) are \emph{chosen/assigned}, not derived from first principles. Per the framework's own \texttt{DERIVATION\_ANALYSIS\_alpha\_NP.md}, $\alpha_{NP}=\varphi+\tfrac14$ is a conjecture supported by numerics: the golden-ratio term is heuristic and the additive $1/4$ is unexplained. The Lean corpus proves only \emph{algebraic identities among these defined constants}, not that the constants solve the Millennium problems.
+\item \textbf{ASSERTED (not derived)} --- the canonical resonance values in Table~\ref{tab:resonance-values} (e.g.\ $\alpha_P=\sqrt2$, $\alpha_{NP}=\varphi+\tfrac14$, $\alpha=3/2$ for RH) are \emph{chosen/assigned}, not derived from first principles. Per the framework's own \nolinkurl{DERIVATION_ANALYSIS_alpha_NP.md}, $\alpha_{NP}=\varphi+\tfrac14$ is a conjecture supported by numerics: the golden-ratio term is heuristic and the additive $1/4$ is unexplained. The Lean corpus proves only \emph{algebraic identities among these defined constants}, not that the constants solve the Millennium problems.
 \item \textbf{CONDITIONAL / DEFERRED} --- the RH resonance equivalence (Theorem~\texttt{thm:rh-resonance}) and the P-vs-NP spectral-gap claim (Theorem~\texttt{thm:complexity-gap}) are stated with proofs deferred to later chapters, where they are conditional reductions resting on open framework hypotheses, not settled theorems. The quoted gap digits $\Delta_P,\Delta_{NP}$ are numerical outputs, not a proof of $P\neq NP$.
 \item \textbf{EMPIRICAL / OPEN} --- the ``universal $\pi/10$ factor'' is an empirical observation; the text itself notes its ``theoretical derivation from first principles is an open problem.'' It is not machine-verified.
 \end{itemize}
@@ -337,8 +337,8 @@ own near-zeros on the line near $t \approx 2.75,\ 11.0,\ 19.75,\ 29.0,\ 31.75$,
 and none of these is a zeta ordinate. So neither direction of the claimed
 equivalence survives. $R_f$ is not a deformation of $\zeta$.
 In Lean the statement was never discharged: it is a bare \texttt{Prop} at
-\texttt{PF/Consciousness/FractalResonance.lean:323}.
-Script: \texttt{codex/rf\_falsification\_checks\_2026-08-06.py}.
+\nolinkurl{PF/Consciousness/FractalResonance.lean:323}.
+Script: \nolinkurl{codex/rf_falsification_checks_2026-08-06.py}.
 \item \textbf{CONSEQUENCE} --- the chain
 ch03 $\to$ ch09 (\S\ref{ch:spectral_unity}) $\to$ ch20 rests on this theorem.
 Chapter~9's ``spectral unity'' bridge is therefore not merely unproved; its
@@ -360,16 +360,16 @@ forces $\alpha$ rational. So $\sqrt2$, $\varphi$, $\varphi+\tfrac14$,
 $\sqrt{2\pi}$, $3\pi/4$ and $3\pi/2$ cannot arise this way. This complements
 r123, which refutes the substrate trace / K-theory route to $\alpha$: the
 digit route works, and reaches exactly one third of the table.
-Lean: \texttt{PF/SigmaAbscissa\_r212.lean}, 31 declarations, axioms exactly
+Lean: \nolinkurl{PF/SigmaAbscissa_r212.lean}, 31 declarations, axioms exactly
 $[\texttt{propext},\texttt{Classical.choice},\texttt{Quot.sound}]$.
 \item \textbf{GUARD RAIL} --- $\sigma(\varphi)=0.4962$, which is within $0.8\%$
 of $\tfrac12$. This is a \emph{coincidence} and must not be read as a
 derivation of $\alpha_{\mathrm{Hodge}}$: the exact solution of
 $\sigma(\alpha)=\tfrac12$ is $\alpha=1.6192817$, not $\varphi=1.6180340$, and
 they differ by $1.25\times10^{-3}$. The separation is kernel-verified
-(\texttt{sigma\_goldenRatio\_ne\_half}), not merely numerical.
+(\nolinkurl{sigma_goldenRatio_ne_half}), not merely numerical.
 \end{itemize}
 
-\noindent Record: \texttt{codex/AUDIT\_RESPONSE\_2026-08-06.md} \S2.1, \S3.
+\noindent Record: \nolinkurl{codex/AUDIT_RESPONSE_2026-08-06.md} \S2.1, \S3.
 \end{quote}
 

@@ -21,7 +21,7 @@ theorem cited carries an in-file \texttt{\#print axioms}, and each was read as a
 \emph{statement} --- signature and hypotheses --- and not from its name or its
 docstring. \textbf{The printed axiom lists were not
 captured in this pass}: no \texttt{PF.Grothendieck} declaration appears in
-\texttt{codex/OUTCLOSURE\_AXIOM\_CHECK\_2026-12-08.txt}, and this revision ran
+\nolinkurl{codex/OUTCLOSURE_AXIOM_CHECK_2026-12-08.txt}, and this revision ran
 no build. The text below therefore says what each theorem \emph{states} and
 reserves the word ``proved''.
 
@@ -39,7 +39,7 @@ derivation that was never performed, and the proof could not be in Zalamea:
 $\mathcal{T}_\infty$, $\mathcal{C}_{\text{FRO}}$ and $J_{\text{fractal}}$ are
 this book's own objects, so no external work can contain a proof about them.
 Worse, the three-step sketch beneath it is not merely incomplete. Its Step~1 is
-\emph{false}. \texttt{PF/Grothendieck/FractalLevelAlgebra\_2026\_11\_30.lean}
+\emph{false}. \nolinkurl{PF/Grothendieck/FractalLevelAlgebra_2026_11_30.lean}
 places both of Step~1's sides in one category --- the topos is replaced by the
 algebra of functions on its points, which is how a Grothendieck topos is
 compared with an algebra at all --- and then measures them: the level-$k$ site's
@@ -52,9 +52,9 @@ dimension $9^k$. Two independent routes kill the isomorphism: \texttt{no\_linear
 The boundary is sharp --- at $k = 0$ both sides are $\mathbb{C}$ and Step~1 is
 \emph{true}, so the hypothesis $1 \leq k$ is doing work. Step~2's limit fails for
 a different reason, and a stronger one:
-\texttt{FractalLimitObstruction\_2026\_11\_30.lean} \texttt{no\_algEquiv\_substrate}
-(line~123) uses \texttt{gelfandSpectrum\_eq\_empty}
-(\texttt{PF/SubstrateNotCommutative\_r217.lean}:404), which states
+\nolinkurl{FractalLimitObstruction_2026_11_30.lean} \texttt{no\_algEquiv\_substrate}
+(line~123) uses \nolinkurl{gelfandSpectrum_eq_empty}
+(\nolinkurl{PF/SubstrateNotCommutative_r217.lean}:404), which states
 $\mathrm{Spec}(\mathcal{T}_\infty) = \emptyset$ unconditionally. A function
 algebra on a nonempty set has a character for every point; the substrate has
 none. So no site is the Gelfand dual of $\mathcal{T}_\infty$, at \emph{every}
@@ -73,7 +73,7 @@ of this, and what is closed is every comparison that runs through functions on
 points --- which is the only comparison the sketch offers and the only one under
 which the two sides are comparable at all. What replaces Step~1 positively is
 also recorded in the companion and is worth more than the lost claim:
-\texttt{leafFun\_embeds\_as\_diagonal} (line~146) exhibits the level-$k$ site as
+\nolinkurl{leafFun_embeds_as_diagonal} (line~146) exhibits the level-$k$ site as
 the Gelfand dual of the \emph{diagonal MASA} of $A_k$. The site sees the
 commutative core exactly; the off-diagonal $9^k - 3^k$ dimensions, which carry
 all of the noncommutativity, are not in $\text{Sh}(\mathcal{C}_k, J_k)$ at all.
@@ -91,13 +91,13 @@ $R_f(\alpha, s, U) = \sum_i R_f(\alpha, s, U_i) \cdot \Psi_{\text{RQG}}(U_i)$.''
 \textbf{The defect.} The displayed identity is a \emph{measure} identity and it
 presupposes, without saying so, that the pieces of a cover do not overlap. Drop
 that and the condition admits families which pay for a missing branch out of
-redundancy elsewhere: \texttt{FractalJIdentification\_2026\_11\_30.lean} exhibits
+redundancy elsewhere: \nolinkurl{FractalJIdentification_2026_11_30.lean} exhibits
 $S = \{w1, w2, w10, w11, w12\}$, whose weights sum to
 $1/3 + 1/3 + 3 \cdot (1/9) = 1$ exactly, while $w0$ and every refinement of $w0$
 is absent, so the generated sieve pulled back along $w0 \to w$ is \emph{empty}
 (\texttt{gappy\_mass}, \texttt{gappy\_pullback\_le\_bot}). Since the two digits
 kept can be chosen at any word, transitivity carries the empty sieve to every
-object, and \texttt{literal\_reading\_forces\_trivial} (line~448) states the
+object, and \nolinkurl{literal_reading_forces_trivial} (line~448) states the
 consequence exactly: a Grothendieck topology in which \emph{every} literally
 coherent family generates a covering sieve satisfies $J = \top$ --- the discrete
 topology, in which every sieve on every object covers. $\text{Sh}(\mathcal{C}_{\text{FRO}},
@@ -116,21 +116,21 @@ relative paths with weights summing to $1$ is a complete ternary prefix code,
 so a coherent cover must exhaust a level --- and the weight identity is
 therefore not a constraint laid on top of the covers, it \emph{is} the covering
 condition. This also supersedes the companion's first attempt:
-\texttt{fractalTopology} of \texttt{TernaryFractalSite\_2026\_11\_29.lean} is a
+\texttt{fractalTopology} of \nolinkurl{TernaryFractalSite_2026_11_29.lean} is a
 genuine Grothendieck topology, but it was specified by refinement-density
 because that made the three axioms cheap, and its own scope note records that it
 was never shown equal to $J_{\text{fractal}}$. \textbf{It is scaffolding};
 \texttt{fractalJ} replaced it, and anything built on the earlier object is built
 on the wrong one. Finally, $\Psi_{\text{RQG}}$ is now stated to be forced once an
-observable is named: \texttt{FractalChurnGluing\_2026\_11\_30.lean}
+observable is named: \nolinkurl{FractalChurnGluing_2026_11_30.lean}
 \texttt{coherentW\_const\_iff} (line~174) gives coherence at constant
 $\Psi \equiv c$ exactly when $3rc = 1$, where $r$ is the observable's scaling
 under one refinement. The substrate weight $3^{-k}$ has $r = 1/3$ and glues at
 $\Psi = 1$ (\texttt{weight\_psi\_one\_forced}, line~196); the Frobenius churn has
-$r = 3$, by \texttt{churnFrobenius\_substrateEmbedMatrix}
-(\texttt{PF/Consciousness/ChurnUHFScaling\_2026\_11\_26.lean}:160), and glues at
+$r = 3$, by \nolinkurl{churnFrobenius_substrateEmbedMatrix}
+(\nolinkurl{PF/Consciousness/ChurnUHFScaling_2026_11_26.lean}:160), and glues at
 $\Psi = 1/9$
-(\texttt{churn\_psi\_one\_ninth\_forced}, line~187). \textbf{$\Psi = 1$ and
+(\nolinkurl{churn_psi_one_ninth_forced}, line~187). \textbf{$\Psi = 1$ and
 $\Psi = 1/9$ are not a contradiction and never were}: the exponent reads off the
 observable's degree in the state, $1/9 = (1/3)^2$ because churn is a squared
 distance, and the appendix's $\Psi_{\text{RQG}} \equiv 1$ is the condition for
@@ -151,7 +151,7 @@ global field''
 
 \textbf{The defect.} Stated as an axiom the gluing clause is a hypothesis, and
 as a hypothesis about $\text{ch}_2$ it is false on the site this appendix itself
-constructs. \texttt{FractalCh2Gate\_2026\_11\_30.lean} computes both halves.
+constructs. \nolinkurl{FractalCh2Gate_2026_11_30.lean} computes both halves.
 The purity is a measure: \texttt{purityBelow\_additive} (line~115) states, under
 the hypothesis \texttt{w.len < n}, that the depth-$n$ purity of a word's subtree
 equals the sum over its three children, by the partition argument, so the purity
@@ -178,7 +178,7 @@ Pablo's own ``pattern of coherence across regions'' is kept verbatim. The new
 prose states both halves, because the negative half comes with a positive one
 that is better than the claim it replaces: the \emph{gate} survives even though
 $\text{ch}_2$ is not a section. \texttt{threshold\_iff\_purity}
-(\texttt{PF/Ch2ThresholdSelection.lean}:242) turns $0.95 \leq \text{ch}_2$ into
+(\nolinkurl{PF/Ch2ThresholdSelection.lean}:242) turns $0.95 \leq \text{ch}_2$ into
 $\text{purity} \leq 1/20$, which is a condition on a quantity that \emph{is} a
 section, so the threshold is a sublevel set of a coherent weight on the fractal
 site (\texttt{gate\_iff\_purity\_section}), attained at relative depth three on
@@ -243,20 +243,20 @@ $\text{ch}_2$ goes to the normalised Chern--Weil density, and the
 which is the only one of the five that lands in $[0,1]$ and attains $0.95$. The
 Chern--Weil form cannot carry the number as written: $\mathrm{Tr}(F \wedge F)$
 is not sign-definite, and
-\texttt{PF/ChernWeilDegree4SignIndefinite\_2026\_11\_26.lean} formalises the
+\nolinkurl{PF/ChernWeilDegree4SignIndefinite_2026_11_26.lean} formalises the
 degree-4 invariant as $\mathrm{pf}$, pinned to mathlib's determinant by
-\texttt{pf\_sq\_eq\_det\_on\_twoPlane} rather than posited, on exactly the
+\nolinkurl{pf_sq_eq_det_on_twoPlane} rather than posited, on exactly the
 two-plane family where this book's own witnesses $e_{12} \pm e_{34}$ live. Nor
 can the two forms be bridged.
-\texttt{PF/Ch2ChernWeilEntanglementJoin\_2026\_11\_28.lean} reports the join
+\nolinkurl{PF/Ch2ChernWeilEntanglementJoin_2026_11_28.lean} reports the join
 \textbf{obstructed} twice over: the Chern--Weil invariant is pinned on
 \emph{skew} matrices and the entanglement identification needs \emph{symmetric}
 ones of trace $1$, and a matrix that is both is zero
-(\texttt{skew\_and\_symm\_imp\_zero}, \texttt{no\_density\_shape\_is\_skew}), so
+(\texttt{skew\_and\_symm\_imp\_zero}, \nolinkurl{no_density_shape_is_skew}), so
 there is no argument on which both halves evaluate; and on the skew class the
 matrix form is the \emph{constant} $-1/2$
-(\texttt{ch2Matrix\_eq\_neg\_half\_of\_skew}) while $\mathrm{pf}$ is surjective,
-so \texttt{pf\_is\_not\_a\_function\_of\_ch2Matrix} --- no function
+(\nolinkurl{ch2Matrix_eq_neg_half_of_skew}) while $\mathrm{pf}$ is surjective,
+so \nolinkurl{pf_is_not_a_function_of_ch2Matrix} --- no function
 $g$ satisfies $\mathrm{pf}\,\theta = g(\text{ch2Matrix}\,\theta)$ at all.
 
 \textbf{Disposition.} Nothing is deleted. The opening paragraph now names the
@@ -282,7 +282,7 @@ $\dim(\mathcal{S}_t) = 4 - \frac{\pi}{10} \cdot \frac{1 - t}{0.05}$
 \textbf{The defect.} The first is circular: the consistency operator
 $\circ_{\text{ch}_2}$ above it is \emph{defined} by cases at $0.95$ and $0.85$,
 so a phase transition at $0.95$ is the definition read back, not a justification
-of it. The kernel points the other way. \texttt{PF/Ch2ThresholdSelection.lean}
+of it. The kernel points the other way. \nolinkurl{PF/Ch2ThresholdSelection.lean}
 records at line~37 that the tower does not select $0.95$ --- every threshold in
 $(8/9,\,26/27]$ has first-crossing level $3$, and $26/27 - 8/9 = 2/27$ is the
 width of the band that behaves identically --- and the earlier claim that
@@ -468,15 +468,15 @@ at the head of this part.
 \item \textbf{DONE, requirement (1).} $\mathcal{C}_{\text{FRO}}$ is a category:
   the poset of ternary words under prefix refinement, which is the substrate's
   UHF tower at $3^\infty$ read as a site, not a free choice of model
-  (\texttt{PF/Grothendieck/TernaryFractalSite\_2026\_11\_29.lean}).
+  (\nolinkurl{PF/Grothendieck/TernaryFractalSite_2026_11_29.lean}).
 \item \textbf{DONE, requirement (2), and the object changed.} The topology
   generated by the base-3 subdivision covers discharges \texttt{top\_mem'},
   \texttt{pullback\_stable'} and \texttt{transitive'}, is non-trivial, and
   \emph{is} the appendix's $J_{\text{fractal}}$ once the non-overlap side
   condition is supplied (\texttt{fractalJ\_eq\_JFractal},
-  \texttt{FractalJIdentification\_2026\_11\_30.lean}:315). The presheaf of
+  \nolinkurl{FractalJIdentification_2026_11_30.lean}:315). The presheaf of
   coherent weights is a sheaf on it (\texttt{isSheaf\_fractalJ},
-  \texttt{FractalJSheaf\_2026\_11\_30.lean}:188). \textbf{The earlier
+  \nolinkurl{FractalJSheaf_2026_11_30.lean}:188). \textbf{The earlier
   \texttt{fractalTopology} is scaffolding} and must not be cited for this.
 \item \textbf{OBSTRUCTED, requirement (3).} $A_k \cong \text{Sh}(\mathcal{C}_k,
   J_k)$ fails for every $k \geq 1$, by rank and by noncommutativity

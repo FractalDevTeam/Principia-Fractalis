@@ -52,8 +52,8 @@ instrument to table is reproduced here because an earlier pass of this revision
 described them as assignments. Every artifact named below is held alongside this
 manuscript in \texttt{provenance/}.
 
-\textbf{1. The instrument.} \texttt{160\_problems\_colab\_export.py} (70{,}575
-bytes) and \texttt{143\_problems\_solved\_on\_IBM.py} (69{,}763 bytes) are
+\textbf{1. The instrument.} \nolinkurl{160_problems_colab_export.py} (70{,}575
+bytes) and \nolinkurl{143_problems_solved_on_IBM.py} (69{,}763 bytes) are
 exports of the Google Colab notebook that ran the sweep. They open a session
 against real quantum hardware ---
 \texttt{QiskitRuntimeService(channel='ibm\_quantum')}, selecting from
@@ -87,8 +87,8 @@ reported coherence is additionally clamped to $1$ and attains the clamp for
 every problem, so it does not discriminate between them. This is an exploratory
 first pass and is recorded as one.
 
-\textbf{3. The data.} \texttt{143\_problems\_IBM\_results.csv} and
-\texttt{data\_143\_problems\_2025-05-23.csv} carry $142$ rows and $22$ columns,
+\textbf{3. The data.} \nolinkurl{143_problems_IBM_results.csv} and
+\nolinkurl{data_143_problems_2025-05-23.csv} carry $142$ rows and $22$ columns,
 over problems drawn from Smale (1998), DARPA (2008), the Clay Institute (2000),
 Hodge (1950), Wiles (1995) and further published lists. Measured peaks include
 $1.5$ for the Riemann Hypothesis, $1.868$ for $\mathbf{P}$ versus $\mathbf{NP}$,
@@ -96,7 +96,7 @@ $1.667$ for Navier--Stokes, $1.55$ for Birch--Swinnerton-Dyer, $2.15$ for
 Yang--Mills and $2.1$ for Hodge.
 
 \textbf{4. The inversion is a uniqueness lemma, not a measurement.}
-\texttt{ALPHA\_UNIQUENESS\_CERTIFICATION\_2025-11-11.md} inverts stated
+\nolinkurl{ALPHA_UNIQUENESS_CERTIFICATION_2025-11-11.md} inverts stated
 ground-state energies through $\lambda_0(\alpha) = \pi/(10\alpha)$ and reports
 agreement with $\sqrt2$ and $\varphi+\tfrac14$ to $5.041\times10^{-11}$ and
 $5.222\times10^{-12}$. \textbf{That agreement is not evidence, and this record
@@ -110,7 +110,7 @@ strictly monotone on $[1,2]$, so the map from energy to $\alpha$ is injective
 there. It is a lemma about the relation, not a confirmation from the world.
 
 \textbf{5. The algebra, in the kernel.}
-\texttt{PF/IBMPeaksGaloisPair.lean} proves that $\alpha_{RH} = 3/2$ and
+\nolinkurl{PF/IBMPeaksGaloisPair.lean} proves that $\alpha_{RH} = 3/2$ and
 $\alpha_{NP} = \varphi+\tfrac14$ --- not $\alpha_P$ --- are the two roots of a
 single $\mathbb{Q}(\sqrt5)$ quadratic, and that the fibre equation collecting
 $\alpha_{NP}$ is identical to the self-adjointness equation
@@ -165,13 +165,13 @@ single $\mathbb{Q}(\sqrt5)$ quadratic
 (\texttt{P\_vanishes\_on\_IBM\_peaks}); $\alpha_P = \sqrt2$ is not a root of it,
 and the two roots are not Galois conjugates of one another, both lying in
 $\mathbb{Q}(\sqrt5)$ --- the declaration named
-\texttt{IBM\_peaks\_are\_Galois\_conjugates\_in\_Q\_sqrt5} contains no clause
+\nolinkurl{IBM_peaks_are_Galois_conjugates_in_Q_sqrt5} contains no clause
 asserting that they are (R9.17, R9.20). What carries content is the fibre
 equation collecting $\alpha_{NP}$: $(4a-3)^2 = 20$ is \emph{identical} to the
 self-adjointness equation $16a^2 - 24a - 11 = 0$ that
 Chapter~\ref{ch:spectral_unity} reaches on other grounds
-(\texttt{fibre\_20\_iff\_NP\_quadratic},
-\texttt{PF/IBMPeaksGaloisPair.lean}). A measured number satisfying an exact
+(\nolinkurl{fibre_20_iff_NP_quadratic},
+\nolinkurl{PF/IBMPeaksGaloisPair.lean}). A measured number satisfying an exact
 algebraic relation whose equation was already in the manuscript is measurement
 meeting prior theory --- for $\alpha_{NP}$. For $\alpha_P$, Route~1 is the
 evidence, and it is sufficient on its own.
@@ -186,8 +186,8 @@ is not derived from the substrate; only the rational values arise from it
 \item \textbf{The operator realisation} --- that the corpus's formalised
 operator family has $\pi/(10\alpha)$ as its ground-state energy --- is refuted in
 the kernel at both measured values
-(\texttt{spectral\_reading\_refuted\_at\_sqrt2},
-\texttt{spectral\_reading\_refuted\_at\_phi\_quarter}). What is missing is the step from that spectral data to a formal statement of it.
+(\nolinkurl{spectral_reading_refuted_at_sqrt2},
+\nolinkurl{spectral_reading_refuted_at_phi_quarter}). What is missing is the step from that spectral data to a formal statement of it.
 \end{enumerate}
 
 \noindent A statement that a chapter does not derive a number is a claim about

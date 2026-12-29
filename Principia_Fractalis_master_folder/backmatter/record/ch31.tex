@@ -16,15 +16,15 @@ revision does not touch it. Nothing is deleted.
 \medskip
 \noindent\textbf{A note on the word ``proved'', which does not appear in this
 part.} Two Lean theorems are cited below by name and line.
-\texttt{PF/Consciousness/Ch2PhiBridgeDischarge.lean} and
-\texttt{PF/Ch2ThresholdSelection.lean} both contain zero \texttt{sorry} and zero
+\nolinkurl{PF/Consciousness/Ch2PhiBridgeDischarge.lean} and
+\nolinkurl{PF/Ch2ThresholdSelection.lean} both contain zero \texttt{sorry} and zero
 \texttt{axiom} declarations, and the latter is \texttt{PRISTINE} in
-\texttt{codex/PRISTINE\_SWEEP\_2026-12-03.tsv}:643 while the former is
+\nolinkurl{codex/PRISTINE_SWEEP_2026-12-03.tsv}:643 while the former is
 \texttt{FAILED (e)} at :659 --- criterion (e) being a Prop-valued definition with
 no satisfiability witness, which in that file is the honestly-named open
-\texttt{Ch2PhiBridgeContinuousSchmidt} (line 351) and not the theorem cited
+\nolinkurl{Ch2PhiBridgeContinuousSchmidt} (line 351) and not the theorem cited
 here. \textbf{The three-axiom print was not captured in this pass}: neither
-theorem appears in \texttt{codex/OUTCLOSURE\_AXIOM\_CHECK\_2026-12-08.txt}, and
+theorem appears in \nolinkurl{codex/OUTCLOSURE_AXIOM_CHECK_2026-12-08.txt}, and
 no \texttt{olean} for either module exists in the push tree. So the chapter text
 says what the theorems \emph{state}, and reserves ``proved''.
 
@@ -96,7 +96,7 @@ to $\Phi \approx 4.3$ bits of integrated information.''
 \end{quote}
 
 \textbf{The evidence.} The Lean statement from
-\texttt{PF/Consciousness/Ch2PhiBridgeDischarge.lean}:216--218, transcribed with
+\nolinkurl{PF/Consciousness/Ch2PhiBridgeDischarge.lean}:216--218, transcribed with
 \texttt{Nat} for the natural-number type and \texttt{<=} for the order relation,
 which the source writes in Unicode:
 \begin{quote}
@@ -109,7 +109,7 @@ Four mismatches with the display above, each one sufficient on its own.
 \begin{enumerate}
 \item \textbf{Relation.} $\leq$, not $=$. Equality holds only on the
   uniform-Schmidt locus $p_i = 1/d$
-  (\texttt{ch2\_eq\_one\_minus\_exp\_neg\_phi\_over\_two\_uniform}, same file,
+  (\nolinkurl{ch2_eq_one_minus_exp_neg_phi_over_two_uniform}, same file,
   line 239).
 \item \textbf{Object.} \texttt{linearEntropy s} is $1 - \sum_i p_i^2$ (line 100)
   --- the entanglement form $1 - \mathrm{Tr}(\rho_A^2)$. The chapter's
@@ -121,7 +121,7 @@ Four mismatches with the display above, each one sufficient on its own.
   \log p_i$ in \texttt{Real.log}, the natural logarithm (line 108). The chapter
   works in $\log_2$ and omits the factor $2$.
 \item \textbf{Number.} At the uniform locus of dimension $20$,
-  \texttt{uniform\_at\_d20\_matches\_ch2\_095\_threshold} (line 413) states
+  \nolinkurl{uniform_at_d20_matches_ch2_095_threshold} (line 413) states
   $\text{ch}_2 = 19/20$ \emph{and} $\Phi_{\mathrm{IIT}} = 2\log 20$. Computed:
   $2\ln 20 = 5.99146$ nats, and $5.99146/\ln 2 = 8.6439$ bits. The published
   $4.32$ is $\log_2 20 = 4.3219$ --- the subsystem-dimension exponent, half of
@@ -211,7 +211,7 @@ the $0.95$ threshold is meant to select, so for this formula $0.95$ is a
 waypoint on the way up and not a threshold at all.
 
 \textbf{The kernel record.} \texttt{band\_ratio\_excluded},
-\texttt{PF/Ch2ThresholdSelection.lean}:386, states that for every real $B$ there
+\nolinkurl{PF/Ch2ThresholdSelection.lean}:386, states that for every real $B$ there
 exists a real $P_\beta > 0$ with $B < P_\beta^2/(1\cdot 1)$ --- unboundedness of
 the ratio, hence of its cube root, which is monotone. That file's \S1(D) sets
 aside three of the five candidate $\text{ch}_2$ forms and names this chapter's
@@ -347,7 +347,7 @@ foundation for these empirical observations.''
 \textbf{The defect.} Neither factor is derived. No chapter of this book derives
 $\alpha = \sqrt2$; the project's verdict of 2026-12-03
 (\texttt{three\_joins\_settled},
-\texttt{PF/Referee/ThreeJoinsVerdict\_2026\_12\_03.lean}:147) records the
+\nolinkurl{PF/Referee/ThreeJoinsVerdict_2026_12_03.lean}:147) records the
 substrate-to-$\alpha$ join as having an \emph{unreachable antecedent}, and that
 file is explicit that this closes a route and not the question. Either way
 $\alpha$ enters here as a stipulated input. And
@@ -388,20 +388,20 @@ chapter's own arithmetic, not from its prose.
 
 \item \textbf{UNBOUNDED, AND EXCLUDED IN THE KERNEL.} The EEG band ratio
   $|P_\beta^2/(P_\delta P_\theta)|^{1/3}$ (R31.5).
-  \texttt{band\_ratio\_excluded}, \texttt{PF/Ch2ThresholdSelection.lean}:386.
-  Module \texttt{PRISTINE} at \texttt{PRISTINE\_SWEEP\_2026-12-03.tsv}:643;
+  \texttt{band\_ratio\_excluded}, \nolinkurl{PF/Ch2ThresholdSelection.lean}:386.
+  Module \texttt{PRISTINE} at \nolinkurl{PRISTINE_SWEEP_2026-12-03.tsv}:643;
   axiom print not captured in this pass.
 
 \item \textbf{LEAN THEOREM, STATED NOT PROVED HERE --- and it is about a
   different object.} $\text{ch}_2 \leq 1 - e^{-\Phi_{\mathrm{IIT}}/2}$ on
   finite-dimensional Schmidt spectra, equality on the uniform locus,
   $\Phi_{\mathrm{IIT}} := 2 S_{\mathrm{vN}}$ in natural logarithm
-  (\texttt{ch2\_le\_one\_minus\_exp\_neg\_phi\_over\_two},
-  \texttt{PF/Consciousness/Ch2PhiBridgeDischarge.lean}:216; uniform case :239;
+  (\nolinkurl{ch2_le_one_minus_exp_neg_phi_over_two},
+  \nolinkurl{PF/Consciousness/Ch2PhiBridgeDischarge.lean}:216; uniform case :239;
   the $d=20$ evaluation :413). Zero \texttt{sorry}; axiom print not captured.
   \textbf{It is not a theorem about EEG}, and the file says so at its own lines
   54--56. The same file falsifies the universal-scalar form of the bridge Prop
-  it replaces (\texttt{ch2\_phi\_bridge\_universal\_form\_unsatisfiable}, :315).
+  it replaces (\nolinkurl{ch2_phi_bridge_universal_form_unsatisfiable}, :315).
 
 \item \textbf{ARITHMETIC ABOUT DEFINED QUANTITIES.} $-\log_2(0.05) = 4.32193$;
   $2\ln 20 = 5.99146$ nats $= 8.6439$ bits; the $73\%/14\%$ variance split of

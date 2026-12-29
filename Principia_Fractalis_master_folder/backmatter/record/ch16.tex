@@ -2,7 +2,7 @@
 
 This chapter had not been revised before this pass, and it is the only chapter
 of the book whose defects were formalised \emph{as} a Lean file:
-\texttt{PF/SubstrateNotCommutative\_r217.lean} (2026-08-08) is a 17-theorem
+\nolinkurl{PF/SubstrateNotCommutative_r217.lean} (2026-08-08) is a 17-theorem
 audit of this chapter, written against its line numbers, which puts the failure
 of the nuclearity argument and the emptiness of $\mathrm{Spec}(\mathcal{T}_\infty)$
 in the kernel. The root of most of what follows is one substitution: the
@@ -33,16 +33,16 @@ Definition~\ref{def:timeless-field}, boxes $\mathcal{T}_\infty =
 \overline{\bigcup_k A_k}$ with $A_k \hookrightarrow A_{k+1}$ by
 $a \mapsto a \otimes 1_3$ --- the UHF algebra $M_{3^\infty}$ of Glimm --- and
 that is the object the Lean corpus builds, through
-\texttt{PF/SubstrateBase3Levels.lean} $\to$
-\texttt{PF/SubstrateDirectLimit.lean} $\to$
-\texttt{PF/SubstrateTimelessFieldCompletion.lean}. A second algebra is
+\nolinkurl{PF/SubstrateBase3Levels.lean} $\to$
+\nolinkurl{PF/SubstrateDirectLimit.lean} $\to$
+\nolinkurl{PF/SubstrateTimelessFieldCompletion.lean}. A second algebra is
 introduced here under the same symbol, and the two cannot be identified: the
-substrate is noncommutative. \texttt{substrate\_not\_commutative}
-(\texttt{PF/SubstrateNotCommutative\_r217.lean}:219) states
+substrate is noncommutative. \nolinkurl{substrate_not_commutative}
+(\nolinkurl{PF/SubstrateNotCommutative_r217.lean}:219) states
 $\exists\, a\, b : \texttt{TimelessFieldCompletion},\ a * b \neq b * a$, with
 the images under the isometric level embedding $\iota_1$ of the matrix units
 $E_{01}, E_{11} \in M_3(\mathbb{C})$ as witnesses; the level-tier input is
-\texttt{matrix\_level\_not\_commutative} (:172), for every level $k \geq 1$.
+\nolinkurl{matrix_level_not_commutative} (:172), for every level $k \geq 1$.
 Pointwise multiplication of $\zeta$-values commutes; the substrate does not.
 
 \textbf{Disposition.} The sentence now states what Chapter~\ref{ch:timeless-field}
@@ -92,8 +92,8 @@ Theorem~\ref{thm:timeless-field-nuclear}, the whole of the proof:
 the conclusion.
 
 Step~1 is false of the substrate, and that is kernel-checked:
-\texttt{ch16\_step1\_commutativity\_fails}
-(\texttt{PF/SubstrateNotCommutative\_r217.lean}:229) is literally
+\nolinkurl{ch16_step1_commutativity_fails}
+(\nolinkurl{PF/SubstrateNotCommutative_r217.lean}:229) is literally
 $\neg\,(\forall\, a\, b : \texttt{TimelessFieldCompletion},\ a * b = b * a)$,
 proved from R16.1's witnesses. Step~2 fails even for the commutative algebra:
 $C_0(X)$ is the algebra of functions \emph{vanishing} at infinity, and
@@ -107,12 +107,12 @@ AF C*-algebras are nuclear (Blackadar, \emph{K-Theory for Operator Algebras},
 route. It is \emph{not} machine-checked and this revision does not say it is:
 mathlib has no nuclearity typeclass and no C*-tensor products, and the corpus's
 AF density witness ---
-\texttt{substrate\_is\_norm\_closure\_of\_finite\_matrix\_levels} (:443), a
-re-export of \texttt{substrate\_UHF\_denseRange} --- is named in its own
+\nolinkurl{substrate_is_norm_closure_of_finite_matrix_levels} (:443), a
+re-export of \nolinkurl{substrate_UHF_denseRange} --- is named in its own
 docstring as not being a nuclearity proof. The project's one piece of in-house
 nuclearity machinery was deleted as placeholder in 2026-05-12:
 \texttt{PF/NuclearSpaces.lean}:30--46 records that \texttt{traceNorm} was
-defined as $0$ and \texttt{NuclearSpace.nuclear\_property} as \texttt{True},
+defined as $0$ and \nolinkurl{NuclearSpace.nuclear_property} as \texttt{True},
 and that \texttt{schwartz\_is\_nuclear} rested on exactly that.
 
 \textbf{Disposition.} The objective now says ``by the classical AF route, not
@@ -170,22 +170,22 @@ Timeless Field.''
 \end{quote}
 
 \textbf{The defect.} Read literally --- which is how
-\texttt{PF/SubstrateNotCommutative\_r217.lean}:390 transcribes it, as
+\nolinkurl{PF/SubstrateNotCommutative_r217.lean}:390 transcribes it, as
 \texttt{GelfandSpectrum} --- this set is empty for the substrate:
-\texttt{gelfandSpectrum\_eq\_empty} (:404) proves
+\nolinkurl{gelfandSpectrum_eq_empty} (:404) proves
 $\texttt{GelfandSpectrum} = \varnothing$. The chain is
-\texttt{ker\_multiplicative\_is\_twoSided} (:309), which makes $\ker\phi$ a
+\nolinkurl{ker_multiplicative_is_twoSided} (:309), which makes $\ker\phi$ a
 genuine \texttt{TwoSidedIdeal}; \texttt{substrate\_completion\_simple\_%
-unconditional} (\texttt{PF/SubstrateCompletionFaithful.lean}:367), which forces
+unconditional} (\nolinkurl{PF/SubstrateCompletionFaithful.lean}:367), which forces
 $\ker\phi$ to be $\bot$ or $\top$; $\top$ contradicting $\phi(1) = 1$; and
 $\bot$ forcing $x = \phi(x)\cdot 1$ for every $x$, refuted by
-\texttt{substrate\_not\_scalar\_line} (:249), which is in turn R16.1. The
+\nolinkurl{substrate_not_scalar_line} (:249), which is in turn R16.1. The
 result is \emph{unconditional}: no infinite-dimensionality hypothesis is used,
 because noncommutativity already supplies the ``not $\mathbb{C}$'' input. This
 is not the operator-theoretic spectrum $\mathrm{spectrum}\ \mathbb{C}\ a$ of a
 single element, which is not empty; it is the character space, the object the
 definition writes down. Pure states of the substrate do exist ---
-\texttt{UHF\_trace\_faithful} (\texttt{PF/SubstrateCompletionFaithful.lean}:328)
+\texttt{UHF\_trace\_faithful} (\nolinkurl{PF/SubstrateCompletionFaithful.lean}:328)
 gives it a faithful tracial state --- so the published gloss conflates
 characters with pure states, and only the first are missing.
 
@@ -436,22 +436,22 @@ dated audits, not from this chapter's prose and not from file names.
   are not part of this project's Lean corpus, nor need they be. Two statements
   of them were defective and are repaired above (R16.4, R16.12).
 \item \textbf{PROVED (three-axiom bar), and written against this chapter.}
-  \texttt{PF/SubstrateNotCommutative\_r217.lean}, whose header names
-  \texttt{ch16} by line: \texttt{matrix\_level\_not\_commutative} (:172),
-  \texttt{substrate\_not\_commutative} (:219),
-  \texttt{ch16\_step1\_commutativity\_fails} (:229),
-  \texttt{substrate\_not\_scalar\_line} (:249),
-  \texttt{ker\_multiplicative\_is\_twoSided} (:309),
-  \texttt{no\_nonzero\_multiplicative\_functional} (:359),
-  \texttt{gelfandSpectrum\_eq\_empty} (:404), and the capstone
-  \texttt{r217\_substrate\_not\_commutative\_capstone} (:467) bundling the
+  \nolinkurl{PF/SubstrateNotCommutative_r217.lean}, whose header names
+  \texttt{ch16} by line: \nolinkurl{matrix_level_not_commutative} (:172),
+  \nolinkurl{substrate_not_commutative} (:219),
+  \nolinkurl{ch16_step1_commutativity_fails} (:229),
+  \nolinkurl{substrate_not_scalar_line} (:249),
+  \nolinkurl{ker_multiplicative_is_twoSided} (:309),
+  \nolinkurl{no_nonzero_multiplicative_functional} (:359),
+  \nolinkurl{gelfandSpectrum_eq_empty} (:404), and the capstone
+  \nolinkurl{r217_substrate_not_commutative_capstone} (:467) bundling the
   first four conjuncts with the AF density re-export.
 \item \textbf{PROVED (three-axiom bar), and consumed by the above.}
-  \texttt{substrate\_completion\_simple\_unconditional} and
+  \nolinkurl{substrate_completion_simple_unconditional} and
   \texttt{UHF\_trace\_faithful}
-  (\texttt{PF/SubstrateCompletionFaithful.lean}:367 and :328).
+  (\nolinkurl{PF/SubstrateCompletionFaithful.lean}:367 and :328).
 \item \textbf{RIGID, NOT FORCED.} \texttt{T\_infinity\_rigidity}
-  (\texttt{PF/SubstrateRigidity.lean}:1541) is \emph{conditional} on a
+  (\nolinkurl{PF/SubstrateRigidity.lean}:1541) is \emph{conditional} on a
   \texttt{Substrate3Inf A} hypothesis and concludes
   $\texttt{Nonempty}\,(A \simeq_{\star} \texttt{TimelessFieldCompletion})$ ---
   uniqueness up to $*$-isomorphism, Glimm's UHF classification at $3^\infty$.
@@ -473,17 +473,17 @@ dated audits, not from this chapter's prose and not from file names.
   the Lean tree is read-only here and is not to be built. What was done
   instead: every declaration cited above was read in full rather than inferred
   from its name; the \texttt{r217} import chain
-  (\texttt{SubstrateCompletionSimplicity}, \texttt{SubstrateCompletionFaithful},
-  \texttt{SubstrateTimelessFieldCompletion}, \texttt{SubstrateTimelessFieldNorm},
+  (\nolinkurl{SubstrateCompletionSimplicity}, \nolinkurl{SubstrateCompletionFaithful},
+  \nolinkurl{SubstrateTimelessFieldCompletion}, \nolinkurl{SubstrateTimelessFieldNorm},
   \texttt{SubstrateDirectLimit}, \texttt{SubstrateBase3Levels}) was checked
   textually and declares no \texttt{axiom}, no \texttt{sorry} and no
   \texttt{native\_decide} --- the only textual hits are the two docstring lines
-  of \texttt{r217} that say so; and \texttt{gelfandSpectrum\_eq\_empty} is
+  of \texttt{r217} that say so; and \nolinkurl{gelfandSpectrum_eq_empty} is
   independently recorded at
-  \texttt{codex/STATE\_OF\_PLAY\_2026-10-05.md} in the list of kernel-verified
+  \nolinkurl{codex/STATE_OF_PLAY_2026-10-05.md} in the list of kernel-verified
   results written \emph{against} a chapter assertion.
 \item \textbf{NOT FOUND.}
-  \texttt{PF/LevelThreeImpliesSelfAdjoint\_2026\_12\_16.lean} is in neither
+  \nolinkurl{PF/LevelThreeImpliesSelfAdjoint_2026_12_16.lean} is in neither
   read-access tree; it postdates both snapshots. No entry above depends on it,
   and R16.13 rests on the definitions and on the standard
   $-i\,d/dx$ example, not on it.

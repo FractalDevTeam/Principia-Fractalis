@@ -72,7 +72,7 @@ canonical tree on 2026-12-18 there are \textbf{zero \texttt{axiom} declarations
 and zero \texttt{sorry} tactics} in the Lean corpus. What stands in their place
 are named conditional hypotheses carried as binders --- \texttt{VorticityAPrioriBound}
 in Chapter~\ref{ch:navier-stokes} (R22.2), the three measure hypotheses in
-Chapter~\ref{ch:yang-mills} (R23.4), \texttt{CarrierBridgeCompatibility} in
+Chapter~\ref{ch:yang-mills} (R23.4), \nolinkurl{CarrierBridgeCompatibility} in
 Chapter~\ref{ch:timeless-field} (R4.7) --- so a number of the headline theorems
 are conditional and say so. The project's own bar is wider than the two
 criteria the published note implies: ``zero axioms, zero \texttt{sorry}'' is
@@ -376,10 +376,10 @@ is added and none is dropped. Both lists carry a marker to here.
 
 \noindent\textbf{Found and not corrected, because the cause is elsewhere.} The
 appendix \emph{letters} in this edition do not match the appendix file names.
-\texttt{appendices/appH\_numerical\_validation.tex} contains five
+\nolinkurl{appendices/appH_numerical_validation.tex} contains five
 \texttt{\textbackslash chapter} commands rather than one, so after
 \texttt{\textbackslash appendix} it consumes five letters, and
-\texttt{appI\_lean\_formalization.tex} --- the file carrying
+\nolinkurl{appI_lean_formalization.tex} --- the file carrying
 \texttt{\textbackslash label\{app:lean\}} --- compiles as Appendix~N. Every
 \texttt{\textbackslash ref} to an appendix still resolves correctly, which is
 why this entry converts the front matter's bare letters into references rather
@@ -497,7 +497,7 @@ therefore still prints ``Theorem'' exactly as before, while
 \textsf{Recursive Formula}. The four level-coded boxes keep their leading
 marker, as \texttt{title=\{\textit{marker} \#1\}}, so a custom title does not
 lose its level. The previous file is preserved beside it as
-\texttt{preamble.tex.pre-boxtitles}; the patch is
+\nolinkurl{preamble.tex.pre-boxtitles}; the patch is
 \texttt{tools/fix\_box\_titles.py}.
 
 \textbf{Verified by rebuilding, not by reading the patch.} Chapter 1
@@ -812,7 +812,7 @@ bytes and documents what the edition in hand actually has --- the box
 and marker conventions, the repository, the numerical and Lean
 reproduction commands, and the apparatus --- with its gaps stated rather
 than left to be found. The original is preserved on disk as
-\texttt{howto.tex.pre-rewrite-20261219}.
+\nolinkurl{howto.tex.pre-rewrite-20261219}.
 
 \textbf{Two measured findings behind the removals.}
 
@@ -1098,7 +1098,7 @@ Epilogue & 2 & --- \\
 \texttt{{\textbackslash}chapter*} at all; each part supplies its own
 heading, so every file is self-contained and can be typeset alone.
 \texttt{main.tex} is preserved as
-\texttt{main.tex.pre-dupheadings-20261219}. One of the eight titles also
+\nolinkurl{main.tex.pre-dupheadings-20261219}. One of the eight titles also
 changed in this revision, \emph{How to Use This Book} becoming
 \emph{Conventions, Code, and Reproduction} (RF0.9).
 
@@ -1317,7 +1317,7 @@ Thank you for being there.
 
 The epilogue makes claims about the book \emph{as a whole}, in the same way the
 front matter does, so its entries are filed here. (There is no closing-matter
-part: \texttt{tools/assemble\_record.py} resolves part names from a fixed map,
+part: \nolinkurl{tools/assemble_record.py} resolves part names from a fixed map,
 and adding one would mean changing that tool, which is outside this pass.)
 
 \subsection*{REP.1 --- the epilogue ended with claims the book had already
@@ -1383,7 +1383,7 @@ explicitly that nothing here shows nature selects base~3.
 entry, and of the epilogue text it describes, said flatly that ``the framework
 does not explain dark energy''. \textbf{That was wrong, and it was wrong because
 I asserted a negative without reading the project's own notes first.} The
-cosmology note \texttt{COSMOLOGY\_DE\_DERIVATION\_2026-10-11.md} derives
+cosmology note \nolinkurl{COSMOLOGY_DE_DERIVATION_2026-10-11.md} derives
 exponential quintessence, on the zero-gauge branch, from the explicit model
 action now set out in \S\ref{sec:de-reduction} --- \emph{not} from
 Chapter~\ref{ch:field-equations}'s own displayed action, which carries a
@@ -1482,7 +1482,7 @@ the first claim a reader meets --- in a revision whose declared purpose is to
 state what is \emph{not} verified.
 
 Third, and most consequential: \texttt{main.tex} inputs
-\texttt{frontmatter/version\_history} at line~13, before the prologue at~16
+\nolinkurl{frontmatter/version_history} at line~13, before the prologue at~16
 and the preface at~18. The Version History is 302 lines of November-2025
 development log carrying no revision marker anywhere, and it closes with
 \emph{``This edition represents not just computational verification but

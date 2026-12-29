@@ -101,9 +101,9 @@ failure, \texttt{2} if an axiom outside the admissible set appears, and
   cd PF_Lean4_Code && lake build PFClosure
 \end{verbatim}
 
-\noindent The toolchain is \texttt{leanprover/lean4:v4.24.0-rc1}; the
+\noindent The toolchain is \nolinkurl{leanprover/lean4:v4.24.0-rc1}; the
 admissible axioms are \texttt{propext}, \texttt{Classical.choice} and
-\texttt{Quot.sound}. \texttt{docs/REFEREE\_QUICKSTART.md} is the repository's entry
+\texttt{Quot.sound}. \nolinkurl{docs/REFEREE_QUICKSTART.md} is the repository's entry
 point for a reviewer: it gives the build steps, the measured counts, the
 commands that reproduce them, and sections on what the verification does and
 does \emph{not} establish. Appendix~\ref{app:lean} describes the corpus. (The
@@ -126,7 +126,7 @@ reader should hold the book to them.\revmark{RF0.15}
 \begin{itemize}
 \item \textbf{PROVEN (kernel-verified)} --- machine-checked in Lean~4 (and,
   where noted, Rocq), depending only on the three standard kernel axioms
-  $[\mathtt{propext}, \mathtt{Classical.choice}, \mathtt{Quot.sound}]$, with
+  $[\mathtt{propext}, \mathtt{Classical.choice},\allowbreak \mathtt{Quot.sound}]$, with
   no project axiom, \texttt{sorry}, or \texttt{native\_decide}.
 \item \textbf{CONDITIONAL REDUCTION} --- machine-checked as an
   \emph{implication} ``if [a named, \emph{open} proposition] then [the

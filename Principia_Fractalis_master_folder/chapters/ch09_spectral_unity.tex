@@ -118,13 +118,13 @@ $\alpha_{NP} = 1.868033988744673$ against $\varphi+\tfrac14 = 1.868033988749895$
 have been quoted as the framework's tightest empirical result. They are not a
 result at all. The quantity inverted is a \emph{definition}:
 \texttt{canonicalLambdaZero} is introduced as $\pi/(10\alpha)$ at
-\texttt{PF/Empirical/HundredFortyThreeProblems.lean:75-77}, and the
+\nolinkurl{PF/Empirical/HundredFortyThreeProblems.lean:75-77}, and the
 $143$-problem data file carries no $\lambda_0$ column. Inverting a definition
 returns the input to however many digits were written down, so the agreement is
 arithmetic identity, not corroboration, and the ``four independent methods''
 are four routes through the same identity. The corpus reached this conclusion
 first and states it plainly: \emph{``It matches exactly because it is the same
-number, computed twice''} (\texttt{codex/ALPHA\_NP\_DERIVABILITY\_2026-07-25.md}).
+number, computed twice''} (\nolinkurl{codex/ALPHA_NP_DERIVABILITY_2026-07-25.md}).
 
 \textbf{What the measurement actually is.} The measured object is the
 coherence-peak abscissa recorded per problem by the IBM-Quantum runs, whose
@@ -142,7 +142,7 @@ so the instrument's resolution is $0.25$ and the agreement must be read at that
 resolution, not at ten decimal places.
 
 \textbf{The kernel supplies a second, algebraic route to $\alpha_{NP}$, and it
-is proved.}\revmark{R9.17} \texttt{PF/IBMPeaksGaloisPair.lean} (458 lines, zero
+is proved.}\revmark{R9.17} \nolinkurl{PF/IBMPeaksGaloisPair.lean} (458 lines, zero
 project axioms, inside \texttt{PF.lean}'s closure) establishes, of the two
 IBM-Quantum hardware peak values $\alpha_{RH} = 3/2$ and
 $\alpha_{NP} = \varphi+\tfrac14$, a six-part conjunction:
@@ -154,19 +154,19 @@ $\alpha_{NP} = \varphi+\tfrac14$, a six-part conjunction:
   (\texttt{IBM\_peaks\_are\_fibres});
 \item the discriminant identity
   $(9+2\sqrt5)^2 - 16\cdot\tfrac{9+6\sqrt5}{2} = (2\sqrt5-3)^2 = 29 - 12\sqrt5$
-  (\texttt{P\_discriminant\_eq}, \texttt{P\_discriminant\_minimal\_form});
+  (\texttt{P\_discriminant\_eq}, \nolinkurl{P_discriminant_minimal_form});
 \item that discriminant is strictly positive, so the roots are two distinct
   reals (\texttt{P\_discriminant\_pos});
 \item the peaks are distinct (\texttt{IBM\_peaks\_distinct}); and
 \item a $2\times2$ Hermitian matrix realises both as its spectrum, with
   off-diagonal entry $(4\varphi-5)/8$ --- golden-modulated and one-qubit
   realisable (\texttt{H\_IBM\_isHermitian},
-  \texttt{H\_IBM\_offdiagonal\_golden},
-  \texttt{IBM\_peaks\_are\_2x2\_Hermitian\_spectrum}).
+  \nolinkurl{H_IBM_offdiagonal_golden},
+  \nolinkurl{IBM_peaks_are_2x2_Hermitian_spectrum}).
 \end{enumerate}
 The fibre equation collecting $\alpha_{NP}$, $(4a-3)^2 = 20$, is \emph{the same
 polynomial} as this chapter's self-adjointness equation $16a^2 - 24a - 11 = 0$
-(\texttt{fibre\_20\_iff\_NP\_quadratic}). One correction to the pairing: the
+(\nolinkurl{fibre_20_iff_NP_quadratic}). One correction to the pairing: the
 declarations above concern $(\alpha_{RH}, \alpha_{NP})$, so the route reaches
 $\alpha_{NP}$ through the Riemann sector, not through $\alpha_P = \sqrt2$; the
 present theorem's other value is not among them.
@@ -186,8 +186,8 @@ complexity class is a set of languages and carries no fractal dimension without
 a metric, and none is supplied. And the identification of $\pi/(10\alpha)$ with
 the ground-state energy of the corpus's \emph{formalised} operator family is
 refuted in the kernel at both of these values
-(\texttt{spectral\_reading\_refuted\_at\_sqrt2},
-\texttt{spectral\_reading\_refuted\_at\_phi\_quarter}): the measured relation is
+(\nolinkurl{spectral_reading_refuted_at_sqrt2},
+\nolinkurl{spectral_reading_refuted_at_phi_quarter}): the measured relation is
 not yet realised by the operator the corpus builds. The gap is between the
 spectral data and its formalisation, not in the provenance of the numbers.\revmark{R9.19}
 
@@ -218,12 +218,12 @@ $\varphi+\tfrac14$. It \emph{is} satisfied by $\alpha_{YM} = 2$ and
 $\alpha_{\text{Poincar\'e}} = 1$.
 
 This is the kernel's own result, not this revision's. The factorisation is
-\texttt{one\_add\_exp\_add\_exp\_two\_factor} and the generating identity
-\texttt{digitalSum3\_generating\_at\_exp\_I} in
-\texttt{PF/TuringEncoding/DigitalSumUnitCircle.lean}; the reality criterion is
+\nolinkurl{one_add_exp_add_exp_two_factor} and the generating identity
+\nolinkurl{digitalSum3_generating_at_exp_I} in
+\nolinkurl{PF/TuringEncoding/DigitalSumUnitCircle.lean}; the reality criterion is
 \texttt{betaIm\_zero\_iff} and the exclusion
-\texttt{bare\_route\_structural\_finding} in
-\texttt{PF/TuringEncoding/WeightedDigitalSumGeneratingFunction.lean}. All are
+\nolinkurl{bare_route_structural_finding} in
+\nolinkurl{PF/TuringEncoding/WeightedDigitalSumGeneratingFunction.lean}. All are
 axiom-free, inside \texttt{PF.lean}'s closure, with oleans on the verification
 tree. What the present edition contributes is the citation: the chapter
 deferred to an unpublished reference for a result its own companion had
@@ -231,7 +231,7 @@ already proved, and three of the steps stated in those files' documentation
 --- that the sine branch forces integrality, that the cosine branch forces
 $3\alpha \in \mathbb{Z}$, and that the two $\alpha$-values are thereby
 excluded --- are recorded there as prose rather than as theorems. They are
-stated and proved in \texttt{BetaRealityForcesRationalAlpha}, together with the
+stated and proved in \nolinkurl{BetaRealityForcesRationalAlpha}, together with the
 sufficient direction, which was absent.
 
 \textbf{The scope of this is narrow and must not be widened.} It closes the
@@ -298,13 +298,13 @@ arithmetic here is correct: $\pi/(10\sqrt2) - \pi/(10(\varphi+\tfrac14)) =
 it does not establish.
 
 First, $\lambda_0(\alpha) := \pi/(10\alpha)$ is a \textbf{definition}
-(\texttt{groundStateValue}, \texttt{PF/Operators/VAlphaExplicit.lean}), not a
+(\texttt{groundStateValue}, \nolinkurl{PF/Operators/VAlphaExplicit.lean}), not a
 computed spectrum, and the literal spectral reading --- that this value is the
 ground-state energy of the operator --- is \textbf{refuted in the kernel at
 exactly the two values used here}:
-\texttt{spectral\_reading\_refuted\_at\_sqrt2} and
-\texttt{spectral\_reading\_refuted\_at\_phi\_quarter}
-(\texttt{PF/PolylogViaHilbertSchmidtCompactness.lean}). So the two displayed
+\nolinkurl{spectral_reading_refuted_at_sqrt2} and
+\nolinkurl{spectral_reading_refuted_at_phi_quarter}
+(\nolinkurl{PF/PolylogViaHilbertSchmidtCompactness.lean}). So the two displayed
 energies are not known to be the ground-state energies of $H_P$ and $H_{NP}$.
 
 Second, $\Delta = \tfrac{\pi}{10}(\alpha_P^{-1} - \alpha_{NP}^{-1})$ is
@@ -317,7 +317,7 @@ well.\revmark{R9.9}
 
 Third, the encoding is not faithful: \texttt{legacy\_ClassP\_eq\_pair} proves
 \texttt{ClassP = \{$\emptyset$, univ\}}
-(\texttt{PF/TuringEncoding/InClassPRepair\_2026\_10\_08.lean}), a two-element
+(\nolinkurl{PF/TuringEncoding/InClassPRepair_2026_10_08.lean}), a two-element
 set, so a separation statement about it is a theorem about a specification
 defect. $\mathbf{P}$ versus $\mathbf{NP}$ remains open, and the ``Therefore''
 above is withdrawn.
@@ -513,12 +513,12 @@ rather than mapping them.)
 
 \textbf{And the project's own experiment recorded this before any audit
 did.}\revmark{R9.3} The June 2025 run artifacts for this chapter
-(\texttt{Evidence\_and\_Data\_for\_GitHub/Riemann\_Hypothesis\_Proofs/}) build
+(\nolinkurl{Evidence_and_Data_for_GitHub/Riemann_Hypothesis_Proofs/}) build
 the modified transfer operator at $\alpha = 3/2$ and report, at
 $N = 20, 30, 30, 50$: the operator \emph{is} self-adjoint to numerical precision
 (\texttt{norm\_difference} $= 0$), its spectrum is entirely real
 ($20$, $30$, $30$, $50$ real eigenvalues, zero complex), and
-\texttt{riemann\_correspondence.matches\_found} $= 0$ --- no eigenvalue matches
+\nolinkurl{riemann_correspondence.matches_found} $= 0$ --- no eigenvalue matches
 a zeta zero. A fifth run reports one match at $N = 30$. The correspondence was
 therefore already measured not to hold, in the framework's own data, and what
 follows is an independent confirmation of that result rather than a new
@@ -537,7 +537,7 @@ a dressed form and whose refutation it inherits.
 
 \textbf{The structural reason.} The abscissa of convergence of
 $R_f(\alpha,\cdot)$ is $\sigma(\alpha) = \log_3|1+2\cos(\pi\alpha)|$
-(\texttt{PF/SigmaAbscissa\_r212.lean}, kernel-verified), and
+(\nolinkurl{PF/SigmaAbscissa_r212.lean}, kernel-verified), and
 $\sigma(3/2) = 0$: at this chapter's own critical coupling $R_f(3/2,\cdot)$ has
 its rightmost singularity at $\Re(s) = 0$, where $\zeta$ has a pole at $s = 1$.
 The two functions do not share an abscissa, which is why no identity of this
@@ -936,7 +936,7 @@ energies measured across $143$ problems and agreeing to $5\times10^{-11}$, with
 a separate algebraic fact about a \emph{different} pair: $\alpha_{RH} = 3/2$
 and $\alpha_{NP} = \varphi+\tfrac14$ --- not $\alpha_P$ --- are the two roots of
 $4a^2 - (9+2\sqrt5)a + (9+6\sqrt5)/2$ over $\mathbb{Q}(\sqrt5)$, kernel-clean on
-the three-axiom bar (\texttt{PF/IBMPeaksGaloisPair.lean}). $\alpha_P = \sqrt2$ is
+the three-axiom bar (\nolinkurl{PF/IBMPeaksGaloisPair.lean}). $\alpha_P = \sqrt2$ is
 not a root of that quadratic and is not a Galois conjugate of $\alpha_{NP}$;
 earlier printings said it was.\revmark{R9.20} (R9.8). What is \emph{not} established is the
 identification of $\pi/(10\alpha)$ with the ground-state energy of the
@@ -959,7 +959,7 @@ R9.13).
 \noindent What survives is a genuine theorem the chapter's own digit structure
 yields, just not the one claimed: the abscissa of convergence of
 $R_f(\alpha,\cdot)$ in closed form, $\sigma(\alpha) = \log_3|1+2\cos(\pi\alpha)|$
-(\texttt{PF/SigmaAbscissa\_r212.lean}, kernel-verified on the three-axiom bar).
+(\nolinkurl{PF/SigmaAbscissa_r212.lean}, kernel-verified on the three-axiom bar).
 It is also the structural reason the correspondence cannot hold:
 $\sigma(3/2) = 0$, so at this chapter's own critical coupling $R_f(3/2,\cdot)$
 and $\zeta$ do not share an abscissa.

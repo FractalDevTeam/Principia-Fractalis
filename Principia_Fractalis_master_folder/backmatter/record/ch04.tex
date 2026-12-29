@@ -19,10 +19,10 @@ $\mathbb{Z} \xleftarrow{\times 3} \mathbb{Z} \xleftarrow{\times 3} \cdots$, so
 compatibility gives $a_k = 3a_{k+1}$, hence $a_0 = 3^k a_k$ for every $k$; an
 integer divisible by every power of $3$ is zero, so $a_0 = 0$, and the same at
 every index kills the whole sequence. Checked by hand for this edition and
-machine-checked in \texttt{PF/Ch01Ch03Ch04Ch06FoundationDefects.lean} as
-\texttt{inverse\_limit\_gives\_divisibility} ($a_0 = 3^k a_k$),
-\texttt{divisible\_by\_all\_powers\_is\_zero} and
-\texttt{inverse\_limit\_collapses\_everywhere}. That module is imported at
+machine-checked in \nolinkurl{PF/Ch01Ch03Ch04Ch06FoundationDefects.lean} as
+\nolinkurl{inverse_limit_gives_divisibility} ($a_0 = 3^k a_k$),
+\nolinkurl{divisible_by_all_powers_is_zero} and
+\nolinkurl{inverse_limit_collapses_everywhere}. That module is imported at
 \texttt{PF.lean} line 1414, so the result is inside the gated build closure.
 
 \textbf{What is \emph{not} withdrawn.} $K_0(\mathcal{T}_\infty) \cong
@@ -44,9 +44,9 @@ Published: \emph{``This limit exists due to compatibility and defines a faithful
 trace.''} Faithfulness is not a corollary of compatibility; it is the deep part,
 equivalent to the $C^*$-simplicity of $\mathcal{T}_\infty$ (Glimm 1960). It is
 now a machine-verified unconditional theorem ---
-\texttt{UHF\_trace\_faithful} in \texttt{PF/SubstrateSpectralBump.lean} and
-\texttt{substrate\_completion\_simple\_unconditional} in
-\texttt{PF/SubstrateCompletionFaithful.lean} --- and the chapter now says so and
+\texttt{UHF\_trace\_faithful} in \nolinkurl{PF/SubstrateSpectralBump.lean} and
+\nolinkurl{substrate_completion_simple_unconditional} in
+\nolinkurl{PF/SubstrateCompletionFaithful.lean} --- and the chapter now says so and
 sketches the conditional-expectation argument rather than asserting the
 conclusion in a subordinate clause.
 
@@ -74,7 +74,7 @@ symmetry so that ``what's left is \emph{genuine} spacetime''.
 
 \textbf{Defect.} In the corpus the spacetime-emergence marker and the
 force-unification marker are the \emph{same proposition}:
-\texttt{spacetimeEmergence\_eq\_forceUnification} proves
+\nolinkurl{spacetimeEmergence_eq_forceUnification} proves
 $\texttt{SpacetimeEmergence} = \texttt{ForceUnification}$ by \texttt{rfl}, both
 being $\texttt{Nonempty}\,(\mathcal{T} \to \mathcal{T})$ and witnessed by the
 identity map. A proposition the identity satisfies distinguishes nothing, so the
@@ -86,7 +86,7 @@ collapse stated.
 For fixed $(\alpha, n)$, $\mathcal{R}_f(\alpha, n)$ is a complex \emph{number},
 not an operator, so the $C^*$-algebra it generates is a subalgebra of
 $\mathbb{C}$ of dimension at most one
-(\texttt{scalar\_algebra\_is\_one\_dimensional}). The factor was introduced to
+(\nolinkurl{scalar_algebra_is_one_dimensional}). The factor was introduced to
 carry $\alpha$-dependence into every level and hence into $\mathcal{T}_\infty$;
 by that route it carries none, and the substrate is $M_{3^\infty}$ independently
 of $\alpha$. Recorded in the chapter at Remark~\ref{rem:falpha-inert}, because a
@@ -97,11 +97,11 @@ reader meeting $F_\alpha$ in the definition will otherwise expect it to do work.
 The boxed object was the projective limit; the kernel-verified $C^*$ results
 live on the metric completion of the \emph{inductive} limit. The two run in
 opposite directions and the corpus does not identify them by fiat. What is
-proved (\texttt{PF/Referee/TimelessFieldCarrierBridge\_2026\_11\_27.lean}) is
+proved (\nolinkurl{PF/Referee/TimelessFieldCarrierBridge_2026_11_27.lean}) is
 that each element of the completion carries a level tower valued in $M_{3^k}$
 and that \texttt{levelTower\_injective} makes the tower determine the element,
 so the completion injects into the sequence space. Landing it in the projective
-limit needs exactly one equation, \texttt{CarrierBridgeCompatibility}: that the
+limit needs exactly one equation, \nolinkurl{CarrierBridgeCompatibility}: that the
 connecting morphisms agree with the conditional expectations. The implication
 is proved; the equation is not. In any kernel-verified statement,
 ``$\mathcal{T}_\infty$'' means the completion --- which, after R4.1, is also
@@ -162,9 +162,9 @@ A_k$ for $k' > k$) and $\mathcal{T}_\infty$ is then boxed as the
 family satisfies $a_k = 3a_{k+1}$, hence $a_0 = 3^k a_k$ for every $k$, and an
 integer divisible by every power of $3$ is $0$. Proved 2026-10-05 in
 \texttt{PF/Ch01Ch03Ch04Ch06Foundation\-Defects.lean} ---
-\texttt{inverse\_limit\_gives\_divisibility},
-\texttt{divisible\_by\_all\_powers\_is\_zero},
-\texttt{inverse\_limit\_collapses\_everywhere}.
+\nolinkurl{inverse_limit_gives_divisibility},
+\nolinkurl{divisible_by_all_powers_is_zero},
+\nolinkurl{inverse_limit_collapses_everywhere}.
 
 \emph{The values are not withdrawn.} $K_0(\mathcal{T}_\infty) \cong
 \mathbb{Z}[1/3]$ and $K_1 \cong 0$ are standard for the UHF algebra
@@ -181,7 +181,7 @@ Remark~\ref{rem:two-carriers}.
 tensor factor $F_\alpha$. For each fixed $(\alpha, n)$ the quantity
 $\mathcal{R}_f(\alpha,n)$ is a complex \emph{number}, not an operator, so the
 $C^*$-algebra it generates is a subalgebra of $\mathbb{C}$ of dimension at most
-one (\texttt{scalar\_algebra\_is\_one\_dimensional}). The factor meant to carry
+one (\nolinkurl{scalar_algebra_is_one_dimensional}). The factor meant to carry
 $\alpha$-dependence into every level, and hence into $\mathcal{T}_\infty$,
 therefore contributes nothing through that route.
 
@@ -189,14 +189,14 @@ therefore contributes nothing through that route.
 \mathrm{Aut}(\mathcal{T}_\infty)/\mathrm{Aut}_0(\mathcal{T}_\infty)$ as a
 formalized claim. In the corpus the spacetime-emergence marker and the
 force-unification marker are the \emph{same proposition}:
-\texttt{spacetimeEmergence\_eq\_forceUnification} proves
+\nolinkurl{spacetimeEmergence_eq_forceUnification} proves
 $\texttt{SpacetimeEmergence} = \texttt{ForceUnification}$ by \texttt{rfl}, both
 being $\texttt{Nonempty}\,(\mathcal{T} \to \mathcal{T})$ and witnessed by the
 identity. \S\ref{sec:spacetime-emergence} discloses the collapse in its scope
 note; the summary formula box below carries the same marker.
 
 \item \textbf{ASSERTED (not derived)} --- the $K$-theory statement as a Lean
-object. \texttt{TimelessFieldKTheoryUpgrade} supplies a typed
+object. \nolinkurl{TimelessFieldKTheoryUpgrade} supplies a typed
 \texttt{KTheoryCarrier} with a Pimsner--Voiculescu-shaped connecting map, which
 is a genuine structure; it does \emph{not} prove that the operator-algebraic
 $K_0(\mathcal{T}_\infty)$ equals $\mathbb{Z}[1/3]$, which would need
@@ -223,8 +223,8 @@ words. The only action the chapter exhibits is $U(1)$ by conjugation, and a
 conjugation-implemented family preserves \texttt{UHF\_trace}, hence lies inside
 the $\mathrm{Aut}_0$ that Theorem~\ref{thm:spacetime-emergence} divides out: the
 forces are quotiented away by the construction meant to produce the spacetime
-they act on. \texttt{gauge\_family\_collapses\_but\_is\_nontrivial}
-(\texttt{PF/SubstrateGaugeSubgroupsCollapse.lean}, line~157,
+they act on. \nolinkurl{gauge_family_collapses_but_is_nontrivial}
+(\nolinkurl{PF/SubstrateGaugeSubgroupsCollapse.lean}, line~157,
 \texttt{\#print axioms} at line~172) exhibits a family whose induced trace is
 constant in its parameter while the family itself is not. The same file, lines
 57--59, is explicit about the part that is merely unproved rather than refuted:
@@ -235,11 +235,11 @@ anywhere in the corpus and is not proved here.''
 \textbf{The marker named for this statement carries nothing.}
 \texttt{ForceUnification} is \texttt{Nonempty (TimelessFieldType $\varphi$
 $\to$ TimelessFieldType $\varphi$)}
-(\texttt{PF/Consciousness/TimelessField.lean}, line~224), discharged by
-\texttt{id} (\texttt{forceUnification\_truncMorphism},
-\texttt{TimelessFieldConcreteMorphism.lean}, line~164), and it is byte-identical
+(\nolinkurl{PF/Consciousness/TimelessField.lean}, line~224), discharged by
+\texttt{id} (\nolinkurl{forceUnification_truncMorphism},
+\nolinkurl{TimelessFieldConcreteMorphism.lean}, line~164), and it is byte-identical
 to \texttt{SpacetimeEmergence} (same file, line~197):
-\texttt{spacetimeEmergence\_eq\_forceUnification} proves them equal by
+\nolinkurl{spacetimeEmergence_eq_forceUnification} proves them equal by
 \texttt{rfl}. A marker that cannot distinguish force unification from spacetime
 emergence is evidence for neither.
 
@@ -258,12 +258,12 @@ example, by conjugation. The companion formalisation records the same scope in
 the same words: ``no claim that $U(1)$, $SU(2)$ or $SU(3)$ embed in
 $\mathrm{Aut}(\mathcal{T}_\infty)$ at all --- the chapter asserts that; it is
 not proved anywhere in the corpus and is not proved here''
-(\texttt{SubstrateGaugeSubgroupsCollapse.lean}).
+(\nolinkurl{SubstrateGaugeSubgroupsCollapse.lean}).
 
 There is also a positive obstruction, and it bears on the route this chapter
 takes. Conjugation is exactly the action the $U(1)$ example uses, and a
 conjugation-implemented family can be \emph{trace-invisible while non-trivial}:
-the companion theorem \texttt{gauge\_family\_collapses\_but\_is\_nontrivial}
+the companion theorem \nolinkurl{gauge_family_collapses_but_is_nontrivial}
 exhibits a family whose induced trace is constant in the parameter even though
 the family itself is not. Such families lie in $\mathrm{Aut}_0$, which the
 quotient used in this chapter divides out. So conjugation --- the one mechanism
@@ -309,7 +309,7 @@ $0.95$. Those are \emph{not} this chapter's form --- a void form carries no
 number --- but the entanglement form of
 Prop.~\ref{prop:quantum-consciousness}, reading as
 $\mathrm{Tr}(\rho_A^2) \leq 1/20$ (\texttt{threshold\_iff\_purity} in
-\texttt{PF/Ch2ThresholdSelection.lean}).
+\nolinkurl{PF/Ch2ThresholdSelection.lean}).
 \end{quote}
 
 \subsection*{R4.12 --- withdrawn passages of this chapter, reproduced in full}
@@ -376,7 +376,7 @@ $\mathrm{Aut}(\mathcal{T}_\infty)$ in the point-norm topology is a Polish group
 and is not locally compact --- a locally compact Polish group is a Lie group, and
 this one is not finite-dimensional --- so Haar measure is unavailable. The corpus
 records the $\text{ch}_2$ form built from this operator as \emph{void pending the
-Haar measure} (\texttt{PF/Ch2ThresholdSelection.lean}, lines 172 and 183).
+Haar measure} (\nolinkurl{PF/Ch2ThresholdSelection.lean}, lines 172 and 183).
 
 Recorded as a \textbf{pending construction with a removal condition}, not a
 refutation. Found on 2026-12-15 while surveying Chapter 8, whose consciousness

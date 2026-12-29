@@ -5,7 +5,7 @@ here from the master manuscript: the complexity bound (2026-11-23), the
 $\mathrm{ch}_2$ value at $\alpha = \sqrt2$ (2026-10-03), and the
 ``false as stated'' verdicts on the spectral operator (2026-07-30/31). Four more
 rest on exact arithmetic that is kernel-checked in
-\texttt{PF/Ch23Ch24MillenniumNumerics.lean}, whose \texttt{\#print axioms} block
+\nolinkurl{PF/Ch23Ch24MillenniumNumerics.lean}, whose \texttt{\#print axioms} block
 is live at the foot of that file. The chapter's two lanes are disjoint and stay
 that way here: the Mordell--Weil rank theorems are real and unconditional, the
 fractal-resonance mechanism has no proof and no surviving numerical support, and
@@ -32,10 +32,10 @@ the companion produces an analytic rank, and the equality
 $\rank E(\Q) = \ord_{s=1} L(E,s)$ is nowhere in reach. ``Demonstrate'' also
 overstates a mechanism that was tested and did not appear (R24.7, R24.8).
 
-\textbf{Evidence.} \texttt{PF/MillenniumSixReductions.lean}:630--647 states it in
+\textbf{Evidence.} \nolinkurl{PF/MillenniumSixReductions.lean}:630--647 states it in
 the docstring of the Clay encoding itself: ``Full Lean encoding requires
 formalizing the L-function \texttt{L\_E} (not yet in mathlib)''.
-\texttt{PF/Ch24RankRegistry\_2026\_12\_01.lean}:190--193: ``Algebraic ranks only.
+\nolinkurl{PF/Ch24RankRegistry_2026_12_01.lean}:190--193: ``Algebraic ranks only.
 No \texttt{L(E,s)} exists at this pin, so no analytic rank appears here and the
 Birch--Swinnerton-Dyer equality is untouched.''
 
@@ -68,11 +68,11 @@ rounds to $0.595$.
 
 \textbf{Evidence.} Two kernel theorems, both axiom-free, both written against
 this very line of the manuscript:
-\texttt{bsd\_distinguished\_eigenvalue\_bracket} proves
+\nolinkurl{bsd_distinguished_eigenvalue_bracket} proves
 $0.595 < \varphi/e < 0.596$ and
-\texttt{bsd\_distinguished\_eigenvalue\_manuscript\_value\_incorrect} proves
+\nolinkurl{bsd_distinguished_eigenvalue_manuscript_value_incorrect} proves
 $\varphi/e \neq 0.5963$
-(\texttt{PF/MillenniumSixReductions.lean}:3027 and :3052, from
+(\nolinkurl{PF/MillenniumSixReductions.lean}:3027 and :3052, from
 \texttt{phi\_in\_interval\_10digit} and mathlib's
 \texttt{Real.exp\_one\_gt\_d9 / \_lt\_d9}). The file's own note at :3013 reads:
 ``The manuscript's stated value appears to be a numerical typo or error.''
@@ -101,8 +101,8 @@ visibly --- it sits inside the Hasse bound quoted in the same box --- which is w
 it survived to publication.
 
 \textbf{Evidence.} \texttt{point\_count\_over\_F5} and
-\texttt{printed\_count\_and\_trace\_are\_wrong},
-\texttt{PF/Ch23Ch24MillenniumNumerics.lean}:195 and :202, by \texttt{decide} over
+\nolinkurl{printed_count_and_trace_are_wrong},
+\nolinkurl{PF/Ch23Ch24MillenniumNumerics.lean}:195 and :202, by \texttt{decide} over
 \texttt{ZMod 5}.
 
 \textbf{What the text says now.} The five affine points are listed,
@@ -158,13 +158,13 @@ factor's leading term is of order $a_p/p$, Hasse gives
 $|a_p/p| \leq 2p^{-1/2}$, and $\sum_p p^{-1/2}$ diverges.
 
 \textbf{Evidence.} The convergence gap is item~125 of
-\texttt{codex/MANUSCRIPT\_READING\_LEDGER\_2026-10-07.md}:936: ``No proof supplies
+\nolinkurl{codex/MANUSCRIPT_READING_LEDGER_2026-10-07.md}:936: ``No proof supplies
 the cancellation needed for a nonzero analytic product near one, its functional
 equation, or entire continuation.'' On the Lean side, the continuation is a
 \emph{named hypothesis}, not a theorem:
-\texttt{WilesModularityImpliesAnalyticContinuation}
-(\texttt{PF/BSD\_LSeriesConvergenceScaffold.lean}:512), alongside
-\texttt{LSeriesAbsConvergenceForReSGreaterThanThreeHalves} (:477) --- whose name
+\nolinkurl{WilesModularityImpliesAnalyticContinuation}
+(\nolinkurl{PF/BSD_LSeriesConvergenceScaffold.lean}:512), alongside
+\nolinkurl{LSeriesAbsConvergenceForReSGreaterThanThreeHalves} (:477) --- whose name
 states the $3/2$ threshold. A naming sweep of the repository for a numerical
 evaluation of $L_f$ (patterns \texttt{*bsd*}, \texttt{*elliptic*},
 \texttt{*curve*}, \texttt{*spectral*}, \texttt{*digital*}, and content greps for
@@ -206,11 +206,11 @@ convergence needs $\Re(s) > 3/2$; measured tail contributions for
 \texttt{5077a1} over $p \in [5000,15000)$, $[15000,50000)$, $[50000,200000)$ are
 $0.317$, $0.079$, $0.156$ --- the last larger than the one before it.
 
-\textbf{Evidence.} \texttt{codex/CH24\_OPERATOR\_QUASINILPOTENT\_2026-07-30.md}
-and \texttt{codex/CH24\_SPECTRAL\_DIAGNOSIS\_2026-07-31.md} for the triangularity
-and non-normality; \texttt{codex/CH24\_OPERATOR\_ILLPOSED\_2026-07-30.md} for the
+\textbf{Evidence.} \nolinkurl{codex/CH24_OPERATOR_QUASINILPOTENT_2026-07-30.md}
+and \nolinkurl{codex/CH24_SPECTRAL_DIAGNOSIS_2026-07-31.md} for the triangularity
+and non-normality; \nolinkurl{codex/CH24_OPERATOR_ILLPOSED_2026-07-30.md} for the
 divergence and the tail figures. The script that builds the operator exactly as
-the chapter defines it is \texttt{codex/ch24\_spectral\_robustness.py}, which
+the chapter defines it is \nolinkurl{codex/ch24_spectral_robustness.py}, which
 computes $a_p$ by quadratic-character sums and detects bad primes from the
 discriminant.
 
@@ -246,11 +246,11 @@ enters only through the weights $a_p$, which multiply the whole operator, so
 changing $E$ moves the eigenvalues rather than reproducing one fixed eigenvalue
 with varying multiplicity --- and the stated mechanism needs exactly the latter.
 
-\textbf{Evidence.} \texttt{codex/CH24\_SPECTRAL\_DIAGNOSIS\_2026-07-31.md}, whose
+\textbf{Evidence.} \nolinkurl{codex/CH24_SPECTRAL_DIAGNOSIS_2026-07-31.md}, whose
 verdict at line~84 is ``The \texttt{phi/e} value has no surviving derivation or
 numerical support''. Nothing in the Lean companion declares the operator, its
-spectrum, or any multiplicity: \texttt{bsd\_distinguished\_eigenvalue}
-(\texttt{PF/MillenniumSixReductions.lean}:653) is the \emph{number} $\varphi/e$
+spectrum, or any multiplicity: \nolinkurl{bsd_distinguished_eigenvalue}
+(\nolinkurl{PF/MillenniumSixReductions.lean}:653) is the \emph{number} $\varphi/e$
 and carries only positivity, an upper bound by~1, and the bracket of R24.2.
 
 \textbf{What the text says now.} A \texttt{warning} box above the theorem states
@@ -282,8 +282,8 @@ $\mathcal{T}_E$ (grid 240, primes $< 1500$, $\alpha = 3\pi/4$, $a_p$ by characte
 sums) returned multiplicities $3, 11, 3, 10$ for four curves whose ranks
 $0, 1, 2, 3$ are kernel-verified in this corpus (\texttt{11a1} control,
 \texttt{37a1}, \texttt{389a1}, \texttt{5077a1}) ---
-\texttt{codex/CH24\_SPECTRAL\_TEST\_2026-07-28.md}, Finding~1, script
-\texttt{codex/ch24\_spectral\_robustness.py}. A naming sweep for an artifact
+\nolinkurl{codex/CH24_SPECTRAL_TEST_2026-07-28.md}, Finding~1, script
+\nolinkurl{codex/ch24_spectral_robustness.py}. A naming sweep for an artifact
 behind the two headline numbers (\texttt{find -iname} over the whole repository
 for \texttt{*bsd*}, \texttt{*birch*}, \texttt{*elliptic*}, \texttt{*curve*},
 \texttt{*rank*}, \texttt{*cremona*}, \texttt{*golden*}, \texttt{*threshold*},
@@ -294,7 +294,7 @@ found no script, data file, or log for either: both propagate from this chapter
 into one \texttt{ARCHIVE} orphan report and nowhere else. The corpus's own
 summary reads: ``The \ldots{} $\varphi/e$ multiplicity = rank claim is empirical
 and partially refuted by an independent test of the multiplicity formula''
-(\texttt{codex/HONEST\_REFEREE\_PROOF\_ASSESSMENT\_2026-11-14.md}:149).
+(\nolinkurl{codex/HONEST_REFEREE_PROOF_ASSESSMENT_2026-11-14.md}:149).
 
 \textbf{What the text says now.} A \texttt{warning} box above the conjecture
 states ``\textbf{False as stated}, since it inherits
@@ -328,9 +328,9 @@ square-root bound. Separately, the algorithm does not compute the rank: what it
 returns is the count of eigenvalues near $\varphi/e$, which is the quantity
 R24.7 and R24.8 withdraw.
 
-\textbf{Evidence.} \texttt{near\_linear\_exceeds\_three\_quarter\_power} and
-\texttt{no\_constant\_rescues\_the\_bound},
-\texttt{PF/Ch23Ch24MillenniumNumerics.lean}:213 and :221, witnessed at
+\textbf{Evidence.} \nolinkurl{near_linear_exceeds_three_quarter_power} and
+\nolinkurl{no_constant_rescues_the_bound},
+\nolinkurl{PF/Ch23Ch24MillenniumNumerics.lean}:213 and :221, witnessed at
 $N = 10^{12}$ with $\varepsilon = 1/4$, where the near-linear term already exceeds
 $N^{3/4} = 10^9$ by a factor of $10^3$ before the logarithms are counted.
 Corrected in the master manuscript 2026-11-23 and carried here.
@@ -344,7 +344,7 @@ Conjecture~\ref{conj:rank-equality-fractal}''; the objective bullet carries the
 corrected bound. The five per-step costs are unchanged. A further gap is recorded
 and not repaired here: the matrix update $M_{ij} \mathrel{+}= a_p\,
 \mathrm{phase}^{i-j}/p$ is not derived from the operator's stated action on any
-basis or quadrature rule (\texttt{codex/MANUSCRIPT\_READING\_LEDGER\_2026-10-07.md},
+basis or quadrature rule (\nolinkurl{codex/MANUSCRIPT_READING_LEDGER_2026-10-07.md},
 item~126), so the per-step costs describe a matrix the chapter never connects to
 $\mathcal{T}_E$.
 
@@ -370,7 +370,7 @@ rather than at this chapter's own $\alpha = 3\pi/4$, with no reason given for th
 change of argument. The closing bullet asserts a verification that no computation
 in the repository performs. ``Largest known'' is uncited; the conductor it names,
 $19047851$, appears in the corpus as the rank-5 curve \texttt{19047851a}
-(\texttt{PF/BSDRankFourFiveFrameworks.lean}:17), which is a different claim about
+(\nolinkurl{PF/BSDRankFourFiveFrameworks.lean}:17), which is a different claim about
 the same number.
 
 \textbf{Evidence.} Absence of a Lean declaration and of any $\Sha$ computation was
@@ -404,7 +404,7 @@ the list do follow the display: $0.95$, $1.00$, $1.0356$.
 
 \textbf{Evidence.} Both conventions are in the kernel and they disagree here:
 \texttt{ch\_2\_Hodge} and \texttt{ch\_2\_YM} are
-$0.95 + (\alpha - 3/2)/10$ (\texttt{PF/MillenniumSixReductions.lean}:2615, :2990),
+$0.95 + (\alpha - 3/2)/10$ (\nolinkurl{PF/MillenniumSixReductions.lean}:2615, :2990),
 while \texttt{ch\_2} is $0.95 + (\alpha - \sqrt2)/10$ with
 \texttt{ch\_2\_at\_alpha\_P : ch\_2 (Real.sqrt 2) = 0.95} (:2779, :2782).
 Corrected in the master manuscript 2026-10-03 and carried here.
@@ -412,7 +412,7 @@ Corrected in the master manuscript 2026-10-03 and carried here.
 \textbf{What the text says now.} ``P vs NP ($\alpha = \sqrt{2}$):
 ch$_2 = 0.9414$ (sub-critical)''. Which of the $\mathrm{ch}_2$ quantities the
 $0.95$ threshold belongs to is an authorial question recorded as open in
-\texttt{codex/CHAPTER\_AUDIT\_LEDGER\_2026-10-05.md}, and this entry does not
+\nolinkurl{codex/CHAPTER_AUDIT_LEDGER_2026-10-05.md}, and this entry does not
 settle it: it reports what the chapter's own formula evaluates to.
 
 \subsection*{R24.12 --- Example 1 asserted rank 0 for a curve the chapter's own introduction gives a point on}
@@ -447,7 +447,7 @@ $36 \mid N_E$.
 
 \textbf{Evidence.} \texttt{point\_on\_curve\_A} (:137),
 \texttt{double\_on\_curve\_A} (:145) and \texttt{two\_distinct\_points\_A} (:161)
-in \texttt{PF/Ch23Ch24MillenniumNumerics.lean} prove by exact rational arithmetic
+in \nolinkurl{PF/Ch23Ch24MillenniumNumerics.lean} prove by exact rational arithmetic
 that $P$ and $2P$ are on the curve and distinct. Mazur's theorem is standard
 literature and is \emph{not} formalised here --- that file says so in its own scope
 note --- so it enters the chapter as a stated hypothesis. The conductor value
@@ -492,16 +492,16 @@ Conjecture~\ref{conj:bsd}: the example printed with a tick mark violates the
 conjecture it was offered as confirming. The conductor, $32$, is the one correct
 entry.
 
-\textbf{Evidence.} \texttt{named\_point\_not\_on\_curve\_B}
-(\texttt{PF/Ch23Ch24MillenniumNumerics.lean}:174) and
-\texttt{torsion\_points\_on\_curve\_B} (:180) for the off-curve point and the
+\textbf{Evidence.} \nolinkurl{named_point_not_on_curve_B}
+(\nolinkurl{PF/Ch23Ch24MillenniumNumerics.lean}:174) and
+\nolinkurl{torsion_points_on_curve_B} (:180) for the off-curve point and the
 three 2-torsion points. For the rank:
 \texttt{Ecurve32a2\_rank\_eq\_zero : Module.rank $\Z$ Ecurve.toAffine.Point = 0}
-at \texttt{PF/Ch24DescentSub2TorsionRatBridge\_2026\_11\_14.lean}:154, over the
+at \nolinkurl{PF/Ch24DescentSub2TorsionRatBridge_2026_11_14.lean}:154, over the
 curve \texttt{Ecurve} $= \langle 0,0,0,-1,0 \rangle$ (:128), which
 is $y^2 = x^3 - x$; the chain is \texttt{solutions\_have\_y\_zero} (:83) and
 \texttt{Ecurve\_two\_torsion} (:131) into
-\texttt{rank\_eq\_zero\_of\_two\_torsion}, with \texttt{PF.not\_fermat\_42\_sub}
+\nolinkurl{rank_eq_zero_of_two_torsion}, with \texttt{PF.not\_fermat\_42\_sub}
 as the Diophantine engine, and \texttt{\#print axioms} is live at :164. That
 file's own docstring records the curve as LMFDB 32.a3, conductor 32, and as the
 congruent-number curve at $n = 1$.
@@ -542,13 +542,13 @@ quantity they report --- eigenvalues clustering at $\varphi/e$ --- is the one
 withdrawn at R24.7. The stated precision is also finer than the algorithm's own
 acceptance window of $10^{-8}$.
 
-\textbf{Evidence.} \texttt{PF/BSDRankFourFiveFrameworks.lean}:14--17 for the
+\textbf{Evidence.} \nolinkurl{PF/BSDRankFourFiveFrameworks.lean}:14--17 for the
 curve, its coefficients $(0,-1,1,-79,289)$ and the rank-4 attribution (a cited
 database fact, explicitly ``NOT reproven inside Lean''). For the absence of a run:
 the naming sweep recorded at R24.8, plus content greps for \texttt{234446} and
 \texttt{18 seconds} over the whole repository --- the only other occurrence is one
 \texttt{ARCHIVE} orphan report restating this chapter. The two scripts that do
-discretise the operator, \texttt{codex/ch24\_spectral\_robustness.py} and
+discretise the operator, \nolinkurl{codex/ch24_spectral_robustness.py} and
 \texttt{codex/bsd\_trace\_rank.py}, stop at \texttt{5077a1} and never touch this
 conductor.
 
@@ -592,7 +592,7 @@ is the withdrawn mechanism restated as the chapter's conclusion.
 
 \textbf{Evidence.} The algebraic-rank picture is one declaration with no
 hypotheses: \texttt{ch24\_rank\_registry},
-\texttt{PF/Ch24RankRegistry\_2026\_12\_01.lean}:197 --- sixteen curves with
+\nolinkurl{PF/Ch24RankRegistry_2026_12_01.lean}:197 --- sixteen curves with
 $1 \leq \rank$ (\texttt{sixteen\_rank\_ge\_one}, :106), two sharpened to $\geq 2$
 and $\geq 3$ (\texttt{two\_strengthenings}, :162) and two exact rank-$0$ values
 (\texttt{two\_exact\_rank\_zero}, :177). Zero project axioms.
@@ -633,10 +633,10 @@ a vanishing either way.
 
 \textbf{Evidence.} The first two are direct computations, given above. The third
 follows from \texttt{two\_distinct\_points\_A}
-(\texttt{PF/Ch23Ch24MillenniumNumerics.lean}:161) with Mazur's bound and
+(\nolinkurl{PF/Ch23Ch24MillenniumNumerics.lean}:161) with Mazur's bound and
 Theorem~\ref{thm:gross-zagier-kolyvagin}(1); the limits of the finite Dirichlet
 check are item~129 of
-\texttt{codex/MANUSCRIPT\_READING\_LEDGER\_2026-10-07.md}.
+\nolinkurl{codex/MANUSCRIPT_READING_LEDGER_2026-10-07.md}.
 
 \textbf{What the text says now.} Exercise 1 asks the reader to verify
 $D(9) = 1$, since $9 = 100_3$. Exercise 4, retitled \textbf{(Torsion)}, asks for
@@ -657,45 +657,45 @@ $\rank E(\Q) = \ord_{s=1} L(E,s)$. There is no Hasse--Weil $L$-function at this
 Lean pin, so the analytic side of the equality cannot even be stated in the
 companion, let alone computed. Nothing in this chapter closes it.
 \item \textbf{PROVED (three-axiom bar
-$[\mathtt{propext}, \mathtt{Classical.choice}, \mathtt{Quot.sound}]$).} The
+$[\mathtt{propext}, \mathtt{Classical.choice},\allowbreak \mathtt{Quot.sound}]$).} The
 chapter's whole Mordell--Weil picture in one hypothesis-free declaration:
 \texttt{ch24\_rank\_registry},
-\texttt{PF/Ch24RankRegistry\_2026\_12\_01.lean}:197. Sixteen curves with
+\nolinkurl{PF/Ch24RankRegistry_2026_12_01.lean}:197. Sixteen curves with
 $1 \leq \rank E(\Q)$; 389a1 at $\geq 2$ and 5077a1 at $\geq 3$; and two exact
 values, both $0$ --- $y^2 = x^3 + x$ (conductor 64,
 \texttt{Ecurve\_rank\_eq\_zero},
-\texttt{PF/Ch24Descent2TorsionRatBridge\_2026\_10\_17.lean}:169) and
+\nolinkurl{PF/Ch24Descent2TorsionRatBridge_2026_10_17.lean}:169) and
 $y^2 = x^3 - x$ (32.a3, \texttt{Ecurve32a2\_rank\_eq\_zero},
-\texttt{PF/Ch24DescentSub2TorsionRatBridge\_2026\_11\_14.lean}:154). These are
+\nolinkurl{PF/Ch24DescentSub2TorsionRatBridge_2026_11_14.lean}:154). These are
 algebraic ranks on mathlib's \texttt{Module.rank}; sixteen of the twenty are
 \emph{lower bounds only}.
 \item \textbf{PROVED, and it is an exact reformulation, not a reduction.}
-\texttt{rank\_le\_one\_iff\_pairwiseDependent}
-(\texttt{PF/BSDRankUpperBound\_2026\_12\_01.lean}:178): $\rank \leq 1$ is
+\nolinkurl{rank_le_one_iff_pairwiseDependent}
+(\nolinkurl{PF/BSDRankUpperBound_2026_12_01.lean}:178): $\rank \leq 1$ is
 equivalent to ``every two rational points satisfy a nontrivial integral
 relation''. The hypothesis is non-vacuous (it holds on the rank-0 curve) and not
-trivially true (\texttt{not\_pairwiseDependent\_E389a1}, :243). The file's own
+trivially true (\nolinkurl{not_pairwiseDependent_E389a1}, :243). The file's own
 header is the honest reading: ``THIS REFORMULATES THE GAP; IT DOES NOT SHRINK
 IT.''
 \item \textbf{THE FRONTIER, and it is one sentence about one point.}
 \texttt{E37a1GeneratedByP37} --- ``$(0,0)$ generates $E_{37a1}(\Q)$'' ---
 equivalent, given the lower bound already proved, to $\rank E_{37a1}(\Q) = 1$,
 which would be the corpus's first exact positive rank
-(\texttt{PF/BSDRankOneFromGenerator\_2026\_12\_01.lean}:113, :120). It is not
+(\nolinkurl{PF/BSDRankOneFromGenerator_2026_12_01.lean}:113, :120). It is not
 proved here and nothing in that file should be read as progress toward it.
 \item \textbf{NOT FAITHFUL --- the Clay encoding is a placeholder.}
 \texttt{BSD\_equality\_holds (\_E : WeierstrassCurve \ensuremath{\mathbb{Q}}) :
-Prop := True} (\texttt{PF/MillenniumSixReductions.lean}:645). The curve argument
+Prop := True} (\nolinkurl{PF/MillenniumSixReductions.lean}:645). The curve argument
 is taken and never used, so \texttt{BSDConjecture} is ``for every $E$,
 \texttt{True}'' and the conditional reduction
-\texttt{bsd\_via\_fractal\_resonance} (:699) carries no BSD content. The chapter
+\nolinkurl{bsd_via_fractal_resonance} (:699) carries no BSD content. The chapter
 makes no claim to the contrary, which is why this is recorded here and not
 corrected in the text.
 \item \textbf{CONDITIONAL, and the theorem name does not say so.}
-\texttt{bsd\_rank\_one\_E37a1\_via\_heegner\_and\_GZ\_K}
-(\texttt{PF/BSD\_HeegnerRank1Proof.lean}:69) takes
-\texttt{GrossZagier1986HeegnerPointNonTorsion} and
-\texttt{Kolyvagin1990HeegnerToRankOne} as hypotheses; neither is formalised from
+\nolinkurl{bsd_rank_one_E37a1_via_heegner_and_GZ_K}
+(\nolinkurl{PF/BSD_HeegnerRank1Proof.lean}:69) takes
+\nolinkurl{GrossZagier1986HeegnerPointNonTorsion} and
+\nolinkurl{Kolyvagin1990HeegnerToRankOne} as hypotheses; neither is formalised from
 first principles. The unconditional rank-$\geq 1$ bounds in the registry come from
 the non-torsion certificates, not from this cascade.
 \item \textbf{REFUTED / WITHDRAWN.} The $\varphi/e$ eigenvalue-multiplicity
@@ -710,12 +710,12 @@ numerical footprint: $|\lambda|_{\max}$ is rank-sensitive with a conductor
 correction, fitted at rank coefficient $\approx 2$, $R^2 = 0.99$. It is the
 Mestre--Nagao signature $\sum_{p<X} a_p/p \sim -\rank \cdot \log\log X$, the
 coefficient drifts with the prime cutoff, and it says nothing about BSD. Recorded
-in \texttt{codex/CH24\_SPECTRAL\_ROBUSTNESS\_2026-07-30.md} as ``NOT
+in \nolinkurl{codex/CH24_SPECTRAL_ROBUSTNESS_2026-07-30.md} as ``NOT
 established''.
 \item \textbf{NO ARTIFACT.} The four headline numbers --- 100\% success, all
 conductors $< 1000$, $p < 10^{-40}$, and 18 seconds at conductor 234446 --- have no
 script, data file or log anywhere in the repository (sweep at R24.8). What does
-exist is \texttt{codex/ch24\_spectral\_robustness.py}, which builds the chapter's
+exist is \nolinkurl{codex/ch24_spectral_robustness.py}, which builds the chapter's
 operator honestly and reports against it.
 \item \textbf{ASSERTED, not derived.} $\alpha_{\mathrm{BSD}} = 3\pi/4$, the
 $\Sha$ bound (R24.10), and $\mathrm{ch}_2(\mathrm{BSD}) = 1.0356$ with its

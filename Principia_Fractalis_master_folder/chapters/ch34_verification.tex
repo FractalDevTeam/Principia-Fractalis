@@ -57,7 +57,7 @@ Every major result in this book can be verified at three levels:
 
 This chapter provides protocols for all three levels. \textbf{None of the three
 is a proof.} The project's own gate,
-\texttt{PF\_Lean4\_Code/scripts/pristine\_gate.sh}, enforces five criteria on a
+\nolinkurl{PF_Lean4_Code/scripts/pristine_gate.sh}, enforces five criteria on a
 module: (a) the \texttt{olean} is current against the source; (b)
 \texttt{\#print axioms} lies inside
 \texttt{[propext, Classical.choice, Quot.sound]}; (c) no \texttt{sorry},
@@ -69,7 +69,7 @@ passed. \textbf{``Zero axioms, zero \texttt{sorry}'' is criteria (b) and (c)
 only} and is narrower than this bar. The sweep of 2026-12-03/04 found 1{,}811
 modules in the closure, gated 1{,}810 of them, and returned 1{,}221 PRISTINE ---
 67.5\% of those gated
-(\texttt{codex/PRISTINE\_SWEEP\_FINDINGS\_2026-12-04.md}).\revmark{R34.10}
+(\nolinkurl{codex/PRISTINE_SWEEP_FINDINGS_2026-12-04.md}).\revmark{R34.10}
 \end{keyidea}
 
 \section{Riemann Hypothesis Verification}
@@ -195,7 +195,7 @@ lambda_0 = 0.49999999999999999999999999999999... (arbitrary precision)
 \end{verbatim}
 
 \noindent The path shown is \texttt{float64} throughout ---
-\texttt{dtype=np.float64} and \texttt{scipy.sparse.linalg.eigsh} --- so it
+\texttt{dtype=np.float64} and \nolinkurl{scipy.sparse.linalg.eigsh} --- so it
 carries about 16 significant digits. The arbitrary-precision line above and the
 $10^{-145}$ criterion below are not reachable from this listing, and the
 operator it needs is not published (R34.7). The 150-nine display is therefore a

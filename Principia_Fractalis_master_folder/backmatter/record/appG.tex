@@ -36,7 +36,7 @@ Chapter~\ref{ch:constants}, whose line~535 writes ``\textbf{Maximum
 entanglement}: $S_3 = \log 3 > S_2 = \log 2$'' --- an entropy, not a digit sum,
 which is a second reason this letter should not be left to carry the function
 alone. The formal carrier settles which name is canonical: the
-definition at \texttt{PF/EulerFactorThree\_r214.lean}:112 is documented in its
+definition at \nolinkurl{PF/EulerFactorThree_r214.lean}:112 is documented in its
 own docstring as ``$D_3(n)$: the sum of the base-3 digits of $n$'', citing
 \texttt{ch03\_resonance.tex}:49. A reader meeting $S_3$ in an appendix and $D_3$
 in every chapter had nothing in this table telling them the two are one
@@ -106,7 +106,7 @@ digit sum is defined over Lean's \texttt{Nat}, which begins at zero:
 \begin{verbatim}
 def digitSum3 (n : Nat) : Nat := (Nat.digits 3 n).sum
 \end{verbatim}
-at \texttt{PF/EulerFactorThree\_r214.lean}:112, with a simp lemma two lines later
+at \nolinkurl{PF/EulerFactorThree_r214.lean}:112, with a simp lemma two lines later
 stating \texttt{digitSum3 0 = 0}. So a sentence quantified over $\mathbb{N}$ in
 this book and over \texttt{Nat} in the companion is quantified over different
 sets, and one point of difference is not hypothetical. The scaling law that
@@ -136,7 +136,7 @@ ch$_2$ & Second Chern character \\
 $\frac{1}{8\pi^2}\operatorname{tr}(F \wedge F)$, which is what ``second Chern
 character'' names. The matrix form on a connectivity matrix,
 \texttt{ch2Matrix}, at line~59 of
-\texttt{VortexCavitationBridgeChecks.lean}. The entanglement
+\nolinkurl{VortexCavitationBridgeChecks.lean}. The entanglement
 form $1 - \operatorname{tr}(\rho^2)$, which is the quantity the churn and EEG
 work measures. The normalised measure of the front matter, written ch$^2$ and
 defined at its line~110 as a ratio of integrals,
@@ -145,14 +145,14 @@ And Chapter~\ref{ch:neuroscience-iit}'s EEG band ratio. Three of the five are
 kept off the $0.95$ gate by the kernel, each in a different way: the matrix form
 is capped at $1/2$ by \texttt{ch2Matrix\_le\_half}; the band ratio is unbounded
 above, so $0.95$ is not a threshold for it at all
-(\texttt{band\_ratio\_excluded}, \texttt{PF/Ch2ThresholdSelection.lean}:386);
+(\texttt{band\_ratio\_excluded}, \nolinkurl{PF/Ch2ThresholdSelection.lean}:386);
 and the Chern--Weil form carries no number while its normaliser is not shown
 finite, the arithmetic of that being \texttt{unpinned\_quotient} at line~369 of
 the same file. Which of the five a sentence means therefore decides whether the
 sentence is about an attainable quantity.
 
 \textbf{The link between the first two is obstructed, and the obstruction is a
-theorem.} \texttt{PF/Ch2ChernWeilEntanglementJoin\_2026\_11\_28.lean} is the
+theorem.} \nolinkurl{PF/Ch2ChernWeilEntanglementJoin_2026_11_28.lean} is the
 file that reports it. Its line~140 states that a matrix which is both skew and
 symmetric is zero; its line~158 states, with the quantifier and the connectives
 written out in \textsc{ascii},
@@ -234,7 +234,7 @@ PC & Poincaré conjecture (solved) \\
 is the only one in that table that is: Perelman settled the Poincaré conjecture
 in 2003 and Clay awarded it in 2010. The project's own ledger records the same
 thing and, in the same breath, what the ledger is careful not to claim.
-\texttt{PF/Referee/BookClaimLedger\_2026\_11\_21.lean}:358 carries the entry for
+\nolinkurl{PF/Referee/BookClaimLedger_2026_11_21.lean}:358 carries the entry for
 the conjecture with \texttt{register := .unstatable} and
 \texttt{inventoryStatus := "not expressible at this pin"}, its note closing
 ``Settled externally by Perelman 2003 (Clay-awarded 2010) and formalised by
@@ -282,14 +282,14 @@ $H_P$, $H_{NP}$ & P and NP operators \\
   that is right and the first half is too strong, which a sweep of the tree for
   this entry settles. Declarations of both names exist:
   \texttt{H\_P\_universal} and \texttt{H\_NP\_universal} at
-  \texttt{PF/UniversalAlphaOperatorFamily.lean}:174 and~180, members of a
+  \nolinkurl{PF/UniversalAlphaOperatorFamily.lean}:174 and~180, members of a
   structure whose $\alpha$ fields are \texttt{Real.sqrt 2} and
   \texttt{phi + 1/4} --- the latter proved by \texttt{rfl} at line~234 --- and
   \texttt{H\_P\_at}, a bounded kernel operator on \texttt{Lp} at
-  \texttt{PF/Analytic/HPGeneralOperator.lean}:44, with
+  \nolinkurl{PF/Analytic/HPGeneralOperator.lean}:44, with
   \texttt{H\_P\_at\_isSelfAdjoint} at~57. What a referee needs is the gate
   verdict rather than the absence: \textbf{neither module is \texttt{PRISTINE}}.
-  \texttt{UniversalAlphaOperatorFamily} fails criterion~(d2) with
+  \nolinkurl{UniversalAlphaOperatorFamily} fails criterion~(d2) with
   \texttt{DEAD: HAlphaUniversal.kernel} --- the structure's kernel field is
   unused --- and \texttt{HPGeneralOperator} fails~(d2) with its spectral formula
   recorded as a contained hypothesis, at lines 1622 and 197 of the sweep. So the
@@ -314,14 +314,14 @@ $H_P$, $H_{NP}$ & P and NP operators \\
 
 \item \textbf{STATED IN LEAN; BAR CERTIFIED FOR TWO MODULES, NOT CAPTURED FOR
   THE THIRD.} Four modules carry a \texttt{PRISTINE} verdict in
-  \texttt{codex/PRISTINE\_SWEEP\_2026-12-03.tsv}: \texttt{Ch2ThresholdSelection}
-  at its line~643, \texttt{VortexCavitationBridgeChecks} at~725,
+  \nolinkurl{codex/PRISTINE_SWEEP_2026-12-03.tsv}: \texttt{Ch2ThresholdSelection}
+  at its line~643, \nolinkurl{VortexCavitationBridgeChecks} at~725,
   \texttt{EulerFactorThree\_r214} at~839 and \texttt{SpectralGap} at~1462 ---
-  criterion~(b) of \texttt{scripts/pristine\_gate.sh} being the three-axiom
+  criterion~(b) of \nolinkurl{scripts/pristine_gate.sh} being the three-axiom
   containment, enforced over every declaration in the module. The obstruction
-  file of RG.4, \texttt{Ch2ChernWeilEntanglementJoin\_2026\_11\_28.lean}, has
+  file of RG.4, \nolinkurl{Ch2ChernWeilEntanglementJoin_2026_11_28.lean}, has
   \textbf{no row in that sweep} and no entry in
-  \texttt{codex/OUTCLOSURE\_AXIOM\_CHECK\_2026-12-08.txt}; it contains zero
+  \nolinkurl{codex/OUTCLOSURE_AXIOM_CHECK_2026-12-08.txt}; it contains zero
   \texttt{sorry} and requests the prints in-file, but the print is not captured
   in this pass. \emph{Removal condition}: one sweep row.
 
