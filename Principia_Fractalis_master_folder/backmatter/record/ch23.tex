@@ -1,0 +1,345 @@
+\section*{Chapter 23 --- Yang-Mills Existence and Mass Gap}
+
+This chapter's mass gap, $\Delta = 420.43 \pm 0.05$~MeV, is refuted three times
+over, and two of the three refutations are arithmetic the chapter itself
+displays. The governing audit is
+\nolinkurl{codex/INSTRUCTIONS_FOR_EVERY_AI_2026-10-21.md}~\S0.5: ``ch23's
+$\Delta = 420.43$~MeV is refuted inside the chapter itself: $\omega_c$ does not
+exist ($R_f(2,s) = \zeta(s)$); the displayed arithmetic gives $132.148$; the
+formula caps at $62.3$~MeV. The conclusion and exercises still print $420.43$
+--- they are wrong until revised.'' They are revised here. \textbf{The number is
+not deleted}: it is reproduced below with its refutation, and the exercises now
+ask the reader to carry the refutation out. What the chapter keeps is the
+reflection-positivity work, which is kernel-clean and untouched by any of this
+(R23.5), and the dimensionless glueball ratios, which need no absolute scale.
+
+\subsection*{R23.1 --- $\Delta = 420.43$~MeV, and the resonance zero it requires}
+
+\textbf{Published statements.} The figure and its generator appeared at eleven
+sites. Reproduced:
+\begin{quote}
+``Present empirically measured mass gap $\Delta = 420.43 \pm 0.05$ MeV'' and
+``Show how confinement emerges from resonance zeros at
+$\omega_c = 2.13198462$'' (chapter objectives);
+``The minimum energy to create any gluon excitation is $\Delta \approx 420$
+MeV''; ``The mass gap $\Delta = 420.43$ MeV is the minimum energy cost of
+creating an observable excitation that maintains consciousness coherence'';
+``The resonance coefficient $\rho(\omega) = \Real[\mathcal{R}_f(2, 1/\omega)]$
+has zeros'' / ``First zero occurs at $\omega_c = 2.13198462...$''
+(\texttt{thm:alpha-2-properties}); ``The first zero at $\omega_c = 2.13198462$
+creates a \,``forbidden zone'' of energies. This is the mass gap: you cannot
+create excitations with energy below $\Delta = \hbar c \omega_c \cdot \pi/10
+\approx 420$ MeV.''; ``The resonance coefficient $\rho(\omega)$ has zeros at
+discrete frequencies $\omega_k$. The first zero occurs at: $\omega_c =
+2.13198462...$ computed from the condition $\rho(\omega_c) = 0$''
+(\texttt{prop:resonance-zeros}); the boxed
+\[
+\Delta = \hbar c \cdot \omega_c \cdot \frac{\pi}{10} = 420.43 \pm 0.05 \text{ MeV}
+\]
+with ``$\omega_c = 2.13198462$ (resonance zero)'' among its inputs
+(\texttt{thm:mass-gap-ym}); ``Computing: $197.3 \times 2.13198462 \times
+0.314159 = 420.43$ MeV''; ``$m_{0^{++}} = \Delta = 420.43$ MeV'',
+``$m_{2^{++}} = \sqrt{8/3} \cdot \Delta = 686.37$ MeV'',
+``$m_{0^{-+}} = \sqrt{3} \cdot \Delta = 728.49$ MeV''; the table row ``Mass gap
+$\Delta$ \& 420.43 MeV \& 400-500 MeV \& $<$5\%''; the conclusion row
+``\textbf{Mass Gap}: $\Delta = 420.43$ MeV from resonance zero at $\omega_c =
+2.13198462$''; Exercise~2 ``Numerically compute $\rho(\omega)$ for
+$\omega \in [2.0, 2.3]$ using the first 1000 terms. Locate the zero near
+$\omega_c = 2.132$''; Exercise~3 ``Using $\hbar c = 197.3$ MeV\textperiodcentered fm,
+$\omega_c = 2.13198462$, and $\pi/10 = 0.314159$, verify that
+$\Delta = 420.43$ MeV''; Exercise~5 ``Compute $m_{2^{++}} = \sqrt{8/3} \cdot
+\Delta$ and compare with lattice predictions $m_{2^{++}} \approx 600-700$ MeV'';
+and Research Problem~2 ``Show that
+$\lim_{\Lambda \to \infty} \Delta(\Lambda) = \Delta_{\text{phys}} = 420.43$
+MeV''. A \texttt{level3} aside carried the zero's numerics: ``\textbf{Numerical
+computation}: Finding the zeros of $\rho(\omega)$ requires solving:'' the
+truncated sum ``$\sum_{n=1}^{N_{max}} \frac{\cos(2\pi D(n)/\omega)}{n^{1/\omega}}
+= 0$'' ``for large $N_{max}$. The first zero is stable to $10^{-8}$ precision for
+$N_{max} > 10^6$.'' The Conclusion opened and closed on the same construction:
+\end{quote}
+\begin{quote}
+``We have provided computational evidence for Yang-Mills existence and mass gap
+through fractal resonance:''
+
+``The emergence of confinement from resonance zeros provides a new perspective:
+quarks are confined not by a \,``force'' but by \emph{destructive interference}
+in the gauge field vacuum. The mass gap is the frequency where this
+interference is perfect.''
+\end{quote}
+
+\textbf{The defect, in three independent parts.}
+\begin{enumerate}
+\item \textbf{The resonance zero does not exist, and the reason is upstream of
+  any arithmetic.} The base-3 digital sum satisfies $D(n) \in \mathbb{Z}$ for
+  every $n$, so $e^{2\pi i D(n)} \equiv 1$, the fractal modulation at
+  $\alpha = 2$ collapses to unity, and $\mathcal{R}_f(2,s) = \zeta(s)$. Hence
+  $\rho(\omega) = \zeta(1/\omega)$, which has \emph{no} zero for $\omega > 0$.
+  At the quoted value, $\rho(2.13198462) = \zeta(0.469047) = -1.3462$, not $0$.
+  The apparent crossing near $\omega = 1$ is $\zeta$'s pole at $s = 1$: $\rho>0$
+  on $(0,1)$ and $\rho<0$ on $(1,\infty)$, but a sign change across a pole is
+  not a root. A root-finder swept without a pole guard reports it as one.
+\item \textbf{The displayed arithmetic does not give the displayed number.}
+  $197.3 \times 2.13198462 \times 0.314159 = 132.148$, not $420.43$. What
+  $420.43$ actually is: $197.3 \times 2.1309 = 420.43$, i.e.\ $\hbar c \times
+  \omega$ with the $\pi/10$ factor \emph{absent} and $\omega$ altered in the
+  fourth decimal.
+\item \textbf{The formula cannot reach the quoted figure at any $\alpha$.} The
+  corrected resonance condition forces $s^\star \ge 0.9954$ and hence
+  $\omega \le 1.0046$, so the gap formula caps at $62.3$~MeV for every $\alpha$
+  --- a factor of $23.7$ below the lattice $0^{++}$ glueball at
+  ${\sim}1475$~MeV. Reaching $420.43$~MeV would require $\omega = 6.783$.
+\end{enumerate}
+
+\textbf{Disposition.} \emph{No mass-gap value is claimed by this chapter.}
+Theorem~\ref{thm:mass-gap-ym} keeps its title and the \emph{form} of the
+spectral claim, with $\omega_c$ named as a required positive zero of $\rho$ and
+a scope note recording that the hypothesis has no instance; the boxed figure is
+withdrawn. The keyidea arithmetic, the first chapter objective, the comparison
+table's mass-gap row, the conclusion row and Research Problem~2 are restated.
+Exercises~2, 3 and~5 become corrected exercises that carry out parts~1, 2 and~3
+above; the originals asked the reader to locate a zero that does not exist and
+to verify a product that does not evaluate as printed.
+
+\emph{Six sites are cut rather than annotated}, because the claim at each was
+the refuted one and this revision writes no replacement for a claim it cannot
+support: the second chapter objective; the intuitive box's
+``$\Delta \approx 420$ MeV''; the ontological section's
+``$\Delta = 420.43$ MeV'' sentence; items (iii) and (iv) of
+\texttt{thm:alpha-2-properties}; the ``forbidden zone'' paragraph; the whole of
+\texttt{prop:resonance-zeros} together with the \texttt{level3} aside that
+computed its zero. Every one is quoted above, so nothing is lost; the chapter
+simply no longer asserts it. What survives is the \emph{form} of the spectral
+claim and the dimensionless ratios $\sqrt{8/3}$ and $\sqrt{3}$.
+
+\subsection*{R23.2 --- the reported agreement with lattice QCD}
+
+\textbf{Published statements.}
+\begin{quote}
+``This matches lattice QCD predictions for the lightest glueball mass within
+experimental uncertainty!''
+
+``However, in pure Yang-Mills (without quarks), the lightest state is expected
+around 400-500 MeV. Our prediction $\Delta = 420.43$ MeV falls precisely in this
+range.'' --- and, introducing the three masses it then printed, ``The glueball
+spectrum predicted by our framework:'', closing the same remark with ``These
+ratios match lattice calculations within 5-10\%.''
+
+``\textbf{Validation}: Matches lattice QCD within 5-10\%'' (conclusion).
+\end{quote}
+
+\textbf{The defect.} This cannot be corroboration, because the quantity being
+compared has no input (R23.1). The two-decade agreement with the
+$400$--$500$~MeV window is coincidental, and the chapter's own ceiling of
+$62.3$~MeV sits a factor of $23.7$ below the lattice $0^{++}$ glueball at
+${\sim}1475$~MeV that the same remark quotes.
+
+\textbf{Disposition.} The agreement is withdrawn at all three sites. The remark
+is retitled ``Lattice reference values, and what is compared against them'' and
+now states that this chapter supplies \emph{no} absolute mass scale to set
+beside the lattice number, and retains the dimensionless ratios
+$m_{2^{++}}/m_{0^{++}} = \sqrt{8/3} = 1.6330$ and
+$m_{0^{-+}}/m_{0^{++}} = \sqrt{3} = 1.7321$ on exactly that footing --- they are
+independent of any absolute scale, which is why they survive the withdrawal of
+$\Delta$. Read as ratios they lie inside the lattice bands; read as masses they
+have no input. The comparison table is relabelled by layer, with the mass-gap
+row marked WITHDRAWN and the three ratio rows retained.
+
+\subsection*{R23.3 --- the string tension $\sigma = \Delta^2/(4\pi\hbar c)$}
+
+\textbf{Published statements.}
+\begin{quote}
+Theorem~\ref{thm:area-law} continued ``with string tension:'' and displayed
+\[
+\sigma = \frac{\Delta^2}{4\pi\hbar c} = (440.21 \pm 2.1 \text{ MeV})^2
+\]
+``\textbf{Confinement}: Area law with string tension $\sqrt{\sigma} = 440$ MeV''
+(conclusion); ``\textbf{(String Tension)} Compute the string tension
+$\sigma = \Delta^2/(4\pi\hbar c)$ and express in units of GeV$^2$''
+(Exercise~4).
+\end{quote}
+
+\textbf{The defect, two independent grounds.} The relation is dimensionally
+inconsistent: $\Delta^2/(4\pi\hbar c)$ carries
+$\mathrm{MeV}^2/(\mathrm{MeV}\!\cdot\!\mathrm{fm}) = \mathrm{MeV}/\mathrm{fm}$,
+not the $\mathrm{MeV}^2$ an area-law tension requires. And it is numerically
+unrelated to the value printed beside it: even taking the refuted
+$\Delta = 420.43$~MeV at face value the expression yields $71.29$, whereas
+$\sqrt{\sigma} \approx 440.21$~MeV means $\sigma \approx 1.938\times10^{5}$.
+$\Delta$ additionally has no input (R23.1).
+
+\textbf{Disposition.} Theorem~\ref{thm:area-law} keeps the area law, which does
+not depend on the value of $\sigma$; the lead-in and the display are cut from it
+and are reproduced above. $\sqrt{\sigma} \approx 440$~MeV is identified as an
+\emph{independent lattice input}, not a quantity this chapter derives, in the
+conclusion and in the comparison table. Exercise~4 becomes a corrected exercise
+asking the reader to verify the two defects rather than to compute the
+quantity.
+
+\subsection*{R23.4 --- the measure-existence theorem asserted existence without support}
+
+\textbf{Published statement.}
+\begin{quote}
+\textbf{Theorem (Existence of Yang-Mills Measure).} ``For the fractal
+Yang-Mills action $S_{FYM}$, the functional \ldots\ satisfies the conditions of
+Minlos theorem. Hence, a unique probability measure $\mu_{YM}$ exists on the
+space of gauge field configurations.''
+\end{quote}
+
+\textbf{The defect.} This is the one place the chapter asserted a Clay-adjacent
+existence result in a \texttt{theorem} environment without support, and the
+support had been deliberately removed: the axiom
+\nolinkurl{bochner_minlos_existence} and its consumer
+\nolinkurl{yang_mills_measure_exists_proven} were deleted on 2026-05-14, and
+\texttt{PF/BochnerMinlos.lean} records that the framework makes no Lean claim of
+Yang--Mills measure existence. The chapter's own following remark already listed
+the three things the proof required, so the theorem asserted what the remark
+below it withdrew.
+
+\textbf{Disposition.} The theorem is retitled ``Existence of the Yang--Mills
+measure --- \textbf{conditional}'' and now carries its three hypotheses
+explicitly: nuclearity of $\mathcal{S}_A$; normalisation, positive definiteness
+and continuity at $0$ of $C$; and $\sigma$-additivity of the cylindrical measure
+determined by $C$. None of the three is established, here or in the Lean corpus,
+and the third is the Minlos condition itself --- the step nuclearity is supposed
+to supply. As an implication it is Minlos applied, which is what is actually
+available. Corrected rather than annotated.
+
+\subsection*{R23.5 --- verification status of this chapter}
+
+Dated 2026-12-18. Status is read from the kernel, not from this chapter's prose.
+
+\begin{itemize}
+\item \textbf{KERNEL-VERIFIED, and untouched by every refutation above.}
+  Lattice reflection positivity --- the first Osterwalder--Schrader axiom ---
+  for the Wilson measure on a finite even periodic lattice with gauge group
+  $SU(2)$: \nolinkurl{wilson_reflection_positivity_of_continuous},
+  \nolinkurl{PF/YangMills/WilsonFubiniClosed_r385.lean} line 415, verified
+  2026-12-17 at exactly
+  $[\mathtt{propext},\allowbreak \mathtt{Classical.choice},\allowbreak \mathtt{Quot.sound}]$. Its
+  three hypotheses --- \texttt{hL : Even L}, support on the non-negative time
+  half-space, and continuity of the test functions --- are structural: the
+  statement is false without the support condition, which is reflection
+  positivity's own premise, and \texttt{Even L} is a genuine restriction on the
+  lattice. \textbf{Zero open Props.} The supporting measure fact,
+  \texttt{IsInvInvariant SU2\_haar}, is proved by Haar uniqueness in
+  \nolinkurl{PF/YangMills/SU2HaarUnimodular_2026_10_21.lean}. This is
+  \emph{not} a mass gap and \emph{not} a Clay statement, and is not offered as
+  either.
+\item \textbf{OPEN, and it is the Clay clause.} Existence of continuum quantum
+  $SU(3)$ Yang--Mills with a mass gap. Untouched by anything above. The
+  remaining lift is the thermodynamic limit $L \to \infty$ and
+  Osterwalder--Schrader reconstruction.
+\item \textbf{REFUTED.} The mass-gap construction (R23.1), the string-tension
+  relation (R23.3), and the reported lattice agreement (R23.2).
+\item \textbf{RETAINED AS A PHYSICAL PROPOSAL.} Confinement as destructive
+  interference in the gauge-field vacuum, and the glueball \emph{ratios}
+  $\sqrt{8/3}$ and $\sqrt{3}$. No absolute scale is supplied.
+\end{itemize}
+
+\subsection*{R23.6 --- the withdrawn mass gap outside this chapter}
+
+Chapter~\ref{ch:yang-mills} withdraws $\Delta = 420.43$ MeV (R23.1). Three sites
+elsewhere in this edition continued to assert it, and one asserted it as solved.
+All three are corrected and their wording is reproduced here.
+
+\medskip
+\noindent\textbf{What the Lean companion actually establishes.} This is narrower
+than either the withdrawn claim or a flat refutation, and the distinction is the
+whole point. \nolinkurl{PF/MillenniumSixReductions.lean:352} introduces
+\texttt{omega\_c\_YM} as a \emph{definition} with the literal right-hand side
+$2.13198462$, and its own docstring says so: ``Defined as a SPECIFIC named real
+(the manuscript's reported numerical value to 8 digits). The claim
+\texttt{resonanceCoefficient omega\_c\_YM = 0} is a CONJECTURE captured in
+\texttt{fractalYMMassGap}.'' The theorem at \texttt{:392} proves
+$420.42 < \Delta_{\text{fYM}} < 420.43$ axiom-free --- that is arithmetic on the
+product of two literals, $197.2 \times 2.13198462$, and it is true. It is not a
+derivation of a mass gap, and the companion does not claim one: the existence of
+the zero is carried as a hypothesis in \texttt{fractalYMMassGap} (\texttt{:431}),
+never discharged.
+
+\noindent Separately, \nolinkurl{PF/Consciousness/RfAtAlphaTwoIsZeta.lean}
+formalises $R_f(2,s) = \zeta(s)$, and $\zeta$ has no real zero near $2.13$ ---
+which is why the 2026-10-21 audit records that $\omega_c$ does not exist. So the
+product is real arithmetic over a factor the corpus has not shown to exist.
+
+\medskip
+\noindent\textbf{Withdrawn wording, reproduced verbatim.}
+\begin{quote}
+\nolinkurl{frontmatter/notation.tex}: ``$\omega_c$ \& First resonance zero:
+$2.13198462...$'' and ``$\Delta_{\text{YM}}$ \& Yang-Mills mass gap: $420.43$
+MeV''.
+
+\medskip
+\texttt{backmatter/glossary.tex}, Yang--Mills Theory: ``One Millennium Problem
+asks whether Yang-Mills theory exists rigorously with a mass gap. \emph{Solved
+here}: $\Delta_{YM} = 420.43$ MeV.''
+\end{quote}
+
+\noindent The glossary sentence is the sharpest of the three: it asserted as
+solved what the chapter it summarises withdraws, and a reader consulting the
+glossary alone would never reach the chapter's scope note. What survives, and is
+cited in its place, is
+\nolinkurl{PF.YangMills.wilson_reflection_positivity_of_continuous}
+(\nolinkurl{PF/YangMills/WilsonFubiniClosed_r385.lean:415}), verified
+2026-12-17 at \texttt{[propext, Classical.choice, Quot.sound]} with hypotheses
+$L$ even, support, and continuity --- all structural, no open propositions. That
+is reflection positivity, not a mass gap, and not a Clay statement.
+
+\subsection*{R23.7 --- withdrawn passages of this chapter, reproduced in full}
+
+Exactly one published line of this chapter went unrecorded, and it is the first
+line of the Mass Gap Theorem. R23.1 reproduces the boxed figure, its inputs down
+to ``$\omega_c = 2.13198462$ (resonance zero)'', and ten further sites that
+printed the number --- everything except the sentence the theorem opened with.
+The revision kept Theorem~\ref{thm:mass-gap-ym}, kept its label, and rewrote its
+statement into the past tense, so the published assertion that the Hamiltonian
+\emph{satisfies} the spectral condition was replaced where it stood and set down
+nowhere. The omission is this revision's. (This entry follows the ledger at
+R23.5 because R23.6 already does; in the other chapters the preservation entry
+comes immediately before it.) The theorem
+statement is given below as published and entire, so that the claim and the gap
+it asserts can be read together. Four things in it are markup rather than
+content, and are handled as such: the \texttt{theorem} line and the
+\texttt{label} line print as the literal strings they are, leaving the live
+Theorem~\ref{thm:mass-gap-ym} the only one of that name; and the three displays
+--- the spectral inclusion, the boxed gap and the table of inputs --- carry no
+equation numbers, so the chapter's numbering is untouched. The figure is not
+reinstated.
+
+\begin{quote}
+\verb|\begin{theorem}[Mass Gap from Resonance]|
+
+\verb|\label{thm:mass-gap-ym}|
+
+The Hamiltonian $H$ of fractal Yang-Mills theory satisfies:
+\[
+\Spec(H) \subset \{0\} \cup [\Delta, \infty)
+\]
+with empirically measured mass gap:
+\[
+\boxed{\Delta = \hbar c \cdot \omega_c \cdot \frac{\pi}{10} = 420.43 \pm 0.05 \text{ MeV}}
+\]
+where:
+\begin{align*}
+\hbar c &= 197.3 \text{ MeV·fm} && \text{(fundamental constant)} \\
+\omega_c &= 2.13198462 && \text{(resonance zero)} \\
+\pi/10 &= 0.314159... && \text{(universal factor)}
+\end{align*}
+
+\verb|\end{theorem}|
+\end{quote}
+
+\noindent\emph{The Mass Gap Theorem as published. R23.1 is the entry that
+withdrew $\Delta = 420.43 \pm 0.05$~MeV, and the fault it records is upstream of
+any arithmetic: $\mathcal{R}_f(2,s) = \zeta(s)$, so
+$\rho(\omega) = \zeta(1/\omega)$ has no zero for $\omega > 0$ and the $\omega_c$
+listed above as an input does not exist. Two further faults sit inside the
+display itself --- the product of the three stated inputs is $132.148$~MeV, not
+$420.43$, and the corrected resonance condition caps the formula at $62.3$~MeV
+for every $\alpha$. The revised theorem keeps this statement's form, its label
+and its two surviving inputs, and records that the hypothesis has no instance;
+what the past tense removed, and what is restored here, is the word
+``satisfies''.}
+
+\medskip
+

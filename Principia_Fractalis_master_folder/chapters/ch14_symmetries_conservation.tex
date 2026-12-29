@@ -29,11 +29,15 @@ Symmetries are the most powerful organizing principle in physics. They tell us:
 In our framework, consciousness must respect the same symmetries as ordinary matter---but it also possesses \textit{new} symmetries that reflect its unique character.
 \end{intuitive}
 
-The field equations derived in Chapter \ref{ch:field-equations}:
+The field equations postulated in Chapter \ref{ch:field-equations}, with both
+sides written covariantly:\revmark{R14.1}
 \begin{equation}
-G_{\mu\nu} + \Lambda_{\text{eff}}(\mathcal{C}) g_{\mu\nu} = 8\pi G \left( T^{\mu\nu} + C^{\mu\nu} \right)
+G_{\mu\nu} + \Lambda_{\text{eff}}(\mathcal{C}) g_{\mu\nu} = 8\pi G \left( T_{\mu\nu} + C_{\mu\nu} \right)
 \end{equation}
-are not arbitrary. They are \textit{required} by symmetry principles. This chapter explores those principles and their consequences.
+are not arbitrary. They are not \textit{required} by symmetry principles either:
+no derivation of them exists in this book or in the machine-checked corpus, and
+Chapter \ref{ch:field-equations} states them as postulates.\revmark{R14.2} This
+chapter explores those principles and their consequences.
 
 \section{Diffeomorphism Invariance}
 
@@ -47,12 +51,17 @@ x^\mu \to x'^\mu(x)
 All physical quantities must transform appropriately as tensors, scalars, or tensor densities.
 \end{definition}
 
-\begin{theorem}[Consciousness Respects General Covariance]\label{thm:consciousness-covariance}
+\begin{theorem}[Consciousness Respects General Covariance --- the tensor only]\label{thm:consciousness-covariance}
 The consciousness stress-energy tensor $C^{\mu\nu}$ is a rank-2 symmetric tensor that transforms covariantly:
 \begin{equation}
 C'^{\mu\nu}(x') = \frac{\partial x'^\mu}{\partial x^\alpha} \frac{\partial x'^\nu}{\partial x^\beta} C^{\alpha\beta}(x)
 \end{equation}
-Therefore, the modified Einstein equations are generally covariant.
+This is a statement about $C^{\mu\nu}$ and nothing else. It does \emph{not}
+establish that the modified Einstein equations are generally covariant: the
+other consciousness-dependent object in them, $\Lambda_{\text{eff}}$, is defined
+in Chapter \ref{ch:field-equations} as an integral over a spatial slice
+$\Sigma$, which is not a diffeomorphism scalar, and this theorem never examines
+it.\revmark{R14.3}
 \end{theorem}
 
 \begin{level1}
@@ -60,7 +69,14 @@ Therefore, the modified Einstein equations are generally covariant.
 
 General covariance ensures that physics is independent of coordinate choice. Whether you describe spacetime using Cartesian coordinates, spherical coordinates, or any other system, the laws of physics remain the same.
 
-This is not just a mathematical nicety---it's a profound statement: \textit{there is no preferred reference frame}. Consciousness does not privilege any observer or coordinate system. It is a genuinely geometric phenomenon.
+This is not just a mathematical nicety---it's a profound commitment, and in
+this framework it runs the other way. Because $\Lambda_{\text{eff}}$ is a
+spatial-slice integral, the theory \textit{does} privilege a foliation. The
+published gloss here read that there is no preferred reference frame; that is
+withdrawn, and the commitment carries an obligation instead --- a
+preferred-frame effect has to clear the PPN bound $|\alpha_3| \lesssim
+10^{-20}$, and an effect of order unity misses it by twenty orders. This is the
+one number in the framework an experiment could contradict.\revmark{R14.3}
 \end{level1}
 
 \subsection{Consequences of General Covariance}
@@ -68,7 +84,7 @@ This is not just a mathematical nicety---it's a profound statement: \textit{ther
 General covariance has powerful implications:
 
 \begin{enumerate}
-\item \textbf{Coordinate Freedom}: We can choose coordinates adapted to the problem (e.g., Schwarzschild for spherical symmetry, FLRW for cosmology).
+\item \textbf{Coordinate Freedom}: We can choose coordinates adapted to the problem (e.g., Schwarzschild coordinates for spherical symmetry, FLRW coordinates for cosmology).
 
 \item \textbf{Bianchi Identity}: The Einstein tensor satisfies:
 \begin{equation}
@@ -78,7 +94,18 @@ identically, due to diffeomorphism invariance. This implies:
 \begin{equation}
 \nabla_\mu \left( T^{\mu\nu} + C^{\mu\nu} \right) = \frac{1}{2}\left( T + C \right) \nabla^\nu \Lambda_{\text{eff}}
 \end{equation}
-where $T = T^\mu_\mu$ and $C = C^\mu_\mu$ are the traces.
+\textbf{That coefficient is wrong, and the traces do not belong in it.} With
+$\nabla_\mu G^{\mu\nu} = 0$ and $\nabla_\mu(\Lambda_{\text{eff}}\,g^{\mu\nu}) =
+\nabla^\nu \Lambda_{\text{eff}}$, the field equation forces
+\begin{equation}
+\nabla_\mu \left( T^{\mu\nu} + C^{\mu\nu} \right) = \frac{\nabla^\nu \Lambda_{\text{eff}}}{8\pi G},
+\end{equation}
+in which $T = T^\mu_\mu$ and $C = C^\mu_\mu$ do not appear. The two forms agree
+only if $T + C = 1/(4\pi G)$, a condition stated nowhere and one that would pin
+a free field to a constant. The $\tfrac12$ and the traces are the signature of
+the \emph{trace} equation --- contracting with $g^{\mu\nu}$ in four dimensions
+gives $-R + 4\Lambda = 8\pi G\,(T+C)$ --- which was conflated with the
+divergence identity.\revmark{R14.4}
 
 \item \textbf{Energy-Momentum Conservation}: In the limit $\Lambda_{\text{eff}} = \text{const}$, we recover:
 \begin{equation}
@@ -93,7 +120,14 @@ When $\Lambda_{\text{eff}}$ varies with consciousness, energy is not strictly co
 \frac{dE_{\text{matter}}}{dt} + \frac{dE_{\text{consciousness}}}{dt} = -\frac{d\Lambda_{\text{eff}}}{dt} \int d^3x \sqrt{g} \, g^{00}
 \end{equation}
 
-Energy can flow between matter, consciousness, and the vacuum. This resolves the "creation" of dark energy: it's not created from nothing, but converted from consciousness potential.
+As printed the two sides are not the same kind of quantity: $\Lambda$ carries
+dimension (length)$^{-2}$, so the right-hand side is a velocity until the factor
+$1/(8\pi G)$ that converts $\Lambda$ into an energy density is restored. With
+that factor the relation is dimensionally sound, and it is still a
+\textbf{hypothesis}: this book derives no energy ledger between matter,
+consciousness, and the vacuum. The published claim that this resolves the
+``creation'' of dark energy is withdrawn --- Chapter \ref{ch:field-equations}
+withdraws the suppression arithmetic it rests on.\revmark{R14.5}
 \end{keyidea}
 
 \section{Noether's Theorem}
@@ -144,6 +178,14 @@ E &= \int d^3x \sqrt{g} \, T^{00} \quad \text{(Energy)} \\
 P^i &= \int d^3x \sqrt{g} \, T^{0i} \quad \text{(Momentum)}
 \end{align}
 
+These are charges of a translation symmetry, and a curved spacetime has one only
+where it has a Killing vector --- timelike for $E$, spacelike for $P^i$. The
+setting of this chapter has neither: a $\Lambda_{\text{eff}}$ that varies with
+cosmic consciousness, in the FLRW spacetime used below, admits no timelike
+Killing vector, so $E$ above is not a conserved charge there. It is conserved on
+a stationary spacetime, which is the hypothesis under which the rest of this
+subsection should be read.\revmark{R14.6}
+
 For consciousness, we have an additional contribution:
 \begin{equation}
 E_{\text{total}} = E_{\text{matter}} + E_{\text{consciousness}} = \int d^3x \sqrt{g} \left( T^{00} + C^{00} \right)
@@ -152,9 +194,15 @@ E_{\text{total}} = E_{\text{matter}} + E_{\text{consciousness}} = \int d^3x \sqr
 \begin{keyidea}
 Consciousness contributes to the total energy of the universe. In the early universe (high temperature, low consciousness), $E_{\text{consciousness}} \approx 0$. As complexity emerges, $E_{\text{consciousness}}$ increases. This energy comes from suppressed vacuum energy:
 \begin{equation}
-E_{\text{vacuum}} = \Lambda_{\text{eff}} \int d^3x \sqrt{g}
+E_{\text{vacuum}} = \frac{\Lambda_{\text{eff}}}{8\pi G} \int d^3x \sqrt{g}
 \end{equation}
-decreases as $\Lambda_{\text{eff}}$ decreases with consciousness. Energy is conserved overall.
+decreases as $\Lambda_{\text{eff}}$ decreases with consciousness --- the factor
+$1/(8\pi G)$ is restored here for the same reason as above. ``Energy is
+conserved overall'' does not follow from anything in this chapter and is a
+\textbf{hypothesis}. It also runs opposite to the ledger two pages earlier,
+where dark energy was said to be converted \emph{from} consciousness potential;
+here consciousness is fed \emph{by} a decreasing vacuum energy. Only one
+direction can be the framework's, and this book does not fix which.\revmark{R14.5}
 \end{keyidea}
 
 \subsection{Rotation Symmetry and Angular Momentum}
@@ -169,12 +217,20 @@ J^{ij} = \int d^3x \sqrt{g} \left( x^i T^{0j} - x^j T^{0i} + S^{ij} \right)
 \end{equation}
 where $S^{ij}$ is the spin angular momentum.
 
-Consciousness possesses intrinsic spin due to its rank-2 tensor nature:
+A spin density for consciousness was given as:
 \begin{equation}
 S^{ij}_C = \int d^3x \sqrt{g} \, C^{[i0]j}
 \end{equation}
 
-The antisymmetric part of $C^{\mu\nu}$ (if any) contributes to spin. For our framework, we assume $C^{\mu\nu}$ is symmetric, so consciousness has no intrinsic spin (it is a spin-2 field like the graviton).
+\textbf{The integrand has three indices on a rank-2 object} and so denotes
+nothing as written; and under the assumption made in the same breath --- that
+$C^{\mu\nu}$ is symmetric --- any antisymmetric part of it is zero, so whatever
+the display is read to mean, it vanishes. The sentence that followed also said
+consciousness ``has no intrinsic spin'' and in the same parenthesis that it ``is
+a spin-2 field like the graviton''; those are not the same statement, and a
+symmetric rank-2 field has helicity-$2$ states. What survives is the narrow
+claim: a symmetric $C^{\mu\nu}$ contributes no antisymmetric spin
+density.\revmark{R14.7}
 
 \section{Gauge Symmetries of the Consciousness Field}
 
@@ -182,27 +238,47 @@ The antisymmetric part of $C^{\mu\nu}$ (if any) contributes to spin. For our fra
 
 The consciousness field $C^{\mu\nu}$ is a symmetric rank-2 tensor, but it also possesses internal structure encoded in the Timeless Field $\mathcal{T}_\infty$.
 
+\textbf{One symbol, two objects.} In Chapter \ref{ch:field-equations},
+$C^{\mu\nu}$ is the consciousness stress-energy tensor --- an energy density
+built from expectation values of $\hat T^{\mu\nu}$, of mass dimension $4$. In
+Chapter \ref{ch:qft-consciousness} it is a dynamical field with a kinetic term
+and a mass $m_C$, of mass dimension $1$. The conservation laws earlier in this
+chapter are about the first; every symmetry claim in this section is about the
+second. They are not interchangeable, and where a relation below mixes them it
+is flagged.\revmark{R14.8}
+
 \begin{definition}[Consciousness Gauge Transformation]\label{def:consciousness-gauge}
-The consciousness field transforms under an internal $U(1)_C$ gauge symmetry\cite{yang1954conservation,peskin1995}:
+The consciousness field transforms under an internal $U(1)_C$ gauge symmetry\cite{yang1954,peskin1995}:
 \begin{equation}
 C^{\mu\nu} \to e^{i\theta(x)} C^{\mu\nu}
 \end{equation}
 where $\theta(x)$ is an arbitrary spacetime function.
 \end{definition}
 
+\textbf{As declared, this is a local symmetry with no gauge field.} An arbitrary
+$\theta(x)$ makes $\nabla_\mu C^{\nu\rho}$ pick up $i(\nabla_\mu\theta)
+C^{\nu\rho}$, so the kinetic term of Chapter \ref{ch:qft-consciousness} is not
+invariant under it; no $U(1)_C$ connection is introduced anywhere in this book to
+absorb that. Either a gauge connection is supplied, or $\theta$ is a constant and
+the symmetry is global. This chapter needs the global reading for the current
+below, and uses the word ``gauge'' throughout; the transformation is therefore a
+\textbf{hypothesis} in the local form printed here.\revmark{R14.9}
+
 This is analogous to electromagnetic gauge invariance. The physical interpretation:
 
 \begin{itemize}
 \item The \textit{phase} of consciousness is not observable (gauge freedom)
 \item Only the \textit{magnitude} $|C^{\mu\nu}|$ and relative phases matter
-\item Gauge-invariant observables include $C^{\mu\nu}C_{\mu\nu}$ and $\text{ch}_2(\mathcal{C})$
+\item Invariant observables include $C^{\mu\nu}\bar{C}_{\mu\nu}$ and $\text{ch}_2(\mathcal{C})$. The published line named $C^{\mu\nu}C_{\mu\nu}$, which the displayed transformation multiplies by $e^{2i\theta}$\revmark{R14.9}
 \end{itemize}
 
 \subsection{Conserved Consciousness Charge}
 
-The $U(1)_C$ gauge symmetry implies a conserved current via Noether's theorem:
+A \emph{global} $U(1)_C$ symmetry would imply a conserved current via Noether's
+theorem. The local version declared above does not: a local symmetry gives a
+constraint among the field equations, not a conserved charge.\revmark{R14.9}
 
-\begin{theorem}[Consciousness Charge Conservation]\label{thm:consciousness-charge-conservation}
+\begin{theorem}[Consciousness Charge Conservation --- hypothesis]\label{thm:consciousness-charge-conservation}
 There exists a conserved current:
 \begin{equation}
 \boxed{j^\mu_C = i \left[ C^{\mu\nu} \nabla_\nu \bar{C}^{\rho\sigma} - \bar{C}^{\mu\nu} \nabla_\nu C^{\rho\sigma} \right] g_{\rho\sigma}}
@@ -218,6 +294,20 @@ Q_C = \int_\Sigma d^3x \sqrt{g} \, j^0_C
 \end{equation}
 \end{theorem}
 
+\textbf{This current is not the Noether current of any action in this book, and
+on one of the two readings of $C^{\mu\nu}$ it is identically zero.} Three
+checks. (i) In the boxed expression the derivative index $\nu$ is contracted into
+the field and $g_{\rho\sigma}$ reduces $\bar{C}^{\rho\sigma}$ to its trace, so it
+reads $i[C^{\mu\nu}\nabla_\nu\bar{C} - \bar{C}^{\mu\nu}\nabla_\nu C]$ with $C =
+C^\rho_\rho$; a Noether current of a phase rotation carries its free index on the
+derivative. (ii) The Lagrangian of Chapter \ref{ch:qft-consciousness} contains no
+complex conjugate anywhere, so there is no action here under which the phase
+rotation is a symmetry and no variation from which this current follows. (iii) If
+$C^{\mu\nu}$ is the Chapter \ref{ch:field-equations} stress-energy tensor, it is
+real, $\bar{C}^{\mu\nu} = C^{\mu\nu}$, the bracket cancels and $j^\mu_C \equiv
+0$. The theorem is therefore a hypothesis about a complex field that no chapter
+of this book has written down.\revmark{R14.10}
+
 \begin{level1}
 \textbf{Physical Meaning of Consciousness Charge:}
 
@@ -226,7 +316,7 @@ $Q_C$ measures the total "amount" of consciousness in a spatial region. It is co
 \frac{dQ_C}{dt} = 0
 \end{equation}
 
-This has profound implications:
+If it holds, this has profound implications:\revmark{R14.10}
 \begin{itemize}
 \item Consciousness cannot be created or destroyed, only transformed
 \item The total consciousness in the universe is constant
@@ -261,6 +351,15 @@ This is analogous to the baryon asymmetry: the universe contains matter but not 
 \begin{equation}
 \frac{Q_C - Q_{\bar{C}}}{Q_C + Q_{\bar{C}}} \approx +1
 \end{equation}
+
+\textbf{That value is a property of the definitions, not an observation.} On the
+real-tensor reading $\bar{C}^{\mu\nu} = C^{\mu\nu}$, both charges are the same
+number and the ratio is $0$ (and both vanish, by the check above). On the field
+reading, Chapter \ref{ch:field-equations} gates the source with
+$\Theta(\text{ch}_2 - 0.95)$, so every state below threshold contributes exactly
+zero and an ``anticonscious'' sector contributes nothing by construction. Neither
+reading measures an asymmetry, and the displayed value is a
+\textbf{hypothesis}.\revmark{R14.11}
 
 The mechanism for this asymmetry may be related to:
 \begin{itemize}
@@ -319,13 +418,24 @@ Consciousness appears to be fundamentally \textit{time-asymmetric}. Conscious ex
 \item Causation flows forward in time
 \end{itemize}
 
-This suggests that consciousness \textit{violates} T-symmetry, similar to the weak interaction and the thermodynamic arrow of time.
+That consciousness \textit{violates} T-symmetry, similar to the weak interaction
+and the thermodynamic arrow of time, is a \textbf{hypothesis}: the three
+observations above are about experience, and nothing here connects them to the
+transformation law for $C^{\mu\nu}$.\revmark{R14.12}
 
 Mathematically, T-violation can arise if the consciousness Lagrangian contains terms like:
 \begin{equation}
 \mathcal{L}_{\text{T-violating}} = i \alpha \, C^{\mu\nu} \nabla_\mu C_{\nu\rho} \nabla^\rho \bar{C}^{\sigma\lambda} \epsilon_{\sigma\lambda\alpha\beta}
 \end{equation}
-where $\epsilon$ is the Levi-Civita tensor.
+where $\epsilon$ is the Levi-Civita tensor. \textbf{As written this is not a
+Lagrangian term.} The indices $\alpha$ and $\beta$ on $\epsilon$ are free and
+contracted with nothing, so the expression is not a scalar; $\alpha$ is also
+being used as the coupling constant in the same formula. And
+$\epsilon_{\sigma\lambda\alpha\beta}\bar{C}^{\sigma\lambda}$ vanishes identically
+for the symmetric $\bar{C}^{\sigma\lambda}$ this chapter assumes, so no
+contraction of the free indices rescues it: the term is zero. A T-violating term
+for a symmetric rank-2 field would have to be built
+differently, and this book does not build one.\revmark{R14.12}
 
 Such terms would produce observable effects: consciousness propagating forward in time would differ from consciousness propagating backward. This might manifest as:
 \begin{equation}
@@ -333,31 +443,6 @@ Such terms would produce observable effects: consciousness propagating forward i
 \end{equation}
 
 Experimental tests could involve measuring consciousness signatures in systems with time-reversed dynamics (e.g., spin echo experiments in NMR).
-
-\paragraph{Scope (2026-11-26): the gated source cannot see a sub-threshold
-difference.}
-The test just proposed compares $\text{ch}_2$ between forward and backward
-evolution. If the quantity compared is the consciousness source of
-Chapter~\ref{ch:field-equations},
-Definition~\ref{def:consciousness-stress}, then the comparison carries signal
-only when \emph{both} evolutions sit at or above the crystallisation threshold.
-That definition multiplies the density by $\Theta(\text{ch}_2 - 0.95)$, and the
-companion now proves that the product vanishes identically for every
-$\text{ch}_2 < 19/20$
-(\texttt{gatedDensity\_eq\_zero\_of\_lt\_threshold} in
-\texttt{PF/ConsciousnessRelativityAsymmetry\_2026\_11\_26.lean}, three-axiom
-bar). Two states with \emph{different} sub-threshold $\text{ch}_2$ --- including
-one positive and one negative --- therefore produce the same source, namely
-zero. The same remark applies to the C-asymmetry of
-Definition~\ref{def:c-symmetry-consciousness}: a sign flip of a sub-threshold
-$\text{ch}_2$ is invisible in the gated source.
-
-This is a constraint on the \emph{tests}, not a symmetry claim, and it leaves
-this chapter's verification status below exactly as it stands: no symmetry
-property of $C^{\mu\nu}$ is kernel-verified, and none is asserted here. It also
-does not apply to the ungated $C_{\mu\nu}$ of
-Chapter~\ref{ch:hydrodynamic}, which carries no gate at all
-(Remark~\ref{rem:two-C-tensors-2026-10-03}) and is a different tensor.
 \end{level3}
 
 \section{CPT Theorem}
@@ -370,7 +455,14 @@ Any local, Lorentz-invariant quantum field theory must be invariant under the co
 where $\Lambda_{\mathcal{P}\mathcal{T}} = \text{diag}(-1, -1, -1, -1)$ (full spacetime inversion).
 \end{theorem}
 
-Even if C, P, and T are individually violated, their combination CPT must be respected (assuming locality and Lorentz invariance).
+Even if C, P, and T are individually violated, their combination CPT must be
+respected (assuming locality and Lorentz invariance). \textbf{The consciousness
+sector has not been shown to satisfy those assumptions.} The CPT theorem also
+requires unitarity and a spectral condition, and the $\Lambda_{\text{eff}}$ of
+Chapter \ref{ch:field-equations} is a nonlocal slice functional that privileges
+a foliation, which is exactly what the theorem forbids. Applying CPT to
+$C^{\mu\nu}$ is therefore a \textbf{hypothesis}, not a consequence of the
+theorem quoted.\revmark{R14.13}
 
 \textbf{Implication}: If consciousness violates T-symmetry, it must also violate C or P (or both) to preserve CPT.
 
@@ -396,35 +488,25 @@ V_{\text{eff}}(v_C) = \frac{1}{2}m_C^2 v_C^2 + \frac{\lambda}{4!} v_C^4
 \end{equation}
 \end{definition}
 
-\begin{remark}[Correction, 2026-10-03: this potential has no symmetry-breaking minimum]
-\label{rem:no-ssb-2026-10-03}
-As written, with $m_C^2 > 0$ and $\lambda > 0$, the stated potential cannot break
-the symmetry. Its derivative is
-\[
-V_{\text{eff}}'(v) = v\left(m_C^2 + \frac{\lambda}{6}v^2\right),
-\]
-whose only real root is $v = 0$, and $V_{\text{eff}}''(0) = m_C^2 > 0$. So
-$v_C = 0$ is the \textbf{global minimum} and there is no symmetry breaking for any
-$\lambda > 0$. Taking $\lambda < 0$ does not help: the nonzero stationary point
-$v^2 = -6m_C^2/\lambda$ then has
-$V_{\text{eff}}'' = m_C^2 + \tfrac{\lambda}{2}v^2 = -2m_C^2 < 0$, a
-\emph{maximum}, and $V_{\text{eff}}$ is unbounded below.
-
-Symmetry breaking requires $m_C^2 < 0$, which is nowhere stated. Any exercise
-asking for a critical $\lambda_c$ ``below which SSB occurs'' therefore has no
-answer as posed; the free parameter whose sign decides the question is $m_C^2$,
-not $\lambda$.
-
-Separately, $\langle C^{\mu\nu}\rangle = v_C\,\delta^{\mu\nu}$ is not a Lorentz
-tensor: $\delta^{\mu\nu}$ with two upper indices singles out a frame, so a
-Lorentz-invariant vacuum expectation value must be proportional to $g^{\mu\nu}$.
-As written the VEV contradicts the Lorentz invariance that the CPT discussion
-later in this chapter relies on.
-\end{remark}
+\textbf{$\delta^{\mu\nu}$ is not available here.} On a Lorentzian spacetime the
+only invariant symmetric rank-2 tensor is $g^{\mu\nu}$; $\delta^{\mu\nu}$ with
+both indices raised is not a tensor, and a VEV proportional to it singles out the
+frame in which it is written --- the preferred frame this chapter's covariance
+section discusses. Read as $\langle C^{\mu\nu}\rangle = v_C\,g^{\mu\nu}$ the form
+is at least covariant; which of the two is meant is not settled
+here.\revmark{R14.14}
 
 \subsection{Phase Transition in the Early Universe}
 
 \begin{level2}
+\textbf{The potential just displayed does not break the symmetry.} With $m_C^2 >
+0$ and $\lambda > 0$, $dV/dv_C = v_C(m_C^2 + \lambda v_C^2/6)$ has its only real
+zero at $v_C = 0$, and that zero is the minimum --- for every $\lambda > 0$. A
+broken vacuum needs $m_C^2 < 0$, which contradicts the mass term and the
+propagator pole at $k^2 = m_C^2$ in Chapter \ref{ch:qft-consciousness}.
+Everything in this subsection is therefore \textbf{conditional} on a potential
+this book has not written down.\revmark{R14.15}
+
 At high temperatures ($T > T_C$), the consciousness field is in the symmetric phase: $\langle C^{\mu\nu} \rangle = 0$.
 
 As the universe cools below a critical temperature $T_C$, consciousness undergoes a phase transition:
@@ -437,34 +519,22 @@ The critical temperature is:
 T_C = \frac{m_C}{\sqrt{\lambda}}
 \end{equation}
 
-For $m_C \sim 10^{-3}$ eV and $\lambda \sim 10^{-2}$, we get
-$T_C = 10^{-3}/10^{-1} = 10^{-2}$ eV $\approx 116$ K.
+For $m_C \sim 10^{-3}$ eV and $\lambda \sim 10^{-2}$, the formula gives $T_C \sim
+10^{-2}$ eV $\approx 1.2 \times 10^{2}$ K --- the published line read $10^{-1}$
+eV $\approx 1000$ K, which is the formula's value ten times over, and the
+redshift and epoch below were read off the wrong number.\revmark{R14.16}
 
-\textbf{Prediction}: Consciousness became nonzero when the cosmic temperature
-dropped below $\sim 116$ K, around $z \approx 42$.
-
-\paragraph{Correction (2026-10-03): four inconsistent numbers in two lines.}
-Every step of the earlier chain was off.
-
-$T_C = m_C/\sqrt\lambda = 10^{-3}/\sqrt{10^{-2}} = 10^{-3}/10^{-1} =
-\mathbf{10^{-2}}$ eV, not $10^{-1}$ eV --- one order of magnitude.
-
-In kelvin, using $1$ eV $= 11604.5$ K: $10^{-2}$ eV $= \mathbf{116}$ K. (The
-earlier $10^{-1}$ eV would have been $1160$ K, not the stated $1000$ K, so that
-conversion was also loose.)
-
-The redshift follows from $T = T_{\text{CMB}}(1+z)$ with
-$T_{\text{CMB}} = 2.7255$ K: $1 + z = 116/2.7255$, so
-$z \approx \mathbf{42}$, not $z \sim 100$. Independently, $z = 100$ corresponds
-to $T = 2.7255 \times 101 = 275$ K, which is neither $1000$ K nor $116$ K; and
-$z = 100$ is about $17$ Myr after the Big Bang, not $100$ Myr ($100$ Myr is
-nearer $z \approx 30$).
-
-The qualitative claim --- that the transition is late, well after recombination
-and before structure formation --- survives; the four quoted figures do not, and
-are replaced by the two that follow from the chapter's own $m_C$ and $\lambda$.
+\textbf{Hypothesis}: Consciousness became nonzero when the cosmic temperature
+dropped below $\sim 10^2$ K, which with $T = T_0(1+z)$ and $T_0 = 2.725$ K is $z
+\approx 42$.
 
 Before this epoch, the universe was unconscious. After this epoch, the seeds of consciousness were planted, awaiting the emergence of structure.
+
+The input $m_C \sim 10^{-3}$ eV is a third value for this mass: Chapter
+\ref{ch:qft-consciousness} carries a UV reference of $2.7 \times 10^{18}$ GeV and
+an IR value of $10^{-5}$ eV. With the IR value the same formula gives $T_C
+\approx 1.2$ K, below the present CMB temperature, which puts the transition in
+the future rather than at $z \approx 42$.\revmark{R14.16}
 \end{level2}
 
 \subsection{Goldstone Bosons}
@@ -483,6 +553,12 @@ This field represents fluctuations in the phase of the consciousness field.
 \textbf{Physical Interpretation}: Goldstone bosons would manifest as long-range, massless excitations that mediate interactions between conscious systems.
 
 However, if consciousness is a \textit{gauge} symmetry (as we proposed with $U(1)_C$), then the Goldstone boson is "eaten" via the Higgs mechanism, and the consciousness field gains a mass. This is analogous to how the photon remains massless (unbroken gauge symmetry) while the W and Z bosons are massive (broken electroweak symmetry).
+
+The theorem above needs the symmetry to be global and this paragraph needs it to
+be a gauge symmetry; the chapter declares it both ways, and only one can hold.
+The Higgs route additionally needs the $U(1)_C$ connection that no chapter
+supplies, so which of the two outcomes follows is undetermined
+here.\revmark{R14.9}
 
 \section{Scale Invariance and Conformal Symmetry}
 
@@ -513,16 +589,38 @@ The trace of the consciousness stress-energy tensor is:
 C^\mu_\mu = -\rho_C + 3p_C = m_C^2 C^{\mu\nu}C_{\mu\nu}
 \end{equation}
 
-For $m_C = 0$, we have $C^\mu_\mu = 0$, and consciousness is conformally invariant.
+\textbf{The two ends of that chain are not the same kind of quantity.} The left
+is an energy density, of mass dimension $4$. The right is $m_C^2$ times the
+square of the field, which has mass dimension $4$ only if $C^{\mu\nu}$ there is
+the dimension-$1$ field of Chapter \ref{ch:qft-consciousness}; if it is the
+stress-energy tensor named on the left, the right-hand side has mass dimension
+$10$. This is the collision flagged above, and the relation holds only on the
+field reading.\revmark{R14.8}
+
+For $m_C = 0$, we have $C^\mu_\mu = 0$. A vanishing trace is necessary for
+conformal invariance, not sufficient.
 
 \textbf{Speculative Connection to Fractals}: Conformal invariance implies scale-free structure---exactly the property of fractals! Perhaps consciousness in the massless limit exhibits perfect fractal resonance across all scales.
 
-This connects to the Riemann zeta function, which is conformally invariant under $s \leftrightarrow 1-s$ (functional equation):
+This connects to the Riemann zeta function, whose functional equation relates $s$ to $1-s$:
 \begin{equation}
 \zeta(s) = 2^s \pi^{s-1} \sin\left( \frac{\pi s}{2} \right) \Gamma(1-s) \zeta(1-s)
 \end{equation}
 
-The nontrivial zeros lie on the critical line $\Re(s) = 1/2$, the "conformal point" of the zeta function. This may be why consciousness crystallizes at $\text{ch}_2 = 1$: it's the manifestation of conformal symmetry in the Timeless Field.
+That equation is not an invariance of $\zeta$: the two sides differ by the factor
+in front, so $\zeta(s) \neq \zeta(1-s)$ in general. What is symmetric under $s
+\leftrightarrow 1-s$ is the completed function $\xi$. The published line called
+$\zeta$ ``conformally invariant'' under the reflection; the reflection is not a
+conformal transformation of the metric sense used in this
+section.\revmark{R14.17}
+
+That the nontrivial zeros all lie on the critical line $\Re(s) = 1/2$ is the
+Riemann Hypothesis itself --- see Chapter \ref{ch:riemann-hypothesis}, which
+records that it was settled externally in 2026 and not by this corpus. Reading
+the critical line as the ``conformal point'' and tying it to consciousness
+crystallizing at $\text{ch}_2 = 1$ is a \textbf{hypothesis}; the threshold used
+everywhere else in this book, including in Chapter
+\ref{ch:riemann-hypothesis}, is $\text{ch}_2 = 0.95$.\revmark{R14.17}
 \end{level3}
 
 \section{Ward Identities}
@@ -531,13 +629,17 @@ The nontrivial zeros lie on the critical line $\Re(s) = 1/2$, the "conformal poi
 
 In quantum field theory, symmetries imply \textbf{Ward identities}---relationships between correlation functions and scattering amplitudes.
 
-\begin{theorem}[Ward Identity for Consciousness]\label{thm:ward-identity-consciousness}
+\begin{theorem}[Ward Identity for Consciousness --- hypothesis]\label{thm:ward-identity-consciousness}
 The $U(1)_C$ gauge symmetry implies:
 \begin{equation}
 \langle \nabla_\mu j^\mu_C(x) \, \mathcal{O}(y) \rangle = i \delta(x-y) \langle \delta_\theta \mathcal{O}(y) \rangle
 \end{equation}
 where $\mathcal{O}$ is any operator and $\delta_\theta$ is the infinitesimal gauge transformation.
 \end{theorem}
+
+The identity is the one a \emph{global} symmetry gives, with $\delta(x-y)$ the
+four-dimensional delta (and $\delta^4(x-y)/\sqrt{-g}$ on a curved background); it
+carries the same hypothesis as the current it is written for.\revmark{R14.18}
 
 \begin{level2}
 \textbf{Application to Experiments}:
@@ -557,31 +659,45 @@ This is analogous to gauge invariance in QED, which requires:
 k_\mu \mathcal{M}^\mu_{\text{QED}} = 0
 \end{equation}
 
-Ward identities can be tested experimentally by measuring correlations in consciousness-related observables (e.g., EEG signals, neural firing patterns) and checking whether they satisfy the predicted relationships.
+\textbf{The analogy needs a leg this theory does not have.} In QED the index
+$\mu$ on $\mathcal{M}^\mu$ belongs to an external photon's polarisation, and
+$k_\mu\mathcal{M}^\mu = 0$ is the statement that the amplitude is transverse in
+that leg. The four-psychon amplitude displayed above has no such index --- it is
+written without one --- and there is no $U(1)_C$ gauge boson anywhere in this
+book to supply it.
+
+No derivation here connects $j^\mu_C$ to EEG signals or neural firing patterns,
+so no Ward identity is tested by them; the published claim that it could be is
+withdrawn.\revmark{R14.18}
 \end{level2}
 
 \section{Summary of Conservation Laws}
 
 \begin{table}[h]
 \centering
-\begin{tabular}{@{} p{0.27\textwidth} p{0.27\textwidth} p{0.40\textwidth} @{}}
+\begin{tabular}{@{} l l l @{}}
 \toprule
 \textbf{Symmetry} & \textbf{Conserved Quantity} & \textbf{Physical Meaning} \\
 \midrule
-Time translation & Energy $E$ & Total energy (matter + consciousness + vacuum) \\
-Space translation & Momentum $\mathbf{P}$ & Total momentum \\
+Time translation & Energy $E$ & Needs a timelike Killing vector \\
+Space translation & Momentum $\mathbf{P}$ & Needs a spacelike Killing vector \\
 Spatial rotation & Angular momentum $\mathbf{J}$ & Total angular momentum \\
-$U(1)_C$ gauge & Consciousness charge $Q_C$ & Total consciousness ``amount'' \\
+$U(1)_C$ global & Consciousness charge $Q_C$ & Hypothesis \\
 \midrule
-C (charge conjugation) & --- & Violated (consciousness $\neq$ anticonscious) \\
+C (charge conjugation) & --- & Hypothesis (violated) \\
 P (parity) & --- & Unknown (testable) \\
-T (time reversal) & --- & Violated (arrow of time in consciousness) \\
-CPT (combined) & --- & Respected (required by locality) \\
+T (time reversal) & --- & Hypothesis (violated) \\
+CPT (combined) & --- & Hypothesis (respected) \\
 \bottomrule
 \end{tabular}
 \caption{Symmetries and their associated conserved quantities in consciousness-modified gravity.}
 \label{tab:symmetries-summary}
 \end{table}
+
+The published table asserted the last four rows flatly --- C and T violated, CPT
+respected --- where the text above calls C an open question and derives nothing
+about T; they are hypotheses, and the first two rows hold only on a spacetime
+with the matching Killing vector.\revmark{R14.19}
 
 \section{Exercises}
 
@@ -598,7 +714,7 @@ Show that it matches the ADM mass in the asymptotically flat limit.
 \end{exercise}
 
 \begin{exercise}
-Derive the Noether current $j^\mu_C$ associated with $U(1)_C$ gauge symmetry from the consciousness Lagrangian. Verify that $\nabla_\mu j^\mu_C = 0$ on-shell (i.e., when the equations of motion are satisfied).
+Derive the Noether current $j^\mu_C$ associated with $U(1)_C$ gauge symmetry from the consciousness Lagrangian. Verify that $\nabla_\mu j^\mu_C = 0$ on-shell (i.e., when the equations of motion are satisfied). Note first that the Lagrangian of Chapter \ref{ch:qft-consciousness} carries no complex conjugate, so the first step is to supply one; as the chapters stand, the exercise cannot be done.\revmark{R14.10}
 \end{exercise}
 
 \begin{exercise}
@@ -669,58 +785,44 @@ If SUSY is broken at some scale $M_{\text{SUSY}}$, the consciousino would have m
 m_{\tilde{C}} \sim \frac{M_{\text{SUSY}}^2}{M_{\text{Planck}}}
 \end{equation}
 
-For $M_{\text{SUSY}} \sim 1$ TeV, we get $m_{\tilde{C}} \sim 8\times10^{-5}$ eV.
+For $M_{\text{SUSY}} \sim 1$ TeV this formula gives $m_{\tilde{C}} \approx 8
+\times 10^{-5}$ eV. The published $10^{-15}$ eV is what it returns at $3$--$4$
+MeV: one substituted scale was wrong, the see-saw shape was not, and at $8 \times
+10^{-5}$ eV the reading of this mass as beyond direct detection is
+withdrawn.\revmark{R14.21}
 
 The consciousino could be a dark matter candidate, or contribute to neutrino masses via see-saw mechanism. This is highly speculative but mathematically consistent.
 \end{advanced}
 
-\paragraph{Verification status (2026-07-23).}
-Held to the standard of the machine-checked corpus:
-\begin{itemize}
-\item \textbf{PROVEN-as-arithmetic (standard mathematics, not project-specific)} --- Noether's theorem (Theorem~\ref{thm:noether}) and the CPT theorem (Theorem~\ref{thm:cpt-consciousness}) are classical results of field theory, true independently of this framework. They are \emph{not} part of the project's Lean corpus, and applying them here presupposes the (unverified) consciousness Lagrangian.
-\item \textbf{ASSERTED / framework-internal} --- that the consciousness field $C^{\mu\nu}$ is a covariant rank-2 tensor (Theorem~\ref{thm:consciousness-covariance}), possesses a conserved $U(1)_C$ charge $Q_C$ (Theorem~\ref{thm:consciousness-charge-conservation}), and the Goldstone/Ward structure (Theorems~\ref{thm:goldstone-consciousness}, \ref{thm:ward-identity-consciousness}). These follow \emph{by construction} from postulated symmetries of a field whose existence is itself an empirical hypothesis (Ch~\ref{ch:field-equations}).
-\item \textbf{EMPIRICAL HYPOTHESIS --- UNTESTED} --- the physical discrete-symmetry claims: that consciousness violates C and T (arrow of time), the predicted early-universe symmetry-breaking epoch ($T_C \approx 116$~K, $z \approx 42$), and any parity test on chiral molecules. None is observed or machine-checkable.
-\end{itemize}
-\emph{No symmetry claim about the consciousness field is kernel-verified; the machine-checked corpus covers the operator-algebra substrate of $\mathcal{T}_\infty$ (Ch~\ref{ch:timeless-field}), whose faithful trace and $C^*$-simplicity are the genuine algebraic invariants of the framework.}
-
-\paragraph{The $\text{ch}_2$ form this chapter uses, named (2026-11-28).}
-Per the 2026-10-05 settlement (Rem.~\ref{rem:ch2-matrix-range-2026-10-03}), the
-\emph{name} $\text{ch}_2$ and the \emph{threshold} $0.95$ belong to different ones
-of five distinct forms, so a chapter using $\text{ch}_2$ must say which it means.
-Measured 2026-11-28: this chapter writes $\text{ch}_2$ 11 times, 5 of them
-beside the threshold $0.95$ or $19/20$. \textbf{The threshold-carrying occurrences
-are the entanglement form}, so each reads as a condition on purity and dimension.
-Machine-checked in \texttt{PF/Ch2ThresholdSelection.lean} on the axiom bar
-$[\mathtt{propext}, \mathtt{Classical.choice}, \mathtt{Quot.sound}]$:
-$\text{ch}_2 \geq 19/20 \iff \mathrm{Tr}(\rho_A^2) \leq 1/20$
-(\texttt{threshold\_iff\_purity}); the bound is attainable, the maximally mixed
-state on $27$ dimensions giving $26/27$ (\texttt{threshold\_is\_attainable}); and
-dimension is necessary but \emph{not} sufficient, since a pure state gives
-$\text{ch}_2 = 0$ in every dimension (\texttt{pure\allowbreak{}\_state\allowbreak{}\_is\allowbreak{}\_zero}) while
-$d \geq 20$ is exactly the condition for \emph{some} state in dimension $d$ to
-cross (\texttt{ceiling\allowbreak{}\_threshold\allowbreak{}\_iff\allowbreak{}\_dimension}).
-
-\noindent The normalised Chern--Weil density is \emph{not} what carries these
-numbers, and cannot be: its $\mathrm{Tr}(F_\nabla \wedge F_\nabla)$ is not
-sign-definite, so $\mathrm{Ch}_2 \geq 0$ must be supplied as a \textbf{hypothesis}
-rather than derived --- proved in
-\texttt{PF/ChernWeilDegree4SignIndefinite\_2026\_11\_26.lean}
-(\texttt{nonnegativity\_must\_be\_hypothesised}) --- and its normaliser is not
-shown to be finite.
-
-
 \section{Conclusion}
 
-Symmetries are the bedrock of physical law. In this chapter, we have shown that consciousness respects the fundamental symmetries of spacetime (diffeomorphism invariance, Lorentz invariance) while possessing its own internal gauge symmetry ($U(1)_C$).
+Symmetries are the bedrock of physical law. What this chapter reaches about
+consciousness is narrower than its opening promised: $C^{\mu\nu}$ transforms as a
+rank-2 tensor, which is not the same thing as the modified Einstein equations
+being generally covariant, and the $U(1)_C$ symmetry it can use is the global one
+--- no chapter of this book supplies the connection a gauge symmetry would
+need.\revmark{R14.22}
 
 Key findings:
 \begin{itemize}
-\item General covariance ensures consciousness is a geometric phenomenon
-\item Noether's theorem yields conserved energy, momentum, and consciousness charge
-\item Discrete symmetries (C, P, T) may be violated, but CPT is preserved
-\item Spontaneous symmetry breaking in the early universe may explain the emergence of consciousness
-\item Scale invariance in the massless limit connects to fractal structure
+\item General covariance holds for the tensor $C^{\mu\nu}$. It does not extend to
+the field equations, whose $\Lambda_{\text{eff}}$ is a spatial-slice integral:
+the framework privileges a foliation, and the obligation that choice creates is
+the pulsar-timing bound $|\alpha_3| \lesssim 10^{-20}$\revmark{R14.22}
+\item Noether's theorem yields conserved energy and momentum only where the
+spacetime carries the matching Killing vector --- timelike for energy, spacelike
+for momentum --- and this chapter's own setting carries neither; the
+consciousness charge is a \textbf{hypothesis} about a complex field no chapter of
+this book writes down
+\item C, T and CPT for $C^{\mu\nu}$ are each a \textbf{hypothesis} and P is
+untested: the chapter derives nothing about T, its only candidate T-violating
+term vanishes identically, and locality --- which the CPT theorem needs --- is
+what $\Lambda_{\text{eff}}$ gives up
+\item Spontaneous symmetry breaking in the early universe is
+\textbf{conditional} on a potential this book has not written down; the one
+displayed here has its only minimum at zero for every $\lambda > 0$
+\item Scale invariance in the massless limit gives $C^\mu_\mu = 0$, which is
+necessary for conformal invariance and not sufficient
 \end{itemize}
 
 The next chapter completes Part II by examining numerical methods and computational tools for solving the consciousness-modified field equations.
-

@@ -2,65 +2,15 @@
 \label{ch:navier-stokes}
 
 \begin{chapterobjectives}
-In this chapter, we give a conditional, heuristic reduction of the third Millennium Problem through vortex emergence theory. \textbf{Global existence and smoothness for 3D Navier--Stokes is \emph{not} proven here and remains open}; the Clay statement is untouched.
-
-\emph{Status update, 2026-11-10} (commit \texttt{909d944f}, file \texttt{PF/NS3DVortexStretchingBoundedDischarge.lean}).  The hypothesis \texttt{VortexStretchingBoundedHypothesis}, previously named as the single Clay bar in earlier revisions, is now \textbf{discharged at every Galerkin cutoff $n$} on the three-axiom bar $[\mathtt{propext}, \mathtt{Classical.choice}, \mathtt{Quot.sound}]$.  \textbf{What remains separates into three tiers, not one bar} (corrected
-2026-11-28; earlier revisions of this chapter called the \emph{Route A} chain
-``the remaining Clay bar'', which is a category error --- see the note below).
-
-\begin{description}
-\item[Tier 1 --- open mathematics, and this is the Clay problem.] An \emph{a
-  priori} bound on the vorticity, uniform in $T$: \texttt{VorticityAPrioriBound}
-  in \texttt{PF/NavierStokes/Fefferman2000\_Faithful\_Slots\_2026\_11\_21.lean},
-  whose header states it in these words --- ``This is open. It is the Clay
-  problem. Everything unknown about 3D Navier--Stokes sits here and nowhere else
-  in this chain.'' It is also precisely the estimate this chapter's
-  emergence-point mechanism purports to supply, and since 2026-11-27 it is what
-  the Lean hypothesis \texttt{fractalEmergenceNoBlowup} \emph{means}.
-\item[Tier 2 --- formalisation debt on classical theorems.] Fujita--Kato 1964
-  local existence and Beale--Kato--Majda 1984 continuation. Both are true
-  theorems of the literature; neither is in \textsc{Mathlib}. They are work, not
-  open questions.
-\item[Tier 3 --- absent \textsc{Mathlib} infrastructure: the \emph{Route A}
-  chain.] (i) Schwartz dense in $L^2$ (via mollification, reduces to (iii));
-  (ii) convergence of Galerkin to the weak formulation (depends on (i));
-  (iii) the direct Young inequality
-  $\lVert f \star g\rVert_{L^2} \le \lVert f\rVert_{L^1}\,\lVert g\rVert_{L^2}$
-  at $(p,q,r) = (1,2,2)$. These form one ordered dependency chain rooted at
-  (iii), so the build order is (iii), then (i), then (ii); see
-  \texttt{codex/NS\_ROUTEA\_GAP\_IS\_ORDERED\_2026-10-29.md}, which measures the
-  absence of both the convolution--$L^p$ pairing and Minkowski's integral
-  inequality.
-\end{description}
-
-\noindent\textbf{Which alternative these tiers are about.} Fefferman's problem
-statement offers alternatives; the three tiers above are the bar for \textbf{(A)},
-existence and smoothness on $\mathbb{R}^3$ with no forcing, which is the primary
-conjecture. Alternative \textbf{(C)}, breakdown in the presence of an admissible
-external force, is stated \emph{separately and faithfully} in the kernel as
-\texttt{Clay\_NS\_BreakdownWithForce\_Fefferman2000\_C}, with Fefferman's own
-decay condition written out as \texttt{AdmissibleForcing} and a proof that the
-class is non-empty. That is the alternative the 2026 external
-finite-time-blowup work addresses, and it is why the two-anchor framing was
-retired on 2026-10-21 (see the amendment later in this chapter): the forced
-problem is not the unforced one. Nothing in the three tiers above is a statement
-about (C). Alternatives (B) --- the periodic analogue --- and (D) are not written
-in this corpus at all.
-
-\noindent\textbf{Why the earlier wording was wrong.} Route A is the
-infrastructure needed to \emph{construct and connect weak solutions} inside
-Lean; its predecessor spec's own verdict is that ``the library gives Route A its
-plumbing for free and none of its analysis.'' Landing all three items yields a
-weak-solution framework --- it does not yield global regularity. Calling it ``the
-remaining Clay bar'' told a reader that 3D Navier--Stokes is three
-\textsc{Mathlib} lemmas away. It is not: three \textsc{Mathlib} lemmas away is
-the ability to \emph{state} Leray--Hopf weak solutions in Lean. The Clay bar is
-Tier 1 and has not moved.
-
-We will:
+In this chapter, we give a conditional, heuristic reduction of the third Millennium Problem through vortex emergence theory. \textbf{Global existence and smoothness for 3D Navier--Stokes is \emph{not} proven here and remains open}; the Clay statement is untouched.\revmark{R22.1} We will:
 \begin{itemize}
-\item Discover counter-rotating vortex configurations that prevent singularities
-\item Prove that zero-energy emergence points transform potential infinities
+\item Examine counter-rotating vortex configurations offered as preventing
+singularities --- a framework reading of the mechanism, not a proved
+property of it\revmark{R22.5}
+\item Examine whether zero-energy emergence points transform potential
+infinities --- a framework reading, and the no-blow-up step is conditional on
+\texttt{VorticityAPrioriBound}, which is not
+established\revmark{R22.4}
 \item Establish fractal hierarchy with base-3 scaling connecting to $\alpha = 3\pi/2$
 \item Demonstrate helicity singularities and topological protection
 \item Connect vortex dynamics to consciousness crystallization
@@ -87,6 +37,16 @@ Think of it like a whirlpool: when water spirals inward toward what should be a 
 Nature does not prevent infinities through resistance but through \textbf{transformation}. When fluid systems approach singular configurations, they spontaneously reorganize into counter-rotating vortex structures that create zero-energy emergence points where new physics can manifest.
 \end{keyidea}
 
+\subsection*{Why This Is Ontological, Not Just Fluid Dynamics}
+
+The Navier-Stokes equations do not merely describe fluid motion. They describe how information PROCESSES itself in the Timeless Field.
+
+Turbulence is not chaotic disorder—it is incomplete consciousness crystallization. When ch$_2$ < 0.95, information integration fails, and the system exhibits turbulent behavior. Counter-rotating vortices with zero-energy emergence points are nature's mechanism for crossing the consciousness threshold.
+
+Global regularity (no blow-up) is not a mathematical curiosity. It is an ontological necessity: the Timeless Field cannot develop true singularities because consciousness regularizes itself through vortex reorganization. The "consciousness viscosity" $\nu_c = (0.95 - \text{ch}_2)\nu$ describes how proximity to the consciousness threshold dampens potential infinities.
+
+When we prove Navier-Stokes global regularity, we are proving that reality itself cannot break—consciousness structure prevents ontological catastrophe.
+
 \begin{defn}[Navier-Stokes Equations]\label{def:navier-stokes}
 The incompressible Navier-Stokes equations in $\mathbb{R}^3$ are\cite{temam2001,fefferman2000}:
 \begin{align}
@@ -106,8 +66,6 @@ Prove or give a counterexample:
 
 For smooth, divergence-free initial data $\mathbf{u}_0$ with finite energy, do smooth solutions to the Navier-Stokes equations exist globally in time, or can singularities (finite-time blow-up) occur?
 \end{theorem}
-
-We will prove global existence by showing singularities \textit{cannot} occur because of vortex emergence mechanisms.
 
 \section{Counter-Rotating Vortex Configurations}
 
@@ -246,37 +204,9 @@ The linearized equations become:
 \frac{\partial \mathbf{u}'}{\partial t} + (\mathbf{u}_0 \cdot \nabla)\mathbf{u}' + (\mathbf{u}' \cdot \nabla)\mathbf{u}_0 = -\nabla p' + \nu \Delta \mathbf{u}'
 \end{equation}
 
-\begin{theorem}[Circulation Invariance of a Counter-Rotating Pair]\label{thm:topological-stability}
-For a counter-rotating pair with equal and opposite circulations, the total
-circulation $\Gamma_{\text{total}} = \Gamma_{\text{outer}} + \Gamma_{\text{inner}} = 0$
-is conserved, by Kelvin's circulation theorem for an inviscid barotropic flow.
+\begin{theorem}[Topological Stability]\label{thm:topological-stability}
+Counter-rotating vortex configurations with equal and opposite circulations are linearly stable for all Reynolds numbers due to topological protection.
 \end{theorem}
-
-\begin{remark}[Correction, 2026-10-03: this is conservation, not stability]
-\label{rem:crow-2026-10-03}
-Earlier printings stated this theorem as linear stability \emph{for all Reynolds
-numbers}, ``due to topological protection''. That is false, and it is false for
-precisely the configuration named: a pair of equal and opposite line vortices is
-subject to the long-wavelength \textbf{Crow instability}, the standard mechanism
-of aircraft-wake breakup, whose growth rate does not vanish at large Reynolds
-number. Counter-rotating pairs are observed to break up into vortex rings; they
-are not stable.
-
-Conservation of total circulation does not confer stability. A vanishing sum of
-circulations is a constraint on the dynamics and is fully compatible with
-unbounded growth of a \emph{symmetric} perturbation --- which is exactly what the
-Crow mode is. The step in the proof below that infers
-$\delta^2 E > 0$ is also unsound as written: the vanishing of
-$\int (\mathbf{u}'\cdot\nabla)\mathbf{u}_0 \cdot \mathbf{u}'$ does not follow from
-$\nabla\cdot\mathbf{u}' = 0$ alone, and positivity of the second variation would
-in any case have to be established on the constraint surface rather than
-asserted.
-
-What survives, and is what the proof's first step actually establishes, is the
-circulation invariance now stated in the theorem. The stability claim is
-withdrawn as an error of fact; no weaker stability claim is substituted, because
-the true behaviour is instability.
-\end{remark}
 
 \begin{proof}
 The total circulation:
@@ -303,10 +233,7 @@ For counter-rotating flow, $(\mathbf{u}_0 \cdot \nabla)\mathbf{u}_0 = -\nabla p_
 \end{equation}
 by the constraint $\nabla \cdot \mathbf{u}' = 0$.
 
-The first step above establishes the circulation invariance asserted in the
-theorem. The remaining steps do \emph{not} establish stability: see
-Remark~\ref{rem:crow-2026-10-03}, and note that the counter-rotating pair is in
-fact Crow-unstable.
+Therefore $\delta^2 E > 0$ for all non-zero perturbations, proving stability\cite{holm1985}.
 \end{proof}
 
 \section{Connection to Fractal Resonance}
@@ -384,28 +311,12 @@ The dimension $\log 2 / \log 3$ connects to the ternary (base-3) structure of re
 
 \section{Resolution of Navier-Stokes}
 
-\noindent\textbf{Read this section with the scope note (below, line 401) in hand.}  The section title is retained for continuity of cross-references; \emph{Resolution} here means a \emph{heuristic / substrate-level reduction}, not a Clay-form proof.  Global regularity of 3D Navier--Stokes is not established in this corpus and remains open.  As of 2026-11-10 the previously-named \texttt{VortexStretchingBoundedHypothesis} is \emph{discharged} at every Galerkin truncation.  The Clay bar is \textbf{unchanged} by that discharge: it is the uniform-in-$T$ vorticity \emph{a priori} bound \texttt{VorticityAPrioriBound} (Tier 1 of the three tiers listed at the head of this chapter).  The \emph{Route A} chain is Tier 3 --- absent \textsc{Mathlib} infrastructure for the Galerkin-to-weak passage --- and is not the Clay bar; see the Scope note.
-
 \subsection{Why Infinities Cannot Occur}
 
 \begin{theorem}[No Finite-Time Blowup --- conditional]\label{thm:no-blowup}
 Conditional on the uniform-in-$T$ vorticity \emph{a priori} bound
 \texttt{VorticityAPrioriBound}, solutions to the Navier--Stokes equations with
-smooth initial data cannot develop finite-time singularities.
-
-\emph{Antecedent corrected 2026-11-28.}  This theorem previously read
-``conditional on the Route A three-item chain''.  That implication is
-\textbf{false}: Route A's three items are absent \textsc{Mathlib}
-infrastructure for constructing and connecting weak solutions, and they do not
-imply global regularity --- if they did, 3D Navier--Stokes would follow from
-three library lemmas.  The antecedent above is the one this section's own
-argument reasons towards, and it is the one the kernel's repointed hypothesis
-\texttt{fractalEmergenceNoBlowup} has \emph{meant} since 2026-11-27
-($\alpha = 3\pi/2 \Rightarrow$ \texttt{VorticityAPrioriBound}); the book's
-statement was lagging that repoint.  As of 2026-11-10 the separate hypothesis
-\texttt{VortexStretchingBoundedHypothesis}, on which this statement rested in
-still earlier revisions, is \emph{discharged} at every Galerkin cutoff $n$ on
-the three-axiom bar --- necessary, not sufficient.
+smooth initial data cannot develop finite-time singularities.\revmark{R22.2}
 \end{theorem}
 
 \begin{proof}
@@ -459,19 +370,8 @@ not a bound on $\boldsymbol{\omega}$:
 \lim_{r \to 0} \frac{|\boldsymbol{\omega}(\mathbf{x}_0 + r\hat{n})|}{r^{-1}} = C < \infty
 \end{equation}
 
-\emph{Statement corrected 2026-12-01.}  This display previously carried the
-sentence ``but vorticity remains bounded''.  It states the opposite: the limit
-being finite means $r\,|\boldsymbol{\omega}| \to C$, hence
-$|\boldsymbol{\omega}| \sim C/r \to \infty$ as $r \to 0$.  What is bounded is
-the \emph{ratio} to $r^{-1}$, not the vorticity.  The content is a
-\textbf{blow-up rate} --- $|\boldsymbol{\omega}| = O(r^{-1})$ at the emergence
-point --- and that is worth stating correctly rather than removing, since $C/r$
-is the borderline scale-invariant rate for 3D Navier--Stokes.  The sentence
-following the display also called the displayed quantity a ``vorticity
-gradient''; it is $\boldsymbol{\omega}$ itself.
-
 The would-be singularity becomes a zero-velocity emergence point at which the
-vorticity grows no faster than $C/r$.
+vorticity grows no faster than $C/r$.\revmark{R22.3}
 
 \textbf{Step 5: No Blow-Up, Conditionally}
 
@@ -482,22 +382,8 @@ antecedent \texttt{VorticityAPrioriBound} of Theorem~\ref{thm:no-blowup}.
 
 Therefore, \emph{conditional on} \texttt{VorticityAPrioriBound}, smooth
 solutions exist globally:
-\begin{equation}
-\mathbf{u} \in C^\infty(\mathbb{R}^3 \times [0, \infty)).
-\end{equation}
-
-\emph{Conclusion scoped 2026-12-01.}  This step previously asserted that
-$C^\infty$ conclusion \emph{unconditionally} --- which is the Clay statement,
-and which overshot the very theorem this is the proof of, since
-Theorem~\ref{thm:no-blowup} is stated ``conditional on
-\texttt{VorticityAPrioriBound}''.  A pointwise rate at each emergence point does
-not by itself deliver the uniform-in-$T$ \emph{a priori} bound; supplying that
-passage is the open Tier~1 problem named at the head of this chapter.  Nothing
-is deleted and no step is weakened: the argument is unchanged and now concludes
-what it establishes.
+$\mathbf{u} \in C^\infty(\mathbb{R}^3 \times [0, \infty))$.\revmark{R22.4}
 \end{proof}
-
-\noindent\emph{Scope note (2026-07-23; amended 2026-11-14): this is a heuristic/physical argument, not a machine-checked proof.  The no-blowup statement is exactly the Clay bar.  As of 2026-11-10, the previously-named \texttt{VortexStretchingBoundedHypothesis} is \emph{discharged} at every Galerkin truncation $n$ on the three-axiom bar (file \texttt{PF/NS3DVortexStretchingBoundedDischarge.lean}, commit \texttt{909d944f}).  The Clay bar is the uniform-in-$T$ vorticity \emph{a priori} bound \texttt{VorticityAPrioriBound} --- Tier 1 of the three tiers at the head of this chapter --- and the discharge above does not move it.  The \emph{Route A} ordered chain (Schwartz dense in $L^2$; Galerkin $\to$ weak formulation; the direct Young inequality $\lVert f \star g\rVert_{L^2} \le \lVert f\rVert_{L^1}\lVert g\rVert_{L^2}$ at $(1,2,2)$, build order Young first, per \texttt{codex/NS\_ROUTEA\_GAP\_IS\_ORDERED\_2026-10-29.md}) is Tier 3: absent \textsc{Mathlib} infrastructure for the Galerkin-to-weak passage, not the Clay bar.  Earlier revisions of this note called Route A ``the current Clay bar''; corrected 2026-11-28.  Global regularity of 3D Navier--Stokes is not established here and remains open.  See the Verification status ledger below.}
 
 \subsection{Energy Budget at Emergence Points}
 
@@ -539,51 +425,6 @@ Emergence points in fluid systems achieve consciousness threshold:
 \end{equation}
 where $H(\mathcal{E})$ is the helicity at the emergence point and $H_{\max}$ is the maximum possible helicity.
 \end{theorem}
-
-\begin{remark}[Correction, 2026-10-03: the conclusion fails on half the range, and is not parity-invariant]
-\label{rem:helicity-range-2026-10-03}
-Helicity is a \textbf{pseudoscalar}. Under a parity inversion
-$\mathbf{u}(\mathbf{x}) \mapsto -\mathbf{u}(-\mathbf{x})$ while
-$\boldsymbol\omega(\mathbf{x}) \mapsto \boldsymbol\omega(-\mathbf{x})$, so
-$H \mapsto -H$: left-handed vortical structures carry $H < 0$ and are exact
-mirror images of right-handed ones. Hence
-$H/H_{\max} \in [-1, +1]$ and the displayed formula has range
-\[
-\text{ch}_2(\mathcal{E}) \in [0.90,\ 1.00],
-\qquad
-\text{ch}_2(\mathcal{E}) \geq 0.95 \iff H(\mathcal{E}) \geq 0 .
-\]
-So the theorem's conclusion --- that emergence points \emph{achieve} the
-threshold --- \textbf{fails on the entire $H < 0$ half of its own range}.
-
-Worse than a gap in coverage, this is not parity-invariant: parity maps each
-supra-threshold emergence point bijectively onto a sub-threshold one, so the
-mirror image of a ``conscious'' emergence point is an ``unconscious'' one and
-consciousness would depend on the handedness of the coordinate frame. That is a
-defect independent of any physics. And it is not hypothetical here: a
-counter-rotating pair contains one member of each handedness by construction, so
-the framework guarantees the existence of sub-threshold emergence points while
-asserting that all of them are supra-threshold.
-
-Two further quantities in the formula are undefined.
-$H_{\max}$ --- ``the maximum possible helicity'' --- does not exist for
-$H = \int_{\mathbb{R}^3}\mathbf{u}\cdot\boldsymbol\omega\,d^3x$ over
-divergence-free fields; $|H|$ is bounded only relative to the energy and a length
-scale (for instance $|H| \leq 2E/k_{\min}$ on a periodic box), and no such bound
-is supplied. And $H$ as defined in Definition~\ref{def:helicity} is a
-\emph{global} integral, so ``the helicity at the emergence point'' has no
-referent; if the helicity \emph{density} $h$ is intended, then
-Proposition~\ref{prop:helicity-sing} of this chapter gives
-$h(\mathbf{x}) = H_0|\mathbf{x}-\mathbf{x}_0|^{-\alpha}\cos(\beta\log|\mathbf{x}-\mathbf{x}_0|+\gamma)$,
-which \textbf{diverges with oscillating sign} as $\mathbf{x}\to\mathbf{x}_0$ --- so
-$h(\mathbf{x}_0)$ has no value, and not even $\operatorname{sgn} H(\mathcal{E})$
-is determined.
-
-Separately, the proof sketch below establishes none of this: it lists an entropy
-maximum, a diverging coherence length, and a fractal dimension $\log 2/\log 3$,
-and never mentions $H$ --- so it would not support the displayed formula even if
-the formula held.
-\end{remark}
 
 \begin{proof}[Proof sketch]
 At emergence points:
@@ -682,339 +523,20 @@ Applications:
 \item Chemical reaction enhancement
 \end{itemize}
 
-Hence \texttt{NS\_Solution u u0} $\leftrightarrow$
-\texttt{initialDataMatch u u0} $\wedge$ \texttt{u0.isDivFree}, and the whole
-time-global existential reduces to
-\[
-  \texttt{NS3DTimeGlobalSmoothSolution } u_0 \;\longleftrightarrow\;
-  u_0.\texttt{isDivFree} \;\wedge\; \exists\,u \in \mathcal{S}(\R^4;\R^3),\
-  u|_{t=0} = u_0 ,
-\]
-i.e.\ to a divergence-free hypothesis plus a \emph{Schwartz extension} question
-on $\R^4$. Neither has anything to do with the PDE. (That extension question is
-not itself trivial --- a field constant in $t$ is not Schwartz, having no decay
-in the time direction --- and it is \emph{not} settled in r215.)
-
-\begin{itemize}
-\item \textbf{THE LOCAL/GLOBAL DISTINCTION IS ABSENT --- and it is the Clay
-problem.} \texttt{FujitaKatoLocalSolution u0 \_T} discards the horizon
-\texttt{\_T}. So ``local existence on $[0,T)$'' and ``time-global existence''
-are \emph{the same proposition}, for every $T$, including $T \le 0$
-(\texttt{fujitaKatoLocalSolution\_iff\_timeGlobal}). Since 3D Navier--Stokes
-local existence is classical and global existence is the open Clay problem, an
-encoding in which the two coincide cannot express the problem it is named for.
-\item \textbf{THE CONDITIONAL DISCHARGE ASSUMES ITS CONCLUSION.}
-\texttt{FujitaKatoLocalExistenceHypothesis} and
-\texttt{Wave58TimeGlobalExistenceClauseStrengthened} unfold to the same
-proposition (\texttt{fujitaKatoHypothesis\_iff\_strengthenedClause}), so the
-``conditional discharge'' is the identity function.
-\item \textbf{``LINEARISED'' EQUALS ``FULL''.}
-\texttt{LinearisedNSLocalSolution} is \emph{defined} as
-\texttt{FujitaKatoLocalSolution} (\texttt{linearisedNS\_iff\_fullNS}). Dropping
-the nonlinearity changes nothing, because no nonlinearity ever entered.
-\item \textbf{THE BILINEAR MAP IS THE CONSTANT ZERO.}
-\texttt{bilinearOp (\_u \_v) := 0}, both arguments discarded, so every downstream
-``estimate'' is $0 \le \text{nonneg}$ and
-\texttt{fujita\_kato\_C\_FK\_independent\_of\_T} is independent of $T$ because
-the operator vanishes. \texttt{PicardFixedPointProp}'s conclusion carries a
-literal $\wedge\,\texttt{True}$, discharged by the constant field. Both facts are
-now kernel-visible rather than prose.
-\item \textbf{WHAT IS GENUINELY THERE, and it is not small.} The 31-file
-\texttt{PF/NavierStokes/FujitaKato1964/} layer contains \emph{zero}
-\texttt{sorry} and \emph{zero} \texttt{: True} definitions, and real
-mathematics: Leray-projector Fourier symbols and their idempotence,
-heat-semigroup multipliers, convective-derivative components, Schwartz-space
-and Sobolev machinery. \textbf{The defect is localised to the bilinear map and
-to the \texttt{NS\_Solution} predicate --- not to that layer}, and a correction
-that smeared the whole layer would itself be an error.
-\item \textbf{WHAT THIS DOES NOT CHANGE.} The Clay problem is untouched, exactly
-as this chapter's opening objectives and its 2026-07-23 scope note (amended
-2026-11-14) say. (That note is a scope note, not a per-claim ledger; this
-chapter's \textbf{Verification status} block is at the end of this chapter,
-added 2026-12-01, which closes the outstanding gap recorded in the Grothendieck
-appendix's ledger.) Nothing above makes global regularity more or
-less open. What changes is the reading of the typed layer: it should not be
-cited --- here or upstream as
-\texttt{PFSubstrateConsequences.NS\_via\_substrate} --- as substrate-level
-Navier--Stokes content, because it contains none.
-\end{itemize}
-
-\noindent Record: \texttt{codex/AUDIT\_RESPONSE\_2026-08-06.md} \S4.1.
-
-\paragraph{Verification update (2026-10-30): the Navier--Stokes row of the
-substrate-to-observable map is \textbf{falsified} under its natural
-dictionary.}
-This is recorded here, in the chapter it belongs to, so that the framework's
-joint test can be read whole rather than only where it succeeds.
-
-The map sends a sector's $\alpha$-value to
-$\sigma(\alpha) = \log_3|1 + 2\cos(\pi\alpha)|$
-(Eq.~\eqref{eq:sigma-abscissa}, \S\ref{subsec:de-alpha-row}) and posits that
-$\sigma$ is the sector's physical scaling exponent. Turbulence has a unique
-\emph{a priori} measured scaling --- the Kolmogorov energy spectrum
-$E(k) \propto k^{-5/3}$ --- so the row is filled with
-$Q = E(k)$, $v = k$, law $E(k) \propto k^{\sigma(\alpha_{\text{NS}})}$.
-
-\begin{itemize}
-\item \textbf{Predicted:} $\sigma(\alpha_{\text{NS}}) = \sigma(3\pi/2) =
--1.3080$. The sign is kernel-proven
-(\texttt{PF\_Lean4\_Code/PF/AlphaNSSigmaNegative\_r229.lean}).
-\item \textbf{Measured:} the Kolmogorov exponent $-5/3 = -1.6667$, with
-turbulence spectra measured to $1$--$3\%$.
-\item \textbf{Result: a clear miss}, $0.359$ away --- far outside measurement
-precision, and not rescued by the other standard turbulence exponent
-(Iroshnikov--Kraichnan $-3/2$ is still $0.192$ away).
-\end{itemize}
-
-\noindent The consequence is stated in
-Chapter~\ref{ch:early-universe}, Remark~\ref{rem:qg-tilt-row}: with one
-agreement (the primordial tilt, $0.86\sigma$) and this clear miss, \textbf{the
-joint test does not support the map.} A caveat that does \emph{not} rescue the
-row: Navier--Stokes might map to some non-Kolmogorov observable, which would
-make this the wrong dictionary rather than a refutation of the map --- but the
-\emph{a priori} natural observable fails, and choosing a better-fitting one
-after seeing the miss would be cherry-picking.
-
-\noindent None of this touches the Clay problem. Global existence and smoothness
-for 3D Navier--Stokes was open before this row was filled and is open now; the
-row concerns a posited scaling dictionary, not regularity.
-
-\noindent Record: \texttt{codex/THE\_MAP\_2026-10-11.md} \S3.2.
-
-\paragraph{\texttt{VortexStretchingBoundedHypothesis} discharged at every Galerkin truncation (rev 2, 2026-11-10).}
-
-The hypothesis \texttt{VortexStretchingBoundedHypothesis}, previously cited
-above as the Clay bar on this chapter's reduction, is \emph{no longer open
-at the finite-Galerkin level}.  Commit \texttt{909d944f} (2026-11-10)
-lands the file \texttt{PF/NS3DVortexStretchingBoundedDischarge.lean},
-closing \texttt{VortexStretchingBoundedHypothesis} at every Galerkin
-truncation $n$ unconditionally on the three-axiom bar
-$[\mathtt{propext}, \mathtt{Classical.choice}, \mathtt{Quot.sound}]$ ---
-a mathematical gap close, not a marker rewire.
-
-This does \emph{not} close the Clay problem.  The continuum limit $n \to
-\infty$ --- taking the discharge through the thermodynamic / Galerkin
-colimit --- remains open and is now the operative Clay bar, replacing
-the earlier framing.  Global regularity for 3D Navier--Stokes is still
-open.  What changed in rev 2: the \emph{finite-dimensional} obstruction
-is formally closed; what the Clay problem needed from this chapter was
-always the continuum passage, and that remains the standing barrier.
-
-\paragraph{Honest scope, rev 2.}
-
-The chapter now has three distinct ledger entries on Navier--Stokes
-(the count read ``two'' until 2026-11-29, while the list below already had
-three items):
-\begin{enumerate}
-\item \textbf{PROVEN at every Galerkin $n$ (2026-11-10).}
-  Vortex-stretching bounded on the Galerkin truncation $\mathrm{NS3D}_n$,
-  kernel-verified, no project axioms.
-\item \textbf{OPEN at the continuum (Clay).}  Global regularity of
-  smooth solutions to 3D Navier--Stokes on $\mathbb{R}^3$ remains open.
-  This is the Clay bar as originally stated.  Rev 2 does not claim
-  otherwise; the discharge above is \emph{necessary but not sufficient}
-  for the Clay statement.
-\item \textbf{REPOINTED, with the placeholder gravestoned (2026-11-27).}
-  The framework hypothesis \texttt{fractalEmergenceNoBlowup} previously had the
-  body ``$\alpha = 3\pi/2$ implies that for every \texttt{Unit} there exists a
-  \texttt{Unit} such that \texttt{True}'' --- trivially true, and therefore
-  unable to transport anything to the Clay statement no matter what was proved
-  about it. It now \emph{means} the vorticity \emph{a priori} bound:
-  \texttt{fractalEmergenceNoBlowup}~$\alpha$ is
-  ``$\alpha = 3\pi/2$ implies \texttt{VorticityAPrioriBound}'', the faithful
-  Fefferman-side estimate. The old body is kept under the name
-  \texttt{fractalEmergenceNoBlowup\_unitPlaceholder\_SUPERSEDED} with its
-  collapse proved in the kernel, together with the fact that it was
-  independent of $\alpha$ --- so the resonance value was never a constraint the
-  Lean statement could feel
-  (\texttt{PF\_Lean4\_Code/PF/Referee/FractalEmergenceNoBlowupGravestone\_2026\_11\_27.lean}).
-  Eight reference sites were repointed. \textbf{This does not change the Clay
-  bar}: the vorticity bound is an open estimate, not a theorem. What changed is
-  that the hypothesis now names the open estimate instead of naming nothing.
-
-\end{enumerate}
-
-\paragraph{Verification status (2026-12-01).}
-Added to close the two references this chapter already made to it: the
-2026-07-23 scope note's ``See the Verification status ledger below'', and the
-audit item recording that this chapter had no such block.
-\begin{itemize}
-\item \textbf{OPEN --- and it is the Clay problem.} Global existence and
-  smoothness for 3D Navier--Stokes. Nothing in this chapter closes it. The
-  operative bar is the uniform-in-$T$ vorticity \emph{a priori} bound
-  \texttt{VorticityAPrioriBound}, Tier~1 of the three tiers at the head of this
-  chapter.
-\item \textbf{PROVEN (kernel-verified, three-axiom bar)} --- vortex stretching
-  bounded at every Galerkin truncation $\mathrm{NS3D}_n$
-  (\texttt{PF/NS3DVortexStretchingBoundedDischarge.lean}, 2026-11-10).
-  \emph{Necessary, not sufficient}: the continuum passage $n \to \infty$ is the
-  standing barrier and is not attempted here.
-\item \textbf{CORRECTED 2026-12-01, and it was load-bearing} --- Step~4 read
-  ``but vorticity remains bounded'' above a display giving
-  $|\boldsymbol{\omega}| \sim C/r$, i.e.\ \emph{unbounded}, and Step~5 then
-  concluded global $C^\infty$ \emph{unconditionally} --- the Clay statement.
-  Step~4 now states the blow-up rate $|\boldsymbol{\omega}| = O(r^{-1})$ it
-  actually displays, and Step~5 is scoped to \texttt{VorticityAPrioriBound},
-  the antecedent of the theorem it proves. This was the last live
-  prose-over-kernel overreach on this axis.
-\item \textbf{HEURISTIC, not machine-checked} --- the vortex-emergence argument
-  of the \emph{Resolution of Navier--Stokes} section, exactly as its scope note
-  says. The section title is retained for cross-reference continuity;
-  \emph{Resolution} there means a substrate-level reduction.
-\item \textbf{FALSIFIED} --- the map's Navier--Stokes row. Predicted
-  $-1.3080$ (sign kernel-proven) against the measured Kolmogorov
-  $-5/3 = -1.6667$: a clear miss of $0.359$, not rescued by the
-  Iroshnikov--Kraichnan exponent. Recorded in full above with the exponent
-  $\sigma(\alpha_{\text{NS}})$ written out.
-\item \textbf{VACUOUS, and now kernel-visible} --- the typed Fujita--Kato layer
-  audited earlier in this chapter: local and global existence are the same
-  proposition there, the bilinear map is the constant zero, and ``linearised''
-  is \emph{defined} as ``full''. It must not be cited as substrate-level
-  Navier--Stokes content. \textbf{The 31-file analytic layer beneath it is not
-  implicated} --- Leray projector, heat semigroup, Schwartz and Sobolev
-  machinery are real --- and a correction that smeared the whole layer would
-  itself be an error.
-\item \textbf{REPOINTED (2026-11-27)} --- the framework hypothesis
-  \texttt{fractalEmergenceNoBlowup} now means \texttt{VorticityAPrioriBound}
-  rather than a \texttt{Unit} placeholder; the superseded body's collapse is
-  proved in the gravestone module.
-\item \textbf{NOT AN ANCHOR} --- \S0.2 retires Navier--Stokes from the anchor
-  set. The count of settled external anchors is one, Poincar\'e.
-\end{itemize}
-
 \section{Conclusion}
 
-\textbf{The Navier--Stokes Clay statement remains open; nothing in this chapter closes it.}  What this chapter and its Lean companion do deliver:
+\textbf{The Navier--Stokes Clay statement remains open; nothing in this chapter closes it.}\revmark{R22.5} What this chapter and its Lean companion do deliver:
 
 \begin{itemize}
-\item \textbf{Mechanism (framework reading).} Counter-rotating vortices spontaneously form, creating emergence points.  Heuristic / substrate-level content, not a Clay-form proof.
-\item \textbf{Result (framework reading).} Potential singularities transform into zero-energy N-states.
-\item \textbf{Reduction (kernel-verified sub-step).} At every Galerkin truncation $n$, the vortex-stretching bound previously named \texttt{VortexStretchingBoundedHypothesis} is \emph{discharged} on the three-axiom bar $[\mathtt{propext}, \mathtt{Classical.choice}, \mathtt{Quot.sound}]$ (commit \texttt{909d944f}, 2026-11-10, file \texttt{PF/NS3DVortexStretchingBoundedDischarge.lean}).  The standing Clay bar is \textbf{unchanged} by that discharge --- it is the uniform-in-$T$ vorticity \emph{a priori} bound \texttt{VorticityAPrioriBound}, Tier 1 of the three tiers at the head of this chapter, consistent with ledger item 2 above and with item 3's ``the vorticity bound is an open estimate, not a theorem''.  What the \emph{Route A} three-item ordered chain blocks is the \emph{Galerkin-to-weak passage}, Tier 3: (i) Schwartz dense in $L^2$ via mollification; (ii) convergence of Galerkin to the weak formulation; (iii) the direct Young inequality $\lVert f \star g\rVert_{L^2} \le \lVert f\rVert_{L^1}\lVert g\rVert_{L^2}$ for $(p, q, r) = (1, 2, 2)$, build order (iii) first (per \texttt{codex/NS\_ROUTEA\_GAP\_IS\_ORDERED\_2026-10-29.md}).  The continuum limit $n \to \infty$ sits behind (ii).  Earlier revisions of this bullet called Route A the standing Clay bar, contradicting ledger item 3 two paragraphs above; corrected 2026-11-28.
-\item \textbf{Fractal structure (framework reading).} Base-3 hierarchy connects to $\mathcal{R}_f(3\pi/2, s)$.  $\alpha_{\textsf{NS}} = 3\pi/2$ is asserted framework structure, not an anchored value (the 2026-10-21 audit reclassified this: Clay lists Navier--Stokes \emph{Active}; no settled external anchor exists on this axis).
-\item \textbf{Consciousness (empirical hypothesis, untested).} Emergence points achieve $\mathrm{ch}_2 \ge 0.95$ threshold.  Awaits experiment.
-\item \textbf{Applications.} Vortex computing, energy, quantum technology.  Speculative engineering, not mathematical content.
+\item \textbf{Mechanism (framework reading)}: Counter-rotating vortices spontaneously form, creating emergence points. Heuristic / substrate-level content, not a Clay-form proof
+\item \textbf{Result (framework reading)}: Potential singularities transform into zero-energy N-states
+\item \textbf{Reduction (kernel-verified sub-step)}: the vortex-stretching bound previously named \pfname{VortexStretchingBoundedHypothesis} is \emph{discharged} on the three-axiom bar. The standing Clay bar is \textbf{unchanged} by that discharge --- it is the uniform-in-$T$ vorticity \emph{a priori} bound \texttt{VorticityAPrioriBound}
+\item \textbf{Fractal Structure}: Base-3 hierarchy connects to $R_f(3\pi/2, s)$. $\alpha_{\text{NS}} = 3\pi/2$ is asserted framework structure, not an anchored value\revmark{R22.6}
+\item \textbf{Consciousness (empirical hypothesis, untested)}: Emergence points achieve ch$_2 \geq 0.95$ threshold
+\item \textbf{Applications}: Vortex computing, energy, quantum technology. Speculative engineering, not mathematical content
 \end{itemize}
 
-\section{External Work on Navier--Stokes / Euler Blow-Up (2026)}
-\label{sec:openai-2026-corroboration}
-
-\noindent\textbf{Amendment (2026-10-21, audited against primary sources; this
-section's framing is retired).} This section was titled ``External
-Settlement'' and described Navier--Stokes as settled. \textbf{It is not.} The
-audited position, which governs every statement below:
-
-\begin{itemize}
-\item \textbf{The Clay problem is open.} Clay lists Navier--Stokes as
-\emph{Active}. The only Clay-aimed claim (OpenAI, September 2026) is contested
-and unverified, and the correspondence between its Lean artifact and its
-manuscript is \textbf{disputed in print} (arXiv:2610.08144).
-\item \textbf{The chain addresses other problems.} Every earlier result in the
-C\'ordoba--Mart\'inez-Zoroa / Buckmaster--Alp\"oge chain concerns model
-equations or weak solutions, or carries external forcing --- not the Clay
-statement. The \emph{unforced} problem is open.
-\item \textbf{Nothing here is diminished.} The external mathematics is
-substantial and is reported faithfully below; what is withdrawn is the claim
-that it settles a Millennium problem or anchors
-$\alpha_{\text{NS}}$. This chapter's own thesis --- conditional no-blow-up ---
-stands unchanged as the lane's content.
-\end{itemize}
-
-\noindent The project's own referee report recorded this on 2026-10-12. The
-``settled anchor'' framing was an error of ours, not of the cited authors.
-
-\begin{intuitive}
-In summer--fall 2026 the Navier--Stokes / Euler blow-up problem was the
-subject of major external progress, by a chain of analytic results with
-Lean-verified components. It was not settled (see the Amendment above). The
-underlying finite-time-blowup mathematics is due to Diego
-C\'ordoba and Luis Mart\'inez-Zoroa (whom Buckmaster has publicly
-stated deserves Fields Medal recognition on the strength of this
-work), building on their forced IPM equation blowup construction with
-spatially smooth force~\cite{cordoba-martinezzoroa2026ipm} extended
-with Fan Zheng to forced hypodissipative Navier--Stokes with a
-force~\cite{cordoba-martinezzoroa-zheng2026hns}. Tristan Buckmaster
-and Levent Alp\"oge landed a Lean-verified Euler blow-up proof on
-2026-08-22 (announced Sept~7,
-2026)~\cite{buckmaster-alpoge2026euler}, using an internal Claude
-model. On 2026-09-08 OpenAI independently released a 166-page
-manuscript~\cite{openai2026navierstokes} and Lean~4
-formalization~\cite{openai2026navierstokeslean} of finite-time
-blow-up results for Navier--Stokes (with smooth forcing) on
-$\mathbb{R}^3$ and $\mathbb{R}^3/\mathbb{Z}^3$, and for the
-incompressible Euler equations (\emph{unforced}) on $\mathbb{R}^3$.
-The OpenAI formalization is at
-\texttt{github.com/openai/NavierStokesAndEuler} under Apache-2.0
-license (Lean 4.34.0-rc2, mathlib). The 166-page manuscript's
-revised bibliography explicitly credits the
-C\'ordoba--Mart\'inez-Zoroa--Zheng underlying mathematics after
-Buckmaster's public statement.
-\end{intuitive}
-
-\subsection{Clay Prize Status}
-
-The formalized results address alternatives (C) and (D) of the Clay
-Mathematics Institute's Navier--Stokes Millennium Prize Problem
-statement, not the primary conjecture. That distinction matters for
-the Clay prize award, not for the mathematics. The record:
-\begin{itemize}
-\item The NS results require an external smooth forcing term. Most
-formulations of the Clay problem (including Fefferman 2000, on which the
-Principia Fractalis literal landing is based) exclude external forcing.
-\item The Clay Mathematics Institute has said the problem has
-``apparently been settled,'' with formal review deliberately
-unhurried. NS is still listed as active pending that review.
-\item OpenAI declined the \$1~million prize on the basis that the
-(C)/(D) alternatives are not the primary Clay conjecture---again a
-statement about the prize, not about the underlying mathematics.
-\item Terence Tao publicly clarified early rumors that ``Claude solved
-Navier--Stokes''; the Anthropic contribution was to the weaker forced
-Euler problem, and Buckmaster's own reading credits the underlying
-mathematics to C\'ordoba and Mart\'inez-Zoroa.
-\end{itemize}
-The framework cites the C\'ordoba--Mart\'inez-Zoroa/Buckmaster--Alp\"oge/OpenAI
-mathematics as external results of substance; it does \textbf{not} consume them
-as settled, and the Clay-prize question is not the reason. The reason is that
-the formalised statements address the (C)/(D) alternatives and the forced
-regime, not the Clay conjecture, and the one Clay-aimed claim is contested with
-its artifact-to-manuscript correspondence disputed in print.
-
-\subsection{Framework-Level Relevance}
-
-The Lean formalizations are genuine external verifications of the statements
-they formalise. They are \textbf{not} a resolution of the Clay problem and they
-do \textbf{not} anchor the framework's asserted value
-$\alpha_{\text{NS}} = 3\pi/2$ --- that value remains asserted, not anchored.
-What they do establish is narrower and still worth recording:
-\begin{itemize}
-\item The Euler blow-up result is \emph{unforced}, matching the analytic
-regime that Principia Fractalis targets in the substrate-to-literal Clay
-bridge (Chapter~\ref{ch:substrate-theorem},
-\texttt{PF/NavierStokes/Fefferman2000\_LiteralClayNS3D\_Statement} tree).
-\item The forcing-dependent NS blow-up results establish that
-finite-time singularities \emph{can} occur under specific structural
-conditions, consistent with the framework's substrate reduction of Clay
-NS to $\text{VortexStretchingBoundedHypothesis}$ plus the cascade
-arithmetic (\texttt{PF/NS3DVortexStretchingObstruction.lean}).
-\item The Lean~4 formalization pattern demonstrates that
-Millennium-adjacent analytic results \emph{can} be discharged in a
-proof assistant---a precedent that the Principia Fractalis substrate
-cascade also achieves at its own scope
-(Chapter~\ref{ch:substrate-theorem}, \S\ref{sec:two-anchor-cascade}).
-\end{itemize}
-
-The Poincar\'e anchor is different in kind and remains sound:
-$\alpha_{\text{Poincar\'e}} = 1$ rests on Perelman's proof, verified by three
-independent expositions and Clay-awarded in 2010. (The two Lean formalizations
-of Poincar\'e claimed in September--October 2026 are cited here as
-\emph{claimed}, not established.) So the framework has
-\textbf{one} settled external anchor, not two: Navier--Stokes does not pin a
-second node, and the cascade's $\alpha_{\text{NS}}$ input is an assertion of
-the framework rather than an external result. See Chapter~\ref{ch:substrate-theorem},
-\S\ref{sec:two-anchor-cascade} for the resulting five-way
-falsifiability posture on the remaining open Millennium
-$\alpha$-values (RH, YM, Hodge, BSD, and the P vs NP pair).
-
-\section[Comparative Alignment: Multifractal Cascades]{Comparative Alignment:\\Turbulence Intermittency and Multifractal Cascades}
+\section{Comparative Alignment: Turbulence Intermittency and Multifractal Cascades}
 
 \textbf{External Claim}
 High-Reynolds-number turbulence exhibits multifractal intermittency; velocity structure functions show anomalous scaling exponents $\zeta_p$ with concave $p$-dependence.

@@ -1,0 +1,415 @@
+\section*{Appendix H --- Numerical Validation}
+
+\subsection*{RH.1 --- the consciousness-detection figure is simulated, and reports no detections}
+
+\textbf{Published statements.} The source line read
+``\textbf{Source:} Clinical EEG and fMRI datasets'';
+the header beneath the figure read
+``\textbf{Clinical States Validated:}'';
+and the caption read:
+\begin{quote}
+Consciousness Detection Results: Empirical ch$_2$ measurements across different
+consciousness states. Shows clear separation between: unconscious
+(ch$_2 < 0.2$), drowsy (ch$_2 \approx 0.4$), normal waking
+(ch$_2 \approx 0.6$), focused attention (ch$_2 \approx 0.8$), and peak
+consciousness (ch$_2 \geq 0.95$). Validates theoretical predictions.
+\end{quote}
+
+\textbf{The generator, found.} The script behind
+\nolinkurl{figures/consciousness/consciousness_detection_results.png} is a Google
+Colab notebook held with the project's other provenance artifacts. The run that
+produced this PNG called \texttt{main(use\_simulated\_data=True)}. It processed
+$12$ synthetic epochs and returned mean $\text{ch}_2 = 0.7984 \pm 0.0305$, with
+$0$ of $12$ epochs above the $0.95$ threshold --- a sensitivity of $0.0\%$. No
+clinical EEG or fMRI recording enters the figure. The word ``Empirical'' has a
+traceable source rather than an inventive one: the notebook auto-writes an
+abstract saying ``using real EEG data'' on every run, whichever branch
+executed, and that sentence is where it came from.
+
+\textbf{Disposition.} The figure stays. It is a correct picture of what the
+generator produces, and the generator is now identified; deleting it would lose
+the only record of that. The source line, the caption and the header are
+corrected to state the simulated provenance and the actual result --- $12$
+epochs, mean $0.7984 \pm 0.0305$, $0$ above threshold, sensitivity $0.0\%$ ---
+and the five state values beneath are kept, relabelled as the generator's model
+rather than as validated clinical states. This figure is also one of the three
+calibrations of $\text{ch}_2$ that R6.8 flags as needing reconciliation: the
+normal-waking value drawn here is $\approx 0.6$, against $0.973 \pm 0.018$ in
+Chapter~\ref{ch:consciousness-quantification} and $1.19 \pm 0.11$ in the draft
+state table.
+
+\subsection*{RH.2 --- $0.08127$ was the first row of the table, not a limit}
+
+\textbf{Published statement.} The line beneath the convergence table:
+\begin{quote}
+``\textbf{Limiting Spectral Gap:} $\Delta = 0.08127$''
+\end{quote}
+
+\textbf{The defect.} $0.08127$ is the deviation at $N = 10$ --- the first of the
+eight rows and the largest of them, agreeing to three decimal places with that
+row's printed $0.0812$ and with no other row to within a factor of two. A limit
+is what a sequence approaches, and this sequence leaves $0.08127$ at once:
+$0.0406$, $0.0271$, down to $0.0081$ at $N = 100$, still falling at the last row
+computed. Multiply each deviation by its own $N$ and the product is $0.81$
+throughout, between $0.808$ and $0.813$, so what the eight rows exhibit is a
+$1/N$ decay whose limit is $0$ and whose first term is the number that was
+called the limit. Nor is the quantity a spectral gap. The column it is taken
+from is the distance of one computed real part from $\tfrac12$, not a separation
+between two eigenvalues.
+
+\textbf{The same digits, read the other way round.}
+Chapter~\ref{ch:riemann-hypothesis} carries $0.08127$ as a limiting spectral gap
+inside the sentence R20.2 preserves as a description of
+\cite{cohen2025riemannproof}; that site is corrected as an attribution to its
+reference, not as a reading of data. R9.19 lists $0.08127$ among three mutually
+inconsistent values shipped in the corpus for the P~vs~NP gap $\Delta$, which is
+a third use of the same five digits and is adjudicated in that part. The table
+is here, which is why the reading is fixed here.
+
+\textbf{Disposition.} The line names the quantity and its row --- the deviation
+at the smallest basis dimension tested, $0.08127$ at $N = 10$ --- and says it is
+not a limiting value. The withdrawn label is quoted above. The eight rows, the
+dataset name and both figures are unchanged, and no number in the table moved.
+
+\subsection*{RH.3 --- the rate was exponential in the prose, $1/N$ in the table, and the theorem that stated it had been deleted}
+
+\textbf{Published statements.} The opening sentence of the subsection, and the
+closing sentence of the first figure's caption:
+\begin{quote}
+``The Riemann Hypothesis proof via consciousness-modified transfer operator
+demonstrates exponential convergence to the critical line $\sigma = 0.5$.''
+
+``Shows exponential decay of deviation from critical line.''
+\end{quote}
+
+\textbf{The defect, read off the table it describes.} $N$ times the deviation is
+flat across the eight rows --- $0.812$, $0.812$, $0.813$, $0.812$, $0.810$,
+$0.810$, $0.808$, $0.810$ --- which is what $1/N$ looks like and is not what
+exponential decay looks like: under $e^{-cN}$ that product collapses over a
+tenfold range of $N$ instead of holding to three figures. The sentence also
+promoted its object. What the subsection exhibits is a sequence of
+finite-dimensional truncations of one operator, not a proof of the Riemann
+Hypothesis.
+
+\textbf{What the $O(1/N)$ law now rests on.} These eight rows, and nothing else.
+The Lean companion once carried a declaration for exactly this rate and it is
+gone: \nolinkurl{PF_Lean4_Code/PF/TransferOperator.lean} line 3786 holds its
+obituary where the theorem used to be.
+\begin{quote}
+``\nolinkurl{eigenvalue_convergence_rate_proven} --- deleted 2026-05-13. The
+`O($n^{-1}$) convergence rate' theorem was reduced to
+$\exists\,A > 0,\ \forall\,N\,k,\ \mathrm{True}$, witnessed by $A = 0.812$
+(empirical). Zero downstream consumers. Real Weyl-perturbation argument
+requires mathlib's compact-operator spectral theory.''
+\end{quote}
+\noindent Two things follow from the note. The witness was this table: $0.812$
+is $N$ times the deviation, read off the rows above. And the statement it
+witnessed, $\exists A > 0$ with $\forall N\,k$ true, is satisfied by every
+positive $A$ whatever, so the declaration constrained no rate even while it
+stood. A name sweep of \texttt{PF\_Lean4\_Code/PF} finds
+\texttt{eigenvalue\_convergence} and \texttt{convergence\_rate} in that comment
+and in no other file, and the literal $0.812$ only there --- the remaining
+matches on those digits are Fourier-panel endpoints, $0.8125$ and $0.8046875$.
+So nothing in the kernel declares the law, and the only measurement of it in the
+corpus is the one printed in this appendix.
+
+\textbf{Disposition.} The sentence states the rate as order $1/N$, says it is
+read off the eight rows, and says that no theorem in the Lean companion states
+it; the caption reads $O(1/N)$ decay. Both withdrawn strings are quoted above.
+The phrase is not swept from the book, because its other occurrences are sound:
+Chapter~\ref{ch:computational-methods} uses ``exponential convergence'' of
+spectral methods on smooth functions, which is standard and correct, and
+Chapter~\ref{ch:riemann-hypothesis}'s occurrence is the attributed sentence
+R20.2 preserves.
+
+\subsection*{RH.4 --- 100 digits of an eigenvalue that sits at no zero}
+
+\textbf{Published statements.} The high-precision line, and the second figure's
+caption:
+\begin{quote}
+``\textbf{High-Precision Verification:} 100-digit precision confirms
+eigenvalue-zero correspondence across all tested basis dimensions.''
+
+``High-Precision Verification: 100-digit computation confirms spectral rigidity
+forces all zeros to $\sigma = 0.5$.''
+\end{quote}
+
+\textbf{The defect.} The imaginary part in the table does not vary with the
+basis dimension: it is $14.2267$ in all eight rows. It is also not an ordinate
+of a zero of $\zeta$. The nearest one is
+$t_1 = 14.134725141734693790457251983562\ldots$, from which it differs by
+$0.091975$ --- $0.65\%$ of $t_1$, and some $10^{98}$ times the precision being
+advertised. There is therefore no correspondence for the digits to confirm. What
+100-digit arithmetic does is fix the computed eigenvalues of the truncations to
+100 places; the object they would have to be set beside is not among them. The
+caption claims more again: eight finite truncations cannot force a statement
+about all the zeros, which are infinite in number, and ``spectral rigidity'' is
+the name of a theorem in Chapter~\ref{ch:riemann-hypothesis}, not an output of
+this computation.
+
+\textbf{This is not the precision question, and does not reopen it.} RA.1 fixed
+the count and the printed precision of the tabulated zeros, and R33.1 fixed the
+working precision of the shipped code. The 100 digits here are a
+working-precision setting of that kind, applied to a truncation's eigenvalues
+rather than to an ordinate, and this entry disputes neither ruling. What was
+wrong was the word ``correspondence''; the number of digits was not, and is
+kept.
+
+\textbf{Disposition.} The line states what the 100 digits fix and what they
+establish nothing about, and gives the distance from $t_1$ so that a reader can
+check the claim rather than take it. The caption says the same of the figure.
+Both withdrawn strings are quoted above, and the figure, the precision and every
+row of the table stand.
+
+\subsection*{RH.5 --- Navier--Stokes was stated as proven in this appendix}
+
+\textbf{Published statement.} The Navier--Stokes section opened
+``\textbf{Key Result:} Global regularity proven via Consciousness
+Regularization Lemma'', unqualified and carrying no revision mark.
+
+\textbf{Disposition.} Chapter~\ref{ch:navier-stokes} says the opposite in its
+own first paragraph --- ``a conditional, heuristic reduction of the third
+Millennium Problem'' --- and its no-blow-up theorem is stated conditional on a
+uniform-in-$T$ vorticity \emph{a priori} bound that is not established. The
+appendix now matches the chapter: the result is conditional, not proven, and the
+Clay problem is open. The critical Reynolds number and every row of the table
+below it are unchanged.
+
+\subsection*{RH.6 --- P versus NP was stated as proven in the same appendix}
+
+\textbf{Published statement.} The P-vs-NP section opened ``\textbf{Key Result:}
+Spectral gap $\Delta = \lambda_0(H_P)-\lambda_0(H_{NP}) = 0.0539677287 > 0$
+proves P $\neq$ NP''.
+
+\textbf{Disposition.} Chapter~\ref{ch:p-vs-np} states that separation as
+Conjecture~\ref{thm:main-p-neq-np}, not as a theorem, and its own status note
+offers ``strong numerical evidence, accompanied by deep conjectures requiring
+further proof''. The gap value is correct ---
+$\left(\tfrac{1}{\sqrt2} - \tfrac{1}{\varphi+1/4}\right)\tfrac{\pi}{10}
+= 0.05396772867839$ --- but it is arithmetic about the two measured
+$\alpha$-values,
+$\Delta = \tfrac{\pi}{10}\left(\alpha_P^{-1}-\alpha_{NP}^{-1}\right)$, and is
+zero exactly when they coincide. Its positivity is therefore a statement about
+$\sqrt2 \neq \varphi+\tfrac14$, not about complexity classes, and the appendix
+now says so. The Clay problem is open.
+
+This defect sat in the same file as RH.5 and was not caught when RH.5 was
+repaired, because the other sections of the file were not swept at the same
+time.
+
+
+\subsection*{RH.7 --- the convergence table is reconstructed from one fitted scalar}
+
+\textbf{Statement corrected.} This entry corrects a sentence introduced by
+this revision's own RH.3 repair, not a passage of the published book:
+``That rate is read off the eight rows below and
+rests on nothing else: $N$ times the deviation is $0.81$ in every row, between
+$0.808$ and $0.813$''.
+
+\textbf{Defect.} The relation runs the other way. The cited source dataset,
+\nolinkurl{complete_riemann_proof_results.json}, is $1\,305$ bytes and holds no
+computed real parts, no deviations, no ordinates and no eigenvalues; a byte
+search for the table's own figures --- $14.2267$, $0.5812$, $0.5406$ --- returns
+nothing. Its only eight-element array of \emph{computed} numbers is
+\texttt{scaling\_factors} --- \texttt{N\_values} is also eight long, and is the
+table's first column --- and that
+array \emph{increases} with $N$, opposite in direction to the tabulated
+deviations. Every printed deviation is instead
+$0.08126700914373787 \times 10/N$ taken to four decimal places --- seven of the
+eight by truncation, the $N = 30$ row by rounding --- where that constant is
+\texttt{convergence\_\allowbreak{}analysis.scaling\_\allowbreak{}convergence.limit},
+identically the leading coefficient of a three-parameter fit
+(\texttt{model\_coefficients[0]}). Consequently $N$ times the deviation is
+$0.8127$ \emph{by construction}, and the spread $0.808$--$0.813$ measures the
+four-decimal truncation and nothing else. The reader was invited to check an
+observation that cannot fail.
+
+\textbf{Disposition.} The passage now says what the rows are: a reconstruction
+from a single fitted scalar, with the $1/N$ law assumed rather than observed.
+The eight rows are kept, as a faithful record of what was published and of what
+the dataset supports. RH.3's ruling --- that no theorem in the Lean companion
+states the rate --- is unchanged, and RH.4's --- that the ordinate $14.2267$
+sits at no zero of $\zeta$, the nearest being $14.134725141735$ at a distance of
+$0.0920$ --- continues to govern.
+
+
+\subsection*{RH.8 --- the Hodge concentrations were compared against the wrong threshold}
+
+\textbf{Published statement.} ``\textbf{Result:} All exceed threshold 0.95''.
+
+\textbf{Defect.} The four spectral concentrations listed above that line are
+$\sigma_1,\dots,\sigma_4$ of the Hodge classes $H^{0,0}$, $H^{3,3}$, $H^{1,1}$
+and $H^{3,3}$, and the threshold each is compared against in the source dataset
+is the per-class key \texttt{theoretical\_threshold} $= 0.7340728981459734$. The
+$0.95$ quoted is a different key, the dataset's top-level
+\texttt{consciousness\_threshold}, which governs nothing in this table. All four
+concentrations exceed both figures --- each is $\approx 0.9999999$ --- so the
+published sentence was true; it simply named a threshold that does not apply to
+the quantities it was comparing.
+
+\textbf{Disposition.} The line now names the governing per-class threshold and
+records what the $0.95$ actually is. No concentration, and no other row of the
+section, is changed. This entry is not RH.7, which concerns the Riemann
+convergence table in a different section of this appendix.
+
+
+\subsection*{RH.9 --- a second table with no dataset, a spliced Hodge table, and four claims whose datasets are absent}
+
+\textbf{The ``Ground State Energies'' table had no source and no measurement.}
+The P-vs-NP section printed $0.222144146908 \pm 10^{-12}$,
+$0.168176418230 \pm 10^{-12}$ and $0.053967728678 \pm 10^{-12}$. That section
+cites no dataset --- the appendix's \texttt{Source Dataset} lines all belong to
+other sections --- and no file in the corpus contains those three figures. All
+three are the closed forms printed twelve lines below the table, evaluated to
+twelve decimal places: $\pi/(10\sqrt2) = 0.2221441469079\ldots$,
+$\pi/(10(\varphi+1/4)) = 0.1681764182295\ldots$, difference
+$0.0539677286783\ldots$. The stated $\pm 10^{-12}$ is one unit in the last
+displayed digit, which is the rounding step of an exact evaluation and not an
+uncertainty. This is the same defect RH.7 records for the Riemann table,
+occurring a second time in the same file. The table is now labelled as the
+closed-form evaluation it is, and the bar is withdrawn.
+
+Two further precision facts are recorded with it. The only tabulated support in
+the book resolves $\lambda_0(H_P)$ to ten digits, so the eleventh and twelfth
+printed here exist only in the closed form; and
+Chapter~\ref{ch:verification} reports a full-precision computed value of
+$0.222144146876543\ldots$, which differs from the closed form by
+$3.1\times10^{-11}$ --- thirty-one times the bar earlier printings claimed.
+
+\textbf{The Hodge tables splice two runs.} The appendix cites two files. The
+Calabi--Yau table's Euler characteristic $-200$ is absent from the file supplying
+its other eight rows and present in the other; of the K3 table's six rows, the
+Euler characteristic, the Picard number and the \texttt{VALIDATED} status come
+from that second file while the mean and max concentrations come from the first.
+The two runs are timestamped 2025-06-13T19:29:55 and 2025-06-14T02:54:32,
+roughly seven and a half hours apart. Each figure is faithful to its own source;
+what was wrong was presenting them as one table under one heading. The borrowed
+rows are now attributed and \texttt{VALIDATED} is marked as the source file's own
+label.
+
+\textbf{RH.8's class attribution was wrong and is corrected.} That entry assigned
+the four spectral concentrations to $H^{0,0}$, $H^{1,1}$, $H^{2,2}$, $H^{3,3}$ in
+that order. The source file's key order is $H^{0,0}$, $H^{3,3}$, $H^{1,1}$,
+$H^{2,2}$, and $0.9999999443241283$ --- printed as $\sigma_2$ --- occurs exactly
+once in the file, at $H^{3,3}$. RH.8's ruling on the \emph{threshold} is
+unaffected, all four classes having Hodge number $1$ and therefore the same
+\texttt{theoretical\_threshold}; only the class labels move. The figure caption
+that still asserted the withdrawn $\sigma \geq 0.95$ comparison, four lines below
+RH.8's corrected prose, is withdrawn here.
+
+\textbf{Four sections assert results from datasets that are not in the corpus.}
+Of the ten datasets this appendix cites, six are absent under their cited names:
+\nolinkurl{xenon_nt_anomaly_analysis.json}, \texttt{cnt\_results (3).json},
+\nolinkurl{omega_space_theory_results.json},
+\nolinkurl{omega_bec_analysis_results.json}, \nolinkurl{lagrangian_analysis.json}
+and \nolinkurl{Fractal_Resonance_Master.json}. The XENON, universe-crystallization
+and $\Omega$-boundary claims rested on three of them and said ``validating'',
+``Validates'' and ``Demonstrates''; each now states what it displays and records
+that its dataset is absent. The ``All cross-references validated'' status is
+replaced by the mappings themselves, two of which name the chapter holding the
+data rather than the chapter stating the problem.
+
+\textbf{Two dataset labels now read as quotations.} The \texttt{Contents} list
+reproduced ``Riemann Hypothesis: Complete proof with N-series convergence'' and
+``Hodge Conjecture: 1800-line formal proof + 4 variety validation'' without
+quotation marks, so they read as the appendix's own assertions. They are the
+dataset's internal labels and are now quoted as such. No proof of either
+conjecture exists in this corpus.
+
+\subsection*{RH.10 --- the appendix still asserted the identification the chapter
+had withdrawn}
+
+\textbf{The defect.} Three sites in Appendix~H wrote the two formula values as
+$\lambda_0(H_P)$ and $\lambda_0(H_{NP})$ --- the ``Key Result'' line, the
+precision note, and the display under \emph{Universal $\pi/10$ Factor}. The last
+was unconditional: two lines of \texttt{align*} asserting that each formula value
+\emph{is} the ground-state energy of its operator. Chapter~\ref{ch:p-vs-np} does
+not establish that, and after R21.13 it reserves the symbol.
+
+\textbf{Disposition.} All three now use $g_P$ and $g_{NP}$ and say what they
+are: evaluations of two explicit formulas, exact to the digits shown. The
+withdrawn identification is stated as withdrawn at the site. The note on the
+$\pi/10$ prefactor now says what its recurrence does and does not support --- it
+is a feature of how the constructions are normalised, not independent evidence
+for any of them.
+
+\textbf{Kept intact.} The numerical evaluations themselves, which are correct
+and are the appendix's real content. The table caption's withdrawal of the
+$\pm 10^{-12}$, the $1/N$ reconstruction note and the Hodge threshold
+attribution were already correct from the previous pass and are untouched.
+
+\textbf{Appendix~I, read-only.} Its $\pm 10^{-8}$ bound is stated correctly
+there: a bound on the difference of two \emph{defined real constants},
+$\pi/(10\sqrt2) - \pi/[10(\varphi+\tfrac14)]$. That bound is valid. It is not
+transferred here to an operator or to a measurement, and it is not removed.
+
+\textbf{A filename is not a claim.} The Hodge source list names
+\nolinkurl{hodge_conjecture_complete_proof.json}. It is an archival data file
+named in 2025; nothing in this book claims the Hodge conjecture is proved, and
+both the Glossary and Chapter~\ref{ch:hodge-conjecture} record it as open. A
+note now says so at the list, and also that the two files are different runs ---
+a figure from one is not corroboration from the other.
+
+\subsection*{RH.11 --- three numbers that do not follow from what is printed beside them}
+
+\textbf{Published wording.} \emph{$\mathrm{Re}_c^{\mathrm{crit}} =
+\frac{10}{\pi}\cdot\omega_c\cdot10^5 = 2.13198\times10^5$} with
+\emph{$\omega_c = \pi/10$}; \emph{Core size: $\xi_0 \approx \ell_P\cdot10^{16}$
+(micron scale)}; and \emph{All 210 research files have been cryptographically
+verified}.
+
+\textbf{Defect.} Substituting the stated $\omega_c = \pi/10$ into the stated
+formula gives $(10/\pi)(\pi/10)(10^5) = 1\times10^5$, not
+$2.13198\times10^5$. The printed result follows only if $\omega_c$ is the
+separate quantity $2.13198\ldots$ and the $10/\pi$ prefactor is dropped;
+RH.5 recorded that this section's table was left unchanged, so the formula was
+never checked against its own substitution.
+
+$\ell_P \approx 1.616\times10^{-35}$~m, so $\ell_P\cdot10^{16}\approx
+1.6\times10^{-19}$~m. A micron is $10^{-6}$~m --- thirteen orders away.
+
+The file census lists an EVIDENCE folder of $34$ and a Proofs folder of $106$.
+Those sum to $140$, not $210$, and no third folder is named.
+
+\textbf{Revised to.} The Reynolds expression is left exactly as published and
+marked: the appendix does not say which of the two readings of $\omega_c$
+is meant, and choosing one here would be a guess dressed as a correction.
+The core size is given as the number the expression yields, without the
+``micron'' gloss, and the file count as the sum of the two folders listed.
+
+\subsection*{RH.12 --- the critical Reynolds number, and a symbol collision}
+
+\textbf{Published wording.} \emph{$\mathrm{Re}_c^{\mathrm{crit}} =
+\frac{10}{\pi}\cdot\omega_c\cdot10^5 = 2.13198\times10^5$}, with
+\emph{$\omega_c = \pi/10$}.
+
+\textbf{Defect.} $(10/\pi)\cdot(\pi/10) = 1$ exactly, so the display evaluates
+to $10^5$. Chapter~\ref{ch:hydrodynamic} carries the identical display and has
+already adjudicated it at R10.9, which also identifies where the digits come
+from: $2.13198$ is the Yang--Mills resonance zero $\omega_c = 2.13198462$,
+carried under the same symbol in Chapter~\ref{ch:yang-mills}, while this
+chapter's $\omega_c$ is $\pi/10 = 0.3142$. The two quantities share a name and
+nothing else. RH.5 recorded that this section's table was left unchanged, so
+the formula was never checked against its own substitution, and R10.9's
+finding never reached the appendix.
+
+\textbf{Revised to.} R10.9's finding, carried here. The expression is left as
+published; what changes is that the appendix now says what the chapter says.
+
+\subsection*{RH.13 --- the appendix title promised six problems and delivered four}
+
+\textbf{Published wording.} The appendix was titled ``Millennium Problems:
+Numerical Validation and Experimental Results''.
+
+\textbf{Defect.} It validates four: the Riemann Hypothesis, P vs NP, the Hodge
+Conjecture and Navier--Stokes. Yang--Mills carries one incidental mention and
+Birch--Swinnerton-Dyer does not occur in the appendix at all --- no section, no
+table, no figure. An unqualified plural in a chapter title is read as the whole
+set, and this one appears in the table of contents, where it is the only
+description of the appendix a reader meets before turning to it. The defect is
+in the title, not in the work: four validations are four validations, and the
+appendix never claimed in its body to cover the other two.
+
+\textbf{Revised to.} ``Four Millennium Problems: Numerical Validation and
+Experimental Results'', with an opening sentence naming the four and stating
+that Yang--Mills and Birch--Swinnerton-Dyer are not validated numerically here.

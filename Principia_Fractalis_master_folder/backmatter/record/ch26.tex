@@ -1,0 +1,519 @@
+\section*{Chapter 26 --- The Cosmological Constant Problem}
+
+This chapter had never been audited. Its thesis is a single arithmetical claim:
+that consciousness suppresses a Planck-scale $\Lambda_0$ by exactly
+$10^{-120}$. The claim is made four times and the arithmetic does not close at
+any of them --- the suppression written is $e^{-9.5\times10^{127}}$, where
+$10^{-120}$ is $e^{-276.31}$. Around that step sit a boxed theorem whose own
+exponent is $9.5$, a sensitivity table whose rows imply $17.4$, a lattice
+figure no script in this project produces, a consciousness profile that
+forbids observers at the present epoch, and a SUSY estimate whose exponent is
+wrong by $43$ orders. Fourteen entries follow. Every number below was
+recomputed from the chapter's own stated inputs; nothing is deleted, and every
+withdrawn sentence is quoted here in full.
+
+\subsection*{R26.1 --- the suppression step does not give $10^{-120}$}
+
+\textbf{Published statement.} The close of the proof of
+Theorem~\ref{thm:cosmic-suppression}, with the same step restated twice more:
+\begin{quote}
+``$\langle \Lambda_{\text{eff}} \rangle \approx \Lambda_0 \exp[-0.95 \times
+10^{128}] \approx \Lambda_0 \times 10^{-120}$''
+
+``\textbf{This matches observations exactly!}''
+
+``The observed value $10^{-29}$ g/cm$^3$ emerges naturally from $0.95 \times
+10^{128} \approx 120 \times \ln(10)$''
+
+``$\exp[-0.95 \times 10^{128}] \sim 10^{-120}$''
+\end{quote}
+
+\textbf{The defect.} $10^{-120} = e^{-120\ln 10} = e^{-276.31}$, while
+$0.95\times10^{128} = 9.5\times10^{127}$. The two exponents differ by a factor
+of $3.4\times10^{125}$; they are not approximately equal and the chapter's own
+remark asserting that they are is false. Evaluated as written,
+$\exp[-0.95\times10^{128}] = 10^{-4.1\times10^{127}}$. That is not a
+suppression to $10^{-29}$ g/cm$^3$ but an annihilation: it leaves no dark
+energy at all, contradicting the measurement the chapter opens by quoting. The
+step is the chapter's whole result, and it fails in the direction of
+over-suppression, which no choice of $\text{ch}_2$, $n_{\text{obs}}$ or
+$V_{\text{char}}$ repairs, because the exponent is $125$ orders too large
+rather than slightly off. Chapter~\ref{ch:field-equations} records the same
+failure mode at entry R8.4 on a different pair of numbers
+($10^{-30}\cdot10^{80} = 10^{50}$); this chapter is the more extreme
+instance. A separate finding of provenance: the project's bridge note of
+2026-08-10 quotes an admission at ``ch26:261'' that the $10^{-120}$ match is
+``engineered, not derived''. No such sentence is in the published chapter. At
+that position the published text reads ``\textbf{This matches observations
+exactly!}'', so the repair was made in a working copy and never reached print.
+
+\textbf{Disposition.} Both displays stand unchanged. The sentence closing the
+proof is replaced by the arithmetic above, the withdrawn sentence quoted in
+the chapter at the site as well as here. The remark's fifth item now states
+that the two quantities are not approximately equal. The objectives bullet
+``Derive the observed value $\rho_\Lambda \approx 10^{-29}$ g/cm$^3$ from
+first principles'' is replaced by ``Show where the observed value
+$\rho_\Lambda \approx 10^{-29}$ g/cm$^3$ fails to follow from it''. The first
+item of ``Connection to Other Problems'', published as
+``\textbf{Cosmological constant problem}: Why $\rho_\Lambda /
+\rho_{\text{QFT}} \sim 10^{-120}$? (This chapter)'', now reads ``(This
+chapter, which does not answer it)''.
+
+\subsection*{R26.2 --- the step that moved the exponent is an identity, and the chapter's first pass already refuted the mechanism}
+
+\textbf{Published statement.}
+\begin{quote}
+``Wait---this gives barely any suppression! The key insight is that we must use
+the \textit{coherent suppression} across correlated regions.''
+
+``\textbf{Correction}: Consciousness doesn't act locally---it creates coherent
+suppression across causally connected regions. The correct formula accounts for
+information spreading at speed of light:''
+\[
+V_{\text{eff}} = V_{\text{cons}} \times (ct_{\text{universe}})^3 /
+V_{\text{cons}} = (ct_{\text{universe}})^3 \sim 10^{84} \, \text{cm}^3
+\]
+\end{quote}
+
+\textbf{The defect.} The display cancels $V_{\text{cons}}$ against itself. It
+is the substitution $V_{\text{cons}} \mapsto (ct_{\text{universe}})^3$ written
+as though a volume had been computed from the conscious volume, and nothing is
+derived from anything. The passage it overrides is correct: with
+$f_{\text{cons}} = 10^{29}/10^{84} = 10^{-55}$ the volume-weighted average is
+$\Lambda_0[10^{-55}e^{-10^{128}} + (1-10^{-55})] \approx
+\Lambda_0 e^{-10^{-55}}$, since $\ln(1-10^{-55}) \approx -10^{-55}$, which is
+no suppression at all. That is the chapter refuting its own mechanism in its
+own arithmetic, four lines before it asserts the mechanism works.
+
+\textbf{Disposition.} The display and the first pass both stand. ``The correct
+formula accounts for'' is replaced by ``The formula is replaced by one
+accounting for'', since the formula is neither correct nor derived, and a note
+after the display records the cancellation, names the first pass as this
+chapter's own refutation of the volume mechanism, and labels what follows a
+hypothesis.
+
+\subsection*{R26.3 --- the boxed theorem and its proof use exponents $127$ orders apart}
+
+\textbf{Published statement.} Theorem~\ref{thm:cosmic-suppression}:
+\begin{quote}
+``$\langle \Lambda_{\text{eff}} \rangle \approx \Lambda_0 \exp[ -n_{\text{obs}}
+\cdot V_{\text{obs}} \cdot 0.95 \cdot \alpha_R ]$ where $\alpha_R \approx
+10^{-3}$ is the resonance coupling strength.''
+\end{quote}
+
+\textbf{The defect.} With the chapter's own $n_{\text{obs}} \sim 10^{-80}$
+cm$^{-3}$ and $V_{\text{obs}} \sim 10^{84}$ cm$^3$ the boxed exponent is
+$10^{-80}\cdot10^{84}\cdot0.95\cdot10^{-3} = 9.5$, giving
+$\langle\Lambda_{\text{eff}}\rangle = \Lambda_0 e^{-9.5} =
+7.5\times10^{-5}\,\Lambda_0 \approx 7.5\times10^{86}$ g/cm$^3$ --- $115$
+orders above the observed density. The proof printed beneath it uses
+$9.5\times10^{127}$. A theorem statement and its proof here disagree by $127$
+orders of magnitude in the exponent, which means they are not the same claim.
+$\alpha_R$ is introduced in this one line and appears in no other chapter, no
+table and no Lean declaration.
+
+\textbf{Disposition.} The boxed statement is unchanged. A note beneath it
+evaluates the boxed exponent, states the disagreement with the proof, and
+records that $\alpha_R$ is supplied here and nowhere else.
+
+\subsection*{R26.4 --- taken seriously, the time-dependent exponent forces $w_0 = +285.6$}
+
+\textbf{Published statement.} The same $V_{\text{eff}} = (ct_{\text{universe}})^3$
+of R26.2, together with prediction 2, ``As consciousness evolves (or goes
+extinct), $\Lambda_{\text{eff}}$ changes.''
+
+\textbf{The defect.} $(ct)^3$ is a function of cosmic time, so the chapter's
+exponent is $\beta(t) = Kt^3$ and the model has a suppression rate
+$g := -\,d\ln\Lambda_{\text{eff}}/dt = 3Kt^2 = 3\beta/t$. Fixing $K$ by the
+chapter's own target $\beta(t_0) = 120\ln 10 = 276.310$ gives
+$g_0t_0 = 828.93$, and at $H_0t_0 = 0.964$ (flat $\Lambda$CDM,
+$\Omega_m = 0.315$), $g_0/H_0 = 859.9$. The equation of state forced on a dark
+energy proportional to $\Lambda_{\text{eff}}$ is $w = -1 + g/(3H)$ exactly ---
+\texttt{wEff\_of\_continuity} and
+\nolinkurl{wEff_of_continuity_proportional} in
+\nolinkurl{PF/EquationOfStateBridge_r219.lean}, proved from the single-component
+continuity equation. Hence $w_0 = -1 + 859.9/3 = +285.6$, where supernova data
+read through the same bridge give $w_0 = -0.752 \pm 0.057$. A positive $w_0$ of
+that size is not a marginal failure. The alternative branch --- suppression
+primordial and static since --- gives $g \approx 0$ and therefore $w = -1$
+exactly (\texttt{wEff\_eq\_neg\_one\_iff}), which is observationally
+indistinguishable from a bare cosmological constant and removes the mechanism's
+only consequence. Both branches close.
+
+\textbf{Disposition.} Nothing is removed. A note after the proof's final
+display derives $g$, states both branch outcomes with the kernel theorem each
+rests on, and records that both fail.
+
+\subsection*{R26.5 --- three exponentials, and an exponent of dimension volume}
+
+\textbf{Published statement.} The chapter uses three distinct expressions:
+\begin{quote}
+``$\Lambda_{\text{eff}}(\mathcal{C}) = \Lambda_0 \exp[ -\int_\Sigma d^3x \,
+\text{ch}_2(\mathcal{C}(x)) \cdot R_f(\sqrt{2\pi}, |x|) ]$'' (boxed)
+
+``$\Lambda_{\text{eff}} = \Lambda_0 \exp[-\text{ch}_2 \cdot V]$'' (objectives
+and conclusion)
+
+``$\Lambda_0 \exp[ -n_{\text{obs}} \cdot V_{\text{obs}} \cdot 0.95 \cdot
+\alpha_R ]$'' (Theorem~\ref{thm:cosmic-suppression})
+\end{quote}
+and Exercise~5: ``Show that $[R_f \cdot \text{ch}_2 \cdot V] = 1$
+(dimensionless) so the exponent in $\exp[-\text{ch}_2 \cdot V]$ is valid.''
+
+\textbf{The defect.} Entry R8.3 of Chapter~\ref{ch:field-equations} records
+three forms of $\Lambda_{\text{eff}}$ in this book that do not agree; this
+chapter uses two of them plus a third of its own, in four places, without
+saying which is meant. $\text{ch}_2$ and $R_f$ are both dimensionless, so
+$[\,\text{ch}_2 \cdot V\,]$ and $[\int_\Sigma d^3x\,\text{ch}_2 \cdot R_f\,]$
+are volumes, and $\exp$ of a volume is undefined. Exercise~5 asks the reader to
+establish the opposite of a fact, which cannot be done.
+
+\textbf{Disposition.} All three expressions stand. A note under the box names
+which form the box is, which form the objectives and conclusion use, points at
+R8.3 for the disagreement, and states the dimension of the exponent. The
+conclusion's mechanism bullet now carries ``a hypothesis, with an exponent of
+dimension volume''. Exercise~5 is inverted to ask for what is true --- that the
+bracket is a volume --- and then asks what would have to replace $V$.
+
+\subsection*{R26.6 --- what the kernel proves of this suppression law, and the kernel it still owes}
+
+\textbf{Published statement.} The keyidea under the box:
+\begin{quote}
+``\textbf{The bare cosmological constant $\Lambda_0$ is enormous} (Planck
+scale), exactly as quantum field theory predicts \ldots \textbf{But
+consciousness suppresses it exponentially}.''
+\end{quote}
+with ``$R_f(\sqrt{2\pi}, |x|)$: Fractal resonance weight function''.
+
+\textbf{The defect.} Two things are true at once and the chapter states
+neither. First, there is real formal content: in
+\nolinkurl{PF/LambdaEffFromAction.lean} the law appears as
+$\Lambda_{\text{eff}} = \Lambda_0 e^{-\varphi/M}$ from
+$V(\varphi) = (\Lambda_0/\kappa)e^{-\varphi/M}$, and
+\texttt{lambda\_eff\_pos}, \nolinkurl{lambda_eff_strictly_decreasing},
+\nolinkurl{suppression_factor_is_scaled_difference} and
+\nolinkurl{slow_roll_relative_error} prove strict positivity, strict decrease
+in $\varphi$, dependence on the single scaled difference $(\psi-\varphi)/M$,
+and a slow-roll error bounded by the kinetic density. Second, that module
+defines no action, metric, scalar field, covariant derivative, variation or
+stress tensor: the reading ledger of 2026-10-07 reports exactly this on a
+line-by-line read, so the variational derivation, the contracted Bianchi step
+and the vanishing of $\alpha_3$ are prose there, and the law is a hypothesis
+here. The kernel is a separate and specific debt. The static equation
+$\nabla^2\varphi = V'(\varphi) - \text{ch}_2/f$ has a Green's-function
+solution whose kernel must diverge like $1/r$ at the origin ---
+\nolinkurl{greens_kernel_is_unbounded} proves that $1/(4\pi r)$ exceeds any
+proposed bound --- whereas $R_f(\sqrt{2\pi},r)$ has abscissa of convergence
+$\log_3|1+2\cos(\pi\sqrt{2\pi})| \approx -0.0387 < 0$, so its series converges
+for every $r > 0$ and stays near $1$. They cannot be the same kernel. And the
+second argument of $R_f(\alpha,s)$ is a Dirichlet exponent in $\sum_n n^{-s}$,
+where $|x|$ puts a length.
+
+\textbf{Disposition.} Nothing is removed. A note under the box names the four
+theorems and what each proves, states what the module does not define, labels
+the law a hypothesis, gives the kernel obstruction with the theorem that
+carries it, and records that neither $M$, nor $f$, nor a value of $\Lambda_0$
+matching observation is derived anywhere in the corpus.
+
+\subsection*{R26.7 --- two predictions that the chapter's own exponent contradicts}
+
+\textbf{Published statement.}
+\begin{quote}
+``\textbf{Local Suppression}: Near Earth (conscious region),
+$\Lambda_{\text{eff}}$ should be slightly smaller than in intergalactic voids.
+Predicted difference: $\Delta \Lambda / \Lambda \sim 10^{-15}$''
+
+``\textbf{Fine Structure}: The function $R_f(\sqrt{2\pi}, r)$ predicts
+oscillatory corrections to $\Lambda_{\text{eff}}$ at scales $r \sim n /
+\sqrt{2\pi}$ for integer $n$.''
+\end{quote}
+
+\textbf{The defect.} On the chapter's own exponent the local suppression is not
+slight. Earth's volume is $1.08\times10^{27}$ cm$^3$ and the chapter's
+$V_{\text{char}} \sim 10^{-99}$ cm$^3$, so
+$0.95\,V_\oplus/V_{\text{char}} \approx 10^{126}$ and the predicted local
+factor is $e^{-10^{126}}$ --- total suppression, a $100\%$ difference, not
+$10^{-15}$. No source is given for $10^{-15}$ and no calculation in the chapter
+yields it. The second prediction locates features at $r \sim n/\sqrt{2\pi}$,
+which by R26.6 is not a length, so it names no wavenumber.
+
+\textbf{Disposition.} Both predictions stand with the correction appended to
+each: the first states the figure the chapter's own exponent gives, the second
+is withdrawn with the kernel.
+
+\subsection*{R26.8 --- the SUSY estimate is wrong by $43$ orders of magnitude}
+
+\textbf{Published statement.}
+\begin{quote}
+``$\rho_{\text{SUSY}} \sim (1 \, \text{TeV})^4 \sim 10^{-16} \,
+\text{g/cm}^3$''
+
+``Still 13 orders of magnitude too large!''
+\end{quote}
+
+\textbf{The defect.} $1\,\text{GeV}^4 = 2.32\times10^{17}$ g/cm$^3$, so
+$(1\,\text{TeV})^4 = 10^{12}\,\text{GeV}^4 = 2.3\times10^{29}$ g/cm$^3$, or
+$3.7\times10^{26}$ g/cm$^3$ after the $1/64\pi^2$ this chapter applies to
+$\rho_{\text{QFT}}$. The same result follows from the chapter's own numbers
+without any conversion: $(10^3/10^{19})^4 = 10^{-64}$, and
+$10^{91}\cdot10^{-64} = 10^{27}$. The printed $10^{-16}$ g/cm$^3$ is therefore
+$43$ orders too small, and the gap to the observed $10^{-29}$ g/cm$^3$ is about
+$56$ orders of magnitude, not $13$. The two published numbers are consistent
+with each other and wrong together, which is how the slip survived: $10^{-16}$
+is indeed $13$ orders above $10^{-29}$.
+
+\textbf{Disposition.} The display stands. The sentence ``Still 13 orders of
+magnitude too large!'' is withdrawn and quoted here; a note gives the two
+conversions and the $56$ orders. The paragraph's conclusion is unaffected and
+is strengthened: broken SUSY misses by more than the published figure claimed.
+
+\subsection*{R26.9 --- the vacuum-energy conversion, and $\Lambda$ used both as a density and as a curvature}
+
+\textbf{Published statement.}
+\begin{quote}
+``$\rho_{\text{vac}} \sim \frac{(10^{19} \times 1.6 \times
+10^{-10})^4}{(197 \times 10^{-13})^4 \cdot (64\pi^2)} \sim 10^{91} \,
+\text{g/cm}^3$''
+
+``Set $\Lambda_0 = M_{\text{Planck}}^4 = 5.2 \times 10^{91}$ g/cm$^3$''
+
+``Convert to energy density: $\rho_\Lambda = \Lambda_{\text{eff}} / (8\pi G)$''
+\end{quote}
+
+\textbf{The defect.} Three units faults. (i) The displayed conversion
+evaluates to $(1.6\times10^9)^4 / [(1.97\times10^{-11})^4 \cdot 64\pi^2] =
+6.9\times10^{76}$, not $10^{91}$: $\hbar c$ appears to the fourth power where
+an energy density is $E^4/(\hbar c)^3$, and the numerator is in joules while
+the denominator is in MeV$\cdot$cm. Done correctly,
+$\Lambda_{\text{UV}}^4/[64\pi^2(\hbar c)^3] = 3.7\times10^{90}$ g/cm$^3$, so
+the \emph{stated} order of magnitude is right and only the arithmetic shown is
+wrong. (ii) The Planck density is $5.155\times10^{93}$ g/cm$^3$; the algorithm
+sets $M_{\text{Planck}}^4 = 5.2\times10^{91}$ g/cm$^3$, the Planck density's
+mantissa with an exponent two too small. (iii) $\Lambda_0$ is given in g/cm$^3$
+and $\langle\Lambda_{\text{eff}}\rangle$ is compared directly with
+$\rho_{\text{obs}}$ in the proof, yet $\rho_\Lambda = \Lambda/8\pi G$ is
+applied both in Section~1 and again in the algorithm's last step. One of the
+two divisions is spurious, a factor $8\pi G$; and in the field equation
+$G_{\mu\nu} + \Lambda g_{\mu\nu} = 8\pi G T_{\mu\nu}$ as printed, $\Lambda$ has
+dimension (length)$^{-2}$ and is not a density at all.
+
+\textbf{Disposition.} Nothing is removed. A note inside the proof records the
+evaluation of the display, the correct power of $\hbar c$, and the value the
+proper conversion gives. A second note before the algorithm records the double
+division, the dimension of $\Lambda$ in the field equation, and the Planck
+density.
+
+\subsection*{R26.10 --- $0.95$ is a postulate, and the identities offered for it define their own residual}
+
+\textbf{Published statement.} Proposition~\ref{prop:095-coincidence}:
+\begin{quote}
+``The consciousness threshold ch$_2 = 0.95$ is not arbitrary. It arises from
+number theory: $0.95 = \frac{6}{\pi^2} + \epsilon_{\text{quantum}} \approx
+0.6079 + 0.3421$''
+
+``$0.95 \times \ln(10) \approx 2.187 \approx \frac{120}{55}$''
+
+``$\frac{V_{\text{obs}}}{V_{\text{Planck}}} = \frac{(10^{28})^3}{(10^{-33})^3}
+= 10^{183} \times \text{(consciousness fraction)} \sim 10^{128}$''
+\end{quote}
+and the conclusion's bullet ``\textbf{Key threshold}: ch$_2 = 0.95$ from number
+theory ($6/\pi^2$)''.
+
+\textbf{The defect.} $6/\pi^2 = 0.607927$ and
+$0.95 - 6/\pi^2 = 0.342073$, so $\epsilon_{\text{quantum}}$ is defined as the
+residual of the number it is invoked to explain; the identity is a
+rearrangement of $0.95 = 0.95$ and carries no number-theoretic content, whatever
+$6/\pi^2$ means elsewhere. $0.95\ln 10 = 2.18746$ against $120/55 = 2.18182$ is
+an agreement to $0.26\%$ with nothing said about why $120/55$ should appear;
+$55$ is the exponent of $f_{\text{cons}}$ from two pages earlier, reused as a
+denominator. The third display is the step withdrawn at R26.1. The fourth puts
+an equals sign between $10^{183}$ and $10^{183}\times10^{-55} = 10^{128}$,
+which are not equal. And entry R8.4 of Chapter~\ref{ch:field-equations} records
+that no threshold at $0.95$ exists in the suppression expression at all:
+$\exp(-x/0.95)$ is smooth and strictly decreasing through $x = 0.95$.
+
+\textbf{Disposition.} The proposition stands, its own title already reading
+``Numerical Coincidence''. A note beneath it treats the four identities one at
+a time, points at R8.4, and records the threshold as a postulate. The
+conclusion's bullet now reads ``ch$_2 = 0.95$ --- a postulate; the $6/\pi^2$
+identity fixes its own residual'', the published bullet quoted above.
+
+\subsection*{R26.11 --- the computational validation has no computation behind it}
+
+\textbf{Published statement.} Theorem~\ref{thm:computational-lambda} and the
+findings under Table~\ref{tab:lambda-sensitivity}:
+\begin{quote}
+``Algorithm \ref{alg:lambda-eff} run on a lattice simulation of the observable
+universe ($N = 10^6$ grid points) yields $\rho_\Lambda^{\text{computed}} =
+(2.31 \pm 0.08) \times 10^{-29}$ g/cm$^3$''
+
+``Agreement: 99.6\% within error bars.''
+
+``ch$_2 = 0.95$ is required to match observations within 10\%''
+\end{quote}
+
+\textbf{The defect.} Three independent faults. (i) The algorithm cannot return
+the number. Its last steps are $\Lambda_{\text{eff}} = \Lambda_0\exp[-\beta]$
+with $\beta$ accumulated as $\sum \text{ch}_2 \cdot w_i \cdot \Delta V$; at the
+chapter's $\beta \approx 9.5\times10^{127}$, $\exp[-\beta]$ underflows to
+exactly zero in IEEE-754 double precision above $\beta = 744.4$, so the stated
+procedure returns $\rho_\Lambda = 0$. (ii) No script in this project computes
+it: a search of the Python layer for the quantity and for the quoted value
+returns nothing, and the chapter displays no figure. (iii) The sensitivity
+table describes a third exponent, neither $9.5$ nor $9.5\times10^{127}$. Its
+rows $5.78/2.31 = 2.502$ and $0.92/2.31 = 0.398$ are reciprocal to within
+rounding, which fixes $\beta$ linear in $\text{ch}_2$ at slope
+$\ln(2.502)/0.05 = 18.34$, hence $\beta(0.95) = 17.43$ and a total suppression
+of $2.7\times10^{-8}$. The $n_{\text{obs}}$ rows move $\rho_\Lambda$ by $0.9\%$
+for a factor of ten, which is logarithmic as the findings say, but the boxed
+theorem's exponent is \emph{linear} in $n_{\text{obs}}$, under which a factor
+of ten takes $e^{-9.5}$ to $e^{-95}$. The table and the theorem it is offered
+as a test of are incompatible. ``99.6\%'' is arithmetically what it says ---
+$|2.31-2.30|/2.30 = 0.43\%$ --- but it compares a measurement with a number
+that has no computation behind it.
+
+\textbf{Disposition.} The theorem, the table and its two surviving findings
+stand. ``Agreement: 99.6\% within error bars'' is withdrawn, quoted at the site
+and here. A note after the theorem gives the underflow threshold and records
+the absent script; a note after the findings derives the table's implied slope
+and the contradiction with the boxed exponent. The finding ``ch$_2 = 0.95$ is
+required to match observations within 10\%'' is withdrawn: there is no match to
+be within $10\%$ of. The objectives bullet ``Provide computational validation
+across cosmic volumes'' becomes ``Record what the computational validation does
+and does not establish''.
+
+\subsection*{R26.12 --- the coincidence proof's own profile excludes present-day observers}
+
+\textbf{Published statement.} Theorem~\ref{thm:coincidence-resolution} requires
+``$0.90 \leq \text{ch}_2 \leq 0.99$'' for conscious observers, and its proof
+supplies
+\begin{quote}
+``$\text{ch}_2(t) = 0.95 \times \Theta(t - t_{\text{cross}}) \times
+\exp[-(t - t_{\text{cross}})/\tau_{\text{cons}}]$ where $t_{\text{cross}}
+\approx 10^{10}$ years and $\tau_{\text{cons}} \approx 10^9$ years.''
+\end{quote}
+
+\textbf{The defect.} At the present epoch, $t_0 = 1.38\times10^{10}$ yr, the
+profile gives $\text{ch}_2(t_0) = 0.95\,e^{-(13.8-10)/1} = 0.95\,e^{-3.8} =
+0.021$. That is a factor of $42$ below the lower edge of the window the same
+theorem declares necessary for observers to exist, so the proof's own
+$\text{ch}_2(t)$ implies there are none now. The profile reaches $0.95$ only at
+$t = t_{\text{cross}}$ exactly and decays from there with a $1$~Gyr time
+constant, which also conflicts with the proof's own requirement of ``age $t >
+5$ Gyr for stellar evolution and biological evolution'': the window the two
+conditions leave open is of order the decay time, not of order the age of the
+universe.
+
+\textbf{Disposition.} The theorem, the window and the profile all stand. A note
+before the proof's conclusion evaluates $\text{ch}_2(t_0)$, states that it lies
+outside the theorem's own window, and labels the profile a hypothesis about its
+shape. The conclusion's bullet, published as ``\textbf{Bonus}: Simultaneously
+resolves coincidence problem'', now reads ``the coincidence argument is a
+selection effect whose own profile excludes present-day observers''.
+
+\subsection*{R26.13 --- $\Lambda_{\text{eff}}$ cannot be negative}
+
+\textbf{Published statement.}
+\begin{quote}
+``If consciousness were commonplace---say, every star had a conscious
+civilization---then $\rho_\Lambda$ would be far smaller, possibly even negative
+(Big Crunch scenario).''
+\end{quote}
+
+\textbf{The defect.} $\Lambda_0\exp[-\beta] > 0$ for every real $\beta$ and
+every $\Lambda_0 > 0$; an exponential suppression cannot change the sign of
+what it suppresses, however large the exponent. The same holds of the kernel
+form: \texttt{lambda\_eff\_pos} in
+\nolinkurl{PF/LambdaEffFromAction.lean} proves
+$0 < \Lambda_0 e^{-\varphi/M}$ whenever $0 < \Lambda_0$. The Big Crunch branch
+is unreachable from this mechanism.
+
+\textbf{Disposition.} The sentence stands and the correction follows it in the
+text, with the theorem named. The branch is withdrawn.
+
+\subsection*{R26.14 --- the chapter claimed a solution it does not have}
+
+\textbf{Published statements.} Six sites, from the objectives to the last line:
+\begin{quote}
+``The solution presented here is not speculative---it is a mathematical
+consequence of treating consciousness as a fundamental field with critical
+threshold ch$_2 = 0.95$.''
+
+``Standard physics has no explanation. We do.''
+
+``The consciousness suppression mechanism simultaneously resolves:''
+
+``We have shown that the cosmological constant problem has a definite
+solution:''
+
+``\textbf{Resolution}: QFT prediction and observation both correct---suppression
+is real''
+
+``We were measuring in the wrong frame---the \textit{conscious} frame.''
+\end{quote}
+
+\textbf{The defect.} Each asserts the result withdrawn at R26.1. ``Not
+speculative'' and ``a mathematical consequence'' are the strongest of them and
+are the opposite of the case: the suppression law is posited (R26.6), its
+threshold is a postulate (R26.10), its exponent has the wrong dimension
+(R26.5), its central arithmetic does not close (R26.1), and its one
+time-dependent consequence is excluded by measurement (R26.4). ``Simultaneously
+resolves'' extends the claim to four further problems on the strength of the
+same mechanism.
+
+\textbf{Disposition.} The objectives' mechanism bullet now says ``as a
+\textbf{hypothesis}''; the chapter note says ``a \textbf{hypothesis} with a
+measured failure''. ``Standard physics has no explanation. We do.'' becomes
+``Standard physics has no accepted explanation.'' The connection list is
+introduced as ``offered, as a \textbf{hypothesis}, against five problems at
+once''. The conclusion opens ``This chapter set out to show that the
+cosmological constant problem has a definite solution. It does not reach that
+conclusion'', and its Resolution bullet now reads ``not reached. That the QFT
+estimate and the observation are each correct is not in question; that this
+mechanism joins them is.'' The closing sentence ``The `worst prediction in
+physics' was never wrong'' is kept --- the quantum field theory estimate is not
+what is at fault here --- and the sentence after it is withdrawn and quoted
+above. No replacement rhetoric is written in its place.
+
+\subsection*{R26.15 --- withdrawn passages of this chapter, reproduced in full}
+
+Fourteen entries above open on the published wording they adjudicate, which is
+why only one published line of this chapter is unaccounted for --- and it is a
+row of a list. The conclusion summarised the chapter in six bullets, the
+revision rewrote all six in place, and R26.11 withdrew the computed density that
+the fourth of them quoted; but R26.11 reproduces the theorem and the findings
+where that density was produced, not the conclusion's restatement of it. So the
+Prediction bullet, as published, dropped out of the chapter without landing in
+the record. The list is reproduced whole below, a single row of it being unreadable
+on its own, and the note that follows is about the row that was lost. The bullet
+is not put back; the note adds nothing to R26.11.
+
+\begin{quote}
+We have shown that the cosmological constant problem has a definite solution:
+\begin{itemize}
+\item \textbf{Framework}: Modified Einstein equations with consciousness field
+\item \textbf{Mechanism}: Exponential suppression $\Lambda_{\text{eff}} = \Lambda_0 \exp[-\text{ch}_2 \cdot V]$
+\item \textbf{Key threshold}: ch$_2 = 0.95$ from number theory ($6/\pi^2$)
+\item \textbf{Prediction}: $\rho_\Lambda = 2.31 \times 10^{-29}$ g/cm$^3$ (matches observation to 99.6\%)
+\item \textbf{Resolution}: QFT prediction and observation both correct—suppression is real
+\item \textbf{Bonus}: Simultaneously resolves coincidence problem
+\end{itemize}
+\end{quote}
+
+\noindent\emph{The conclusion's summary of the chapter, as published. The
+Prediction row is the one that survived nowhere, and R26.11 is the entry that
+withdrew what it asserts, on two counts. The algorithm said to yield
+$\rho_\Lambda = (2.31 \pm 0.08) \times 10^{-29}$ g/cm$^3$ cannot return it: at
+the chapter's own $\beta \approx 9.5\times10^{127}$ the final step
+$\exp[-\beta]$ underflows to exactly zero in double precision, and no script in
+this project computes the value. And its parenthesis scores that figure against
+a measurement: the $0.43\%$ that separates $2.31$ from the observed $2.30$ is
+real arithmetic, but one side of the comparison is a quantity nothing in the
+manuscript produces. The suppression step the row
+depends on misses by about $120$ orders of magnitude (R26.1). Of the rest of the
+passage, the opening line and the Resolution row are quoted again at R26.14,
+where what they claim for the chapter is the subject; the Mechanism, threshold
+and Bonus rows carry markers to R26.5, R26.10 and R26.12 in the revised list,
+and the Framework row stands as written.}
+
+\medskip

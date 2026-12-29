@@ -10,7 +10,7 @@ constructive part — **the place where the framework's falsifiable number lives
 
 ## The equations
 
-`ch08:217–226` (`thm:modified-einstein`) boxes
+`ch08 \ref{thm:modified-einstein} (line ~242)` boxes
 
   `G_{μν} + Λ_eff(𝒞) g_{μν} = 8πG (T^{μν} + C^{μν})`
 

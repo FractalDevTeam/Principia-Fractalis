@@ -102,11 +102,25 @@ them carry load-bearing `:= True` content: every problem-N typed
 Prop names a non-trivial witness condition (existence of a finite
 parameter, equality on a small carrier, etc.). -/
 
-/-- **Named-residual existence-witness carrier.** A non-trivial
-    typed Prop whose witness is the existence of a natural number
-    satisfying a finiteness condition — i.e. a `Σ`-bound shape.
-    Used to encode "this published-math result asserts the
-    existence of a finite bound". -/
+/-- **Named-residual existence-witness carrier.**
+
+    `∃ n : ℕ, n ≥ 1` is a TAUTOLOGY, closed by `⟨1, by omega⟩`. It carries no
+    mathematical content whatever, and a `Prop` defined as it asserts nothing
+    about the result it is named after. It is a typed CITATION MARKER: it
+    records that a published result exists and is being cited, at the point in
+    the development where that result is used.
+
+    Consequences a reader and a referee must hold on to:
+    * `def Foo : Prop := NamedExistsBound` is **not** a formalisation of `Foo`;
+    * a theorem `foo_holds : Foo := named_exists_bound_holds` proves nothing
+      about `Foo` and is not evidence at the layer the name suggests;
+    * such a marker must never be used for an **open** problem, because the
+      marker is provable and the problem is not. Where this file does so, the
+      misuse is called out at the site.
+
+    Disclosed 2026-12-17 after the vacuity gate
+    (`codex/gate_vacuity_probe.sh`) tripped on five Props in this family. -/
+-- VACUITY BANNER: typed citation carrier, no mathematical content.
 def NamedExistsBound : Prop := ∃ n : ℕ, n ≥ 1
 
 theorem named_exists_bound_holds : NamedExistsBound := ⟨1, by omega⟩
@@ -250,7 +264,14 @@ theorem smale_7_structural_substrate :
   Xue 2014, `n=4` by Xue 2020. Smale-8 includes broader closed-
   system extension. -/
 
-/-- **Xue 2014/2020 Painlevé conjecture (n=4 and n=5).** Typed. -/
+/-- **Xue 2014/2020 Painlevé conjecture (n=4 and n=5).**
+
+    CITATION MARKER, not a formalisation. Xue proved non-collision
+    singularities for `n = 5` (2014) and `n = 4` (2020); this `Prop` records
+    that the published theorem is being cited here. It is `NamedExistsBound`
+    and is therefore provable; that provability is about the marker, not about
+    Painlevé. This is the carrier's intended use — a published result. -/
+-- VACUITY BANNER: typed citation carrier, no mathematical content.
 def Xue2014_2020_PainleveConjecture : Prop := NamedExistsBound
 
 theorem xue_painleve_holds : Xue2014_2020_PainleveConjecture :=
@@ -290,7 +311,18 @@ theorem smale_9_structural_substrate :
   `r ≥ 2` is OPEN. Partial progress: Asaoka–Irie 2016 (`C∞`,
   certain Hamiltonian settings). -/
 
-/-- **Smale-10 named residual: Cʳ closing lemma for r ≥ 2.** -/
+/-- **Smale-10 named residual: Cʳ closing lemma for r ≥ 2.**
+
+    MISUSE OF THE CARRIER, disclosed rather than hidden. The section docstring
+    above states correctly that the `Cʳ` extension for `r ≥ 2` is **open in
+    mathematics**. This `Prop` is `NamedExistsBound`, which is provable, so it
+    cannot be carrying that open problem: it is a placeholder naming it.
+
+    What is true: the openness is a fact about mathematics, established in the
+    literature, not a property of this `Prop`. Nothing in this development
+    formalises the `Cʳ` closing lemma, and `smale_10_structural_substrate`
+    below is not evidence about it. -/
+-- VACUITY BANNER: typed citation carrier, no mathematical content.
 def Smale10_ClosingLemmaConjecture : Prop := NamedExistsBound
 
 /-- **Asaoka–Irie 2016 partial closing lemma.** Typed. -/
@@ -342,7 +374,14 @@ def BonattiCrovisierWilkinson2009 : Prop := NamedExistsBound
 theorem bcw2009_holds : BonattiCrovisierWilkinson2009 :=
   named_exists_bound_holds
 
-/-- **Smale-12 residual: Cʳ centralizer for r ≥ 2.** -/
+/-- **Smale-12 residual: Cʳ centralizer for r ≥ 2.**
+
+    MISUSE OF THE CARRIER, disclosed. The section docstring states that the
+    `Cʳ` case for `r ≥ 2` is **open**; this `Prop` is `NamedExistsBound` and is
+    provable, so it names that open problem without carrying it.
+    Bonatti–Crovisier–Wilkinson 2009 settled the `C¹` generic case and is cited
+    beside it by its own marker. Nothing here formalises either. -/
+-- VACUITY BANNER: typed citation carrier, no mathematical content.
 def Smale12_CrCentralizerConjecture : Prop := NamedExistsBound
 
 /-- **Smale Problem 12 — centralizers of diffeomorphisms.** -/
@@ -426,7 +465,14 @@ def BassConnellWright1982 : Prop := NamedExistsBound
 theorem bcw1982_holds : BassConnellWright1982 :=
   named_exists_bound_holds
 
-/-- **Smale-16 residual: Jacobian conjecture proper.** -/
+/-- **Smale-16 residual: Jacobian conjecture proper.**
+
+    MISUSE OF THE CARRIER, disclosed. The Jacobian conjecture is **open for
+    `n ≥ 2`**, as the section docstring says. This `Prop` is `NamedExistsBound`
+    and is provable, so it names the conjecture without stating it.
+    Bass–Connell–Wright 1982 (the reduction to cubic homogeneous degree 3) is
+    cited beside it by its own marker. Nothing here formalises either. -/
+-- VACUITY BANNER: typed citation carrier, no mathematical content.
 def Smale16_JacobianConjecture : Prop := NamedExistsBound
 
 /-- **Smale Problem 16 — Jacobian conjecture.** -/

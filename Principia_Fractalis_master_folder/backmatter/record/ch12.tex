@@ -1,0 +1,508 @@
+\section*{Chapter 12 --- Quantum Field Theory of Consciousness}
+
+The Lean companion to this chapter states its own scope in its header: a full
+formalization of the theory ``is \textbf{multi-year work} far beyond a single
+session'', and what the file commits to is ``\textbf{structural Lean shapes}'' ---
+a definition for each numerical constant, and a named \texttt{Prop} mirroring each
+of the manuscript's claims
+(\texttt{PF/\allowbreak Consciousness/\allowbreak Ch12QFT\allowbreak Lagrangian.lean}:26--39). The published chapter
+printed five of those claims as \textbf{Theorem} and one as \textbf{Corollary},
+with a \textbf{proof} under one of them. Four numbers in the chapter were also
+recomputed in 2026-10 and three of them came out wrong, one of them in a
+direction the formula cannot produce. Twelve entries follow. Every withdrawn
+sentence and display is quoted here; the arguments themselves are intact, and no
+step of any derivation has been removed.
+
+Two instruments are cited throughout. The axiom bar is read from
+\texttt{codex/\allowbreak PRISTINE\_SWEEP\_\allowbreak 2026-12-03.tsv}, whose \texttt{PRISTINE} verdict
+is by construction a pass of criterion (b), \emph{\#print axioms $\subseteq$
+\{propext, Classical.choice, Quot.sound\}}
+(\texttt{scripts/\allowbreak pristine\_gate.sh}:13--14). Row 621,
+\texttt{PF.\allowbreak Ch12Ch13Ch28Ch34\allowbreak PhysicsDefects}: \texttt{PRISTINE}. Row 656,
+\texttt{PF.\allowbreak Consciousness.\allowbreak Ch12MassIITBridge}: \texttt{PRISTINE}. Row 657,
+\texttt{PF.\allowbreak Consciousness.\allowbreak Ch12QFTLagrangian}: \texttt{FAILED}, failed criteria
+\texttt{(d2),(e)} --- three dead structure fields and an unwitnessed
+\texttt{Prop}. Criterion (b) is not among its failures, but that module is
+\emph{not} pristine and is not called so below. The dated findings are from
+\nolinkurl{codex/CHAPTER_AUDIT_LEDGER_2026-10-05.md}, which carries the four
+arithmetic items for this chapter in its S3 and S4 tables.
+
+\subsection*{R12.1 --- one symbol carried two masses 32 orders apart}
+
+\textbf{Published statements.} Three sites. The mass bullet of the term-by-term
+explanation:
+{\footnotesize
+\begin{verbatim}
+\item Mass related to crystallization: $m_C \sim \sqrt{1 - 0.95} \cdot M_{\text{Planck}}$
+\end{verbatim}
+}
+\noindent and, inside the phase-transition corollary and again inside the
+interference proposition:
+\begin{quote}
+``For $g_C \sim 0.1$ and $m_C \sim 10^{-5} \, \text{eV}$ (neutrino mass scale):''
+
+``For $m_C \sim 10^{-5} \, \text{eV}$:''
+\end{quote}
+
+\textbf{The defect.} $\sqrt{1-0.95}\cdot M_{\text{Planck}} = 2.7 \times 10^{18}$
+GeV. The predictions two sections later use $10^{-5}$ eV $= 10^{-14}$ GeV. The
+ratio is $2.7 \times 10^{32}$, and the published text wrote $m_C$ for both. The
+Lean companion had already separated them --- \texttt{mC\_UV\_GeV} $=
+2.7\mathrm{e}18$ and \texttt{mC\_IR\_GeV} $= 1.0\mathrm{e}{-14}$,
+\texttt{Ch12QFT\allowbreak Lagrangian.lean}:88 and :96 --- and proves the separation
+(\texttt{mC\_UV\_gt\_mC\_IR}:118) and the span
+(\texttt{m\_C\_ratio\_\allowbreak thirty\_two\_OoM}:138, giving $10^{31} <
+m_C^{\text{UV}}/m_C^{\text{IR}} < 10^{33}$; and \texttt{log\_mC\_\allowbreak ratio\_bracket}:224,
+$70 < \log(\cdot) < 80$, the true value $74.68$). The relation that would join
+the two is \texttt{Dimensional\allowbreak Transmutation\allowbreak Bridge}:217, and it is a
+\texttt{def \ldots : Prop}, not a theorem: the file's own docstring calls it ``a
+\textbf{consistency relation, not a first-principles derivation}'' whose
+``exact matching procedure remains open''. It is discharged for no parameters
+at all, which is why that module is the one the sweep marks \texttt{FAILED} on
+criterion (e). Ledger S3, row \texttt{12 | :114 vs :333}, 2026-10-05.
+
+\textbf{What the text says now.} The bullet names $m_C^{\text{UV}}$, gives its
+value as $2.7 \times 10^{18}$~GeV, says the predictions below use a second
+$m_C^{\text{IR}} \sim 10^{-5}$~eV 32 orders lower, and says that the two being
+one field's mass is \textbf{hypothesis}. The two prediction sites carry
+$m_C^{\text{IR}}$. Nothing else changes; the closed form itself is proved ---
+$m_C/M_{\text{Planck}} = 1/(2\sqrt5) = 1/(4\varphi-2)$,
+\texttt{mass\_ratio\_eq\_\allowbreak inv\_two\_sqrt\_five},
+\texttt{PF/\allowbreak Consciousness/\allowbreak Ch12MassIITBridge.lean}:104, module \texttt{PRISTINE}.
+
+\subsection*{R12.2 --- the field strength tensor was not antisymmetric}
+
+\textbf{Published statements.} The whole of the construction, reproduced:
+\begin{quote}
+``The consciousness field strength tensor is:''
+\end{quote}
+\[
+F^{\mu\nu\rho\sigma}_C = \partial^\mu C^{\nu\rho} - \partial^\nu C^{\mu\rho} + \partial^\rho C^{\mu\nu} - \partial^\sigma C^{\nu\rho}
+\]
+\begin{quote}
+``This is antisymmetric in the first pair $(\mu, \nu)$ and second pair $(\rho, \sigma)$:''
+\end{quote}
+\[
+F^{\mu\nu\rho\sigma}_C = -F^{\nu\mu\rho\sigma}_C = -F^{\mu\nu\sigma\rho}_C
+\]
+\begin{quote}
+``The kinetic term contracts:''
+
+``This ensures positive energy density (kinetic energy $\geq 0$) and proper Lorentz covariance.''
+\end{quote}
+
+\textbf{The defect.} The displayed tensor does not have the antisymmetry
+asserted on the line between the two displays. Send $\mu \leftrightarrow \nu$:
+the first two terms exchange and flip sign, as required; the third term becomes
+$\partial^\rho C^{\nu\mu}$, which by the chapter's own symmetry condition
+$C^{\mu\nu} = C^{\nu\mu}$ (Definition \ref{def:consciousness-field}) is
+$\partial^\rho C^{\mu\nu}$ again --- unchanged, not negated. The fourth term
+maps to $\partial^\sigma C^{\mu\rho}$, which is not a term of $-F$ either. The
+index structure is not balanced to begin with: $\rho$ appears in three terms and
+$\sigma$ in one. The same object is written in Definition
+\ref{def:consciousness-lagrangian} as $\partial^\mu C^{\nu\rho} - \partial^\nu
+C^{\mu\rho} + \ldots$, with the ellipsis conceding that the expression is
+incomplete; the construction block then presented the four terms as finished.
+The closing sentence is a second, independent claim: a four-index contraction
+against an indefinite metric is not sign-definite term by term, and no
+positivity argument appears anywhere in the chapter.
+
+\textbf{What the text says now.} The block opens by taking the two pair
+antisymmetries as \textbf{hypothesis}, states that no expression in $\partial C$
+carrying them is constructed here, and points at the ellipsis in Definition
+\ref{def:consciousness-lagrangian}; the index analysis stays here, where it
+belongs. The contraction display is unchanged and the kinetic term is
+unchanged. The last sentence now separates the two claims: Lorentz covariance
+follows from the index structure, positivity of the kinetic energy density is
+not established here. The withdrawn displays are above. The Lean companion
+formalizes none of this: ``Full tensor-calculus formalization of
+\texttt{F\^{}}$\mu\nu\rho\sigma$, \texttt{D\_}$\mu$, \texttt{G\_}$\mu\nu$'' is
+the first item on its capstone's own list of what the bundle does not contain
+(\texttt{Ch12QFT\allowbreak Lagrangian.lean}:386).
+
+\subsection*{R12.3 --- the propagator was printed as a theorem}
+
+\textbf{Published statement.} The theorem header:
+{\footnotesize
+\begin{verbatim}
+\begin{thm}[Consciousness Propagator]\label{thm:consciousness-propagator}
+\end{verbatim}
+}
+
+\textbf{The defect.} Nothing derives either display from the Lagrangian --- the
+chapter states them and moves on --- and the second display ends in ``$+$ gauge
+terms''. What the companion carries is the pole locus and only that:
+\texttt{PropagatorPoleAt c k\_sq := k\_sq = c.m\_C\^{}2}, a definition
+(\texttt{Ch12QFT\allowbreak Lagrangian.lean}:325), whose accompanying
+\texttt{propagator\_pole\_\allowbreak on\_shell}:328 is closed by \texttt{rfl} --- it
+restates the definition at its own argument and carries no information about any
+two-point function.
+
+\textbf{What the text says now.} The header reads ``Consciousness Propagator ---
+hypothesis'', the \texttt{\textbackslash label} is unchanged so every
+cross-reference still resolves, and a closing sentence names both displays as
+hypothesis and says what the companion actually holds. Both displays are
+retained.
+
+\subsection*{R12.4 --- the Feynman rules were printed as a theorem}
+
+\textbf{Published statement.} The theorem header:
+{\footnotesize
+\begin{verbatim}
+\begin{thm}[Feynman Rules for Consciousness Interactions]\label{thm:feynman-rules}
+\end{verbatim}
+}
+
+\textbf{The defect.} The three vertices are transcribed from the interaction
+terms of Definition \ref{def:consciousness-lagrangian}; no derivation is given,
+and the companion contains no vertex, no amplitude and no cross-section ---
+``Cross-section / scattering computations'' is the last item on its capstone's
+list of exclusions (\texttt{Ch12QFT\allowbreak Lagrangian.lean}:391). A separate arithmetic
+defect inside this same theorem is R12.5.
+
+\textbf{What the text says now.} The header reads ``\ldots{} --- hypothesis'',
+the label is unchanged, and one sentence after the enumerated vertices records
+that they are written down rather than derived and that none is formalized. All
+three vertices are retained.
+
+\subsection*{R12.5 --- a pairing factor that is not what the formula gives}
+
+\textbf{Published statement.}
+\begin{quote}
+``This has $4!/(2!)^4 = 3$ independent contractions.''
+\end{quote}
+
+\textbf{The defect.} $4!/(2!)^4 = 24/16 = 3/2$. Proved:
+\texttt{pairing\_factor\_\allowbreak mismatch},
+\texttt{PF/\allowbreak Ch12Ch13Ch28Ch34\allowbreak PhysicsDefects.lean}:152, module \texttt{PRISTINE}
+(sweep row 621), which states both $24/16 = 3/2$ and $24/16 \neq 3$. The count
+$3$ is right --- there are three ways to split four objects into two unordered
+pairs --- and the formula that gives it is $4!/(2^2\cdot 2!)$, proved as
+\texttt{correct\_pairing\_formula}:157. Only the denominator was wrong.
+
+\textbf{What the text says now.} ``This has $4!/(2^2 \cdot 2!) = 3$ independent
+contractions.'' The value is untouched; so is everything downstream of it.
+
+\subsection*{R12.6 --- the RG flow was printed as a theorem, and the asymptotic-freedom condition was misstated}
+
+\textbf{Published statements.} The theorem header,
+{\footnotesize
+\begin{verbatim}
+\begin{thm}[Renormalization Group Flow for Consciousness]\label{thm:consciousness-rg}
+\end{verbatim}
+}
+\noindent its closing line,
+{\footnotesize
+\begin{verbatim}
+where $b_0 = \frac{11N_c - 2N_f}{12\pi} > 0$, implying \textbf{asymptotic freedom}.
+\end{verbatim}
+}
+\noindent and, in Step 5 of the derivation block:
+\begin{quote}
+``For consciousness field with gauge group structure, explicit calculation yields:''
+
+``With $N_c$ (number of consciousness "colors") $> 2N_f$ (number of matter fermions), we have $b_0 > 0$, confirming asymptotic freedom.''
+\end{quote}
+
+\textbf{Two defects.} First, the ``explicit calculation'' is not in the chapter
+or anywhere else in the corpus; the five steps above it set up dimensional
+regularization and then assert the coefficient. The three $\beta$-functions are
+likewise asserted. The companion formalizes the coefficient's \emph{sign} and
+nothing else, and lists ``RG-flow integration'' among the exclusions
+(\texttt{Ch12QFT\allowbreak Lagrangian.lean}:389).
+
+Second, and this one is a plain error of transcription: the stated condition is
+$N_c > 2N_f$ and the condition is $11N_c > 2N_f$. Proved:
+\texttt{asymp\_freedom\_iff}, \texttt{Ch12MassIITBridge.lean}:183,
+$0 < b_0 \iff 11N_c > 2N_f$, in the module that is \texttt{PRISTINE} at sweep
+row 656. (The
+same statement is restated as \texttt{b\_0\_pos\_iff} at
+\texttt{Ch12QFT\allowbreak Lagrangian.lean}:175, which the file's own docstring
+describes as mirroring it; that module is the \texttt{FAILED} one, so the
+pristine twin is what is cited.) The witnesses settle which inequality is meant:
+$N_c = 3, N_f = 1$ (\nolinkurl{trinification_asymp_free},
+\texttt{Ch12QFT\allowbreak Lagrangian.lean}:185) satisfies both, but
+$N_c = 3, N_f = 16$ --- the full Standard Model fermion count, proved at
+\texttt{Ch12MassIITBridge.lean}:194 as
+\texttt{consciousness\_color\_\allowbreak trinification\_asymp\_free}
+--- gives $11\cdot 3 - 2\cdot 16 = 1 > 0$
+while $3 > 32$ is false. The published condition therefore excludes the
+chapter's own physically interesting case.
+
+\textbf{What the text says now.} The header reads ``\ldots{} --- hypothesis'' and
+the label is unchanged. The closing line states the $\beta$-functions as
+hypothesis and the sign condition as the one proved thing, citing
+\texttt{asymp\_freedom\_iff}. Step 5's lead-in says the coefficient is \emph{taken}
+to be that value; its conclusion now reads $11N_c > 2N_f$ and names the witness
+that distinguishes the two inequalities. The displayed $b_0$ is unchanged, and
+so is the conclusion $b_0 > 0$ at the chapter's own gauge content.
+
+\subsection*{R12.7 --- the crystallization energy exceeded its own input mass}
+
+\textbf{Published statements.} The corollary header,
+{\footnotesize
+\begin{verbatim}
+\begin{corollary}[Consciousness Phase Transition]\label{cor:consciousness-phase-transition}
+\end{verbatim}
+}
+\noindent and its numerical conclusion:
+\begin{quote}
+``For $g_C \sim 0.1$ and $m_C \sim 10^{-5} \, \text{eV}$ (neutrino mass scale):''
+\end{quote}
+\[
+E_{\text{crystallization}} \sim 1 \, \text{eV}
+\]
+\begin{quote}
+``This is the energy scale of biochemistry—exactly where life emerges!''
+\end{quote}
+
+\textbf{The defect.} The chapter's own relation is $E_{\text{crystallization}}
+\sim m_C e^{-1/b_0 g_C^2}$ and the chapter's own Theorem
+\ref{thm:consciousness-rg} has $b_0 > 0$. For $x > 0$, $e^{-x} < 1$, so the
+output is strictly \emph{below} the input mass for every positive $b_0$ and
+every nonzero coupling. The claimed $1$ eV is $10^5$ times an input of $10^{-5}$
+eV: an exponential suppression cannot amplify, so no choice of parameters within
+the chapter's own sign conventions reaches it. Proved:
+\texttt{crystallization\_\allowbreak below\_input},
+\texttt{PF/\allowbreak Ch12Ch13Ch28Ch34\allowbreak PhysicsDefects.lean}:136 ($0 < m_C$, $0 < x$
+$\Rightarrow m_C e^{-x} < m_C$), on \texttt{exp\_neg\_lt\_one}:127, with the
+chapter's own figures put in at \nolinkurl{claimed_energy_exceeds_input}:143.
+Module \texttt{PRISTINE}, sweep row 621. Recomputed for this revision: over
+$b_0 \in [0.01, 5]$ at $g_C = 0.1$ the right-hand side is maximal at the
+endpoint and equals $2.1 \times 10^{-14}$ eV; at $N_c = 3, N_f = 1$, where
+$b_0 = 31/(12\pi) = 0.822$, it is $1.5 \times 10^{-58}$ eV; at $N_c = 3,
+N_f = 16$, where $b_0 = 1/(12\pi) = 0.0265$, it is $10^{-1642}$ eV.
+Reaching $3.7 \times 10^{-6}$ eV --- still below the input --- would take
+$b_0 = 100$. Ledger, 2026-10-05: this is the campaign's ``impossible-direction''
+class.
+
+\textbf{What the text says now.} The header reads ``Consciousness Phase
+Transition --- hypothesis'' and the label is unchanged; the phase transition
+itself is asserted, and the companion's \texttt{E\_crystallization}:336 is a
+definition of which only positivity is proved
+(\texttt{E\_crystallization\allowbreak \_pos}:341). The relation display and the
+weak-to-strong-coupling sentence are unchanged. The numerical display now reads
+$E_{\text{crystallization}} < m_C^{\text{IR}} \sim 10^{-5}$ eV, with the reason,
+the theorem name, and the two recomputed values. The biochemistry sentence is
+\emph{withdrawn} and is quoted above: the coincidence it rests on is not
+available from this formula at these inputs, and this revision writes no
+replacement claim for it.
+
+\subsection*{R12.8 --- unitarity was printed as a theorem with a proof under it}
+
+\textbf{Published statements.} The theorem header and the opening of the proof:
+{\footnotesize
+\begin{verbatim}
+\begin{thm}[Unitarity of Consciousness Interactions]\label{thm:consciousness-unitarity}
+\begin{proof}
+\end{verbatim}
+}
+
+\textbf{The defect.} The four steps under \texttt{proof} use
+$\mathcal{H}_{\mathcal{T}_\infty}$, the amplitudes $S_{m\alpha}$ and a sum over
+$\mathcal{T}_\infty$ states, none of which the chapter defines; Step 2 asserts
+the normalisation it is meant to establish. In the companion,
+\texttt{UnitarityProp c := 0 $\le$ c.lambda $\lor$ c.lambda < 0}
+(\texttt{Ch12QFT\allowbreak Lagrangian.lean}:363) --- a disjunction true of every real
+number, discharged by \texttt{unitarity\_holds\allowbreak \_trivially}:366 with
+\texttt{le\_or\_lt}. It is labelled a placeholder in its own docstring and
+carries no unitarity content whatever, and ``Full S-matrix unitarity extending
+to \texttt{T\_}$\infty$ states'' is on the capstone's exclusion list
+(:388). A \texttt{Prop} that every instance satisfies cannot distinguish a
+unitary theory from a non-unitary one.
+
+\textbf{What the text says now.} The header reads ``\ldots{} --- hypothesis'',
+the label is unchanged, and the environment opens as
+\texttt{\textbackslash begin\{proof\}[Sketch --- hypothesis]} with one sentence
+naming the three undefined objects and the tautology. All four steps, all five
+displays and the \texttt{keyidea} box that follows are retained verbatim; the
+chapter's reading of the open-system argument is not withdrawn, only its status
+as a proof.
+
+\subsection*{R12.9 --- microcausality was printed as a theorem}
+
+\textbf{Published statement.} The theorem header:
+{\footnotesize
+\begin{verbatim}
+\begin{thm}[Microcausality of Consciousness Field]\label{thm:microcausality}
+\end{verbatim}
+}
+
+\textbf{The defect.} $[C^{\mu\nu}(x), C^{\rho\sigma}(y)] = 0$ at spacelike
+separation is an \emph{axiom} of quantum field theory, imported here for
+$C^{\mu\nu}$, not a consequence of anything in this chapter. The companion says
+so and encodes the placeholder: \texttt{MicrocausalityProp c := 0 < c.m\_C},
+with the in-line comment ``placeholder structural witness; full content is the
+commutator-vanishing axiom of QFT'' (\texttt{Ch12QFT\allowbreak Lagrangian.lean}:355--356),
+and ``Operator-valued-distribution microcausality'' on the exclusion list
+(:387).
+
+\textbf{What the text says now.} The header reads ``\ldots{} --- hypothesis'',
+the label and the commutator display are unchanged, and a sentence after the
+environment records that the identity is assumed rather than derived and names
+the placeholder. The objection-and-answer paragraph that follows is retained:
+it is a correct statement about what microcausality \emph{would} give, and it is
+now plainly downstream of an assumption.
+
+\subsection*{R12.10 --- the psychon cross-section, and the collider claim}
+
+\textbf{Published statements.}
+\[
+\sigma \sim 10^{-15} \, \text{pb}
+\]
+\begin{quote}
+``This is at the edge of LHC sensitivity\cite{atlas2012,cms2012,aad2015} but potentially detectable in future colliders.''
+\end{quote}
+\noindent and, in the Conclusion:
+{\footnotesize
+\begin{verbatim}
+\item Particle excitations (psychons) producible at colliders
+\end{verbatim}
+}
+
+\textbf{The defect.} The chapter's own formula is $\sigma \sim g_{\psi
+C}^2\alpha/s$. At $g_{\psi C} = 10^{-6}$, $\alpha = 1/137$ and $s = 10^6$
+GeV$^2$ this is $7.30 \times 10^{-21}$ GeV$^{-2}$; at $1$ GeV$^{-2} = 3.894
+\times 10^8$ pb that is $2.84 \times 10^{-12}$ pb, not $10^{-15}$ --- high by a
+factor of $2842$, three and a half orders. Proved:
+\texttt{cross\_section\_bracket},
+\texttt{PF/\allowbreak Ch12Ch13Ch28Ch34\allowbreak PhysicsDefects.lean}:172, bracketing
+\texttt{crossSectionPb} $= 3894\cdot10^5/(137\cdot10^{18})$ strictly between
+$2.8\times10^{-12}$ and $2.9\times10^{-12}$; and
+\texttt{cross\_section\_\allowbreak exceeds\_claim}:178, which puts it above $2000$ times
+the printed figure. Module \texttt{PRISTINE}, sweep row 621. The correction
+moves the number \emph{up}, and the sensitivity claim fails under either value:
+at an integrated luminosity of $300\,\text{fb}^{-1} = 3\times10^5$ pb$^{-1}$,
+$2.84\times10^{-12}$ pb is $8.5\times10^{-7}$ expected events. Ledger S3, row
+\texttt{12 | :432, :459}.
+
+\textbf{What the text says now.} The display reads $\sigma \sim 2.8 \times
+10^{-12}$ pb. The sentence under it gives the expected event count at
+$300\,\text{fb}^{-1}$ and states that this is not detectable at the LHC; the
+published sentence is withdrawn and quoted above. Only the LHC figure is
+computed here, and the text claims nothing beyond it --- under $\sigma \propto
+1/s$ a lower-energy machine gives a \emph{larger} cross-section ($3.4 \times
+10^{-10}$ pb at $\sqrt{s} = 91$ GeV), so ``future colliders'' is not a weaker
+case than the LHC and cannot be dismissed by this calculation.
+The Conclusion bullet now carries the cross-section and the same verdict. The
+formula, the three production channels and the proposition itself are unchanged.
+
+\subsection*{R12.11 --- the interference fringe spacing, and the cortical-column claim}
+
+\textbf{Published statements.}
+\[
+\Delta x \sim 10 \, \mu\text{m}
+\]
+\begin{quote}
+``This is the scale of cortical columns—potentially detectable in high-resolution brain imaging!''
+\end{quote}
+
+\textbf{The defect.} The chapter's own formula is $\Delta x \sim \lambda_C/2 =
+\pi\hbar/(m_C c)$. With $\hbar c = 1.9733 \times 10^{-7}$ eV$\cdot$m and $m_C =
+10^{-5}$ eV that is $\pi \cdot 1.9733\times10^{-2}$ m $= 6.20 \times 10^{-2}$ m
+--- $6.2$ cm, not $10$ $\mu$m, a factor of $6199$. Proved:
+\texttt{fringe\_spacing\_bracket},
+\texttt{PF/\allowbreak Ch12Ch13Ch28Ch34\allowbreak PhysicsDefects.lean}:197, bracketing
+\texttt{fringeSpacingM} $= \pi\cdot 19732836/10^9$ strictly between $0.061$ and
+$0.063$ m against $\pi$'s own certified bounds; and
+\texttt{fringe\_spacing\_\allowbreak exceeds\_claim}:207, which puts it above $1000$ times
+the printed $10^{-5}$ m. Module \texttt{PRISTINE}, sweep row 621. A cortical
+column is of order $0.5$ mm, so $6.2$ cm is two orders above it and of order the
+head; the imaging claim does not survive the arithmetic in either direction.
+
+\textbf{What the text says now.} The display is written out as $\Delta x = \pi
+\hbar c/(m_C^{\text{IR}} c^2) \sim 6.2$ cm, so the constants that produce it are
+on the page. The sentence under it states the comparison to the
+cortical-column scale and withdraws the imaging signature; the published
+sentence is quoted above. The three proposed observables (EEG phase
+correlations, BOLD oscillations, behavioural statistics) are unchanged.
+
+\subsection*{R12.12 --- the chapter said it had constructed the complete theory}
+
+\textbf{Published statements.} Opening of ``What We Will Build'', and the first
+line of the Conclusion:
+\begin{quote}
+``In this chapter, we construct the complete quantum field theory of consciousness:''
+
+``We have constructed the complete quantum field theory of consciousness:''
+\end{quote}
+
+\textbf{The defect.} The same sentence twice, and ``complete'' is contradicted by
+the companion's own scope statement quoted at the head of this part: definitions
+for the constants, named \texttt{Prop}s for the claims, and an explicit list of
+seven things the bundle does not contain
+(\texttt{Ch12QFT\allowbreak Lagrangian.lean}:385--391). Of the five Conclusion bullets,
+three restate claims this revision has relabelled (R12.4, R12.8, R12.9), one
+rests on a tensor that is not constructed (R12.2), and one states a
+$\beta$-function that is asserted rather than derived (R12.6). The capstone
+\texttt{ch12\_qft\_\allowbreak lagrangian\_capstone}:392 is a conditional with five
+hypotheses --- $0 < m_C$, $0 < N_c$, $0 < N_f$, $\kappa \neq 0$, $11N_c > 2N_f$
+--- and its conclusion is the conjunction of the mass brackets, the $b_0$ sign,
+the $1/(2\sqrt5)$ identity, positivity of $E_{\text{crystallization}}$ and the
+pole locus. That is the whole of what is established.
+
+\textbf{What the text says now.} The intro sentence reads ``we set out a quantum
+field theory of consciousness term by term. The field content, the Lagrangian
+and the five results below are \textbf{hypothesis}''. The Conclusion opens ``We
+have set out a quantum field theory of consciousness --- its terms, and what is
+and is not established'', and each of the five bullets carries its own
+\textbf{hypothesis} label with the proved residue named where there is one. Both
+published sentences are quoted above. The five bullets, the four-item prediction
+list and the author's closing lines are retained; ``This is not philosophy. This
+is calculable, testable physics'' and ``All testable. All falsifiable. All
+physics'' are the author's voice and stand.
+
+\subsection*{R12.13 --- verification status of this chapter}
+
+Read on 2026-12-18 from the kernel and the two dated instruments, not from the
+chapter's prose.
+
+\begin{itemize}
+\item \textbf{PROVED (three-axiom bar).} The four arithmetic findings behind
+  R12.5, R12.7, R12.10 and R12.11, all in
+  \texttt{PF/\allowbreak Ch12Ch13Ch28Ch34\allowbreak PhysicsDefects.lean}, module \texttt{PRISTINE} at
+  sweep row 621, whose \texttt{\#print axioms} block is live in the source at
+  lines 337--354 rather than commented out. What they establish is that the
+  published numbers were wrong; none of them bears on whether a consciousness
+  field exists.
+\item \textbf{PROVED (three-axiom bar).} $m_C/M_{\text{Planck}} =
+  \sqrt{1-0.95} = 1/(2\sqrt5) = 1/(4\varphi-2)$
+  (\texttt{mass\_ratio\_eq\_\allowbreak inv\_two\_sqrt\_five},
+  \texttt{Ch12MassIITBridge.lean}:104, \texttt{PRISTINE} at row
+  656). This is an algebraic identity on $\sqrt5$, downstream of the input
+  $0.95$; it derives neither the threshold nor the mass.
+\item \textbf{PROVED (three-axiom bar).} $0 < b_0 \iff 11N_c > 2N_f$, and
+  $0 < b_0$ at $N_c = 3, N_f = 16$ (\texttt{asymp\_freedom\_iff} and
+  \texttt{consciousness\_color\_\allowbreak trinification\_asymp\_free},
+  \texttt{PF/\allowbreak Consciousness/\allowbreak Ch12MassIITBridge.lean}:183
+  and :194, \texttt{PRISTINE} at row 656). It is arithmetic on an asserted
+  one-loop coefficient, so the sign result inherits that assumption.
+\item \textbf{HYPOTHESIS, not derived.} The Lagrangian, the field-strength
+  tensor, the propagator, the three vertices, the three $\beta$-functions,
+  unitarity, microcausality and the phase transition --- R12.2, R12.3, R12.4,
+  R12.6, R12.7, R12.8, R12.9. Each is a named \texttt{Prop} or a definition in
+  the companion, two of them (\texttt{UnitarityProp},
+  \texttt{MicrocausalityProp}) tautological or placeholder, and the companion
+  lists seven exclusions of its own.
+\item \textbf{OPEN, and named as open in the kernel.} The relation between
+  $m_C^{\text{UV}}$ and $m_C^{\text{IR}}$. \texttt{Dimensional\allowbreak Transmutation\allowbreak Bridge}
+  (\texttt{Ch12QFT\allowbreak Lagrangian.lean}:217) is a \texttt{Prop} discharged for no
+  parameters; its docstring calls the matching procedure open. R12.1.
+\item \textbf{NOT PRISTINE.} \texttt{PF.\allowbreak Consciousness.\allowbreak Ch12QFTLagrangian}, sweep
+  row 657: \texttt{FAILED}, criteria \texttt{(d2),(e)} --- three dead fields of
+  \texttt{ConsciousnessCouplings} (\texttt{lambda}, \texttt{g\_psiC},
+  \texttt{kappa}) and an unwitnessed \texttt{Prop}. Its theorems are cited above
+  by name; the module is not cited as pristine. The two dead couplings are
+  precisely $\lambda$ and $g_{\psi C}$, the two the chapter's own predictions
+  turn on.
+\item \textbf{UNCHECKED, and reported rather than changed.} The status glyph
+  $\otimes$ \textit{Computed} on the Bell-test alignment section: no computation
+  of $R_f(\alpha,s)$ against CHSH data was located in the corpus for it. The
+  glyph is part of the author's own status legend and this revision does not
+  touch the legend.
+\item \textbf{STALE CITATION, in the Lean and not in the book.} The companion's
+  header cites a Ch 12 ``Remark \texttt{mc-uv-ir-bridge}'', an ``eq. 12'' and a
+  ``line 120'' that the published chapter does not contain, and attributes
+  $g_C \approx 0.23$ to it where the chapter says $g_C \sim 0.1$. The chapter is
+  not the defective side here and nothing in it was changed on this account.
+\end{itemize}

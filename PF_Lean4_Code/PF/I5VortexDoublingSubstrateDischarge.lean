@@ -153,7 +153,20 @@ theorem substrate_I5_via_Z_cascade :
     The substrate's I5 content behind Problem 2: there exist positive
     real coupling constants α_NS and α_BSD, and a natural-number
     vortex-doubling cascade count Z, such that α_NS = Z · α_BSD and
-    Z = 2. -/
+    Z = 2. 
+    SCOPE (2026-12-17, vacuity gate). Shape (iii), the sharpest case in the
+    family: the `Prop` mentions NO substrate object at all. `∃ aNS aBSD Z,
+    aNS = (Z : ℝ) * aBSD ∧ Z = 2` is satisfied by `aBSD = 1, aNS = 2, Z = 2`, so
+    nothing ties `aNS` to `substrate_alpha_skeleton 8` or `aBSD` to
+    `substrate_alpha_skeleton 6`.
+
+    The non-definitional fact lives in the DISCHARGE, not in the `Prop`:
+    `substrate_alpha_skeleton 8 = 2 * substrate_alpha_skeleton 6`, i.e.
+    `3π/2 = 2·(3π/4)`. Those are two separate arms of the α-table and nothing in
+    the table's construction forces them into ratio 2, so that relation carries
+    content -- elementary, but content. A `Prop` carrying the I5 claim would have
+    to require it; this one does not. -/
+-- VACUITY BANNER: typed citation carrier, no mathematical content.
 def I5VortexDoublingConjecture : Prop :=
   ∃ (aNS aBSD : ℝ) (Z : ℕ),
     aNS = (Z : ℝ) * aBSD ∧ Z = 2

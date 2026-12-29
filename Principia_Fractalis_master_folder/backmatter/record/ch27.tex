@@ -1,0 +1,42 @@
+\section*{Chapter 27 --- Dark Energy and Hubble Expansion}
+
+Chapters~\ref{ch:dark-energy-expansion}, \ref{ch:early-universe} and
+\ref{ch:observational-tests} shared one headline figure between them, and that
+figure is what these three entries withdraw. The datasets, the $\chi^2$ values
+and the ordering they establish are untouched.
+
+\subsection*{R27.1 --- the boxed $\Delta\chi^2$ carried a percentage that does not follow from it}
+
+\textbf{Published statements.} Six sites in this chapter carried the figure:
+\begin{quote}
+``Present the 94.3\% better fit to observational data'' (chapter objectives);
+the subsection heading ``The 94.3\% Improvement''; the boxed
+$\Delta \chi^2 = 687.3 - 354.2 = 333.1$ \emph{(94.3\% better)}; ``Percentage
+improvement: $(333.1 / 354.2) \times 100\% = 94.0\%$''; ``Accounting for reduced
+degrees of freedom (2 extra parameters: $f_{\mathcal{C}}, z_*$), adjusted
+improvement: 94.3\%.''; and ``\textbf{Observational fit}: 94.3\% better
+$\chi^2$ than standard $\Lambda$CDM ($p < 10^{-50}$)''.
+\end{quote}
+
+\textbf{The defect.} The boxed equation attaches a percentage to a difference of
+two $\chi^2$ values with no adjustment step of any kind between them, and the
+percentage it attaches is not the one the chapter itself computes forty lines
+later. $94.3\%$ cannot be an adjusted version of anything here: the unpenalised
+ratio $\Delta\chi^2/\chi^2_{\text{mod}} = 333.1/354.2 = 94.043\%$ is already
+\emph{below} it, and penalising a model for extra parameters moves the figure
+down, never up. The full account, with the kernel evidence and the inputs
+$94.3\%$ would have required, is R29.1.
+
+\textbf{Disposition.} The percentage is removed from the box; the box keeps
+$\Delta\chi^2 = 687.3 - 354.2 = 333.1$, which is Lean-checked
+(\nolinkurl{lambdaCDM_chi2_improvement}). The heading becomes ``The
+Goodness-of-Fit Improvement''. The percentage at the end of the proof is
+restated on the normalisation Chapter~\ref{ch:observational-tests} uses for
+every per-dataset figure, $\Delta\chi^2/\chi^2_{\Lambda\text{CDM}} =
+333.1/687.3 = 48.5\%$, and the ``adjusted improvement'' sentence is replaced by
+the reason no such figure exists. The ordering itself,
+$\chi^2_{\text{mod}} < \chi^2_{\Lambda\text{CDM}}$, is proved in the kernel
+(\nolinkurl{framework_chi2_lt_lambdaCDM},
+\nolinkurl{PF/Cosmology/LambdaCDMRebuttalEnergyConservation.lean}) and is not in
+question anywhere in this revision.
+

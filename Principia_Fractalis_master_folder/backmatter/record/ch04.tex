@@ -1,0 +1,385 @@
+\section*{Chapter 4 --- The Timeless Field}
+
+The substrate chapter. Its central definition was wrong in a way that made the
+defined object empty, and the repair is the reason this revision exists: the
+object the corpus actually proves theorems about is not the object the chapter
+defined.
+
+\subsection*{R4.1 --- the projective limit, as defined, is the zero object}
+
+\textbf{Published definition.} \emph{The Timeless Field is the projective
+limit} $\mathcal{T}_\infty = \varprojlim_k (\mathcal{N}(\mathcal{H}_k)
+\otimes_{\min} F_\alpha)$, \emph{explicitly}
+$\{(a_k) : a_k \in A_k,\ \phi_{k,k'}(a_{k'}) = a_k \text{ for all } k|k'\}$,
+with the connecting morphisms of Definition~\ref{def:connecting-morphisms}
+running \emph{downward}, $\phi_{k,k'} : A_{k'} \to A_k$.
+
+\textbf{Defect.} That object is $\{0\}$. On $K_0$ the downward system is
+$\mathbb{Z} \xleftarrow{\times 3} \mathbb{Z} \xleftarrow{\times 3} \cdots$, so
+compatibility gives $a_k = 3a_{k+1}$, hence $a_0 = 3^k a_k$ for every $k$; an
+integer divisible by every power of $3$ is zero, so $a_0 = 0$, and the same at
+every index kills the whole sequence. Checked by hand for this edition and
+machine-checked in \nolinkurl{PF/Ch01Ch03Ch04Ch06FoundationDefects.lean} as
+\nolinkurl{inverse_limit_gives_divisibility} ($a_0 = 3^k a_k$),
+\nolinkurl{divisible_by_all_powers_is_zero} and
+\nolinkurl{inverse_limit_collapses_everywhere}. That module is imported at
+\texttt{PF.lean} line 1414, so the result is inside the gated build closure.
+
+\textbf{What is \emph{not} withdrawn.} $K_0(\mathcal{T}_\infty) \cong
+\mathbb{Z}[1/3]$ and $K_1(\mathcal{T}_\infty) \cong 0$ are standard for the UHF
+algebra $M_{3^\infty}$ and remain correct. The error is the direction:
+$\mathbb{Z}[1/3]$ is the \emph{direct} limit of the same arrows, and the direct
+limit is what the corpus formalizes (monotone inclusions,
+\texttt{tower\_mono}, \texttt{tower\_dense}).
+
+\textbf{Revised to.} $\mathcal{T}_\infty$ is now defined as the norm closure of
+the increasing union $\bigcup_k A_k$ under the unital embeddings
+$a \mapsto a \otimes 1_3$ --- the UHF algebra $M_{3^\infty}$ --- with the
+collapse of the old definition recorded in the chapter as
+Remark~\ref{rem:limit-direction}.
+
+\subsection*{R4.2 --- faithfulness of the trace was asserted in passing}
+
+Published: \emph{``This limit exists due to compatibility and defines a faithful
+trace.''} Faithfulness is not a corollary of compatibility; it is the deep part,
+equivalent to the $C^*$-simplicity of $\mathcal{T}_\infty$ (Glimm 1960). It is
+now a machine-verified unconditional theorem ---
+\texttt{UHF\_trace\_faithful} in \nolinkurl{PF/SubstrateSpectralBump.lean} and
+\nolinkurl{substrate_completion_simple_unconditional} in
+\nolinkurl{PF/SubstrateCompletionFaithful.lean} --- and the chapter now says so and
+sketches the conditional-expectation argument rather than asserting the
+conclusion in a subordinate clause.
+
+\subsection*{R4.3 --- ``dyadic rationals base-3''}
+
+Published: \emph{``$\mathbb{Z}[1/3] = \{m/3^k\}$ is the ring of dyadic
+rationals base-3.''} Self-contradictory: dyadic means base $2$. $\mathbb{Z}[1/3]$
+is the ring of \emph{triadic} rationals, $\mathbb{Z}$ localised at $3$.
+
+\subsection*{R4.4 --- nuclearity presented as established}
+
+Published: \emph{``Since each $A_k$ is nuclear and projective limits preserve
+nuclearity, $\mathcal{T}_\infty$ is nuclear''}, followed by a list of
+consequences (tensor uniqueness, approximability, amenability / Connes
+embedding), and a lemma deriving more from it. All of this is classical by
+reference and \textbf{none of it is machine-checked}, unlike the trace and
+simplicity results stated a few lines earlier. The chapter now marks the
+distinction at the point of use, because the two were presented as equals.
+
+\subsection*{R4.5 --- $\mathcal{M}^4 = \mathrm{Aut}/\mathrm{Aut}_0$ collapses as formalized}
+
+Published, in a display box: $\mathcal{M}^4 = \mathrm{Aut}(\mathcal{T}_\infty) /
+\mathrm{Aut}_0(\mathcal{T}_\infty)$, with the quotient said to remove gauge
+symmetry so that ``what's left is \emph{genuine} spacetime''.
+
+\textbf{Defect.} In the corpus the spacetime-emergence marker and the
+force-unification marker are the \emph{same proposition}:
+\nolinkurl{spacetimeEmergence_eq_forceUnification} proves
+$\texttt{SpacetimeEmergence} = \texttt{ForceUnification}$ by \texttt{rfl}, both
+being $\texttt{Nonempty}\,(\mathcal{T} \to \mathcal{T})$ and witnessed by the
+identity map. A proposition the identity satisfies distinguishes nothing, so the
+quotient carries no formal content. Unboxed, marked as a hypothesis, and the
+collapse stated.
+
+\subsection*{R4.6 --- the $F_\alpha$ tensor factor is inert}
+
+For fixed $(\alpha, n)$, $\mathcal{R}_f(\alpha, n)$ is a complex \emph{number},
+not an operator, so the $C^*$-algebra it generates is a subalgebra of
+$\mathbb{C}$ of dimension at most one
+(\nolinkurl{scalar_algebra_is_one_dimensional}). The factor was introduced to
+carry $\alpha$-dependence into every level and hence into $\mathcal{T}_\infty$;
+by that route it carries none, and the substrate is $M_{3^\infty}$ independently
+of $\alpha$. Recorded in the chapter at Remark~\ref{rem:falpha-inert}, because a
+reader meeting $F_\alpha$ in the definition will otherwise expect it to do work.
+
+\subsection*{R4.7 --- two carriers, one unproved equation apart}
+
+The boxed object was the projective limit; the kernel-verified $C^*$ results
+live on the metric completion of the \emph{inductive} limit. The two run in
+opposite directions and the corpus does not identify them by fiat. What is
+proved (\nolinkurl{PF/Referee/TimelessFieldCarrierBridge_2026_11_27.lean}) is
+that each element of the completion carries a level tower valued in $M_{3^k}$
+and that \texttt{levelTower\_injective} makes the tower determine the element,
+so the completion injects into the sequence space. Landing it in the projective
+limit needs exactly one equation, \nolinkurl{CarrierBridgeCompatibility}: that the
+connecting morphisms agree with the conditional expectations. The implication
+is proved; the equation is not. In any kernel-verified statement,
+``$\mathcal{T}_\infty$'' means the completion --- which, after R4.1, is also
+what the chapter now defines.
+
+\subsection*{R4.9 --- an unterminated environment in the published source}
+
+Found for this edition, and \textbf{pre-existing in the published file}: the
+definition \emph{Fractal Resonance Algebra}
+(\texttt{def:frac-res-algebra}) opens with \verb|\begin{defn}| and closes with
+\verb|\end{equation}|. A nesting walk pins it exactly --- at the line in
+question the innermost open environment is the \texttt{defn} opened six lines
+earlier, and that \texttt{defn} then stays open to the end of the file. The
+original file is itself unbalanced on this count (\texttt{defn} 9 begin / 8 end,
+\texttt{equation} 30 begin / 31 end); the imbalance was not introduced by this
+revision. Corrected to \verb|\end{defn}|.
+
+It is worth noting which definition this is: the $F_\alpha$ of R4.6, the factor
+that carries no content. The environment that failed to close is the one whose
+contents turn out to be inert.
+
+\subsection*{R4.8 --- verification status of this chapter}
+
+The status block the first revision pass bolted into the chapter body is
+reproduced here in full, unaltered. It is where several of the findings above
+were first recorded.
+
+\begin{quote}
+\par\medskip\noindent \textbf{Verification status (2026-11-27).}
+The chapter's principal claims, each checked against the Lean declaration it
+names. Two narrower ledgers already sit above and are not repeated here: the
+machine-verification status of Theorem~\ref{thm:existence-uniqueness}, and the
+referee scope of Theorem~\texttt{thm:ternary-net-axioms}.
+\begin{itemize}
+
+\item \textbf{PROVEN (kernel-verified)} --- the operator-algebraic core, on
+$\mathcal{T}_\infty$ in its completion form (Remark~\ref{rem:two-carriers}):
+faithfulness of the canonical trace, $C^*$-simplicity, uniqueness of the
+tracial state, and the \texttt{CStarAlgebra} instance. See the ledger above
+for the declaration names. This is the chapter's load-bearing
+result.
+
+\item \textbf{PROVEN (kernel-verified)} --- the ternary local net satisfies the
+Haag--Kastler axioms: \texttt{local\_commute}, \texttt{isotony},
+\texttt{region\_locality}, \texttt{additivity}, \texttt{net\_eq\_iSup\_finite}
+and \texttt{completeness}, bundled as
+\texttt{ternary\_net\_five\_axioms}, with covariance supplied separately. The
+referee-scope paragraph of \S\texttt{sec:emergent-locality} states the carrier
+qualifications and remains the accurate reading.
+
+\item \textbf{REFUTED / WITHDRAWN as a construction} --- the method of
+Definitions~\ref{def:connecting-morphisms} and~\ref{def:timeless-field}. The
+connecting maps are set to run \emph{downward} ($\varphi_{k,k'} : A_{k'} \to
+A_k$ for $k' > k$) and $\mathcal{T}_\infty$ is then boxed as the
+\emph{projective} limit of that system. Taken literally this yields the
+\textbf{zero object}: on $K_0$ the system is $\mathbb{Z}
+\xleftarrow{\times 3} \mathbb{Z} \xleftarrow{\times 3} \cdots$, a compatible
+family satisfies $a_k = 3a_{k+1}$, hence $a_0 = 3^k a_k$ for every $k$, and an
+integer divisible by every power of $3$ is $0$. Proved 2026-10-05 in
+\texttt{PF/Ch01Ch03Ch04Ch06Foundation\-Defects.lean} ---
+\nolinkurl{inverse_limit_gives_divisibility},
+\nolinkurl{divisible_by_all_powers_is_zero},
+\nolinkurl{inverse_limit_collapses_everywhere}.
+
+\emph{The values are not withdrawn.} $K_0(\mathcal{T}_\infty) \cong
+\mathbb{Z}[1/3]$ and $K_1 \cong 0$ are standard for the UHF algebra
+$M_{3^\infty}$ and remain correct. What is withdrawn is the stated method and
+the direction of the limit: $\mathbb{Z}[1/3]$ is the \emph{direct} limit
+$\mathbb{Z} \xrightarrow{\times 3} \mathbb{Z} \xrightarrow{\times 3} \cdots$,
+and that is also what the corpus actually formalizes --- the increasing union
+with monotone inclusions (\texttt{Substrate3Inf}, \texttt{tower\_mono},
+\texttt{tower\_dense}). The repair is to define $\mathcal{T}_\infty$ as the
+norm closure of that union, which is the completion carrier of
+Remark~\ref{rem:two-carriers}.
+
+\item \textbf{ASSERTED (not derived), and inert} --- the fractal-resonance
+tensor factor $F_\alpha$. For each fixed $(\alpha, n)$ the quantity
+$\mathcal{R}_f(\alpha,n)$ is a complex \emph{number}, not an operator, so the
+$C^*$-algebra it generates is a subalgebra of $\mathbb{C}$ of dimension at most
+one (\nolinkurl{scalar_algebra_is_one_dimensional}). The factor meant to carry
+$\alpha$-dependence into every level, and hence into $\mathcal{T}_\infty$,
+therefore contributes nothing through that route.
+
+\item \textbf{REFUTED / WITHDRAWN} --- $\mathcal{M}^4 =
+\mathrm{Aut}(\mathcal{T}_\infty)/\mathrm{Aut}_0(\mathcal{T}_\infty)$ as a
+formalized claim. In the corpus the spacetime-emergence marker and the
+force-unification marker are the \emph{same proposition}:
+\nolinkurl{spacetimeEmergence_eq_forceUnification} proves
+$\texttt{SpacetimeEmergence} = \texttt{ForceUnification}$ by \texttt{rfl}, both
+being $\texttt{Nonempty}\,(\mathcal{T} \to \mathcal{T})$ and witnessed by the
+identity. \S\ref{sec:spacetime-emergence} discloses the collapse in its scope
+note; the summary formula box below carries the same marker.
+
+\item \textbf{ASSERTED (not derived)} --- the $K$-theory statement as a Lean
+object. \nolinkurl{TimelessFieldKTheoryUpgrade} supplies a typed
+\texttt{KTheoryCarrier} with a Pimsner--Voiculescu-shaped connecting map, which
+is a genuine structure; it does \emph{not} prove that the operator-algebraic
+$K_0(\mathcal{T}_\infty)$ equals $\mathbb{Z}[1/3]$, which would need
+operator $K$-theory that mathlib does not yet have.
+
+\item \textbf{EMPIRICAL HYPOTHESIS --- UNTESTED / NOT INDEPENDENTLY
+VALIDATED} --- the crystallisation threshold $\mathrm{ch}_2 > 0.95$ and the
+species table. In Lean the threshold is the chosen numeral
+$\texttt{ch2.value} \ge 19/20$; no measurement in this corpus sets it, and no
+proof assistant can.
+
+\end{itemize}
+
+\subsection*{R4.10 --- the four forces: a proposal, and refuted on the route taken}
+
+\textbf{Published statement.} Theorem~\ref{thm:force-emergence} asserts four
+correspondences --- gravity with $\mathrm{Diff}(\mathcal{T}_\infty)$,
+electromagnetism with $U(1)$, the weak force with $SU(2)$, the strong force with
+$SU(3)$, each ``$\subset \mathrm{Aut}(\mathcal{T}_\infty)$'' --- with no proof of
+any embedding and no definition of $\mathrm{Diff}(\mathcal{T}_\infty)$.
+
+\textbf{Status.} \emph{Conditionally refuted, not open}, in the corpus's own
+words. The only action the chapter exhibits is $U(1)$ by conjugation, and a
+conjugation-implemented family preserves \texttt{UHF\_trace}, hence lies inside
+the $\mathrm{Aut}_0$ that Theorem~\ref{thm:spacetime-emergence} divides out: the
+forces are quotiented away by the construction meant to produce the spacetime
+they act on. \nolinkurl{gauge_family_collapses_but_is_nontrivial}
+(\nolinkurl{PF/SubstrateGaugeSubgroupsCollapse.lean}, line~157,
+\texttt{\#print axioms} at line~172) exhibits a family whose induced trace is
+constant in its parameter while the family itself is not. The same file, lines
+57--59, is explicit about the part that is merely unproved rather than refuted:
+``No claim that \texttt{U(1)}, \texttt{SU(2)} or \texttt{SU(3)} embed in
+\texttt{Aut(T$\infty$)} at all. The chapter asserts that; it is not proved
+anywhere in the corpus and is not proved here.''
+
+\textbf{The marker named for this statement carries nothing.}
+\texttt{ForceUnification} is \texttt{Nonempty (TimelessFieldType $\varphi$
+$\to$ TimelessFieldType $\varphi$)}
+(\nolinkurl{PF/Consciousness/TimelessField.lean}, line~224), discharged by
+\texttt{id} (\nolinkurl{forceUnification_truncMorphism},
+\nolinkurl{TimelessFieldConcreteMorphism.lean}, line~164), and it is byte-identical
+to \texttt{SpacetimeEmergence} (same file, line~197):
+\nolinkurl{spacetimeEmergence_eq_forceUnification} proves them equal by
+\texttt{rfl}. A marker that cannot distinguish force unification from spacetime
+emergence is evidence for neither.
+
+\textbf{Why this entry exists.} The scope above was carried in the overlay and
+was \emph{not} propagated into the revised chapter by the first Revision 2 pass
+on Chapter 4; the omission was found on 2026-12-15 while surveying Chapter 7.
+The chapter now carries the correction at the theorem. The overlay's block is
+preserved here in full:
+
+\begin{quote}
+\emph{Scope (rev 2) --- what is exhibited and what is not proved.} The four
+correspondences above are stated as a physical proposal; none of the three
+subgroup embeddings is established here or elsewhere in this work. The only
+action this chapter exhibits is the $U(1)$ one below, and it is exhibited as an
+example, by conjugation. The companion formalisation records the same scope in
+the same words: ``no claim that $U(1)$, $SU(2)$ or $SU(3)$ embed in
+$\mathrm{Aut}(\mathcal{T}_\infty)$ at all --- the chapter asserts that; it is
+not proved anywhere in the corpus and is not proved here''
+(\nolinkurl{SubstrateGaugeSubgroupsCollapse.lean}).
+
+There is also a positive obstruction, and it bears on the route this chapter
+takes. Conjugation is exactly the action the $U(1)$ example uses, and a
+conjugation-implemented family can be \emph{trace-invisible while non-trivial}:
+the companion theorem \nolinkurl{gauge_family_collapses_but_is_nontrivial}
+exhibits a family whose induced trace is constant in the parameter even though
+the family itself is not. Such families lie in $\mathrm{Aut}_0$, which the
+quotient used in this chapter divides out. So conjugation --- the one mechanism
+offered above --- cannot by itself separate the four forces, and the
+$\mathrm{Diff}(\mathcal{T}_\infty)$ line is not defined in this work at all.
+
+The Lean marker named for this statement is weaker still, and is recorded here
+rather than left to be discovered: it is
+$\texttt{ForceUnification} := \mathrm{Nonempty}(\mathcal{T}_\infty \to
+\mathcal{T}_\infty)$, which the identity map satisfies, and it is
+\emph{byte-identical} to the marker for spacetime emergence
+($\texttt{SpacetimeEmergence} = \texttt{ForceUnification}$ holds by
+\texttt{rfl}). A marker that cannot tell those two statements apart is not
+evidence for either. Gauge-group emergence from a local net is a genuine
+programme --- the Doplicher--Haag--Roberts route, from the superselection
+structure rather than by locating subgroups inside an automorphism group ---
+and it is not attempted in this work.
+\end{quote}
+
+\noindent\emph{[A draft of this record also duplicated Chapter 4's closing
+material --- ``Summary and Looking Ahead'', its formula box, exercises and
+further reading --- here, carried out of the chapter by the lift that produced
+R4.8. It belongs to the chapter, is printed there, and was never part of this
+record.]}
+\par\medskip\noindent \textbf{The $\text{ch}_2$ form this chapter uses, named (2026-11-28).}
+Per the 2026-10-05 settlement (Rem.~\texttt{rem:ch2-matrix-range-2026-10-03}), the
+\emph{name} $\text{ch}_2$ and the \emph{threshold} $0.95$ belong to different ones
+of five distinct forms, so a chapter using $\text{ch}_2$ must say which it means.
+This chapter carries a form of its \textbf{own} --- $\mathrm{Tr}(\mathcal{C}^2
+\rho_\omega)/\mathrm{Tr}(\rho_\omega)$ --- which is the fourth of the five the
+settlement names, and the declaration owed here is about that form rather than a
+choice between the other two. \textbf{It is void as written}: the state
+$\rho_\omega$ presupposes a measure on $\mathrm{Aut}(\mathcal{T}_\infty)$, that
+group is not locally compact, and so no Haar measure is available to define one.
+This is the disposition recorded in
+Rem.~\texttt{rem:ch2-matrix-range-2026-10-03}(C), and it is a pending construction,
+not a refutation: the removal condition is a settled measure on
+$\mathrm{Aut}(\mathcal{T}_\infty)$, after which the form becomes evaluable and
+this paragraph can be withdrawn.
+
+\noindent Measured 2026-11-28: of 10 occurrences, 5 sit beside the threshold
+$0.95$. Those are \emph{not} this chapter's form --- a void form carries no
+number --- but the entanglement form of
+Prop.~\ref{prop:quantum-consciousness}, reading as
+$\mathrm{Tr}(\rho_A^2) \leq 1/20$ (\texttt{threshold\_iff\_purity} in
+\nolinkurl{PF/Ch2ThresholdSelection.lean}).
+\end{quote}
+
+\subsection*{R4.12 --- withdrawn passages of this chapter, reproduced in full}
+
+Two passages are preserved here. Both were withdrawn from the chapter in an
+earlier pass of this revision and were not written down anywhere afterwards ---
+not in the revised text, not in the entries above --- which leaves the published
+wording with no home at all, and that is this revision's failure rather than the
+book's. The rule it breaks is the one under which the whole back matter is
+built: corrections are collected here in full, and the chapter keeps a marker
+pointing to them. Both passages appear below as published, each with the entry
+that withdrew it. Neither is reinstated. The definition environment's opening
+line, carrying its label, is given as literal text and its two numbered
+equations are set unnumbered, so nothing here duplicates
+Definition~\ref{def:timeless-field} or renumbers an equation.
+
+\begin{quote}
+\Verb[breaklines,breakanywhere]|\begin{defn}[The Timeless Field]\label{def:timeless-field}\index{Timeless Field}|
+
+The \textbf{Timeless Field} is the projective limit:
+\[
+\boxed{\mathcal{T}_\infty = \varprojlim_{k \in \mathbb{N}} \left(\mathcal{N}(\mathcal{H}_k) \otimes_{\min} F_\alpha\right)}
+\]
+
+Explicitly:
+\[
+\mathcal{T}_\infty = \left\{(a_k)_{k \in \mathbb{N}} : a_k \in A_k, \, \phi_{k,k'}(a_{k'}) = a_k \text{ for all } k|k'\right\}
+\]
+
+Elements of $\mathcal{T}_\infty$ are \textit{consistent sequences} of operators across all scales.
+
+\verb|\end{defn}|
+\end{quote}
+
+\noindent\emph{The published definition of the Timeless Field, its closing
+sentence included. R4.1 withdrew it because the object it defines is
+$\{0\}$: with the connecting morphisms running downward, compatibility forces
+$a_0 = 3^k a_k$ for every $k$, and an integer divisible by every power of $3$
+vanishes. The surviving content --- the consistent-sequence description and the
+collapse that kills it --- is kept in the chapter as
+Remark~\ref{rem:limit-direction}, and $\mathcal{T}_\infty$ is now the norm
+closure of the increasing union.}
+
+\medskip
+
+\begin{quote}
+This is it—the mathematical object from which everything emerges.
+\end{quote}
+
+\noindent\emph{The sentence that stood under the boxed definition. It went with
+the definition it pointed at, by R4.1; what it claims beyond that --- that
+everything emerges from the object --- is not adjudicated here but at the two
+emergence statements themselves, R4.5 for spacetime and R4.10 for the four
+forces.}
+
+\medskip
+
+\subsection*{R4.11 --- the Haar measure Chapter 4 averages against does not exist}
+
+Definition~\ref{def:consciousness-operator} sets
+$\mathcal{C}(a) = \int_{\mathrm{Aut}(\mathcal{T}_\infty)} g(a)\,d\mu(g)$ ``where
+$\mu$ is the Haar measure on the automorphism group''.
+$\mathrm{Aut}(\mathcal{T}_\infty)$ in the point-norm topology is a Polish group
+and is not locally compact --- a locally compact Polish group is a Lie group, and
+this one is not finite-dimensional --- so Haar measure is unavailable. The corpus
+records the $\text{ch}_2$ form built from this operator as \emph{void pending the
+Haar measure} (\nolinkurl{PF/Ch2ThresholdSelection.lean}, lines 172 and 183).
+
+Recorded as a \textbf{pending construction with a removal condition}, not a
+refutation. Found on 2026-12-15 while surveying Chapter 8, whose consciousness
+stress-energy integrates against the same unconstructed measure; the overlay
+leaves the definition unscoped as well, so this was never propagated anywhere
+until now.

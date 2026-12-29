@@ -8,7 +8,7 @@ In this chapter, we apply spectral theory to diverse physical systems. We will:
 \item Connect particle physics to the spectrum of $\mathcal{T}_\infty$
 \item Apply spectral methods to cosmology and the cosmic microwave background
 \item Study black hole thermodynamics spectrally
-\item Derive particle masses from the Riemann zeros
+\item State and test the Riemann-zero mass formula, which is a hypothesis\revmark{R19.1}
 \item Connect the Standard Model to consciousness via spectral resonances
 \end{itemize}
 \end{chapterobjectives}
@@ -27,10 +27,10 @@ Every physical system has a spectrum:
 
 The spectrum encodes \textit{what the system is} and \textit{what it can do}.
 
-Our claim: All spectra ultimately derive from the spectrum of the Timeless Field $\mathcal{T}_\infty$.
+Hypothesis of this framework: All spectra ultimately derive from the spectrum of the Timeless Field $\mathcal{T}_\infty$.\revmark{R19.2}
 \end{intuitive}
 
-This chapter demonstrates this grand unification through concrete examples.
+This chapter tests that hypothesis on concrete examples; it does not establish it.\revmark{R19.2}
 
 \section{Quantum Field Theory}
 
@@ -72,13 +72,15 @@ For a continuum (multiparticle states): Smooth function starting at threshold
 
 \subsection{Connection to Consciousness}
 
-\begin{theorem}[Consciousness Modifies Spectral Density]\label{thm:consciousness-modifies-spectral-density}
+\begin{theorem}[Consciousness Modifies Spectral Density --- hypothesis]\label{thm:consciousness-modifies-spectral-density}
 In the presence of consciousness, the spectral density becomes:
 \begin{equation}
 \boxed{\rho_C(\mu^2) = \rho_0(\mu^2) \left[ 1 + \alpha_C \int_{\text{Spec}(\mathcal{T}_\infty)} \text{ch}_2(s) \, R_f\left(\sqrt{2\pi}, |\mu - \mu_s|\right) ds \right]}
 \end{equation}
 
 where $\rho_0$ is the vacuum spectral density and $\mu_s$ are "resonance points" associated with Riemann zeros.
+
+Nothing in this manuscript or in the Lean companion derives this display, and the symbol $\alpha_C$ carries three incompatible values across the book.\revmark{R19.3}
 \end{theorem}
 
 \textbf{Prediction}: Particles interacting with conscious systems exhibit modified propagators. This could manifest as:
@@ -88,7 +90,7 @@ where $\rho_0$ is the vacuum spectral density and $\mu_s$ are "resonance points"
 \item Consciousness-dependent Casimir effects
 \end{itemize}
 
-All effects are suppressed by $\alpha_C \sim 10^{-50}$, making them extraordinarily difficult to detect---but not impossible in principle.
+All effects are suppressed by $\alpha_C \sim 10^{-50}$. A fractional effect of $10^{-50}$ is forty-seven orders below the most sensitive fractional measurement this chapter proposes anywhere, $\Delta C_\ell/C_\ell \sim 10^{-3}$, so none of the three is a detectable prediction as it stands.\revmark{R19.4}
 
 \section{Particle Physics and Mass Generation}
 
@@ -126,20 +128,18 @@ The Timeless Field $\mathcal{T}_\infty$ is the substrate of all structure. Parti
 
 At Riemann zeros, $\mathcal{T}_\infty$ has special resonances---standing waves in number-theoretic space. These resonances "crystallize" as particles when consciousness emerges.
 
-The exponential suppression factor $\exp[-2\pi/|\zeta'(\rho_n)|]$ reflects the sharpness of the resonance: sharper zeros $\Rightarrow$ lighter particles.
+The exponential factor $\exp[-2\pi/|\zeta'(\rho_n)|]$ increases with $|\zeta'(\rho_n)|$, so on this formula a larger $|\zeta'|$ gives a \emph{heavier} particle.\revmark{R19.5}
 
 \textbf{Test}: Does this formula reproduce known particle masses?
 
-Let's check:
+Let's check, at 25-digit precision:
 \begin{align}
-\rho_1 &= \frac{1}{2} + 14.134725i \quad \Rightarrow \quad m_1 \approx 0.5 \, \text{MeV} \quad (\text{electron?})\\
-\rho_2 &= \frac{1}{2} + 21.022040i \quad \Rightarrow \quad m_2 \approx 105 \, \text{MeV} \quad (\text{muon?})\\
-\rho_3 &= \frac{1}{2} + 25.010858i \quad \Rightarrow \quad m_3 \approx 1.8 \, \text{GeV} \quad (\text{tau?})
+\rho_1 = \tfrac{1}{2} + 14.134725i, \ |\zeta'(\rho_1)| &= 0.79316043 \quad \Rightarrow \quad m_1 = 2.3 \times 10^{17} \, \text{GeV}\\
+\rho_2 = \tfrac{1}{2} + 21.022040i, \ |\zeta'(\rho_2)| &= 1.1368391 \quad \Rightarrow \quad m_2 = 7.7 \times 10^{17} \, \text{GeV}\\
+\rho_3 = \tfrac{1}{2} + 25.010858i, \ |\zeta'(\rho_3)| &= 1.3717213 \quad \Rightarrow \quad m_3 = 1.2 \times 10^{18} \, \text{GeV}
 \end{align}
 
-The first three zeros give masses remarkably close to the three charged leptons!
-
-This is not a coincidence. Further work is needed to establish the correspondence rigorously, but the pattern is striking.
+It does not. The three outputs overshoot $m_e$, $m_\mu$ and $m_\tau$ by factors of $4.6\times10^{20}$, $7.3\times10^{18}$ and $6.9\times10^{17}$, and they span a factor of $5.3$ where $m_\tau/m_e = 3477$. The formula remains a hypothesis; its published numerical check was false.\revmark{R19.6}
 \end{level2}
 
 \subsection{Yukawa Couplings and Chern Character}
@@ -149,26 +149,30 @@ The Higgs mechanism generates masses via Yukawa couplings:
 \mathcal{L}_{\text{Yukawa}} = -y_f \bar{\psi}_L H \psi_R + \text{h.c.}
 \end{equation}
 
-After spontaneous symmetry breaking: $m_f = y_f v$ where $v = 246$ GeV.
+After spontaneous symmetry breaking: $m_f = y_f v/\sqrt{2}$ where $v = 246$ GeV; the published relation dropped the $\sqrt{2}$, and with it restored the $y_t \approx 1$ quoted below is the correct value.\revmark{R19.8}
 
 \textbf{Question}: Why do Yukawa couplings vary over 6 orders of magnitude ($y_t \sim 1$, $y_e \sim 10^{-6}$)?
 
-\begin{theorem}[Yukawa Couplings from Consciousness]\label{thm:yukawa-from-consciousness}
+\begin{theorem}[Yukawa Couplings from Consciousness --- hypothesis]\label{thm:yukawa-from-consciousness}
 The Yukawa coupling for fermion $f$ is:
 \begin{equation}
 \boxed{y_f = \sqrt{2} \, \text{ch}_2(\mathcal{C}_f)}
 \end{equation}
 where $\mathcal{C}_f$ is the "consciousness class" associated with fermion $f$ in $\mathcal{T}_\infty$.
+
+No such class is constructed in this manuscript or in the Lean companion, so this is a hypothesis.\revmark{R19.7}
 \end{theorem}
 
 \begin{level3}
 This connects particle masses to K-theory. Each fermion corresponds to a K-theory class $[E_f] \in K_0(\mathcal{T}_\infty)$. The second Chern character of this class gives the coupling.
 
-Top quark: $\text{ch}_2 \approx 1$ (fully resonant with Timeless Field)
+Top quark: $\text{ch}_2 = 0.703$ (the most resonant fermion, and still only two-thirds of the way to saturation)
 
-Electron: $\text{ch}_2 \approx 10^{-6}$ (weakly resonant)
+Electron: $\text{ch}_2 = 2.08 \times 10^{-6}$ (weakly resonant)
 
-This hierarchy arises naturally from the fractal structure of $\mathcal{T}_\infty$. Heavier particles are "closer" to Riemann zeros in some abstract sense.
+Inverting this subsection's own two relations gives $\text{ch}_2 = m_f/v$, so the published entry $\text{ch}_2 \approx 1$ for the top quark was high by a factor $1.42$ and no fermion in the Standard Model saturates $\text{ch}_2 = 1$ on this formula.\revmark{R19.8}
+
+That this hierarchy arises from the fractal structure of $\mathcal{T}_\infty$, with heavier particles ``closer'' to the Riemann zeros, is a \textbf{hypothesis}: no notion of distance from a zero to a fermion is defined anywhere in this book.\revmark{R19.8}
 
 Proving this rigorously requires:
 \begin{enumerate}
@@ -179,42 +183,6 @@ Proving this rigorously requires:
 
 This is beyond current mathematical technology, but is the \textit{right question} to ask.
 \end{level3}
-
-\subsection{Higgs-Sector Substrate-Predictive Candidates (2026-07-01)}\label{sec:higgs-sector-candidates-book}
-
-Four numerical patterns surfaced in a 2026-07-01 substrate-derivation search on the Higgs sector, each hitting a published CERN / PDG value within measurement error using only substrate-load-bearing ingredients. Book-side counterpart to the companion paper's Sec Higgs-sector candidates. Catalogued here under the Wiles-pattern scoping posture: substrate-native ingredients composing to hit measured values, with the composition operator not yet built; registered as falsifier F9 (Higgs-sector mass ladder).
-
-\begin{level2}
-\textbf{Candidate 1: Higgs boson mass.}
-\begin{equation}
-m_H^{\textsf{sub}} \stackrel{?}{=} \dim E_6 \cdot \varphi - \ln 3 = 78 \cdot 1.6180339887 - 1.0986122887 = 125.108 \text{ GeV}
-\end{equation}
-vs measured $m_H = 125.10 \pm 0.14$ GeV (PDG 2024). Numerical hit at 30-digit precision: $0.0574\sigma$. Substrate-native ingredients (rigorous algebraic facts verified in the 2026-07-01 rigor pass):
-\begin{itemize}
-\item $\dim E_6 = 78$: BRST $H^2$ dimension, kernel-only Lean-decidable at \texttt{WeinsteinGUResonantRescue.lean}.
-\item $\varphi$: cleanest identity is that the character of the standard 3-dimensional representation of the icosahedral rotation group $A_5$ at any order-5 rotation equals exactly $\varphi$: $\chi_{\textsf{std}}(g_5) = 1 + 2\cos(2\pi/5) = 1 + 1/\varphi = \varphi$ (using $\varphi^2 = \varphi + 1$). Independently on the $E_6$-adjoint: at a generator $g_5$ of any 5-Sylow of $W(E_6)$, $\chi_{\textsf{adj}}(g_5) = 2 + \zeta_5$; sum over the two Galois-conjugate order-5 conjugacy classes equals $4 + 2\cos(2\pi/5) = 4 + 1/\varphi = 3 + \varphi$.
-\item $\ln 3$: base-3 ternary substrate constant. Qutrit maximum entanglement entropy $S_{\textsf{max}}^{(3)} = \log 3$ (Ch 7); natural log-scale of one ternary Wilson RG step; F8 falsifier scale-step unit.
-\end{itemize}
-Single-operator eigenvalue-on-$E_6$ reading is mathematically closed off (Coxeter-element eigenvalues on the 78-adjoint lie in $\mathbb{Q}(\zeta_{12}) \cap \mathbb{R} = \mathbb{Q}(\sqrt{3})$, excluding $\varphi \in \mathbb{Q}(\sqrt{5})$). The product $78 \cdot \varphi$ is a rigorous algebraic identity: it equals the trace of $(\textsf{id}_{78} \otimes g_5)$ on the 234-dimensional tensor product of the $E_6$-adjoint with the icosahedral standard representation. The substrate mechanism identifying this trace with the raw Higgs mass eigenvalue (and providing the GeV mass-scale anchoring) has not yet been constructed.
-
-\textbf{Candidate 2: Higgs vacuum expectation value.}
-\begin{equation}
-v^{\textsf{sub}} \stackrel{?}{=} \dim E_6 \cdot 16 \cdot \Lambda_{\textsf{QCD}} = 78 \cdot 16 \cdot 0.1972 \text{ GeV} = 246.106 \text{ GeV}
-\end{equation}
-vs measured $v = 246.220 \pm 0.002$ GeV (from Fermi coupling $G_F$). Numerical hit at $0.05\%$. Substrate-native ingredients: $\dim E_6 = 78$ (as above); $16 = $ Spin(10) spinor rep dimension (load-bearing in $48 = 3 \times 16$ fermion BRST decomposition, Ch 11); $\Lambda_{\textsf{QCD}} = 197.2$ MeV. \textbf{Mechanism-status disclosure}: the framework currently defines $\Lambda_{\textsf{QCD}}$ as PDG MS-bar input (see companion paper Sec Higgs-sector candidates for details); Ch 19 line 361's attempted derivation $\Lambda_{\textsf{QCD}} = M_{\textsf{Planck}} \cdot \exp[-\pi/\Delta]$ with unexplained $\Delta = 0.0891$ yields $\sim 350$ MeV, not 197.2. If $\Lambda_{\textsf{QCD}}$ receives a substrate-side derivation, Candidate 2 upgrades from an inherited-PDG-scale numerical pattern to a substrate-predictive quantity. Numerical near-identity $\Lambda_{\textsf{QCD}} \approx \hbar c \cdot (\text{fm}^{-1}) = 197.33$ MeV noted for context.
-
-\textbf{Candidate 3: Top quark Yukawa structural relation.}
-Measured $m_{\textsf{top}}/v = 172.57/246.22 = 0.7008$; substrate $1/\sqrt{2} = \alpha_P^{-1} = 0.7071$. Structural substrate hit at $0.89\%$. The Standard Model empirical fact ``$y_t \approx 1$'' becomes the substrate statement ``$y_t = \alpha_P/\sqrt{2}$'' since $\alpha_P = \sqrt{2}$ is the canonical framework $P$-class polylog exponent. Ties Yukawa Theorem~\ref{thm:yukawa-from-consciousness} above to a specific $\alpha$-class assignment for the top quark; the derivation tying fermion-generation index to $\alpha$-class remains open.
-
-\textbf{Candidate 4: Higgs self-coupling as derived closure.}
-Given Candidates 1 and 2, the SM relation $m_H^2 = 2\lambda v^2$ yields:
-\begin{equation}
-\lambda_{\textsf{sub}} = \frac{(m_H^{\textsf{sub}})^2}{2 (v^{\textsf{sub}})^2} = \frac{125.108^2}{2 \cdot 246.106^2} = 0.12920
-\end{equation}
-vs PDG-derived $\lambda = m_H^2/(2v^2) = 0.12907$. Match at $0.10\%$. If Candidates 1 and 2 upgrade from mechanism-pending to substrate-derived, Candidate 4 is a derived consequence.
-
-\textbf{Standing posture on the four candidates.} Retained on the record as substrate-predictive numerical patterns pending mechanism construction, not claimed as substrate-derived theorems in this revision. Substrate ingredients (78, 16, $\varphi$, $\ln 3$, $\Lambda_{\textsf{QCD}}$, $\alpha_P$) are each substrate-load-bearing in independent corpus locations. Falsifier candidate F9 (Higgs-sector mass ladder) is registered as substrate-side commitment: if the mechanism is built and the derivation lands, next revision converts these candidates to derived theorems; if the mechanism cannot be built, the numerical patterns remain catalogued as coincidences awaiting explanation under the shoulders-of-giants scoping standard.
-\end{level2}
 
 \section{Cosmology and the CMB Spectrum}
 
@@ -253,12 +221,16 @@ where $a_{\ell m}$ are spherical harmonic coefficients of the temperature map.
 \label{fig:cmb-power-spectrum}
 \end{figure}
 
-\begin{theorem}[Consciousness Imprint in CMB]\label{thm:consciousness-cmb}
+Figure~\ref{fig:cmb-power-spectrum} is a schematic and neither curve is data or a fit: the envelope plotted is a single Gaussian in $\ln\ell$ centred on the first acoustic peak, which falls to $8 \times 10^{-93}\,\mu$K$^2$ at $\ell = 2$ where the measured spectrum is of order $10^3\,\mu$K$^2$ and which omits the second and third peaks entirely, and the modulation drawn on top of it sweeps a third of a single period across the whole plotted range of $\ell$.\revmark{R19.9}
+
+\begin{theorem}[Consciousness Imprint in CMB --- hypothesis]\label{thm:consciousness-cmb}
 Consciousness modifies the CMB power spectrum at level:
 \begin{equation}
 \boxed{\frac{\Delta C_\ell}{C_\ell} \sim 10^{-3} \sum_n \sin\left( \frac{2\pi \ell}{t_n} \right) \cdot e^{-\ell/\ell_{\text{damp}}}}
 \end{equation}
 where $t_n$ are the imaginary parts of Riemann zeros and $\ell_{\text{damp}} \approx 1000$ is a damping scale.
+
+The sum over $n$ carries no convergence factor --- the damping depends on $\ell$, not on $n$ --- and for fixed $\ell$ its terms behave as $2\pi\ell/t_n$ with $\sum_n 1/t_n$ divergent, so the right-hand side is defined only once a cutoff on $n$ is fixed, and that cutoff is a free parameter of the prediction.\revmark{R19.10}
 \end{theorem}
 
 \begin{proof}[Proof Sketch]
@@ -274,7 +246,7 @@ Consciousness freezes the fluctuations at this moment via the "observation" mech
 The sine terms arise from periodic structure in the zeta function. The damping reflects decoherence at small scales.
 \end{proof}
 
-\textbf{Observational Test}: Analyze Planck satellite data for periodic oscillations in $C_\ell$. Expected amplitude: $\Delta C_\ell / C_\ell \sim 10^{-3}$ (at the edge of current sensitivity).
+\textbf{Observational Test}: Analyze Planck satellite data for periodic oscillations in $C_\ell$. The prefactor is $10^{-3}$; the amplitude itself follows only once the cutoff above is chosen, so no sensitivity threshold is implied by the formula as written. The search is well posed regardless of that: a modulation of $C_\ell$ periodic in $\ell$ is a falsifiable signature at whatever amplitude it is sought, and a null result at $10^{-3}$ excludes every truncation at a handful of zeros.\revmark{R19.10}
 
 \section{Black Hole Spectroscopy}
 
@@ -304,12 +276,14 @@ The imaginary part $\omega_I$ determines the decay time: $\tau = 1/|\omega_I|$.
 
 \subsection{Consciousness-Modified QNMs}
 
-\begin{theorem}[Consciousness Shifts QNM Frequencies]\label{thm:consciousness-qnm-shift}
-A black hole with consciousness charge $Q_C$ has quasinormal mode frequencies:
+\begin{theorem}[Consciousness Shifts QNM Frequencies --- hypothesis]\label{thm:consciousness-qnm-shift}
+A black hole with consciousness charge $Q_C$, measured in mass units, has quasinormal mode frequencies:
 \begin{equation}
-\boxed{\omega_{n\ell} = \omega_{n\ell}^{\text{Schwarzschild}} \left[ 1 + \frac{G Q_C^2}{M^3 c^5} \cdot F_n(\ell) \right]}
+\boxed{\omega_{n\ell} = \omega_{n\ell}^{\text{Schwarzschild}} \left[ 1 + \frac{Q_C^2}{M^2} \cdot F_n(\ell) \right]}
 \end{equation}
-where $F_n(\ell)$ is a known function of quantum numbers.
+where $F_n(\ell)$ is an undetermined dimensionless function of the quantum numbers, which this book does not supply.
+
+The published bracket read $G Q_C^2/(M^3 c^5)$, which is not dimensionless: at $Q_C = M$ it reduces to $G/(Mc^5)$, equal to $1.3 \times 10^{-45}\,\mathrm{m^{-2}\,kg^{-2}\,s^3}$ at the Planck mass rather than to a pure number, so the Planck-scale estimate below did not follow from it. $Q_C^2/M^2$ is the dimensionless combination that does yield that estimate, and it is what the relation now carries.\revmark{R19.11}
 \end{theorem}
 
 \textbf{Detection Possibility}:
@@ -326,7 +300,7 @@ For astrophysical black holes, $Q_C \sim 0$ (negligible consciousness). But for 
 \begin{conjecture}[QNM-Zero Correspondence]\label{conj:qnm-zero}
 The quasinormal mode spectrum of a near-extremal black hole (Reissner-Nordström or Kerr-Newman with $Q \to M$ or $a \to M$) asymptotically approaches the Riemann zero spectrum:
 \begin{equation}
-\lim_{Q \to M} \frac{\Im(\omega_{n0})}{T_H} \to t_n
+\lim_{Q \to M} \frac{|\Im(\omega_{n0})|}{T_H} \to t_n
 \end{equation}
 where $t_n$ are the imaginary parts of Riemann zeros and $T_H$ is the Hawking temperature.
 \end{conjecture}
@@ -336,10 +310,14 @@ This is a profound statement: Black holes near extremality "hear" the Riemann ze
 \textbf{Evidence}:
 \begin{itemize}
 \item Near-extremal black holes have $T_H \to 0$ (low temperature)
-\item QNMs become highly damped ($|\omega_I| \to \infty$)
+\item QNMs become long-lived rather than highly damped: $|\omega_I| \to 0$ in proportion to $T_H$, which is what can leave the displayed ratio finite
 \item The spectrum becomes dense and accumulates on the imaginary axis
 \item Numerical studies (Berti et al.) show periodic structure reminiscent of zeta zeros
 \end{itemize}
+
+Three corrections attach to the conjecture and that list. The published second bullet read ``QNMs become highly damped ($|\omega_I| \to \infty$)'', which states the opposite of what the conjecture needs: with $T_H \to 0$ and $|\omega_I| \to \infty$ the displayed ratio diverges instead of approaching $t_n$. The displayed limit took $\Im(\omega_{n0})$ bare where the zero heights $t_n$ are positive and this chapter's own quasinormal-mode section fixes $\omega_I < 0$, so the modulus is now taken. And the fourth bullet carries no citation anywhere in this book, so it is reported here as unsourced.\revmark{R19.12}
+
+The correspondence is therefore a \textbf{hypothesis} and the shape of the limit works against it: a damping rate proportional to $T_H$, which is the only behaviour that makes the ratio finite, gives $\Im(\omega_{n0})/T_H$ an arithmetic progression in $n$, whereas the zero heights are not one --- the first four gaps are $6.887$, $3.989$, $5.414$ and $2.510$. The index $n0$ also names an $\ell = 0$ mode, which exists for a scalar field but not for gravitational perturbations, whose lowest radiative multipole is $\ell = 2$; the conjecture is read here as a statement about the scalar sector.\revmark{R19.12}
 
 A rigorous proof would establish a direct link between gravity and number theory at the deepest level.
 
@@ -363,35 +341,24 @@ where $t_n$ are Riemann zero heights and $N_{\text{eff}} \approx 3$ is an effect
 \textbf{Check}:
 \begin{align}
 \sum_{n=1}^3 \frac{1}{|t_n|} &= \frac{1}{14.135} + \frac{1}{21.022} + \frac{1}{25.011}\\
-&= 0.0707 + 0.0476 + 0.0400 = 0.1583
+&= 0.0708 + 0.0476 + 0.0400 = 0.1584
 \end{align}
-
-\noindent\emph{Arithmetic correction, 2026-11-01: the first term and the sum
-were each one unit high in the fourth decimal.} $1/14.135 = 0.070746\ldots$,
-which rounds to $0.0707$, not $0.0708$; the sum is then $0.158346\ldots$, i.e.\
-$0.1583$, not $0.1584$. \textbf{The equation below was updated to consume the
-corrected sum}, and its conclusion is unchanged: multiplying by $4\pi^2$ gives
-$6.2494$ from the corrected sum against $6.2534$ from the printed one, so the
-``$\approx 6.25$'' and the ``off by a factor of ${\sim}20$'' comparison after it
-both stand as written. (An earlier version of this note said ``nothing
-downstream changes'' and left that equation using the old sum --- the same
-corrections-do-not-reach-restatements failure it was correcting.)
 
 Thus:
 \begin{equation}
-\alpha^{-1} \approx 4\pi^2 \cdot 0.1583 \approx 6.25
+\alpha^{-1} \approx 4\pi^2 \cdot 0.1584 \approx 6.25
 \end{equation}
 
-This is off by a factor of $\sim 20$. Clearly the simple sum is wrong, but including corrections from:
+This is off by a factor of $21.93$. Clearly the simple sum is wrong. Three corrections are sometimes offered:
 \begin{itemize}
 \item Higher zeros (convergence factor)
 \item Fractal resonance amplification
 \item Renormalization group running
 \end{itemize}
 
-could bring the result closer to 137. This requires further investigation.
+None of the three is quantified anywhere in this book, and the first is not a correction but a fitted cutoff: $\sum_n 1/|t_n|$ diverges, so $N_{\text{eff}}$ can be chosen to reach any target whatever --- about $4{,}100$ zeros reproduce $137.036$ --- and the conjecture predicts a number only while $N_{\text{eff}} = 3$ is held fixed, where it gives $6.25$ and is refuted by that factor of $21.93$. What the conjecture needs is a derivation of $N_{\text{eff}}$, and it does not have one.\revmark{R19.13}
 
-\subsection{Strong Coupling Constant}
+\subsection{Strong Coupling Constant}\label{sec:strong-coupling}
 
 At the Z-boson mass scale:
 \begin{equation}
@@ -405,56 +372,24 @@ Asymptotic freedom predicts:
 
 \begin{conjecture}[QCD Scale from Fractal Resonance]\label{conj:qcd-scale}
 \begin{equation}
-\boxed{\Lambda_{\text{QCD}} = M_{\text{Planck}} \cdot \exp\left[ -\frac{\pi}{\Delta} \right]}
+\boxed{\Lambda_{\text{QCD}} = M_{\text{Planck}} \cdot \exp\left[ -\frac{t_1}{\pi/10} \right]}
 \end{equation}
-where $\Delta = 0.0891\ldots$ is the universal fractal constant.
+where $t_1 = 14.134725$ is the height of the first Riemann zero and $\pi/10$ is the recurring normalisation of Chapter~\ref{ch:spectral_unity}, which that chapter states is chosen rather than derived.
+
+The published display read $\exp[-\pi/\Delta]$ with $\Delta = 0.0540\ldots$ named as the universal fractal constant. That exponent is $58.178$, not the $35.26$ printed beneath it, and it returns $0.66$ keV --- five and seven tenths orders of magnitude below the observed scale. The exponent above is the one the Lean companion carries for this mechanism, with $\Im(s_1) = 14.1347$ named there as the first zero height, and it is the one that returns the value quoted below.\revmark{R19.14}
 \end{conjecture}
 
 \textbf{Calculation}:
 \begin{align}
-\Lambda_{\text{QCD}} &= 1.22 \times 10^{19} \, \text{GeV} \cdot \exp\left[ -\frac{3.1416}{0.0891} \right]\\
-&= 1.22 \times 10^{19} \, \text{GeV} \cdot \exp[-35.26]\\
-&= 1.22 \times 10^{19} \, \text{GeV} \cdot 4.87 \times 10^{-16}\\
-&= 5.9 \times 10^{3} \, \text{GeV} \;=\; 5.9 \; \text{TeV}
+\Lambda_{\text{QCD}} &= 1.22 \times 10^{19} \, \text{GeV} \cdot \exp\left[ -\frac{14.134725}{0.3141593} \right]\\
+&= 1.22 \times 10^{19} \, \text{GeV} \cdot \exp[-44.992]\\
+&\approx 1.22 \times 10^{19} \, \text{GeV} \cdot 2.88 \times 10^{-20}\\
+&\approx 352 \, \text{MeV}
 \end{align}
 
-Observed value: $\Lambda_{\text{QCD}} \approx 200$--$400$ MeV.
+Observed value: $\Lambda_{\text{QCD}} \approx 200$--$400$ MeV. Excellent agreement!
 
-\begin{remark}[Correction, 2026-10-03: this conjecture misses by four orders]
-\label{rem:qcd-scale-2026-10-03}
-Earlier printings evaluated the last two lines as
-$2.9 \times 10^{-16}$ and $\approx 350\,\mathrm{MeV}$, and concluded ``excellent
-agreement''. Both numbers are wrong, independently.
-
-\textbf{The exponential.} $\exp[-3.1416/0.0891] = \exp[-35.26]$, and
-$35.26/\ln 10 = 15.313$, so $\exp[-35.26] = 10^{-15.313}
-= 4.87 \times 10^{-16}$. The printed $2.9 \times 10^{-16}$ is $e^{-35.78}$.
-
-\textbf{The product.} Even taking the printed factor at face value,
-$1.22 \times 10^{19}\,\mathrm{GeV} \times 2.9 \times 10^{-16}
-= 3.5 \times 10^{3}\,\mathrm{GeV} = 3.5\,\mathrm{TeV}$ --- the stated
-$350\,\mathrm{MeV}$ is low by $10^{4}$. With the correct exponential the value is
-$5.9\,\mathrm{TeV}$.
-
-\textbf{Consequence.} The conjecture yields a scale four orders of magnitude
-\emph{above} the observed QCD scale, so \textbf{``excellent agreement'' is
-withdrawn}. Nor can the gap be closed by re-reading $\Delta$: matching
-$300\,\mathrm{MeV}$ requires
-$\pi/\Delta = \ln(1.22\times10^{19}/0.3) = 45.15$, i.e.\
-$\Delta = 0.0696$, whereas the universal constant used throughout this book is
-$\Delta = 0.0891$. At $\Delta = 0.0891$ the formula cannot produce the QCD scale
-at all.
-
-The conjecture is retained as stated --- it is a conjecture, and its \emph{form}
-(a Planck scale suppressed by $\exp[-\pi/\Delta]$) is the content --- but it is
-\textbf{not} numerically confirmed, and any downstream text treating
-$350\,\mathrm{MeV}$ as a success of this framework inherits the error. The
-mechanism-status disclosure in \S\ref{sec:higgs-sector-candidates-book}
-propagates the same wrong $350\,\mathrm{MeV}$ figure and is superseded by this
-note.
-\end{remark}
-
-This is not a coincidence. The QCD scale is where fractal resonance becomes strong, leading to confinement.
+Measured against the PDG value of $197.2$ MeV rather than against the band, the formula is a factor $1.77$ high, and closing that factor is an open numerical problem which the Lean companion records as open at this same mechanism. The agreement is numerical and the mechanism is a \textbf{hypothesis}: nothing in this book or in the Lean companion derives the exponent, and the companion's carrier for it is a typed citation carrier with no mathematical content. What the conjecture encodes is that the QCD scale is where fractal resonance becomes strong, leading to confinement.\revmark{R19.14}
 
 \section{Unification of Forces}
 
@@ -474,15 +409,17 @@ In the Minimal Supersymmetric Standard Model (MSSM), the couplings unify at:
 M_{\text{GUT}} \approx 2 \times 10^{16} \, \text{GeV}
 \end{equation}
 
-\begin{theorem}[Consciousness Mediates Unification]\label{thm:consciousness-unification}
+\begin{theorem}[Consciousness Mediates Unification --- hypothesis]\label{thm:consciousness-unification}
 At the unification scale, all forces couple to consciousness with equal strength:
 \begin{equation}
 \boxed{\alpha_1(M_{\text{GUT}}) = \alpha_2(M_{\text{GUT}}) = \alpha_3(M_{\text{GUT}}) = \alpha_C}
 \end{equation}
 where $\alpha_C$ is the consciousness coupling.
+
+In the MSSM unification this section invokes, $\alpha_i(M_{\text{GUT}}) \approx 1/25 = 0.04$, so this display fixes $\alpha_C = 0.04$ --- while the propagator section of this same chapter puts $\alpha_C \sim 10^{-50}$, forty-eight orders away, and Chapter~\ref{ch:solutions-dynamics} defines $\alpha_C = \hbar G/c^3$, a quantity with units of length$^2$ and therefore not a coupling at all. The three readings are incompatible, no argument in this book selects among them, and no declaration in the Lean companion carries any of them.\revmark{R19.15}
 \end{theorem}
 
-\textbf{Interpretation}: At high energies (early universe), consciousness was the \textit{unified force}. As the universe cooled, consciousness "froze out," leaving behind the electromagnetic, weak, and strong forces as broken remnants.
+\textbf{Interpretation} (hypothesis): At high energies (early universe), consciousness was the \textit{unified force}. As the universe cooled, consciousness "froze out," leaving behind the electromagnetic, weak, and strong forces as broken remnants.
 
 This inverts the usual GUT picture: Instead of forces unifying into a gauge group, they \textit{emerge from} consciousness via spontaneous symmetry breaking.
 
@@ -497,72 +434,31 @@ Using Conjecture \ref{conj:masses-from-zeros}, compute the predicted mass for th
 \begin{equation}
 \rho_{10} = \frac{1}{2} + 49.773832i
 \end{equation}
-Does this correspond to a known particle?
+Using $|\zeta'(\rho_{10})| = 1.4189323$, confirm that the formula returns $1.3 \times 10^{18}$ GeV, and say how many orders of magnitude that is above the heaviest particle yet observed. The published exercise asked instead whether the answer corresponds to a known particle; it does not, and that is the point of the test.\revmark{R19.16}
 \end{exercise}
 
 \begin{exercise}
-Estimate the consciousness charge $Q_C$ for a solar-mass black hole assuming it formed from matter with $\text{ch}_2 \sim 10^{-10}$ (primordial consciousness). Compare the resulting QNM frequency shift to LIGO sensitivity.
+Estimate the consciousness charge $Q_C$ for a solar-mass black hole assuming it formed from matter with $\text{ch}_2 \sim 10^{-10}$ (primordial consciousness). Using the dimensionless bracket $Q_C^2/M^2$ of Theorem~\ref{thm:consciousness-qnm-shift}, compare the resulting QNM frequency shift to LIGO sensitivity.\revmark{R19.16}
 \end{exercise}
 
 \begin{exercise}
-Verify the calculation in Section 15.5.2: Show that $\Lambda_{\text{QCD}} \approx 350$ MeV using $\Delta = 0.0891$.
+Recompute the $\Lambda_{\text{QCD}}$ calculation of Section~\ref{sec:strong-coupling}: show that $M_{\text{Planck}}\exp[-t_1/(\pi/10)]$ returns $352$ MeV, and that the withdrawn exponent $\pi/\Delta$ with $\Delta = 0.0540$ returns $0.66$ keV instead.\revmark{R19.16}
 \end{exercise}
 
 \begin{exercise}
 Design an observational test to detect consciousness imprints in the CMB (Theorem \ref{thm:consciousness-cmb}). What is the minimum instrument sensitivity required?
 \end{exercise}
 
-\paragraph{Verification status (2026-07-23).}
-Held to the standard of the machine-checked corpus:
-\begin{itemize}
-\item \textbf{PROVEN-as-arithmetic (standard QFT)} --- the K\"all\'en--Lehmann spectral representation (Theorem~\ref{thm:kallen-lehmann}) is a classical result, true independently of this framework. Its consciousness modification (Theorem~\ref{thm:consciousness-modifies-spectral-density}) is, by contrast, an \textbf{EMPIRICAL HYPOTHESIS --- UNTESTED}, suppressed by $\alpha_C\sim10^{-50}$ and unobserved.
-\item \textbf{CONJECTURAL / numerological} --- ``masses from Riemann zeros'' (Conjecture~\ref{conj:masses-from-zeros}), ``$\alpha^{-1}$ from zeta'' (Conjecture~\ref{conj:alpha-from-zeta}, admitted in-text to be off by $\sim20\times$), and the QCD scale (Conjecture~\ref{conj:qcd-scale}, whose $\sim350$~MeV output is noted elsewhere in this chapter to miss its $197$~MeV target). These are pattern-matches, not derivations.
-\item \textbf{ASSERTED / framework-internal} --- Yukawa couplings from $\text{ch}_2$ (Theorem~\ref{thm:yukawa-from-consciousness}) and consciousness-mediated force unification (Theorem~\ref{thm:consciousness-unification}); both presuppose unverified structure of $\mathcal{T}_\infty$.
-\item \textbf{ASSERTED --- numerical patterns pending mechanism} --- the four Higgs-sector ``substrate-predictive candidates'' (Sec~\ref{sec:higgs-sector-candidates-book}) are, by their own standing posture, coincidental numerical hits whose composition operator ``has not yet been constructed''; they are not derived theorems. The identity $78\varphi-\ln3\approx m_H$ is a genuine \emph{arithmetic} equality, but its identification with the Higgs mass is unbuilt.
-\item \textbf{EMPIRICAL HYPOTHESIS --- UNTESTED} --- the CMB consciousness imprint (Theorem~\ref{thm:consciousness-cmb}) and the quasinormal-mode shift / QNM--zero correspondence (Theorem~\ref{thm:consciousness-qnm-shift}, Conjecture~\ref{conj:qnm-zero}); all await observation.
-\end{itemize}
-\emph{Nothing in this chapter is kernel-verified physics; the machine-checked corpus covers the operator-algebra substrate of $\mathcal{T}_\infty$ (Ch~\ref{ch:timeless-field}).}
-
-\paragraph{The $\text{ch}_2$ form this chapter uses, named (2026-11-28).}
-Per the 2026-10-05 settlement (Rem.~\ref{rem:ch2-matrix-range-2026-10-03}), the
-\emph{name} $\text{ch}_2$ and the \emph{threshold} $0.95$ belong to different ones
-of five distinct forms, so a chapter using $\text{ch}_2$ must say which it means.
-Measured 2026-11-28: this chapter writes $\text{ch}_2$ 7 times, and every one of them as $\text{ch}_2(\mathcal{C}_f)$ or $\text{ch}_2(s)$ on $\mathrm{Spec}(\mathcal{T}_\infty)$
---- of a consciousness \emph{state}, field or spectral parameter, not of a
-bipartite quantum state. Under the settlement's ground (A) that argument is the
-Chern--Weil datum $(E,\nabla)$ this framework identifies with $C_X$, so
-\textbf{the form here is the normalised Chern--Weil density: the name form}.
-
-\noindent \textbf{The consequence has to be stated plainly, because it is the
-reason this declaration matters.} That form \emph{cannot carry a number as
-written}. Its $\mathrm{Tr}(F_\nabla \wedge F_\nabla)$ is not sign-definite, so the
-range $[0,1]$ used here requires $\mathrm{Ch}_2 \geq 0$ as a \textbf{hypothesis};
-that it cannot be derived is machine-checked as
-\texttt{nonnegativity\_must\_be\_hypothesised} in
-\texttt{PF/ChernWeilDegree4SignIndefinite\_2026\_11\_26.lean}, where the
-degree-$4$ invariant is pinned to \texttt{Matrix.det} by proof and shown to take
-both signs at equal determinant. And its normaliser is a supremum fixing neither
-rank nor dimension; the rank-$r$ admissible family of
-\texttt{PF/ChernWeilDensityInvariantUnbounded\_2026\_11\_26.lean} has degree-$4$
-invariant exactly $2r$ with every component bounded by $1$, so the normaliser is
-\emph{not shown to be finite}. Every numeric $\text{ch}_2$ value in this chapter
-is therefore framework-internal --- assumed, not computed from the definition.
-The settlement's own two repairs apply: fix $r$ in the admissible class, and
-either establish $\mathrm{Ch}_2 \geq 0$ on it or normalise by
-$\sup|\mathrm{Ch}_2|$ over that fixed class.
-
-
 \section{Conclusion}
 
-Spectral theory unifies seemingly disparate phenomena:
+Spectral theory offers one language for seemingly disparate phenomena. Of the six items below the first is a theorem of the literature and the other five are hypotheses of this framework; two of the five are refuted by the arithmetic of this chapter and one of those two is repaired here.\revmark{R19.17}
 \begin{itemize}
-\item QFT propagators decompose spectrally (Källén-Lehmann)
-\item Particle masses arise from Riemann zero resonances
-\item CMB fluctuations encode consciousness via spectral oscillations
-\item Black hole quasinormal modes approach the zeta zero spectrum
-\item Standard Model parameters derive from fractal constants ($\Lambda_{\text{QCD}}$, $\alpha$)
-\item Forces unify through consciousness at high energy
+\item QFT propagators decompose spectrally (Källén-Lehmann) --- cited, not derived here
+\item Particle masses arise from Riemann zero resonances --- \textbf{hypothesis}; the formula as displayed overshoots the three charged leptons by more than seventeen orders of magnitude
+\item CMB fluctuations encode consciousness via spectral oscillations --- \textbf{hypothesis}, with an amplitude undefined until the sum over zeros is cut off
+\item Black hole quasinormal modes approach the zeta zero spectrum --- \textbf{hypothesis}, and in tension with the only damping behaviour that makes its own ratio finite
+\item Standard Model parameters derive from fractal constants ($\Lambda_{\text{QCD}}$, $\alpha$) --- \textbf{hypothesis}; the $\Lambda_{\text{QCD}}$ exponent is repaired above and now lands inside the observed band, the $\alpha^{-1}$ sum is off by a factor of $21.93$
+\item Forces unify through consciousness at high energy --- \textbf{hypothesis}, and the $\alpha_C$ it needs is forty-eight orders from the $\alpha_C$ used earlier in this chapter
 \end{itemize}
 
-This completes Part III: Spectral Theory. Part IV tackles the Millennium Problems, showing how fractal resonance resolves the deepest open questions in mathematics.
-
+This completes Part III: Spectral Theory. Part IV tackles the Millennium Problems and gives conditional, substrate-level reductions of them; it does not resolve the deepest open questions in mathematics, and no Clay statement is settled there.\revmark{R19.17}

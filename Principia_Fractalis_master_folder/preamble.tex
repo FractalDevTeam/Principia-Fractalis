@@ -8,39 +8,11 @@
 
 % Page layout and formatting
 \usepackage[letterpaper,margin=1in,includefoot]{geometry}
-
-% Page fill. The book class defaults to twoside, which implies \\flushbottom:
-% every page is forced to exactly \\textheight by stretching or shrinking the
-% vertical glue. With 27 tcolorbox environments in play that is not achievable
-% on every page, and the failures are visible -- measured 2026-12-04 on the
-% 1,167-page build: 188 Underfull \\vbox (pages stretched, leaving white
-% gaps) and 3 Overfull \\vbox, where the glue could not shrink far enough
-% and a box ran past the bottom of the text block with its frame cut (worst:
-% 155.73pt, the Understanding Intuitively box on printed p.592). Nothing was
-% lost -- the text completed and the next page started a new section -- but the
-% frame was cut. \\raggedbottom lets a page end where its content ends,
-% which is the standard remedy and keeps every box whole.
-\raggedbottom
-
 \usepackage{fancyhdr}
 \usepackage{setspace}
 
 % Mathematics
 \usepackage{amsmath,amssymb,amsthm}
-
-% Display breaking. The boxes above are all `breakable`, but a multi-line
-% display (align / gather / multline) is by default ONE unbreakable vertical
-% unit, so a breakable box wrapping a tall align can only break AROUND it and
-% sets it whole -- which is why the overflows measured 155.73pt and 98.85pt
-% rather than a few points. \\allowdisplaybreaks lets such a display break
-% between its rows. Counterpart to \\raggedbottom above.
-%
-% MUST STAY BELOW amsmath (moved here 2026-12-09). amsmath DEFINES
-% \\allowdisplaybreaks. This call used to sit five lines above the
-% \\usepackage line, where it was undefined: it raised the build's only
-% hard error and was then ignored, so no display ever broke across a
-% page in 1,167 pages. Keep it after the amsmath load.
-\allowdisplaybreaks
 \usepackage{mathtools}
 \usepackage{physics}
 \usepackage{tensor}
@@ -53,7 +25,6 @@
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
 \usepgfplotslibrary{fillbetween}
-\usepackage{pdfpages}  % embed external PDF pages (e.g., pf_toe_diagram)
 
 % Better float placement
 \usepackage{float}
@@ -75,18 +46,10 @@
 % Tables and lists
 \usepackage{booktabs}
 \usepackage{multirow}
-\usepackage{enumitem}
-% Register single-token enumerate label shortcuts used across the
-% manuscript: \begin{enumerate}[(i)], \begin{enumerate}[(a)], etc.
-% \SetEnumitemKey is the documented enumitem API for declaring
-% these aliases (cf.\ enumitem manual, §"Cloning the basic lists").
-\SetEnumitemKey{(i)}{label=(\roman*)}
-\SetEnumitemKey{(a)}{label=(\alph*)}
-\SetEnumitemKey{(A)}{label=(\Alph*)}
-\SetEnumitemKey{(I)}{label=(\Roman*)}
-\SetEnumitemKey{(1)}{label=(\arabic*)}
-\usepackage{longtable}  % multi-page tables: \endhead, \endfoot, etc.
-\usepackage{array}      % extended column specifiers
+\usepackage{longtable}
+% [shortlabels] restores the \begin{enumerate}[(i)] / [(a)] shorthand that the
+% chapters already use; without it enumitem reads "(i)" as an unknown key.
+\usepackage[shortlabels]{enumitem}
 
 % Code listings
 \usepackage{listings}
@@ -108,7 +71,9 @@
 \makeindex
 
 % Fonts and Unicode support
-\usepackage[T1]{fontenc}
+% T2A is listed first and T1 last, so T1 stays the document default; T2A is
+% loaded only so that the Cyrillic Sha (\Sha, Tate--Shafarevich) has a glyph.
+\usepackage[T2A,T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
 
@@ -122,108 +87,144 @@
 \DeclareUnicodeCharacter{26A0}{[!]} % Warning sign
 \DeclareUnicodeCharacter{039B}{$\Lambda$} % Lambda
 \DeclareUnicodeCharacter{03A9}{$\Omega$} % Omega
-\DeclareUnicodeCharacter{2713}{\checkmark} % Heavy check mark (used in version_history)
-\DeclareUnicodeCharacter{FE0F}{} % Variation selector-16 (emoji presentation, render nothing)
-\DeclareUnicodeCharacter{1F4D6}{[BOOK]} % Open book emoji
-\DeclareUnicodeCharacter{1F52C}{[LAB]} % Microscope emoji
-\DeclareUnicodeCharacter{1F50D}{[SEARCH]} % Magnifying glass
-\DeclareUnicodeCharacter{1F4C8}{[CHART]} % Chart with upward trend
-\DeclareUnicodeCharacter{1F4C9}{[CHART]} % Chart with downward trend
-\DeclareUnicodeCharacter{1F4DD}{[NOTE]} % Memo / pencil
-\DeclareUnicodeCharacter{1F511}{[KEY]} % Key
-\DeclareUnicodeCharacter{1F4A1}{[IDEA]} % Light bulb
-% Box-drawing characters (used in ASCII art tables / tree diagrams)
-\DeclareUnicodeCharacter{2500}{-} % Horizontal line
-\DeclareUnicodeCharacter{2502}{|} % Vertical line
-\DeclareUnicodeCharacter{2514}{`} % Up-right corner
-\DeclareUnicodeCharacter{251C}{|-} % Tee right
-\DeclareUnicodeCharacter{2518}{'} % Up-left corner
-\DeclareUnicodeCharacter{250C}{,} % Down-right corner
-\DeclareUnicodeCharacter{2510}{.} % Down-left corner
-\DeclareUnicodeCharacter{252C}{T} % Tee down
-\DeclareUnicodeCharacter{2534}{T} % Tee up
-\DeclareUnicodeCharacter{253C}{+} % Cross
-% Block / shading
-\DeclareUnicodeCharacter{2588}{|} % Full block
-\DeclareUnicodeCharacter{2591}{.} % Light shade
-\DeclareUnicodeCharacter{2592}{:} % Medium shade
-\DeclareUnicodeCharacter{2593}{*} % Dark shade
-% Math operators / signs in plain text
-\DeclareUnicodeCharacter{2212}{-} % Minus sign (U+2212, NOT hyphen-minus)
-\DeclareUnicodeCharacter{2032}{$'$} % Prime
-\DeclareUnicodeCharacter{2033}{$''$} % Double prime
-\DeclareUnicodeCharacter{2248}{$\approx$} % approximately equal
-\DeclareUnicodeCharacter{2245}{$\cong$} % congruent
-\DeclareUnicodeCharacter{2026}{\ldots} % horizontal ellipsis
-% (U+2192 declared above as rightwards arrow)
-% Subscripts and superscripts
-\DeclareUnicodeCharacter{2080}{$_0$}
-\DeclareUnicodeCharacter{2081}{$_1$}
-\DeclareUnicodeCharacter{2082}{$_2$}
-\DeclareUnicodeCharacter{2083}{$_3$}
-\DeclareUnicodeCharacter{2084}{$_4$}
-\DeclareUnicodeCharacter{2085}{$_5$}
-\DeclareUnicodeCharacter{2086}{$_6$}
-\DeclareUnicodeCharacter{2087}{$_7$}
-\DeclareUnicodeCharacter{2088}{$_8$}
-\DeclareUnicodeCharacter{2089}{$_9$}
-\DeclareUnicodeCharacter{2070}{$^0$}
-\DeclareUnicodeCharacter{00B9}{$^1$}
-\DeclareUnicodeCharacter{00B2}{$^2$}
-\DeclareUnicodeCharacter{00B3}{$^3$}
-\DeclareUnicodeCharacter{2074}{$^4$}
-\DeclareUnicodeCharacter{2075}{$^5$}
-\DeclareUnicodeCharacter{2076}{$^6$}
-\DeclareUnicodeCharacter{2077}{$^7$}
-\DeclareUnicodeCharacter{2078}{$^8$}
-\DeclareUnicodeCharacter{2079}{$^9$}
-\DeclareUnicodeCharacter{2717}{\ensuremath{\times}} % Ballot X
-\DeclareUnicodeCharacter{2192}{$\to$} % Rightwards arrow
-\DeclareUnicodeCharacter{2190}{$\leftarrow$} % Leftwards arrow
-\DeclareUnicodeCharacter{2194}{$\leftrightarrow$} % Left-right arrow
-\DeclareUnicodeCharacter{2261}{$\equiv$} % identical to
-\DeclareUnicodeCharacter{2264}{$\leq$} % less or equal
-\DeclareUnicodeCharacter{2265}{$\geq$} % greater or equal
-\DeclareUnicodeCharacter{2260}{$\neq$} % not equal
-\DeclareUnicodeCharacter{00B1}{$\pm$} % plus-minus
-\DeclareUnicodeCharacter{00B5}{$\mu$} % micro / mu
-\DeclareUnicodeCharacter{00D7}{$\times$} % multiplication sign
-\DeclareUnicodeCharacter{00F7}{$\div$} % division sign
-\DeclareUnicodeCharacter{00B0}{$^{\circ}$} % degree sign
-\DeclareUnicodeCharacter{2208}{$\in$} % element of
-\DeclareUnicodeCharacter{2209}{$\notin$} % not element of
-\DeclareUnicodeCharacter{2282}{$\subset$} % subset
-\DeclareUnicodeCharacter{2286}{$\subseteq$} % subset or equal
-\DeclareUnicodeCharacter{2229}{$\cap$} % intersection
-\DeclareUnicodeCharacter{222A}{$\cup$} % union
-\DeclareUnicodeCharacter{2205}{$\emptyset$} % empty set
-\DeclareUnicodeCharacter{221E}{$\infty$} % infinity
-\DeclareUnicodeCharacter{2200}{$\forall$} % for all
-\DeclareUnicodeCharacter{2203}{$\exists$} % exists
-\DeclareUnicodeCharacter{2202}{$\partial$} % partial derivative
-\DeclareUnicodeCharacter{2207}{$\nabla$} % nabla
-\DeclareUnicodeCharacter{2211}{$\sum$} % summation
-\DeclareUnicodeCharacter{220F}{$\prod$} % product
-\DeclareUnicodeCharacter{221A}{$\sqrt{}$} % square root sign
-\DeclareUnicodeCharacter{03B1}{$\alpha$} % alpha
-\DeclareUnicodeCharacter{03B2}{$\beta$} % beta
-\DeclareUnicodeCharacter{03B3}{$\gamma$} % gamma
-\DeclareUnicodeCharacter{03B4}{$\delta$} % delta
-\DeclareUnicodeCharacter{03B5}{$\varepsilon$} % epsilon
-\DeclareUnicodeCharacter{03B6}{$\zeta$} % zeta
-\DeclareUnicodeCharacter{03B7}{$\eta$} % eta
-\DeclareUnicodeCharacter{03B8}{$\theta$} % theta
-\DeclareUnicodeCharacter{03BB}{$\lambda$} % lambda (lowercase)
-\DeclareUnicodeCharacter{03C0}{$\pi$} % pi
-\DeclareUnicodeCharacter{03C3}{$\sigma$} % sigma
-\DeclareUnicodeCharacter{03C4}{$\tau$} % tau
-\DeclareUnicodeCharacter{03C6}{$\varphi$} % phi
-\DeclareUnicodeCharacter{03C8}{$\psi$} % psi
-\DeclareUnicodeCharacter{03C9}{$\omega$} % omega
-\DeclareUnicodeCharacter{0394}{$\Delta$} % Delta
-\DeclareUnicodeCharacter{03A3}{$\Sigma$} % Sigma
-\DeclareUnicodeCharacter{03A8}{$\Psi$} % Psi
-\DeclareUnicodeCharacter{03A6}{$\Phi$} % Phi
+
+% ============================================
+% UNICODE CHARACTERS IN RUNNING TEXT AND IN verbatim
+% ============================================
+% These declarations cover every non-ASCII character that occurs outside a
+% listings environment (including inside \begin{verbatim}, where inputenc's
+% active characters are still in force).  They change rendering only: the
+% source text is untouched.
+%
+% -- mathematical operators and relations ----------------------------------
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}        % U+221E INFINITY
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}             % MINUS SIGN
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{226A}{\ensuremath{\ll}}
+\DeclareUnicodeCharacter{226B}{\ensuremath{\gg}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{2227}{\ensuremath{\wedge}}
+\DeclareUnicodeCharacter{2228}{\ensuremath{\vee}}
+\DeclareUnicodeCharacter{00AC}{\ensuremath{\neg}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2209}{\ensuremath{\notin}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{2205}{\ensuremath{\emptyset}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{220F}{\ensuremath{\prod}}
+\DeclareUnicodeCharacter{222B}{\ensuremath{\int}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\sqrt{\;}}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{2295}{\ensuremath{\oplus}}
+\DeclareUnicodeCharacter{22A2}{\ensuremath{\vdash}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{{}^{\prime}}}
+% -- arrows ----------------------------------------------------------------
+\DeclareUnicodeCharacter{2190}{\ensuremath{\leftarrow}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2194}{\ensuremath{\leftrightarrow}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{21D0}{\ensuremath{\Leftarrow}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+% -- blackboard bold and script -------------------------------------------
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{210D}{\ensuremath{\mathbb{H}}}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb{N}}}
+\DeclareUnicodeCharacter{211A}{\ensuremath{\mathbb{Q}}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2124}{\ensuremath{\mathbb{Z}}}
+\DeclareUnicodeCharacter{1D4AF}{\ensuremath{\mathcal{T}}}
+% -- Greek (lower case) ----------------------------------------------------
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B6}{\ensuremath{\zeta}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03B8}{\ensuremath{\theta}}
+\DeclareUnicodeCharacter{03B9}{\ensuremath{\iota}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03C5}{\ensuremath{\upsilon}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C7}{\ensuremath{\chi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{03F5}{\ensuremath{\epsilon}}
+% -- Greek (upper case) ----------------------------------------------------
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{0398}{\ensuremath{\Theta}}
+\DeclareUnicodeCharacter{039E}{\ensuremath{\Xi}}
+\DeclareUnicodeCharacter{03A0}{\ensuremath{\Pi}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A6}{\ensuremath{\Phi}}
+\DeclareUnicodeCharacter{03A8}{\ensuremath{\Psi}}
+% -- sub/superscript digits ------------------------------------------------
+\DeclareUnicodeCharacter{2080}{\ensuremath{{}_{0}}}
+\DeclareUnicodeCharacter{2081}{\ensuremath{{}_{1}}}
+\DeclareUnicodeCharacter{2082}{\ensuremath{{}_{2}}}
+\DeclareUnicodeCharacter{2083}{\ensuremath{{}_{3}}}
+\DeclareUnicodeCharacter{2084}{\ensuremath{{}_{4}}}
+\DeclareUnicodeCharacter{2085}{\ensuremath{{}_{5}}}
+\DeclareUnicodeCharacter{2086}{\ensuremath{{}_{6}}}
+\DeclareUnicodeCharacter{2087}{\ensuremath{{}_{7}}}
+\DeclareUnicodeCharacter{2088}{\ensuremath{{}_{8}}}
+\DeclareUnicodeCharacter{2089}{\ensuremath{{}_{9}}}
+\DeclareUnicodeCharacter{207A}{\ensuremath{{}^{+}}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{{}^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{{}^{1}}}
+\DeclareUnicodeCharacter{00B3}{\ensuremath{{}^{3}}}
+% -- marks and punctuation -------------------------------------------------
+\DeclareUnicodeCharacter{2713}{\ensuremath{\checkmark}}    % CHECK MARK
+\DeclareUnicodeCharacter{2717}{\ensuremath{\times}}        % BALLOT X
+\DeclareUnicodeCharacter{2026}{\dots}
+\DeclareUnicodeCharacter{2039}{\guilsinglleft}
+\DeclareUnicodeCharacter{203A}{\guilsinglright}
+\DeclareUnicodeCharacter{2022}{\textbullet}
+% -- box drawing (ASCII-art directory trees inside verbatim) ---------------
+% Each replacement is exactly one character wide in the typewriter font, so
+% the column alignment of the trees is preserved.
+% \mbox keeps two consecutive hyphens from forming the font's en-dash
+% ligature, which would cost the tree one column of width per branch.
+\DeclareUnicodeCharacter{2500}{\mbox{-}}                    % HORIZONTAL
+\DeclareUnicodeCharacter{2502}{\textbar}                    % VERTICAL
+\DeclareUnicodeCharacter{250C}{+}
+\DeclareUnicodeCharacter{2510}{+}
+\DeclareUnicodeCharacter{2514}{+}                          % UP AND RIGHT
+\DeclareUnicodeCharacter{2518}{+}
+\DeclareUnicodeCharacter{251C}{+}                          % VERTICAL AND RIGHT
+\DeclareUnicodeCharacter{2524}{+}
+\DeclareUnicodeCharacter{252C}{+}
+\DeclareUnicodeCharacter{2534}{+}
+\DeclareUnicodeCharacter{253C}{+}
+% -- CJK ------------------------------------------------------------------
+% pdflatex has no CJK glyph.  The only occurrence is the pair
+% U+87BA U+65CB in ch05 ("create<CJK> (helical) flow patterns"); rendering
+% them as the Hanyu Pinyin romanisation keeps the word on the page instead
+% of dropping it.
+\DeclareUnicodeCharacter{87BA}{lu\'o}
+\DeclareUnicodeCharacter{65CB}{xu\'an}
 
 % ============================================
 % COLOR DEFINITIONS
@@ -241,26 +242,31 @@
 % ============================================
 % CUSTOM ENVIRONMENTS - COLOR CODED BOXES
 % ============================================
-%
-% Note (V1.2.1): each box accepts a SINGLE optional argument that is
-% interpreted as a FREE-FORM TITLE STRING (appended to the box's
-% default title). Earlier revisions tried to forward the optional
-% argument as a pgfkey/value list, which caused hundreds of
-% "I do not know the key '/tcb/<title>'" errors whenever chapters
-% wrote things like \begin{definition}[Blue Boxes]. The current
-% definitions wrap the optional argument with title=, so call sites
-% that pass either free-form titles OR explicit "title={...}" forms
-% both work cleanly.
 
-% Helper: append optional descriptive title after the default box title
-\newcommand{\pfboxtitle}[2]{\ifx\relax#1\relax #2\else #2: #1\fi}
+% --- numbered targets for the cross-referenced theorem-like boxes -----------
+% These tcolorboxes carried no counter, so a \label inside one captured the
+% ambient \@currentlabel -- i.e. the enclosing section number -- and several
+% objects in one subsection shared a printed number. They now step the EXISTING
+% amsthm `thm' counter (shared with thm/lemma/corollary/defn/remark/...), so
+% every cross-referenced object has its own number in one per-chapter sequence.
+% Author titles are preserved; the number is prefixed.  [RF0.12]
+\makeatletter
+% \pfsetlabel records the shared-counter value for \label WITHOUT creating a
+% second anchor: tcolorbox's `use counter' already emits one unique thm.<n>
+% destination per box, and calling \refstepcounter here emitted a duplicate.
+\newcommand{\pfsetlabel}{\protected@edef\@currentlabel{\thethm}}
+\newcommand{\pfboxtitle}[2]{%
+  \def\pf@bt@arg{#2}%
+  \ifx\pf@bt@arg\@empty #1\else #1 --- #2\fi}
+\makeatother
 
 % Blue Box - Definitions
-\newtcolorbox{definition}[1][\relax]{
+\newtcolorbox[use counter=thm]{definition}[1][]{
+  before upper={\pfsetlabel},
   colback=defblue!5,
   colframe=defblue,
   fonttitle=\bfseries,
-  title={\pfboxtitle{#1}{Definition}},
+  title={\pfboxtitle{Definition~\thethm}{#1}},
   breakable,
   enhanced,
   before skip=10pt plus 2pt,
@@ -268,11 +274,12 @@
 }
 
 % Green Box - Theorems
-\newtcolorbox{theorem}[1][\relax]{
+\newtcolorbox[use counter=thm]{theorem}[1][]{
+  before upper={\pfsetlabel},
   colback=thmgreen!5,
   colframe=thmgreen,
   fonttitle=\bfseries,
-  title={\pfboxtitle{#1}{Theorem}},
+  title={\pfboxtitle{Theorem~\thethm}{#1}},
   breakable,
   enhanced,
   before skip=10pt plus 2pt,
@@ -280,11 +287,12 @@
 }
 
 % Yellow Box - Examples
-\newtcolorbox{example}[1][\relax]{
+\newtcolorbox[use counter=thm]{example}[1][]{
+  before upper={\pfsetlabel},
   colback=exampleyellow!10,
   colframe=exampleyellow!80!black,
   fonttitle=\bfseries,
-  title={\pfboxtitle{#1}{Example}},
+  title={\pfboxtitle{Example~\thethm}{#1}},
   breakable,
   enhanced,
   before skip=10pt plus 2pt,
@@ -292,11 +300,11 @@
 }
 
 % Red Box - Warnings
-\newtcolorbox{warning}[1][\relax]{
+\newtcolorbox{warning}[1][Warning]{
   colback=warnred!5,
   colframe=warnred,
   fonttitle=\bfseries,
-  title={\pfboxtitle{#1}{Warning}},
+  title={#1},
   breakable,
   enhanced,
   before skip=10pt plus 2pt,
@@ -304,225 +312,197 @@
 }
 
 % Purple Box - Historical Context
-\newtcolorbox{historical}[1][\relax]{
+\newtcolorbox{historical}[1][Historical Context]{
   colback=histpurple!5,
   colframe=histpurple,
   fonttitle=\bfseries,
-  title={\pfboxtitle{#1}{Historical Context}},
+  title={#1},
   breakable,
   enhanced,
   before skip=10pt plus 2pt,
   after skip=10pt plus 2pt,
 }
 
-\newtcolorbox{historicalnote}[1][\relax]{
+\newtcolorbox{historicalnote}[1][Historical Note]{
   colback=histpurple!5,
   colframe=histpurple,
   fonttitle=\bfseries,
-  title={\pfboxtitle{#1}{Historical Note}},
+  title={#1},
   breakable,
   enhanced,
 }
 
-% (Duplicate Red Box - Warning definition removed: was a verbatim
-%  redeclaration of the {warning} tcolorbox already defined at lines
-%  142-153 above. pdflatex errors with "Command \warning already
-%  defined" otherwise. Removing the duplicate keeps the original
-%  definition with its before/after skip parameters intact.)
+% Red Box - Warning
+\newtcolorbox{warningbox}[1][Warning]{
+  colback=warnred!5,
+  colframe=warnred,
+  fonttitle=\bfseries,
+  title={#1},
+  breakable,
+  enhanced,
+}
 
 % Light Green Box - Intuitive Understanding
-\newtcolorbox{intuitive}[1][\relax]{
+\newtcolorbox{intuitive}[1][Understanding Intuitively]{
   colback=level1green!15,
   colframe=level1green!80!black,
   fonttitle=\bfseries,
-  title={\pfboxtitle{#1}{Understanding Intuitively}},
+  title={#1},
   breakable,
   enhanced,
 }
 
 % Cyan Box - Key Ideas
-\newtcolorbox{keyidea}[1][\relax]{
+\newtcolorbox{keyidea}[1][Key Idea]{
   colback=cyan!5,
   colframe=cyan!60!black,
   fonttitle=\bfseries,
-  title={\pfboxtitle{#1}{Key Idea}},
+  title={#1},
   breakable,
   enhanced,
 }
 
 % Orange Box - Try It Yourself
-\newtcolorbox{tryit}[1][\relax]{
+\newtcolorbox{tryit}[1][Try It Yourself]{
   colback=orange!10,
   colframe=orange!80!black,
   fonttitle=\bfseries,
-  title={\pfboxtitle{#1}{Try It Yourself}},
+  title={#1},
   breakable,
   enhanced,
 }
 
 % Gray Box - Chapter Objectives
-\newtcolorbox{chapterobjectives}[1][\relax]{
+\newtcolorbox{chapterobjectives}[1][Chapter Objectives]{
   colback=gray!10,
   colframe=gray!70!black,
   fonttitle=\bfseries\Large,
-  title={\pfboxtitle{#1}{Chapter Objectives}},
+  title={#1},
   breakable,
   enhanced,
 }
 
 % Level Boxes
-\newtcolorbox{level1}[1][\relax]{
+\newtcolorbox{level1}[1][Level 1: Intuitive Understanding]{
   colback=level1green!10,
   colframe=level1green!80!black,
   fonttitle=\bfseries,
-  title={\pfboxtitle{#1}{[L1] Level 1: Intuitive Understanding}},
+  title={🟢 #1},
   breakable,
   enhanced,
   before skip=10pt plus 2pt,
   after skip=10pt plus 2pt,
 }
 
-\newtcolorbox{level2}[1][\relax]{
+\newtcolorbox{level2}[1][Level 2: Technical Details]{
   colback=level2yellow!10,
   colframe=level2yellow!80!black,
   fonttitle=\bfseries,
-  title={\pfboxtitle{#1}{[L2] Level 2: Technical Details}},
+  title={🟡 #1},
   breakable,
   enhanced,
   before skip=10pt plus 2pt,
   after skip=10pt plus 2pt,
 }
 
-\newtcolorbox{level3}[1][\relax]{
+\newtcolorbox{level3}[1][Level 3: Research \& Verification]{
   colback=level3red!10,
   colframe=level3red!80!black,
   fonttitle=\bfseries,
-  title={\pfboxtitle{#1}{[L3] Level 3: Research \& Verification}},
+  title={🔴 #1},
   breakable,
   enhanced,
   before skip=10pt plus 2pt,
   after skip=10pt plus 2pt,
 }
 
-% Advanced box (alias for level3 for backward compatibility)
-\newtcolorbox{advanced}[1][\relax]{
-  colback=level3red!10,
-  colframe=level3red!80!black,
-  fonttitle=\bfseries,
-  title={\pfboxtitle{#1}{[L3] Advanced Topic}},
-  breakable,
-  enhanced,
-}
+% --------------------------------------------
+% Boxed environments the chapters already use but that were never declared.
+% They are unnumbered, so nothing in the book is renumbered by adding them.
+% --------------------------------------------
 
-% Backward-compatibility aliases (V1.2.1):
-% Earlier chapters used `greenbox` (intended: theorem-style green box)
-% and `conjecture` (intended: a tcolorbox styled like a theorem but
-% labelled "Conjecture"). Neither was defined in the preamble, causing
-% hundreds of "Environment ... undefined" errors. Define them now as
-% aliases / siblings of the existing boxes.
-\newtcolorbox{greenbox}[1][\relax]{
+% Green Box - generic highlight used across ch09-ch11 and the Grothendieck
+% appendix, always with a title in the optional argument.
+\newtcolorbox{greenbox}[1][Note]{
   colback=thmgreen!5,
-  colframe=thmgreen,
+  colframe=thmgreen!80!black,
   fonttitle=\bfseries,
-  title={\pfboxtitle{#1}{Note}},
+  title={#1},
   breakable,
   enhanced,
   before skip=10pt plus 2pt,
   after skip=10pt plus 2pt,
 }
 
-\newtcolorbox{conjecture}[1][\relax]{
-  colback=histpurple!5,
-  colframe=histpurple,
+% Blue Box - experimental / clinical protocols (ch21, ch32)
+\newtcolorbox{protocol}[1][Protocol]{
+  colback=defblue!5,
+  colframe=defblue!80!black,
   fonttitle=\bfseries,
-  title={\pfboxtitle{#1}{Conjecture}},
+  title={Protocol: #1},
   breakable,
   enhanced,
-  before skip=10pt plus 2pt,
-  after skip=10pt plus 2pt,
 }
 
-% Protocol box - experimental / computational protocols
-\newtcolorbox{protocol}[1][\relax]{
+% Cyan Box - numerical experiments (ch21)
+\newtcolorbox[use counter=thm]{experiment}[1][]{
+  before upper={\pfsetlabel},
   colback=cyan!5,
   colframe=cyan!60!black,
   fonttitle=\bfseries,
-  title={\pfboxtitle{#1}{Protocol}},
+  title={\pfboxtitle{Experiment~\thethm}{#1}},
   breakable,
   enhanced,
-  before skip=10pt plus 2pt,
-  after skip=10pt plus 2pt,
 }
 
-% Problem box - open problems
-\newtcolorbox{problem}[1][\relax]{
-  colback=orange!5,
-  colframe=orange!80!black,
+% Gray Box - supporting evidence (ch21); used without a title
+\newtcolorbox{evidence}[1][Evidence]{
+  colback=gray!8,
+  colframe=gray!60!black,
   fonttitle=\bfseries,
-  title={\pfboxtitle{#1}{Open Problem}},
+  title={#1},
   breakable,
   enhanced,
-  before skip=10pt plus 2pt,
-  after skip=10pt plus 2pt,
 }
 
-% V1.2.1 additions for additional environments referenced across
-% several chapters but never defined in the original preamble.
-% Each delegates to a tcolorbox styled like the closest semantic kin.
-\newtcolorbox{construction}[1][\relax]{
-  colback=defblue!5, colframe=defblue, fonttitle=\bfseries,
-  title={\pfboxtitle{#1}{Construction}}, breakable, enhanced,
-  before skip=10pt plus 2pt, after skip=10pt plus 2pt,
+% Purple Box - side-by-side comparisons with prior work (ch30, ch31)
+\newtcolorbox{comparison}[1][Comparison]{
+  colback=histpurple!5,
+  colframe=histpurple!80!black,
+  fonttitle=\bfseries,
+  title={Comparison: #1},
+  breakable,
+  enhanced,
 }
-\newtcolorbox{comparison}[1][\relax]{
-  colback=gray!10, colframe=gray!70!black, fonttitle=\bfseries,
-  title={\pfboxtitle{#1}{Comparison}}, breakable, enhanced,
-  before skip=10pt plus 2pt, after skip=10pt plus 2pt,
+
+% Chapter abstract - a quiet rule-delimited block, not a coloured box
+\newenvironment{chapterabstract}{%
+  \par\medskip\noindent\rule{\textwidth}{0.4pt}\par\nobreak\smallskip
+  \begingroup\itshape\small\noindent\ignorespaces
+}{%
+  \par\endgroup\nobreak\smallskip\noindent\rule{\textwidth}{0.4pt}\par\medskip
 }
-\newtcolorbox{observation}[1][\relax]{
-  colback=cyan!5, colframe=cyan!60!black, fonttitle=\bfseries,
-  title={\pfboxtitle{#1}{Observation}}, breakable, enhanced,
-  before skip=10pt plus 2pt, after skip=10pt plus 2pt,
+
+% Advanced box (alias for level3 for backward compatibility)
+\newtcolorbox{advanced}[1][Advanced Topic]{
+  colback=level3red!10,
+  colframe=level3red!80!black,
+  fonttitle=\bfseries,
+  title={🔴 #1},
+  breakable,
+  enhanced,
 }
-\newtcolorbox{chapterabstract}[1][\relax]{
-  colback=gray!5, colframe=gray!60!black, fonttitle=\bfseries\Large,
-  title={\pfboxtitle{#1}{Chapter Abstract}}, breakable, enhanced,
-  before skip=10pt plus 2pt, after skip=15pt plus 2pt,
-}
-\newtcolorbox{experiment}[1][\relax]{
-  colback=orange!10, colframe=orange!80!black, fonttitle=\bfseries,
-  title={\pfboxtitle{#1}{Experiment}}, breakable, enhanced,
-  before skip=10pt plus 2pt, after skip=10pt plus 2pt,
-}
-\newtcolorbox{principle}[1][\relax]{
-  colback=defblue!5, colframe=defblue, fonttitle=\bfseries,
-  title={\pfboxtitle{#1}{Principle}}, breakable, enhanced,
-  before skip=10pt plus 2pt, after skip=10pt plus 2pt,
-}
-\newtcolorbox{mechanism}[1][\relax]{
-  colback=cyan!5, colframe=cyan!60!black, fonttitle=\bfseries,
-  title={\pfboxtitle{#1}{Mechanism}}, breakable, enhanced,
-  before skip=10pt plus 2pt, after skip=10pt plus 2pt,
-}
-\newtcolorbox{heuristic}[1][\relax]{
-  colback=exampleyellow!10, colframe=exampleyellow!80!black, fonttitle=\bfseries,
-  title={\pfboxtitle{#1}{Heuristic}}, breakable, enhanced,
-  before skip=10pt plus 2pt, after skip=10pt plus 2pt,
-}
-\newtcolorbox{evidence}[1][\relax]{
-  colback=thmgreen!5, colframe=thmgreen, fonttitle=\bfseries,
-  title={\pfboxtitle{#1}{Evidence}}, breakable, enhanced,
-  before skip=10pt plus 2pt, after skip=10pt plus 2pt,
-}
-% `prop` is sometimes used in chapters as shorthand for proposition;
-% map it to the proposition theorem environment.
-\newenvironment{prop}[1][]{\begin{proposition}[#1]}{\end{proposition}}
 
 % ============================================
 % CUSTOM COMMANDS
 % ============================================
 
 % Margin icons
+% --- carried forward with ch34A, 2026-12-23 (R34.13): the chapter uses
+% --- this and revision 2 had never defined it, so every C^std_X printed
+% --- as an undefined control sequence.
+\newcommand{\Cstd}[1]{C^{\mathrm{std}}_{\mathrm{#1}}}
+
 \newcommand{\iconlevel}[1]{\marginpar{\Large #1}}
 \newcommand{\iconintuitive}{\iconlevel{🟢}}
 \newcommand{\icontechnical}{\iconlevel{🟡}}
@@ -534,59 +514,15 @@
 
 % Mathematical operators and symbols
 \newcommand{\R}{\mathbb{R}}
-\newcommand{\C}{\mathbb{C}}
+% \C: the T2A encoding loaded above for \Sha declares its own \C (an
+% encoding-specific text accent), so a plain \newcommand here would fail with
+% "Command \C already defined" and every \C in the book would then be reported
+% "unavailable in encoding T1".  \renewcommand claims the name; the T2A accent
+% is used nowhere in this manuscript.
+\renewcommand{\C}{\mathbb{C}}
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\Q}{\mathbb{Q}}
-
-% Principal-branch / multi-valued function operator names
-% (declared with \DeclareMathOperator so they typeset upright and
-% receive proper spacing in display + inline math).
-\DeclareMathOperator{\Log}{Log}     % principal complex logarithm
-\DeclareMathOperator{\Arg}{Arg}     % principal argument
-\DeclareMathOperator{\Li}{Li}       % polylogarithm
-\DeclareMathOperator{\Spec}{Spec}   % spectrum
-% physics.sty already defines \Tr, so \DeclareMathOperator errors out and
-% aborts the whole book build.  Clear it first, keeping our upright form.
-\let\Tr\relax
-\DeclareMathOperator{\Tr}{Tr}       % trace
-\DeclareMathOperator{\sgn}{sgn}     % sign function
-% Clay-standard encoding shorthand used in ch34A's per-axis scoping list.
-\newcommand{\Cstd}[1]{C^{\mathrm{std}}_{\mathrm{#1}}}
-% \captionof for tables inside tcolorbox environments (floats are illegal there).
-\usepackage{capt-of}
-% Some TeX Live versions predefine \rank (same failure mode as \Tr above).
-\let\rank\relax
-\DeclareMathOperator{\rank}{rank}   % matrix rank
-\DeclareMathOperator{\diag}{diag}   % diagonal matrix
-% Arithmetic-geometry / BSD / Hodge notation used across Ch 24, 25, 21
-\DeclareMathOperator{\ord}{ord}     % order of vanishing
-\DeclareMathOperator{\im}{im}       % image
-\DeclareMathOperator{\Hdg}{Hdg}     % Hodge classes
-\DeclareMathOperator{\Alg}{Alg}     % algebraic classes
-\DeclareMathOperator{\Real}{Re}     % real part (long form)
-\DeclareMathOperator{\cl}{cl}       % cycle class map
-\DeclareMathOperator{\Reg}{Reg}     % regulator
-\DeclareMathOperator{\encode}{enc}  % encoding function (P vs NP chapter)
-\providecommand{\F}{\mathbb{F}}     % finite field
-\providecommand{\CH}{\mathrm{CH}}   % Chow group
-\providecommand{\Sha}{\text{\fontencoding{T2A}\selectfont\char88}} % Cyrillic Sha; falls back to "Sh" if font missing
-% Safer fallback: define \Sha as a styled "Sh" if Cyrillic not loaded
-\renewcommand{\Sha}{\mathrm{Sh}}
-\providecommand{\Ch}{\mathrm{Ch}}   % Chern character (when not the symbol)
-\providecommand{\ch}{\mathrm{ch}}   % Chern character (lowercase)
-\DeclareMathOperator{\Hol}{Hol}     % holonomy
-\providecommand{\SU}{\mathrm{SU}}   % special unitary group
-\providecommand{\SO}{\mathrm{SO}}   % special orthogonal group
-\providecommand{\GL}{\mathrm{GL}}   % general linear group
-\providecommand{\Sp}{\mathrm{Sp}}   % symplectic group
-\providecommand{\Spin}{\mathrm{Spin}}
-\providecommand{\TIME}{\mathrm{TIME}}
-\providecommand{\NTIME}{\mathrm{NTIME}}
-\providecommand{\SPACE}{\mathrm{SPACE}}
-\providecommand{\NSPACE}{\mathrm{NSPACE}}
-\providecommand{\BPP}{\mathrm{BPP}}
-\providecommand{\BQP}{\mathrm{BQP}}
 
 % Digital sum function
 \newcommand{\dthree}[1]{D_3(#1)}
@@ -602,6 +538,46 @@
 
 % Omega-space (already defined in LaTeX)
 % \Omega is a built-in command
+
+% ============================================
+% MATHEMATICAL OPERATORS USED BY THE CHAPTERS BUT NEVER DEFINED
+% ============================================
+% Every name below was already in use in the manuscript with no definition,
+% so \Sha(E) printed as "(E)", \Log z as "z", and so on.  The meaning of each
+% is taken from the passage that uses it; none of them collides with an
+% existing command (each was reported "Undefined control sequence").
+%
+% complex analysis (ch02)
+\DeclareMathOperator{\Log}{Log}          % principal branch of the logarithm
+\DeclareMathOperator{\Arg}{Arg}          % principal argument
+\DeclareMathOperator{\Li}{Li}            % polylogarithm \Li_s
+\DeclareMathOperator{\Real}{Re}          % real part, written \Real(s)
+% number theory / BSD (ch20, ch24)
+\DeclareMathOperator{\ord}{ord}          % order of vanishing, \ord_{s=1}
+\DeclareMathOperator{\Reg}{Reg}          % regulator
+\newcommand{\F}{\mathbb{F}}              % finite field \F_p
+% Tate--Shafarevich group: Cyrillic Sha, set from the T2A encoding loaded
+% above.  \CYRSH is the T2A text symbol for U+0428.
+% cmr is named explicitly: Latin Modern has no T2A shape, so \rmdefault would
+% only trigger a font-substitution warning on every use.
+\newcommand{\Sha}{\text{\usefont{T2A}{cmr}{m}{n}\CYRSH}}
+% Hodge / algebraic geometry (ch25)
+\DeclareMathOperator{\Hdg}{Hdg}          % Hodge classes
+\DeclareMathOperator{\Alg}{Alg}          % algebraic classes
+\DeclareMathOperator{\CH}{CH}            % Chow group
+\DeclareMathOperator{\cl}{cl}            % cycle class map
+\DeclareMathOperator{\im}{im}            % image
+% Chern--Weil / consciousness functional (ch06, ch33)
+\DeclareMathOperator{\ch}{ch}            % Chern character (density)
+\DeclareMathOperator{\Ch}{Ch}            % integrated Chern functional
+\DeclareMathOperator{\Hol}{Hol}          % holonomy
+% operators and gauge theory (ch23, ch24)
+\DeclareMathOperator{\Spec}{Spec}        % spectrum
+\DeclareMathOperator{\SU}{SU}            % special unitary group
+% complexity theory (ch21)
+\DeclareMathOperator{\TIME}{TIME}
+\DeclareMathOperator{\NTIME}{NTIME}
+\DeclareMathOperator{\encode}{encode}    % configuration encoding
 
 % ============================================
 % THEOREM STYLES
@@ -622,6 +598,25 @@
 \newtheorem{remark}[thm]{Remark}
 \newtheorem{note}[thm]{Note}
 
+% --------------------------------------------
+% Theorem-like environments the chapters already use but that were never
+% declared.  Each is given its OWN counter rather than sharing [thm], so that
+% no existing theorem number anywhere in the book shifts.
+% --------------------------------------------
+\theoremstyle{plain}
+\newtheorem{conjecture}{Conjecture}[chapter]
+\newtheorem{prop}{Proposition}[chapter]
+\newtheorem{principle}{Principle}[chapter]
+\newtheorem{mechanism}{Mechanism}[chapter]
+\newtheorem{heuristic}{Heuristic}[chapter]
+
+\theoremstyle{definition}
+\newtheorem{problem}{Research Problem}[chapter]
+\newtheorem{construction}{Construction}[chapter]
+
+\theoremstyle{remark}
+\newtheorem{observation}{Observation}[chapter]
+
 % ============================================
 % CODE LISTING SETTINGS
 % ============================================
@@ -636,7 +631,131 @@
   frame=single,
   numbers=left,
   numberstyle=\tiny\color{gray},
-  backgroundcolor=\color{gray!10}
+  backgroundcolor=\color{gray!10},
+  % listings reads the file byte by byte and does not understand multi-byte
+  % UTF-8 on its own; every non-ASCII character that occurs inside an
+  % lstlisting block is mapped here.  Each replacement is declared one
+  % character wide so that column alignment inside the listings is kept.
+  extendedchars=true,
+  inputencoding=utf8,
+  literate=
+    {∞}{{$\infty$}}1
+    {─}{{\mbox{-}}}1
+    {│}{{\textbar}}1
+    {├}{{+}}1
+    {└}{{+}}1
+    {┌}{{+}}1
+    {┐}{{+}}1
+    {┘}{{+}}1
+    {┤}{{+}}1
+    {┬}{{+}}1
+    {┴}{{+}}1
+    {┼}{{+}}1
+    {ℝ}{{$\mathbb{R}$}}1
+    {ℕ}{{$\mathbb{N}$}}1
+    {ℤ}{{$\mathbb{Z}$}}1
+    {ℚ}{{$\mathbb{Q}$}}1
+    {ℂ}{{$\mathbb{C}$}}1
+    {≤}{{$\leq$}}1
+    {≥}{{$\geq$}}1
+    {≠}{{$\neq$}}1
+    {≈}{{$\approx$}}1
+    {≡}{{$\equiv$}}1
+    {∧}{{$\wedge$}}1
+    {∨}{{$\vee$}}1
+    {¬}{{$\neg$}}1
+    {∀}{{$\forall$}}1
+    {∃}{{$\exists$}}1
+    {∈}{{$\in$}}1
+    {∉}{{$\notin$}}1
+    {⊆}{{$\subseteq$}}1
+    {⊂}{{$\subset$}}1
+    {∪}{{$\cup$}}1
+    {∩}{{$\cap$}}1
+    {∅}{{$\emptyset$}}1
+    {∑}{{$\sum$}}1
+    {∏}{{$\prod$}}1
+    {∫}{{$\int$}}1
+    {∂}{{$\partial$}}1
+    {∇}{{$\nabla$}}1
+    {√}{{$\sqrt{\;}$}}1
+    {±}{{$\pm$}}1
+    {∘}{{$\circ$}}1
+    {⊗}{{$\otimes$}}1
+    {⊕}{{$\oplus$}}1
+    {⊢}{{$\vdash$}}1
+    {·}{{$\cdot$}}1
+    {×}{{$\times$}}1
+    {÷}{{$\div$}}1
+    {−}{{$-$}}1
+    {→}{{$\rightarrow$}}1
+    {←}{{$\leftarrow$}}1
+    {↔}{{$\leftrightarrow$}}1
+    {↦}{{$\mapsto$}}1
+    {⇒}{{$\Rightarrow$}}1
+    {⇐}{{$\Leftarrow$}}1
+    {⇔}{{$\Leftrightarrow$}}1
+    {‹}{{$\langle$}}1
+    {›}{{$\rangle$}}1
+    {⟨}{{$\langle$}}1
+    {⟩}{{$\rangle$}}1
+    {✓}{{$\checkmark$}}1
+    {✗}{{$\times$}}1
+    {…}{{$\ldots$}}1
+    {°}{{$^{\circ}$}}1
+    {₀}{{$_0$}}1
+    {₁}{{$_1$}}1
+    {₂}{{$_2$}}1
+    {₃}{{$_3$}}1
+    {₄}{{$_4$}}1
+    {₅}{{$_5$}}1
+    {₆}{{$_6$}}1
+    {₇}{{$_7$}}1
+    {₈}{{$_8$}}1
+    {₉}{{$_9$}}1
+    {⁻}{{$^-$}}1
+    {¹}{{$^1$}}1
+    {²}{{$^2$}}1
+    {³}{{$^3$}}1
+    {α}{{$\alpha$}}1
+    {β}{{$\beta$}}1
+    {γ}{{$\gamma$}}1
+    {δ}{{$\delta$}}1
+    {ε}{{$\varepsilon$}}1
+    {ζ}{{$\zeta$}}1
+    {η}{{$\eta$}}1
+    {θ}{{$\theta$}}1
+    {ι}{{$\iota$}}1
+    {κ}{{$\kappa$}}1
+    {λ}{{$\lambda$}}1
+    {μ}{{$\mu$}}1
+    {ν}{{$\nu$}}1
+    {ξ}{{$\xi$}}1
+    {π}{{$\pi$}}1
+    {ρ}{{$\rho$}}1
+    {σ}{{$\sigma$}}1
+    {τ}{{$\tau$}}1
+    {υ}{{$\upsilon$}}1
+    {φ}{{$\varphi$}}1
+    {χ}{{$\chi$}}1
+    {ψ}{{$\psi$}}1
+    {ω}{{$\omega$}}1
+    {Γ}{{$\Gamma$}}1
+    {Δ}{{$\Delta$}}1
+    {Θ}{{$\Theta$}}1
+    {Λ}{{$\Lambda$}}1
+    {Ξ}{{$\Xi$}}1
+    {Π}{{$\Pi$}}1
+    {Σ}{{$\Sigma$}}1
+    {Φ}{{$\Phi$}}1
+    {Ψ}{{$\Psi$}}1
+    {Ω}{{$\Omega$}}1
+    {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+    {à}{{\`a}}1 {è}{{\`e}}1 {ì}{{\`i}}1 {ò}{{\`o}}1 {ù}{{\`u}}1
+    {ä}{{\"a}}1 {ë}{{\"e}}1 {ï}{{\"i}}1 {ö}{{\"o}}1 {ü}{{\"u}}1
+    {Ä}{{\"A}}1 {Ö}{{\"O}}1 {Ü}{{\"U}}1 {ß}{{\ss}}1
+    {ń}{{\'n}}1 {ñ}{{\~n}}1 {ç}{{\c c}}1 {ø}{{\o}}1
+    {Č}{{\v C}}1 {č}{{\v c}}1 {š}{{\v s}}1 {ž}{{\v z}}1
 }
 
 % Python settings
@@ -644,6 +763,39 @@
   language=Python,
   morekeywords={numpy,scipy,mpmath}
 }
+
+% ============================================
+% ALGORITHM FLOATS THAT CARRY A TITLE IN THE OPTIONAL ARGUMENT
+% ============================================
+% Four blocks are written \begin{algorithm}[Direct Summation].  The float
+% package reads that as a list of placement specifiers and raises one
+% "Unknown float option" error per letter, and the title is thrown away.
+% Below, the optional argument is inspected: if it is made only of placement
+% letters it is passed through unchanged; otherwise it is the caption.
+\makeatletter
+\newif\ifPF@placeonly
+\@namedef{PF@place@h}{}
+\@namedef{PF@place@t}{}
+\@namedef{PF@place@b}{}
+\@namedef{PF@place@p}{}
+\@namedef{PF@place@H}{}
+\@namedef{PF@place@!}{}
+\def\PF@checkplace#1{%
+  \PF@placeonlytrue
+  \@tfor\PF@c:=#1\do{%
+    \expandafter\ifx\csname PF@place@\PF@c\endcsname\relax
+      \PF@placeonlyfalse
+    \fi}%
+}
+\let\PForig@algorithm\algorithm
+\renewcommand{\algorithm}[1][tbp]{%
+  \PF@checkplace{#1}%
+  \ifPF@placeonly
+    \PForig@algorithm[#1]%
+  \else
+    \PForig@algorithm[tbp]\caption{#1}%
+  \fi}
+\makeatother
 
 % ============================================
 % HYPERREF SETTINGS
@@ -654,7 +806,7 @@
   linkcolor=blue,
   citecolor=thmgreen,
   urlcolor=defblue,
-  pdftitle={Principia Fractalis: A Complete Framework from First Principles},
+  pdftitle={Principia Fractalis: A New Mathematical Framework for Physics, Computation, and Consciousness},
   pdfauthor={Pablo Cohen},
   pdfsubject={Mathematics, Physics, Consciousness},
   pdfkeywords={Fractal Resonance, Riemann Hypothesis, Consciousness, Quantum Field Theory}
@@ -664,7 +816,6 @@
 % HEADER AND FOOTER
 % ============================================
 
-\setlength{\headheight}{14pt} % silence ~45 fancyhdr warnings; required ≥13.6pt
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[LE]{\leftmark}
@@ -712,37 +863,131 @@
 \renewcommand{\arraystretch}{1.3}
 
 % ============================================
-% MANUSCRIPT CORRECTION ANNOTATION
+% \paragraph AS THE FIRST THING INSIDE A LIST
 % ============================================
-%
-% \manuscriptcorrection{text} renders a footnote labelled
-% "Manuscript Correction (Lean cross-check)" used to flag
-% inconsistencies surfaced by Wave 55 Lean refutations.
-% The original prose is preserved verbatim above the footnote;
-% the correction is documented here so referees can audit
-% both the original claim and the corrected value side by side.
-\newcommand{\manuscriptcorrection}[1]{%
-  \footnote{\textbf{Manuscript Correction (Lean cross-check, Wave 55):} #1}%
-}
+% The Revision Record quotes passages as \begin{quote}\paragraph{...}, and a
+% run-in heading issued while the enclosing list is still waiting to typeset
+% its item label leaves \if@inlabel true; the next \item inside that quote
+% then reports "Something's wrong--perhaps a missing \item".  Starting the
+% paragraph first clears the flag.  The guard fires only in that situation,
+% so \paragraph outside a list behaves exactly as before.
+\makeatletter
+\let\PForig@paragraph\paragraph
+\renewcommand{\paragraph}{\if@inlabel\leavevmode\fi\PForig@paragraph}
+\let\PForig@subparagraph\subparagraph
+\renewcommand{\subparagraph}{\if@inlabel\leavevmode\fi\PForig@subparagraph}
+\makeatother
 
-% ============================================
-% EMPIRICAL-CLAIM SCOPE MARKER
-% ============================================
+% Revision 2: marker pointing at the back-matter Revision Record.
+% Small, unobtrusive, hyperlinked; carries no claim of its own.
+\newcommand{\revmark}[1]{%
+  \,\textsuperscript{\hyperref[ch:revision-record]{\footnotesize[#1]}}}
+
+% Contents: widen the section-number box.
+% book-class default gives \l@section 2.3em for the number, which at 11pt
+% holds "9.9" but not "20.10" -- 26 contents entries printed with the number
+% flush against the title ("14.13Conclusion"). The three levels chain, each
+% indent being the previous indent plus its number width (1.5+2.3=3.8,
+% 3.8+3.2=7.0), so all three shift together: widening \l@section alone would
+% start subsection numbers left of where section titles start.
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{1.5em}{3.0em}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{4.5em}{3.2em}}
+\renewcommand*\l@subsubsection{\@dottedtocline{3}{7.7em}{4.1em}}
+\makeatother
+
+% --- Breakable typewriter tokens -------------------------------------------
+% Lean declaration names and repository paths are set in \texttt and offer TeX
+% no breakpoint, so a long one is set PAST the right margin rather than moved
+% to the next line. Measured 2026-12-28 by word bounding box over the whole
+% book: 123 pages carried text off the paper edge, cut mid-word, and not one
+% of the offending tokens was too wide to fit -- the widest was 359pt against
+% a 468pt text block. They only needed somewhere to break.
 %
-% \empiricalclaim{citation/dataset detail} renders a footnote
-% explicitly marking the preceding numerical claim as an
-% empirical / observational result derived from the cited
-% dataset, NOT a Lean-formalized theorem. Used to separate
-% chapter-level statistical claims (goodness-of-fit, clinical
-% accuracy, p-values, etc.) from the project's machine-checked
-% Lean content. Added in response to the 2026-06-04 referee
-% review (MINOR severity finding: "chapter-level empirical
-% claims need explicit scope markers").
-\newcommand{\empiricalclaim}[1]{%
-  \footnote{\textbf{Empirical/observational claim:} this numerical
-  value is derived from the cited dataset, not from a Lean-internal
-  derivation. Independent reproduction from primary sources is
-  required for referee verification. Dataset / source: #1}%
-}
+% No hyphen is inserted. A hyphen would corrupt a declaration name a reader
+% copies out of the book, which is the point of printing these names at all.
+% The redefinition is confined to \texttt, so \index, \label and the PDF
+% bookmarks are untouched.
+%
+% \LetLtxMacro, not \let: \texttt is robust, so its name holds only the
+% wrapper "\protect\texttt " while the body lives in "\texttt " (trailing
+% space). A plain \let copies the wrapper, \DeclareRobustCommand then
+% repoints the body it calls, and the "original" calls the new definition --
+% infinite recursion. That failure is on record: it killed the 2026-12-28
+% build at frontmatter/copyright.tex:48, "grouping levels=255", no PDF.
+\usepackage{letltxmacro}
+\LetLtxMacro{\PForigtexttt}{\texttt}
+\DeclareRobustCommand{\texttt}[1]{%
+  \begingroup
+  \let\PForigunderscore\_
+  \def\_{\PForigunderscore\allowbreak}%
+  \PForigtexttt{#1}%
+  \endgroup}
+
+% A line that still cannot be broken is better set loose than set past the
+% margin, so allow the paragraph breaker more room before it gives up.
+\setlength{\emergencystretch}{3em}
+\tolerance=2000
+
+% --- Verbatim that stays on the page ---------------------------------------
+% verbatim never breaks a line, and 126 verbatim lines in this book are wider
+% than the paper -- the longest is 568 characters. They ran off the right edge
+% and the reader lost the end of each one. The worst case was RF0.11 in the
+% Record of Revisions, which prints the original Acknowledgments under the
+% words "reproduced in full" and was losing the end of every long line.
+%
+% fancyvrb's Verbatim wraps and preserves the bytes exactly, so the quotation
+% stays verbatim AND stays on the page. breakanywhere is needed as well as
+% breaklines: some of these lines carry long unbroken runs with no space to
+% break at.
+\usepackage{fancyvrb}
+% fancyvrb alone has NO breaklines key -- the fancyvrb shipped with this
+% TeX Live does not define it at all, and the first attempt threw 277
+% "Package keyval Error: breaklines undefined" while the verbatim text
+% carried on running off the page. fvextra is the package that adds line
+% breaking to fancyvrb; without it those keys are rejected.
+\usepackage{fvextra}
+\RecustomVerbatimEnvironment{verbatim}{Verbatim}{%
+  breaklines=true,
+  breakanywhere=true,
+  fontsize=\small,
+  xleftmargin=0pt,
+  frame=none,
+  samepage=false}
+
+% --- Break opportunities inside typewriter paths and Lean names ------------
+% Paths and namespace-qualified names are set with \nolinkurl rather than
+% \texttt so they can break: url.sty's \UrlBreaks already covers . / _ and -,
+% and \nolinkurl sets in \urlstyle{tt} with no colour and no hyperlink, so
+% the page looks exactly as it did.
+%
+% What \UrlBreaks does NOT cover is capitals, and a run-together Lean name
+% has no other separator: LSeriesAbsConvergenceForReSGreaterThanThreeHalves
+% is 48 characters with nowhere to break, and sat 68pt into a 72pt margin.
+% These are break OPPORTUNITIES -- a name that fits is set unchanged.
+\makeatletter
+%% A-Z trial removal: \g@addto@macro\UrlBreaks{...A-Z...}
+\makeatother
+
+% --- Back-matter running heads ---------------------------------------
+% fvextra does \RequirePackage{lineno} (fvextra.sty:34), and with lineno
+% loaded the \@mkboth that book.cls issues inside theindex's
+% \twocolumn[...] no longer takes effect: from the first build with
+% fvextra the Index pages inherited BIBLIOGRAPHY from the section before
+% them. Set the mark explicitly so it does not depend on that path.
+\usepackage{etoolbox}
+\AtBeginEnvironment{theindex}{%
+  \markboth{\MakeUppercase{\indexname}}{\MakeUppercase{\indexname}}}
+
+% --- Names with no separator at all ----------------------------------------
+% A long CamelCase Lean name has no /, . or _ to break at. Putting A-Z into
+% the global \UrlBreaks solves that but makes TeX prefer a capital break
+% wherever it has the choice: measured, lines ending right after a capital
+% went 19 -> 128, "Principia-F / ractalis" among them. So A-Z lives here
+% instead, on a command used only for names that have nowhere else to break.
+% \pfname sets exactly as \nolinkurl does -- \urlstyle{tt}, no colour, no
+% hyperlink -- and differs only in being allowed to break at a capital.
+\DeclareUrlCommand\pfname{\urlstyle{tt}%
+  \def\UrlBreaks{\do\/\do\.\do\-\do\_\do\:\do\A\do\B\do\C\do\D\do\E\do\F\do\G\do\H\do\I\do\J\do\K\do\L\do\M\do\N\do\O\do\P\do\Q\do\R\do\S\do\T\do\U\do\V\do\W\do\X\do\Y\do\Z}}
 
 % End of preamble

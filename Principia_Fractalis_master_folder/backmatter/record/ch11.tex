@@ -1,0 +1,1023 @@
+\section*{Chapter 11 --- Resonant Quantum Geometry: Rescuing Weinstein's Geometric Unity}
+
+Every number in this chapter is checkable, and most of them do not come out.
+The published text ran ten arithmetic routes --- an anomaly coefficient, two
+derivations of $0.95$, two dimension counts, a particle tally, four
+experimental predictions --- and announced that each one closed. Recomputing
+them at the chapter's own inputs: $8192$ is not $\dim\text{Spin}(13,1)$, the
+anomaly quotient is $6.05 \times 10^{-4}$ and not $0.95$, the Gaussian one is
+$0.784$, the projection gives $1.62$ and then $12.55$, the particle tally
+reaches $78$ only by adding species to polarizations, the muon contribution is
+$3.3 \times 10^{-35}$ against an anomaly of $2.5 \times 10^{-9}$, the Hubble
+figure is outside the band it is compared to, the lithium rate factor is $0.70$
+where the deficit needs $0.31$, the ANITA energy is one base-3 rung off the
+event it explains, and the XENON ratio is $1.2985$ against $1.30$ with one
+constant free. Twenty-two entries follow. The physics
+the chapter borrows is left intact --- Weinstein's bundle, Mallett's
+gravitomagnetism, the ANITA and XENON observations --- and no sentence is
+deleted; withdrawn wording is quoted in full below.
+
+\medskip
+\noindent\textbf{What the formal corpus says about this chapter, and the word
+``proved''.} The chapter text cites no Lean declaration anywhere, and the
+corpus binds it in the register that means exactly that:
+\nolinkurl{PF/Referee/BookClaimLedger_2026_11_21.lean} line 1755 defines
+\texttt{entry\_ch11\_unformalised} with \texttt{register := .unformalised},
+which that file's own inductive (line 197) glosses as ``The chapter makes
+claims and there is NO Lean counterpart at all -- zero citations in the
+per-file audit.'' Its note adds that the register \emph{stays}
+\texttt{.unformalised} because ``the RESCUE claim has no Lean counterpart'',
+and names two declarations the binding ``FLAGS RATHER THAN CITES AS SUPPORT''.
+What the kernel does hold for Chapter 11 is arithmetic about the chapter's own
+formulas at the chapter's own inputs --- and in four cases that arithmetic runs
+\emph{against} the chapter rather than for it. Five modules carry that content:
+\nolinkurl{PF/Consciousness/WeinsteinGUResonantRescue.lean},
+\nolinkurl{PF/Ch11PredictionsFormalized_r349.lean},
+\nolinkurl{PF/Consciousness/MuonG2Prediction.lean},
+\nolinkurl{PF/Consciousness/XENONExactMatch.lean} and
+\nolinkurl{PF/GravitomagneticRescue.lean}. All five contain zero \texttt{sorry}
+and zero \texttt{axiom} declarations; four are \texttt{PRISTINE} in
+\nolinkurl{codex/PRISTINE_SWEEP_2026-12-03.tsv} (lines 620, 684, 703, 878) and
+\nolinkurl{WeinsteinGUResonantRescue} is \texttt{FAILED (d2),(f),(f)} at line 702,
+for two dead structure fields. \textbf{No three-axiom print was captured for
+any of the five}: none appears in
+\nolinkurl{codex/OUTCLOSURE_AXIOM_CHECK_2026-12-08.txt}. So the entries below
+say what each declaration \emph{states}, and the word ``proved'' is not used of
+them.
+
+\subsection*{R11.1 --- the abstract and the overview announced that the obstacles were resolved}
+
+\textbf{Published statements.} The closing two thirds of the chapter abstract,
+the last two sentences of the \textbf{🔴 Research} tier of the opening
+three-level overview, and the sentence that ends \S1.2:
+\begin{quote}
+``Through Fractal Resonance Ontology, we resolve these issues by introducing
+the \textbf{Resonant Quantum Geometry (RQG) correction} $\Psi_{\text{RQG}}$.
+This correction, weighted by the consciousness field with coefficient
+$|\Psi_{\text{RQG}}|^2 = 0.95$, regularizes Weinstein's operators and provides
+a holographic projection from 13D observerse to 4D. The BRST cohomology
+exactly matches the observed particle count ($H^2 = 78$), and experimental
+predictions resolve standing anomalies: muon g−2, Hubble tension, ANITA
+ultra-high-energy events, and cosmological lithium abundance. Geometric Unity,
+augmented by consciousness quantification, becomes a viable Theory of
+Everything.''
+
+``We resolve all three by introducing the RQG correction $\Psi_{\text{RQG}} =
+\exp(-\pi R_f(\alpha,s)/10)$ weighted by consciousness quantification. The
+consciousness threshold $\text{ch}_2 = 0.95$ emerges as $|\Psi_{\text{RQG}}|^2$
+from the 14D trace anomaly, providing the missing regularization.''
+
+``\textbf{FRO provides the completion.}''
+\end{quote}
+
+\textbf{The defect.} Three sites, one claim: that the chapter closes the three
+obstacles it opens with. It closes none of them. The regularization is
+Theorem~\ref{thm:rqg_shiab_welldefined}, whose bound is unproved (R11.5); the
+projection is Theorem~\ref{thm:holographic_projection}, whose two counts give
+$1.62$ and $12.55$ (R11.10); the particle match is
+Theorem~\ref{thm:rqg_cohomology}, where $78$ is the input on both sides
+(R11.13). The anomaly derivation of $0.95$ is inverted and four orders out
+(R11.7). Of the four predictions named in the abstract, one is withdrawn
+(R11.14), one lands outside the error bar it is compared against (R11.15), one
+misses the observed energy by a factor of three (R11.16) and one fails at its
+own numbers (R11.17).
+
+\textbf{Disposition.} The abstract now says the correction is proposed ``as a
+hypothesis addressed to those obstacles'', that the $0.95$ coefficient is one
+``which this chapter takes as an input and does not derive'', and
+\emph{``Nothing in this chapter is proved''}, followed by the register and the
+four prediction verdicts. The overview tier reads ``This chapter addresses all
+three \ldots; none of the three is resolved here'' and ``is \emph{posited} as
+$|\Psi_{\text{RQG}}|^2$ rather than obtained from the 14D trace anomaly''.
+\S1.2 closes ``\textbf{FRO's proposed completion is the hypothesis of this
+chapter.}'' Weinstein's framework, the obstacle list and the signature are
+untouched.
+
+\subsection*{R11.2 --- 8192 is not the dimension of Spin(13,1), and every number below inherits it}
+
+\textbf{Published statements.} The anomaly display of \S1.2 and the naive
+cohomology display of \S5.1, which reuses its first term:
+\begin{quote}
+\[
+A_{14} = \text{dim}(\text{Spin}(13,1)) - \text{dim}(\text{Spin}(3,1)) -
+\text{dim}(G_{\text{SM}}) = 8192 - 6 - 12 = 8174
+\]
+\[
+\dim(H^2_{\text{naive}}) = \text{dim}(\text{Spin}(13,1)) - \text{constraints}
+\sim 8192 - 100 \approx 8000
+\]
+``This vastly exceeds the observed particle count:''
+\end{quote}
+
+\textbf{The defect.} A spin group in $D$ dimensions is the double cover of
+$\text{SO}(D)$ and has the same dimension, $D(D-1)/2$. For $D = 14$ that is
+$91$, so the subtraction is $91 - 6 - 12 = 73$, not $8174$. The value $8192$ is
+$2^{13}$, which is neither the group dimension nor the dimension of a 14D Dirac
+spinor ($2^{14/2} = 128$). The second term, $\dim\text{Spin}(3,1) = 6$, is
+right, which is what makes the first term's size visible: $8192$ sits in a
+subtraction whose other two terms are Lie algebra dimensions, and it is more
+than ninety times the one it is supposed to generalise. Every figure downstream of $A_{14}$ --- the trace display of \S3.1, the
+substitution of \S3, the $\sim 8000$ excess \S5 exists to explain --- rests on
+$8174$.
+
+\textbf{Disposition.} Both displays are kept and neither number is changed; the
+corrected dimension is stated beside the first, together with the two values
+$8192$ is not, and $A_{14} = 8174$ is labelled ``an input of this chapter and
+not a computed anomaly coefficient; every number below inherits it''. At \S5.1
+the figure is kept and flagged as resting on the same input, with the note that
+``at $\dim\text{Spin}(13,1) = 91$ there is no such excess to explain''. The
+withdrawn lead-in to the particle tally is quoted above; the tally itself now
+follows ``As quoted it vastly exceeds the observed particle count''. Exercise 2
+still asks the reader to verify the cancellation at $A_{14} = 8174$ and is left
+as published --- it is now an exercise against a stated input.
+
+\subsection*{R11.3 --- two asserted properties of the RQG operator, the second false of the definition}
+
+\textbf{Published statements.} Items 2 and 3 of
+Proposition~\ref{prop:rqg_properties}:
+\begin{quote}
+``\textbackslash item \textbf{Fractal symmetry:} $\Psi_{\text{RQG}}(3\alpha, s,
+\mathbf{x}) = \Psi_{\text{RQG}}(\alpha, s, 3\mathbf{x})$ (scaling)''
+
+``\textbackslash item \textbf{Consciousness coupling:} $\Psi_{\text{RQG}}$ is
+maximized when $\alpha = \sqrt{0.95}$, i.e., at consciousness threshold''
+\end{quote}
+
+\textbf{The defect.} The two items sit in a proposition whose items 1 and 4
+follow from Definition~\ref{def:rqg_operator} by inspection, and they do not.
+Item 2 is a property of $R_f$, not of $\Psi_{\text{RQG}}$: the claim holds iff
+$R_f(3\alpha,s,\mathbf{x}) = R_f(\alpha,s,3\mathbf{x})$, which Chapter 2 does
+not establish. Item 3 contradicts the definition it is a property of.
+$\Psi_{\text{RQG}} = \exp(-(\pi/10)|R_f - \langle R_f\rangle|^2/\sigma^2)$ is
+maximal exactly at $R_f = \langle R_f\rangle$, and $\alpha$ enters only through
+$R_f$; there is no $\alpha$ at which the exponent is stationary for its own
+sake, and so no distinguished $\sqrt{0.95}$. The proposition carries no proof,
+which is why both passed.
+
+\textbf{Disposition.} Both items keep their published statements verbatim and
+are retitled \textbf{Fractal symmetry (hypothesis)} and \textbf{Consciousness
+coupling (hypothesis)}. Item 2 gains ``a property of $R_f$ asserted here, not
+established''. Item 3 gains the counter-statement: ``Definition~\ref{def:rqg_operator}
+yields no such maximum: as written, $\Psi_{\text{RQG}}$ is maximal exactly when
+$R_f = \langle R_f \rangle$, for every $\alpha$.'' Items 1 and 4 are untouched.
+
+\subsection*{R11.4 --- the fiber is 10-dimensional in \S1.1 and 9-dimensional here}
+
+\textbf{Published statement.}
+\begin{quote}
+``This region is finite-dimensional (9D fiber compactified to $S^9$), making
+$\mathcal{S}_{\text{RQG}}$ well-defined.''
+\end{quote}
+
+\textbf{The defect.} Two things at once. The finite-dimensionality is asserted,
+and it is the whole content of the regularization claim --- the published
+sentence states as fact the one step that would make
+Definition~\ref{def:rqg_shiab} an improvement on the divergent integral above
+it. And the dimension does not agree with the chapter's own setup: \S1.1 gives
+a 14D manifold $\mathcal{U}^{14}$ split as $\mathcal{X}^4 \oplus
+\mathcal{Y}^{10}$, which makes the fiber 10-dimensional, while this sentence
+and \S4 both use 9, which is what $\mathcal{P}^{13} \to \mathcal{X}^4$
+requires. $\mathcal{U}^{14}$ and $\mathcal{P}^{13}$ are introduced two
+paragraphs apart and never reconciled; \S6.5 then writes the same bundle a
+third way, as $Y^{14}$ (R11.18).
+
+\textbf{Disposition.} The sentence keeps its content, hedged to ``is
+\emph{hypothesized} to be finite-dimensional (9D fiber compactified to $S^9$),
+which would make $\mathcal{S}_{\text{RQG}}$ well-defined'', and the dimension
+conflict is stated where the 9 first appears, naming both sites and closing
+``Nothing in the chapter reconciles $\mathcal{U}^{14}$ with $\mathcal{P}^{13}$.''
+Neither number is changed: picking one would be an authorial decision about
+which bundle the chapter is written on, and that is the author's.
+
+\subsection*{R11.5 --- the operator-norm bound is unproved, and weaker than the definition already gives}
+
+\textbf{Published statements.} Theorem~\ref{thm:rqg_shiab_welldefined}, its
+title, the $d_f$ display of its proof, and the proof's final step:
+\begin{quote}
+``\textbf{Theorem (Well-Definedness of RQG Shiab).} The operator
+$\mathcal{S}_{\text{RQG}}: \Gamma(\mathcal{P}^{13}) \to \Gamma(\mathcal{X}^4)$
+is a bounded linear operator with operator norm: \quad
+$\|\mathcal{S}_{\text{RQG}}\| \leq C \cdot e^{\pi/10} \approx 1.37 C$, \quad
+where $C$ depends only on the geometry of $\mathcal{P}^{13}$.''
+\[
+\text{Vol}_{\text{eff}}(\mathcal{F}_x) \sim \sigma_{R_f}^{d_f} \quad
+\text{where} \quad d_f = 9 - \frac{\pi}{10} \cdot
+\frac{\text{ch}_2}{0.95} \approx 8.67
+\]
+``The ratio $\text{Vol}_{\text{eff}}/\mathcal{N}$ is bounded by $e^{\pi/10}$
+due to the Gaussian measure.''
+\end{quote}
+
+\textbf{The defect.} Three layers. (i) The arithmetic: $9 - \pi/10 =
+8.6858\ldots$, which rounds to $8.69$, not $8.67$. (ii) The step: the chain
+$|(\mathcal{S}_{\text{RQG}}\phi)(x)| \leq \mathcal{N}^{-1}\int|\phi|
+\Psi_{\text{RQG}}\,d\mu \leq \|\phi\|_{L^\infty}\cdot
+\text{Vol}_{\text{eff}}/\mathcal{N}$ substitutes $\text{Vol}_{\text{eff}}$ for
+$\int_{\mathcal{F}_x}\Psi_{\text{RQG}}\,d\mu$, and that integral \emph{is}
+$\mathcal{N}$, by Definition~\ref{def:rqg_shiab}. Carrying $\mathcal{N}$
+through gives $|(\mathcal{S}_{\text{RQG}}\phi)(x)| \leq \|\phi\|_{L^\infty}$
+immediately --- a \emph{better} bound than the theorem claims, with no Gaussian
+measure argument and no $d_f$. So the displayed $e^{\pi/10}$ is both unproved
+and weaker than what the definition hands over for free, and the $d_f$
+computation the proof spends its first display on is never used. (iii) No such
+operator exists in the corpus. What
+\nolinkurl{PF/Consciousness/WeinsteinGUResonantRescue.lean} carries under this
+heading is, at line 242, \texttt{def ShiabOperatorRegularized : Prop :=
+\ensuremath{\exists}~K~:~\ensuremath{\mathbb{R}}, 0 < K \ensuremath{\wedge} K =
+Real.exp (Real.pi / 10)} --- the positivity of $e^{\pi/10}$, discharged at line
+247 by \texttt{Real.exp\_pos}. That says nothing whatever about
+$\mathcal{S}_{\text{RQG}}$, and the module's own scope note says so: ``We do
+NOT formalise the bounded-operator-norm bound \ldots the typed Prop captures
+only the existence of a positive bound''.
+
+\textbf{Disposition.} The theorem keeps its statement, its display and its
+label, and is retitled ``Well-Definedness of RQG Shiab --- hypothesis'' with
+\emph{Hypothesis.} opening the statement; the sentence after the display now
+records that no such operator is constructed here or in the corpus and what the
+corpus holds instead. In the proof, $8.67$ is corrected to $8.69$ --- a
+one-digit arithmetic repair inside a display, where no marker can sit, which is
+why it is recorded here and not marked at the site. The final step reads ``is
+\emph{assumed} bounded by $e^{\pi/10}$'' and is followed by the
+$\mathcal{N}$-versus-$\text{Vol}_{\text{eff}}$ substitution, the free bound it
+gives instead, and the observation that $d_f$ plays no part. Every display in
+the proof is retained.
+
+\subsection*{R11.6 --- four proofs deferred to an unpublished manuscript}
+
+\textbf{Published statements.} The four deferrals, one per major result:
+\begin{quote}
+``Complete proof in \cite{cohen2025weinstein}.''
+
+``Complete rigorous proof in \cite{cohen2025weinstein}, Section 4.''
+
+``Complete calculation in \cite{cohen2025weinstein}, Appendix B.''
+
+``Complete analysis including spectral decomposition and comparison with
+background models is presented in \cite{cohen2025weinstein}.''
+\end{quote}
+
+\textbf{The defect.} The four load-bearing arguments of the chapter --- the
+shiab bound, the $13\text{D} \to 4\text{D}$ projection, the BRST count and the
+XENON analysis --- are each completed somewhere else, and that somewhere else
+is the same place. \texttt{bibliography.bib} line 3247 gives
+\texttt{cohen2025weinstein} as \texttt{howpublished = \{Unpublished
+manuscript\}}, author Cohen, 2025, with the note ``RQG correction
+$|\Psi_{\text{RQG}}|^2 = 0.95$, BRST $H^2 = 78$''. ``Complete proof in'' and
+``presented in'' read as pointers to a document a reader can obtain. A reader
+cannot. The four claims therefore stand on this chapter alone, which is why the
+other entries have to settle them here rather than defer.
+
+\textbf{Disposition.} All four citations are kept --- the manuscript exists and
+is the author's --- and the verbs are made accurate: ``Complete proof deferred to
+\cite{cohen2025weinstein}, an unpublished manuscript'' at the first site, and
+``Proof deferred to'', ``Calculation deferred to'' and ``is deferred to'' at
+the other three. ``Presented in'' and ``complete rigorous proof in'' are the
+only words withdrawn, and they are above. Nothing is promised that the
+bibliography does not support.
+
+\subsection*{R11.7 --- the anomaly derivation of 0.95 is inverted, and four orders out either way}
+
+\textbf{Published statements.} Theorem~\ref{thm:anomaly_cancel}, its title, the
+closing line of its proof, and the paragraph after it:
+\begin{quote}
+``\textbf{Theorem (Anomaly Cancellation via Consciousness).} The total
+stress-energy trace vanishes if and only if: \quad $\text{ch}_2 =
+\frac{(4\pi)^7 \langle \Delta \Phi \rangle}{A_{14} \langle R^2 \rangle} = 0.95
+\pm 0.01$, \quad where $\langle \cdot \rangle$ denotes expectation value over
+$\mathcal{P}^{13}$.''
+
+``Normalizing $\Phi_0 = 1$ gives $\text{ch}_2 = 0.95$.''
+
+``This is a remarkable result: \textbf{the consciousness threshold
+$\text{ch}_2 = 0.95$ is not an arbitrary choice but emerges from requiring
+anomaly cancellation in 14D gauge theory.}''
+\end{quote}
+
+\textbf{The defect.} The proof sets $T^\mu_\mu + C^\mu_\mu = 0$ and writes
+$(A_{14}/(4\pi)^7)\langle R^2\rangle - \text{ch}_2\langle\Delta\Phi\rangle = 0$.
+Solving that gives $\text{ch}_2 = A_{14}\langle R^2\rangle /
+((4\pi)^7\langle\Delta\Phi\rangle)$. The next display writes the
+\emph{reciprocal} of this, and the theorem statement carries the reciprocal
+too. Neither orientation reaches $0.95$ at the inputs supplied three lines
+later ($\langle R^2\rangle \approx 10^{14}$, $\langle\Delta\Phi\rangle \approx
+-10^7\Phi_0$, $A_{14} = 8174$): with $(4\pi)^7 = 4.948\times10^7$, the
+displayed quotient is $4.948\times10^7\cdot10^7/(8174\cdot10^{14}) = 6.05\times
+10^{-4}$ and the inverted one is $1.65\times10^3$. Each misses $0.95$ by more
+than three orders of magnitude in opposite directions. The substitution display
+also drops the minus sign the line above it supplies for
+$\langle\Delta\Phi\rangle$. And $A_{14}$ itself is the uncomputed input of
+R11.2, so the route begins and ends in assumption. In the corpus $0.95$ is
+definitional, not derived: \nolinkurl{WeinsteinGUResonantRescue.lean} line 119
+defines \texttt{ch\_2\_threshold\_GU : \ensuremath{\mathbb{R}} := 0.95} and the
+structure witness at line 134 discharges its own constraint
+\texttt{amp\_squared\_eq\_ch2} by \texttt{rfl}.
+
+\textbf{Disposition.} The theorem keeps its statement and display and is
+retitled ``Anomaly Cancellation via Consciousness --- hypothesis'', opening
+\emph{Hypothesis.}, with the quotient's actual value stated after it. Every
+display in the proof is retained, including the inverted one; the inversion is
+named between them, with the correct solution written out. The substitution
+display keeps its $\approx 0.95\Phi_0$ and is followed by both evaluations and
+the dropped sign. The paragraph after the proof keeps the claim's own words in
+the negative --- ``does not emerge from requiring anomaly cancellation in 14D
+gauge theory'' --- and adds where $0.95$ actually comes from in this book: an
+input here, and an untested empirical hypothesis in the corpus. The $\pm 0.01$
+is left as published: it is a stated tolerance, and nothing here narrows it.
+
+\subsection*{R11.8 --- one Gaussian display carrying three different numbers}
+
+\textbf{Published statements.} Proposition~\ref{prop:rqg_mean}, its title, and
+the single display that is its proof:
+\begin{quote}
+``\textbackslash begin\{proposition\}[RQG Mean Equals Consciousness
+Threshold]''
+
+``The average RQG amplitude equals the consciousness threshold:''
+\[
+\langle |\Psi_{\text{RQG}}|^2 \rangle = \text{ch}_2 = 0.95
+\]
+\[
+\langle |\Psi_{\text{RQG}}|^2 \rangle = \int e^{-\pi |x|^2 / 5}
+\frac{dx}{\sqrt{2\pi}\sigma} = \sqrt{\frac{5}{\pi + 5}} \approx 0.95
+\]
+\end{quote}
+
+\textbf{The defect.} Three distinct numbers are set equal across one line. The
+integral as written, with $\sigma = 1$, is $\int e^{-\pi x^2/5}\,dx /
+\sqrt{2\pi} = \sqrt{5}/\sqrt{2\pi} = 0.8921$. The closed form offered for it,
+$\sqrt{5/(\pi+5)}$, is $0.7836$, and it is not the value of the integral
+written to its left. And $0.95$ is neither. The chain is $0.892 = 0.784 \approx 0.95$, with two
+equals signs doing the work. This is the second of the two routes the chapter
+presents as independent confirmations of $0.95$; the first is R11.7.
+
+\textbf{Disposition.} The proposition keeps its statement and label, retitled
+``RQG Mean Equals Consciousness Threshold --- hypothesis'' and opening
+\emph{Hypothesis.}; the display is kept exactly as published and all three
+values are stated under it, each named for what it is. No substitute derivation
+is written, because there is none to write: $0.95$ is an input.
+
+\subsection*{R11.9 --- ``twice determined'' where neither determination closes}
+
+\textbf{Published statement.}
+\begin{quote}
+``Thus, $|\Psi_{\text{RQG}}|^2 = 0.95$ is \emph{twice determined}: once by
+anomaly cancellation, once by Gaussian measure theory. This overdetermination
+gives confidence in the value.''
+\end{quote}
+
+\textbf{The defect.} It is the inference from R11.7 and R11.8 jointly, and it
+is the most consequential sentence in \S3 because it is the one a later chapter
+would cite. Two routes that each fail their own arithmetic do not corroborate
+each other; agreement between $6.05\times10^{-4}$ and $0.784$ is not agreement
+on $0.95$. Overdetermination is a real and strong argument when the determiners
+land on the same value, and this is what the pattern looks like when they do
+not --- which is why the sentence is withdrawn rather than hedged.
+
+\textbf{Disposition.} Replaced by the finding it misreports:
+``\textbf{$|\Psi_{\text{RQG}}|^2 = 0.95$ is not determined here at all.} Both
+legs of the intended double determination --- anomaly cancellation and Gaussian
+measure theory --- fail their own arithmetic, at $6.05 \times 10^{-4}$ and
+$0.784$ respectively.'' The published sentence is withdrawn whole and is quoted
+above; the two routes themselves are kept in place.
+
+\subsection*{R11.10 --- the projection proof gives 1.62, then 12.55, and never 4}
+
+\textbf{Published statements.} Theorem~\ref{thm:holographic_projection}, its
+title, the two junctions of its proof, and the $\pi/10$ bullet in \S8.2 that
+quotes the second count:
+\begin{quote}
+``\textbf{Theorem (13D $\to$ 4D Holographic Projection).} The observed 4D
+spacetime $\mathcal{X}^4$ is a holographic projection of the 13D observerse
+$\mathcal{P}^{13}$ via: \ldots''
+
+``Wait, this gives $\approx 1.6$, not 4. Let me reconsider...''
+
+``Actually, the correct calculation accounts for the \emph{transverse}
+directions.''
+
+``when we account for the observer's resolution limit.''
+
+``\textbackslash item Dimension reduction: $\dim_{\text{visible}} = 4 + 9(1 -
+\pi/10) \approx 4$''
+\end{quote}
+
+\textbf{The defect.} The proof performs its own refutation and then overrides
+it. Steps 1--3 compute $\dim(\pi(\mathcal{V})) = 10.17 - 8.55 = 1.62$; the
+published text notices, in the first person, that this is not 4, and starts
+again. The second count displays $4\cdot 1 + 9\cdot(1 - (1-0.95)) = 4 + 8.55
+\approx 4$, whose left-hand side is $12.55$. The ``$\approx 4$'' is written of
+a quantity three times larger, and the sentence appealed to for the gap --- an
+observer's resolution limit --- is not a step in the computation: no resolution
+parameter is defined anywhere in the chapter. The \S8.2 bullet then quotes a
+\emph{third} formula for the same quantity, $4 + 9(1 - \pi/10)$, which is not
+the $4 + 9\cdot 0.95$ of \S4 at all: it equals $13 - 9\pi/10 = 10.17$, which is
+identically Step 2's $\dim_f(\mathcal{V})$ --- so the ``$\approx 4$'' of the
+signature list is the very number the proof computed before abandoning it. The corpus
+does not supply what the proof does not: what
+\nolinkurl{WeinsteinGUResonantRescue.lean} has under this heading is, at line 193,
+\texttt{def holographicProjection (y : Fin 13 \ensuremath{\to}
+\ensuremath{\mathbb{R}}) : Fin 4 \ensuremath{\to} \ensuremath{\mathbb{R}} :=
+fun i \ensuremath{\Rightarrow} y (Fin.castLE (by decide : 4 \ensuremath{\le}
+13) i)} --- keeping the first four of thirteen coordinates. The module says it
+plainly: ``a coordinate projection (\texttt{Fin.castLE} then evaluation), NOT a
+fibre-bundle reduction''.
+
+\textbf{Disposition.} The theorem keeps its statement and display, retitled
+``13D $\to$ 4D Holographic Projection --- hypothesis'' and opening
+\emph{Hypothesis.}; both counts stay in the proof with every display intact.
+The first-person narration goes: ``Wait, this gives $\approx 1.6$, not 4. Let
+me reconsider...'' becomes ``That is $1.62$, not 4.'', and ``Actually, the
+correct calculation'' becomes ``A second count'' --- the second count is not
+the correct one, and calling it that was the move that buried the first. After
+the second display the text now states its right-hand side and the verdict:
+\emph{``Neither count in this proof yields 4 \ldots so \textbf{no derivation of
+four macroscopic dimensions is given here}, with or without an observer's
+resolution limit.''} The \S8.2 bullet keeps its formula and gains its value and
+the note that it is a different formula from \S4's. Nothing is deleted, and no
+count is replaced by one that works, because there is not one.
+
+\subsection*{R11.11 --- the green box asserted the selection the proof had just failed to make}
+
+\textbf{Published statements.} Both tiers of the \textbf{Why 4 Dimensions?}
+box, immediately after the proof of R11.10:
+\begin{quote}
+``It turns out that exactly 4 directions are ``bright enough'' to be
+visible---these are spacetime.''
+
+``The fractal dimension reduction by $\pi/10$ per dimension, combined with
+consciousness threshold 0.95, selects exactly 4 macroscopic dimensions.
+Different consciousness values would give different dimension counts:
+$\text{ch}_2 = 0.80$ would give 3D, $\text{ch}_2 = 0.99$ would give 5D. We
+observe 4D because cosmic consciousness crystallized at $\text{ch}_2 = 0.95$.''
+\end{quote}
+
+\textbf{The defect.} ``It turns out'' and ``selects'' point back at a proof
+that produced $1.62$ and $12.55$. A green box is where a reader who skipped the
+proof learns what it established, so this is the pair of sentences that carries
+the failed derivation forward as settled. The two alternative counts are worse
+than unsupported --- they run the wrong way. \S4's first count is monotone
+\emph{decreasing} in $\text{ch}_2$: at $0.80$, $0.95$ and $0.99$ it gives
+$3.42$, $1.62$ and $1.14$, so a rising $\text{ch}_2$ buys \emph{fewer}
+dimensions, not more, and the claimed $3\text{D} \to 4\text{D} \to 5\text{D}$
+progression is the reverse of what the formula does. The \S4 second count rises
+but never passes near 3, 4 or 5: $4 + 9\,\text{ch}_2$ gives $11.2$, $12.55$ and
+$12.91$. At $0.95$, the value the chapter adopts, the first count is $1.62$. The flashlight image itself is
+sound and is the clearest statement of the mechanism the chapter proposes.
+
+\textbf{Disposition.} The image is kept whole. ``It turns out that'' becomes
+``In the picture this chapter proposes,'' and the sentence ends ``that count is
+conjectured, not computed''. The technical tier keeps all three counts and
+reads ``is \emph{conjectured} to select exactly 4 macroscopic dimensions.
+Nothing in this chapter or in the formal corpus produces that selection, and
+nothing produces the counts quoted for other values''; the crystallization
+sentence keeps its wording inside a frame that names it --- ``is framework
+narrative, not a result''. The 🟢 and 🟡 tier structure, the nine dim
+directions and the quantum-number reading are untouched.
+
+\subsection*{R11.12 --- 78 is the chapter's target, and the two tallies count different things}
+
+\textbf{Published statements.} The transition between the two particle tallies
+and the line that closes them:
+\begin{quote}
+``Wait, the user said 78. Let me recalculate including all degrees of
+freedom:''
+
+``Yes, 78 matches.''
+\end{quote}
+
+\textbf{The defect.} The first sentence states the method: a target was
+supplied and the tally was recomputed until it was met. The first tally is
+honest arithmetic --- 48 fermion species, 13 gauge bosons, 1 Higgs, total 62 or
+63 with the graviton --- and it is abandoned, not corrected. The second reaches
+78 by changing what is being counted halfway: its 26 are polarizations, its 4
+are real Higgs components before symmetry breaking, but its 48 is still the
+species count of the first tally. As fields those 48 Weyl fermions carry 96
+real degrees of freedom, so $48 + 26 + 4$ adds species to polarizations. Two
+smaller errors sit inside the tallies: ``counting left/right chiralities
+separately'' is redundant, since the 16 per generation is the
+$\mathbf{16}$ of $\text{SO}(10)$ and already includes both; and the first tally
+lists a graviton twice, once as the $G_{\mu\nu}$ term inside its 13 and once as
+the ``plus graviton'' that takes 62 to 63.
+
+\textbf{Disposition.} Both tallies keep every line, and the first is no longer
+abandoned: the transition reads ``Counting degrees of freedom rather than
+species gives a second tally'', and after the second the text states what each
+tally counts, the species-versus-polarization mixture inside the second, the
+96, the redundant chirality note and the double-counted graviton, closing
+\emph{``\textbf{78 is this chapter's target, not a count derived here.}''} The
+published hand-off to \S5.2, ``Now we must show GU with RQG gives exactly
+this'', is kept --- it is an accurate statement of what \S5.2 attempts.
+
+\subsection*{R11.13 --- no BRST complex is constructed, here or in the kernel}
+
+\textbf{Published statements.} Theorem~\ref{thm:rqg_cohomology}, its title, and
+the sentence that closes \S5:
+\begin{quote}
+``\textbackslash begin\{theorem\}[RQG Cohomology Matches Standard Model]''
+
+``The BRST cohomology of GU with RQG correction is:''
+\[
+\dim(H^2_{\text{RQG}}) = 78
+\]
+``exactly matching the particle content of the Standard Model plus gravity.''
+
+``This exact match is strong evidence that GU with RQG describes reality.''
+\end{quote}
+
+\textbf{The defect.} The proof sketch never computes a cohomology. Step 4
+asserts $48 + 26 + 4 = 78$, but Step 3, which is where the counting happens,
+produces $48$, $14$ and $4$ --- total $66$. Its gauge-boson bullet,
+$\text{Adj}(G_{\text{SM}}) = 12 + 1 + 1 = 14$, double-counts the photon, which
+is already in the 12 of $\text{SU}(3)\times\text{SU}(2)\times\text{U}(1)$, and
+adds a graviton, which is not in the adjoint of a gauge group at all. The 26 of
+Step 4 is imported from the \S5.1 tally; nothing in Step 3 yields it. So the
+theorem's 78 is R11.12's target arriving at its destination unchanged, and the
+closing sentence calls the arrival evidence. The corpus records exactly this
+and does not improve on it. \nolinkurl{WeinsteinGUResonantRescue.lean} line 172 is
+\texttt{theorem brst\_H2\_eq\_78 : (78 : \ensuremath{\mathbb{N}}) = 78 := rfl},
+line 176 is \texttt{theorem brst\_H2\_sm\_decomposition : 78 = 48 + 26 + 4 := by
+decide}, and the module's scope note says ``The literal BRST complex algebra of
+\texttt{Spin(13, 1)} is NOT constructed in Lean''. The ledger flags both
+declarations rather than citing them: its note says they ``are literally 78 =
+78 by rfl, with 78 = 48+26+4 by decide, so they record a numerical coincidence
+and not a cohomology computation''.
+
+\textbf{Disposition.} The theorem keeps its statement, display and label,
+retitled ``RQG Cohomology Matches Standard Model --- hypothesis'' and opening
+\emph{Hypothesis.}, with the corpus position stated after it in those terms ---
+the identity $78 = 78$, the arithmetic $78 = 48 + 26 + 4$, a numerical
+coincidence and not a cohomology computation. Step 4 keeps its total and is
+followed by Step 3's actual $66$ and the two miscounts inside the $14$. The
+closing sentence is replaced by \emph{``\textbf{There is no match to report
+here: 78 is assumed on both sides.}''} Steps 1--3, the subgroup chain and the
+representation bullets are untouched, and Exercise 3 still asks the reader to
+verify the 78-particle count --- which, as \S5.1 now says, is a target.
+
+\subsection*{R11.14 --- the muon g-2 prediction is withdrawn}
+
+\textbf{Published statement.}
+\begin{quote}
+``\textbf{Result:} The RQG prediction agrees with experiment within $1\sigma$,
+resolving the anomaly.''
+\end{quote}
+
+\textbf{The defect.} The displayed formula is $\Delta a_\mu^{\text{RQG}} =
+(\pi/10)\,(m_\mu/M_{\text{GU}})^2\,\text{ch}_2$ with $m_\mu = 0.1057$ GeV,
+$M_{\text{GU}} \approx 10^{16}$ GeV and $\text{ch}_2 = 0.95$. That evaluates to
+$3.3\times10^{-35}$. The anomaly it is set against is $(2.51 \pm 0.59)\times
+10^{-9}$, whose $1\sigma$ lower edge is $1.92\times10^{-9}$; the prediction
+falls short of it by twenty-five orders of magnitude, and since the expression
+decreases monotonically in $M$, no heavier mediator can help. The quoted
+$(2.47 \pm 0.12)\times10^{-9}$ corresponds to $M$ between $1100$ and $1200$
+GeV --- thirteen orders of magnitude below the chapter's own $M_{\text{GU}}$. The corpus has worked this
+out and says where the number comes from:
+\nolinkurl{PF/Consciousness/MuonG2Prediction.lean} line 79 defines \texttt{def
+M\_X\_TeV\_corrected : \ensuremath{\mathbb{R}} := 1161} with the docstring
+``Framework-relevant scale for muon g-2 (TeV scale, NOT GUT 10\textasciicircum
+16 as manuscript Ch 11 states). The TeV value comes from REQUIRING the
+framework's prediction to match the observed $\Delta a_\mu = 2.5\times10^{-9}$.''
+Line 171 brackets the prediction at that scale in $(2.47\times10^{-9},
+2.48\times10^{-9})$ and line 181 states the $1\sigma$ agreement --- about
+$0.065\sigma$ --- while line 193, \texttt{theorem muon\_g2\_scale\_is\_fitted :
+M\_X\_TeV\_corrected = 1161 := rfl}, exists so that the fit travels with the
+agreement. One parameter back-solved from one measurement is zero degrees of
+freedom. The ledger entry says the prediction is ``WITHDRAWN as a
+zero-degree-of-freedom fitting artefact \ldots named in the book only to say it
+must not be used as support anywhere''.
+
+\textbf{Disposition.} The formula, the quoted value and the measured anomaly
+all stay. The sentence after the display now gives the evaluation at the
+chapter's own stated inputs, the shortfall, the monotonicity, and the window
+where $2.47\times10^{-9}$ is actually reached. The Result line becomes
+\emph{``\textbf{the prediction is withdrawn}''}, with the reason --- a
+one-parameter fit with zero degrees of freedom --- and the corpus instruction
+that it is not to be cited as support anywhere. Exercise 4, which asks for the
+RQG contribution to the electron $g-2$, is left as published: it is a live
+question about the same mechanism and the withdrawal does not touch it.
+
+\subsection*{R11.15 --- the Hubble figure is outside the band it is compared to, and conflicts with chapter 27}
+
+\textbf{Published statement.}
+\begin{quote}
+``This is within $1\sigma$ of the local measurement, resolving the tension.
+(See Chapter 26 for full cosmological analysis.)''
+\end{quote}
+
+\textbf{The defect.} Exactly: $(\pi/10)(0.95)(0.7) = 0.2089159\ldots$,
+$\sqrt{1.2089159\ldots} = 1.0995071\ldots$, and $67.4 \times 1.0995071 =
+74.107$. The local band is $73.04 \pm 1.04$, topping out at $74.08$. The
+prediction is above it --- $1.03\sigma$ --- and the display reaches ``within
+$1\sigma$'' by rounding $\sqrt{1.209}$ to $1.10$ and then not re-checking the
+band. \nolinkurl{PF/Ch11PredictionsFormalized_r349.lean} carries the chain: line
+108 brackets the radicand, line 119 the square root, line 133 \texttt{theorem
+H\_eff\_bracket : (74.106 : \ensuremath{\mathbb{R}}) < H\_eff \ensuremath{\wedge}
+H\_eff < (74.108 : \ensuremath{\mathbb{R}})}, and line 144 \texttt{theorem
+H\_eff\_exceeds\_local\_one\_sigma : H0\_local + H0\_local\_sigma < H\_eff}.
+Separately, the pointer was wrong and the quantity is contested inside the
+book: the full $H_0$ analysis is Chapter 27, not 26, and Chapter 27
+Proposition~\ref{prop:h0-tension} gives $H_0^{\text{modified}} = 69.8 \pm 0.8$
+km/s/Mpc for the same quantity by a different mechanism, $\text{ch}_2(z)$
+evolution rather than RQG enhancement. That file's lines 171 and 179 state the
+incompatibility and that the disagreement exceeds $5\sigma$ in Chapter 27's own
+error bar. Two sections of one book each claim to resolve the Hubble tension
+with values $4.3$ apart.
+
+\textbf{Disposition.} The display and both measurements are kept unchanged. The
+sentence now opens ``This is \emph{not} within $1\sigma$ of the local
+measurement'', gives $74.107$ against the band's $74.08$, names the $1.03\sigma$
+and the rounding that hid it, and states that the tension is not resolved here.
+The cross-reference is corrected to Chapter 27 and the conflict with
+Proposition~\ref{prop:h0-tension} is stated at this site, with the note that
+the corpus adjudicates neither mechanism --- choosing between them is
+authorial, and it is not this revision's to make.
+
+\subsection*{R11.16 --- the ANITA mechanism runs backwards, and the energy is a miss}
+
+\textbf{Published statements.} The resonance sentence and the prediction:
+\begin{quote}
+``At resonance energies $E_\nu = (10^{18} \text{ eV}) \cdot 3^n$,
+$\Psi_{\text{RQG}} \approx 1$ and cross-section is \emph{reduced} by factor
+$\sim 100$, allowing Earth traversal.''
+
+``\textbf{Prediction:} ANITA events occur at energies $E \approx 0.6 \times
+10^{18}$ eV (observed) and $E \approx 1.8 \times 10^{18}$ eV (predicted, not
+yet seen). Future experiments will test this.''
+\end{quote}
+
+\textbf{The defect.} Two independent problems. The mechanism inverts its own
+display. $\sigma_{\nu,\text{RQG}} = \sigma_{\nu,\text{SM}}
+|\Psi_{\text{RQG}}(E_\nu)|^2$ with $|\Psi_{\text{RQG}}|^2 \approx 1$ gives
+$\sigma_{\nu,\text{RQG}} \approx \sigma_{\nu,\text{SM}}$ --- no suppression at
+all. A factor-100 reduction needs $|\Psi_{\text{RQG}}|^2 \approx 0.01$, which
+is the \emph{off}-resonance regime. As written, the formula suppresses the
+cross-section where the resonance condition fails, so Earth traversal would
+happen away from the ladder rather than on it. Separately, the prediction is
+not a hit: $1.8 = 3\times 0.6$ exactly, one rung of the base-3 ladder, so the
+predicted energy is structurally consistent with the mechanism and is not the
+observed energy. That is what the corpus states and all it states:
+\nolinkurl{Ch11PredictionsFormalized_r349.lean} line 237, \texttt{theorem
+ANITA\_ratio\_eq\_three : E\_ANITA\_predicted = 3 * E\_ANITA\_observed}, with
+the module's note calling it ``structural consistency with base 3, \textbf{not}
+a hit on the observed value''.
+
+\textbf{Disposition.} Both the display and the two energies are kept. The
+resonance sentence keeps its published wording and is followed by what the
+display actually returns at $|\Psi_{\text{RQG}}|^2 \approx 1$, the value a
+factor-100 reduction would require, and the direction the mechanism runs as
+written. The prediction is retitled \textbf{Prediction (hypothesis)}, the
+exact factor-of-three relation is stated, and the corpus's verdict --- a miss,
+not a hit --- is recorded at the site. ``Future experiments will test this''
+stays: $1.8\times10^{18}$ eV remains a falsifiable number and nothing here
+retires it.
+
+\subsection*{R11.17 --- the lithium rate factor is 0.70, the deficit needs 0.31}
+
+\textbf{Published statement.}
+\begin{quote}
+``At BBN epoch ($T \sim 10^9$ K), this gives $\Gamma_{\text{RQG}} /
+\Gamma_{\text{SM}} \approx 0.70$, reducing lithium production by factor 3,
+matching observations.''
+\end{quote}
+
+\textbf{The defect.} The rate factor is right and the conclusion does not
+follow from it. At $T = T_c$ the displayed formula gives $1 - (\pi/10)(0.95) =
+0.70155$, which this chapter itself states as a reduction ``by factor 3''. But
+the two abundances quoted four lines above fix what factor 3 would have to
+mean: BBN predicts $\text{Li/H} = 5.24\times10^{-10}$ and observation gives
+$1.6\times10^{-10}$, a ratio of $1.6/5.24 = 0.3053$. A rate factor of $0.70$ is
+a reduction of about $1.43\times$, not $3\times$, and getting from a rate
+change to an abundance change is a statement about the BBN reaction network's
+response --- not arithmetic. Neither this chapter nor the corpus supplies that
+network. \nolinkurl{Ch11PredictionsFormalized_r349.lean} line 191 brackets the
+factor at $0.70154 < \text{lithiumRateFactor} < 0.70156$, line 207 brackets the
+required ratio at $0.305 < \text{requiredAbundanceRatio} < 0.306$, and line 221
+is \texttt{theorem lithium\_factor\_ne\_required\_ratio :
+requiredAbundanceRatio < lithiumRateFactor}. Its docstring: ``the chapter's
+conclusion is a claim about the BBN reaction network's response to a rate
+change, not an arithmetic consequence of the formula. Nothing in the corpus
+supplies that network.''
+
+\textbf{Disposition.} The formula, the consciousness temperature scale and both
+abundances are kept. The sentence now gives the factor to four places,
+$0.7015$, states the $0.3053$ the quoted figures require, names the missing
+BBN-network step, and closes \emph{``\textbf{This prediction fails at its own
+numbers.}''} It is the one prediction of the four that is simply wrong at the
+chapter's own inputs, and it is recorded as a failure rather than a hedge.
+
+\subsection*{R11.18 --- the XENON match is a one-constant fit, and the observation is uncited}
+
+\textbf{Published statements.} The reported observation, the two steps between
+the RQG correction and the ratio, and the Result paragraph:
+\begin{quote}
+``The transition rate exceeded predictions by a factor of $\sim 1.3$.''
+
+``For the observed transition energy $E \approx 9.4$ keV, the RQG correction
+evaluates to:''
+
+``This yields:''
+
+``\textbf{Result:} The RQG prediction of 30\% enhancement exactly matches the
+XENON observation, providing direct experimental confirmation of the
+consciousness field coupling to nuclear physics. This validates the 14D $\to$
+4D projection mechanism at the nuclear scale, demonstrating that Geometric
+Unity's observer bundle $Y^{14}$ successfully projects to observed spacetime
+$X^4$ with consciousness threshold $\text{ch}_2 = 0.95$.''
+\end{quote}
+
+\textbf{The defect.} Four claims in one paragraph, and each overshoots. (i)
+``Exactly matches'': $1 + (\pi/10)(0.95) = 1.29845$ against a reported $1.30$ is
+a $0.12\%$ relative agreement, and reproducing $1.30$ exactly would need
+$0.9549$, not $0.95$. The corpus brackets it honestly ---
+\nolinkurl{PF/Consciousness/XENONExactMatch.lean} line 81, \texttt{theorem
+Gamma\_ratio\_predicted\_bracket : (1.297 : \ensuremath{\mathbb{R}}) <
+Gamma\_ratio\_predicted \ensuremath{\wedge} Gamma\_ratio\_predicted < (1.299 :
+\ensuremath{\mathbb{R}})}, with the agreement stated at line 90 as within
+$0.01$, not as exact. (ii) ``Direct experimental confirmation'': $0.95$ is the
+only adjustable constant in the formula, and one constant fitted to one target
+carries no degrees of freedom --- the same structure as R11.14. (iii) The
+$0.95$ is \emph{assigned}, not evaluated: the display claims $\exp(-(\pi/10)
+|R_f(9.4) - \langle R_f\rangle|^2/\sigma^2) \approx 0.95$, but $R_f(9.4)$,
+$\langle R_f\rangle$ and $\sigma$ are never computed at this energy or any
+other in the chapter. (iv) A nuclear transition rate has no bearing on the
+dimensional projection of \S4, and the bundle is written a third way here ---
+$Y^{14}$ and $X^4$, where \S1.1 has $\mathcal{U}^{14}$, $\mathcal{Y}^{10}$ and
+$\mathcal{X}^4$ (R11.4). The observation itself carries no citation: no XENON
+paper is referenced here or in the corpus for the $\sim 1.3$ excess in
+$^{127}$Xe.
+
+\textbf{Disposition.} The two displays and the reported factor are kept. The
+observation sentence now records that no source is cited for it and that it is
+not independently established here. ``Evaluates to'' becomes ``is \emph{set}
+to'', and ``This yields:'' becomes the statement that the $0.95$ is assigned
+with the three quantities never evaluated. The Result paragraph is replaced by
+the figures --- $1.2985$ against $1.30$, the fraction of a percent, the $0.9549$ that exact
+agreement would need, the zero degrees of freedom --- and by the two scope
+corrections: nothing in the subsection bears on the projection, and the
+$Y^{14}$ notation is reconciled with \S1.1 in place rather than silently
+rewritten.
+
+\subsection*{R11.19 --- four framework bridges with no map exhibited}
+
+\textbf{Published statements.} The four conclusions of \S7, one per
+neighbouring framework:
+\begin{quote}
+``Thus, GU is \emph{more general} than string theory, incorporating
+consciousness as fundamental rather than emergent.''
+
+``The Timeless Field $\Phi$ has fractal dimension $d_\Phi = 3 - \pi/10 \approx
+2.686$, close to LQG's quantum geometry dimension $d_{\text{LQG}} \approx 2$
+for area spectrum.''
+
+``\textbf{Proposition (GU-LQG Correspondence).} The area operator in LQG
+corresponds to the RQG amplitude in GU \ldots Both encode quantum corrections
+to geometry via discrete (LQG) or fractal (GU-RQG) structures.''
+
+``This connects GU to the amplituhedron program, suggesting a deeper geometric
+unity.''
+\end{quote}
+
+\textbf{The defect.} Each states a relation to an existing research programme
+and none exhibits it. The string embedding $\mathcal{M}^{10}_{\text{string}}
+\hookrightarrow \mathcal{P}^{13}_{\text{GU}}$ is a displayed arrow with no map
+behind it, and ``thus'' draws a generality conclusion from it. The LQG
+dimension comparison is the one that can be checked, and it fails on its own
+terms: $2.686$ against $2$ is $34\%$ high, which is not ``close'' for a
+dimension --- the gap is larger than the $\pi/10$ the whole chapter turns on.
+The correspondence proposition asserts $\hat{A}_{\text{LQG}} \sim
+|\Psi_{\text{RQG}}|^2 A_{\text{classical}}$ with no map between the two
+objects. The amplituhedron residue form is written down with no contour, no
+pole prescription and no demonstration that it equals
+Definition~\ref{def:rqg_operator} --- and ``this connects'' treats the
+unverified representation as the connection.
+
+\textbf{Disposition.} All four displays and both propositions keep their
+statements; the two propositions are retitled ``--- hypothesis'' and open
+\emph{Hypothesis.} The string conclusion becomes conditional on its own
+hypothesis and records that no embedding is exhibited here or in the corpus.
+The LQG comparison keeps both dimensions and states the $34\%$ instead of
+``close to''. The correspondence gains ``No map between the two is constructed
+here.'' The amplituhedron paragraph names the three things missing from the
+residue form and restates the claim as a hypothesis, keeping what it would
+connect if established. The three frameworks are described as their own authors
+describe them and this revision does not touch that.
+
+\subsection*{R11.20 --- the summary claimed seven results and a Theory of Everything}
+
+\textbf{Published statements.} The lead-in to the \textbf{What We've Achieved}
+list, the seven items, and the chapter's closing line:
+\begin{quote}
+``We have shown:''
+
+``\textbackslash item Weinstein's Geometric Unity, augmented by Resonant
+Quantum Geometry correction $\Psi_{\text{RQG}}$, becomes mathematically
+rigorous''
+
+``\textbackslash item The consciousness threshold $\text{ch}_2 = 0.95$ emerges
+from 14D trace anomaly cancellation''
+
+``\textbackslash item The shiab operator is regularized via RQG damping:
+$\mathcal{S}_{\text{RQG}}$ is well-defined and bounded''
+
+``\textbackslash item Holographic projection explains why 13D observerse
+appears as 4D spacetime''
+
+``\textbackslash item BRST cohomology with RQG gives exactly 78 particles,
+matching SM + gravity''
+
+``\textbackslash item Experimental predictions resolve muon g−2, Hubble
+tension, ANITA events, lithium problem''
+
+``\textbackslash item GU-RQG unifies and extends string theory, LQG, and
+amplituhedron frameworks''
+
+``Geometric Unity, rescued by Resonant Quantum Geometry, provides the
+long-sought Theory of Everything.''
+\end{quote}
+
+\textbf{The defect.} ``We have shown'' governs all seven, and item by item:
+(1) is R11.5, R11.10 and R11.13 together, (2) is refuted at the chapter's own
+inputs by R11.7, (3) is R11.5, (4) is R11.10, (5) is R11.13, (6) is
+R11.14--R11.17, (7) is R11.19. Not one of the seven is established in the
+chapter. The closing line is the strongest sentence in the chapter and rests on
+all seven.
+
+\textbf{Disposition.} The seven items keep their published wording and each
+gains its own disposition in the item itself --- \emph{not shown},
+\emph{refuted at this chapter's own inputs}, \emph{hypothesis}, the two counts
+$1.62$ and $12.55$, \emph{78 is assumed on both sides}, \emph{one withdrawn,
+one outside its error bar, two failing}, \emph{no map is constructed} --- each
+with the section that settles it. ``We have shown:'' becomes ``This chapter
+proposes the following. \textbf{None of the seven is established here}; the
+disposition of each is recorded at the back.'' The closing line becomes
+``Geometric Unity rescued by Resonant Quantum Geometry is this chapter's
+conjecture. Nothing here establishes a Theory of Everything.'' The list is not
+shortened: seven proposals are seven proposals, and deleting the ones that fail
+would hide the chapter's shape.
+
+\subsection*{R11.21 --- three of the four forward pointers named the wrong chapters}
+
+\textbf{Published statements.} The lead-in and the three wrong bullets of
+\textbf{Looking Forward}:
+\begin{quote}
+``The GU-RQG framework established here connects to:''
+
+``\textbackslash item \textbf{Chapter 18:} Quantum field theory amplitudes
+computed via RQG residue integrals''
+
+``\textbackslash item \textbf{Chapter 20:} Yang-Mills mass gap as RQG-induced
+infrared cutoff''
+
+``\textbackslash item \textbf{Chapter 24-26:} Cosmological predictions and
+Hubble tension resolution (detailed analysis)''
+\end{quote}
+
+\textbf{The defect.} Three of four pointers land on the wrong chapters, and
+each lands somewhere real, so a reader following them arrives at a plausible
+wrong place rather than at a gap. Quantum field theory is
+\texttt{ch12\_qft\_consciousness}; Chapter 18 is \texttt{ch18\_spectral\_measures}.
+Yang--Mills is \texttt{ch23\_yang\_mills}; Chapter 20 is
+\texttt{ch20\_riemann\_hypothesis}. The cosmology run begins at Chapter 26
+(\nolinkurl{ch26_cosmological_constant}, \nolinkurl{ch27_dark_energy_expansion},
+\texttt{ch28\_early\_universe}, \nolinkurl{ch29_observational_tests}), while 24
+and 25 are Birch--Swinnerton-Dyer and Hodge. The $H_0$ pointer of \S6.2 missed
+the same way (R11.15), which is how the range was found.
+
+\textbf{Disposition.} The three bullets are repointed to Chapter 12, Chapter 23
+and Chapters 26--29, their descriptions unchanged; the Appendix bullet on
+Grothendieck toposes was already right and is untouched. The lead-in states
+what the old numbers were and what each actually is, so the correction is
+visible rather than silent. ``Established here'' becomes ``proposed here'',
+which is R11.20's verb.
+
+\subsection*{R11.22 --- Mallett: the frame dragging is real, the time travel and the laboratory are not}
+
+\textbf{Published statements.} The three conclusions of the Mallett-$\Phi$
+section:
+\begin{quote}
+``Mallett showed that for sufficient intensity, $g_{t\phi}\neq 0$ generates
+frame-dragging and the possibility of closed timelike curves.''
+
+``demonstrates that coherent photonic rotation can \emph{quantize curvature
+through fractal feedback}, thereby establishing the \textbf{Mallett-$\Phi$
+correspondence}.''
+
+``Hence, Mallett's photonic circulation provides the first laboratory-scale
+analogue of the rotational components predicted by the Timeless Field, linking
+optical coherence, curvature, and consciousness resonance in a single empirical
+geometry.''
+\end{quote}
+
+\textbf{The defect.} The section rests on Mallett's ring-laser result and
+inherits a published refutation of half of it, then adds two claims of its own.
+Frame dragging from circulating energy is ordinary general relativity ---
+gravitomagnetism, Lense--Thirring --- and that half is untouched. The closed
+timelike curves are not: Olum and Everett (2005) showed the solution carries a
+line singularity on the axis and that the CTCs persist as the light intensity
+goes to zero, so they come from the singularity and not from the light.
+\nolinkurl{PF/GravitomagneticRescue.lean} records this at lines 49--54 and draws
+the conclusion that it ``should not be cited as support''. Of the chapter's own
+two claims, the first reads an equation as a demonstration: $\nabla_\mu
+\nabla^\mu \Phi = i\alpha R_f(\alpha,x)\Phi$ is posited, not derived from the
+field equations above it, and nothing in it quantizes anything. The second is
+off by fifteen orders of magnitude. That same module computes it: line 206,
+\texttt{theorem optical\_frame\_drag\_bracket : opticalFrameDrag (10
+\textasciicircum 15) 1 < 1 / 10 \textasciicircum 28}, with line 218
+\texttt{ratio\_to\_earth\_dragging} putting that at $10^{-14}$ of Earth's own
+$\approx 10^{-14}$ rad/s --- itself a signal that needed Gravity Probe~B. A
+petawatt loop one metre across is not a laboratory-scale analogue of anything;
+it is fifteen orders below a measurement that took a dedicated satellite.
+
+\textbf{Disposition.} Every metric, every display and the two Mallett citations
+are kept, and Mallett's own sentence is kept verbatim --- it is a correct report
+of what he published. After it the section now separates the two halves: the
+gravitomagnetism stands, the CTC half does not, with Olum and Everett's finding
+stated and the instruction that it must not be cited here as support. The
+dynamic equation is marked ``posited, not derived from the field equations
+above'', and the correspondence is named as a hypothesis rather than
+established. The laboratory claim is replaced by the numbers --- $P =
+10^{15}$ W, $R = 1$ m, below $10^{-28}$ rad/s, $10^{-14}$ of Earth's, Gravity
+Probe~B --- and closes ``the mechanism is real, the laboratory is fifteen
+orders below even the Earth-scale signal''. The mechanism is not withdrawn;
+only its scale and its time-travel half are.
+
+\subsection*{R11.23 --- verification status of this chapter}
+
+As of 2026-12-18. Each line below is read from the module named, not from the
+chapter's prose, and ``states'' is used rather than ``proved'' because no
+three-axiom print exists for any of these modules (see the head of this part).
+
+\begin{itemize}
+\item \textbf{UNFORMALISED, and that is the ledger's own register.} The rescue
+  claim itself. \texttt{entry\_ch11\_unformalised},
+  \nolinkurl{PF/Referee/BookClaimLedger_2026_11_21.lean}:1755, register
+  \texttt{.unformalised}, meaning zero Lean citations in the per-file audit.
+  The chapter and Appendix~E were \emph{bound} on 2026-12-01 --- the register
+  stayed, because binding a chapter to modules that check its arithmetic is not
+  the same as formalising its claim.
+\item \textbf{NOT A DERIVATION, at four separate sites.} $A_{14} = 8174$
+  (R11.2), $\text{ch}_2 = 0.95$ (R11.7, R11.8, R11.9), the fiber dimension
+  (R11.4) and $\dim H^2 = 78$ (R11.12, R11.13) are inputs of this chapter. In
+  the corpus $0.95$ is definitional: \texttt{ch\_2\_threshold\_GU :
+  \ensuremath{\mathbb{R}} := 0.95},
+  \nolinkurl{PF/Consciousness/WeinsteinGUResonantRescue.lean}:119, with the
+  structure constraint discharged by \texttt{rfl} at line 136.
+\item \textbf{A NUMERICAL COINCIDENCE, and the binding says so rather than
+  citing it.} \texttt{brst\_H2\_eq\_78} is $(78 : \mathbb{N}) = 78$ by
+  \texttt{rfl} and \nolinkurl{brst_H2_sm_decomposition} is $78 = 48 + 26 + 4$
+  by \texttt{decide} (same file, lines 172 and 176). No BRST complex for
+  $\text{Spin}(13,1)$ exists in the corpus.
+\item \textbf{A COORDINATE TRUNCATION, not a bundle reduction.}
+  \texttt{holographicProjection} (line 193) keeps the first four of thirteen
+  coordinates via \texttt{Fin.castLE}. Real additivity and homogeneity are
+  stated for it; none of that is \S4's dimension count, which the module
+  declines to formalise.
+\item \textbf{STATED, and it is about $e^{\pi/10}$ alone.}
+  \nolinkurl{ShiabOperatorRegularized} (line 242) is the existence of a positive
+  $K$ equal to $\exp(\pi/10)$. It mentions no operator. It is the only typed
+  Prop in that module carrying no quantitative content, by the module's own
+  reckoning.
+\item \textbf{WITHDRAWN, and not to be cited as support anywhere.} The muon
+  g-2 prediction (R11.14). \texttt{M\_X\_TeV\_corrected = 1161} is back-solved
+  from the measurement it reproduces
+  (\nolinkurl{PF/Consciousness/MuonG2Prediction.lean}:79, 193). Zero degrees of
+  freedom.
+\item \textbf{FAILS at the chapter's own numbers.} The lithium prediction
+  (R11.17). \nolinkurl{lithium_factor_ne_required_ratio},
+  \nolinkurl{PF/Ch11PredictionsFormalized_r349.lean}:221 --- rate factor
+  $0.7015$, required abundance ratio $0.3053$, no BBN network supplied.
+\item \textbf{OUTSIDE ITS BAND, and inconsistent with Chapter 27.} The Hubble
+  figure (R11.15). \nolinkurl{H_eff_exceeds_local_one_sigma} (:144) and
+  \nolinkurl{H_eff_ch27_disagreement_exceeds_five_sigma} (:179). Which
+  mechanism the book keeps --- RQG enhancement or $\text{ch}_2(z)$ evolution
+  --- is not settled here; it is an authorial decision.
+\item \textbf{A MISS, stated as a ratio.} ANITA (R11.16).
+  \texttt{ANITA\_ratio\_eq\_three} (:237) is $1.8 = 3 \times 0.6$: one rung of
+  the base-3 ladder, consistent with the mechanism, not the observed energy.
+\item \textbf{A FIT, to a tenth of a percent, on an uncited observation.}
+  XENON (R11.18).
+  \nolinkurl{Gamma_ratio_predicted_bracket},
+  \nolinkurl{PF/Consciousness/XENONExactMatch.lean}:81 gives $(1.297, 1.299)$
+  against a reported $1.30$. One adjustable constant, one target.
+\item \textbf{REAL PHYSICS, at the wrong scale.} Optical frame dragging
+  (R11.22). \nolinkurl{optical_frame_drag_bracket},
+  \nolinkurl{PF/GravitomagneticRescue.lean}:206 --- below $10^{-28}$ rad/s at a
+  petawatt and a metre. The mechanism is standard gravitomagnetism; the
+  laboratory is fifteen orders short. The closed-timelike-curve half is
+  withdrawn on Olum and Everett.
+\item \textbf{CLEAN, as files.} All five modules named in this part contain
+  zero \texttt{sorry} and zero \texttt{axiom} declarations.
+  \nolinkurl{Ch11PredictionsFormalized_r349}, \texttt{MuonG2Prediction},
+  \texttt{XENONExactMatch} and \texttt{GravitomagneticRescue} are
+  \texttt{PRISTINE} in \nolinkurl{codex/PRISTINE_SWEEP_2026-12-03.tsv} at lines
+  620, 684, 703 and 878; \nolinkurl{WeinsteinGUResonantRescue} is
+  \texttt{FAILED (d2),(f),(f)} at line 702, for two dead fields of
+  \pfname{ResonantQuantumGeometryCorrection}. A clean file is not a verified
+  claim, and none of this upgrades the register above.
+\item \textbf{UNTOUCHED BY THIS REVISION.} Weinstein's 14D construction and the
+  three obstacles; Mallett's two papers and the ring-laser metric; the ANITA
+  and XENON observations as reported; string theory, LQG and the
+  amplituhedron as their own authors state them; all six exercises; the
+  $\pi/10$ signature list, save the one bullet that quotes a failed count
+  (R11.10).
+\end{itemize}
+

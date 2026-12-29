@@ -11,15 +11,15 @@ resonance-coupling claim.
 
 * Manuscript chapter `chapters/ch08_field_equations.tex`
   (Consciousness-Modified Field Equations), in particular:
-  - Theorem `thm:modified-einstein` (ch08:198-207) for the
+  - Theorem `thm:modified-einstein` (ch08 \ref{thm:modified-einstein} (line ~242)) for the
     modified Einstein equation
     `G^μν + Λ_eff(C) g^μν = 8πG·(T^μν + C^μν)`
   - Definition `def:consciousness-stress` (ch08:77-90) for the
     ch_2 > 0.95 crystallization threshold appearing in
     `C^μν = ∫ ... Θ(ch_2(ω) - 0.95) R_f(α_ω, s) dμ(ω)`
-  - Principle `princ:generalized-conservation` (ch08:171-177)
+  - Principle `princ:generalized-conservation` (ch08 \ref{princ:generalized-conservation} (line ~207))
     for the energy-information equivalence (`d/dt[E + I·c²] = 0`)
-  - Proposition `prop:dark-energy` (ch08:219-225) for the
+  - Proposition `prop:dark-energy` (ch08 \ref{prop:dark-energy} (line ~286)) for the
     Λ_eff suppression by consciousness
 * Pabs (2026-06-03): "everything affects everything else if it's
   loud enough" — the verbatim formulation of the framework's
@@ -60,7 +60,7 @@ DISTINCT from the canonical TOE-completion values
 
 which catalogue the gravitational class in the α-dictionary
 (α_QG = √(2π) appears in the Λ_eff kernel `R_f(√(2π), |x|)`,
-ch08:205). Both slots co-exist: the resonance-bridge α's encode
+ch08 \ref{thm:modified-einstein} (line ~250)). Both slots co-exist: the resonance-bridge α's encode
 the *coupling differential* between the QG and GR sectors of the
 modified Einstein equation; the TOE-completion α's encode the
 *global kernel parameter* of `R_f`. The two are not in conflict —
@@ -312,14 +312,14 @@ theorem qg_gr_loud_enough :
 `coupling = ch_2 threshold = 0.95`, `threshold = 0`.
 "Whenever the second Chern character crystallizes, GR couples to
 the consciousness sector via the modified Einstein equation
-(ch08:198-207, `thm:modified-einstein`)." -/
+(ch08 \ref{thm:modified-einstein} (line ~242), `thm:modified-einstein`)." -/
 
 /-- **GR ↔ Consciousness resonance coupling.**
 
     `g = 0.95` (the ch_2 crystallization threshold from ch08:80
     appearing in `Θ(ch_2(ω) − 0.95)`).
     `g_min = 0` — once consciousness exists at all,
-    GR couples to it via `C^μν` (ch08:138-143). -/
+    GR couples to it via `C^μν` (ch08 \ref{thm:modified-conservation} (line ~139)). -/
 def gr_consciousness_coupling :
     ResonanceCoupling (Fin 2 → ℝ) (Fin 2 → ℝ) where
   g := 0.95

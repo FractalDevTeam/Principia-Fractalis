@@ -1,0 +1,324 @@
+\section*{Appendix D --- Software API Quick Reference}
+
+Seven entries. What this appendix prints is an interface: the signatures of
+\texttt{find\_zero}, \texttt{verify\_zero}, \texttt{compute\_resonance},
+\texttt{FractalOperator}, \texttt{sierpinski\_gasket}, \texttt{compute\_ch2} and
+\texttt{process\_eeg}, three worked listings, two command-line tools, a
+configuration block and a citation. The corrections divide cleanly. Three are pointers that led somewhere
+wrong --- a chapter, four web addresses, a release version. Four are signatures
+whose stated type, name or coupling does not match the object the corpus has.
+No listing was altered and no line of code was removed; the published wording of
+everything withdrawn is quoted below. Where a signature is named after a
+declaration in the Lean companion, this part gives the file and line and says
+what that declaration \emph{states}. ``Proved'' is used only where the project's
+own gate certifies the axiom bar:
+\nolinkurl{PF_Lean4_Code/scripts/pristine_gate.sh} defines criterion~(b) at its
+lines 13--14 as \texttt{\#print axioms} contained in \{\texttt{propext},
+\texttt{Classical.choice}, \texttt{Quot.sound}\} and marks it
+\texttt{[ENFORCED]}, probing every theorem and lemma in the module, so a
+\texttt{PRISTINE} row in that sweep carries the bar for the whole file. Lean is
+transcribed below with \texttt{R} for the reals and \texttt{<=} for the order
+relation, which the sources write in Unicode.
+
+\subsection*{RD.1 --- the chapter pointer, and two invitations to run what is not in the tree}
+
+\textbf{Published statements.} Three sites:
+\begin{quote}
+``This appendix provides a quick reference for the Principia Fractalis software API. For full details, see Chapter 32.''
+
+``Verify computational results:''
+
+``Run test suite:''
+\end{quote}
+
+\textbf{The defect, first site.} Chapter~32 of this edition is
+\nolinkurl{ch32_consciousness_quantification}, titled ``Consciousness
+Quantification: Measurement Protocols''; it documents a clinical measurement
+protocol and no software at all. The software chapter is Chapter~35, ``Software
+Architecture and Implementation'', and it carries the label
+\texttt{ch:software}. The published \texttt{main.tex} and the current one input
+the same thirty-five chapter files in the same order, so the number was wrong
+when it was printed; this is not the wake of a renumbering.
+
+\textbf{The defect, second and third sites.} Both leads tell a reader to run
+something. Swept here over \texttt{pf-push-20261120}, the published code tree,
+excluding \texttt{.git}: 381 \texttt{.py} files are present;
+\texttt{setup.py}, \texttt{pyproject.toml}, \texttt{setup.cfg} and any Sphinx
+\texttt{conf.py} are absent from every directory in it; the strings
+\texttt{pf-verify} and \texttt{pf-compute} occur in no \texttt{.py},
+\texttt{.toml}, \texttt{.cfg} or \texttt{.sh} file; and
+\texttt{sierpinski\_gasket}, \texttt{FractalOperator}, \texttt{verify\_zero},
+\texttt{compute\_resonance}, \texttt{def find\_zero} and
+\texttt{def process\_eeg} occur in none of the 381. \texttt{compute\_ch2} occurs
+in exactly three, which is the sweep's own positive control --- a matcher
+answering ``nothing'' to every query would not have returned them --- and the
+nearest of the three, \nolinkurl{codex/check_appC_pipeline_bound.py}, is an
+audit of a listing in Appendix~\ref{app:clinical}, not a module of a package.
+Exactly one directory in the tree is named \texttt{tests},
+\nolinkurl{PF_Lean4_Code/scripts/tests}, and it contains no
+\texttt{test\_riemann.py}. Chapter~\ref{ch:software} reached the same verdict
+from its own side (R35.2); the identifiers printed in this appendix were swept
+again for this entry rather than inherited.
+
+\textbf{Disposition.} The cross-reference becomes a \texttt{\textbackslash ref}
+and the published number is quoted beside it. A ``What this appendix is''
+paragraph now opens the appendix: it states that the package, the test tree and
+the two console entry points are not in the repository, names
+\nolinkurl{docs/REFEREE_QUICKSTART.md} and \texttt{lake build PFClosure} as what a
+referee can run instead, and labels everything that follows a design reference
+rather than a release. The Installation block gains one sentence saying that no
+distribution of that name is published from this repository. The two withdrawn
+leads are replaced by sentences that say what each command would do and record
+that neither is defined as an entry point. Every code block stands as published.
+
+\subsection*{RD.2 --- \texttt{verify\_zero} cannot see a zero its companion never returned}
+
+\textbf{Published statements.} A bullet and a section heading:
+\begin{verbatim}
+\item Verify zero on critical line
+\subsection{Verify Riemann Hypothesis}
+\end{verbatim}
+
+\textbf{The defect.} Each names a decision. The function receives a value and a
+tolerance, and the loop beneath the heading hands it whatever
+\texttt{find\_zero} produced, so the only arguments it ever sees are the ones
+the companion finder chose to return. Two consequences follow, and the published
+wording carries neither: an off-line zero cannot be reported, because it would
+never arrive as an argument, and nothing whatever is said about the returned
+list being complete. The same circularity is on record for the tool that does
+ship --- RA.1, the record for Appendix~\ref{app:zeros}, reads the ledger on
+\texttt{mpmath.zetazero}, which hands back a point already on the line, so
+inspecting its real part settles nothing. Here there is not even an
+implementation to inspect: \texttt{verify\_zero} appears in none of the tree's
+381 Python files (RD.1), so its behaviour is fixed only by the three lines this
+appendix prints.
+
+\textbf{Disposition.} The first bullet now states the tolerance test the
+function performs. A third bullet is added, in bold, withdrawing the
+verification reading and giving both limitations. The heading becomes ``Check
+the First 100 Zeros'', with a paragraph beneath it that quotes the published
+heading and says what a hundred iterations establish. The loop, its
+\texttt{assert} and its closing \texttt{print} are untouched.
+
+\subsection*{RD.3 --- the resonance function does not return a real number}
+
+\textbf{Published statement.}
+\begin{verbatim}
+\item Returns: float $R_f(\alpha, s)$
+\end{verbatim}
+
+\textbf{The defect.} The front-matter notation table defines the function at its
+line~50 as
+\[
+R_f(\alpha, s) = \sum_{n=1}^{\infty} \frac{e^{i\pi\alpha D_3(n)}}{n^s},
+\]
+and \nolinkurl{chapters/ch03_resonance.tex}:108 prints the same display. Each
+summand is real only when $\alpha D_3(n)$ is an integer for every $n$, which
+holds at the integer $\alpha$ and fails at the two the book assigns to the
+complexity classes, $\sqrt2$ and $\varphi + 1/4$, and at the $2/\pi$ of
+Chapter~3's alternating-zeta item. Summed here at
+$\alpha = 2/\pi$ and $s = 2$ to $N = 4 \times 10^{5}$ terms, the value is
+$-0.6314284715 + 0.7513704805\,i$, of modulus $0.9814578511$: a \texttt{float}
+return would keep $-0.63$ and throw away $0.75$, which is the larger half. As a
+control on that summation, $\alpha = 1$ returns $-0.8224670334$, matching
+Chapter~3's own $R_f(1,s) = -\eta(s)$ at $s = 2$ to ten places, so the complex
+value is the function's and not the summation's.
+
+\textbf{Disposition.} The bullet reads ``Returns: complex $R_f(\alpha,s)$'' and
+says what a float return would discard. The parameter list above it is
+unchanged.
+
+\subsection*{RD.4 --- three different functions answer to \texttt{compute\_ch2}, and the documented range fits none of them}
+
+\textbf{Published statements.} Two bullets of the same signature:
+\begin{verbatim}
+\item Compute second Chern character
+\item Returns: float in [0, 1]
+\end{verbatim}
+
+\textbf{The evidence, opened.} The corpus's matrix form is \texttt{ch2Matrix},
+defined under \texttt{PF/Cosmology/} at line~59 of the module
+\nolinkurl{VortexCavitationBridgeChecks.lean}; its own docstring attributes the
+formula to Chapter~6's ``Neural Consciousness Formula'':
+\begin{verbatim}
+noncomputable def ch2Matrix (W : Matrix n n R) : R :=
+  ((W * W).trace - W.trace ^ 2) / (2 * frobSq W)
+\end{verbatim}
+Two bounds on it, in that file and in a second one:
+\begin{enumerate}
+\item \texttt{ch2Matrix\_le\_half (W : Matrix n n R) : ch2Matrix W <= 1 / 2},
+  line~107, with \emph{no} hypothesis on \texttt{W}; and
+  \texttt{ch2Matrix\_pureRotation : ch2Matrix pureRotation = -(1 / 2)},
+  line~157, which exhibits a value below zero. The documented range $[0,1]$ is
+  therefore wrong at both ends, not merely too generous at the top.
+\item \texttt{matrix\_form\_excluded}, \nolinkurl{PF/Ch2ThresholdSelection.lean}:380,
+  states \texttt{ch2Matrix W < 19 / 20}; its whole proof is the single term
+  \texttt{ch2Matrix\_lt\_threshold W}, the first file's own corollary of the
+  half-bound, at its line~127.
+\end{enumerate}
+Both modules carry a \texttt{PRISTINE} verdict in
+\nolinkurl{codex/PRISTINE_SWEEP_2026-12-03.tsv}, at lines 725 and 643, so
+criterion~(b) holds across each file and the appendix's word ``proved'' is
+carried by that gate.
+
+\textbf{And they are not the only claimants to the name.} The
+\texttt{compute\_ch2} a reader would actually reach for is printed in
+Appendix~\ref{app:clinical} and again in Appendix~\ref{app:solutions}, and it is
+a different construction: eigenvalue differences assembled into an antisymmetric
+$F$, then $\operatorname{Tr}(FF)/(8\pi^2)$, then a logistic. Its ceiling is
+derived at RF.3 and lies nowhere near either bound above. ``Second Chern
+character'' names a third object again, the Chern--Weil four-form.
+Appendix~\ref{app:notation} now lists the forms apart, and RG.4 there records
+what blocks the identification between them.
+
+\textbf{Disposition.} The first bullet becomes ``Compute the matrix form of
+ch$_2$''. The return bullet keeps ``float in $[0,1]$ as documented'' and gains a
+bold warning not to assume the documented function is the corpus's matrix form,
+naming both theorems and pointing at Chapter~\ref{ch:spectral-measures}, which
+records the same gap. Whether the API function and \texttt{ch2Matrix} agree is
+asserted nowhere in the book, and this revision does not assert it either.
+
+\subsection*{RD.5 --- the worked gap used a coupling the framework had already replaced}
+
+\textbf{Published statement.} One line of the P-vs-NP listing:
+\begin{verbatim}
+H_NP = FractalOperator(K, alpha=np.pi/3)
+\end{verbatim}
+
+\textbf{The defect.} \texttt{PF/SpectralGap.lean}:25 defines the NP ground state
+as
+\begin{verbatim}
+noncomputable def lambda_0_NP : R :=
+  pi_10 / (phi + 1/4)
+\end{verbatim}
+with \texttt{phi := (1 + Real.sqrt 5) / 2} and \texttt{pi\_10 := Real.pi / 10}
+at \nolinkurl{PF/IntervalArithmetic.lean}:22 and~25. Numerically,
+$\varphi + 1/4 = 1.8680339887498948482$ while $\pi/3 = 1.0471975511965977462$;
+the two are not near each other and no limiting argument in the book connects
+them. Chapter~\ref{ch:p-vs-np} settles the intended value in its own third
+exercise, which asks the reader to ``Verify numerically that $\alpha_P =
+\sqrt{2} \approx 1.414$ and $\alpha_{NP} = \phi + 1/4 \approx 1.868$''. A run of
+the published listing therefore cannot return the gap this book reports,
+whatever the operator does.
+
+\textbf{Disposition.} The coupling becomes \texttt{(1 + np.sqrt(5))/2 + 0.25}
+and a paragraph beneath the listing quotes the published value, names
+\texttt{lambda\_0\_NP} as the constant that fixes the canonical one, and records
+$\pi/3$ as superseded. The same paragraph adds that a dense level-12 gasket is
+past what a workstation holds, pointing at the memory figure in
+Chapter~\ref{ch:software} (R35.3). Nothing else in the listing moves.
+
+\subsection*{RD.6 --- a precision, four addresses and a version, each measured against the repository}
+
+\textbf{Published statements.} One line retained as printed:
+\begin{verbatim}
+config.set_precision(150)  # 150 decimal digits
+\end{verbatim}
+and these, withdrawn:
+\begin{verbatim}
+\item Online docs: \nolinkurl{https://principia-fractalis.readthedocs.io}
+\item API reference: \nolinkurl{https://principia-fractalis.org/api}
+\item GitHub: \nolinkurl{https://github.com/pcohen/principia-fractalis}
+\item Issues: \nolinkurl{https://github.com/pcohen/principia-fractalis/issues}
+  title = {Principia Fractalis Software Suite},
+  year = {2025},
+  url = {https://github.com/pcohen/principia-fractalis},
+  version = {1.0.0}
+\end{verbatim}
+
+\textbf{Three defects, one per site.}
+\begin{enumerate}
+\item \textbf{The precision setting is correct and buys nothing here.} Setting a
+  150-digit working precision does not raise the accuracy of a result computed
+  on a float64 array by a double-precision eigensolver, and R35.5 measures that
+  path at $\log_{10}(2^{53}) = 15.95$ significant digits. The setting is a real
+  feature of the configuration module; it is simply not read by the operator
+  path whose numbers this book prints.
+\item \textbf{None of the four addresses is this project's.}
+  \texttt{CITATION.cff} gives \texttt{url} and \texttt{repository-code} as
+  \nolinkurl{https://github.com/FractalDevTeam/Principia-Fractalis}, and
+  \texttt{README.md} opens, at its line~7, with ``Repository:'' and that same
+  address. No Sphinx \texttt{conf.py} exists anywhere in the tree (RD.1), so
+  neither documentation address has a generated site behind it here.
+  Chapter~15's R15.1 counts the address printed in this appendix as the
+  \emph{fourth} distinct repository URL appearing in the book.
+\item \textbf{Every identifying field of the citation is stale.}
+  \texttt{CITATION.cff} gives title ``Principia Fractalis: A Substrate-Level
+  Theory of Everything'', \texttt{version: 2.6.1},
+  \texttt{date-released: 2026-06-23}, licence \texttt{CC-BY-NC-4.0} and ORCID
+  \texttt{0009-0002-0734-5565}. The published entry gave a different title, the
+  year 2025, version \texttt{1.0.0} and the \texttt{pcohen} address. R35.10
+  adjudicated the equivalent block inside Chapter~\ref{ch:software}; this is the
+  appendix's own copy of it.
+\end{enumerate}
+
+\textbf{Disposition.} The configuration listing is unchanged and a sentence
+after it records the 16-digit ceiling. The documentation list is rebuilt from
+the repository: the canonical repository, \nolinkurl{docs/REFEREE_QUICKSTART.md}
+as the referee entry point, the matching issues address, and the Lean companion
+with its build command. The \texttt{@software} entry takes the
+\texttt{CITATION.cff} values and a sentence records the transcription and the
+fields it displaces.
+
+\subsection*{RD.7 --- verification status of this appendix}
+
+Read from the repository on 2026-12-18, from the Lean sources, the project's own
+sweeps, and arithmetic performed for this entry.
+
+\begin{itemize}
+\item \textbf{ABSENT FROM THE REPOSITORY, swept by name and by identifier.} The
+  \texttt{principia\_fractalis} package, the four modules named here, both
+  console entry points, the \texttt{pytest} tree and any Sphinx configuration
+  (RD.1). What the sweep did \emph{not} find missing: a Python layer of 381
+  files, which is where this book's real numerics live.
+
+\item \textbf{DESIGN REFERENCE --- no number below is a recorded run.} Every
+  signature, every return value, every figure in the three workflow listings and
+  the two command blocks. The appendix now says so at its head. That is a
+  disclosure and not a repair: the repair is upstream, and belongs to whoever
+  releases the package.
+
+\item \textbf{TRANSCRIBED, NOT COMPUTED.} The \texttt{@software} entry and the
+  documentation list, both read off \texttt{CITATION.cff} and \texttt{README.md}
+  on the date above (RD.6).
+
+\item \textbf{LEAN STATEMENTS, AXIOM BAR CERTIFIED BY THE SWEEP, PRINT NOT
+  CAPTURED.} \texttt{ch2Matrix\_le\_half}, at line~107 of
+  \nolinkurl{VortexCavitationBridgeChecks.lean};
+  \texttt{matrix\_form\_excluded} (\nolinkurl{PF/Ch2ThresholdSelection.lean}:380);
+  and the two constants of \texttt{PF/SpectralGap.lean}:21 and~25. Those three
+  modules are \texttt{PRISTINE} at lines 725, 643 and 1462 of
+  \nolinkurl{codex/PRISTINE_SWEEP_2026-12-03.tsv}, which is criterion~(b)
+  enforced over every declaration in each. No separate axiom print for any of
+  them appears in
+  \nolinkurl{codex/OUTCLOSURE_AXIOM_CHECK_2026-12-08.txt}, which carries no row
+  for any module cited in this part.
+
+\item \textbf{STALE AT THE ENTRY POINT, with a removal condition.} This appendix
+  now sends a referee to \nolinkurl{docs/REFEREE_QUICKSTART.md} and
+  \texttt{lake build PFClosure}. \texttt{PFClosure} is a real target ---
+  \nolinkurl{PF_Lean4_Code/lakefile.toml}:24 --- but the string does not occur in
+  the quickstart, which instructs a reader to run \texttt{lake build PF} and
+  reports ``\texttt{lake build PF} = \textbf{4,701 jobs} clean at r194
+  (2026-08-04)''. The sweep's own first row records that \texttt{lake build PF}
+  resolves to the globbing library target added 2026-11-22, would rebuild 8,561
+  out-of-closure modules, and exhausts the machine's memory. So the document
+  this appendix points at names the one command that cannot finish.
+  \emph{Removal condition}: the quickstart takes \texttt{PFClosure}. Nothing in
+  this appendix changes when it does.
+
+\item \textbf{TWO FILE COUNTS OF ONE TREE, RECONCILED HERE.} R35.2 reports 381
+  \texttt{.py} files and R15.1 reports 319. Counted for this entry: 105 under
+  \texttt{codex/}, 15 under \texttt{Papers/} and 199 under \texttt{ARCHIVE/},
+  which is R15.1's 319 exactly, plus 61 under \texttt{PF\_Lean4\_Code/} and one
+  under \texttt{PF\_Coq\_Code/}, giving R35.2's 381. The two figures are the same
+  tree at two scopes and do not disagree.
+
+\item \textbf{NOT TOUCHED, DELIBERATELY.} The three worked listings and the
+  Performance Tuning block, which stand exactly as published; the
+  \texttt{FractalOperator}, \texttt{sierpinski\_gasket} and
+  \texttt{process\_eeg} bullets, whose wording describes an intended interface
+  and asserts nothing about the corpus; and the \texttt{pf-compute} command
+  block, which R35.2's finding already covers and which this appendix nowhere
+  claims to be runnable.
+\end{itemize}

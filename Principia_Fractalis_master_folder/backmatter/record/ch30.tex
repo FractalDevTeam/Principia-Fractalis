@@ -1,0 +1,517 @@
+\section*{Chapter 30 --- Clinical Applications of Consciousness Measurement}
+
+This chapter cites no Lean theorem, and nothing in it is machine-checked
+clinical evidence. Every defect corrected below is a number that fails to close
+against the chapter's \emph{own} data --- the confusion matrix at
+\texttt{:272--284} and the cohort table at \texttt{:221--236} --- and each was
+recomputed here from those inputs before the text was touched. Four of the
+corrections are also carried in the kernel as integer and rational facts about
+the printed figures, in
+\nolinkurl{PF/Ch30Ch31Ch32ClinicalStatistics.lean} (namespace
+\nolinkurl{PrincipiaTractalis.Ch30Ch31Ch32Clinical}, 2026-10-05, seventeen
+declarations, a live \texttt{\#print axioms} block at the foot of the file);
+the theorem names are given at the entries they belong to. That module says
+nothing about whether the measurements themselves are sound. Its own header
+files them as \textbf{EMPIRICAL HYPOTHESIS --- UNTESTED}, and so does this
+record.
+
+\textbf{No count was altered anywhere in this chapter.} Where two presentations
+of the one cohort disagree, the disagreement is stated and the matrix is named
+as the raw source; neither presentation was adjusted to the other. Eleven
+entries follow and the twelfth is the status read-out. Nothing is deleted.
+
+\subsection*{R30.1 --- the boxed diagnostic metrics were not drawn from the matrix, and two were permuted}
+
+\textbf{Published display}, under Theorem (Primary Result: Diagnostic
+Accuracy), reproduced in full:
+\begin{align*}
+\text{Sensitivity (detect consciousness)} &= 96.8\% \\
+\text{Specificity (detect unconsciousness)} &= 97.8\% \\
+\text{Positive Predictive Value} &= 97.4\% \\
+\text{Negative Predictive Value} &= 97.2\%
+\end{align*}
+with the lead-in ``Breakdown by diagnostic group:'', and two further published
+lines inside the proof below it:
+\begin{quote}
+``$\text{Sensitivity} = \frac{422}{431} = 0.979 \approx 98.0\%$''
+
+``Note: Slight rounding adjustments for consistency with empirical data.''
+\end{quote}
+
+\textbf{The defect.} The chapter's own confusion matrix is
+$\mathrm{TN} = 402$, $\mathrm{FN} = 9$, $\mathrm{FP} = 14$, $\mathrm{TP} = 422$.
+It is internally sound: $402+9 = 411$ and $14+422 = 436$ are the printed row
+totals, $402+14 = 416$ and $9+422 = 431$ the printed column totals, and both
+sum to the stated cohort of $847$, with $402+422 = 824$ correct and $9+14 = 23$
+errors (\texttt{confusion\_matrix\_totals}). The four metrics do not come from
+it. Written out:
+\begin{align*}
+\text{sensitivity} = \frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FN}}
+  &= \frac{422}{431} = 0.979118\ldots = 97.9\% \\
+\text{specificity} = \frac{\mathrm{TN}}{\mathrm{TN}+\mathrm{FP}}
+  &= \frac{402}{416} = 0.966346\ldots = 96.6\% \\
+\mathrm{PPV} = \frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FP}}
+  &= \frac{422}{436} = 0.967889\ldots = 96.8\% \\
+\mathrm{NPV} = \frac{\mathrm{TN}}{\mathrm{TN}+\mathrm{FN}}
+  &= \frac{402}{411} = 0.978102\ldots = 97.8\%
+\end{align*}
+The boxed $96.8\%$ is the correct \emph{PPV}, sitting in the sensitivity slot,
+and the boxed $97.8\%$ is the correct \emph{NPV}, sitting in the specificity
+slot --- each is within half a unit of the last printed place of the quantity
+one row away, and more than twenty such units from the quantity it is labelled
+with (\nolinkurl{boxed_sens_is_actually_ppv},
+\nolinkurl{boxed_spec_is_actually_npv}). The boxed PPV $97.4\%$ and NPV
+$97.2\%$ match \emph{none} of the four: each is more than $0.004$ in the rate
+from every one of them, the closest pairings being $97.4$ against the NPV
+$97.8102$ at $0.004102$ and $97.2$ against the PPV $96.7889$ at $0.004111$
+(\nolinkurl{boxed_ppv_and_npv_match_nothing}). Two values displaced into each
+other's neighbouring slots and two unaccounted for is the signature of a
+transposed table, so all four are re-derived rather than nudged.
+
+The proof's own `` $\approx 98.0\%$ '' is a second rounding of an
+already-rounded figure: $422/431 = 0.9791$, which is $97.9\%$, not $98.0\%$.
+And the closing note is false once the box is re-derived --- no adjustment is
+needed or made, and $422/436 = 0.96789$ lies just \emph{below} $0.968$, so the
+printed three-figure values are ordinary roundings and never were adjustments.
+
+\textbf{Disposition.} The display now reads sensitivity $97.9\%$, specificity
+$96.6\%$, PPV $96.8\%$, NPV $97.8\%$, under the lead-in ``Breakdown, computed
+from the confusion matrix below and from nothing else''. The proof line is
+corrected to $\approx 97.9\%$. The closing note now records the opposite of
+what it recorded: that no rounding adjustments for consistency with empirical
+data are applied, and that the four metrics in the theorem are exactly these
+quotients.
+No count moved, the matrix is untouched, and the headline $97.3\%$ accuracy
+($824/847 = 0.97284$) was correct as published and stands. Exercise~4 of this
+chapter asks the reader to compute the four metrics from the matrix and
+``verify they match'' the theorem; after this entry they do, which they did
+not before, and the exercise is unchanged.
+
+\subsection*{R30.2 --- the Coma Science Group comparison table inherited the permutation}
+
+\textbf{Published rows}, from the table comparing clinical standard against the
+ch$_2$ protocol:
+\begin{center}
+\begin{tabular}{lcc}
+Sensitivity (detecting consciousness) & 60-75\% & 96.8\% \\
+Specificity (confirming unconsciousness) & 80-90\% & 97.8\% \\
+\end{tabular}
+\end{center}
+
+\textbf{The defect.} The same two permuted figures as R30.1, carried a second
+time into the table that a reader comparing this work against the Li\`ege
+standard would read first. $96.8\%$ is the PPV, not the sensitivity; $97.8\%$
+is the NPV, not the specificity. The comparison column beside them is a
+sensitivity and specificity range from the literature, so the mislabelling put
+two predictive values side by side with two operating characteristics.
+
+\textbf{Disposition.} The ch$_2$ column of those two rows now reads $97.9\%$
+and $96.6\%$, the matrix values. The ``Overall accuracy'' and ``Misdiagnosis
+rate'' rows ($97.3\%$ and $2.7\%$) agree with the matrix already and are
+unchanged; $23/847 = 0.02715$.
+
+\subsection*{R30.3 --- the per-1000 diagnostic gain, and the national range built on it}
+
+\textbf{Published sentence}, reproduced in full:
+\begin{quote}
+``\textbf{Clinical impact:} The 93\% reduction in misdiagnosis (from 40\% to
+2.7\%) translates to approximately \textit{350 out of 1000} DOC patients
+receiving correct diagnosis with ch$_2$ protocol versus clinical assessment.
+For the estimated 200,000-300,000 DOC patients in the United States alone, this
+represents 70,000-105,000 patients whose consciousness state would be
+accurately identified, preventing inappropriate end-of-life decisions and
+enabling targeted rehabilitation.''
+\end{quote}
+
+\textbf{The defect.} The gain is the difference of the two accuracies the
+sentence itself supplies. A $40\%$ misdiagnosis rate is $60\%$ correct, i.e.
+$600$ per $1000$; the ch$_2$ protocol is $97.3\%$ correct, i.e. $973$ per
+$1000$. Then
+\[
+973 - 600 = 373 \text{ per } 1000, \qquad \text{not } 350
+\]
+(\nolinkurl{per_thousand_gain_is_373}). The figure $373$ is also exactly the
+$37.3$ percentage points of misdiagnosis the sentence's own ``from 40\% to
+2.7\%'' removes, so the two halves of the sentence disagreed with each other.
+The national range is not an independent estimate: $350 \times 200 = 70{,}000$
+and $350 \times 300 = 105{,}000$ reproduce the printed endpoints to the digit,
+so it was computed from the wrong per-1000 figure and inherits it
+(\nolinkurl{national_figure_inherits_the_error}). With $373$:
+$373 \times 200 = 74{,}600$ and $373 \times 300 = 111{,}900$.
+
+\textbf{Disposition.} The sentence now reads ``approximately \textit{373 out of
+1000}'' and ``this represents 74,600-111,900 patients''. The $93\%$ figure is
+unchanged and was right: $(40 - 2.7)/40 = 0.9325$. The underlying $200{,}000$
+to $300{,}000$ prevalence estimate is the chapter's own and is not re-derived
+here.
+
+\subsection*{R30.4 --- the five-group table and the confusion matrix do not close against each other}
+
+\textbf{Published table}, Theorem (Accuracy by Diagnosis), reproduced in full:
+\begin{center}
+\begin{tabular}{lccc}
+\hline
+\textbf{Group} & \textbf{N} & \textbf{Accuracy} & \textbf{Mean ch$_2$} \\
+\hline
+Coma & 143 & 99.3\% & 0.23 $\pm$ 0.11 \\
+VS/UWS & 267 & 94.4\% & 0.47 $\pm$ 0.18 \\
+MCS- & 189 & 96.8\% & 0.87 $\pm$ 0.09 \\
+MCS+ & 156 & 98.1\% & 0.96 $\pm$ 0.05 \\
+EMCS & 92 & 98.9\% & 0.98 $\pm$ 0.03 \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{The defect, first part: three patients.} At these cohort sizes a
+one-decimal accuracy pins the correct-count uniquely --- there is no rounding
+slack to hide in. For the coma row, a count $c$ prints as $99.3\%$ only if
+$c/143 \in [0.99250, 0.99350)$, i.e. $c \in [141.93, 142.07)$, so $c = 142$ and
+nothing else; $143 \times 0.993 = 141.999$, and $142$ is off by $1$ part in
+$143{,}000$ where the neighbouring $141$ is off by $999$
+(\nolinkurl{first_stratum_count_is_nearest}). The same bracketing run on the
+other four rows gives one admissible count each:
+\[
+142 + 252 + 183 + 153 + 91 = 821,
+\]
+from $267 \times 0.944 = 252.048$, $189 \times 0.968 = 182.952$,
+$156 \times 0.981 = 153.036$ and $92 \times 0.989 = 90.988$
+(\texttt{stratified\_total\_is\_821}). The headline matrix gives
+$402 + 422 = 824$. The two presentations of the one cohort differ by three
+patients, and the error counts differ by the same three: $847 - 821 = 26$
+against the matrix's $23$. The group sizes themselves are sound ---
+$143 + 267 + 189 + 156 + 92 = 847$ --- so the discrepancy is in the accuracies,
+not in the cohort.
+
+\textbf{The defect, second part: the binary columns.} The matrix's gold-standard
+columns are $416$ unconscious and $431$ conscious. No partition of the five
+groups reproduces them. Taking coma and VS/UWS as unconscious gives
+$143 + 267 = 410$ against $416$, and $189 + 156 + 92 = 437$ against $431$ --- six
+patients adrift each way. Moving MCS- to the unconscious side gives
+$143 + 267 + 189 = 599$ and $156 + 92 = 248$, further still. And the table's own
+mean-ch$_2$ column rules the first mapping out: if MCS- were scored as
+conscious, its $96.8\%$ accuracy would mean $183$ of $189$ patients have
+ch$_2 \geq 0.95$, which with ch$_2 \in [0,1]$ forces a group mean of at least
+$183 \times 0.95 / 189 = 0.9198$, against the printed $0.87 \pm 0.09$. The same
+test applied row by row forces coma, VS/UWS and MCS- to the unconscious side
+and MCS+ and EMCS to the conscious side, which is the $599$/$248$ split, not
+$416$/$431$. The five-way presentation and the binary matrix are therefore not
+two views of one classification, and the chapter never states the mapping
+between them.
+
+\textbf{Disposition.} \emph{Nothing in the table is altered} --- not a count,
+not an accuracy, not a mean. A reconciliation sentence now follows it stating
+that the five-group presentation and the confusion matrix do not close against
+each other, giving the $821$ against $824$ and the $416$/$431$ failure, naming
+the matrix as the carrier of the raw counts, and recording that neither
+presentation has been adjusted to the other and that the difference is not
+resolved by any data in this chapter. Which presentation is right is an
+authorial question about provenance --- which analysis produced which column ---
+and it cannot be read off the text. Repairing it by choosing one and rewriting
+the other would be inventing clinical data. The headline $97.3\%$, the $23$
+discrepant cases of R30.5, and the figure caption's ``23/847 misclassifications,
+2.7\%'' are all the matrix's and are mutually consistent.
+
+\subsection*{R30.5 --- a heading that counted 15 cases over a body listing 23}
+
+\textbf{Published heading and its first line:}
+\begin{quote}
+``The 15 Discrepant Cases''
+
+``23 patients had mismatches between fractal and gold standard:''
+\end{quote}
+and the subsection's closing sentence:
+\begin{quote}
+``These cases suggest 97.3\% may be a \textit{lower bound}---some ``errors'' are
+actually fractal correctly detecting covert consciousness.''
+\end{quote}
+
+\textbf{The defect.} The body that follows the heading itemises $9$ false
+negatives ($6$ with severe motor impairment, $3$ with medication effects) and
+$14$ false positives ($8$ who subsequently emerged, $4$ with complex partial
+seizures, $2$ unexplained). $6+3 = 9$, $8+4+2 = 14$, and $9+14 = 23$, which is
+exactly $\mathrm{FN} + \mathrm{FP}$ from the matrix
+(\texttt{discrepant\_cases\_are\_23}). The heading was the only figure in the
+subsection that disagreed with every other number in it. Separately, the
+closing sentence carried an undeclared conjecture on ``suggest''.
+
+\textbf{Disposition.} The heading now reads ``The 23 Discrepant Cases''. The
+breakdown is untouched. The closing sentence now opens
+``\textbf{Hypothesis}: 97.3\% is a \textit{lower bound}'' and is otherwise
+unchanged --- the claim is kept at full strength and labelled, rather than
+softened into a suggestion.
+
+\subsection*{R30.6 --- the behavioural accuracy percentage, and the improvement computed from it}
+
+\textbf{Published display}, reproduced in full:
+\begin{align*}
+\text{Behavioral accuracy} &= 61.4\% \text{ (519/847)} \\
+\text{Fractal accuracy} &= 97.3\% \text{ (824/847)} \\
+\text{Improvement} &= 35.9\text{ percentage points}
+\end{align*}
+
+\textbf{The defect.} The count and the percentage on the first line are not the
+same number. $519/847 = 0.612751\ldots = 61.3\%$; a printed $61.4\%$ would
+require $847 \times 0.614 = 520.06$, i.e. $520$ correct, not $519$. The third
+line then inherits it: $97.3 - 61.4 = 35.9$ is arithmetic on the wrong input.
+From the raw counts,
+\[
+\frac{824 - 519}{847} = \frac{305}{847} = 0.360094\ldots
+= 36.0 \text{ percentage points.}
+\]
+
+\textbf{Disposition.} The raw count $519$ is a datum and is kept; the derived
+percentage is corrected to $61.3\%$ and the improvement to $36.0$ percentage
+points. McNemar's $\chi^2 = 287.4$ and $p < 10^{-50}$ are left as published:
+the discordant-pair counts the statistic is computed from are not given in the
+chapter, so there is nothing here to recompute it against, and no claim about
+it is made either way. This entry is recomputed arithmetic only; it is not one
+of the four carried in the kernel module.
+
+\subsection*{R30.7 --- the 0.95 threshold is a hypothesis, not a derived value}
+
+\textbf{Published statements}, four sites:
+\begin{quote}
+``This threshold is derived from first principles (Chapter~\ref{ch:consciousness})
+and validated empirically across 847 patients.''
+
+``The threshold ch$_2 \geq 0.95$ corresponds to IIT's
+$\Phi > \Phi_{\text{critical}}$---sufficient integrated information for
+consciousness''
+
+``\textbf{Theoretically grounded}: Derived from first principles
+(Chapter~\ref{ch:consciousness}), validated empirically''
+
+``The consciousness threshold ch$_2 \geq 0.95$ is derived theoretically.''
+\end{quote}
+
+\textbf{The defect.} No derivation of $0.95$ exists in
+Chapter~\ref{ch:consciousness} or here; the number is introduced as a
+classification cut and used as one. Worse than absent: for the generic
+$\text{ch}_2$ of that chapter the threshold is \emph{unattainable}. With
+$\{P_n\}$ a partition of unity and $\Psi$ a unit vector, the numbers
+$p_n = \langle\Psi|P_n|\Psi\rangle$ are nonnegative and sum to $1$, so
+\[
+\Bigl|\tfrac1N \textstyle\sum_n e^{i\theta_n} p_n\Bigr| \leq \tfrac1N
+\sum_n p_n = \tfrac1N,
+\qquad \text{hence} \qquad \text{ch}_2 \leq \tfrac1{N^2},
+\]
+which is $0.25$ at $N = 2$ --- so $\{\text{ch}_2 \geq 0.95\}$ is empty for every
+$N \geq 2$, leaving only the degenerate $N = 1$. That is
+Chapter~\ref{ch:neuroscience-iit}'s own correction, and this chapter reports
+$436$ patients at or above $0.95$ without citing it. Whether the clinical
+construction escapes the cap has never been shown. It is a different object:
+Definition (Clinical ch$_2$) here is a time average of the squared modulus of a
+phase-weighted sum over $5M$ band-electrode signal terms normalised by $M \cdot 5$,
+not an expectation against a partition of unity, so the bound above does not
+apply to it as written --- and neither does any proof that it can reach $0.95$.
+The IIT sentence is a third undeclared claim: no derivation of the
+correspondence between the ch$_2$ cut and $\Phi > \Phi_{\text{critical}}$ is
+given at that site or anywhere in the chapter.
+
+\textbf{Disposition.} The threshold theorem's closing sentence now states that
+$0.95$ is a classification convention and not a derived value, gives the
+emptiness of $\{\text{ch}_2 \geq 0.95\}$ for the generic family with a pointer to
+Chapter~\ref{ch:neuroscience-iit}, and marks as \textbf{hypothesis} that the
+construction of Definition (Clinical ch$_2$) escapes the cap, naming what that
+construction is. The boxed inequality $\text{ch}_2^{\text{clinical}} \geq 0.95$
+itself is retained, as is ``validated empirically across 847 patients'' --- the
+agreement with the gold standard is a real measurement of the classifier, and
+what is withdrawn is only the claim that the cut was derived. The IIT sentence
+now says the correspondence is \textbf{hypothesised} and that no derivation is
+given. The Conclusion bullet and Research Problem~1 are corrected to match, the
+latter keeping its ROC task, which is now the open question it always was.
+\textbf{No patient value is deleted and no data is altered}: the $800$-odd
+reported ch$_2$ values and the $436$ at or above threshold stand exactly as
+published, and nothing here is a claim that they are wrong.
+Chapter~\ref{ch:neuroscience-iit} is another agent's file in this revision and
+is not edited from here.
+
+\subsection*{R30.8 --- the prognostic table covers 456 of the 612 patients it is stated over}
+
+\textbf{Published table}, Theorem (Prognostic Accuracy), reproduced in full,
+under the statement ``For patients in VS/UWS or MCS at baseline'':
+\begin{center}
+\begin{tabular}{lccc}
+\hline
+\textbf{Baseline ch$_2$} & \textbf{N} & \textbf{Recovered} & \textbf{Recovery Rate} \\
+\hline
+$< 0.50$ & 189 & 12 & 6.3\% \\
+$0.50\text{-}0.80$ & 156 & 47 & 30.1\% \\
+$0.80\text{-}0.95$ & 98 & 73 & 74.5\% \\
+$\geq 0.95$ & 13 & 13 & 100\% \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{The defect.} The four recovery rates are each right to the printed
+digit: $12/189 = 6.349\%$, $47/156 = 30.128\%$, $73/98 = 74.490\%$,
+$13/13 = 100\%$. What does not close is the denominator. The strata sum to
+$189 + 156 + 98 + 13 = 456$, while the cohort the theorem quantifies over ---
+VS/UWS plus MCS- plus MCS+ --- is $267 + 189 + 156 = 612$. The $156$ excluded
+patients are not accounted for, and no inclusion criterion, follow-up loss, or
+subset definition is stated. Two of the stratum sizes, $189$ and $156$, are
+also exactly the MCS- and MCS+ group sizes from the cohort table, which is
+either a coincidence across two unrelated stratifications or a sign that the
+rows are not the baseline-ch$_2$ bins they are labelled as. The chapter gives
+no way to decide, and a reader cannot be left to assume the $456$ are a random
+subset of the $612$.
+
+\textbf{Disposition.} The table is unaltered. One sentence now follows it
+recording that the strata sum to $456$ of $612$ and that which $456$, and on
+what ground, is not stated. The logistic fit, $\beta_1 = 8.73$ and
+$\mathrm{AUC} = 0.89$, is left as published --- it is fitted to patient-level
+data this chapter does not print, so there is nothing to recompute it from, and
+no claim about it is made here. Its stated reading is at least internally
+sound: $e^{0.873} = 2.394$, so a $0.1$ rise in ch$_2$ does ``more than double''
+the recovery odds.
+
+\subsection*{R30.9 --- the recording length was stated three ways}
+
+\textbf{Published statements}, three sites plus the limitation they are
+measured against:
+\begin{quote}
+``\textbf{Fractal Measurement}: 20-minute resting-state EEG (64-channel)''
+
+``Time required'' $\mid$ ``30-60 min'' $\mid$ ``5-10 min''
+
+``The ch$_2$ metric computed from 10-minute EEG recordings provides the
+operational tool the field has sought.''
+
+``Processing time: 30-60 minutes per patient''
+\end{quote}
+
+\textbf{The defect.} The protocol of the validation cohort is a $20$-minute
+recording, and the chapter repeats that figure in its fMRI comparison
+(``20-min EEG vs.\ 60-min fMRI''). The comparison table against the clinical
+standard instead claims $5$ to $10$ minutes, and the prose two paragraphs
+earlier claims $10$ minutes. Both understate the chapter's own protocol, and
+both omit the $30$ to $60$ minutes of processing the Limitations section states
+for the same measurement --- so the one row where the method is timed against a
+clinician reported neither the recording the study used nor the analysis it
+requires.
+
+\textbf{Disposition.} The ch$_2$ cell of the ``Time required'' row now reads
+``20 min EEG, 30-60 min analysis'', the two figures the chapter states
+elsewhere for its own protocol, which no longer favours the method against the
+``30-60 min'' clinician column. The prose figure is corrected from ten minutes
+to the 20-minute recording of the validation-cohort theorem, cited to it. The
+clinician column, the Limitations entry and the fMRI comparison are unchanged.
+
+\subsection*{R30.10 --- the cost-effectiveness figures have no stated source}
+
+\textbf{Published statements}, the Clinical Economics block, reproduced in
+full:
+\begin{quote}
+``Cost-effectiveness analysis (\$/QALY):''
+
+``Estimated cost: \$2.7M per correctly diagnosed conscious patient''
+
+``Estimated cost: \$312K per correctly diagnosed conscious patient''
+
+``\textbf{Cost savings}: \$2.4M per patient, or \$720B nationally (300K DOC
+patients).''
+
+``One-time EEG + analysis cost: \$850 per patient.''
+
+``\textbf{Return on investment}: 2800:1 (every \$1 spent on fractal measurement
+saves \$2800 in healthcare costs).''
+\end{quote}
+
+\textbf{The defect.} The derived lines are arithmetically sound ---
+$\$2{,}700{,}000 - \$312{,}000 = \$2{,}388{,}000 \approx \$2.4\mathrm{M}$,
+$\$2.4\mathrm{M} \times 300{,}000 = \$720\mathrm{B}$, and
+$\$2{,}388{,}000 / \$850 = 2809 \approx 2800$ --- but the two inputs they rest on
+have no source, no cost model, no cohort, and no citation anywhere in the
+chapter, while the block is headed ``analysis'' and denominated in dollars per
+QALY without a QALY ever being computed. A sound derivation from unsourced
+inputs is still unsourced.
+
+\textbf{Disposition.} The heading now carries the word \textbf{hypothesis} and
+states that no cost model, source or cohort is given for either per-patient
+figure, and that the savings and return-on-investment lines are arithmetic on
+them. \textbf{Every figure in the block is retained} --- the numbers may be
+Pablo's and sourced outside this text, and the remedy for an unsourced claim is
+to label it, not to delete it. Where the citation exists it belongs at this
+site and the label comes off.
+
+\subsection*{R30.11 --- two unclosed math delimiters put twenty-three lines of prose into math mode}
+
+\textbf{Published lines}, both reproduced verbatim:
+\begin{quote}
+\texttt{{\textbackslash}textbf\{Borderline cases\} (0.50 < ch\$\_2 < 0.95):
+Require careful assessment, serial measurements, family consultation.}
+
+\texttt{Cost-effectiveness analysis (\$/QALY):}
+\end{quote}
+
+\textbf{The defect.} This is a build defect, not an arithmetic one, and it was
+found by counting unescaped \texttt{\$} characters rather than by reading. The
+first line opens inline math at \texttt{ch\$} and never closes it --- the
+pattern elsewhere in the same list is \texttt{ch\$\_2 < 0.95\$}, and here the
+closing delimiter is missing before the bracket. The second line's
+\texttt{\$} is an unescaped dollar sign meant as currency. Each is unbalanced
+on its own; together they pair with each other, so the published source
+compiles, and everything between them --- twenty-three lines of ethical
+protocol and the whole Clinical Economics block --- is typeset in math mode,
+including two \texttt{itemize} environments that cannot legally appear there.
+The file's total of $332$ unescaped delimiters is even, so no parity check over
+the chapter can see this; only a per-line count can.
+
+\textbf{Disposition.} The first is closed, \texttt{ch\$\_2 < 0.95\$)}, matching
+the three sibling lines in the same list. The second is escaped to
+\texttt{{\textbackslash}\$/QALY} as part of R30.10's rewrite of that heading,
+and carries R30.10's marker rather than a second one. Both lines are otherwise
+unchanged, and the chapter now has no line with an odd count of unescaped
+delimiters.
+
+\subsection*{R30.12 --- verification status of this chapter}
+
+Dated 2026-12-18. Read from the chapter's own data, from the kernel module
+named at the head of this part, and from
+\nolinkurl{codex/CHAPTER_AUDIT_LEDGER_2026-10-05.md}; not from this chapter's
+prose.
+
+\begin{itemize}
+\item \textbf{NO LEAN CONTENT.} This chapter cites no Lean theorem and has no
+  companion formalisation of its clinical claims. Nothing in it is
+  \emph{proved} in the sense this record uses --- a Lean 4 theorem stating it
+  with \texttt{\#print axioms} exactly
+  \texttt{[propext, Classical.choice, Quot.sound]}.
+\item \textbf{INTERNALLY CONSISTENT, AND IT IS THE RAW SOURCE.} The confusion
+  matrix: $402 + 9 + 14 + 422 = 847$, row totals $411$ and $436$, column totals
+  $416$ and $431$, $824$ correct, $23$ errors. Every figure corrected in R30.1,
+  R30.2, R30.3, R30.5 and R30.6 is now the matrix's.
+\item \textbf{RECORDED IN THE KERNEL, as arithmetic about printed figures
+  only.} \nolinkurl{PF/Ch30Ch31Ch32ClinicalStatistics.lean}: the permutation
+  (R30.1), the stratified total (R30.4), the discrepant-case count (R30.5) and
+  the per-1000 gain (R30.3). The module decides nothing about the measurements;
+  it compares numbers the chapter printed.
+\item \textbf{UNRESOLVED, AND AUTHORIAL.} The three-patient gap between the
+  stratified table and the matrix, and the failure of any five-group partition
+  to reproduce the matrix's $416$/$431$ columns (R30.4); and the $456$-of-$612$
+  prognostic denominator (R30.8). Both turn on which analysis produced which
+  column, which the text does not record. The ledger's own residue list files
+  ``ch30/ch32's clinical provenance'' under what cannot be read off the text,
+  and this revision does not invent it.
+\item \textbf{EMPIRICAL HYPOTHESIS --- UNTESTED.} Everything the chapter
+  measures: the $847$-patient cohort, the seven centres, the blinding, the
+  mean ch$_2$ by diagnosis, the $6$-month outcomes, the band weights, the
+  $\rho = 0.87$ against CRS-R and $\rho = 0.79$ against FDG-PET, and both case
+  studies. No analysis code, instrument log, registration or ethics reference
+  is cited anywhere in the chapter. The accuracy claim is a claim about
+  agreement with an expert-consensus label, not about consciousness.
+\item \textbf{HYPOTHESIS, DECLARED.} That ch$_2^{\text{clinical}} \geq 0.95$ is
+  attainable at all by the construction this chapter defines (R30.7); that the
+  threshold corresponds to $\Phi > \Phi_{\text{critical}}$ (R30.7); that
+  $97.3\%$ is a lower bound (R30.5); and the two per-patient cost figures
+  (R30.10).
+\item \textbf{EMPTY FOR THE GENERIC FAMILY.} $\{\text{ch}_2 \geq 0.95\}$ for
+  every $N \geq 2$, by Chapter~\ref{ch:neuroscience-iit}'s own correction. The
+  clinical construction is a different object and the cap does not transfer to
+  it as written; neither does any attainability result.
+\item \textbf{BUILD DEFECT, REPAIRED.} R30.11. The published source put
+  twenty-three lines into math mode and compiled anyway.
+\item \textbf{PREDICTED, as published.} The tumour-boundary section's
+  $D_B \in [1.12, 1.28]$ and its falsification test. Its own status marker
+  already says so and is unchanged.
+\end{itemize}

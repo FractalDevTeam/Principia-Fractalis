@@ -1,0 +1,318 @@
+\section*{Appendix F --- Selected Exercise Solutions}
+
+Six entries, and the first of them is the large one: of the five solutions
+printed here, four answer no exercise this book sets, and three of the five
+section headings name the wrong chapter. That is a bookkeeping failure, and it
+is separable from the mathematics, which is why the solutions themselves stay
+where they are. Of the five arguments, one is correct as it stands
+(Chapter~1's), one assumed the hypothesis it was asked to reason about, one
+printed an expected value its own code cannot produce, one inverted the sign of
+an exponent, and one tested a number against itself. Each is corrected in place,
+with the published wording quoted here. Nothing is deleted and no solution is
+withdrawn.
+
+\subsection*{RF.1 --- four solutions with no exercise, and three headings three chapters out}
+
+\textbf{Published statements.} The opening sentence, three section headings and
+five exercise tags. The headings, which must be shown as source because quoting
+them otherwise would make sections:
+\begin{verbatim}
+\section{Chapter 17: Riemann Hypothesis}
+\section{Chapter 18: P vs NP}
+\section{Chapter 23: Cosmological Constant}
+\end{verbatim}
+and the rest as printed:
+\begin{quote}
+``This appendix provides detailed solutions to selected exercises from each chapter.''
+
+``\textbf{Exercise 1.3:} Prove that $S_3(3n) = S_3(n)$ for all $n \in \mathbb{N}$.''
+
+``\textbf{Exercise 16.5:} Show that if $\zeta(s) = 0$ for $\Re(s) > 1/2$, then $\zeta(1-\bar{s}) = 0$ (functional equation consequence).''
+
+``\textbf{Exercise 17.4:} Compute the ground state of $H_P$ on level-8 Sierpiński gasket.''
+
+``\textbf{Exercise 5.7:} Calculate ch$_2$ for a random $19 \times 19$ connectivity matrix.''
+
+``\textbf{Exercise 22.3:} Estimate vacuum energy density with consciousness suppression.''
+\end{quote}
+
+\textbf{The chapter numbers.} The published \texttt{main.tex} inputs the same
+thirty-five chapter files, in the same order, as the current one, so these
+numbers can be checked against the edition they were printed in. Chapter~17 is
+``Operator Theory and the Timeless Field'', Chapter~18 is ``Spectral Measures
+and Consciousness Measurement'' and Chapter~23 is ``Yang-Mills Existence and
+Mass Gap''. The chapters these three solutions belong to are 20, 21 and 26 ---
+every one of the three headings is low by exactly three. The cosmological
+solution's closing pointer, ``see Chapter 23'', is the same error a fourth time
+and sent a reader to Yang--Mills. The two headings that were right, Chapter~1
+and Chapter~6, are right in the published text and stay.
+
+\textbf{The exercise tags.} Each tag is in turn one lower than its own
+already-wrong heading: 16.5 under ``Chapter 17'', 17.4 under ``Chapter 18'',
+22.3 under ``Chapter 23''. That is the signature of a draft in which solutions
+were tagged by the chapter before the one they answer, and it is why no tag
+resolves.
+
+\textbf{What the chapters actually ask, read one by one.}
+\begin{itemize}
+\item \textbf{Chapter~\ref{ch:numbers}} numbers its exercises 1.2.1 to 1.2.12.
+  Item 1.2.4 is ``Prove that $D_3(3n) = D_3(n)$ for all $n \in \mathbb{N}$'' ---
+  this solution's own statement, in the chapter's own name for the digit sum.
+  There is no item numbered 1.3; the one whose number the published tag most
+  nearly matches, 1.2.3, asks instead for all $n \leq 100$ with $D_3(n) = 5$.
+  So this is the one solution of the five that does answer a stated exercise,
+  under a tag that pointed at a different one.
+\item \textbf{Chapter~\ref{ch:riemann-hypothesis}} sets eight exercises, none
+  numbered. None asks for the functional-equation consequence; the closest, its
+  eighth, asks for a numerical check that $\zeta(1-\rho)$ vanishes at one
+  specific ordinate.
+\item \textbf{Chapter~\ref{ch:p-vs-np}} sets eight. Its fourth asks the reader
+  to compute the spectral gap to ten digits and check it against
+  $0.0539677287$ --- a difference of two eigenvalues, not a ground state, and
+  not this solution.
+\item \textbf{Chapter~\ref{ch:consciousness}} sets three, titled rather than
+  numbered: Information Integration, Neural Network, Quantum Entanglement. None
+  is a random $19 \times 19$ matrix, and none could carry the tag 5.7.
+\item \textbf{Chapter~\ref{ch:cosmological-constant}} sets eight. Its first asks
+  for a vacuum energy density at a 1~TeV cutoff and its second for $\rho_\Lambda$
+  under ch$_2 = 1.00$; neither is the suppression estimate printed here.
+\end{itemize}
+
+\textbf{Disposition.} The three headings take the chapter numbers the edition
+actually has. Every tag that resolves to nothing is replaced by the word
+``Exercise'' with a parenthesis naming which chapter was searched and what its
+nearest exercise asks, so a reader can see the gap instead of hunting for a
+number. Chapter~1's heading reads ``Exercise 1.4'' with ``tagged 1.2.4 in
+Chapter~1'' in a parenthesis after it, and the sentence below records the
+published tag and what the exercise it pointed at actually asks, together with
+the fact that the chapter writes $D_3$ where this appendix writes $S_3$ (RG.1). The opening sentence now states how many
+solutions there are, out of how many chapters, and how many answer a stated
+exercise. No solution text is altered by this entry.
+
+\subsection*{RF.2 --- the Riemann solution closed by assuming the hypothesis it was reasoning about}
+
+\textbf{Published statements.} The two closing lines, shown as source for the
+\texttt{\textbackslash qed}:
+\begin{verbatim}
+This violates the Riemann Hypothesis (all zeros on critical line).
+
+Therefore, no zeros exist for $\Re(s) > 1/2$. \qed
+\end{verbatim}
+
+\textbf{The defect.} The exercise asks for an implication: a zero at $s_0$ with
+$\Re(s_0) > 1/2$ forces a second zero at $1 - \bar{s_0}$, with
+$\Re(1-\bar{s_0}) < 1/2$. The solution derives that correctly from the
+functional equation, and then uses the Riemann Hypothesis to conclude that no
+such zero exists. The conclusion is the assumption. ``Violates'' is also the
+wrong verb: an off-line zero contradicts nothing in the functional equation,
+which is the only thing the derivation used --- it contradicts only the
+hypothesis whose status the exercise leaves open. The argument as printed proves
+nothing about where the zeros are, and read as an argument \emph{for} the
+Riemann Hypothesis it is circular at both steps.
+
+\textbf{Disposition.} The derivation stands unchanged, line for line, down to
+and including $\Re(1-\bar{s_0}) = 1 - \Re(s_0) < 1/2$. The two closing lines are
+replaced by a sentence stating what the exercise asked and was given --- that an
+off-line zero comes in a pair straddling the critical line --- and recording
+that the withdrawn pair inferred non-existence from the hypothesis itself. The
+\texttt{\textbackslash qed} goes with the inference it closed.
+
+\subsection*{RF.3 --- the printed expectation is unreachable by the listing, and the project had already proved the bound}
+
+\textbf{Published statements.} A comment inside the listing and the line after
+it:
+\begin{verbatim}
+# Expected: ~0.12 (random, mechanical)
+\end{verbatim}
+\begin{quote}
+``Result: ch$_2 \approx 0.12$ (mechanical system, no consciousness)''
+\end{quote}
+
+\textbf{Run as printed.} Executed here exactly as the listing stands, with
+\texttt{numpy} seeded at 42: the symmetrised $19 \times 19$ matrix has 19
+eigenvalues, of which 11 are positive and kept; \texttt{ch2\_raw} comes out at
+$-2.201267$; the \texttt{print} statement emits \texttt{ch2 = 0.0000}; and the
+underlying value is $1.855867 \times 10^{-12}$. Nothing near $0.12$ is in reach,
+and the reason is structural rather than a matter of seed. The matrix $F$ is
+exactly antisymmetric --- measured $\max_{ij}|F_{ij} + F_{ji}| = 0$ --- so
+$\operatorname{Tr}(FF) = -\lVert F\rVert_{\mathrm F}^2$, which came out at
+$-173.805$. Hence \texttt{ch2\_raw} $\leq 0$ for every input whatsoever, and the
+logistic that follows is bounded by $1/(1+e^{5}) = 0.0066928509$.
+
+\textbf{The project's own instrument says the same.} That instrument is
+\nolinkurl{check_appC_pipeline_bound.py}, under \texttt{codex/}. It transcribes
+the copy of this function printed in Appendix~\ref{app:clinical}, derives the
+same ceiling from the same antisymmetry, exhibits $W = 0.5\,I$ as the degenerate
+argument that attains it, and prints its verdict on the documented range: ``The
+construction delivers (0, 0.0067], not [0,1].'' Run here on the author's own
+bytes, it reproduces that output.
+
+\textbf{Disposition.} The comment inside the listing takes the value the listing
+actually prints. The result line is replaced by one that gives the run as
+printed --- eigenvalues kept, \texttt{ch2\_raw}, the printed and the underlying
+value --- states that $\approx 0.12$ is unreachable for any input, gives the
+bound and the reason, and keeps the author's own conclusion, which the
+correction does not disturb: a mechanical system, no consciousness. No line of
+the listing is changed.
+
+\subsection*{RF.4 --- a negative exponent that raises what it was meant to suppress, and an intermediate wrong twice}
+
+\textbf{Published statements.} Two lines of the \texttt{align}, shown as source,
+and two sentences:
+\begin{verbatim}
+&= 10^{113} \cdot 5 \times 10^{-3} \\
+&\approx 5 \times 10^{110} \text{ J/m}^3
+\end{verbatim}
+\begin{quote}
+``Still too large! Need ch$_2 = 0.9999...$ (nearly perfect consciousness) OR additional mechanism.''
+
+``Alternative: Consciousness-modified Einstein equations reduce $\Lambda$ directly (see Chapter 23).''
+\end{quote}
+
+\textbf{The arithmetic, three findings.} The display above these lines raises
+ch$_2$ to the power $-122$, and $0 < 0.95 < 1$, so the factor is greater than
+one: $0.95^{-122} = 5.220597 \times 10^{2}$, and the vacuum energy is
+\emph{multiplied} by 522 rather than suppressed. The published intermediate,
+$5 \times 10^{-3}$, is therefore wrong in the sign of its exponent --- and wrong
+a second time even under the charitable reading, because
+$0.95^{+122} = 1.915490 \times 10^{-3}$, so the suppressing exponent gives
+$1.9 \times 10^{-3}$ and a product of $1.9 \times 10^{110}$, not
+$5 \times 10^{110}$. The two published lines are internally consistent with each
+other and inconsistent with the formula directly above them. Third, the remedy
+sentence points the wrong way: at ch$_2 = 0.9999$ the suppressing factor is
+$0.9999^{122} = 0.987874$, a reduction of just over one percent, while closing
+the full $10^{122}$ needs $\text{ch}_2^{122} = 10^{-122}$, that is
+$\text{ch}_2 = 0.1$ --- an order of magnitude \emph{below} the threshold this
+book treats as the onset of consciousness, not above it.
+
+\textbf{Disposition.} The two \texttt{align} lines take the values the published
+exponent gives, $5.22 \times 10^{2}$ and $5 \times 10^{115}$. A paragraph after
+the display records the direction of the error, gives the arithmetic for the
+suppressing exponent as well, states that both readings leave the result too
+large, and gives $\text{ch}_2 = 0.1$ as what closing the gap would take and
+$0.9999^{122} = 0.988$ as what the published remedy delivers. The alternative
+mechanism keeps its content and is relabelled a \textbf{hypothesis}, with the
+pointer corrected to Chapter~\ref{ch:cosmological-constant} and a note that the
+chapter states the mechanism does not reach the conclusion. The two field-theory
+displays and the $10^{122}$ discrepancy line are untouched.
+
+\subsection*{RF.5 --- the expected eigenvalue is the closed form the listing was supposed to test}
+
+\textbf{Published statements.} The comment in the listing, retained as printed,
+and the two lines after it:
+\begin{verbatim}
+# Expected: 0.2221441469
+\end{verbatim}
+\begin{quote}
+``Result: $\lambda_0^{(8)} = 0.2221441469$''
+
+``Convergence: $|\lambda_0^{(8)} - \lambda_0^{(\infty)}| < 10^{-8}$''
+\end{quote}
+
+\textbf{The defect.} The ten digits are not an independent reading. Appendix~%
+\ref{app:numerical} prints, at its line~81,
+$\lambda_0(H_P) = \pi/(10\sqrt{2}) \approx 0.2221441469$, and tabulates
+$0.222144146908 \pm 10^{-12}$ nine lines earlier; \texttt{PF/SpectralGap.lean}:21
+defines \texttt{lambda\_0\_P := pi\_10 / Real.sqrt 2} and
+\nolinkurl{PF/IntervalArithmetic.lean} certifies its lower bracket at
+$0.222144146$. Computed to twenty places, $\pi/(10\sqrt{2}) =
+0.22214414690791831235$. The published figure is that closed form to its last
+printed digit. The coupling the listing feeds the operator is recovered from the
+same number, since $\pi/(10\lambda_0) = 1.4142135623730950488$, which is
+$\sqrt{2}$ to twenty places: the input and the expected output are two readings
+of one constant, so a run agreeing with the comment confirms nothing about the
+operator. Independently, no run could have produced it: \texttt{FractalOperator}
+and \texttt{sierpinski\_gasket} exist in none of the repository's Python files
+(RD.1). The convergence line has no support of any kind --- no sequence over
+levels, no estimator, and no second level to compare against.
+
+\textbf{Disposition.} The listing and both lines stand as published. A paragraph
+after them labels the pair a \textbf{hypothesis}, identifies the ten digits as
+the closed form Appendix~\ref{app:numerical} carries, states that $\alpha_P$ is
+recovered from the same quantity, and records that neither a level sequence nor
+an error estimator accompanies the $10^{-8}$ bound.
+
+\subsection*{RF.6 --- four promised resources, and a chapter range three short}
+
+\textbf{Published statements.} The address and the four items, all retained:
+\begin{quote}
+``Complete solutions manual available at:''
+\nolinkurl{https://principia-fractalis.org/solutions}
+
+``All exercise solutions (Chapters 1-32)'', ``Worked examples with code'',
+``Video walkthroughs'', ``Interactive Jupyter notebooks''
+\end{quote}
+
+\textbf{The defect.} Nothing corresponding to any of the four is held with this
+manuscript: no manual, no notebook set, no video manifest, and for none of them
+a version or a checksum by which a reader could tell whether what they found was
+what was promised. The domain is the same one whose \texttt{api} path RD.6
+withdraws, and the repository carries no generated site at either address. The
+range is a separate error and a smaller one: the promise stops at Chapter~32
+while \texttt{main.tex} inputs thirty-five chapters, so either three chapters'
+exercises are uncovered or the figure predates them. Which of the two it is
+cannot be read off the text, and this entry does not guess.
+
+\textbf{Disposition.} The list and the address stand. A closing paragraph
+labelled \textbf{Hypothesis} records that none of the four has a counterpart
+held with the manuscript, and states the three-chapter shortfall together with
+the fact that the text does not say which reading applies.
+
+\subsection*{RF.7 --- verification status of this appendix}
+
+Read on 2026-12-18 from the chapters' own exercise sections, the listings run as
+printed, and the Lean sources.
+
+\begin{itemize}
+\item \textbf{NO COUNTERPART EXERCISE --- four of five.} The Riemann, P-vs-NP,
+  consciousness and cosmological-constant solutions (RF.1). The arguments are
+  not thereby wrong; they answer questions this edition does not ask, and the
+  headings now say so.
+
+\item \textbf{CORRECT AS PUBLISHED.} The Chapter~1 base-3 scaling proof. Shifting
+  every ternary digit one place left and reading off the sum is the argument,
+  and it is valid. The companion's carrier of the same identity is
+  \texttt{digitSum3\_three\_mul} at
+  \nolinkurl{PF/EulerFactorThree_r214.lean}:128, whose quantifier differs from this
+  appendix's in a way RG.3 records; the algebra printed here is untouched by
+  that.
+
+\item \textbf{CIRCULAR AS PUBLISHED, NOW WITHDRAWN.} The two closing lines of the
+  Riemann solution (RF.2). What replaces them asserts only the pair statement
+  the functional equation gives.
+
+\item \textbf{RUN AS PRINTED, AND THE PRINTED EXPECTATION DOES NOT OCCUR.} The
+  consciousness listing (RF.3): bounded above by $0.0066928509$ for every input,
+  by an antisymmetry argument that the project's own checker under
+  \texttt{codex/} had already written down. The identical listing in
+  Appendix~\ref{app:clinical} inherits the same bound, and its band table is its
+  owner's to adjudicate; this appendix fixes only its own copy.
+
+\item \textbf{ARITHMETIC, RE-DERIVED FOR THIS ENTRY.} $0.95^{-122} = 522.0597$;
+  $0.95^{122} = 1.915490 \times 10^{-3}$; $0.9999^{122} = 0.987874$;
+  $\pi/(10\sqrt{2}) = 0.22214414690791831235$; $1/(1+e^{5}) = 0.0066928509$;
+  $\pi/(10 \cdot 0.22214414690791831) = \sqrt{2}$. True as arithmetic. What the
+  quantities mean physically is the surrounding chapters' business, not this
+  appendix's.
+
+\item \textbf{A DEFERRED PROOF WITH NO SITE ANYWHERE.} This has no marker in the
+  appendix because it is an absence, and it is the one finding here that is
+  about another chapter. The proposition ``Connection to Classical Functions''
+  in Chapter~3 states three generalisations and proves the first; its proof then
+  closes, at \nolinkurl{chapters/ch03_resonance.tex}:143, ``The other connections
+  require careful analysis of the phase structure and are proven in the
+  exercises.'' Chapter~3 has no exercises section --- the file contains no
+  \texttt{Exercises} heading of any level --- and this appendix carries no
+  Chapter~3 solution, so the two deferred items are proved in no place the book
+  names. Item~(2) does not survive the obvious check either: at $s = 2$ the
+  series $R_f(2/\pi, s)$, summed to $4 \times 10^{5}$ terms, is
+  $-0.6314284715 + 0.7513704805\,i$, while $\eta(2) = \pi^2/12 = 0.8224670334$
+  is real. The chapter's current text says ``relates to'' rather than asserting
+  equality, which is its own repair; neither the chapter nor the proposition is
+  edited from here.
+
+\item \textbf{NOT TOUCHED, DELIBERATELY.} The three code listings, which stand
+  exactly as published; the two field-theory displays in the cosmological
+  solution; and the Additional Resources list, whose items are recorded rather
+  than removed (RF.6).
+\end{itemize}

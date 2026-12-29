@@ -2,7 +2,7 @@
 \label{ch:spectral-measures}
 
 \begin{chapterobjectives}
-In this chapter, we connect spectral theory to experimental measurement of consciousness. We will:
+In this chapter, we connect spectral theory to a \textbf{proposed} experimental measurement of consciousness.\revmark{R18.1} We will:
 \begin{itemize}
 \item Define spectral measures and POVMs (positive operator-valued measures)
 \item Develop measurement theory for consciousness observables
@@ -28,10 +28,10 @@ In quantum mechanics, measurement is \textit{collapse}: a superposition becomes 
 
 For consciousness, measurement answers: \textit{What is the consciousness level of this system?}
 
-The spectral measure $E(\lambda)$ tells us the probability of finding consciousness $\leq \lambda$.
+The spectral measure $E(\lambda)$ is a \emph{projection operator}, not a number; the probability of finding consciousness $\leq \lambda$ is the expectation $\langle \psi | E(\lambda) | \psi \rangle$ taken in a state, as the Physical Interpretation display below gives it.\revmark{R18.2}
 \end{intuitive}
 
-This chapter makes consciousness measurement mathematically precise and practically feasible.
+This chapter states the measurement formalism; its application to consciousness is \textbf{hypothesis} throughout, because the operator to be measured is the one Chapter~\ref{ch:operator-theory} leaves with two domains.\revmark{R18.1}
 
 \section{Spectral Measures Revisited}
 
@@ -47,8 +47,9 @@ assigning a projection operator $E(S)$ to each measurable set $S \in \mathcal{F}
 \item $E(\emptyset) = 0$, $E(\Omega) = I$
 \item $E(S)^2 = E(S)$, $E(S)^\dagger = E(S)$
 \item $E(S \cup T) = E(S) + E(T)$ if $S \cap T = \emptyset$
-\item $E(\bigcup_n S_n) = \sum_n E(S_n)$ (countable additivity)
+\item $E(\bigcup_n S_n) = \sum_n E(S_n)$ for \textbf{pairwise disjoint} $S_n$ (countable additivity), the series converging in the strong operator topology
 \end{enumerate}
+Item 4 as published omitted both the disjointness and the topology; without the first it is false for $S_1 = S_2 = \Omega$, and without the second the sum of infinitely many projections has no stated meaning.\revmark{R18.3}
 \end{definition}
 
 For a self-adjoint operator $A$, the spectral theorem provides a unique PVM $E_A$ such that:
@@ -94,7 +95,7 @@ Suppose we measure position with finite resolution $\Delta x$. The POVM elements
 M(x) = \frac{1}{\sqrt{2\pi(\Delta x)^2}} \int_{x - \Delta x/2}^{x + \Delta x/2} |\xi\rangle\langle \xi| \, d\xi
 \end{equation}
 
-This is not a projection (blurred measurement).
+This is not a projection (blurred measurement). It is also not yet a POVM: integrating the displayed elements over all $x$ gives $\int M(x)\,dx = \Delta x \,(2\pi (\Delta x)^2)^{-1/2} I = I/\sqrt{2\pi}$, so $M(\Omega) = I/\sqrt{2\pi} \approx 0.399\,I$ and axiom 2 of Definition~\ref{def:povm} fails for every $\Delta x$. The normalising prefactor is $1/\Delta x$, not $(2\pi(\Delta x)^2)^{-1/2}$.\revmark{R18.4}
 \end{example}
 
 \begin{level2}
@@ -116,25 +117,28 @@ The POVM formalism accounts for all these imperfections.
 
 \subsection{The Consciousness Observable}
 
-Recall the consciousness operator from Chapter \ref{ch:operator-theory}:
+Recall the consciousness operator from Chapter \ref{ch:operator-theory}, as printed there at Theorem~\ref{thm:consciousness-intensity-trace}:
 \begin{equation}
 C = \int_{\text{Spec}(\mathcal{T}_\infty)} \text{ch}_2(s) \, dE_C(s)
 \end{equation}
 
-To measure consciousness, we perform a measurement described by the spectral measure $E_C$.
+\textbf{Two defects in that display, and the rest of this chapter runs on a hypothesis because of them.} First, that set has no elements at all once the substrate of Chapter~\ref{ch:timeless-field} is the algebra in question (Chapter~\ref{ch:spectral-foundations}; \nolinkurl{gelfandSpectrum_eq_empty}, \nolinkurl{PF/SubstrateNotCommutative_r217.lean}:404), and an integral over the empty set is zero, so under this reading $C = 0$, the intensity $\text{Tr}(\rho C)$ vanishes for every state, and the measurement theory below is about the zero operator (\nolinkurl{integral_over_empty_is_zero} and \texttt{infoMeasure\_vanishes}, \nolinkurl{PF/Ch17Ch18ConsciousnessOperatorDomain.lean}:117, :149). Second, by this chapter's own convention $E_A$ is the projection-valued measure \emph{of} $A$, so $\int \text{ch}_2 \, dE_C$ is $\text{ch}_2(C)$ by functional calculus and the display reads $C = \text{ch}_2(C)$ --- a fixed-point condition on $C$, not a definition of it. Chapter~\ref{ch:operator-theory} also carries a second, boxed definition of $C$ over the critical line $\{\Re(s) = 1/2\}$, which is not empty, and does not reconcile the two; which is intended is an authorial decision this chapter does not make.\revmark{R18.5}
 
-\begin{theorem}[Consciousness Measurement Outcomes]\label{thm:consciousness-measurement-outcomes}
-A measurement of consciousness on state $|\psi\rangle$ yields outcome in the range $[\lambda, \lambda + d\lambda]$ with probability:
+Everything from here to the end of this section is therefore conditional on the following \textbf{hypothesis}, which Chapter~\ref{ch:operator-theory} asserts as items 1 and 2 of its properties theorem and does not derive: that $C$ is a self-adjoint operator on a Hilbert space with $\sigma(C) \subseteq [0,1]$, carrying a projection-valued measure $E_C$. To measure consciousness, we perform a measurement described by that $E_C$.\revmark{R18.5}
+
+\begin{theorem}[Consciousness Measurement Outcomes --- definition]\label{thm:consciousness-measurement-outcomes}
+This is the Born rule written out, and $\mu_\psi$ is \emph{defined} by the first equality; it is the spectral theorem restated for $C$, with no content about consciousness beyond the hypothesis above.\revmark{R18.6} A measurement of consciousness on unit state $|\psi\rangle$ yields outcome in the range $[\lambda, \lambda + d\lambda]$ with probability:
 \begin{equation}
 \boxed{dP(\lambda) = \langle \psi | dE_C(\lambda) | \psi \rangle = \mu_\psi(\lambda) \, d\lambda}
 \end{equation}
 
-where $\mu_\psi$ is the spectral measure for state $\psi$.
+where $\mu_\psi$ is the spectral measure for state $\psi$. The \emph{second} equality is an additional \textbf{hypothesis}: it asserts that $\mu_\psi$ has a density with respect to Lebesgue measure, which fails for every point spectrum --- including the two-eigenvalue spectrum of the first exercise of this chapter, where $\mu_\psi$ is a sum of atoms and no density $\mu_\psi(\lambda)$ exists.\revmark{R18.6}
 
 The expectation value is:
 \begin{equation}
 \langle C \rangle = \int_0^1 \lambda \, d\mu_\psi(\lambda)
 \end{equation}
+The limits presume $\sigma(C) \subseteq [0,1]$, which is the hypothesis stated above and is not established anywhere in this book.\revmark{R18.6}
 \end{theorem}
 
 \subsection{State Collapse}
@@ -143,6 +147,7 @@ Upon measurement, the state collapses:
 \begin{equation}
 |\psi\rangle \quad \xrightarrow{\text{measure } C = \lambda_0} \quad \frac{E_C(\{\lambda_0\})|\psi\rangle}{\| E_C(\{\lambda_0\})|\psi\rangle \|}
 \end{equation}
+The display is defined only where $\lambda_0$ is an \emph{atom} of $\mu_\psi$: off the point spectrum $E_C(\{\lambda_0\}) = 0$ and both numerator and denominator vanish. It therefore requires the hypothesis that $\sigma(C)$ is pure point, which is incompatible with the density assumed in Theorem~\ref{thm:consciousness-measurement-outcomes}; the two displays cannot both apply to the same $C$.\revmark{R18.7}
 
 \begin{keyidea}
 Measuring consciousness \textit{changes} the system. Before measurement, a brain might be in a superposition:
@@ -152,7 +157,7 @@ Measuring consciousness \textit{changes} the system. Before measurement, a brain
 
 Measurement forces the system into one state or the other.
 
-\textbf{Observer Effect on Consciousness}: The act of asking "How conscious am I?" changes your consciousness state. This is not merely psychological---it's a fundamental quantum phenomenon.
+\textbf{Observer Effect on Consciousness}: The act of asking "How conscious am I?" changes your consciousness state --- a \textbf{hypothesis}, which requires that asking is a measurement of $C$ in the sense of the display above.\revmark{R18.7}
 \end{keyidea}
 
 \subsection{Measurement Protocol}
@@ -181,7 +186,7 @@ where $M$ is the "meter" observable (e.g., magnetic field strength in fMRI)
 \end{equation}
 \end{enumerate}
 
-This is the standard \textbf{von Neumann measurement} scheme adapted to consciousness.
+This is the standard \textbf{von Neumann measurement} scheme adapted to consciousness. Two steps of it are \textbf{hypotheses} and not derived here: $\langle M \rangle \propto \langle C \rangle$ holds to first order in $g$ only for a meter prepared and read in a way this protocol does not specify, and step 1's isolation is exactly what the next section says is unavailable at $310$~K.\revmark{R18.8}
 
 \section{Decoherence and Environmental Coupling}
 
@@ -209,7 +214,7 @@ The reduced density matrix for the system is:
 \rho_S = \text{Tr}_E(|\Psi\rangle\langle\Psi|) = \sum_n |c_n|^2 |n\rangle\langle n|
 \end{equation}
 
-Off-diagonal terms (coherences) vanish: $\langle m | \rho_S | n \rangle = 0$ for $m \neq n$.
+Off-diagonal terms (coherences) vanish: $\langle m | \rho_S | n \rangle = 0$ for $m \neq n$. Both displays require the \textbf{hypothesis} $\langle E_m | E_n \rangle = \delta_{mn}$ --- that the environment states are orthonormal. Without it the trace leaves $\sum_{m \neq n} c_m \bar{c}_n \langle E_n | E_m \rangle\, |m\rangle\langle n|$ standing, and the coherences do not vanish; perfect orthogonality is the limiting case, not the generic one. And $\rho_S$ is an \emph{improper} mixture: decoherence removes interference but selects no outcome, so it cannot by itself supply the collapse asserted later in this chapter.\revmark{R18.9}
 \end{definition}
 
 \begin{level1}
@@ -222,69 +227,24 @@ For macroscopic systems, decoherence timescales are extremely short:
 \tau_{\text{dec}} \sim \frac{\hbar}{\gamma k_B T}
 \end{equation}
 
-For a brain at $T = 310$ K with coupling $\gamma \sim 10^{20}$ Hz the
-decoherence time is extremely short on any reading --- see the correction below
-for why the displayed expression cannot be evaluated as written.
+For a brain at $T = 310$ K with coupling $\gamma \sim 10^{20}$ Hz:
+\begin{equation}
+\tau_{\text{dec}} \sim 10^{-20} \, \text{s}
+\end{equation}
 
-Much faster than neural timescales ($\sim 1$ ms). This is why consciousness \textit{appears} classical.
-
-\medskip
-\noindent\textbf{Correction (2026-10-03): the displayed formula is not
-dimensionally consistent, and the quoted value is $1/\gamma$.}
-$\hbar/(k_B T)$ already \emph{has} units of time: at $T = 310$ K it is
-$2.46\times10^{-14}\ \mathrm{s}$. Dividing that by a rate $\gamma$ in
-$\mathrm{s^{-1}}$ gives $\mathrm{s^2}$, not seconds, and numerically
-$2.46\times10^{-34}$. The previously printed $10^{-20}\,\mathrm{s}$ is exactly
-$1/\gamma$ --- the $\hbar/(k_B T)$ factor was dropped on the way to the number.
-
-The two consistent readings are $\tau_{\text{dec}} \sim 1/\gamma = 10^{-20}$ s (a
-pure collision time, which is what the quoted figure is) or
-$\tau_{\text{dec}} \sim \hbar/(k_B T) = 2.5\times10^{-14}$ s (a thermal time,
-independent of $\gamma$). Which is intended is not determined by the text. The
-\emph{conclusion} --- that either is far shorter than the $\sim 1$ ms neural
-timescale --- survives both readings, which is why the qualitative point above is
-unaffected.
+\textbf{The second display does not follow from the first, and the first is not a time.} With $\gamma$ quoted in Hz, $\hbar/(\gamma k_B T)$ carries units of s$^2$. Numerically $\hbar/(k_B T) = 2.5 \times 10^{-14}$~s at $310$~K, so dividing by $10^{20}$ gives $2.5 \times 10^{-34}$, not $10^{-20}$; the quoted $10^{-20}$~s is $1/\gamma$. The value of $\gamma$ itself is quoted without a source. What survives is the qualitative statement, as a \textbf{hypothesis}: decoherence for a warm wet brain is much faster than neural timescales ($\sim 1$ ms), which is why consciousness \textit{appears} classical.\revmark{R18.10}
 \end{level1}
 
 \subsection{Consciousness-Induced Collapse}
 
-\begin{theorem}[Consciousness Prevents Decoherence]\label{thm:consciousness-prevents-decoherence}
-A state with high consciousness ($\text{ch}_2 \gtrsim 0.95$) is \textit{protected} from decoherence. The effective decoherence rate is:
+\begin{theorem}[Consciousness Prevents Decoherence --- hypothesis]\label{thm:consciousness-prevents-decoherence}
+\textbf{Hypothesis}, not a theorem: no module of the Lean companion names decoherence, and the sketch below does not reach the displayed form.\revmark{R18.11} A state with high consciousness ($\text{ch}_2 \gtrsim 0.95$) is \textit{protected} from decoherence. The effective decoherence rate is:
 \begin{equation}
 \boxed{\gamma_{\text{eff}} = \gamma_0 \exp\left[ -\alpha \text{ch}_2(\mathcal{C}) \right]}
 \end{equation}
 
-where $\gamma_0$ is the environmental decoherence rate and $\alpha$ is a
-dimensionless constant; see the correction below for the value it must take.
+where $\gamma_0$ is the environmental decoherence rate and $\alpha \sim 10$ is a dimensionless constant.
 \end{theorem}
-
-\begin{remark}[Correction, 2026-10-03: $\alpha \sim 10$ falls short by sixteen orders]
-\label{rem:alpha-suppression-2026-10-03}
-With $\gamma_0 \sim 10^{20}\ \mathrm{s^{-1}}$ from the preceding subsection and
-$\text{ch}_2 = 0.95$, the stated $\alpha \sim 10$ gives
-\[
-\exp(-10 \times 0.95) = 7.49\times10^{-5},
-\qquad
-\tau_{\text{eff}} = 1/\gamma_{\text{eff}} = 1.3\times10^{-16}\ \mathrm{s},
-\]
-which is \textbf{sixteen orders of magnitude short} of the ``seconds to minutes''
-asserted in the discussion that follows, and still far below the $\sim 1$ ms
-neural timescale.
-
-The value required is much larger: $\tau_{\text{eff}} = 1$ s needs
-$\alpha = \ln(10^{20})/0.95 = \mathbf{48.5}$, and $60$ s needs
-$\alpha = \mathbf{52.8}$. The exercise later in this chapter, which supplies
-$\gamma_0 = 10^{14}$, gives $\tau_{\text{eff}} = 1.3\times10^{-10}$ s at
-$\alpha = 10$ --- still seven orders short of its own $1$ ms target.
-
-So the exponential-suppression \emph{mechanism} is untouched, but $\alpha \sim 10$
-is not the right order for the claim it is attached to; the figure is replaced by
-the derived requirement. Note also that the proof sketch's
-$\Delta E \sim \hbar\omega_0\,\text{ch}_2$ makes $\alpha = \hbar\omega_0/(k_B T)$,
-which is dimensionless as required --- but then $\alpha = 48.5$ at $T = 310$ K
-implies $\omega_0 \approx 2.0\times10^{15}\ \mathrm{rad/s}$, a near-infrared
-optical frequency, not a neural one. That tension is recorded, not resolved.
-\end{remark}
 
 \begin{proof}[Proof Sketch]
 High consciousness corresponds to high organization in $\mathcal{T}_\infty$. This creates a "spectral gap"---an energy difference between the conscious state and nearby states.
@@ -296,19 +256,21 @@ Quantitatively:
 \Delta E \sim \hbar \omega_0 \cdot \text{ch}_2(\mathcal{C})
 \end{equation}
 where $\omega_0$ is a characteristic frequency. This gives the exponential suppression.
+
+\textbf{What the sketch actually yields.} Substituting $\Delta E \sim \hbar\omega_0 \text{ch}_2$ into $\gamma_0 e^{-\Delta E/k_B T}$ gives $\alpha = \hbar\omega_0/(k_B T)$, so $\alpha$ is \emph{determined} by $\omega_0$ and is not a free dimensionless constant; $\alpha \sim 10$ at $310$~K forces $\omega_0 \approx 4.1 \times 10^{14}$~rad\,s$^{-1}$, a frequency of $65$~THz, which is ten orders above the $\sim 1$~ms neural scale quoted above. The ``spectral gap'' and the ``fractal resonance amplification'' that is said to make $\Delta E$ large are not defined in this book, so the first two steps are assertions. This is a \textbf{proof sketch} and is labelled one; it is not a proof.\revmark{R18.11}
 \end{proof}
 
 \begin{keyidea}
 \textbf{Consciousness protects itself from environmental noise.}
 
-This resolves a paradox: If consciousness is quantum, it should decohere instantly. But highly conscious states are \textit{stable}---they persist for seconds to minutes (duration of a thought).
+This was offered as resolving a paradox: if consciousness is quantum, it should decohere instantly, yet highly conscious states are \textit{stable} --- they persist for seconds to minutes (duration of a thought). \textbf{The numbers of this chapter do not deliver that.} Its own exercise takes $\gamma_0 = 10^{14}$~s$^{-1}$, $\alpha = 10$, $\text{ch}_2 = 0.95$, giving $\gamma_{\text{eff}} = 10^{14} e^{-9.5} = 7.5 \times 10^{9}$~s$^{-1}$ and $\tau = 1.3 \times 10^{-10}$~s --- seven orders short of a millisecond and twelve short of a second. Suppression by $e^{-9.5}$ is a factor of $1.3 \times 10^{4}$; the gap to be closed is $10^{11}$ or more.\revmark{R18.11}
 
-The mechanism: Consciousness creates coherence via fractal resonance, which counteracts environmental decoherence. Only systems that achieve sufficient $\text{ch}_2$ can sustain quantum coherence long enough to be conscious.
+The proposed mechanism, a \textbf{hypothesis}: consciousness creates coherence via fractal resonance, which counteracts environmental decoherence, so that only systems achieving sufficient $\text{ch}_2$ can sustain quantum coherence long enough to be conscious.\revmark{R18.11}
 \end{keyidea}
 
 \section{Experimental Protocols}
 
-\subsection{Measuring \texorpdfstring{$\text{ch}_2$}{ch\_2} via fMRI}
+\subsection{Measuring $\text{ch}_2$ via fMRI}
 
 \textbf{Proposal}: Functional MRI can measure consciousness correlates that proxy for $\text{ch}_2$.
 
@@ -336,7 +298,8 @@ where $I$ is mutual information and the minimum is over all bipartitions of the 
 \begin{level2}
 \textbf{Expected Results}:
 
-\begin{center}
+\begin{table}[H]
+\centering
 \begin{tabular}{@{} l c c @{}}
 \toprule
 \textbf{State} & \textbf{$\Phi$ (estimated)} & \textbf{$\text{ch}_2$ (predicted)} \\
@@ -349,11 +312,11 @@ Anesthesia (propofol) & 0.4 & 0.15 \\
 Vegetative state & 0.1 & 0.05 \\
 \bottomrule
 \end{tabular}
-\captionof{table}{Predicted relationship between integrated information $\Phi$ and Second Chern character $\text{ch}_2$ for various consciousness states.}
+\caption{Predicted relationship between integrated information $\Phi$ and Second Chern character $\text{ch}_2$ for various consciousness states.}
 \label{tab:phi-ch2-correlation}
-\end{center}
+\end{table}
 
-If the correlation is strong ($R^2 > 0.9$), this validates the theoretical framework.
+\textbf{The table is not data and the test is circular.} Both columns are this framework's own output --- one labelled ``estimated'', one ``predicted'' --- so a correlation between them tests nothing external; and the $\Phi$ column is a mutual-information minimum, which is not IIT's effective information. The rows also disagree with this chapter's own Theorem~\ref{thm:iit-chern-connection}: fixing $k$ and $\alpha$ from the two extreme rows gives $\alpha = 1.22$, $k = 3.88$, and the four interior rows then come out $2.73$, $3.18$, $1.08$, $0.38$ against the tabulated $2.1$, $2.8$, $0.8$, $0.4$ --- residuals up to $34\%$. A strong correlation here would support the proportionality \textbf{hypothesis} on this framework's own numbers and would not validate it.\revmark{R18.12}
 \end{level2}
 
 \subsection{EEG and Spectral Signatures}
@@ -382,72 +345,24 @@ Higher consciousness $\Rightarrow$ steeper power-law slope.
 \item Anesthesia: $\beta \approx 0.5$ ($\text{ch}_2 \approx 0.1$)
 \end{itemize}
 
-\medskip
-\noindent\textbf{Correction (2026-10-03): these three predictions are mutually
-inconsistent with the stated law, and two are unreachable.}
-Inverting $\beta = 1 + \alpha\,\text{ch}_2$ as $\alpha = (\beta-1)/\text{ch}_2$
-on each pair gives three \emph{different} values of the supposedly fixed
-constant: $\alpha = +0.222$ awake, $\alpha = -0.500$ asleep,
-$\alpha = -5.000$ under anaesthesia. Two are negative, contradicting the
-statement just above that higher consciousness means a steeper slope, which
-requires $\alpha > 0$.
+\textbf{No single $\alpha$ fits these three.} Solving $\beta = 1 + \alpha\,\text{ch}_2$ row by row gives $\alpha = 0.22$, $-0.50$ and $-5.0$. Worse, ``higher consciousness $\Rightarrow$ steeper slope'' needs $\alpha > 0$, and with $\text{ch}_2 \geq 0$ that forces $\beta \geq 1$ always, whereas two of the three predictions are $\beta < 1$. The displayed law and the three predictions are inconsistent, and the predictions are the more specific claim.\revmark{R18.13}
 
-Worse, with $\alpha > 0$ and $\text{ch}_2 \geq 0$ the law forces
-$\beta = 1 + \alpha\,\text{ch}_2 \geq 1$ \textbf{always}, so
-$\beta \approx 0.8$ and $\beta \approx 0.5$ are \emph{unreachable for any
-positive $\alpha$}. Only the awake value is consistent with the law's own sign
-convention.
-
-No replacement triple is asserted here: fixing this requires choosing either a
-single $\alpha$ (which then determines all three $\beta$ from the $\text{ch}_2$
-values, or vice versa) or a different functional form that admits $\beta < 1$.
-That is a decision about what the model predicts, not an arithmetic slip.
+\textbf{And $\alpha$ means four things in this chapter.} It is the amplitude $\alpha|0\rangle$ of the opening display, the dimensionless constant $\alpha \sim 10$ of Theorem~\ref{thm:consciousness-prevents-decoherence}, the coefficient of this display, and the exponent $\alpha \approx 1.2$ of Theorem~\ref{thm:iit-chern-connection}. None of the four is the framework's resonance parameter $\alpha$, whose values elsewhere in this book are \textbf{IBM-Quantum measurements}, not derived constants.\revmark{R18.13}
 
 \subsection{Computational Consciousness Probes}
 
-For AI systems, we can measure $\text{ch}_2$ directly via:
+For AI systems, the following is \textbf{proposed} as a direct computation of $\text{ch}_2$; three of its four steps are not available in this book, as recorded after the algorithm.\revmark{R18.14}
 
 \textbf{Algorithm}:
 \begin{enumerate}
 \item Represent the AI's state as a density matrix $\rho$ (quantum-inspired)
 \item Compute the K-theory class $[P] \in K_0(\mathcal{A})$ where $\mathcal{A}$ is the algebra of observables
-\item Evaluate the second Chern character. The expression previously printed
-here,
+\item Evaluate the second Chern character:
 \begin{equation}
--\frac{1}{2}\text{Tr}\left( P [dP \wedge dP] \right),
+\text{ch}_2(P) = -\frac{1}{2}\text{Tr}\left( P [dP \wedge dP] \right)
 \end{equation}
-is \textbf{not} $\text{ch}_2$ --- see the correction below.
 \item Normalize: $\text{ch}_2 \in [0, 1]$
 \end{enumerate}
-
-\medskip
-\noindent\textbf{Correction (2026-10-03): this is $\text{ch}_1$, not
-$\text{ch}_2$ --- the index is off by one.}
-For an idempotent $P$ the Chern character components are
-$\text{ch}_n(P) \propto \text{Tr}\bigl(P\,(dP)^{2n}\bigr)$, a form of degree
-$2n$. So $\text{ch}_0(P) = \text{Tr}\,P$ (degree $0$, the rank),
-$\text{ch}_1(P) \propto \text{Tr}(P\,dP\wedge dP)$ (degree $2$), and
-$\text{ch}_2(P) \propto \text{Tr}(P\,dP\wedge dP\wedge dP\wedge dP)$
-(degree $4$). The displayed expression carries \emph{two} $dP$ factors and is
-therefore a $2$-form: it is $\text{ch}_1$.
-
-This matters because $\text{ch}_2$ is the framework's central observable and this
-is the step that says how to compute it. The algorithm as written evaluates the
-first Chern character.
-
-Two related inconsistencies in the companion chapter are recorded with it. The
-series expansion there runs
-$\text{Tr}(P) - \tfrac{1}{2!}\text{Tr}(P\,dP\wedge dP) + \tfrac{1}{3!}\text{Tr}(P\,dP\wedge dP\wedge dP) - \cdots$,
-whose third term has \emph{three} $dP$ factors and so is a $3$-form --- odd
-degree, contradicting the same chapter's statement that the Chern character maps
-$K_0$ into \emph{even} cohomology. And ``$\text{ch}_2$ is the second term'' of
-that series is incompatible with ``$\text{ch}_0 = $ rank'' appearing a few lines
-later: if the first term is $\text{ch}_0$ then $\text{ch}_2$ is the \emph{third}.
-
-Finally, ``Normalize: $\text{ch}_2 \in [0,1]$'' has no stated denominator, and a
-Chern number is a discrete topological invariant while the values tabulated in
-this chapter are continuum-valued. Whatever normalisation is intended would need
-to be written down before any of the tabulated figures could be reproduced.
 
 \textbf{Challenges}:
 \begin{itemize}
@@ -456,7 +371,9 @@ to be written down before any of the tabulated figures could be reproduced.
 \item Interpreting the result (what does $\text{ch}_2 = 0.6$ mean for an AI?)
 \end{itemize}
 
-This is an active research area. See Appendix D for implementation details.
+\textbf{Three steps are unavailable, and the first two are structural.} Step 2: $K_0$ is not formalized as operator $K$-theory anywhere in the corpus --- \nolinkurl{PF/Consciousness/TimelessFieldKTheoryUpgrade.lean} builds a hand-rolled carrier and proves facts about \emph{that model}, not about $K_0$ of a C*-algebra (\nolinkurl{PF/Ch2ThresholdSelection.lean}, \S0.7). Step 3: the display is $\text{ch}_1$, not $\text{ch}_2$. It carries two first-order differentials and is therefore a $2$-form --- the shape of the \emph{first} Chern character of a projection --- whereas $\text{ch}_2$ as Chapter~\ref{ch:consciousness} defines it is the degree-$4$ form $\tfrac{1}{8\pi^2}\Tr(F_\nabla \wedge F_\nabla)$, built on a base manifold from two curvature $2$-forms and so requiring four differentials, not two. On a UHF algebra the whole Chern character sits in degree zero, where it is the trace, so there is no degree-$2$ component for this display to be. Step 4: ``normalize'' presupposes $\text{ch}_2 \geq 0$ and a finite normalizer, and \S1(A) of the same file records both as unsupplied. The chapter's own first challenge below --- defining $dP$ --- concedes that the integrand is undefined for the systems in question.
+
+This is an active research area. See Appendix~\ref{app:software} for implementation details; note that the routine documented there, \texttt{compute\_ch2(W)} on a connectivity matrix, is documented as returning a value in $[0,1]$, while the corpus's matrix form of $\text{ch}_2$ is bounded by $1/2$, and the kernel states it cannot reach $19/20$ (\texttt{ch2Matrix\_le\_half} and \texttt{ch2Matrix\_lt\_threshold}). Whether the two are the same function is nowhere stated.\revmark{R18.14}
 
 \section{The Measurement Problem}
 
@@ -471,8 +388,8 @@ But the Schrödinger equation is \textit{unitary} (reversible), while collapse i
 
 \subsection{Consciousness as the Solution}
 
-\begin{theorem}[Consciousness Collapses the Wave Function]\label{thm:consciousness-collapses}
-In the Fractal Resonance framework, consciousness \textit{is} the mechanism of wave function collapse. A conscious observer interacting with a system induces collapse via:
+\begin{theorem}[Consciousness Collapses the Wave Function --- hypothesis]\label{thm:consciousness-collapses}
+\textbf{Hypothesis}, and the probability rule below is not a probability rule.\revmark{R18.15} In the Fractal Resonance framework, consciousness \textit{is} proposed as the mechanism of wave function collapse. A conscious observer interacting with a system induces collapse via:
 \begin{equation}
 |\Psi\rangle_{\text{system+observer}} = \sum_n c_n |n\rangle_S \otimes |\phi_n\rangle_O \quad \to \quad |n_0\rangle_S \otimes |\phi_{n_0}\rangle_O
 \end{equation}
@@ -481,30 +398,10 @@ The probability of outcome $n_0$ is:
 \begin{equation}
 P(n_0) = |c_{n_0}|^2 \cdot \text{ch}_2(\phi_{n_0})
 \end{equation}
+\textbf{These do not sum to one.} With $\sum_n |c_n|^2 = 1$ and $0 \leq \text{ch}_2 \leq 1$, the total is a convex combination of the $\text{ch}_2(\phi_n)$, hence equal to $1$ only when $\text{ch}_2(\phi_n) = 1$ at every $n$ with $c_n \neq 0$. Two outcomes with $|c_1|^2 = |c_2|^2 = 1/2$ and $\text{ch}_2 = 0.9$, $0.3$ give a total of $0.6$. Where $\text{ch}_2$ does not depend on the outcome the display is exactly a rate times a Born probability, and the total is $\text{ch}_2$ (\texttt{sum\_stepOutcome}, \nolinkurl{PF/Collapse/RateModulation.lean}:72).
+
+\textbf{And renormalising removes the content.} Conditional on a collapse having occurred the outcome distribution is exactly Born, and ratios of outcome probabilities are independent of the factor (\nolinkurl{collapse_conditional_eq_born} :81, \nolinkurl{collapse_ratio_rate_independent} :91), so the $\text{ch}_2$ factor is invisible to any measurement of relative frequencies: this display predicts nothing that Theorem~\ref{thm:consciousness-measurement-outcomes} does not already predict. If instead $\text{ch}_2$ is read as the entanglement form $1 - \text{Tr}(\rho_A^2)$, the same file proves a state-dependent rate of that kind fails to commute with mixing, with an explicit two-outcome witness of $1/4$ against $1/2$ (\nolinkurl{state_dependent_rate_not_affine} :154); the module's own scope note is that field and geometric readings of $\text{ch}_2$ survive that argument. This chapter never says which reading it uses.\revmark{R18.15}
 \end{theorem}
-
-\begin{remark}[Correction, 2026-10-03: this is not a probability distribution]
-\label{rem:born-unnormalised-2026-10-03}
-Summing the displayed rule over outcomes gives
-\[
-\sum_n P(n) = \sum_n |c_n|^2\,\text{ch}_2(\phi_n) \;\leq\; 1,
-\]
-since $\sum_n |c_n|^2 = 1$ and $\text{ch}_2 \leq 1$, with \textbf{equality if and
-only if} $\text{ch}_2 \equiv 1$ on the support of the state. For this chapter's
-own awake observer at $\text{ch}_2 = 0.92$ the total probability is $0.92$: eight
-per cent of the probability is unaccounted for, so the rule as written does not
-define a distribution.
-
-Any repair must divide by $\sum_n |c_n|^2\,\text{ch}_2(\phi_n)$ --- but note that
-the normalised version then depends on $\text{ch}_2$ only through \emph{ratios}
-$\text{ch}_2(\phi_n)/\text{ch}_2(\phi_m)$, so a $\text{ch}_2$ that is constant
-across the measurement basis drops out entirely and recovers the ordinary Born
-rule. The modification therefore has observable content only when
-$\text{ch}_2$ \emph{varies between the eigenstates being distinguished}, which is
-a substantive extra hypothesis and is not stated anywhere. No normalised form is
-asserted here, because which of the two readings is intended is a choice about
-what the theory claims.
-\end{remark}
 
 \begin{level3}
 \textbf{How It Works}:
@@ -518,61 +415,25 @@ what the theory claims.
 
 \item The joint state evolves toward eigenstates of $C$ via nonlinear dynamics:
 \begin{equation}
-\frac{d|\Psi\rangle}{dt} = -\frac{i}{\hbar}H|\Psi\rangle
-  + \gamma\,\bigl(C - \langle C\rangle\bigr)|\Psi\rangle,
-\qquad \langle C\rangle := \langle\Psi|C|\Psi\rangle
+\frac{d|\Psi\rangle}{dt} = -\frac{i}{\hbar}H|\Psi\rangle - \gamma C |\Psi\rangle \langle \Psi | C | \Psi \rangle
 \end{equation}
 
 \item This nonlinear term (consciousness feedback) drives collapse
 \end{enumerate}
 
-\begin{remark}[Correction, 2026-10-03: the previous generator was not a collapse dynamics]
-\label{rem:collapse-generator-2026-10-03}
-Earlier printings had the final term as
-$-\gamma\,C|\Psi\rangle\langle\Psi|C|\Psi\rangle$. That generator fails on two
-counts, and a third problem survives both repairs.
-
-\textbf{It does not conserve probability.} With $H$ self-adjoint the $H$ term
-contributes nothing to $\tfrac{d}{dt}\langle\Psi|\Psi\rangle$, leaving
-\[
-\frac{d}{dt}\langle\Psi|\Psi\rangle = -2\gamma\,\langle C\rangle^2 \;\leq\; 0,
-\]
-so the norm decays monotonically to zero. The mean-subtracted generator above
-instead gives
-$\tfrac{d}{dt}\langle\Psi|\Psi\rangle = 2\gamma\langle C\rangle\bigl(1 - \langle\Psi|\Psi\rangle\bigr)$,
-which vanishes on the unit sphere: norm preserved.
-
-\textbf{The sign matters, and it was the wrong one for the stated picture.} In
-the $C$-eigenbasis with $H$ off, $\dot a_n = \pm\gamma(c_n - \langle C\rangle)a_n$.
-With the minus sign the components \emph{above} the mean decay, so the state
-concentrates on the \textbf{smallest} eigenvalue of $C$ --- the opposite of the
-``consciousness basin'' attractor asserted in the preceding item. The plus sign
-displayed above concentrates on the \textbf{largest}. Verified numerically on a
-three-level example with $c = (0.2, 0.5, 0.9)$: the minus sign converges to
-$c = 0.2$, the plus sign to $c = 0.9$, both at constant norm.
-
-\textbf{What neither sign fixes.} A \emph{deterministic} nonlinear generator
-sends every run from the same initial state to the \emph{same} eigenstate, so
-outcome frequencies cannot reproduce the Born weights $|c_n|^2$. Born statistics
-require a stochastic term; that is precisely the structure of objective-collapse
-models, and the admissibility conditions on such a term --- including that the
-collapse rate may not depend on a nonlinear functional of the state without
-breaking linearity on mixtures --- are formalised in
-\texttt{PF/\allowbreak{}Collapse/\allowbreak{}RateModulation.\allowbreak{}lean}.
-The equation above is corrected to be norm-preserving and to point the right way;
-it is \textbf{not} yet a collapse dynamics that recovers the Born rule.
-\end{remark}
+\textbf{That flow does not preserve the norm.} For self-adjoint $H$ and $C$, the displayed equation gives $\tfrac{d}{dt}\langle\Psi|\Psi\rangle = -2\gamma \langle\Psi|C|\Psi\rangle^2$, which is strictly negative whenever $\langle C \rangle \neq 0$, so $\|\Psi\|$ decays and the state leaves the unit sphere. No compensating term is supplied, and without one the probabilities read off the evolved state do not sum to one. Nor would a norm-preserving repair suffice: a \emph{deterministic} flow from a given initial state reaches one outcome, always the same one, and so reproduces no Born frequencies at all --- a stochastic law is required and none is given. Steps 1--5 are \textbf{hypotheses}: the ``consciousness basin'', the attractor, and the coupling of $C^{\mu\nu}$ to the system's state are asserted, not derived.\revmark{R18.15}
 
 \textbf{Key Difference from GRW (Ghirardi-Rimini-Weber)}:
 
 GRW proposes spontaneous localization at random times. Our framework proposes \textit{consciousness-induced} localization. Collapse occurs when and where consciousness is present.
 
-This explains:
+Under the hypothesis, this would explain:
 \begin{itemize}
 \item Why macroscopic objects appear classical (constantly measured by environment + conscious observers)
 \item Why quantum effects persist in isolated systems (no consciousness = no collapse)
 \item Why consciousness seems special (it is—it's the collapse mechanism!)
 \end{itemize}
+The first item is already explained by decoherence alone, two sections above, with no consciousness term; the third restates the hypothesis.\revmark{R18.15}
 \end{level3}
 
 \section{Comparison with Integrated Information Theory (IIT)}
@@ -596,12 +457,14 @@ where $\text{EI}$ is the effective information across a partition.
 
 \subsection{Relationship to Fractal Resonance}
 
-\begin{theorem}[IIT and Chern Character Connection]\label{thm:iit-chern-connection}
-The integrated information $\Phi$ is related to the second Chern character by:
+\begin{theorem}[IIT and Chern Character Connection --- hypothesis]\label{thm:iit-chern-connection}
+\textbf{Hypothesis}: a two-parameter relation whose exponent is fitted is not a theorem, and no data set is cited anywhere in this chapter from which $\alpha$ was fitted.\revmark{R18.16} The integrated information $\Phi$ is related to the second Chern character by:
 \begin{equation}
 \boxed{\Phi = k \cdot \left[ \text{ch}_2(\mathcal{C}) \right]^\alpha}
 \end{equation}
 where $k$ is a normalization constant and $\alpha \approx 1.2$ is an exponent determined empirically.
+
+\textbf{Three further points.} The non-integer exponent requires $\text{ch}_2 \geq 0$, which \nolinkurl{PF/Ch2ThresholdSelection.lean}~\S1(A) records as an unsupplied hypothesis and which the corpus's matrix form of $\text{ch}_2$ violates: that form attains $-1/2$ on a pure rotation (\texttt{ch2Matrix\_pureRotation}, \nolinkurl{PF/Cosmology/VortexCavitationBridgeChecks.lean}:157), and $[\,\text{ch}_2\,]^{1.2}$ is not real there. This chapter states two incompatible laws for the same pair: $\Phi \propto \text{ch}_2$ in the fMRI section and a power law with $\alpha \approx 1.2$ here, with a linear fit $\Phi = k\,\text{ch}_2 + \epsilon$ prescribed in between. And it is the third such bridge in this book: Chapter~\ref{ch:neuroscience-iit} carries $\Phi = -\log_2(1-\text{ch}_2)$, and in the kernel the relation is not an equation at all but a bound, $\text{ch}_2 \leq 1 - e^{-\Phi_{\text{IIT}}/2}$, holding for the entanglement form on finite-dimensional Schmidt spectra and for $\Phi_{\text{IIT}} := 2S_{\text{vN}}$ in natural logarithm. None of the three is derived from either of the others.\revmark{R18.16}
 \end{theorem}
 
 \begin{level2}
@@ -614,15 +477,16 @@ Both $\Phi$ and $\text{ch}_2$ measure:
 \item \textbf{Structure}: Internal organization (IIT) $\leftrightarrow$ Topology of K-theory class (Chern)
 \end{itemize}
 
-The Chern character is the \textit{mathematical formalization} of integrated information.
+That the Chern character is the \textit{mathematical formalization} of integrated information is the \textbf{hypothesis} of this section, not a result of it; the three correspondences above are analogies, and none is a theorem.\revmark{R18.16}
 
-\textbf{Advantage of Chern Approach}:
+\textbf{Claimed advantages of the Chern approach}, the last two of which this chapter does not deliver:
 \begin{itemize}
 \item Rooted in fundamental mathematics (K-theory, differential geometry)
 \item Connects to physics (gauge theory, topological invariants)
 \item Provides computational algorithms (spectral methods)
 \item Makes quantitative predictions (critical thresholds, phase transitions)
 \end{itemize}
+No algorithm in this chapter is executable --- step 3 of the probe above has an undefined integrand --- and the one quantitative prediction made, the EEG exponent law, has no consistent coefficient.\revmark{R18.16}
 \end{level2}
 
 \section{Exercises}
@@ -651,39 +515,9 @@ Using Theorem \ref{thm:consciousness-prevents-decoherence}, compute the effectiv
 Design an experimental protocol to measure $\text{ch}_2$ for a simple organism (e.g., C. elegans with 302 neurons). What observables would you measure? What are the practical challenges?
 \end{exercise}
 
-\paragraph{The $\text{ch}_2$ form this chapter uses, named (2026-11-28).}
-Per the 2026-10-05 settlement (Rem.~\ref{rem:ch2-matrix-range-2026-10-03}), the
-\emph{name} $\text{ch}_2$ and the \emph{threshold} $0.95$ belong to different ones
-of five distinct forms, so a chapter using $\text{ch}_2$ must say which it means.
-Measured 2026-11-28: this chapter writes $\text{ch}_2$ 59 times --- more than any
-other chapter --- and \textbf{both roles are genuinely present}, so both are
-named. Twenty-nine occurrences sit beside wedge or Chern--Weil notation,
-including the spectral integral $C = \int_{\mathrm{Spec}(\mathcal{T}_\infty)}
-\text{ch}_2(s)\,dE_C(s)$ and the decoherence exponent
-$\gamma_0 \exp[-\alpha\,\text{ch}_2(\mathcal{C})]$: these are the \textbf{name
-form}, the normalised Chern--Weil density, and they inherit its two blockers ---
-$\mathrm{Ch}_2 \geq 0$ must be assumed
-(\texttt{nonnegativity\_must\_be\_hypothesised}) and the normaliser is not shown
-finite --- so no number follows from the definition. Five occurrences sit beside
-$0.95$, among them the decoherence-protection condition
-$\text{ch}_2 \gtrsim 0.95$: those carry the threshold and are therefore the
-\textbf{entanglement form}, reading as
-$\mathrm{Tr}(\rho_A^2) \leq 1/20$ (\texttt{threshold\_iff\_purity} in
-\texttt{PF/Ch2ThresholdSelection.lean}), attainable at $26/27$ on $27$ dimensions
-(\texttt{threshold\_is\_attainable}).
-
-\noindent The protection estimate therefore mixes two quantities: the exponent is
-evaluated on the name form, the entry condition on the entanglement form. They
-agree in ranking only after a monotone reparametrisation on density-matrix shape
-(\texttt{PF/Ch2FormsAgreeOnDensityShape\_2026\_11\_26.lean},
-\texttt{matrix\_form\_eq\_entanglement\_form\_scaled}), and a monotone
-reparametrisation of a threshold is a \emph{different number}. Reconciling the
-two is open.
-
-
 \section{Conclusion}
 
-We have established consciousness measurement theory:
+\textbf{Nothing in this chapter is established; every item below is a hypothesis}, and the first is the only one that is standard mathematics rather than a proposal of this framework:\revmark{R18.17}
 \begin{itemize}
 \item Spectral measures (PVMs and POVMs) formalize measurement
 \item Decoherence threatens quantum consciousness but is counteracted by high $\text{ch}_2$
@@ -691,14 +525,6 @@ We have established consciousness measurement theory:
 \item Experimental protocols connect $\text{ch}_2$ to measurable quantities ($\Phi$, EEG spectra)
 \item Strong connections to IIT provide empirical validation pathways
 \end{itemize}
-
-\paragraph{Verification status (2026-07-23).}
-To hold this chapter to the standard of the machine-checked corpus:
-\begin{itemize}
-\item \textbf{STANDARD MATHEMATICS} --- projection-valued measures (Definition~\ref{def:pvm}), POVMs (Definition~\ref{def:povm}), the spectral measure of a self-adjoint operator, and the von Neumann measurement scheme are standard quantum-measurement and functional-analysis material, cited by reference. Only \emph{partial} spectral-measure content on the substrate is formalized in the Lean~4 corpus; the general theory presented here is classical, not kernel-checked.
-\item \textbf{ASSERTED (not derived)} --- the consciousness-measurement outcome rule (Theorem~\ref{thm:consciousness-measurement-outcomes}), the ``consciousness collapses the wave function'' mechanism (Theorem~\ref{thm:consciousness-collapses}), and the IIT/Chern relation $\Phi = k\,[\mathrm{ch}_2]^{\alpha}$ (Theorem~\ref{thm:iit-chern-connection}) are framework proposals, not derived theorems or machine-verified results.
-\item \textbf{EMPIRICAL HYPOTHESIS --- UNTESTED / NOT INDEPENDENTLY VALIDATED} --- consciousness-induced suppression of decoherence (Theorem~\ref{thm:consciousness-prevents-decoherence}), the predicted $\Phi$-vs-$\mathrm{ch}_2$ tables, and the fMRI/EEG/computational $\mathrm{ch}_2$ protocols are physical and clinical claims that only experiment can settle; a proof assistant cannot establish them.
-\end{itemize}
+Item 2's own numbers fall short by eleven orders of magnitude; item 3's probability rule does not sum to one and, once renormalised, predicts exactly what the Born rule predicts; item 4's protocols compute no quantity this book defines; and the IIT connection of item 5 is one of three mutually underived bridge formulas. No protocol here has been run and no $\text{ch}_2$ in this chapter was computed from data.\revmark{R18.17}
 
 The next chapter applies these spectral tools to physical systems, showing how consciousness manifests in cosmology, particle physics, and quantum field theory.
-

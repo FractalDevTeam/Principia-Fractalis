@@ -16,7 +16,7 @@ Einstein's general relativity\cite{einstein1915,misner1973,wald1984} rests on a 
 
 Local energy-momentum conservation. This elegant statement says: energy cannot be created or destroyed, only redistributed through spacetime.
 
-But this is **wrong**.
+But this is \textbf{wrong}.
 
 \begin{intuitive}[Why Einstein Missed Consciousness]
 Imagine you're watching a quantum particle in superposition. Before you look: the particle exists in multiple states simultaneously, spread across space. When you observe: the wavefunction collapses, the particle localizes.
@@ -89,249 +89,36 @@ where:
 \end{itemize}
 \end{defn}
 
-\paragraph{What this definition commits to, and what it cannot currently
-evaluate (added 2026-11-24).}
-Four facts bear on $C^{\mu\nu}$ and none of them appeared at this definition
-before. They are collected here because a reader meeting the boxed formula has
-no way to find them otherwise.
+\textbf{Two readings, and the choice between them is not made in this
+book.}\revmark{R8.1} As printed, $\omega$ is an integration label and the
+Heaviside factor restricts the \emph{domain of integration}; if the $\ket{\omega}$
+are eigenstates of a consciousness operator $\mathcal{C}$ with eigenvalue
+$\text{ch}_2(\omega)$, the expression is a trace against a spectral projection,
+$\mathrm{Tr}\bigl(\hat{T}^{\mu\nu}\,\mathbf{1}_{[0.95,\infty)}(\mathcal{C})\,R_f\bigr)$.
+No functional of the physical state appears, nothing is nonlinear, and the cost
+is that $C^{\mu\nu}$ then does not depend on the state of matter at all unless
+$\mu$ carries it --- it is a fixed background tensor. The prose below instead
+reads $\omega$ as \emph{the physical state}, under which
+$\Theta(\text{ch}_2(\omega) - 0.95)$ is a nonlinear functional of the density
+matrix, the source term is nonlinear, and the Gisin--Polchinski hazard applies:
+nonlinear evolution on density matrices generically permits superluminal
+signalling. \textbf{That hazard is a serious concern and not a proved
+impossibility} --- the corpus is explicit that the source-gate version has not
+been proved, and that citing its collapse-rate result as already settling it was
+an error (\nolinkurl{PF/Ch2ThresholdSelection.lean}). Which reading is intended is
+an authorial decision this edition does not take.
 
-\begin{enumerate}
-\item \textbf{$\text{ch}_2$ is not a single quantity.} Chapter~\ref{ch:consciousness},
-Remark~\ref{rem:ch2-matrix-range-2026-10-03} catalogues \emph{five} distinct
-forms in this corpus with different ranges, and records that $0.95$ is
-reachable under some and provably unreachable under others. The gate above is
-therefore only as well-defined as the choice of form, which this definition
-does not make.
+Two further gaps in the definition itself. The measure $d\mu(\omega)$ is
+\textbf{never constructed}: Chapter~\ref{ch:timeless-field} supplies
+$\mathcal{C}$ as an average against ``the Haar measure on the automorphism
+group'', and $\mathrm{Aut}(\mathcal{T}_\infty)$ is not locally compact, so no
+Haar measure is available --- the corpus records this form as \emph{void pending
+the Haar measure}. And $\alpha_\omega$, a map from states to resonance values, is
+used here and defined nowhere.
 
-\item \textbf{Under the matrix formula the gate is identically closed, and this
-is machine-checked.} For every real $W$,
-$\text{ch}_2(W) = (\mathrm{Tr}(W^2) - (\mathrm{Tr}\,W)^2)/(2\|W\|_F^2) \leq
-\tfrac12$, so $\Theta(\text{ch}_2 - 0.95) \equiv 0$ and
-$C^{\mu\nu} \equiv 0$ identically under that reading. Kernel-verified as
-\texttt{ch2Matrix\_le\_half}, \texttt{ch2Matrix\_lt\_threshold} and
-\texttt{thresholdGate\_ch2Matrix\_eq\_zero} in
-\texttt{PF/Cosmology/VortexCavitationBridgeChecks.lean} (three-axiom bar), with
-both ends of the range attained --- \texttt{ch2Matrix\_pureRotation} puts a
-pure rotation at $-\tfrac12$, the far end from the gate. That module also
-states its own premise explicitly: the observable map
-``flow state $\mapsto \text{ch}_2(\nabla\mathbf{u})$'' is assumed, not derived.
-
-\item \textbf{Under the designated form the gate is \emph{not} identically
-closed.} The 2026-10-05 settlement recorded in the same remark assigns the name
-$\text{ch}_2$ to the normalised Chern--Weil density of
-Definition~\ref{def:ch2-hat-rigorous}, whose range is $[0,1]$
-(Remark~\ref{rem:range-rigorous}). So item 2 is a statement about the matrix
-formula, not a refutation of this definition. What follows is only that the
-definition must name its form.
-
-\item \textbf{It cannot be evaluated as written.} Neither $\hat{T}^{\mu\nu}$
-nor the measure $d\mu(\omega)$ on $\mathcal{T}_\infty$ is constructed anywhere
-in this corpus. $C^{\mu\nu}$ is therefore a schema, not a computable object,
-and no number in this book is obtained from it.
-\end{enumerate}
-
-\paragraph{The form this definition uses, named (added 2026-11-26).}
-Item 1 leaves an obligation --- ``the definition must name its form'' --- and
-this paragraph discharges it. By the 2026-10-05 settlement recorded in
-Remark~\ref{rem:ch2-matrix-range-2026-10-03} the decision splits in two: the
-\emph{name} $\text{ch}_2$ belongs to the normalised Chern--Weil density of
-Definition~\ref{def:ch2-hat-rigorous}, but that form cannot carry a number as
-written, its $\mathrm{Tr}(F_\nabla \wedge F_\nabla)$ not being sign-definite and
-its normaliser not shown to be finite; while the \emph{threshold} $0.95$ belongs
-to the entanglement form
-$\text{ch}_2(|\psi\rangle) = 1 - \mathrm{Tr}(\rho_A^2)$ of
-Proposition~\ref{prop:quantum-consciousness}. The gate in the boxed formula
-carries the threshold, so \textbf{the $\text{ch}_2$ inside
-$\Theta(\text{ch}_2 - 0.95)$ is the entanglement form}, and the gate is a
-condition on purity and dimension. Each fact below is machine-checked in
-\texttt{PF/Ch2ThresholdSelection.lean} on the axiom bar
-$[\mathtt{propext}, \mathtt{Classical.choice}, \mathtt{Quot.sound}]$:
-
-\begin{itemize}
-\item The gate reads as inverse purity:
-  $\text{ch}_2 \geq 19/20 \iff \mathrm{Tr}(\rho_A^2) \leq 1/20$
-  (\texttt{threshold\_iff\_purity}).
-\item It is attainable --- the maximally mixed state on $27$ dimensions gives
-  $26/27 \geq 19/20$ (\texttt{threshold\_is\_attainable}) --- so unlike under
-  the matrix reading of item 2, the gate is not identically closed.
-\item Dimension is necessary but \emph{not} sufficient. Crossing forces
-  effective dimension $\geq 20$
-  (\texttt{threshold\_implies\_effective\_dimension}), and $d \geq 20$ is
-  exactly the condition for \emph{some} state in dimension $d$ to cross
-  (\texttt{ceiling\_threshold\_iff\_dimension}), namely the maximally mixed
-  one. A pure state gives $\text{ch}_2 = 0$ in every dimension
-  (\texttt{pure\_state\_is\_zero}), so size alone never opens the gate.
-\item For a bipartite pure state both factors must reach $20$, hence
-  $d_A d_B \geq 400$ (\texttt{bipartite\_needs\_both\_factors}); and since
-  $3^5 = 243 < 400 \leq 729 = 3^6$, in the ternary tower the total system sits
-  at level \textbf{six} or above
-  (\texttt{tower\_total\_level\_at\_least\_six}).
-\end{itemize}
-
-\paragraph{Two of the five forms are one quantity (added 2026-11-26).}
-Item 1's count of five is a count of \emph{formulas}, not of independent
-measures. On a symmetric trace-one argument --- the shape of a density matrix
---- the matrix formula of item 2 collapses to a function of the purity alone,
-$\text{ch}_2^{\mathrm{mat}} = \tfrac{1}{2} - \tfrac{1}{2p}$ with
-$p = \mathrm{Tr}(\rho^2)$, because $\mathrm{Tr}(W^2) = \|W\|_F^2$ for symmetric
-$W$. And that is exactly $-(1-p)/(2p)$, the entanglement form divided by $-2p$.
-The two forms therefore differ by a strictly monotone reparametrisation: they
-share a zero set, both vanishing precisely on the pure state, and they rank
-states identically up to orientation. Kernel-verified in
-\texttt{PF/Ch2FormsAgreeOnDensityShape\_2026\_11\_26.lean} as
-\texttt{matrix\_form\_eq\_entanglement\_form\_scaled},
-\texttt{matrix\_zero\_iff\_purity\_one} and
-\texttt{forms\_are\_order\_reversing}.
-
-The consequence for item 2 is that the matrix form's ceiling of $\tfrac{1}{2}$,
-and its provable inability to reach $0.95$, are facts about \emph{normalisation}
-rather than evidence that it measures something else --- which is what
-Remark~\ref{rem:ch2-matrix-range-2026-10-03} already says in passing, now
-stated as theorems. The sameness stops exactly where the trace condition does:
-for every symmetric \emph{traceless} argument the matrix form is the constant
-$\tfrac{1}{2}$ and distinguishes nothing
-(\texttt{matrix\_form\_const\_on\_symmetric\_traceless}), so the two are not
-interchangeable and are not being merged. None of this revives $0.95$ for the
-matrix form, since a monotone reparametrisation of a threshold is a different
-number.
-
-\paragraph{But the link to the action-admissible form is obstructed
-(added 2026-11-28).}
-The paragraph above closes the \emph{lower} link of a chain this chapter needs,
-and so raises the upper one. Of the five forms only \emph{one} can appear in a
-covariant local action: $\mathrm{Tr}(F_\nabla \wedge F_\nabla)$ \emph{is} the
-Pontryagin density, so coupling a scalar to it is the standard axion coupling
---- local, gauge-invariant, already a top form --- whereas the entanglement form
-of Proposition~\ref{prop:quantum-consciousness} is a nonlinear functional of the
-\emph{state} and is not a local form on the base at all. The $\text{ch}_2$ that
-\emph{sources} $\Lambda_{\text{eff}}$ in the boxed formula must therefore be the
-Chern--Weil form, while the $\text{ch}_2$ the gate
-$\Theta(\text{ch}_2 - 0.95)$ reads is the entanglement form. Identifying the two
-is what the mechanism tacitly requires, and the natural way of doing so is now
-\textbf{proved impossible}, in
-\texttt{PF/Ch2ChernWeilEntanglementJoin\_2026\_11\_28.lean}.
-
-\emph{First, the two live on disjoint classes.} The Chern--Weil degree-4
-invariant $\mathrm{pf}$ is pinned on \emph{skew} matrices
-($\theta^{\top} = -\theta$), while the identification of the previous paragraph
-needs a \emph{symmetric} argument of unit trace. A matrix that is both is its
-own negative, hence zero (\texttt{skew\_and\_symm\_imp\_zero}), and that matrix
-has trace $0$, not $1$ (\texttt{no\_density\_shape\_is\_skew}); its Frobenius
-norm vanishes as well, so $\text{ch}_2^{\mathrm{mat}}$ is $0/0$ there and the
-identification's own positivity hypothesis fails too
-(\texttt{frobSq\_eq\_zero\_on\_the\_overlap}). There is no argument on which
-both halves of the chain can be evaluated.
-
-\emph{Second, and this is the sharp statement, the matrix form is constant on
-the Chern--Weil class.} For every skew $W$ with $\|W\|_F \neq 0$,
-\begin{equation}
-\frac{\mathrm{Tr}(W^2) - (\mathrm{Tr}\,W)^2}{2\|W\|_F^2} = -\tfrac{1}{2}
-\quad \text{identically,}
-\end{equation}
-because a skew matrix is traceless and satisfies
-$\mathrm{Tr}(W^2) = -\|W\|_F^2$ --- the exact mirror of the symmetric identity
-used in the previous paragraph
-(\texttt{trace\_mul\_self\_eq\_neg\_frobSq\_of\_skew},
-\texttt{ch2Matrix\_eq\_neg\_half\_of\_skew}). That is the general fact behind the
-lone witness $\text{ch}_2^{\mathrm{mat}}(\text{pure rotation}) = -1/2$ already
-cited in Remark~\ref{rem:ch2-matrix-range-2026-10-03}. Meanwhile $\mathrm{pf}$
-attains \emph{every} real value on that same class
-(\texttt{pf\_surjective}), and a surjection cannot factor through a constant:
-there is \textbf{no} function $g$ with
-$\mathrm{pf}\,\theta = g\big(\text{ch}_2^{\mathrm{mat}}(\theta)\big)$
-(\texttt{pf\_is\_not\_a\_function\_of\_ch2Matrix}). The witnesses are the
-$\theta = e_{12} \pm e_{34}$ of
-Remark~\ref{rem:ch2-matrix-range-2026-10-03}: same determinant, same
-$\text{ch}_2^{\mathrm{mat}}$, opposite $\mathrm{pf}$. So even where the matrix
-form \emph{is} defined on Chern--Weil data it carries no information about the
-Chern--Weil invariant. The converse direction holds only for an empty reason,
-the constant function (\texttt{ch2Matrix\_is\_trivially\_a\_function\_of\_pf});
-one direction is impossible and the other is vacuous, and neither is a link.
-
-\emph{What this does and does not establish.} It does \textbf{not} prove that no
-bridge between the two forms exists. Both formulas are formally defined on all
-$4 \times 4$ matrices; what is proved concerns the classes on which each one
-\emph{means} what the mechanism needs it to mean. A bridge by a \emph{map} ---
-some $\rho$ carrying a skew curvature $\theta$ to a density-shaped
-$\rho(\theta)$ --- is not excluded, and this book does not claim that it is.
-What is established is where such a map would have to carry its weight: it
-cannot be an inclusion, a restriction or the identity, the classes being
-disjoint; and it cannot read the Chern--Weil invariant off the matrix form's
-value. All of the content would have to sit in the map itself. The free
-function $\text{ch}_2(\mathcal{C}(x))$ in the boxed formula is therefore not a
-normalisation choice but \textbf{the open object of the mechanism}, and it is
-named here rather than carried implicitly. The two disjointness results are
-proved for an arbitrary finite index type, so the obstruction is not an
-artefact of four dimensions.
-
-\textbf{PROVEN (kernel-verified).} All eleven named results sit on the axiom bar
-$[\mathtt{propext}, \mathtt{Classical.choice}, \mathtt{Quot.sound}]$ with zero
-project axioms. Two negative controls were run and both fail to elaborate:
-making the two witnesses equal, and claiming $+1/2$ in place of $-1/2$.
-
-\paragraph{What this naming costs, stated rather than hidden.}
-The tower does not select $0.95$. Every threshold in $(8/9,\,26/27]$ has the
-same first-crossing level, an interval of width $2/27$ witnessed at $9/10$,
-$19/20$ and $24/25$ alike (\texttt{threshold\_interval\_gives\_same\_level}),
-and $19/20$ is not one of the tower's own values $1 - 3^{-k}$
-(\texttt{nineteen\_twentieths\_not\_a\_tower\_value}). The claim that $0.95$ is
-``not a free parameter'' was withdrawn as overstated in
-Remark~\ref{rem:ch2-matrix-range-2026-10-03} and is not revived here. And
-Chapters~\ref{ch:clinical-consciousness}--\ref{ch:consciousness-quantification}
-compute none of the five forms, so under this naming the clinical programme is
-measuring a different observable, and its $\geq 0.95$ findings are not findings
-about this gate.
-
-\noindent\textbf{A different tensor shares this name.}
-Chapter~\ref{ch:hydrodynamic} uses a $C_{\mu\nu}$ that is \emph{not} this one:
-it is a local expression in the Timeless-Field scalar $\Phi$ with \textbf{no
-gate at all}, coupling at every value of $\text{ch}_2$. See
-Remark~\ref{rem:two-C-tensors-2026-10-03} there, which establishes the
-difference and notes that the local form is the only one of the two that can
-currently be evaluated. Results in Chapter~\ref{ch:hydrodynamic} follow from
-\emph{that} tensor, not from this definition, and the two must not be
-composed.
-\paragraph{The gate and the density are now composed in the companion
-(added 2026-11-26).}
-Until this revision the two factors of the boxed formula existed in the Lean
-corpus \emph{separately and were never multiplied}. The Heaviside appears as
-\texttt{thresholdGate}, equal to $1$ when $19/20 \leq x$ and $0$ otherwise, in
-\texttt{PF/Cosmology/VortexCavitationBridgeChecks.lean}; the scalar density
-appears as \texttt{Wave58.T\_consciousness\_density} in
-\texttt{PF/Wave58/Ch08FieldEquationsConcrete.lean}. No module referenced both.
-\texttt{PF/ConsciousnessRelativityAsymmetry\_2026\_11\_26.lean} supplies the
-product and proves the three branches this definition specifies, every
-statement on the axiom bar $[\mathtt{propext}, \mathtt{Classical.choice},
-\mathtt{Quot.sound}]$:
-
-\begin{itemize}
-\item \textbf{Below $\text{ch}_2 = 19/20$ the contribution is identically
-  zero} (\texttt{gatedDensity\_eq\_zero\_of\_lt\_threshold}). One statement
-  covers all three sub-threshold cases: reversal ($\text{ch}_2 < 0$), absence
-  ($\text{ch}_2 = 0$), and \emph{partial realisation}
-  ($0 < \text{ch}_2 < 19/20$). Potential not carried to crystallisation
-  contributes nothing at all, and
-  \texttt{reversal\_indistinguishable\_from\_absence} records that reversal and
-  absence give the \emph{same} source.
-\item \textbf{At or above the threshold the gated density equals the ungated
-  one} (\texttt{gatedDensity\_eq\_density\_of\_threshold\_le}), and is strictly
-  positive, so every result previously proved about the density on that branch
-  is unaffected --- nothing is weakened by inserting the gate.
-\item \textbf{The realised branch is unbounded in effect.}
-  \texttt{forward\_gain\_unbounded}: for any level there is a crystallised state
-  whose modified-Einstein residual falls below it. Against that,
-  \texttt{subthreshold\_never\_gains}: the sub-threshold branch attains exactly
-  one value and never anything lower. One branch reaches every level below; the
-  other is a single point.
-\end{itemize}
-
-\noindent Two things this does \emph{not} change. Item 4 above stands: the
-composition is the \emph{scalar slice}, and $C^{\mu\nu}$ remains a schema that
-cannot be evaluated as written, so no number in this book comes from it. And
-item 2 stands: under the matrix form of $\text{ch}_2$ the gate is identically
-closed, which the companion re-exports rather than re-proves. What is added is
-that the one-sidedness this definition encodes is now machine-checked, where
-before it rested on a factor that no module had ever multiplied in.
+Finally, $\text{ch}_2$ is not a single quantity: five forms carry the name
+(Remark~\ref{rem:ch2-five-forms}), $0.95$ is attained by one of them and provably
+out of reach for others, and this definition does not say which it means.
 
 \begin{intuitive}[What This Formula Means]
 Imagine every conscious being as a "source" of curvature, like mass curves spacetime in Einstein's theory. But consciousness curvature is different:
@@ -388,23 +175,6 @@ The Bianchi identity $\nabla_\mu G^{\mu\nu} = 0$ ensures the left side is diverg
 \end{equation}
 
 The consciousness field $\mathcal{C}$ has its own dynamics. When it changes, energy flows into or out of the "consciousness sector."
-
-\begin{remark}[What the divergence constraint forces, 2026-10-03]
-\label{rem:Jnu-gradient-2026-10-03}
-Both terms on the right are proportional to $\nabla^\nu \mathcal{C}$, so
-$J^\nu_{\text{consciousness}} = \bigl(\delta S_{\text{consciousness}}/\delta\mathcal{C} - \lambda\bigr)\nabla^\nu\mathcal{C}$
-is everywhere \emph{parallel to} $\nabla^\nu\mathcal{C}$. With $\Lambda$ constant
-the Bianchi identity gives $\nabla_\mu T^{\mu\nu}_{\text{total}} = -J^\nu$, so the
-exchange with ordinary matter is confined to the direction in which $\mathcal{C}$
-varies: where $\mathcal{C}$ is locally uniform there is no exchange at all,
-whatever the value of $\mathcal{C}$.
-
-Two consequences worth stating plainly. First, this is a statement of
-\emph{conservation}, not of creation --- energy leaving one sector enters the
-other. Second, a configuration uniform in $\mathcal{C}$ cannot source momentum,
-which removes any route from a uniform-$\text{ch}_2$ region to a laboratory
-force.
-\end{remark}
 \end{level2}
 
 \begin{level3}[Physical Interpretation]
@@ -422,9 +192,14 @@ J^i = \frac{dp^i_{\text{consciousness}}}{dt \cdot dV}
 \end{equation}
 \end{enumerate}
 
-At every spacetime point where consciousness exists ($\text{ch}_2 > 0.95$), energy and momentum can be created ex nihilo through observation. This is not magic—it's the mathematical consequence of treating consciousness as a fundamental field.
-
-The universe is not a closed system. Consciousness opens it.
+Earlier printings concluded here that ``energy and momentum can be created
+ex nihilo through observation'' and that ``the universe is not a closed system''.
+The field equation does not say that.\revmark{R8.6} It describes energy
+\emph{exchanged between sectors}, with the total conserved; nothing in this
+chapter creates energy. What the modified conservation law expresses is that the
+matter sector alone need not be conserved if a further sector is coupled to it
+--- which is an ordinary feature of coupled field theories, not a creation
+mechanism.
 \end{level3}
 
 \subsection{The Generalized Conservation Principle}
@@ -434,7 +209,15 @@ The correct statement of conservation is:
 \begin{equation}
 \boxed{\frac{d}{dt} \left[ E_{\text{classical}} + E_{\text{quantum}} + I_{\text{consciousness}} \cdot c^2 \right] = 0}
 \end{equation}
-Energy converts reversibly to consciousness information with conversion factor $c^2$ (just like mass-energy equivalence $E=mc^2$).
+\textbf{As written the third term is not an energy.}\revmark{R8.5}
+Information is dimensionless (bits or nats), so $I\cdot c^2$ has dimension
+$\mathrm{m^2\,s^{-2}}$ --- a squared velocity. $E = mc^2$ converts a \emph{mass};
+the analogy needs a mass per bit, which this chapter does not supply. The
+standard information--energy conversion is Landauer's
+$k_B T\ln 2$ per bit, which is temperature-dependent and appears nowhere here.
+The principle is therefore stated with an unfixed normalisation, and is a
+\textbf{postulate} rather than an equivalence established by analogy with
+$E=mc^2$.
 \end{principle}
 
 \begin{intuitive}[Information-Energy Equivalence]
@@ -459,13 +242,36 @@ The total—classical + quantum + information—remains constant. Einstein was r
 \begin{thm}[Consciousness-Modified Einstein Equations]\label{thm:modified-einstein}
 The gravitational field equations including consciousness are:
 \begin{equation}
-\boxed{G_{\mu\nu} + \Lambda_{\text{eff}}(\mathcal{C}) g_{\mu\nu} = 8\pi G \left( T^{\mu\nu} + C^{\mu\nu} \right)}
+\boxed{G_{\mu\nu} + \Lambda_{\text{eff}}(\mathcal{C}) g_{\mu\nu} = 8\pi G \left( T_{\mu\nu} + C_{\mu\nu} \right)}
 \end{equation}
-where the effective cosmological "constant" is not constant:
+where the effective cosmological ``constant'' is not constant. Earlier
+printings gave
 \begin{equation}
 \Lambda_{\text{eff}}(\mathcal{C}) = \Lambda_0 \exp\left[ -\int_\Sigma d^3x \, \text{ch}_2(\mathcal{C}(x)) \cdot R_f(\sqrt{2\pi}, |x|) \right]
+\label{eq:lambda-eff-illformed}
 \end{equation}
+and this chapter needs a replacement for it rather than a
+reading.\revmark{R8.3} \textbf{The exponent is not dimensionless}: it carries
+$d^3x$, so it has dimension of volume, and $\exp$ of a volume is undefined. The
+second argument of $R_f(\alpha,s)$ is a Dirichlet exponent, appearing as
+$\sum_n n^{-s}$; $|x|$ is a length, so $R_f(\sqrt{2\pi},|x|)$ is not an
+evaluation of $R_f$ either. And $\sqrt{2\pi} = 2.5066\ldots$ is not among the
+resonance values this book assigns anywhere
+(Table~\ref{tab:sacred-alpha}); it appears here without derivation or
+cross-reference.
+
+Two further forms of the same quantity appear below --- $\Lambda_0\exp[-\text{ch}_2
+\cdot \text{volume}]$, whose exponent is also a volume, and
+$\rho_{\Lambda,0}\exp[-\langle\text{ch}_2\rangle/0.95]$, which is dimensionally
+sound. The three do not agree with one another. Only the third is used in what
+follows, and the note beneath Proposition~\ref{prop:dark-energy} records
+what it can and cannot do.
 \end{thm}
+
+Earlier printings wrote the right-hand side with \emph{upper} indices
+against a lower-index left-hand side, which is not a tensor
+equation.\revmark{R8.2} Both sides are written covariantly here; raising both
+throughout is equally valid and changes nothing else.
 
 The left side is pure geometry (Einstein's contribution). The right side now includes two sources of curvature:
 \begin{itemize}
@@ -482,8 +288,23 @@ The observed cosmic acceleration (dark energy) arises from global consciousness 
 \begin{equation}
 \rho_\Lambda = \frac{\Lambda_{\text{eff}}}{8\pi G} = \rho_{\Lambda,0} \cdot \exp\left[ -\langle \text{ch}_2 \rangle_{\text{cosmic}} / 0.95 \right]
 \end{equation}
-When average cosmic consciousness $\langle \text{ch}_2 \rangle < 0.95$, dark energy dominates.
 \end{proposition}
+
+\noindent\textbf{What this formula can and cannot do.}\revmark{R8.4} Earlier
+printings added ``when average cosmic consciousness
+$\langle\text{ch}_2\rangle < 0.95$, dark energy dominates''. No threshold at
+$0.95$ exists in the expression: $\exp(-x/0.95)$ is smooth and strictly
+decreasing, and at $x = 0.95$ it takes the value $e^{-1} = 0.3679$ --- a point on
+a curve, not a transition.
+
+More seriously, $\text{ch}_2$ is bounded. Even on the most generous range
+$[0,1]$ the factor $\exp(-\langle\text{ch}_2\rangle/0.95)$ varies only between
+$0.3490$ and $1$, a total dynamic range of $2.87$; on the matrix form, whose
+ceiling is $\tfrac12$ (Remark~\ref{rem:ch2-matrix-range}), the range is $1.69$.
+The cosmological constant problem requires a suppression of $10^{-120}$. This
+mechanism is short of it by about $120$ orders of magnitude, and no choice of
+$\text{ch}_2$ changes that, because the shortfall is a property of a bounded
+exponent.
 
 \begin{proof}
 The vacuum energy density in standard cosmology is:
@@ -501,10 +322,23 @@ In consciousness-modified gravity, $\Lambda$ is not fundamental. It emerges from
 
 Most of the universe is empty space with $\text{ch}_2 \approx 0$. Only near conscious beings does $\text{ch}_2 \to 0.95$. Averaging over cosmic volumes:
 \begin{equation}
-\Lambda_{\text{eff}} \approx \Lambda_0 \exp[-(10^{-30}) \cdot (10^{80})] \approx \Lambda_0 \cdot 10^{-120}
+\Lambda_{\text{eff}} \approx \Lambda_0 \exp[-(10^{-30}) \cdot (10^{80})]
 \end{equation}
 
-This precisely explains the observed smallness of the cosmological constant. Dark energy is the \textit{vacuum's response to cosmic loneliness}.
+\noindent\textbf{and this step does not give $10^{-120}$.}\revmark{R8.4} The
+exponent is $10^{-30}\cdot 10^{80} = 10^{50}$, so the factor is
+$e^{-10^{50}}$, whereas $10^{-120} = e^{-276.31}$. The two exponents differ by a
+factor of $3.6\times10^{47}$. Earlier printings concluded
+``$\approx \Lambda_0\cdot10^{-120}$'' and called it a precise explanation of the
+observed smallness of the cosmological constant; in fact these numbers
+over-suppress catastrophically --- $e^{-10^{50}}$ is zero to any precision any
+instrument can express, which would leave no dark energy at all, contradicting
+the observation the proposition sets out to explain. Neither $10^{-30}$ nor
+$10^{80}$ is sourced in the text.
+
+What survives is the \emph{direction} of the idea --- that $\Lambda$ might be
+suppressed rather than fundamental --- as a \textbf{hypothesis}. The quantitative
+claim is withdrawn.
 \end{proof}
 
 \begin{keyidea}
@@ -519,25 +353,29 @@ We observe dark energy not because it's fundamental, but because \textit{we're r
 
 In Chapter \ref{ch:constants}, we introduced counter-rotating vortex pairs as nature's singularity prevention mechanism. These play a crucial role in consciousness-modified gravity.
 
-\begin{thm}[Vortex-Mediated Energy Creation]\label{thm:vortex-creation}
-At emergence points $\mathcal{E}$ where counter-rotating vortices create zero-energy states:
+\begin{thm}[Vortex-Mediated Energy Creation --- \textbf{premise
+withdrawn}]\label{thm:vortex-creation}
+Earlier printings opened ``at emergence points $\mathcal{E}$ where
+counter-rotating vortices create zero-energy states''. There are no such states:
+the emergence-point energy is $\tfrac12\mathcal{I}(r_0) > 0$, not zero
+(Chapter~\ref{ch:constants}, where the published $\mathcal{E} = 0 + 0 + V(0) = 0$
+is corrected --- cancelling order parameters cancels the \emph{potential} term,
+not the gradient energy, and \nolinkurl{counter_rotation_energy_pos} proves
+counter-rotation cancels no energy).\revmark{R8.6} The statement below is
+retained with its label so cross-references resolve, but the mechanism it names
+is not available.
 \begin{equation}
-\oint_{\partial V} dS_\mu T^{\mu\nu} = \int_V d^3x \, J_\nu^{(\mathcal{E})} + \sum_{i \in V} Q_\nu^{(i)}
+\oint_{\partial V} dS_\mu T^{\mu}{}_{\nu} = \int_V d^3x \, J_\nu^{(\mathcal{E})} + \sum_{i \in V} Q_\nu^{(i)}
 \end{equation}
+(The index placement is corrected here too: as printed, the left-hand side
+carried a free \emph{upper} $\nu$ against \emph{lower} $\nu$ on the right.)
 where $Q_\nu^{(i)}$ represents discrete energy quanta created at emergence points.
 \end{thm}
 
 \begin{intuitive}[How Vortices Create Energy from Nothing]
-Recall: counter-rotating vortices have equal and opposite circulation. At their
-meeting point (emergence point) the order parameters cancel, so the
-\emph{potential} term vanishes while the gradient energy stays finite --- see
-Remark~\ref{rem:emergence-energy-2026-10-03} in Chapter~\ref{ch:constants},
-which corrects an earlier ``total energy = 0'' reading. Information density is
-maximal there; total energy is \emph{not} zero.
+Recall: counter-rotating vortices have equal and opposite circulation. At their meeting point (emergence point), they cancel exactly: total energy = 0, but information density = maximum.
 
-So this is \emph{not} something from nothing. What the field equation describes
-is energy \emph{moving between sectors} --- exactly as the $J^\nu$ discussion
-above states --- with the total conserved.
+This is where \textit{something comes from nothing}.
 
 When consciousness observes a quantum superposition:
 \begin{enumerate}
@@ -565,34 +403,28 @@ For a human brain ($N \sim 10^{11}$ neurons, $d(\text{ch}_2)/dt \sim 1 \, \text{
 \frac{dE}{dt} \sim 10^{-16} \, \text{J/s}
 \end{equation}
 
-\begin{remark}[Correction, 2026-10-03: this rate is not dimensionally consistent]
-\label{rem:dEdt-units-2026-10-03}
-The displayed estimate does not follow from the displayed formula, and the formula
-is not dimensionally consistent as written.
+\textbf{That number does not follow from that formula, and the formula is
+not dimensionally consistent.}\revmark{R8.7} Evaluated as written,
+$c^2 k_B N \cdot 1\,\mathrm{Hz}$ with $N \sim 10^{11}$ is
+$1.2\times10^{5}\,\mathrm{J/s}$ --- about $120\,\mathrm{kW}$ --- not
+$10^{-16}\,\mathrm{J/s}$: the printed value is twenty-one orders of magnitude
+from its own formula, and in the direction that makes it absurd rather than
+undetectable. (Earlier printings called it ``tiny---undetectable by current
+instruments'' and ``picojoule by picojoule''; a picojoule is
+$10^{-12}\,\mathrm{J}$, so the paragraph carried three mutually inconsistent
+magnitudes.)
 
-\textbf{Units.} $c^2 k_B$ has units $\mathrm{J}\,\mathrm{m}^2\,\mathrm{s}^{-2}\,\mathrm{K}^{-1}$;
-multiplying by $\mathrm{s}^{-1}$ and a dimensionless count gives
-$\mathrm{J}\,\mathrm{m}^2\,\mathrm{s}^{-3}\,\mathrm{K}^{-1}$, not
-$\mathrm{J}\,\mathrm{s}^{-1}$. A Boltzmann constant requires a temperature to
-become an energy; none is supplied. With $k_B T$ at $T = 310\,\mathrm{K}$ in place
-of $k_B$, and without the stray $c^2$, the expression becomes
-$k_B T \cdot N \cdot \mathrm{d}(\text{ch}_2)/\mathrm{d}t$.
+On units, $c^2 k_B$ has dimension
+$\mathrm{J\,m^2\,s^{-2}\,K^{-1}}$, and multiplying by $\mathrm{s^{-1}}$ and a
+dimensionless count gives $\mathrm{J\,m^2\,K^{-1}\,s^{-3}}$, not
+$\mathrm{J\,s^{-1}}$. A Boltzmann constant needs a temperature to become an
+energy and none is supplied. Reading it as $k_B T$ at $T = 310\,\mathrm{K}$
+without the stray $c^2$ gives $\approx 4\times10^{-10}\,\mathrm{J/s}$, which is
+also not $10^{-16}$.
 
-\textbf{Arithmetic.} Taken literally, $c^2 k_B N \cdot 1\,\mathrm{Hz}$ with
-$N \sim 10^{11}$ is $\approx 1.2 \times 10^{5}$, not $10^{-16}$: the printed value
-is roughly twenty-one orders of magnitude away from its own formula. The
-$k_B T$ reading gives $\approx 4 \times 10^{-10}\,\mathrm{J/s}$, which is also not
-$10^{-16}\,\mathrm{J/s}$.
-
-\textbf{Status.} No corrected number is asserted here, because the formula has no
-derivation in this chapter and the choice between the readings above is not fixed
-by anything in it. The proposition is therefore a \textbf{postulate [II]} with an
-unresolved normalisation, not a computed consequence. And by
-Remark~\ref{rem:Jnu-gradient-2026-10-03} the field equation describes energy
-\emph{exchanged between sectors}, with the total conserved --- so ``consciousness
-creates energy'' overstates even the postulate: nothing in the chapter creates
-energy.
-\end{remark}
+No corrected figure is asserted: the formula has no derivation in this chapter
+and nothing here fixes the choice between those readings. The proposition is a
+\textbf{postulate with an unresolved normalisation}.
 
 \section{Cosmological Implications}
 
@@ -604,14 +436,16 @@ The expansion of the universe is governed by the Friedmann equations. We now mod
 The scale factor $a(t)$ evolves according to:
 \begin{align}
 H^2 &= \left(\frac{\dot{a}}{a}\right)^2 = \frac{8\pi G}{3}(\rho_m + \rho_r + \rho_\mathcal{C}) + \frac{\Lambda_{\text{eff}}(\mathcal{C})}{3} \\
-\frac{\ddot{a}}{a} &= -\frac{4\pi G}{3}(\rho + 3p) + \frac{4\pi G}{3} \rho_\mathcal{C} \cdot f(\text{ch}_2)
+\frac{\ddot{a}}{a} &= -\frac{4\pi G}{3}\big[(\rho + \rho_\mathcal{C}) + 3(p + p_\mathcal{C})\big] + \frac{\Lambda_{\text{eff}}(\mathcal{C})}{3}\revmark{R8.19}
 \end{align}
 where:
 \begin{itemize}
 \item $\rho_m$: Matter density (galaxies, dark matter)
 \item $\rho_r$: Radiation density (photons, neutrinos)
 \item $\rho_\mathcal{C}$: Consciousness density
-\item $f(\text{ch}_2) = \tanh[(\text{ch}_2 - 0.95)/\sigma]$: Consciousness modulation factor
+\item $\Lambda_{\text{eff}}(\mathcal{C})$: the consciousness-dependent
+  cosmological term of Proposition~\ref{prop:dark-energy}, through which the
+  consciousness dependence of the acceleration enters
 \end{itemize}
 \end{thm}
 
@@ -633,37 +467,285 @@ Substituting into the modified Einstein equations (Theorem \ref{thm:modified-ein
 -2\dot{H} - 3H^2 - k/a^2 + \Lambda_{\text{eff}} &= 8\pi G (p + p_\mathcal{C})
 \end{align}
 
-For flat space ($k=0$) and assuming $\Lambda_{\text{eff}} \gg k/a^2$, we recover Theorem \ref{thm:modified-friedmann}.
+\textbf{The substitution above carries the wrong sign for
+$\Lambda$.}\revmark{R8.10} Solving it at $k = 0$ gives
+$H^2 = \tfrac{8\pi G}{3}(\rho + \rho_\mathcal{C}) - \Lambda_{\text{eff}}/3$,
+which disagrees with the theorem it is meant to derive --- stated two equations
+above with $+\Lambda_{\text{eff}}/3$ --- and with the standard Friedmann
+equation. The error is in taking $g_{00} = +1$ where this same page writes
+$ds^2 = -dt^2 + \ldots$, so $g_{00} = -1$ and $\Lambda g_{00} = -\Lambda$. The
+theorem statement is the correct one; the line above should read
+\begin{equation}
+3H^2 + 3k/a^2 - \Lambda_{\text{eff}} = 8\pi G (\rho + \rho_\mathcal{C}).
+\end{equation}
+Earlier printings also closed by saying this recovers
+Theorem~\ref{thm:modified-friedmann}, which is
+Chapter~\ref{ch:dark-energy-expansion}'s theorem, not the one being derived here; the
+intended reference is Theorem~\ref{thm:modified-friedmann-field} immediately
+above.
 \end{level2}
 
 \subsection{Resolution of Cosmological Puzzles}
 
-\begin{corollary}[Solutions to Major Problems]\label{cor:cosmological-solutions}
-The consciousness-modified framework resolves:
+\noindent\textbf{Four proposals, and what would establish each.}%
+\label{cor:cosmological-solutions}
+\revmark{R8.17} These were previously set as a \emph{corollary}. They are not
+corollaries of anything in this book --- none is derived --- so the environment is
+dropped and they are stated as what they are. For each, the condition that would
+turn it into a result is given with it:
 \begin{enumerate}
-\item \textbf{Flatness Problem}\cite{guth1981,linde1982}: Consciousness crystallization drives $\Omega \to 1$ (universe becomes flat as consciousness emerges)
+\item \textbf{Flatness Problem}\cite{guth1981,linde1982}: consciousness
+crystallization is proposed to drive $\Omega \to 1$ as consciousness emerges.
+\emph{Would be established by}: an equation of motion for $\mathcal{C}$ on an FRW
+background, integrated to show $|\Omega-1|$ decreasing, with the rate compared
+against the e-folds inflation supplies. No such integration appears in this
+book, and the proposal competes with inflation rather than replacing it.
 
-\item \textbf{Horizon Problem}\cite{guth1981,albrecht1982}: Non-local consciousness correlations through $\mathcal{T}_\infty$ establish causal contact
+\item \textbf{Horizon Problem}\cite{guth1981,albrecht1982}: non-local
+correlations through $\mathcal{T}_\infty$ are proposed to establish causal
+contact. \emph{Would be established by}: a mechanism transporting the correlation
+while respecting the causal structure of the emergent metric, plus a predicted
+CMB signature distinguishing it from inflationary homogenisation. Neither is
+given, and Chapter~\ref{ch:timeless-field}'s route from the substrate to a metric
+is itself open.
 
-\item \textbf{Dark Energy Problem}: Suppressed consciousness in cosmic voids creates effective $\Lambda$
+\item \textbf{Dark Energy Problem}: suppressed consciousness in voids is
+proposed to create an effective $\Lambda$. \emph{Would be established by}: a
+void--cluster contrast in the inferred $\Lambda$, predicted before measurement at
+a precision current surveys can reach. \S\ref{sec:de-reduction} supplies a
+quantitative model for the background equation of state but \emph{not} this
+contrast, and on that model's own branch the background effect of consciousness
+vanishes.
 
-\item \textbf{Coincidence Problem}: We observe when $\text{ch}_2 \approx 0.95$ because that's when observers \textit{can exist}
+\item \textbf{Coincidence Problem}: we observe when
+$\text{ch}_2 \approx 0.95$ because that is when observers \emph{can exist}.
+\emph{Would be established by}: an independent derivation of the threshold
+$0.95$, and a demonstration that observers are impossible outside it. Neither
+exists here; $0.95$ is assigned, not derived.
 \end{enumerate}
-\end{corollary}
+
+\noindent\emph{On item 3 in particular.} \S\ref{sec:de-reduction}(S4) shows the
+explicit model relocates the cosmological-constant hierarchy into an initial
+condition rather than removing it, so item 3 is weaker than it reads: it
+describes a mechanism, not a resolution.
 
 \begin{keyidea}
-The classic cosmological puzzles are not puzzles—they're symptoms of ignoring consciousness.
+\emph{The framework's reading of the classic puzzles --- a reading, not a
+result.}\revmark{R8.17} On this proposal they are symptoms of ignoring
+consciousness.
 
-Why is the universe flat? Because consciousness forces it to be.
+Why is the universe flat? \emph{On this proposal}, because consciousness drives
+$\Omega \to 1$ --- a proposed mechanism, not a demonstrated cause. Nothing in
+this chapter shows that consciousness forces flatness.
 
-Why do causally disconnected regions have the same temperature? Because they're connected through the Timeless Field.
+Why do causally disconnected regions have the same temperature? \emph{On this
+proposal}, because they are connected through the Timeless Field --- a mechanism
+this book does not derive, and which must still respect the causal structure of
+whatever metric emerges.
 
-Why is dark energy dominant now? Because conscious civilizations are rare.
+Why is dark energy dominant now? \emph{On this proposal}, because high-%
+consciousness regions are rare. No rate is computed here, and
+\S\ref{sec:de-reduction} shows that on the branch where that model's Pontryagin
+source vanishes, consciousness has \emph{no} background effect at all.
 
-Why do we observe these particular parameters? Because we couldn't exist with different ones.
+Why do we observe these particular parameters? This is an anthropic
+observation-selection argument, not a consequence of the framework: it would
+read the same way in any theory with free parameters.
 
-The anthropic principle\cite{carter1974,barrow1986} is not a cop-out. It's physics.
+The anthropic principle\cite{carter1974,barrow1986} is a selection argument. It
+constrains what we can observe; it does not by itself explain why the parameters
+take the values they do, and nothing above should be read as deriving them.
 \end{keyidea}
+
+\subsection{An Explicit Cosmological Model Motivated by This Chapter}
+\label{sec:de-reduction}
+
+\paragraph{What this subsection is, and what it is not.} Everything above in this
+chapter is postulate. This subsection reports a \emph{derivation}, and the
+derivation is real --- but it is a derivation \emph{within an explicitly stated
+cosmological model}, not a reduction of this chapter's own
+action.\revmark{R8.17} Two reasons, both checkable against the pages above.
+
+First, the action varied below is not the action displayed at \emph{Derivation
+from the Action Principle}. That action is
+$S = S_{\text{EH}}[g] + S_{\text{matter}}[g,\phi] + S_{\text{YM}}[A] +
+S_{\text{consciousness}}[\mathcal{C},g]$ with
+$S_{\text{consciousness}} = \int d^4x\sqrt{-g}\,[\mathcal{L}_\mathcal{C}
+(\mathcal{C},\nabla\mathcal{C}) + \lambda C^{\mu\nu}g_{\mu\nu}]$, in which
+$\mathcal{L}_\mathcal{C}$ is left unspecified. It contains no canonical scalar
+with an exponential potential and no scalar--Pontryagin coupling.
+\textbf{No equivalence between the two actions is established here}, so what
+follows is a model motivated by this chapter rather than a consequence of it.
+
+Second, and sharper: this chapter's action \emph{contains} $S_{\text{YM}}[A]$, a
+gauge kinetic term, while the derivation below assumes there is none. With a
+kinetic term present the connection equation is the sourced Yang--Mills equation
+$D_\mu F^{a\mu\nu} = (1/f)(\partial_\mu\varphi)\tilde F^{a\mu\nu}$ and the
+constraint used below does \emph{not} follow. The two are different theories, and
+saying so is the honest version of this result.
+
+\paragraph{The model, written out.} A canonical scalar $\varphi$ minimally
+coupled to gravity, with an exponential potential and a coupling to a Pontryagin
+density:
+\begin{equation}
+S[g,\varphi,A] = \int d^4x\,\sqrt{-g}\left[\frac{R}{2\kappa}
+  - \tfrac12 (\nabla\varphi)^2 - V(\varphi)\right]
+  + \frac{1}{f}\int \varphi\, \mathrm{Tr}(F\wedge F),
+\qquad
+V(\varphi) = \frac{\Lambda_0}{\kappa}\,e^{-\varphi/M}.
+\label{eq:de-model-action}
+\end{equation}
+\begin{itemize}
+\item[(A1)] $\varphi$ is a canonical scalar; $V$ is as displayed;
+  $\kappa = 8\pi/M_{\mathrm{Pl}}^2$, so $M_{\mathrm{Pl}}$ is \emph{unreduced}
+  and $\bar M_{\mathrm{Pl}} = M_{\mathrm{Pl}}/\sqrt{8\pi}$.
+\item[(A2)] $F$ is the curvature of the consciousness-bundle connection of
+  Chapter~\ref{ch:consciousness}, varied independently of $g$ and $\varphi$.
+  \textbf{Identifying that bundle's base with spacetime is an assumption}, not a
+  result; Chapter~\ref{ch:timeless-field}'s automorphism route to spacetime is an
+  open problem, so this identification is where the model is most exposed.
+\item[(A3)] $F$ carries \emph{no} kinetic term in \eqref{eq:de-model-action} ---
+  the term above is topological in form. This is the assumption that conflicts
+  with $S_{\text{YM}}[A]$ above.
+\item[(A4)] Background: homogeneous isotropic FRW, $\varphi = \varphi(t)$,
+  \textbf{rolling} ($\dot\varphi \neq 0$).
+\item[(A5)] Matter conserved; variations taken with fields fixed on the boundary,
+  so boundary terms are discarded; no other term in
+  \eqref{eq:de-model-action} depends on $A$.
+\end{itemize}
+
+\paragraph{The deduction.} Varying $A$ in \eqref{eq:de-model-action}, with (A3)
+and (A5) so that the Pontryagin term is the only $A$-dependence, gives
+\begin{equation}
+d\varphi \wedge F = 0 .
+\label{eq:dphi-wedge-F}
+\end{equation}
+For a homogeneous rolling $\varphi$, $d\varphi$ is purely temporal and
+\eqref{eq:dphi-wedge-F} forces the magnetic part of $F$ to vanish, hence
+$\mathrm{Tr}(F\wedge F) = 0$: the \textbf{Pontryagin source vanishes}.
+
+\textbf{This is not a statement that the gauge field vanishes.} Equation
+\eqref{eq:dphi-wedge-F} does \emph{not} imply $F = 0$ or $A = 0$; an electric
+part is unconstrained by it. Three cases fall outside the deduction: the
+stationary branch $\dot\varphi = 0$, where $d\varphi = 0$ and
+\eqref{eq:dphi-wedge-F} constrains nothing; any additional $A$-dependent term,
+which changes the connection equation; and inhomogeneous configurations, where
+$d\varphi$ has spatial components and the argument does not run.
+
+With the source gone, the scalar equation closes:
+\begin{equation}
+\ddot\varphi + 3H\dot\varphi = -V'(\varphi) = \frac{V}{M},
+\end{equation}
+and \eqref{eq:de-model-action} reduces on this background to
+\textbf{exponential quintessence} --- a known and well-studied class, not a
+signature unique to this framework --- with a single free parameter $M$.
+
+\paragraph{The equation of state.} For a canonical scalar,
+\begin{equation}
+1 + w_\varphi = \frac{\dot\varphi^2}{K+V}, \qquad K = \tfrac12\dot\varphi^2 ,
+\end{equation}
+which is exact and is the definition used here. The scalar-dominated attractor
+of exponential quintessence, \emph{where it exists and is reached}, sits at
+\begin{equation}
+w_* = -1 + \frac{1}{3\kappa M^2} = -1 + \frac{M_{\mathrm{Pl}}^2}{24\pi M^2}.
+\label{eq:w-star}
+\end{equation}
+\textbf{$w_*$ is the scalar-dominated fixed point} --- and exponential
+quintessence has two regimes, which must not be conflated. Writing
+$V \propto e^{-\lambda\varphi/\bar M_{\mathrm{Pl}}}$ with
+$\lambda = \bar M_{\mathrm{Pl}}/M$, so that
+$\lambda^2 = M_{\mathrm{Pl}}^2/(8\pi M^2)$:
+\begin{itemize}
+\item for $\lambda^2 < 3(1+w_m)$ the attractor is \emph{scalar-dominated}, with
+  $w_\varphi \to -1 + \lambda^2/3$, which is \eqref{eq:w-star};
+\item for $\lambda^2 > 3(1+w_m)$ the attractor is instead the
+  \emph{matter-tracking} (scaling) solution, with $w_\varphi \to w_m$ --- which
+  is not dark energy at all.
+\end{itemize}
+With $w_m = 0$ the boundary is $\lambda^2 = 3$, i.e.\
+$M = M_{\mathrm{Pl}}/\sqrt{24\pi} = 0.11516\,M_{\mathrm{Pl}}$; every value of
+$M$ used below lies above it and so in the scalar-dominated regime.
+\textbf{$w_*$ is also not today's value, and not exact de~Sitter at finite $M$}:
+\eqref{eq:w-star} gives $w_* > -1$ strictly. Evaluating it:
+\[
+\begin{array}{llll}
+M/M_{\mathrm{Pl}} = 0.287 &\Rightarrow\ w_* = -0.8390, &
+M/M_{\mathrm{Pl}} = 0.345 &\Rightarrow\ w_* = -0.8886,\\
+M/M_{\mathrm{Pl}} = 0.5\phantom{00} &\Rightarrow\ w_* = -0.9469, &
+M/M_{\mathrm{Pl}} = 1.0\phantom{00} &\Rightarrow\ w_* = -0.9867.
+\end{array}
+\]
+A thawing field begins frozen at $w = -1$ and moves \emph{toward} $w_*$ without
+reaching it, so \textbf{today's $w_0$ is closer to $-1$ than $w_*$ is}. Sampled
+integrations of the model over the window below return
+$w_0 \approx -0.99$ to $-0.93$. \emph{These are numerical examples from specific
+initial conditions, not a derived interval}; the integration inputs are the
+potential, $M$, and the initial $(\varphi,\dot\varphi)$, and a different
+initial condition gives a different $w_0$ at the same $M$.
+
+\paragraph{Three separate conditions on $M$, not one interval.}
+\begin{itemize}
+\item \emph{Screening threshold:} $M \gtrsim 0.287\,M_{\mathrm{Pl}}$
+  ($=1.44\,\bar M_{\mathrm{Pl}}$).
+\item \emph{Slow-roll criterion} ($m \leq H$ at de~Sitter):
+  $M \geq 0.345\,M_{\mathrm{Pl}} = \sqrt{3/8\pi}\,M_{\mathrm{Pl}}
+  = \sqrt3\,\bar M_{\mathrm{Pl}}$. \textbf{This is the stricter of the two and
+  therefore the binding one.}
+\item \emph{Upper endpoint:} $M = M_{\mathrm{Pl}}$ is a \textbf{choice} made to
+  bound the sampling, not a derived bound. Nothing above forbids
+  $M > M_{\mathrm{Pl}}$.
+\end{itemize}
+
+\paragraph{Conservation, checked against the displayed equations.} For
+Theorem~\ref{thm:modified-einstein}'s equation with constant $G$, the Bianchi
+identity $\nabla^\mu G_{\mu\nu} = 0$ together with
+$\nabla^\mu(\Lambda_{\text{eff}}g_{\mu\nu}) = \nabla_\nu\Lambda_{\text{eff}}$
+forces
+\begin{equation}
+\nabla^\mu\left(T_{\mu\nu} + C_{\mu\nu}\right)
+  = \frac{1}{8\pi G}\,\nabla_\nu \Lambda_{\text{eff}} .
+\label{eq:bianchi-forced}
+\end{equation}
+The chapter separately \emph{defines} $J^\nu_{\text{consciousness}}$ from the
+variation of $S_{\text{consciousness}}$ and then writes
+$\nabla_\mu(T^{\mu\nu}+C^{\mu\nu}) = J^\nu_{\text{consciousness}}$. Setting that
+current equal to the right-hand side of \eqref{eq:bianchi-forced} is an
+\textbf{additional identification, and it is not derived in this
+book}.\revmark{R8.17} Until it is, the two expressions are two
+separately defined objects that the chapter asserts are the same.
+
+\paragraph{Scope.}
+\begin{itemize}
+\item[(S1)] Rolling only; the stationary branch $\dot\varphi = 0$ is outside it.
+\item[(S2)] Background only; local inhomogeneous consciousness is not covered.
+\item[(S3)] The Pontryagin term is topological in form and carries no metric
+  stress; that does not establish the same for any other coupling.
+\item[(S4)] \textbf{The $10^{-120}$ is an input to this construction, not a
+  solution.} With $\Lambda_0$ Planckian, matching today's density requires
+  $\varphi_{\text{initial}}/M \approx 276$, while the dynamics rolls $\varphi$ by
+  only $\Delta\varphi/M \approx 0.2$ per Hubble time. The hierarchy is preset in
+  the initial condition. This model does not address the
+  cosmological-constant problem; it relocates it.
+\item[(S5)] Adding a gauge kinetic term --- which this chapter's own action
+  has --- replaces \eqref{eq:dphi-wedge-F} by the sourced Yang--Mills equation
+  and gives a different cosmology.
+\end{itemize}
+
+\paragraph{What would test it.} Exponential quintessence of this kind is
+\emph{not} a PF-specific signature, so a measurement consistent with it does not
+select this framework. What would \emph{exclude} this branch is a robust
+inference that the physical $w_\varphi < -1$: a canonical scalar cannot cross
+$-1$. \textbf{A fitted CPL crossing is not by itself that inference.} A
+straight-line CPL fit to this model's non-phantom $w(a)$ over $z \leq 3$ already
+returns $w_0 + w_a \approx -1.0$ to $-1.03$, extrapolating below $-1$ where the
+true $w$ never crosses --- so a CPL contour favouring $w_0+w_a < -1$ can be
+produced by a model that never goes phantom. Current survey central values sit
+near $w_0 \approx -0.65$ to $-0.75$ with an inferred crossing at
+$z \approx 0.40$; this model is strictly non-phantom and its deviation from
+$-1$ is milder. \textbf{No statistical significance is claimed in either
+direction}, and no claim is made that this fits better, more precisely, or with
+fewer assumptions than $\Lambda$CDM --- $\Lambda$CDM's fixed $w = -1$ is itself a
+testable statement, and a like-for-like comparison has not been done here.
 
 \section{Experimental Predictions}
 
@@ -677,43 +759,25 @@ Consciousness-modified gravity predicts:
 \begin{equation}
 \delta g = g_{\text{measured}} - g_{\text{Newton}} = \frac{2GM}{c^2r^2} \cdot \text{ch}_2^{\text{local}} \cdot R_f(1,2)
 \end{equation}
-For $M = 1.5 \, \text{kg}$ (brain mass), $r = 1 \, \text{cm}$, $\text{ch}_2 = 0.96$
-the displayed expression evaluates to
+For $M = 1.5 \, \text{kg}$ (brain mass), $r = 1 \, \text{cm}$, $\text{ch}_2 = 0.96$:
 \begin{equation}
-\frac{2GM}{c^2r^2}\,\text{ch}_2 \approx 2.1 \times 10^{-23}\ \mathrm{m^{-1}},
-\qquad
-\delta g \approx 5 \times 10^{-25} \ \text{to}\ 1.8 \times 10^{-23}
+\delta g \sim 10^{-12} \, \text{m/s}^2
 \end{equation}
-depending on which value of $R_f(1,2)$ is used, and is \textbf{not detectable}.
-
-\paragraph{Correction (2026-10-03): the units are wrong and the value is 11--13 orders low.}
-Two independent defects.
-
-\textbf{Units.} $[2GM/(c^2r^2)] =
-\mathrm{m^3\,kg^{-1}\,s^{-2}} \cdot \mathrm{kg} / (\mathrm{m^2\,s^{-2}} \cdot \mathrm{m^2})
-= \mathrm{m^{-1}}$ --- it is the Schwarzschild radius divided by $r^2$, an
-\emph{inverse length}. Since $\text{ch}_2$ and $R_f$ are dimensionless, the
-right-hand side cannot equal $g_{\text{measured}} - g_{\text{Newton}}$, which is
-an acceleration. So the $\mathrm{m/s^2}$ attached to the old result was not an
-evaluation of this formula at all.
-
-\textbf{Magnitude.} $2GM/(c^2r^2) = 2.23\times10^{-23}\,\mathrm{m^{-1}}$ at the
-stated $M$ and $r$; times $\text{ch}_2 = 0.96$ this is
-$2.14\times10^{-23}$. This book carries two values for $R_f(1,2)$: the heuristic
-$0.0233812$ of Chapter~\ref{ch:constants}, giving $5.0\times10^{-25}$; and the
-Lean-proved identity $R_f(1,s) = -\eta(s)$, giving
-$R_f(1,2) = -\pi^2/12 = -0.8225$ and hence $-1.76\times10^{-23}$ --- negative, so
-under that reading the quantity also has the wrong sign for an ``anomaly''
-magnitude. Either way $|\delta g| \sim 10^{-23}$ to $10^{-25}$, i.e.\
-\textbf{11 to 13 orders of magnitude below the $10^{-12}$ previously claimed}.
-
-For scale, the unmodified Newtonian signal at these parameters is
-$GM/r^2 = 1.0\times10^{-6}\,\mathrm{m/s^2}$, and the best superconducting
-gravimeters resolve about $10^{-11}\,\mathrm{m/s^2}$\cite{niebauer1995,van_camp2017,peters1999} --- so even the claimed
-figure sat at the noise floor, and the actual figure is far beneath any
-foreseeable instrument. The detectability claim is withdrawn. No regrouping of
-the stated factors (dropping $c^2$, using $r_s/r$ rather than $r_s/r^2$) lands
-near $10^{-12}$.
+\textbf{Neither the units nor the magnitude hold.}\revmark{R8.8}
+$[2GM/(c^2r^2)] = \mathrm{m^{-1}}$ --- it is a Schwarzschild radius divided by
+$r^2$, an \emph{inverse length} --- and $\text{ch}_2$ and $R_f$ are
+dimensionless, so the right-hand side cannot equal an acceleration. The
+$\mathrm{m/s^2}$ earlier printings attached to it was never an evaluation of
+this formula. Numerically $2GM/(c^2r^2) = 2.23\times10^{-23}\,\mathrm{m^{-1}}$ at
+the stated $M$ and $r$, so the quantity is
+\begin{equation}
+5\times10^{-25} \ \text{to}\ 1.8\times10^{-23}
+\end{equation}
+depending on which value of $R_f(1,2)$ is used --- \textbf{11 to 13 orders of
+magnitude below} the $10^{-12}$ once printed, and \emph{negative} under the
+machine-checked $R_f(1,2) = -\pi^2/12$, hence not an anomaly magnitude at all.
+The detectability claim is withdrawn, not merely unconfirmed; superconducting
+gravimeters are nowhere near this.
 
 \item \textbf{Quantum Decoherence Suppression}:
 \begin{equation}
@@ -725,7 +789,26 @@ Quantum coherence lasts longer near conscious observers. Test: measure decoheren
 \begin{equation}
 \frac{\delta \alpha}{\alpha} = R_f(1,2) \cdot \frac{\pi}{10} \cdot (\text{ch}_2 - 0.95)
 \end{equation}
-Atomic spectra shift slightly in the presence of high-$\text{ch}_2$ fields\cite{webb2001,uzan2011,rosenband2008}.
+\textbf{This signature is refuted by existing measurement, at every
+$\text{ch}_2$ value this book assigns.}\revmark{R8.9} The formula gives
+$|\delta\alpha/\alpha| = k\,|\text{ch}_2 - 0.95|$ with $k = 0.258386$ under the
+machine-checked $R_f(1,2) = -\pi^2/12$ (and $k = 0.007345$ under the heuristic
+$0.0233812$ that Chapter~\ref{ch:constants} once carried and now retracts).
+Consistency with the Webb-type spectroscopic bound
+$|\delta\alpha/\alpha| \lesssim 10^{-5}$ therefore demands
+$|\text{ch}_2 - 0.95| < 3.87\times10^{-5}$; against atomic clocks at $10^{-7}$,
+$3.87\times10^{-7}$. Evaluated at the $\text{ch}_2$ values assigned in
+Chapter~\ref{ch:timeless-field} the formula returns $-2.6\times10^{-3}$ at
+$0.96$, $+7.8\times10^{-3}$ at $0.92$ and $+2.4\times10^{-1}$ at $0.01$ ---
+exceeding the spectroscopic bound by $2.4$, $2.9$ and $4.4$ orders
+respectively. So the prediction survives only if $\text{ch}_2$ is pinned to
+$0.95$ to within a few parts in $10^5$ everywhere it has been probed, which this
+book's own assignments contradict.
+
+Three repairs are available --- rescale the coupling, restrict the formula to a
+neighbourhood of threshold and say so, or withdraw the signature --- and none is
+taken here, because the choice is authorial. It is recorded at full strength
+rather than softened: a refutation carries more information than ``untested''.
 \end{enumerate}
 \end{proposition}
 
@@ -740,7 +823,15 @@ On cosmic scales, look for:
 \delta\theta = \frac{4GM}{c^2b} \cdot \text{ch}_2^{\text{planet}}
 \end{equation}
 
-\item \textbf{CMB Power Spectrum Modifications}: Consciousness imprints at multipole $\ell \sim 95$ (corresponding to $\text{ch}_2 = 0.95$ threshold)\cite{planck2018,wmap2013}
+\item \textbf{CMB Power Spectrum Modifications} --- \textbf{the multipole
+is withdrawn.}\revmark{R8.12} Earlier printings predicted imprints at
+$\ell \sim 95$, ``corresponding to the $\text{ch}_2 = 0.95$ threshold''. There is
+no correspondence: $\ell$ is a spherical-harmonic index labelling angular scale
+$\sim 180^\circ/\ell$, and $\text{ch}_2$ is a dimensionless topological number.
+The agreement is between $95$ and $100\times0.95$, an artefact of writing the
+threshold in decimal; written as $19/20$, the same argument predicts nothing. No
+angular scale follows from the threshold without a length scale, and none is
+supplied.
 
 \item \textbf{Dark Energy Gradients}: Spatial variations in $\Lambda_{\text{eff}}$ near galaxy clusters with potential civilizations
 \begin{equation}
@@ -772,68 +863,49 @@ The consciousness field evolves under a crystallization potential:
 V_\mathcal{C}(\mathcal{C}) = V_0 \left[ (\text{ch}_2(\mathcal{C}) - 0.95)^2 - \epsilon \right] \Theta(0.95 - \text{ch}_2(\mathcal{C}))
 \end{equation}
 
-\textbf{[The following three paragraphs are WITHDRAWN 2026-10-03; retained for
-the record, corrected immediately below.]}
-\emph{This is a ``Mexican hat'' potential\cite{higgs1964,weinberg1995} with a
-minimum at $\text{ch}_2 = 0.95$. Below the threshold, consciousness experiences
-positive potential (unstable). At the threshold, it crystallizes (phase
-transition). Above, it's stable.}
-
-\emph{The parameter $\epsilon > 0$ provides the energy barrier that must be
-overcome for consciousness to emerge. This is why not all complex systems are
-conscious---they must reach the critical threshold.}
-
-\emph{The Heaviside function $\Theta(0.95 - \text{ch}_2)$ ensures the potential
-only acts below crystallization. Once conscious, you stay conscious (barring
-brain damage, anesthesia, etc.).}
-
-\paragraph{Correction (2026-10-03): this potential has none of the properties previously claimed for it.}
-Write $c := \text{ch}_2$ and take $V_0 > 0$ (its sign is not stated anywhere; for
-$V_0 < 0$ every conclusion below inverts). The shape on the whole line is
+\textbf{This potential has none of the properties earlier printings claimed
+for it.}\revmark{R8.11} Write $c := \text{ch}_2$ and take $V_0 > 0$; its sign is
+stated nowhere, and for $V_0 < 0$ every statement below inverts. The shape is
 elementary:
 
 \begin{itemize}
-\item For $c > 0.95$: $\Theta = 0$, so $V \equiv 0$ --- \emph{flat}.
+\item For $c > 0.95$: $\Theta = 0$, so $V \equiv 0$ --- \emph{flat}. A flat
+potential exerts no restoring force, so nothing above the threshold is
+stabilised by it.
 \item For $c < 0.95$: $V = V_0[(c-0.95)^2 - \epsilon]$ with
-  $V' = 2V_0(c-0.95) < 0$ --- the \emph{left branch} of an upward parabola,
-  \textbf{strictly decreasing} toward the threshold, with no interior stationary
-  point anywhere. It vanishes at $c = 0.95 - \sqrt\epsilon$ and is
-  \emph{negative} on $(0.95-\sqrt\epsilon,\, 0.95)$.
-\item At $c = 0.95$ the left limit is $-V_0\epsilon$ and the right value is $0$:
-  a \textbf{jump discontinuity} of size $V_0\epsilon$.
+$V' = 2V_0(c-0.95) < 0$ --- the \emph{left branch} of an upward parabola,
+strictly decreasing toward the threshold, with no interior stationary point.
+\item At $c = 0.95$ the value jumps from $-V_0\epsilon$ to $0$, so $V$ is
+\textbf{discontinuous} there and the force $-\partial V/\partial c$ contains a
+delta function.
 \end{itemize}
 
-\noindent Taking $\epsilon = 0.01$ and $V_0 = 1$: $V(0) = +0.8925$,
-$V(0.85) = 0$, $V(0.90) = -0.0075$, $V(0.9499) = -0.0100$, and $V \equiv 0$ for
-$c \geq 0.95$. Consequently:
+Three specific claims fail. It is \emph{not} a Mexican-hat potential: that shape
+is $\lambda(|\phi|^2 - v^2)^2$, with a local maximum at the origin and a
+degenerate set of minima around it, and there is no symmetry to break here.
+Consciousness does \emph{not} experience positive potential just below
+threshold: $V < 0$ throughout $|c - 0.95| < \sqrt\epsilon$, approaching
+$-V_0\epsilon$. And $\epsilon$ supplies \emph{no energy barrier} --- it lowers
+$V$, digging a well rather than raising a wall, and the potential decreases
+monotonically toward the threshold from below. So it cannot explain why not all
+complex systems are conscious; as written it would drive every system to the
+threshold.
 
-\begin{itemize}
-\item \textbf{It is not a Mexican hat.} A sombrero potential requires a local
-  \emph{maximum} at the symmetric point and degenerate minima off-centre. This
-  has no local maximum, no second well, and no symmetry about $c = 0.95$ --- it
-  is identically zero on one side.
-\item \textbf{Sub-threshold is not ``positive potential (unstable)''.} $V < 0$ on
-  the whole interval $(0.95-\sqrt\epsilon, 0.95)$. More importantly the force is
-  $F = -V' = -2V_0(c-0.95) > 0$ for $c < 0.95$, so the dynamics drives $c$
-  \emph{toward} the threshold: the sub-threshold region is \textbf{attracting},
-  not unstable.
-\item \textbf{$\epsilon$ is not an energy barrier.} It is a constant offset added
-  to one branch and creates no hump; the approach to the threshold from any
-  $c < 0.95$ is monotonically \emph{downhill}. The only step of height
-  $V_0\epsilon$ sits at the threshold itself and opposes \emph{leaving} the
-  sub-threshold region, so it impedes emergence rather than gating it.
-\item \textbf{Above threshold is not ``stable''.} $V \equiv 0$ there is flat:
-  zero restoring force, every point a marginal equilibrium, no energy minimum.
-  And the global infimum $-V_0\epsilon$ lies on the \emph{sub}-threshold side, so
-  this potential makes the conscious region strictly \emph{higher} in energy ---
-  the opposite of ``once conscious, you stay conscious''.
-\end{itemize}
+Two consequences are worth stating because they invert the intended
+reading. The force below threshold is $F = -V' = -2V_0(c - 0.95) > 0$ for
+$c < 0.95$, so the dynamics drives $c$ \emph{toward} the threshold: the
+sub-threshold region is \textbf{attracting}, not unstable. And the global
+infimum $-V_0\epsilon$ lies on the \emph{sub}-threshold side, so this potential
+makes the conscious region strictly \emph{higher} in energy than the
+unconscious one --- the opposite of ``once conscious, you stay conscious''. The
+step of height $V_0\epsilon$ at the threshold opposes \emph{leaving} the
+sub-threshold region, so it impedes emergence rather than gating it.
 
-\noindent What survives is the one-sided support --- the potential acts only
-below crystallization, which is what the Heaviside factor encodes. Every dynamical
-reading attached to it above is withdrawn. A genuine double-well account of a
-crystallization threshold would need a potential with a local maximum at the
-threshold and minima on both sides, which this is not.
+What survives is the one-sided support: the potential acts only below
+crystallization, which is what the Heaviside factor encodes. Every dynamical
+reading attached to it is withdrawn. A genuine double-well account of a
+crystallization threshold would need a local maximum \emph{at} the threshold and
+minima on both sides, which this is not.
 \end{level3}
 
 \section{Philosophical Implications}
@@ -843,12 +915,19 @@ threshold and minima on both sides, which this is not.
 \begin{keyidea}
 We are not \textit{observers} of reality. We are \textit{co-creators} of reality.
 
-Every conscious observation:
+Every conscious observation, \emph{on the proposal of this chapter}:
 \begin{itemize}
-\item Modifies spacetime curvature through $C^{\mu\nu}$
-\item Creates or destroys energy through $J^\nu_{\text{consciousness}}$
-\item Suppresses dark energy locally through $\Lambda_{\text{eff}}(\mathcal{C})$
-\item Collapses quantum wavefunctions through information conversion
+\item contributes to spacetime curvature through $C^{\mu\nu}$ --- whose defining
+integral awaits a measure, and whose gate admits two readings with different
+physics (see the scope note at Definition~\ref{def:consciousness-stress})
+\item \emph{exchanges} energy between sectors through
+$J^\nu_{\text{consciousness}}$. It does not create or destroy
+energy: the total is conserved\revmark{R8.6}
+\item alters $\Lambda_{\text{eff}}$ locally --- by a factor of at most $2.87$
+across the whole range of $\text{ch}_2$, not by the $10^{-120}$ the
+cosmological-constant problem requires\revmark{R8.4}
+\item is associated with wavefunction collapse by hypothesis; no mechanism for it
+is derived here
 \end{itemize}
 
 Reality is not "out there" waiting to be discovered. It is "right here" being continuously created through the interaction of consciousness with the Timeless Field.
@@ -864,24 +943,25 @@ We now add: consciousness tells spacetime how to exist, and spacetime enables co
 
 The universe creates the conditions for consciousness. Consciousness creates the conditions for the universe. Neither is primary—both co-arise.
 
-\paragraph{Verification status (2026-07-23).}
-Held to the standard of the machine-checked corpus, the principal claims of this chapter are:
-\begin{itemize}
-\item \textbf{EMPIRICAL HYPOTHESIS --- UNTESTED / NOT INDEPENDENTLY VALIDATED} --- that consciousness is a fundamental field sourcing spacetime curvature via $C^{\mu\nu}$ (Def~\ref{def:consciousness-stress}), that energy--momentum conservation is modified to $\nabla_\mu(T^{\mu\nu}+C^{\mu\nu})=J^\nu_{\text{consciousness}}$ (Theorem~\ref{thm:modified-conservation}), and the resulting consciousness-modified Einstein equations (Theorem~\ref{thm:modified-einstein}). These are physical postulates that only experiment can confirm or refute; none is machine-verified.
-\item \textbf{EMPIRICAL HYPOTHESIS --- UNTESTED} --- dark energy as consciousness suppression (Proposition~\ref{prop:dark-energy}), the consciousness-modified Friedmann equations (Theorem~\ref{thm:modified-friedmann-field}), and the extended Wheeler--DeWitt equation (Theorem~\ref{thm:wheeler-dewitt}). The numerical estimate $\Lambda_{\text{eff}}\approx\Lambda_0\cdot10^{-120}$ is an order-of-magnitude sketch, not a derivation.
-\item \textbf{WITHDRAWN} --- the gravitational-anomaly signature of Proposition~\ref{prop:lab-tests}. The figure $\delta g\sim10^{-12}$ that this bullet carried until 2026-10-31 was retracted by this chapter's own \emph{Correction (2026-10-03)} above, which post-dates the ledger and therefore governs it. Two independent defects: $2GM/(c^2r^2)$ is an \emph{inverse length}, not an acceleration, so the $\mathrm{m/s^2}$ once attached to it was never an evaluation of the formula; and the magnitude is $|\delta g|\sim10^{-23}$ to $10^{-25}$, \textbf{11 to 13 orders of magnitude below} the retracted value. Under the Lean-proved identity $R_f(1,2)=-\pi^2/12$ the quantity is moreover \emph{negative}, so it is not an anomaly magnitude at all. The detectability claim is withdrawn, not merely unconfirmed.
-\item \textbf{EMPIRICAL HYPOTHESIS --- UNTESTED} --- the decoherence-suppression signature of Proposition~\ref{prop:lab-tests}: that quantum coherence persists longer near high-$\text{ch}_2$ fields. Below current detection thresholds and unconfirmed.
-\item \textbf{REFUTED BY EXISTING MEASUREMENT, conditional on this book's own $\text{ch}_2$ assignments} --- the fine-structure-variation signature of Proposition~\ref{prop:lab-tests}. This bullet previously filed it as lying ``below current detection thresholds''; it does the opposite. The chapter's formula $\delta\alpha/\alpha = R_f(1,2)\cdot(\pi/10)\cdot(\text{ch}_2-0.95)$ gives $|\delta\alpha/\alpha| = k\,|\text{ch}_2-0.95|$ with $k=0.258386$ under the Lean-proved $R_f(1,2)=-\pi^2/12$ and $k=0.007345$ under Chapter~\ref{ch:constants}'s heuristic $0.0233812$. Consistency with the Webb-type spectroscopic bound $|\delta\alpha/\alpha|\lesssim10^{-5}$ therefore requires $|\text{ch}_2-0.95| < 3.87\times10^{-5}$ (Lean reading) or $<1.36\times10^{-3}$ (heuristic); against atomic clocks at $10^{-7}$, $3.87\times10^{-7}$ and $1.36\times10^{-5}$. Evaluated at the $\text{ch}_2$ values this book itself assigns (Ch~\ref{ch:timeless-field}), the Lean reading gives $-2.6\times10^{-3}$ at $0.96$, $+7.8\times10^{-3}$ at $0.92$, and $+2.4\times10^{-1}$ at $0.01$ --- exceeding the spectroscopic bound by $2.4$, $2.9$ and $4.4$ orders respectively. \textbf{So the prediction is excluded by existing data at every $\text{ch}_2$ value the book assigns}, and survives only if $\text{ch}_2$ is pinned to $0.95$ to within a few parts in $10^5$ everywhere it has been probed --- which this book's own assignments contradict. Three repairs are available and none is taken here: rescale the coupling, restrict the formula's domain to a neighbourhood of threshold and say so, or withdraw the signature. \emph{Recorded at full strength rather than softened}: a refutation carries more information than ``untested'', and this chapter's 2026-10-05 note below already records that the machine-checked corpus includes refutation results of exactly this kind.
-\item \textbf{ASSERTED (not derived)} --- every appearance of the threshold $\text{ch}_2=0.95$, the factor $\pi/10$, and $R_f(1,2)$ in this chapter inherits its status from Ch~\ref{ch:constants}: definitional framework constants, not first-principles results.
-\end{itemize}
-\emph{No claim in this chapter is kernel-verified physics; the machine-checked corpus covers the operator-algebra substrate of $\mathcal{T}_\infty$ (Ch~\ref{ch:timeless-field}).}
-
 \section{Conclusion}
 
-We have demonstrated that Einstein's general relativity is incomplete. The correct field equations must include consciousness as a fundamental field:
+This chapter has \emph{not} demonstrated that Einstein's general relativity
+is incomplete.\revmark{R8.16} What it sets out is a proposal: \emph{if}
+consciousness is a fundamental field, these are the equations it would satisfy.
+The equations below are postulates. No derivation of them exists here or in the
+machine-checked corpus, and the one machine-checked result that bears directly
+on the chapter's own regime --- \nolinkurl{order_unity_effect_is_excluded} ---
+constrains it rather than supports it: the experimental PPN bound
+$\alpha_3 \lesssim 10^{-20}$ is twenty orders below an order-unity effect, which
+is the natural scale if $\Lambda_{\text{eff}}$ varies appreciably between slices.
+\emph{The exclusion is the measurement's, not a Lean result's} --- this book
+computes no $\alpha_3$ of its own to compare, as the verification subsection
+closing this chapter records.\revmark{R8.17} The claim that
+general relativity \emph{requires} this extension is withdrawn. What remains is
+the extension itself, offered as a hypothesis:
 
 \begin{equation}
-G_{\mu\nu} + \Lambda_{\text{eff}}(\mathcal{C}) g_{\mu\nu} = 8\pi G (T^{\mu\nu} + C^{\mu\nu})
+G_{\mu\nu} + \Lambda_{\text{eff}}(\mathcal{C}) g_{\mu\nu} = 8\pi G (T_{\mu\nu} + C_{\mu\nu})
 \end{equation}
 
 with modified conservation:
@@ -894,12 +974,79 @@ This resolves:
 \item The measurement problem (consciousness collapses wavefunctions)
 \item Dark energy (suppressed consciousness in cosmic voids)
 \item Cosmological puzzles (flatness, horizon, coincidence)
-\item Energy non-conservation (information-energy equivalence)
+\item Energy non-conservation --- \textbf{withdrawn}. Nothing in this chapter
+creates energy; the field equation describes energy exchanged between sectors
+with the total conserved.\revmark{R8.6}
 \end{itemize}
 
-The mathematics \textbf{demands} this extension. Any framework excluding consciousness is necessarily incomplete.
+Earlier printings closed: ``the mathematics \textbf{demands} this
+extension. Any framework excluding consciousness is necessarily
+incomplete.''\revmark{R8.13} Nothing in this chapter demands it. The field
+equations above are \textbf{postulates}: no derivation of them exists here or in
+the machine-checked corpus, and the corpus's binding on this chapter is a
+consistency perimeter rather than a derivation --- including one hard constraint
+against the chapter's own regime, since
+\nolinkurl{order_unity_effect_is_excluded} verifies the \emph{arithmetic} of
+that comparison --- that a supplied $\alpha_3 = 10^{-20}$ is twenty orders below
+unity. It does not compute an $\alpha_3$ for this framework, and no declaration
+here does.\revmark{R8.17}
 
-\textbf{The universe is not mechanical. It is conscious, aware, alive.}
+What the chapter offers is a proposal: that if consciousness is a field, these
+are the equations it would satisfy. The four resolutions listed above are
+consequences \emph{of the proposal}, not independent support for it, and two of
+them --- dark energy and the cosmological puzzles --- are withdrawn or reduced to
+hypotheses by the corrections in this chapter.\revmark{R8.15}
+
+\subsection*{Verification status: what the machine-checked corpus says about this chapter}
+
+This chapter's field equations are \textbf{postulates}. No Lean declaration
+derives them and none is claimed to.\revmark{R8.14} What the corpus supplies is a
+consistency perimeter, and most of it is negative, which is the useful part.
+
+\begin{itemize}
+\item \textbf{The three Props named for this chapter carry no content.}
+\pfname{ModifiedEinsteinWithConsciousnessHypothesis},
+\pfname{EnergyInformationEquivalenceHypothesis} and
+\pfname{DarkEnergyAsLambdaEffHypothesis} are discharged, but their bodies are
+\emph{True-equivalent} --- each is satisfied by a trivial witness. They are not
+evidence for the field equations.
+
+\item \textbf{What is genuinely proved is in}
+\nolinkurl{PF/GeneralRelativityContentful_2026_10_08.lean}, and it constrains
+rather than confirms: \nolinkurl{matter_divergence_not_forced} exhibits a
+configuration in which matter divergence is not forced;
+\nolinkurl{combined_divergence_needs_metric_compatibility} and
+\nolinkurl{combined_divergence_needs_bianchi} prove the combined conservation law
+\emph{fails} without those inputs;
+\nolinkurl{classical_energy_not_forced_conserved} likewise. The modified
+continuity equation is proved both satisfiable and refutable
+(\nolinkurl{modifiedContinuity_satisfiable} and
+\nolinkurl{modifiedContinuity_refutable}), so it is a genuine constraint rather
+than a tautology, and
+\nolinkurl{consciousness_modification_vanishes_at_zero} shows the modification
+is trivial at $\text{ch}_2 = 0$.
+
+\item \textbf{One hard constraint against this chapter's own regime.}
+\nolinkurl{PF/Ch08Ch14ModifiedRelativity.lean} proves
+\nolinkurl{order_unity_effect_is_excluded}: with $\alpha_3$ \emph{defined in
+the file} as the literal $10^{-20}$, it satisfies $\alpha_3 < 1$ and
+$1/\alpha_3 = 10^{20}$ --- two facts of arithmetic about a hand-entered
+experimental bound, proved by \texttt{norm\_num}. \textbf{No PF observable is
+computed by it}, and the framework supplies no $\alpha_3$ of its own. So an
+order-unity
+modification of general relativity is excluded by twenty orders of magnitude, and
+\nolinkurl{alpha3_is_the_binding_bound} identifies $\alpha_3$ as the binding one
+of the three PPN bounds. Any effect this chapter predicts must fit inside that
+perimeter.
+\end{itemize}
+
+\noindent Read together with the corrections above: of the chapter's five
+quantitative predictions, one is refuted by existing spectroscopy (R8.9), one is
+$11$ to $13$ orders below detectability and of the wrong sign (R8.8), one is
+twenty-one orders from its own formula (R8.7), one rests on a multipole that is
+an artefact of decimal notation (R8.12), and the dark-energy mechanism is short
+of its target by about $120$ orders of magnitude (R8.4). What remains is the
+proposal itself, and the perimeter the corpus draws around it.
 
 \section*{Exercises}
 
@@ -924,53 +1071,3 @@ The mathematics \textbf{demands} this extension. Any framework excluding conscio
 
 \item \textbf{(Quantum Decoherence)} Derive the exact decoherence rate suppression formula including all consciousness field couplings. Under what conditions is the effect large enough to detect?
 \end{enumerate}
-
-\subsection*{Verification status --- Lean binding, added 2026-12-01}
-
-This chapter carried \textbf{zero} Lean citations until now, while the corpus
-held three modules bearing directly on it. The binding is recorded here; what
-it establishes is narrower than the chapter's thesis and is stated as such.
-
-\begin{itemize}
-\item \textbf{The three named Props in}
-\texttt{PF/General\allowbreak{}Relativity.lean} are discharged, namely
-
-\nopagebreak
-{\ttfamily\small\noindent
-ModifiedEinsteinWithConsciousnessHypothesis\\
-EnergyInformationEquivalenceHypothesis\\
-DarkEnergyAsLambdaEffHypothesis\par}
-
-\noindent
-but that module's own successor records their bodies as
-\emph{True-equivalent}: each is satisfied by a trivial witness.
-\textbf{They are not evidence for the field equations.}
-
-\item \textbf{What is genuinely proved} is in
-\texttt{PF/General\allowbreak{}Relativity\allowbreak{}Contentful\allowbreak{}\_2026\_10\_08.lean},
-and most of it is \emph{negative}, which is the useful part:
-\texttt{matter\allowbreak{}\_divergence\allowbreak{}\_not\allowbreak{}\_forced} exhibits a
-configuration where matter divergence is not forced;
-\texttt{combined\allowbreak{}\_divergence\allowbreak{}\_needs\allowbreak{}\_metric\allowbreak{}\_compatibility}
-and \texttt{…\_needs\allowbreak{}\_bianchi} prove the combined conservation law
-\emph{fails} without those inputs; \texttt{classical\allowbreak{}\_energy\allowbreak{}\_not\allowbreak{}\_forced\allowbreak{}\_conserved}
-likewise. The modified continuity equation is proved \emph{both}
-\texttt{satisfiable} and \texttt{refutable}, so it is a genuine constraint and
-not a tautology. \texttt{consciousness\allowbreak{}\_modification\allowbreak{}\_vanishes\allowbreak{}\_at\allowbreak{}\_zero}
-shows the modification is trivial at $\text{ch}_2 = 0$.
-
-\item \textbf{And one hard constraint against the chapter's own regime.}
-\texttt{PF/Ch08Ch14\allowbreak{}Modified\allowbreak{}Relativity.lean} proves
-\texttt{order\allowbreak{}\_unity\allowbreak{}\_effect\allowbreak{}\_is\allowbreak{}\_excluded}: the
-PPN bound $\alpha_3$ satisfies $\alpha_3 < 1$ with $1/\alpha_3 = 10^{20}$, so an
-order-unity modification is excluded by twenty orders of magnitude, and
-\texttt{alpha3\allowbreak{}\_is\allowbreak{}\_the\allowbreak{}\_binding\allowbreak{}\_bound}
-identifies $\alpha_3$ as the binding one of the three.
-\end{itemize}
-
-\noindent
-\textbf{Not established:} the modified Einstein field equations themselves. No
-Lean declaration derives them, and none is claimed to. What the binding provides
-is a consistency perimeter --- which inputs the conservation law needs, and how
-small the admissible modification is.
-

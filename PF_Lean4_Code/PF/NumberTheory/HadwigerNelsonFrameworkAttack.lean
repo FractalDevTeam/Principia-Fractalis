@@ -106,7 +106,18 @@ def χ_plane_bracket : Prop := ∃ n : ℕ, 5 ≤ n ∧ n ≤ 7
 /-- **Hadwiger-Nelson conjecture (typed-bracket form).**
     The chromatic number of the plane lies in {5, 6, 7}. The exact
     value is open since Nelson 1950; de Grey 2018 raised the lower
-    bound from 4 to 5. -/
+    bound from 4 to 5.
+
+    SCOPE, disclosed 2026-12-17. What this `Prop` asserts is that the published
+    bracket is INHABITED — `∃ n, 5 ≤ n ∧ n ≤ 7` — which is true and trivially
+    provable, and is a statement about the bracket, not about the plane. It is
+    not the Hadwiger–Nelson conjecture, which asks for the exact value of
+    `χ(UnitDistanceGraph ℝ²)` and is open. The modelling choice is stated
+    honestly at `χ_plane_bracket` above ("an opaque parameter restricted to the
+    published bracket"); this note records what follows from it. The bracket's
+    endpoints are the real content and they are other people's theorems:
+    de Grey 2018 for `χ ≥ 5`, Isbell's seven-colouring for `χ ≤ 7`. -/
+-- VACUITY BANNER: typed citation carrier, no mathematical content.
 def HadwigerNelsonConjecture : Prop := χ_plane_bracket
 
 /-! ## §2 — Bracket witnesses, axiom-free -/

@@ -1,0 +1,437 @@
+\section*{Chapter 31 --- Neuroscience and Integrated Information Theory}
+
+The chapter's load-bearing object is a bridge: $\Phi = -\log_2(1-\text{ch}_2)$,
+asserted as an equality, with $4.32$ bits at the $0.95$ threshold. Three
+separate things are wrong with it, and they are independent. The equality is an
+inequality in the kernel, about a different function, in a different logarithm,
+with a different number. The projection-sum $\text{ch}_2$ the proof starts from
+is capped at $1/N^2$, so the threshold regime it reasons about is empty for
+every $N \geq 2$. And the EEG formula offered as the operational substitute is a
+\emph{third} formula, unbounded, which breaches the $0 \leq \text{ch}_2 \leq 1$
+constraint stated two chapters later. Nine entries follow. The neuroanatomy ---
+thalamocortical necessity, laminar band assignment, the lesion and anaesthesia
+tables --- is other people's measurement, correctly attributed, and this
+revision does not touch it. Nothing is deleted.
+
+\medskip
+\noindent\textbf{A note on the word ``proved'', which does not appear in this
+part.} Two Lean theorems are cited below by name and line.
+\nolinkurl{PF/Consciousness/Ch2PhiBridgeDischarge.lean} and
+\nolinkurl{PF/Ch2ThresholdSelection.lean} both contain zero \texttt{sorry} and zero
+\texttt{axiom} declarations, and the latter is \texttt{PRISTINE} in
+\nolinkurl{codex/PRISTINE_SWEEP_2026-12-03.tsv}:643 while the former is
+\texttt{FAILED (e)} at :659 --- criterion (e) being a Prop-valued definition with
+no satisfiability witness, which in that file is the honestly-named open
+\nolinkurl{Ch2PhiBridgeContinuousSchmidt} (line 351) and not the theorem cited
+here. \textbf{The three-axiom print was not captured in this pass}: neither
+theorem appears in \nolinkurl{codex/OUTCLOSURE_AXIOM_CHECK_2026-12-08.txt}, and
+no \texttt{olean} for either module exists in the push tree. So the chapter text
+says what the theorems \emph{state}, and reserves ``proved''.
+
+\subsection*{R31.1 --- the objectives and the Central Claim asserted what the chapter does not derive}
+
+\textbf{Published statements.} The lead, three objectives and the Central Claim:
+\begin{quote}
+``In this chapter, we establish the neural basis for fractal resonance and
+connect ch$_2$ to Tononi's Integrated Information Theory (IIT). We will:''
+
+``\textbackslash item Demonstrate mathematical equivalence between ch$_2$ and
+integrated information $\Phi$''
+
+``\textbackslash item Compare with Global Workspace Theory (GWT) and show
+ch$_2$ unifies both frameworks''
+
+``\textbackslash item Present neural network implementations achieving
+human-level consciousness (ch$_2 \geq 0.95$)''
+
+``\textbf{Central Claim}: Consciousness arises when thalamocortical networks
+achieve ch$_2 \geq 0.95$ through integrated information processing at critical
+oscillatory frequency $\alpha = \sqrt{2}$.''
+\end{quote}
+
+\textbf{The defect.} ``Establish'' and ``show'' name derivations the chapter
+does not perform. ``Equivalence'' is the wrong relation and the wrong object
+(R31.3). ``Achieving human-level consciousness'' states as fact what the chapter
+treats as its open question. The Central Claim is the chapter's thesis and
+nothing in the book derives it.
+
+\textbf{Disposition.} ``we establish'' becomes ``we propose''; ``and show ch$_2$
+unifies both frameworks'' becomes ``and propose that ch$_2$ unifies both
+frameworks''. The first objective now reads ``State the hypothesised
+correspondence \ldots; what the Lean companion carries is an inequality, for a
+different ch$_2$ form''. The implementations objective keeps its published
+wording and carries the qualifier ``\textbf{hypothesis}: the reading is
+reported, the consciousness is not established''. The Central Claim keeps its
+wording and gains a parenthetical: \emph{empirical hypothesis, not derived in
+this book and not independently validated}.
+
+\subsection*{R31.2 --- ``provides the answer''}
+
+\textbf{Published statement.}
+\begin{quote}
+``Fractal resonance provides the answer: consciousness emerges when neural
+activity achieves coherence ch$_2 \geq 0.95$ at critical frequency
+$\alpha = \sqrt{2}$.''
+\end{quote}
+
+\textbf{The defect.} The paragraph above it poses the neural-correlates puzzle
+as unanswered for centuries; one sentence later the answer is supplied. It is
+not derived anywhere in the chapter.
+
+\textbf{Disposition.} ``offers a candidate answer, and it is a hypothesis:
+that consciousness emerges \ldots''. The content of the proposal is unchanged.
+
+\subsection*{R31.3 --- the bridge is an inequality about a different function, and $4.32$ is not $\Phi$}
+
+\textbf{Published statements.} Theorem~\ref{thm:iit-resonance}, its lead and its
+interpretation:
+\begin{quote}
+``For a neural system with state $|\Psi\rangle$, the integrated information
+$\Phi$ and consciousness coherence ch$_2$ are related by:''
+\[
+\boxed{\Phi(\Psi) = -\log_2(1 - \text{ch}_2(\Psi)) + \mathcal{O}(\text{ch}_2^2)}
+\]
+``\textbf{Interpretation}: The consciousness threshold ch$_2 = 0.95$ corresponds
+to $\Phi \approx 4.3$ bits of integrated information.''
+\end{quote}
+
+\textbf{The evidence.} The Lean statement from
+\nolinkurl{PF/Consciousness/Ch2PhiBridgeDischarge.lean}:216--218, transcribed with
+\texttt{Nat} for the natural-number type and \texttt{<=} for the order relation,
+which the source writes in Unicode:
+\begin{quote}
+\texttt{theorem ch2\_le\_one\_minus\_exp\_neg\_phi\_over\_two} \\
+\texttt{\ \ \{n : Nat\} (s : SchmidtSpectrum n) :} \\
+\texttt{\ \ linearEntropy s <= 1 - Real.exp (- Phi\_IIT s / 2)}
+\end{quote}
+Four mismatches with the display above, each one sufficient on its own.
+
+\begin{enumerate}
+\item \textbf{Relation.} $\leq$, not $=$. Equality holds only on the
+  uniform-Schmidt locus $p_i = 1/d$
+  (\nolinkurl{ch2_eq_one_minus_exp_neg_phi_over_two_uniform}, same file,
+  line 239).
+\item \textbf{Object.} \texttt{linearEntropy s} is $1 - \sum_i p_i^2$ (line 100)
+  --- the entanglement form $1 - \mathrm{Tr}(\rho_A^2)$. The chapter's
+  $\text{ch}_2$ is the projection phase sum
+  $\bigl|\tfrac1N\sum_n e^{i\pi\alpha D(n)}\langle\Psi|P_n|\Psi\rangle\bigr|^2$.
+  These are not the same function of a state.
+\item \textbf{Logarithm and factor.} \texttt{Phi\_IIT s} is \emph{defined} as
+  $2\cdot S_{\mathrm{vN}}$ (line 116) with \texttt{vNEntropy} $= -\sum_i p_i
+  \log p_i$ in \texttt{Real.log}, the natural logarithm (line 108). The chapter
+  works in $\log_2$ and omits the factor $2$.
+\item \textbf{Number.} At the uniform locus of dimension $20$,
+  \nolinkurl{uniform_at_d20_matches_ch2_095_threshold} (line 413) states
+  $\text{ch}_2 = 19/20$ \emph{and} $\Phi_{\mathrm{IIT}} = 2\log 20$. Computed:
+  $2\ln 20 = 5.99146$ nats, and $5.99146/\ln 2 = 8.6439$ bits. The published
+  $4.32$ is $\log_2 20 = 4.3219$ --- the subsystem-dimension exponent, half of
+  $\Phi_{\mathrm{IIT}}$ in bits. It is a count of qubits, not of $\Phi$.
+\end{enumerate}
+
+\textbf{Domain, finally.} \texttt{SchmidtSpectrum n} (line 88) is a probability
+vector on \texttt{Fin n}: the spectrum of a reduced density matrix in finite
+dimension. Nothing in the file concerns EEG, and the file says so itself at
+lines 54--56.
+
+\textbf{Disposition.} The theorem is retitled ``IIT-Resonance Correspondence ---
+hypothesis'' and its lead now says ``related, as a \textbf{hypothesis}, by''.
+Both displays are retained unchanged. A \textbf{Status} paragraph states the
+inequality, names the theorem and the three line numbers, gives $2\ln 20 \approx
+5.99$ nats $\approx 8.64$ bits, and records that $4.32 = \log_2 20$ is the
+dimension exponent. The Interpretation sentence survives, prefixed ``Under that
+hypothesis and this chapter's normalisation''.
+
+\subsection*{R31.4 --- the projection-sum ch$_2$ is capped at $1/N^2$, so its own threshold regime is empty}
+
+\textbf{Published statement.} The closing line of the proof:
+\begin{quote}
+``This correspondence is approximate (hence $\mathcal{O}(\text{ch}_2^2)$
+correction) but becomes exact in the large-$N$ limit.''
+\end{quote}
+
+\textbf{The computation.} The proof's own definition is
+\[
+\text{ch}_2 = \Bigl|\tfrac{1}{N}\textstyle\sum_{n=1}^{N} e^{i\pi\alpha D(n)}
+\langle\Psi|P_n|\Psi\rangle\Bigr|^2 .
+\]
+The minimisation over partitions that defines $\Phi$ requires $\{P_n\}$ to be a
+partition of unity: orthogonal projections with $\sum_n P_n = I$. Then for a
+unit $\Psi$, $p_n := \langle\Psi|P_n|\Psi\rangle \geq 0$ and $\sum_n p_n = 1$,
+so by the triangle inequality
+\[
+\Bigl|\tfrac1N\sum_n e^{i\theta_n} p_n\Bigr| \;\leq\;
+\tfrac1N\sum_n |p_n| \;=\; \tfrac1N ,
+\qquad \text{ch}_2 \;\leq\; \tfrac{1}{N^2}.
+\]
+Values: $N=2 \Rightarrow 0.25$; $N=5 \Rightarrow 0.04$; $N=64 \Rightarrow
+2.44\times10^{-4}$. The requirement $1/N^2 \geq 0.95$ forces $N^2 \leq 1.0526$,
+hence $N = 1$ --- and at $N=1$, $P_1 = I$, $p_1 = 1$, $\text{ch}_2 = 1$ for
+\emph{every} state, so the quantity carries no information. The set
+$\{\text{ch}_2 \geq 0.95\}$ is empty for every $N \geq 2$. This is the
+correction first recorded in the master manuscript on 2026-10-03; the derivation
+is reproduced here because the published text, which this revision starts from,
+does not carry it.
+
+\textbf{Two consequences.} First, the withdrawn clause is self-defeating under
+the cap: as $N$ grows $\text{ch}_2 \to 0$, so $\Phi = -\log_2(1-\text{ch}_2) \to
+0$, and the correspondence becomes exact only by both sides vanishing. Second,
+$-\log_2(1-x) = x/\ln 2 + \mathcal{O}(x^2)$ is asymptotic as $x \to 0$; at
+$x = 0.95$ the discarded remainder is of order $0.9$, the same order as the
+retained $4.32$, so the expansion gives no error control at the point of
+evaluation. The arithmetic $-\log_2(0.05) = 4.32193$ is itself correct, and
+monotonicity does give $\Phi \geq 4.32$ on $\{\text{ch}_2 \geq 0.95\}$ --- a set
+that is empty for this form.
+
+\textbf{Disposition.} A short \textbf{Cap} paragraph is inserted in the proof,
+carrying the display, the two numeric values and the $N=1$ degeneracy, and
+stating that escape from the cap by the clinically used band-ratio construction
+is a \textbf{hypothesis}, nowhere shown in this book. The withdrawn clause is
+replaced by the two consequences above. No step of the original argument is
+removed.
+
+\subsection*{R31.5 --- a third ch$_2$, and it is unbounded}
+
+\textbf{Published statements.}
+\begin{quote}
+``In contrast, our ch$_2$ metric can be computed from standard EEG recordings
+using fractal resonance spectral analysis:''
+\[
+\text{ch}_2 = \left|\frac{P_{\beta}^2}{P_{\delta} \cdot P_{\theta}}\right|^{1/3}
+\]
+\end{quote}
+
+\textbf{The defect, arithmetically.} The expression has no normalisation. With
+$(P_\beta, P_\delta, P_\theta) = (10,1,1)$ it is $100^{1/3} = 4.6416$; with
+$(100,1,1)$ it is $10000^{1/3} = 10^{4/3} = 21.5443$. Both exceed $1$. Chapter
+\ref{ch:consciousness-quantification} states $0 \leq \text{ch}_2 \leq 1$ as a
+\emph{mathematical constraint} in its post-processing sanity checks, so the two
+are inconsistent. Worse, the divergence is in the wrong place: the expression
+grows without bound precisely as $P_\beta$ dominates, which is the alert state
+the $0.95$ threshold is meant to select, so for this formula $0.95$ is a
+waypoint on the way up and not a threshold at all.
+
+\textbf{The kernel record.} \texttt{band\_ratio\_excluded},
+\nolinkurl{PF/Ch2ThresholdSelection.lean}:386, states that for every real $B$ there
+exists a real $P_\beta > 0$ with $B < P_\beta^2/(1\cdot 1)$ --- unboundedness of
+the ratio, hence of its cube root, which is monotone. That file's \S1(D) sets
+aside three of the five candidate $\text{ch}_2$ forms and names this chapter's
+band ratio among them, and its \S2 records the standing cost in its own words:
+the clinical chapters compute none of the five.
+
+\textbf{It is a third formula, not a restatement.} The chapter's own
+Theorem~\ref{thm:iit-resonance} uses the projection phase sum; Chapter
+\ref{ch:clinical-consciousness} uses a time-averaged, doubly normalised phase
+sum over five bands and $M$ electrodes; this display is a power ratio. Three
+different functions share one name.
+
+\textbf{Disposition.} The display is retained, and so is the author's sentence
+after it. ``our ch$_2$ metric'' becomes ``a band-ratio proxy'', and a paragraph
+follows giving both numeric witnesses, the breach of the $[0,1]$ constraint, the
+direction of the divergence, the Lean theorem and line, and the distinctness
+from the other two formulas, and stating that $0.95$ is not a threshold for it. \textbf{Chapters \ref{ch:clinical-consciousness}
+and \ref{ch:consciousness-quantification} are not edited here} --- their
+$\geq 0.95$ readings are their owners' to adjudicate; what this chapter can fix
+is its own formula, and it does.
+
+\subsection*{R31.6 --- the concordance claims: a range match that needs the missing factor two, and a biconditional with one false direction}
+
+\textbf{Published statements.} Three sites:
+\begin{quote}
+``This value aligns with IIT's predictions for conscious human brain states,
+which typically report $\Phi \in [4, 6]$ bits for awake consciousness.''
+
+``The two approaches converge on the same threshold: $\Phi \gtrsim 4$ bits
+$\Leftrightarrow$ ch$_2 \gtrsim 0.95$.''
+
+``Tononi's $\Phi$ and fractal ch$_2$ measure the same thing from different
+angles''
+
+``Both detect integration. Both have thresholds for consciousness ($\Phi
+\gtrsim 4$ bits, ch$_2 \gtrsim 0.95$).''
+\end{quote}
+
+\textbf{The defects.} The $[4,6]$ match holds only because the factor $2$ in
+$\Phi_{\mathrm{IIT}} := 2 S_{\mathrm{vN}}$ was dropped: under the kernel
+normalisation the same threshold is $8.64$ bits, outside the quoted range. The
+$\Leftrightarrow$ claims both directions where the kernel inequality
+$\text{ch}_2 \leq 1 - e^{-\Phi/2}$ gives only $\text{ch}_2 \geq 0.95
+\Rightarrow \Phi_{\mathrm{IIT}} \geq 2\ln 20$. The converse is false, and it
+fails exactly at the threshold. Take the $101$-level spectrum
+\[
+p = \bigl(\tfrac12,\; \tfrac1{200},\, \ldots,\, \tfrac1{200}\bigr),
+\qquad \textstyle\sum_i p_i = \tfrac12 + 100\cdot\tfrac1{200} = 1 .
+\]
+Then $\sum_i p_i^2 = \tfrac14 + 100\cdot\tfrac1{40000} = 0.2525$, so the
+entanglement-form $\text{ch}_2$ is $0.7475$; and
+\[
+S_{\mathrm{vN}} = -\bigl(\tfrac12\ln\tfrac12
+  + 100\cdot\tfrac1{200}\ln\tfrac1{200}\bigr)
+= \tfrac12\ln 2 + \tfrac12\ln 200 = \tfrac12\ln 400 = \ln 20 = 2.995732 ,
+\]
+so $\Phi_{\mathrm{IIT}} = 2\ln 20 = 5.991465$ nats --- the threshold value
+exactly --- while $\text{ch}_2 = 0.7475$, far below $0.95$. High $\Phi$, low
+$\text{ch}_2$, at the threshold itself. ``Measure the same thing'' asserts
+identity of two functions shown above to be different.
+
+\textbf{Disposition.} The $[4,6]$ sentence is retained verbatim and is
+immediately followed by ``\textbf{That alignment is an artefact of a dropped
+factor of two}'', with the $8.64$ bits figure and the definition it comes
+from. The
+$\Leftrightarrow$ sentence is retained verbatim and immediately withdrawn, with
+the one surviving direction stated and the counterexample given. ``Measure the
+same thing'' becomes ``are hypothesised to measure the same thing''. ``Both have
+thresholds'' becomes ``Both are hypothesised to have thresholds'', with a
+pointer to the cap derived in R31.4.
+
+\subsection*{R31.7 --- the Conclusion claimed two of the three problems solved}
+
+\textbf{Published statements.} Reproduced in full:
+\begin{quote}
+``We have established the neural basis for fractal resonance consciousness:''
+\begin{itemize}
+\item ``\textbf{Substrate}: Thalamocortical system with reciprocal
+connectivity''
+\item ``\textbf{Mechanism}: Multi-scale integration via theta-gamma
+phase-amplitude coupling''
+\item ``\textbf{Critical frequency}: $f = \sqrt{2} \cdot 10$ Hz $\approx$ 14 Hz
+(beta band)''
+\item ``\textbf{Theoretical foundation}: ch$_2 \leftrightarrow \Phi$ (integrated
+information)''
+\item ``\textbf{Validation}: Optogenetics, anesthesia, lesions confirm
+predictions''
+\item ``\textbf{Universality}: Biological and artificial systems converge at
+ch$_2 \geq 0.95$''
+\end{itemize}
+``The hard problem—\textit{why} integration creates experience—remains. But
+the \textit{measurement} problem and \textit{mechanism} problem are solved:
+consciousness is integrated information crystallizing at ch$_2 \geq 0.95$
+through thalamocortical resonance at $\alpha = \sqrt{2}$.''
+
+``From neuron to network to subjective experience, fractal resonance provides a
+unified mathematical bridge.''
+\end{quote}
+
+\textbf{The defect.} A measure whose own threshold regime is empty for its own
+construction (R31.4) does not settle a measurement problem, and the mechanism
+sentence is the Central Claim restated as a result. The \textbf{Validation}
+bullet says three experimental literatures confirm the predictions; the
+optogenetic and artificial figures are the chapter's own and the lesion and
+anaesthesia figures are external measurements of \emph{anatomy and drug
+response}, not of $\text{ch}_2$. The \textbf{Universality} bullet asserts
+convergence at a value the chapter's own $\text{ch}_2$ cannot take.
+
+\textbf{Disposition.} The opening becomes ``This chapter proposes a neural basis
+\ldots\ Every item below is a \textbf{hypothesis}''. All six bullets are kept;
+\textbf{Validation} keeps its wording and continues ``\emph{as reported here};
+none of the three is an independent test of ch$_2$'', and
+\textbf{Universality} now reads ``both \emph{reported} at ch$_2 \geq 0.95$ ---
+for a quantity whose threshold regime is empty under the cap above''. The
+``are solved'' claim is \textbf{withdrawn} in the text, with the reason stated
+and the mechanism relabelled a hypothesis; its wording is quoted above. The closing sentence becomes ``fractal resonance
+proposes a unified mathematical bridge; this chapter does not derive one''.
+
+\subsection*{R31.8 --- $\sqrt{2}\times 10$ Hz is arithmetic on two stipulated numbers, not a derivation}
+
+\textbf{Published statements.}
+\begin{quote}
+``The consciousness parameter $\alpha = \sqrt{2} \approx 1.414$ corresponds to
+neural oscillation at:''
+\[
+f_{\text{critical}} = \alpha \cdot f_{\text{base}} = \sqrt{2} \cdot 10\text{ Hz}
+\approx 14.1\text{ Hz (beta band)}
+\]
+``The $\sqrt{2} \times 10$ Hz = 14.1 Hz derivation provides the theoretical
+foundation for these empirical observations.''
+\end{quote}
+
+\textbf{The defect.} Neither factor is derived. No chapter of this book derives
+$\alpha = \sqrt2$; the project's verdict of 2026-12-03
+(\texttt{three\_joins\_settled},
+\nolinkurl{PF/Referee/ThreeJoinsVerdict_2026_12_03.lean}:147) records the
+substrate-to-$\alpha$ join as having an \emph{unreachable antecedent}, and that
+file is explicit that this closes a route and not the question. Either way
+$\alpha$ enters here as a stipulated input. And
+$f_{\text{base}} = 10$ Hz is declared in the next line of the chapter itself as
+``the alpha rhythm baseline'', i.e.\ a convention. A product of two stipulated
+numbers cannot be the theoretical foundation of an observation; that the product
+lands inside the observed 13--15 Hz window is worth stating, and is stated, as a
+coincidence that is noted rather than explained.
+
+\textbf{Disposition.} The theorem is retitled ``Resonance Frequency ---
+hypothesis'' and its lead reads ``is hypothesised to correspond to''. The
+display and the $10$ Hz baseline line are unchanged. The remark's final sentence
+now says the figure is \textbf{not a derivation}, names both stipulations, and
+keeps the Mashour--Hudetz citation and its 13--15 Hz finding intact.
+
+\subsection*{R31.9 --- verification status of this chapter}
+
+Dated 2026-12-18. Read from the Lean sources, the codex sweeps and this
+chapter's own arithmetic, not from its prose.
+
+\begin{itemize}
+\item \textbf{EMPIRICAL HYPOTHESIS --- UNTESTED, not independently validated.}
+  The Central Claim; the $\sqrt2\cdot 10 \approx 14$~Hz critical frequency
+  (Theorem~\ref{thm:resonance-frequency}); the ch$_2 \leftrightarrow \Phi$
+  correspondence (Theorem~\ref{thm:iit-resonance}); the artificial-ch$_2$ and
+  large-language-model readings
+  (Theorem~\ref{thm:artificial-consciousness}, Proposition~\ref{prop:llm}); the
+  IIT/GWT synthesis (Theorem~\ref{thm:unified}). None is derived in this book
+  and none is machine-checked.
+
+\item \textbf{EMPTY FOR THIS CHAPTER'S OWN ch$_2$, by this chapter's own
+  arithmetic.} The regime $\{\text{ch}_2 \geq 0.95\}$ for the projection phase
+  sum: capped at $1/N^2$, hence empty for every $N \geq 2$, with only the
+  degenerate $N=1$ attaining it where the measure is constant (R31.4). Every
+  sentence in this chapter asserting consciousness, convergence or universality
+  \emph{at} ch$_2 \geq 0.95$ names a high-coherence regime qualitatively; it is
+  not an attainable value of the quantity defined here.
+
+\item \textbf{UNBOUNDED, AND EXCLUDED IN THE KERNEL.} The EEG band ratio
+  $|P_\beta^2/(P_\delta P_\theta)|^{1/3}$ (R31.5).
+  \texttt{band\_ratio\_excluded}, \nolinkurl{PF/Ch2ThresholdSelection.lean}:386.
+  Module \texttt{PRISTINE} at \nolinkurl{PRISTINE_SWEEP_2026-12-03.tsv}:643;
+  axiom print not captured in this pass.
+
+\item \textbf{LEAN THEOREM, STATED NOT PROVED HERE --- and it is about a
+  different object.} $\text{ch}_2 \leq 1 - e^{-\Phi_{\mathrm{IIT}}/2}$ on
+  finite-dimensional Schmidt spectra, equality on the uniform locus,
+  $\Phi_{\mathrm{IIT}} := 2 S_{\mathrm{vN}}$ in natural logarithm
+  (\nolinkurl{ch2_le_one_minus_exp_neg_phi_over_two},
+  \nolinkurl{PF/Consciousness/Ch2PhiBridgeDischarge.lean}:216; uniform case :239;
+  the $d=20$ evaluation :413). Zero \texttt{sorry}; axiom print not captured.
+  \textbf{It is not a theorem about EEG}, and the file says so at its own lines
+  54--56. The same file falsifies the universal-scalar form of the bridge Prop
+  it replaces (\nolinkurl{ch2_phi_bridge_universal_form_unsatisfiable}, :315).
+
+\item \textbf{ARITHMETIC ABOUT DEFINED QUANTITIES.} $-\log_2(0.05) = 4.32193$;
+  $2\ln 20 = 5.99146$ nats $= 8.6439$ bits; the $73\%/14\%$ variance split of
+  Theorem~\ref{thm:thalamocortical}. True as arithmetic. Their identification
+  with integrated information in a brain is the hypothesis above.
+
+\item \textbf{EXTERNAL, CITED NOT DERIVED.} The lesion, anaesthesia, laminar and
+  diffusion-imaging figures (bilateral thalamic infarct $n=47$; cortical-lesion
+  thresholds $n = 23/27$; the Utah-array band-to-layer table; the anaesthetic
+  table; the tract correlations). Other people's measurements, correctly
+  attributed. They support the \emph{neuroanatomy}, not this framework's
+  threshold.
+
+\item \textbf{PROVENANCE UNVERIFIED IN THIS PASS.} Every numeric ch$_2$ in this
+  chapter --- the $0.96 \pm 0.04$ ketamine control, the optogenetic series
+  ending at $0.96 \pm 0.06$, the recurrent-network $0.97 \pm 0.08$, the
+  per-model language-model figures, the $\rho = 0.81$ phase-amplitude
+  correlation. The published text gives no method by which any of them was
+  computed, and none of the three formulas in the chapter is identified as the
+  one used. This is a disclosure, not a repair: the underlying defect is
+  upstream of this chapter.
+
+\item \textbf{NOT TOUCHED, DELIBERATELY.} The five Comparative Alignment
+  sections and their $\otimes$ status markers; the ethical discussion; the
+  exercises and research problems. Their claims are framed as mappings and
+  falsification tests already, and the status markers are the author's own
+  instrument.
+\end{itemize}
+
+\noindent What survives is the anatomy and the shape of the proposal: a specific
+and falsifiable thalamocortical story, a named critical band, and an explicit
+arithmetic bridge to IIT's $\Phi$ once the factor of two and the logarithm base
+are fixed. The defect is in the measure, not in the neuroscience.

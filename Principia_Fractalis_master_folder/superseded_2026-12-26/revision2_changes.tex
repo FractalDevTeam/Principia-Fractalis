@@ -1,0 +1,331 @@
+% Revision 2 front matter — "What Changed, and What Is and Is Not Established."
+% Staged 2026-10-09; brought current 2026-10-27 and wired into main.tex on the
+% author's instruction. Grounded in the Lean/Rocq corpus state at HEAD fb59677d,
+% the per-chapter verification ledgers, codex/BOOK_LEAN_SUPERSESSION_MAP and
+% codex/SEMANTIC_PARITY_MAP.
+%
+% This page is DATED and will move. The formalization is active research: the
+% 2026-10-21 through 2026-10-27 entries below were all added after the page was
+% first staged, and several of them are new mathematics rather than repairs.
+% Re-date it whenever the corpus state it quotes changes.
+
+\chapter*{Revision 2 --- What Changed, and What Is and Is Not Established}
+\addcontentsline{toc}{chapter}{Revision 2 --- What Changed and What Is Established}
+
+\markboth{REVISION 2}{REVISION 2}
+
+This edition revises the first complete manuscript of \emph{Principia Fractalis}
+against an extensive Lean~4 and Rocq (Coq) formalization effort carried out
+since. The companion corpus now elaborates as a single verified environment
+(\texttt{lake build PF}, kernel axioms \texttt{[propext, Classical.choice,
+Quot.sound]} only, zero project-level axioms), and the substrate result is
+independently re-verified in a second proof assistant. Nothing in this book is
+submitted or published as settled beyond what that formalization establishes.
+
+\section*{The rigor ledger governs every claim}
+
+Each substantive claim in this book carries one of five labels, and the reader
+should hold the book to them:
+\begin{itemize}
+\item \textbf{PROVEN (kernel-verified)} --- machine-checked in Lean~4 (and, where
+noted, Rocq), depending only on the three standard kernel axioms, with no
+project axiom, \texttt{sorry}, or \texttt{native\_decide}.
+\item \textbf{CONDITIONAL REDUCTION} --- machine-checked as an \emph{implication}
+``if [a named, \emph{open} proposition] then [the claim]''. The implication is
+verified; its hypothesis is not.
+\item \textbf{ASSERTED (not derived)} --- a definition or chosen value, matched to
+evidence but not derived from first principles.
+\item \textbf{EMPIRICAL HYPOTHESIS --- UNTESTED} --- a physical or clinical claim
+that only experiment can settle; a proof assistant cannot establish it.
+\item \textbf{REFUTED} / \textbf{WITHDRAWN} --- a claim this book no longer
+makes. Revision~2 retracts several claims that earlier editions asserted,
+some of them refuted by this corpus's own machine-checked arithmetic. The
+retracted statement and the reason are kept in place, and the original
+theorem numbers are retained so existing cross-references still resolve; the
+correction beside each one is the operative text. Retractions appear in
+Chapters~\ref{ch:resonance}, \ref{ch:constants}, \ref{ch:field-equations},
+\ref{ch:spectral_unity}, \ref{ch:geometric-unity} and \ref{ch:yang-mills},
+and in Appendix~\ref{app:numerical-validation}.
+\end{itemize}
+
+\section*{What is PROVEN}
+
+The load-bearing verified result is the \textbf{substrate rigidity theorem}: the
+Timeless Field $\mathcal{T}_\infty$ is the uniformly hyperfinite $C^\ast$-algebra
+of supernatural number $3^\infty$ --- \emph{rigid}, not chosen: conditional on the substrate hypothesis it is unique up to $*$-isomorphism. The theorem gives uniqueness, not existence. This is Glimm's
+1960 UHF classification specialised to $3^\infty$, formalised here, to our
+knowledge, for the first time in any proof assistant, and carried in Lean~4.
+Rocq/mathcomp has no $C^\ast$-algebra theory, so the completion-tier results
+are not mirrored there and are not claimed to be (Chapter~\ref{ch:verification}). The unique-trace condition is \emph{derived} as a consequence
+rather than assumed. The supporting operator-algebra results ($C^\ast$-simplicity,
+trace faithfulness, the block-diagonal amplification classification) are
+kernel-clean on the same footing.
+
+\section*{What is a CONDITIONAL REDUCTION --- and the statement on the Clay problems}
+
+\textbf{This book does not claim to have solved any Clay Millennium Prize
+Problem.} The Millennium chapters (Riemann Hypothesis, P versus NP,
+Yang--Mills, Navier--Stokes, Hodge, Birch--Swinnerton-Dyer) are machine-checked
+\emph{conditional reductions}: each is an implication whose hypothesis is a
+named open proposition carried explicitly in the corpus
+(e.g.\ \texttt{PolylogEigenvalueConjecture} for P versus NP;
+for Navier--Stokes, the Route A three-item chain --- Schwartz dense in
+$L^2$, Galerkin $\to$ weak formulation, and the direct Young inequality
+$\lVert f \star g\rVert_{L^2} \le \lVert f\rVert_{L^1}\lVert g\rVert_{L^2}$
+for $(1, 2, 2)$ --- after \texttt{VortexStretchingBoundedHypothesis}
+itself was \emph{discharged} 2026-11-10;
+the Hilbert--P\'olya and spectral-surjectivity conjectures for the Riemann
+Hypothesis). The reduction is verified; the antecedent is open. Each chapter's
+own verification ledger states this in that chapter's terms --- for instance,
+``The Riemann Hypothesis is \emph{not} proven here and remains open.'' Where the
+corpus formalises a Millennium statement unconditionally, it is a bounded or
+classically-known instance (for example, the Riemann Hypothesis restricted to a
+finite rectangle, classically known since Riemann; or the \emph{algebraic}
+rank of a specific elliptic curve as a three-axiom-bar Lean theorem ---
+this revision adds two such rank-$0$ cases and five rank-$\ge 1$ cases, see
+``New results'' below), and its value is that it is \emph{formalised}, not
+that it advances the open problem.
+
+\section*{What is ASSERTED or EMPIRICAL}
+
+The nine-value $\alpha$-skeleton is \emph{asserted}: the values are chosen and
+matched to numerics (and, where anchored, to settled external mathematics such
+as Perelman's resolution of Poincar\'e), not derived from the substrate alone.
+One mechanism in the corpus is genuinely non-circular --- the base-3 abscissa
+$\sigma(\alpha)=\log_3\lvert 1+2\cos(\pi\alpha)\rvert$, which never mentions
+any $\alpha$-value --- but its content is \emph{exclusionary, not selective},
+and it does not favour the framework. What is proved is that
+$\sigma(\alpha)\in\{0,1\}$ forces $\alpha$ rational; that admits an infinite
+rational family and singles out no member of it, and the three framework values
+it does admit ($\alpha_{\text{Poincar\'e}}=1$, $\alpha_{\text{RH}}=3/2$,
+$\alpha_{\text{YM}}=2$) are each verified individually rather than produced.
+The remaining six are \emph{proved excluded}, among them
+$\alpha_{\text{Hodge}}=\varphi$ and $\alpha_{\text{NP}}=\varphi+\tfrac14$;
+and a second, independent machine-checked route agrees, the bare reality
+condition of the weighted generating function admitting only
+$\alpha\in\mathbb{Z}\cup(\pm\tfrac23+2\mathbb{Z})$, which $\sqrt2$ and
+$\varphi+\tfrac14$ fail. The abscissa is moreover \emph{defined} by that closed
+form: the digit-block identity beneath it is proved, but the analytic step from
+block modulus to abscissa of convergence is not formalised, as the
+formalisation's own header states. So the framework's one non-circular
+mechanism is a negative result against the framework's own table, and it is
+recorded here as such. The
+consciousness threshold $\mathrm{ch}_2 \ge 0.95$, the clinical accuracy figures,
+and all consciousness quantifications are \textbf{empirical hypotheses --- untested}:
+they await experiment and are not established by any computation in this book.
+
+\section*{New results in this revision}
+
+Revision 2 is not only a scope repair. The formalization effort produced
+mathematics the first edition did not contain, and two spine arrows advanced
+from nothing to machine-checked content. Each result below depends on exactly
+the three kernel axioms, with no \texttt{sorry} and no \texttt{native\_decide}.
+
+\paragraph{Emergent locality: the six structural axioms of a local net.}
+Before this revision, ``emergent locality'' appeared nowhere in the manuscript
+and nowhere in the formal corpus. It now carries a net of algebras over an
+arbitrary set of sites,
+$\mathcal{A}(S) = \mathrm{alg}\langle \bigcup_{i \in S} \mathrm{ran}\,\lambda_i \rangle$
+inside $\bigotimes_{i \in \iota} M_3(\mathbb{C})$, satisfying \emph{isotony},
+\emph{locality}, \emph{additivity} and the \emph{empty-region} condition
+unconditionally, and \emph{completeness} for a finite site set. Because the
+index set is arbitrary, this holds uniformly at every tower level
+$M_{3^k} \cong \bigotimes_{i<k} M_3$ rather than level by level.
+
+The substantive point is that locality is a \emph{consequence} of the substrate
+being a tensor product over sites, not an axiom imposed on it: for $i \neq j$
+the proof reduces to $a\cdot 1 = 1 \cdot a$ at one slot and $1 \cdot b =
+b \cdot 1$ at the other. In algebraic quantum field theory the net is logically
+prior to spacetime, which is recovered from it --- so this is the structure the
+$\mathcal{M}^4 = \mathrm{Aut}/\mathrm{Aut}_0$ route needed and did not have.
+\textbf{No spacetime is produced}: regions are subsets of an index set, with no
+metric, no causal order and no dimension count. \textbf{Covariance, the sixth
+axiom, is now proved as well} (r375) --- but for the \emph{site-permutation}
+group $\mathrm{Perm}(\iota)$, which is the group that acts on a bare index set.
+The Haag--Kastler covariance axiom asks for a group acting on regions with
+automorphisms intertwining the two, $\alpha_g(\mathcal{A}(S)) =
+\mathcal{A}(g\cdot S)$; that is a different question from the
+$\mathrm{Aut}(\mathcal{T}_\infty)$ classification this book records as open,
+and it carries no classification problem. So the net satisfies all six
+structural axioms. It remains the case that \textbf{no spacetime is produced},
+that six of six axioms is not a physical theory, and that
+$\mathrm{Out}(\mathcal{T}_\infty)$ --- and with it the
+$\mathcal{M}^4 = \mathrm{Aut}/\mathrm{Inn}$ route --- stays open. Completeness for an \emph{infinite} site set
+splits by carrier. On the infinite tensor product it is open --- neither proved
+nor refuted --- and is recorded as open. On $\mathcal{T}_\infty$ itself, the
+inductive limit of the matrix tower and the carrier the framework uses, it now
+\textbf{holds}: every element of the substrate is the image of an element of the
+region algebra of a finite site set (r359), because every element already lives
+at a finite tower stage. What makes this available is r357--r358, which prove
+that the net \emph{is} the tower --- an \textbf{algebra} isomorphism
+$\mathcal{N}(k) \simeq M_{3^k}(\mathbb{C})$, not merely a linear one. The two
+results must not be conflated: r359 settles the substrate carrier and
+explicitly does not settle the tensor one.
+See Chapter~\ref{ch:timeless-field}, \S\ref{sec:emergent-locality}.
+
+\paragraph{Affine algebraic de Rham: $d \circ d = 0$.}
+For an arbitrary commutative $R$-algebra $S$, with no smoothness, finiteness or
+regularity hypothesis: the forms $\Omega^n = \bigwedge^n_S \Omega[S/R]$, the
+universal derivation $d_0$, a wedge product that is $S$-bilinear and
+antisymmetric in degree one, a differential $d_1 : \Omega^1 \to \Omega^2$
+obtained by descending across the Kähler presentation's spanned kernel, the
+classical formula $d_1(a \cdot dy) = d_0a \wedge d_0y$, and
+$d_1(d_0 a) = 0$. The differential is $R$-linear and $S$-Leibniz, which is
+precisely why the obvious route through the exterior power's universal property
+cannot define it --- that equivalence produces an $S$-linear map.
+
+\textbf{There is no de Rham complex here and no de Rham cohomology.} The
+general $d_n$ for $n \ge 2$ does not exist: a graded anti-derivation is absent
+from the formal library under every spelling searched, and the only prepared
+tool for mapping out of $\bigwedge^n$ rejects exactly the maps $d$ is. Nor can
+the three-term complex be packaged, because $d_1$ is not $S$-linear and no
+$R$-module structure is available on the exterior power at this pin. This work
+is the \emph{local} building block of algebraic de Rham cohomology; gluing it to
+a variety is unpriced, with the sheaf-cohomology layers it needs absent
+entirely. \textbf{It does not touch the Hodge conjecture.}
+
+\paragraph{Algebraic rank of specific elliptic curves on the three-axiom bar.}
+On the BSD axis, the \emph{algebraic} side was previously empty in Lean.
+Revision 2 lands \textbf{two exact rank-$0$ curves} and \textbf{five
+rank-$\ge 1$ curves}, all on $[\mathtt{propext}, \mathtt{Classical.choice},
+\mathtt{Quot.sound}]$, with no \texttt{sorry} and no \texttt{native\_decide}.
+The two rank-$0$ cases are
+$y^2 = x^3 + x$ (conductor 64, 2026-10-17,
+\texttt{Ecurve\_rank\_eq\_zero}) and
+$y^2 = x^3 - x$ (LMFDB 32.a3, the congruent-number curve $E_1$,
+2026-11-14, \texttt{Ecurve32a2\_rank\_eq\_zero}) --- together the
+two rational $2$-isogenies of $E_1$ at $n = 1$.  The second route
+required the mathlib-absent \emph{difference form} of Fermat's
+$n = 4$ theorem, $a^4 - b^4 \ne c^2$, which was proved here as
+\texttt{PF.not\_fermat\_42\_sub} and simultaneously staged for
+mathlib upstream as
+\href{https://github.com/leanprover-community/mathlib4/pull/46025}
+{PR \#46025}.  The five rank-$\ge 1$ cases are $E_{91.\text{a}1}$,
+$E_{102.\text{a}1}$, $E_{131.\text{a}1}$, $E_{141.\text{a}1}$
+(all four BSD scoping gap curves from the 2026-10-17 Rio audit)
+and $E_{80.\text{b}}$ (congruent-number $n = 5$, with full
+$2$-torsion propagation).  No path in the corpus produces an
+\emph{analytic} rank, so the Clay BSD equality
+$\mathrm{rank}\,E(\mathbb{Q}) = \mathrm{ord}_{s=1} L(E, s)$ remains
+untouched.  What is new is that the algebraic side admits concrete,
+kernel-verified instances --- in both directions (rank zero \emph{and}
+rank-at-least-one), on specific curves, by classical methods.
+
+\paragraph{Yang--Mills Wilson reflection positivity on $SU(2)$ lattices.}
+For finite even periodic lattices and $SU(2)$ gauge group: the
+$\theta$-crossed Gram matrix is \texttt{PosSemidef} for continuous
+$F : \mathrm{Fin}\,K \to C_c(\mathtt{GaugeField}\ L \to \mathbb{C})$
+supported on $\Lambda_+ \cup \Lambda_0$
+(\texttt{wilson\_reflection\_positivity\_of\_continuous},
+2026-10-29), and for \texttt{StronglyMeasurable} $+\,$\texttt{MemLp}\,2
+$+\,$\texttt{supportedOnPlusZero} test functions
+(\texttt{wilson\_reflection\_positivity\_of\_L2\_strong},
+2026-11-13).  Both unconditional on the three-axiom bar.  Reflection
+positivity is the first Osterwalder--Schrader axiom; mass gap remains
+open; no path here produces the thermodynamic / continuum limit, and
+no non-abelian group beyond $SU(2)$ is treated.
+
+\section*{Negative results, which are also results}
+
+Several of this revision's findings are refutations, and they are entered as
+findings rather than buried as caveats.
+
+\begin{itemize}
+\item \textbf{A ceiling over every $\alpha$ in the Yang--Mills chapter.} The
+mass gap $\Delta = 420.43$~MeV is refuted three independent ways by this
+book's own analysis: the resonance zero $\omega_c$ does not exist, because
+$\mathcal{R}_f(2,s) = \zeta(s)$ has no positive real zero; the displayed
+product is $132.148$, not $420.43$; and the corrected resonance condition caps
+the chapter's own gap formula at $\Delta_{\max} = 62.3$~MeV \emph{over every}
+$\alpha$. That ceiling is the finding: the failure is not a poor choice of
+$\alpha$, and no choice rescues the mechanism.
+\item \textbf{Three of four experimental predictions do not confirm the
+framework.} Formalising Chapter~\ref{ch:geometric-unity}'s predictions showed
+the cosmological lithium prediction \emph{fails} (the mechanism gives
+$0.7016$ where $0.3053$ is required); the muon $g-2$ agreement is a
+one-parameter fit with zero degrees of freedom, the scale having been
+reverse-engineered from the observed value; and the ANITA energies differ by
+exactly one rung of the base-3 ladder rather than agreeing. Only the Hubble
+reconciliation survives, and it lands about $1.03\sigma$ above the local value.
+\item \textbf{Navier--Stokes is not a settled anchor.} Clay lists the problem
+\emph{Active}; the one Clay-aimed claim is contested, with its formal
+artifact's correspondence to its manuscript disputed in print; and the rest of
+the external chain concerns model equations, weak solutions or the forced
+regime. The framework therefore has \textbf{one} settled external anchor
+(Poincaré), not two, $\alpha_{\mathrm{NS}}$ is asserted rather than anchored,
+and every value derived ``from the two anchors'' is conditional on one external
+result plus one assertion of the framework. The ``settled anchor'' framing was
+an error of ours, not of the cited authors.
+\item \textbf{The fractal-audio paper's p.20 system is not independently
+reproducible from the PDF (2026-11-16 external audit).}
+An external co-scientist audit of
+\texttt{.academia-profile/pdfs/academia-128468852.pdf} reconstructed the
+p.21 scalar formula $F(f,\alpha) = \sum_{n=1}^{M(f)} \cos(\pi \alpha\, S_3(n)/L_3(n))\, n^{-f/440}$
+with $M(f) = \min(50, \lfloor 20000/f \rfloor)$ \emph{exactly} from the
+printed code; sample values $F(20)=0.7592$, $F(440)=-0.2144$, $F(4000)=0.3609$
+check. That part of the paper stands. But the p.20 audio pipeline components
+---``Frequency Domain Mapping,'' ``Sacred Geometry Filter Banks,'' ``Inverse
+Fractal Transform,'' ``Harmonic Enhancement''---are \emph{named but not
+operationally specified} in the PDF. Under one disclosed signed
+FFT-multiplier implementation the auditor could extract from what is printed,
+Table 4's reported benchmarks (12.4\,ms$\to$2.7\,ms latency,
+$67.3\to 92.8$\,dB SNR, $0.83\%\to 0.11\%$ THD, $456.3\to 83.2$\,ops/sample)
+are \emph{not reproduced}; the chosen implementation gives worse
+clean-reference SNR than identity on most test signals at 10\,dB input SNR
+because the signed response inverts phase at 1\,kHz and 4\,kHz, and clean-tone
+THD+N sits at the float64 numerical floor ($\sim-245$\,dB) rather than the
+paper's $0.11\%$ hardware/system figure. This does \emph{not} touch the
+Lean-kernel-certified content of the book---the ToE meta-capstone, the
+$\alpha$-skeleton identities, the Clay-axis substrate discharges and the
+substrate algebra $\mathcal{T}_\infty$ are formal objects whose proofs are
+independent of the engineering pipeline on p.20---but it is a reproducibility
+negative result for \emph{that specific downstream paper's system claims}, and
+is entered here rather than buried. See
+\texttt{codex/FRACTAL\_AUDIO\_P20\_P21\_REPRODUCTION\_2026-11-16.md} for the
+audit's deliverables, operation count, and the specific implementation
+choices the auditor had to supply.
+\end{itemize}
+
+\section*{The state of the formal corpus, stated as a number}
+
+The companion corpus contains 8591 Lean files, of which 1477 lie in the
+transitive import closure of the root module --- those are the ones this book
+cites. Across all 8591, at code level, there are \textbf{zero} occurrences of
+\texttt{sorry}, \texttt{sorryAx}, \texttt{native\_decide},
+\texttt{ofReduceBool} and \texttt{axiom}, established two independent ways
+after a first measurement was found to have been reported from a broken search.
+
+Of the 1477, \textbf{933 pass the full gate} --- olean currency, the
+three-axiom bar, no escape hatches, no dead binders, no dead or vacuous
+premises, non-vacuity witnesses, and semantic hygiene --- and \textbf{537 do
+not}, failing on the semantic criteria rather than on soundness. That gap is the
+remaining distance of the formalization, it is not hidden, and the
+figure above understates it in one direction: the non-vacuity check was found on
+2026-10-27 to have been unable to see witnesses whose statements wrap across
+lines, so more modules satisfy it than the count credits.
+
+\section*{Principal corrections in this revision}
+
+\begin{itemize}
+\item \textbf{Supersessions.} The Lean development refined several numerical
+values that the first edition carried as best-available. The spectral gap and the
+NP ground-state energy are stated at their certified values, with the closed
+forms cited symbolically so that future refinement has an anchor; downstream
+figures that scale with them are recomputed.
+\item \textbf{Errata.} A small number of first-edition statements were found false
+as written (a base-3 modular identity, several stale $\alpha$-preview values, a
+string-tension figure) and are corrected, with the corrected proofs machine-checked.
+\item \textbf{Scope repairs.} Prose that outran its proofs --- most consequentially
+the empirical ``validation'' narratives --- is scoped to what the source actually
+establishes. The computational ``143-problem'' panel, in particular, is a
+local-simulator run of a classical resonance formula, not quantum-hardware
+evidence, and is presented as such.
+\item \textbf{De-placeholdering.} Several formal statements that had stood as
+typed placeholders now carry genuine content with explicit non-vacuity witnesses.
+\end{itemize}
+
+\noindent The authoritative, line-level record of every correction lives in the
+per-chapter verification ledgers and in the project's dated audit documents; this
+page is the orientation, not the index.
+
+\endinput

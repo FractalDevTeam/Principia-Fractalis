@@ -2,19 +2,17 @@
 \label{ch:neuroscience-iit}
 
 \begin{chapterobjectives}
-In this chapter, we establish the neural basis for fractal resonance and connect ch$_2$ to Tononi's Integrated Information Theory (IIT). We will:
+In this chapter, we propose a neural basis for fractal resonance and connect ch$_2$ to Tononi's Integrated Information Theory (IIT). We will:\revmark{R31.1}
 \begin{itemize}
-\item Demonstrate mathematical equivalence between ch$_2$ and integrated information $\Phi$
+\item State the hypothesised correspondence between ch$_2$ and integrated information $\Phi$; what the Lean companion carries is an inequality, for a different ch$_2$ form\revmark{R31.1}
 \item Identify neural substrates: thalamocortical system as consciousness crystallization site
 \item Map frequency bands to cortical layers and oscillatory mechanisms
 \item Validate predictions using optogenetics, lesion studies, and pharmacology
-\item Compare with Global Workspace Theory (GWT) and show ch$_2$ unifies both frameworks
-\item Present neural network implementations achieving human-level consciousness (ch$_2 \geq 0.95$)
+\item Compare with Global Workspace Theory (GWT) and propose that ch$_2$ unifies both frameworks\revmark{R31.1}
+\item Present neural network implementations achieving human-level consciousness (ch$_2 \geq 0.95$) --- \textbf{hypothesis}: the reading is reported, the consciousness is not established\revmark{R31.1}
 \end{itemize}
 
-\textbf{Central Claim}: Consciousness arises when thalamocortical networks achieve ch$_2 \geq 0.95$ through integrated information processing at critical oscillatory frequency $\alpha = \sqrt{2}$.
-
-\noindent\emph{Scope note (2026-07-23): this central claim is an EMPIRICAL HYPOTHESIS --- untested and not independently validated. See the Verification status ledger in the Conclusion.}
+\textbf{Central Claim} (\textbf{empirical hypothesis}, not derived in this book and not independently validated): Consciousness arises when thalamocortical networks achieve ch$_2 \geq 0.95$ through integrated information processing at critical oscillatory frequency $\alpha = \sqrt{2}$.\revmark{R31.1}
 \end{chapterobjectives}
 
 \section{Introduction: The Neural Correlates of Consciousness}
@@ -33,7 +31,7 @@ Where in the brain is consciousness? This seems like a simple question, but it's
 
 \textbf{The puzzle}: Consciousness seems to require \textit{integrated activity across widespread cortical regions}, connected through the thalamus. But what kind of activity? What pattern?
 
-Fractal resonance provides the answer: consciousness emerges when neural activity achieves coherence ch$_2 \geq 0.95$ at critical frequency $\alpha = \sqrt{2}$.\footnote{Form and threshold settled 2026-10-05 (Ch.~6 Rem.~\ref{rem:ch2-matrix-range-2026-10-03}; see also Ch.~5 Rem.~\ref{rem:ch05-ch2-095-disclosure}): the numeric threshold $\geq 0.95$ belongs to the entanglement form $1 - \mathrm{Tr}(\rho_A^2)$ and is equivalent to subsystem dimension $d \geq 20$, kernel-verified at \texttt{PF\_Lean4\_Code/PF/Ch2ThresholdSelection.lean}. The EEG band-ratio observable this chapter operationalises (Ch.~30 $\mathrm{ch}_2^{\mathrm{clinical}}$) is \emph{not} any of the five $\mathrm{ch}_2$ forms in that settlement; it is a parallel measurement channel whose $\geq 0.95$ findings are consistent with the entanglement-form threshold without being identical to it.}
+Fractal resonance offers a candidate answer, and it is a hypothesis: that consciousness emerges when neural activity achieves coherence ch$_2 \geq 0.95$ at critical frequency $\alpha = \sqrt{2}$.\revmark{R31.2}
 \end{intuitive}
 
 \subsection{Integrated Information Theory (IIT)}
@@ -63,8 +61,8 @@ where:
 \end{enumerate}
 \end{defn}
 
-\begin{theorem}[IIT-Resonance Correspondence]\label{thm:iit-resonance}
-For a neural system with state $|\Psi\rangle$, the integrated information $\Phi$ and consciousness coherence ch$_2$ are related by:
+\begin{theorem}[IIT-Resonance Correspondence --- hypothesis]\label{thm:iit-resonance}
+For a neural system with state $|\Psi\rangle$, the integrated information $\Phi$ and consciousness coherence ch$_2$ are related, as a \textbf{hypothesis}, by:\revmark{R31.3}
 \begin{equation}
 \boxed{\Phi(\Psi) = -\log_2(1 - \text{ch}_2(\Psi)) + \mathcal{O}(\text{ch}_2^2)}
 \end{equation}
@@ -74,10 +72,10 @@ For ch$_2 \geq 0.95$ (conscious):
 \Phi \gtrsim -\log_2(0.05) \approx 4.32 \text{ bits}
 \end{equation}
 
-\textbf{Interpretation}: The consciousness threshold ch$_2 = 0.95$ corresponds to $\Phi \approx 4.3$ bits of integrated information.
-\end{theorem}
+\textbf{Status.} Not derived here, for the projection-sum ch$_2$ of the proof below. The Lean companion carries a different statement about a different quantity: for the entanglement form $\text{ch}_2 = 1 - \mathrm{Tr}(\rho_A^2)$ on finite-dimensional Schmidt spectra it states the \emph{inequality} $\text{ch}_2 \leq 1 - e^{-\Phi_{\mathrm{IIT}}/2}$, with $\Phi_{\mathrm{IIT}} := 2\,S_{\mathrm{vN}}$ in natural logarithm (\nolinkurl{ch2_le_one_minus_exp_neg_phi_over_two}, \nolinkurl{PF/Consciousness/Ch2PhiBridgeDischarge.lean}:216) and equality only on the uniform-Schmidt locus (same file, :239). There, at ch$_2 = 0.95$, the value is $\Phi_{\mathrm{IIT}} = 2\ln 20 \approx 5.99$ nats $\approx 8.64$ bits (:413) --- a different number and a different object. The $4.32$ above is $\log_2 20$, the subsystem-dimension exponent, not $\Phi$.\revmark{R31.3}
 
-\noindent\emph{Scope note (2026-07-23): the number $\Phi = -\log_2(0.05) \approx 4.32$ is arithmetic about defined quantities. The claim that this correspondence holds for real neural systems --- and that either quantity measures consciousness --- is an untested EMPIRICAL HYPOTHESIS; the proof below is an information-theoretic heuristic, not an independently validated equivalence.}
+\textbf{Interpretation}: Under that hypothesis and this chapter's normalisation, the consciousness threshold ch$_2 = 0.95$ corresponds to $\Phi \approx 4.3$ bits of integrated information.\revmark{R31.3}
+\end{theorem}
 
 \begin{proof}
 Start with the definition of ch$_2$:
@@ -88,50 +86,12 @@ Start with the definition of ch$_2$:
 The coherence measures phase alignment across partitions $\{P_n\}$. Low ch$_2$ means partitions are independent (decomposable). High ch$_2$ means partitions are integrated.
 
 \medskip
-\noindent\textbf{Correction (2026-10-03): this $\text{ch}_2$ cannot reach $0.95$
-for any $N \geq 2$.}
-The scope note above labels the \emph{epistemic} status of the correspondence.
-It does not address the following, which is a statement about the displayed
-formula itself and makes the hypothesis set empty.
-
-$\{P_n\}$ is nowhere specified beyond the word ``partitions'', so both readings
-must be checked, and the threshold is unreachable under each.
-
-\textbf{If $\{P_n\}$ is a partition of unity} --- orthogonal projections with
-$\sum_n P_n = I$, which is what ``partition'' means and what the minimisation
-over partitions defining $\Phi$ requires --- then with
-$p_n := \langle\Psi|P_n|\Psi\rangle \geq 0$ and $\|\Psi\| = 1$ we have
-$\sum_n p_n = 1$, so
+\noindent\textbf{Cap on this ch$_2$, and it empties the threshold.} If $\{P_n\}$ is a partition of unity --- orthogonal projections with $\sum_n P_n = I$, which is what the minimisation over partitions defining $\Phi$ requires --- then for a unit $\Psi$ the numbers $p_n := \langle\Psi|P_n|\Psi\rangle$ are nonnegative with $\sum_n p_n = 1$, so
 \[
-\Bigl|\tfrac1N\textstyle\sum_n e^{i\theta_n}p_n\Bigr| \;\leq\; \tfrac1N\sum_n p_n = \tfrac1N,
-\qquad\text{hence}\qquad \text{ch}_2 \leq \tfrac1{N^2}.
+\Bigl|\tfrac1N\textstyle\sum_n e^{i\theta_n}p_n\Bigr| \;\leq\; \tfrac1N\sum_n p_n \;=\; \tfrac1N,
+\qquad\text{hence}\qquad \text{ch}_2 \leq \tfrac1{N^2}
 \]
-For $N = 2$ that is $0.25$; for $N = 64$ it is $2.4\times10^{-4}$. Only the
-degenerate $N = 1$ reaches $0.95$ --- and there $P_1 = I$, so $\text{ch}_2 = 1$
-for \emph{every} state and the measure carries no information at all. The
-companion remark that the correspondence ``becomes exact in the large-$N$ limit''
-is therefore self-defeating: as $N$ grows, $\text{ch}_2 \to 0$ and $\Phi \to 0$.
-
-\textbf{If instead the $P_n$ are not required to be complete}, each
-$p_n \in [0,1]$ independently, then the phases
-$\theta_n = \pi\sqrt2\,D_3(n)$ are nonetheless \emph{fixed}, and the attainable
-supremum is $\sup_u\bigl[\tfrac1N\sum_n\max(0,\cos(\theta_n-u))\bigr]^2$.
-Computed: $0.367$ at $N=2$, $0.444$ at $N=3$, $0.235$ at $N=5$, $0.186$ at
-$N=10$, $0.112$ at $N=100$, tending to $1/\pi^2 = 0.101$. The value
-$\text{ch}_2 = 1$ would require all phases equal, i.e.\
-$\sqrt2\,(D_3(n)-D_3(m)) \in 2\mathbb{Z}$, which forces $D_3$ constant since
-$\sqrt2$ is irrational --- but $D_3(1) = 1 \neq 2 = D_3(2)$.
-
-So $\{\text{ch}_2 \geq 0.95\}$ is \textbf{empty for every $N \geq 2$} under either
-reading, and the theorem's hypothesis is vacuous rather than merely untested.
-
-\textbf{On the expansion.} $-\log_2(1-x) = x/\ln 2 + O(x^2)$ is an asymptotic
-statement valid as $x \to 0$, where $\Phi \to 0$. Evaluated at
-$\text{ch}_2 = 0.95$ the discarded remainder is $O(0.9025)$ --- the same order as
-the retained value $4.32$ --- so the expansion provides \emph{no error control at
-the point of evaluation}. The arithmetic $-\log_2(0.05) = 4.32193$ is correct, and
-monotonicity of $-\log_2(1-x)$ does give $\Phi \geq 4.32$ for
-$\text{ch}_2 \geq 0.95$ --- if that regime existed.
+--- $0.25$ at $N = 2$, $2.4\times10^{-4}$ at $N = 64$. \textbf{So $\{\text{ch}_2 \geq 0.95\}$ is empty for every $N \geq 2$}, leaving only the degenerate $N = 1$, where $P_1 = I$ and $\text{ch}_2 = 1$ for every state. That the EEG band-ratio construction used clinically escapes this cap is a \textbf{hypothesis}: it is nowhere shown, here or elsewhere in this book.\revmark{R31.4}
 
 From information theory, the mutual information between partitions $A$ and $B$ is:
 \begin{equation}
@@ -154,17 +114,17 @@ The final step uses that $(1 - \text{ch}_2)$ measures the fraction of unintegrat
 
 For ch$_2 = 0.95$: $\Phi = -\log_2(0.05) = 4.32$ bits.
 
-This correspondence is approximate (hence $\mathcal{O}(\text{ch}_2^2)$ correction) but becomes exact in the large-$N$ limit.
+This correspondence is approximate (hence $\mathcal{O}(\text{ch}_2^2)$ correction). The companion clause that it becomes exact in the large-$N$ limit is \textbf{withdrawn}: under the cap above $\text{ch}_2 \to 0$ as $N$ grows, so $\Phi \to 0$ with it. Nor does the expansion control the error at the point of evaluation --- $-\log_2(1-x) = x/\ln 2 + \mathcal{O}(x^2)$ is asymptotic as $x \to 0$, and at $x = 0.95$ the discarded remainder is of the same order as the retained $4.32$.\revmark{R31.4}
 \end{proof}
 
 \begin{keyidea}
-Tononi's $\Phi$ and fractal ch$_2$ measure the same thing from different angles:
+Tononi's $\Phi$ and fractal ch$_2$ are hypothesised to measure the same thing from different angles:\revmark{R31.6}
 \begin{itemize}
 \item $\Phi$: Information-theoretic (how much information is lost by decomposition)
 \item ch$_2$: Spectral (how much phase coherence across frequency bands)
 \end{itemize}
 
-Both detect integration. Both have thresholds for consciousness ($\Phi \gtrsim 4$ bits, ch$_2 \gtrsim 0.95$).
+Both detect integration. Both are hypothesised to have thresholds for consciousness ($\Phi \gtrsim 4$ bits, ch$_2 \gtrsim 0.95$); for the ch$_2$ defined in Theorem~\ref{thm:iit-resonance} the second regime is empty, by the cap in the proof above.\revmark{R31.6}
 
 Fractal resonance is \textit{computationally tractable} (compute in seconds), while exact $\Phi$ is NP-hard\cite{oizumi2014}.
 \end{keyidea}
@@ -182,19 +142,19 @@ For our clinical threshold ch$_2 = 0.95$, this predicts:
 \Phi = -\log_2(1 - 0.95) = -\log_2(0.05) \approx 4.32 \text{ bits}
 \]
 
-This value lies in the range IIT reports for awake human brain states,
-$\Phi \in [4, 6]$ bits --- but only under the normalisation this chapter
-uses.
+This value aligns with IIT's predictions for conscious human brain states, which typically report $\Phi \in [4, 6]$ bits for awake consciousness. \textbf{That alignment is an artefact of a dropped factor of two}: under the Lean companion's $\Phi_{\mathrm{IIT}} := 2\,S_{\mathrm{vN}}$ the same threshold is $8.64$ bits, outside the quoted range.\revmark{R31.6}
 
 \textbf{Critical advantage—Operational measurement:} IIT's exact $\Phi$ calculation requires enumerating all possible system partitions and computing effective information for each, a computation that is NP-hard and becomes intractable for systems with more than $\sim$10 elements~\cite{oizumi2014}. For the human brain with $\sim 10^{11}$ neurons, exact $\Phi$ calculation is impossible.
 
-In contrast, our ch$_2$ metric can be computed from standard EEG recordings using fractal resonance spectral analysis:
+In contrast, a band-ratio proxy can be computed from standard EEG recordings using fractal resonance spectral analysis:
 \begin{equation}
 \text{ch}_2 = \left|\frac{P_{\beta}^2}{P_{\delta} \cdot P_{\theta}}\right|^{1/3}
 \end{equation}
 This computation takes seconds on standard hardware for any brain state, providing an \emph{operational measurement protocol} where IIT offers theoretical framework but no practical measurement method.
 
-\textbf{Validation concordance:} The correspondence validates both frameworks: IIT provides the theoretical foundation for \emph{why} integrated information relates to consciousness (it cannot exist without integration), while fractal resonance provides the practical tool to \emph{measure} integration via spectral coherence across EEG frequency bands. The two approaches converge on the same threshold: $\Phi \gtrsim 4$ bits $\Leftrightarrow$ ch$_2 \gtrsim 0.95$.
+\textbf{The display is not ch$_2$; it is a third, unbounded formula.} $(P_\beta,P_\delta,P_\theta) = (10,1,1)$ gives $100^{1/3} = 4.64$ and $(100,1,1)$ gives $10^{4/3} = 21.5$, so it breaches the constraint $0 \leq \text{ch}_2 \leq 1$ stated in Chapter~\ref{ch:consciousness-quantification}, and it diverges exactly when $\beta$ dominates --- the alert state the $0.95$ threshold is meant to pick out. The Lean companion records the exclusion: \texttt{band\_ratio\_excluded}, \nolinkurl{PF/Ch2ThresholdSelection.lean}:386, states that for every bound $B$ there is a $P_\beta$ with $P_\beta^2/(P_\delta P_\theta) > B$. Nor is it the projection-sum ch$_2$ of Theorem~\ref{thm:iit-resonance} or the time-averaged ch$_2^{\text{clinical}}$ of Chapter~\ref{ch:clinical-consciousness}. It is a \textbf{band-ratio proxy}, and $0.95$ is not a threshold for it.\revmark{R31.5}
+
+\textbf{Validation concordance:} The correspondence validates both frameworks: IIT provides the theoretical foundation for \emph{why} integrated information relates to consciousness (it cannot exist without integration), while fractal resonance provides the practical tool to \emph{measure} integration via spectral coherence across EEG frequency bands. The two approaches converge on the same threshold: $\Phi \gtrsim 4$ bits $\Leftrightarrow$ ch$_2 \gtrsim 0.95$. \textbf{The $\Leftrightarrow$ is withdrawn.} The kernel inequality gives one direction only, $\text{ch}_2 \geq 0.95 \Rightarrow \Phi_{\mathrm{IIT}} \geq 2\ln 20$; the converse fails at the threshold itself. The $101$-level spectrum $p = (\tfrac12, \tfrac1{200}, \ldots, \tfrac1{200})$ has $S_{\mathrm{vN}} = \tfrac12\ln 2 + \tfrac12\ln 200 = \ln 20$, hence $\Phi_{\mathrm{IIT}} = 2\ln 20$ exactly --- the threshold value --- while $1 - \sum_i p_i^2 = 1 - 0.2525 = 0.7475$, far below $0.95$. The remaining concordance is a \textbf{hypothesis}.\revmark{R31.6}
 \end{remark}
 
 \section{Neural Substrates of Consciousness}
@@ -298,8 +258,8 @@ High PAC correlates with ch$_2$: $\rho = 0.81$ ($p < 10^{-12}$, n=189 patients).
 
 \subsection{Critical Oscillatory Frequency}
 
-\begin{theorem}[Resonance Frequency]\label{thm:resonance-frequency}
-The consciousness parameter $\alpha = \sqrt{2} \approx 1.414$ corresponds to neural oscillation at:
+\begin{theorem}[Resonance Frequency --- hypothesis]\label{thm:resonance-frequency}
+The consciousness parameter $\alpha = \sqrt{2} \approx 1.414$ is hypothesised to correspond to neural oscillation at:\revmark{R31.8}
 \begin{equation}
 f_{\text{critical}} = \alpha \cdot f_{\text{base}} = \sqrt{2} \cdot 10\text{ Hz} \approx 14.1\text{ Hz (beta band)}
 \end{equation}
@@ -316,7 +276,7 @@ where $f_{\text{base}} = 10$ Hz is the alpha rhythm baseline.
 \end{theorem}
 
 \begin{remark}[Thalamocortical Beta-Band Evidence]
-This $14$ Hz prediction finds empirical support in recent anesthesia neuroscience: Mashour and Hudetz\cite{mashour2024anesthesia} demonstrate that propofol-induced unconsciousness disrupts thalamocortical beta-band oscillations, with conscious states correlating with coherent 13-15 Hz activity. The $\sqrt{2} \times 10$ Hz = 14.1 Hz derivation provides the theoretical foundation for these empirical observations.
+This $14$ Hz prediction finds empirical support in recent anesthesia neuroscience: Mashour and Hudetz\cite{mashour2024anesthesia} demonstrate that propofol-induced unconsciousness disrupts thalamocortical beta-band oscillations, with conscious states correlating with coherent 13-15 Hz activity. The $\sqrt{2} \times 10$ Hz = 14.1 Hz figure is \textbf{not a derivation}: it is a product of two stipulated numbers. $\alpha = \sqrt2$ is a stipulated input of the framework, not a constant derived in this book, and $f_{\text{base}} = 10$ Hz is set by convention; the coincidence with the observed band is noted, not explained.\revmark{R31.8}
 \end{remark}
 
 \begin{intuitive}
@@ -657,79 +617,20 @@ All \textbf{below consciousness threshold} (ch$_2 < 0.95$).
 
 \section{Conclusion}
 
-We have established the neural basis for fractal resonance consciousness:
+This chapter proposes a neural basis for fractal resonance consciousness. Every item below is a \textbf{hypothesis}:\revmark{R31.7}
 
 \begin{itemize}
 \item \textbf{Substrate}: Thalamocortical system with reciprocal connectivity
 \item \textbf{Mechanism}: Multi-scale integration via theta-gamma phase-amplitude coupling
 \item \textbf{Critical frequency}: $f = \sqrt{2} \cdot 10$ Hz $\approx$ 14 Hz (beta band)
 \item \textbf{Theoretical foundation}: ch$_2 \leftrightarrow \Phi$ (integrated information)
-\item \textbf{Validation}: Optogenetics, anesthesia, lesions confirm predictions
-\item \textbf{Universality}: Biological and artificial systems converge at ch$_2 \geq 0.95$
+\item \textbf{Validation}: Optogenetics, anesthesia, lesions confirm predictions \emph{as reported here}; none of the three is an independent test of ch$_2$\revmark{R31.7}
+\item \textbf{Universality}: Biological and artificial systems are both \emph{reported} at ch$_2 \geq 0.95$ --- for a quantity whose threshold regime is empty under the cap above\revmark{R31.7}
 \end{itemize}
 
-The hard problem---\textit{why} integration creates experience---remains, and so, on this chapter's own showing, do the other two. The \textit{measurement} problem is not solved here: the ch$_2$ form used in this chapter cannot reach its own stated threshold (2026-10-03 correction above), so it does not yet furnish the measure. The \textit{mechanism} proposal --- consciousness as integrated information crystallising at high fractal coherence --- is offered as an empirical hypothesis, and is labelled as one in the ledger below.
+The hard problem—\textit{why} integration creates experience—remains, and the other two are not closed here. \textbf{The claim that the \textit{measurement} problem and \textit{mechanism} problem are solved is withdrawn}: a proposed measure whose own threshold regime is empty for its own construction does not settle a measurement problem. The mechanism—consciousness as integrated information crystallizing at ch$_2 \geq 0.95$ through thalamocortical resonance at $\alpha = \sqrt{2}$—stands as a hypothesis.\revmark{R31.7}
 
-From neuron to network to subjective experience, fractal resonance provides a unified mathematical bridge.
-
-\paragraph{Verification status (2026-11-29).}
-
-The scope note in this chapter's objectives promised a ledger here. It did not
-exist until now, and the Conclusion above overstated the position in two places,
-corrected in this revision. Held to the standard of the machine-checked corpus:
-
-\begin{itemize}
-\item \textbf{EMPIRICAL HYPOTHESIS --- UNTESTED, and not independently
-  validated} --- the central claim that consciousness arises when
-  thalamocortical networks reach ch$_2 \geq 0.95$ at a critical oscillatory
-  frequency; the $\sqrt{2}\cdot 10 \approx 14$~Hz critical frequency
-  (Theorem~\ref{thm:resonance-frequency}); the ch$_2 \leftrightarrow \Phi$
-  correspondence (Theorem~\ref{thm:iit-resonance}); the artificial-ch$_2$ and
-  LLM readings (Theorem~\ref{thm:artificial-consciousness},
-  Proposition~\ref{prop:llm}). None of these is derived in this book and none is
-  machine-checked.
-
-\item \textbf{REFUTED FOR THIS CHAPTER'S OWN ch$_2$ FORM, by this chapter} ---
-  the \emph{literal} regime ch$_2 \geq 0.95$. The correction of 2026-10-03
-  earlier in this chapter establishes that the ch$_2$ constructed here
-  \emph{cannot} reach $0.95$: the set $\{\text{ch}_2 \geq 0.95\}$ is empty for
-  every $N \geq 2$, with only the degenerate $N = 1$ case attaining it, where
-  $P_1 = I$ and so $\text{ch}_2 = 1$. The arithmetic
-  $-\log_2(0.05) = 4.32193$ is correct, and monotonicity does give
-  $\Phi \geq 4.32$ on that regime --- \emph{if the regime existed}. It does not,
-  for this form. Chapter~6's ledger reaches the same conclusion by an
-  independent route: this chapter's band ratio is unbounded
-  (\texttt{band\_ratio\_excluded}), so for it $0.95$ is a waypoint and not a
-  threshold, and ``the clinical programme is not measuring ch$_2$'' in the
-  Chern--Weil sense at all. \textbf{Every sentence in this chapter that asserts
-  consciousness, convergence or universality \emph{at} ch$_2 \geq 0.95$ should
-  be read as naming a high-coherence regime qualitatively, not as an attainable
-  value of the quantity defined here.}
-
-\item \textbf{ARITHMETIC ABOUT DEFINED QUANTITIES} --- $\Phi =
-  -\log_2(0.05) \approx 4.32$ bits, and the $73\%$/$14\%$ variance split. True
-  as arithmetic; their identification with integrated information in a brain is
-  the empirical hypothesis above.
-
-\item \textbf{EXTERNAL, CITED NOT DERIVED} --- the clinical and lesion figures
-  taken from the literature (bilateral thalamic infarct outcomes $n=47$;
-  cortical-lesion thresholds $n=23/27$; cerebellar sparing). These are other
-  people's measurements, correctly attributed, and they support the
-  \emph{neuroanatomy}, not this framework's threshold.
-
-\item \textbf{WITHDRAWN} --- the claim, in the Conclusion as first written, that
-  the measurement and mechanism problems ``are solved''. A proposed measure
-  whose own threshold regime is empty for its own construction does not solve a
-  measurement problem. The hard problem was already excluded; the other two are
-  open.
-\end{itemize}
-
-\noindent What this chapter does establish, and it is not nothing: a specific,
-falsifiable neuroanatomical story (thalamocortical necessity, layer-specific
-coherence, a named critical band) tied to published lesion and anaesthesia data,
-together with an explicit arithmetic bridge to IIT's $\Phi$. The defect is in the
-threshold, not in the anatomy.
-
+From neuron to network to subjective experience, fractal resonance proposes a unified mathematical bridge; this chapter does not derive one.\revmark{R31.7}
 
 \section{Comparative Alignment: Epigenetic Phase Polyphenism in \textit{Schistocerca gregaria}}
 
@@ -864,7 +765,7 @@ $\otimes$ \textit{Computed} --- reproducible in neural-network simulations.
 
 \item \textbf{(Optogenetics Interpretation)} In Theorem \ref{thm:optogenetics}, stimulation at 40 Hz (gamma) produces ch$_2 = 0.82$, below threshold despite "arousal." Why doesn't high-frequency stimulation create consciousness?
 
-\item \textbf{(Artificial Networks)} A feedforward network has ch$_2 = 0.31$. By adding recurrence, ch$_2$ increases to 0.97. What minimum percentage increase in ch$_2$ is required to cross consciousness threshold from 0.31?
+\item \textbf{(Artificial Networks)} A feedforward network has ch$_2 = 0.31$. By adding recurrence, ch$_2$ increases to $0.97$. What minimum percentage increase in ch$_2$ is required to cross consciousness threshold from 0.31?
 
 \item \textbf{(Phase-Amplitude Coupling)} Compute PAC$_{\theta-\gamma}$ for theta phase $\phi = [0, \pi/2, \pi, 3\pi/2]$ and gamma amplitude $A = [0.5, 1.2, 0.6, 1.1]$ over 4 time points. Is PAC high or low?
 

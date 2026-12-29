@@ -83,7 +83,7 @@ class, which repeats it as settled.
 `|ω_n(α)| = 1` always — proved in the same chapter at `:150–153` — so `0` cannot
 occur (`zero_is_not_a_unit_phase`). And at `α = 1`,
 `ω_n(1) = (−1)^{D₃(n)}`, which by ch01's own proved parity theorem
-`n ≡ D₃(n) (mod 2)` (`ch01:642–650`) equals `(−1)ⁿ` exactly: strictly period two
+`n ≡ D₃(n) (mod 2)` (`ch01 \ref{thm:parity-rule} (line ~656)`) equals `(−1)ⁿ` exactly: strictly period two
 (`phase_sequence_at_alpha_one`), contradicting "not purely periodic". The
 genuine non-periodicity of `D₃(n)` does not survive composition with `(−1)^{·}`.
 

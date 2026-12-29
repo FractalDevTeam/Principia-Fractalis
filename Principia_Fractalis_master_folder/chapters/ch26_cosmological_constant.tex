@@ -6,13 +6,13 @@ In this chapter, we confront cosmology's deepest crisis: the cosmological consta
 \begin{itemize}
 \item Understand why quantum field theory predicts a vacuum energy density 120 orders of magnitude larger than observed
 \item See why traditional approaches (supersymmetry, anthropic principle) fail to resolve the discrepancy
-\item Present the consciousness suppression mechanism: $\Lambda_{\text{eff}} = \Lambda_0 \exp[-\text{ch}_2 \cdot V]$
-\item Derive the observed value $\rho_\Lambda \approx 10^{-29}$ g/cm$^3$ from first principles
-\item Provide computational validation across cosmic volumes
+\item Present the consciousness suppression mechanism as a \textbf{hypothesis}: $\Lambda_{\text{eff}} = \Lambda_0 \exp[-\text{ch}_2 \cdot V]$\revmark{R26.14}
+\item Show where the observed value $\rho_\Lambda \approx 10^{-29}$ g/cm$^3$ fails to follow from it\revmark{R26.1}
+\item Record what the computational validation does and does not establish\revmark{R26.11}
 \item Connect to the "why now?" coincidence problem
 \end{itemize}
 
-\textbf{Note}: This chapter builds on the modified Einstein equations from Chapter \ref{ch:field-equations}. The solution presented here is not speculative—it is a mathematical consequence of treating consciousness as a fundamental field with critical threshold ch$_2 = 0.95$. \emph{Scope note (2026-07-23): the phrase ``not speculative'' applies only \textbf{conditionally} --- given the postulate that consciousness is a fundamental field with threshold $0.95$. That postulate is itself an untested empirical hypothesis, and the numerical match below is a fit, not an independent derivation (see the Verification status ledger at the end of the chapter).}
+\textbf{Note}: This chapter builds on the modified Einstein equations from Chapter \ref{ch:field-equations}. What follows is a \textbf{hypothesis} with a measured failure: the suppression law is posited rather than derived, and its quantitative match to $\rho_\Lambda$ does not hold.\revmark{R26.14}
 \end{chapterobjectives}
 
 \section{Introduction: The Vacuum Catastrophe}
@@ -42,7 +42,7 @@ The discrepancy is:
 \item This discrepancy is so enormous it suggests something fundamental is missing
 \end{itemize}
 
-Standard physics has no explanation. We do.
+Standard physics has no accepted explanation.\revmark{R26.14}
 \end{intuitive}
 
 \subsection{Historical Context}
@@ -97,6 +97,14 @@ With $\Lambda_{\text{UV}} = M_{\text{Planck}} c / \hbar \approx 10^{19}$ GeV and
 \begin{equation}
 \rho_{\text{vac}} \sim \frac{(10^{19} \times 1.6 \times 10^{-10})^4}{(197 \times 10^{-13})^4 \cdot (64\pi^2)} \sim 10^{91} \, \text{g/cm}^3
 \end{equation}
+
+\textbf{As written that display evaluates to $6.9\times10^{76}$, and $\hbar c$
+enters to the wrong power.}\revmark{R26.9} An energy density is
+$E^4/(\hbar c)^3$, not $E^4/(\hbar c)^4$; the numerator converts $10^{19}$ GeV
+to joules while the denominator is in MeV$\cdot$cm, so the two are not the same
+unit. With $\hbar c = 1.973\times10^{-14}$ GeV$\cdot$cm cubed,
+$\Lambda_{\text{UV}}^4/[64\pi^2(\hbar c)^3] = 3.7\times10^{90}$ g/cm$^3$. The
+stated order of magnitude stands; the conversion shown does not.
 \end{proof}
 
 \begin{keyidea}
@@ -124,9 +132,13 @@ Supersymmetry (SUSY)\cite{wess1974,nilles1984} proposes that every boson has a f
 
 \textbf{Problem 2}: Even with perfect SUSY at high energies, breaking at TeV scale yields:
 \begin{equation}
-\rho_{\text{SUSY}} \sim (1 \, \text{TeV})^4 \sim 10^{27} \, \text{g/cm}^3
+\rho_{\text{SUSY}} \sim (1 \, \text{TeV})^4 \sim 10^{-16} \, \text{g/cm}^3
 \end{equation}
-Still about \textbf{56} orders of magnitude too large!
+\textbf{That exponent is wrong by 43 orders.}\revmark{R26.8} Converted as
+$\rho_{\text{QFT}}$ was above, $(1\,\text{TeV})^4 = 2.3\times10^{29}$ g/cm$^3$,
+or $3.7\times10^{26}$ g/cm$^3$ after the $1/64\pi^2$. The gap to the observed
+$10^{-29}$ g/cm$^3$ is about $56$ orders of magnitude. Broken SUSY misses by
+more than the published figure said, not less.
 
 \textbf{Problem 3}: LHC has found no evidence for SUSY\cite{atlas2023,cms2023}.
 \end{level2}
@@ -167,6 +179,36 @@ where the effective cosmological constant is:
 \boxed{\Lambda_{\text{eff}}(\mathcal{C}) = \Lambda_0 \exp\left[ -\int_\Sigma d^3x \, \text{ch}_2(\mathcal{C}(x)) \cdot R_f(\sqrt{2\pi}, |x|) \right]}
 \end{equation}
 
+\textbf{Which exponential, and what its exponent carries.}\revmark{R26.5} Three
+expressions for $\Lambda_{\text{eff}}$ appear in this book; Chapter
+\ref{ch:field-equations} and record entry R8.3 set them side by side. The box
+above is the first. The objectives and the conclusion of this chapter use the
+shorthand $\Lambda_0\exp[-\text{ch}_2\cdot V]$, which is the second, and the
+theorem below uses a third. They do not agree with one another, and the exponent
+of the first two carries $d^3x$, so it has the dimension of a volume and $\exp$
+of a volume is undefined. Exercise 5 asks for the opposite and cannot be done.
+
+\textbf{What is proved of this law, and what is posited.}\revmark{R26.6} In the
+Lean companion the suppression appears as
+$\Lambda_{\text{eff}} = \Lambda_0 e^{-\varphi/M}$ for a scalar $\varphi$ with
+potential $V(\varphi) = (\Lambda_0/\kappa)e^{-\varphi/M}$, and
+\texttt{lambda\_eff\_pos}, \nolinkurl{lambda_eff_strictly_decreasing},
+\nolinkurl{suppression_factor_is_scaled_difference} and
+\nolinkurl{slow_roll_relative_error} in
+\nolinkurl{PF/LambdaEffFromAction.lean} prove that it is strictly positive,
+strictly decreasing in $\varphi$, governed by the single scale $M$, and that the
+slow-roll error is bounded by the kinetic density. That module defines no
+action, metric, variation or stress tensor: the variational derivation, the
+Bianchi step and the vanishing of $\alpha_3$ are prose there, so the law is a
+\textbf{hypothesis} here. The kernel is a separate debt. The static solution of
+$\nabla^2\varphi = V'(\varphi) - \text{ch}_2/f$ requires the Laplacian Green's
+function $1/(4\pi|x-x'|)$, which is unbounded at the origin
+(\nolinkurl{greens_kernel_is_unbounded}), whereas $R_f(\sqrt{2\pi},r)$ has
+abscissa of convergence $\approx -0.0387$ and stays near $1$ for every $r>0$;
+and $r$ sits in a Dirichlet exponent, where a length cannot go. Neither
+$M$, $f$, nor a value of $\Lambda_0$ matching observation is derived anywhere
+in the corpus.
+
 \begin{keyidea}
 \textbf{The bare cosmological constant $\Lambda_0$ is enormous} (Planck scale), exactly as quantum field theory predicts:
 \begin{equation}
@@ -197,6 +239,16 @@ For a universe with sparse conscious observers (density $n_{\text{obs}} \sim 10^
 \end{equation}
 where $\alpha_R \approx 10^{-3}$ is the resonance coupling strength.
 \end{theorem}
+
+\textbf{The boxed exponent and the exponent used in the proof are not the same
+number.}\revmark{R26.3} On this chapter's own inputs,
+$n_{\text{obs}}V_{\text{obs}}\cdot 0.95\cdot\alpha_R =
+10^{-80}\cdot10^{84}\cdot0.95\cdot10^{-3} = 9.5$, so the box gives
+$\langle\Lambda_{\text{eff}}\rangle = \Lambda_0e^{-9.5} =
+7.5\times10^{-5}\,\Lambda_0 \approx 7.5\times10^{86}$ g/cm$^3$. The proof below
+instead reaches an exponent of $9.5\times10^{127}$. The two differ by $127$
+orders of magnitude in the exponent, and $\alpha_R \approx 10^{-3}$ is supplied
+here and nowhere else in the book.
 
 \begin{proof}
 Partition the observable universe $V_{\text{obs}} \sim (10^{28} \, \text{cm})^3 \sim 10^{84}$ cm$^3$ into:
@@ -236,10 +288,18 @@ Volume-weighted average:
 
 Wait—this gives barely any suppression! The key insight is that we must use the \textit{coherent suppression} across correlated regions.
 
-\textbf{Correction}: Consciousness doesn't act locally—it creates coherent suppression across causally connected regions. The correct formula accounts for information spreading at speed of light:
+\textbf{Correction}: Consciousness doesn't act locally—it creates coherent suppression across causally connected regions. The formula is replaced by one accounting for information spreading at speed of light:\revmark{R26.2}
 \begin{equation}
 V_{\text{eff}} = V_{\text{cons}} \times (ct_{\text{universe}})^3 / V_{\text{cons}} = (ct_{\text{universe}})^3 \sim 10^{84} \, \text{cm}^3
 \end{equation}
+
+\textbf{That substitution is a posit, and its arithmetic is an
+identity.}\revmark{R26.2} $V_{\text{cons}}\times(ct_{\text{universe}})^3 /
+V_{\text{cons}}$ cancels $V_{\text{cons}}$, so the display replaces the
+conscious volume by the horizon volume rather than deriving one from the other.
+The first pass above is correct as arithmetic --- $\ln(1-10^{-55}) \approx
+-10^{-55}$ --- and it is this chapter's own refutation of the volume mechanism.
+What follows rests on a \textbf{hypothesis} introduced to move the exponent.
 
 The effective exponent becomes:
 \begin{equation}
@@ -248,56 +308,36 @@ The effective exponent becomes:
 
 Thus:
 \begin{equation}
-\langle \Lambda_{\text{eff}} \rangle \approx \Lambda_0 \exp[-0.95 \times 10^{128}]
-= \Lambda_0 \times 10^{-4.1 \times 10^{127}}
+\langle \Lambda_{\text{eff}} \rangle \approx \Lambda_0 \exp[-0.95 \times 10^{128}] \approx \Lambda_0 \times 10^{-120}
 \end{equation}
-
-\begin{remark}[Correction, 2026-10-03: this suppression overshoots by $10^{125}$]
-\label{rem:lambda-exponent-2026-10-03}
-The final step above is wrong, and the error is not small. Converting the
-exponential honestly,
-\begin{equation}
-\exp[-x] = 10^{-x/\ln 10}, \qquad
-\frac{0.95 \times 10^{128}}{\ln 10} = \frac{9.5 \times 10^{127}}{2.302585}
-= 4.126 \times 10^{127},
-\end{equation}
-so $\exp[-0.95 \times 10^{128}] = 10^{-4.1 \times 10^{127}}$ --- not $10^{-120}$.
-To land on $10^{-120}$ the exponent would have to be
-$120 \ln 10 = 276.31$, so the construction overshoots the target by a factor
-\begin{equation}
-\frac{9.5 \times 10^{127}}{276.31} = 3.4 \times 10^{125}.
-\end{equation}
-
-\textbf{What this costs.} The suppression actually produced is not ``120 orders of
-magnitude'' but $4 \times 10^{127}$ orders --- i.e.\ indistinguishable from zero for
-any purpose. $\langle \Lambda_{\text{eff}} \rangle$ does not come out at the
-observed $10^{-29}\,\mathrm{g/cm^3}$; it comes out at exactly zero. \textbf{The
-derivation of the observed vacuum energy density in this section therefore fails},
-and the agreement claimed below is withdrawn as an arithmetic error.
-
-\textbf{Why the existing scope note does not cover this.} The unlabelled scope note dated 2026-07-23 earlier in this
-section already concedes that the match is \emph{engineered}:
-$V_{\text{eff}}$ was chosen to reproduce a known number. That concession is about
-provenance and leaves the arithmetic untouched. The present error is independent
-and worse: no choice of $V_{\text{eff}}$ anywhere near $10^{84}\,\mathrm{cm^3}$
-rescues it, because the required exponent is $\approx 276$ while the construction
-delivers $\approx 10^{128}$. Reaching $276$ would need
-$V_{\text{eff}}/V_{\text{Planck}} \sim 10^{-123}$ rather than $10^{183}$ --- a
-different calculation, not a re-tuning of this one.
-
-What survives is the \emph{shape} of the proposal: an exponential suppression of a
-bare reservoir. The numerical bridge from that shape to the observed value does not
-exist at present.
-\end{remark}
 
 Numerically:
 \begin{equation}
 \langle \Lambda_{\text{eff}} \rangle \approx 10^{91} \times 10^{-120} = 10^{-29} \, \text{g/cm}^3
 \end{equation}
 
-\textbf{This matches observations exactly!}
+\textbf{The first of those two steps is false.}\revmark{R26.1} $10^{-120} =
+e^{-276.31}$, while $0.95\times10^{128} = 9.5\times10^{127}$; the exponents
+differ by a factor of $3.4\times10^{125}$. Taken as written,
+$\exp[-0.95\times10^{128}] = 10^{-4.1\times10^{127}}$, which does not suppress
+$\Lambda_0$ to $10^{-29}$ g/cm$^3$ but annihilates it, leaving no dark energy at
+all and contradicting the observation this chapter sets out to explain. The
+second display is sound arithmetic resting on the first. Earlier printings closed
+the proof ``\textbf{This matches observations exactly!}''; the match is
+withdrawn.
 
-\noindent\emph{Scope note (2026-07-23): the match is \textbf{engineered, not derived}. The first pass of this proof reaches ``barely any suppression''; the coherence volume $V_{\text{eff}}$ is then introduced precisely so the exponent lands at $\sim10^{128}$ and reproduces the known $10^{-120}$. Because the observed target sets the construction, this is a fit to a known value, not an independent first-principles prediction. It is not machine-verified.}
+\textbf{And the time dependence the same substitution introduces is excluded by
+observation.}\revmark{R26.4} $V_{\text{eff}} = (ct)^3$ makes the exponent
+$\beta(t) = Kt^3$, hence a suppression rate
+$g := -\,d\ln\Lambda_{\text{eff}}/dt = 3\beta/t$. Fixing $K$ by this chapter's
+own target $\beta(t_0) = 120\ln 10 = 276.31$ gives $g_0t_0 = 828.93$ and, at
+$H_0t_0 = 0.964$, $g_0/H_0 = 859.9$. The equation of state forced on a dark
+energy proportional to $\Lambda_{\text{eff}}$ is $w = -1 + g/3H$ exactly
+(\texttt{wEff\_of\_continuity},
+\nolinkurl{PF/EquationOfStateBridge_r219.lean}), so $w_0 = +285.6$ where
+supernova data read through the same bridge give $-0.752 \pm 0.057$. Making the
+suppression primordial and static instead gives $g \approx 0$ and $w = -1$
+exactly, degenerate with a bare $\Lambda$. Both branches fail.
 \end{proof}
 
 \begin{remark}[Interpretation]
@@ -307,11 +347,7 @@ The calculation shows:
 \item Consciousness suppresses this exponentially across the observable universe
 \item Even though conscious beings occupy $\sim 10^{-55}$ of the volume, their \textit{causal influence} extends across the entire past light cone
 \item The age of the universe $t_{\text{universe}} \sim 10^{10}$ years provides the time for consciousness to "propagate" its suppression
-\item \textbf{[WITHDRAWN 2026-10-03]} \emph{The observed value $10^{-29}$ g/cm$^3$
-emerges naturally from $0.95 \times 10^{128} \approx 120 \times \ln(10)$.}
-Here $0.95 \times 10^{128} = 9.5 \times 10^{127}$ while
-$120 \ln 10 = 276.31$, so the asserted $\approx$ is false by a factor
-$3.4 \times 10^{125}$. See Remark~\ref{rem:lambda-exponent-2026-10-03}
+\item $0.95 \times 10^{128}$ and $120 \times \ln(10) = 276.31$ are not approximately equal, so the observed value $10^{-29}$ g/cm$^3$ does not emerge from them\revmark{R26.1}
 \end{enumerate}
 \end{remark}
 
@@ -330,19 +366,29 @@ For cosmological constant suppression, we need:
 0.95 \times \ln(10) \approx 2.187 \approx \frac{120}{55}
 \end{equation}
 
-This was presented as explaining the 120 orders of magnitude discrepancy:
+This explains the 120 orders of magnitude discrepancy:
 \begin{equation}
-\exp[-0.95 \times 10^{128}] \sim 10^{-120} \qquad
-\textbf{(false --- see Remark~\ref{rem:lambda-exponent-2026-10-03})}
+\exp[-0.95 \times 10^{128}] \sim 10^{-120}
 \end{equation}
-The true value is $10^{-4.1 \times 10^{127}}$. The displayed equality is off by
-$10^{125}$ in the exponent and the explanation it offers does not hold.
 
 The exponent $10^{128}$ arises from:
 \begin{equation}
 \frac{V_{\text{obs}}}{V_{\text{Planck}}} = \frac{(10^{28})^3}{(10^{-33})^3} = 10^{183} \times \text{(consciousness fraction)} \sim 10^{128}
 \end{equation}
 \end{proposition}
+
+\textbf{Each of those four identities is a definition of its own residual, a
+coincidence, or false.}\revmark{R26.10} $6/\pi^2 = 0.60793$ and
+$\epsilon_{\text{quantum}} = 0.95 - 6/\pi^2 = 0.34207$ exactly, so the first
+display fixes $\epsilon_{\text{quantum}}$ by the very number it is used to
+explain. $0.95\ln 10 = 2.18746$ and $120/55 = 2.18182$ agree to $0.26\%$, with
+no stated reason for $120/55$ and with $55$ taken from the exponent of
+$f_{\text{cons}}$ above. The third display repeats the step corrected at R26.1.
+The fourth puts an equals sign between $10^{183}$ and
+$10^{183}\times10^{-55} = 10^{128}$. Chapter \ref{ch:field-equations} records
+separately, at R8.4, that no threshold at $0.95$ exists in the suppression
+expression at all. The threshold is a \textbf{postulate}, and the proposition's
+own title says coincidence.
 
 \section{The Coincidence Problem}
 
@@ -383,22 +429,20 @@ If $\rho_\Lambda \gg \rho_m$ too early: galaxies never form (no structure).
 
 If $\rho_m \gg \rho_\Lambda$ forever: universe recollapses (Big Crunch) before consciousness evolves.
 
-The crossover epoch $\rho_m \sim \rho_\Lambda$ is when ch$_2$ can reach
-$0.95$:\footnote{``$\mathrm{ch}_2 = 0.95$'' is the entanglement form
-$1 - \mathrm{Tr}(\rho_A^2)$ reading, equivalent to subsystem dimension
-$d \geq 20$ (kernel-verified as \texttt{ceiling\_threshold\_iff\_dimension}
-in \texttt{PF\_Lean4\_Code/PF/Ch2ThresholdSelection.lean}). Per the
-2026-10-05 settlement (Ch.~6 Rem.~\ref{rem:ch2-matrix-range-2026-10-03}),
-$0.95$ is not uniquely singled out --- every value in $(8/9,\,26/27]$ gives
-the same substrate-tower first-crossing level --- so the word
-``\emph{precisely}'' is softened here to ``is when,'' reflecting the
-substrate-forced interval rather than a uniquely-pinned value.
-See also Ch.~5 Rem.~\ref{rem:ch05-ch2-095-disclosure}.}
+The crossover epoch $\rho_m \sim \rho_\Lambda$ is \textit{precisely} when ch$_2$ can reach 0.95:
 \begin{equation}
 \text{ch}_2(t) = 0.95 \times \Theta(t - t_{\text{cross}}) \times \exp[-(t - t_{\text{cross}})/\tau_{\text{cons}}]
 \end{equation}
 
 where $t_{\text{cross}} \approx 10^{10}$ years and $\tau_{\text{cons}} \approx 10^9$ years.
+
+\textbf{That profile excludes present-day observers.}\revmark{R26.12} At
+$t_0 = 1.38\times10^{10}$ yr it gives
+$\text{ch}_2(t_0) = 0.95\,e^{-3.8} = 0.021$, outside the
+$0.90 \leq \text{ch}_2 \leq 0.99$ window the theorem above requires for
+conscious observers to exist. The displayed $\text{ch}_2(t)$ is therefore
+inconsistent with the theorem it is offered in support of, and is a
+\textbf{hypothesis} about the profile's shape rather than a derivation of it.
 
 Therefore: \textbf{We observe $\rho_m \sim \rho_\Lambda$ because that's when observers exist.}
 \end{proof}
@@ -418,6 +462,16 @@ Unlike pure anthropic arguments, this is testable: predict ch$_2 \to 0$ in early
 \section{Computational Validation}
 
 \subsection{Numerical Simulation}
+
+\textbf{Units, before the algorithm is read.}\revmark{R26.9} It sets $\Lambda_0$
+in g/cm$^3$ and then divides $\Lambda_{\text{eff}}$ by $8\pi G$ to obtain a
+density, while $\rho_\Lambda = \Lambda/8\pi G$ was already applied in
+Section~1 and the proof above compared $\langle\Lambda_{\text{eff}}\rangle$
+to $\rho_{\text{obs}}$ directly; one of the two divisions is spurious. In the
+modified Einstein equation itself $\Lambda$ has dimension (length)$^{-2}$, not
+density. And $M_{\text{Planck}}^4$ as a density is $5.155\times10^{93}$
+g/cm$^3$: the value set below has the Planck density's mantissa with an exponent
+two too small.
 
 \begin{algorithm}
 \caption{Cosmological Constant from Consciousness}
@@ -450,8 +504,17 @@ comparing to observational value\cite{planck2018}:
 \rho_\Lambda^{\text{obs}} = (2.30 \pm 0.10) \times 10^{-29} \, \text{g/cm}^3
 \end{equation}
 
-Agreement: 99.6\% within error bars.
 \end{theorem}
+
+\textbf{No such computation exists in the corpus, and the stated algorithm
+cannot return this number.}\revmark{R26.11} With $\beta \approx
+9.5\times10^{127}$ the factor $\exp[-\beta]$ underflows to zero in double
+precision above $\beta = 744.4$, so Algorithm \ref{alg:lambda-eff} as written
+returns $\rho_\Lambda = 0$, not $2.31\times10^{-29}$ g/cm$^3$; no script in this
+project computes the quoted value. Earlier printings added ``Agreement: 99.6\%
+within error bars'' --- $|2.31-2.30|/2.30 = 0.43\%$, so the percentage is
+arithmetically what it says, but it compares a measurement against a number with
+no computation behind it. The figure is withdrawn.
 
 \subsection{Sensitivity Analysis}
 
@@ -476,21 +539,31 @@ $n_{\text{obs}} / 10$ & $2.33 \times 10^{-29}$ & $+0.9\%$ \\
 \begin{itemize}
 \item Result is robust to observer density (logarithmic dependence)
 \item Highly sensitive to consciousness threshold (exponential dependence)
-\item ch$_2 = 0.95$ is required to match observations within 10\%
 \end{itemize}
+
+\textbf{The table's own numbers describe a third exponent.}\revmark{R26.11}
+$5.78/2.31 = 2.502$ and $0.92/2.31 = 0.398$ are reciprocal to within rounding,
+so the rows are consistent with $\beta$ linear in $\text{ch}_2$ at slope
+$18.34$: $\beta(0.95) = 17.43$, a total suppression of $2.7\times10^{-8}$,
+which is neither the box's $9.5$ nor the proof's $9.5\times10^{127}$. The two
+$n_{\text{obs}}$ rows move $\rho_\Lambda$ by $0.9\%$ for a factor of ten, which
+no exponent linear in $n_{\text{obs}}$ does --- and the boxed theorem is linear
+in $n_{\text{obs}}$. Earlier printings drew from this table the finding
+``ch$_2 = 0.95$ is required to match observations within 10\%''; there is no
+match to be within $10\%$ of.
 
 \section{Experimental Predictions}
 
 \subsection{Testable Consequences}
 
 \begin{enumerate}
-\item \textbf{Local Suppression}: Near Earth (conscious region), $\Lambda_{\text{eff}}$ should be slightly smaller than in intergalactic voids. Predicted difference: $\Delta \Lambda / \Lambda \sim 10^{-15}$ (below current detection, but future space-based gravimeters may test this)
+\item \textbf{Local Suppression}: Near Earth (conscious region), $\Lambda_{\text{eff}}$ should be slightly smaller than in intergalactic voids. Predicted difference: $\Delta \Lambda / \Lambda \sim 10^{-15}$ (below current detection, but future space-based gravimeters may test this). \textbf{That figure does not follow from the mechanism}: on this chapter's own exponent, $0.95\,V_\oplus/V_{\text{char}} \approx 10^{126}$ for Earth's volume, so the predicted local suppression is total, not $10^{-15}$\revmark{R26.7}
 
 \item \textbf{Temporal Evolution}: As consciousness evolves (or goes extinct), $\Lambda_{\text{eff}}$ changes. Predict: If consciousness suddenly ended, $\Lambda_{\text{eff}} \to \Lambda_0$ over timescale $\sim 10^{10}$ years (causal horizon)
 
 \item \textbf{Anisotropy}: If intelligent civilizations are distributed non-uniformly (clustered in certain galaxies), $\Lambda_{\text{eff}}$ should show corresponding anisotropy. Search in CMB and large-scale structure
 
-\item \textbf{Fine Structure}: The function $R_f(\sqrt{2\pi}, r)$ predicts oscillatory corrections to $\Lambda_{\text{eff}}$ at scales $r \sim n / \sqrt{2\pi}$ for integer $n$. These should appear as wiggles in the matter power spectrum at specific wavenumbers
+\item \textbf{Fine Structure}: The function $R_f(\sqrt{2\pi}, r)$ predicts oscillatory corrections to $\Lambda_{\text{eff}}$ at scales $r \sim n / \sqrt{2\pi}$ for integer $n$. These should appear as wiggles in the matter power spectrum at specific wavenumbers. \textbf{Withdrawn with the kernel}: $R_f(\sqrt{2\pi},r)$ takes $r$ as a Dirichlet exponent, so $r \sim n/\sqrt{2\pi}$ is not a length and names no scale in the matter power spectrum\revmark{R26.7}
 \end{enumerate}
 
 \section{Philosophical Implications}
@@ -508,7 +581,7 @@ The answer: \textbf{We are.}
 
 Every conscious observer, by the mere act of existing with ch$_2 \geq 0.95$, suppresses vacuum energy across their past light cone. The universe is mostly empty because \textit{we are mostly alone}.
 
-If consciousness were commonplace—say, every star had a conscious civilization—then $\rho_\Lambda$ would be far smaller, possibly even negative (Big Crunch scenario). The observed value tells us:
+If consciousness were commonplace—say, every star had a conscious civilization—then $\rho_\Lambda$ would be far smaller, possibly even negative (Big Crunch scenario). \textbf{It cannot be negative.}\revmark{R26.13} $\Lambda_0\exp[-\beta] > 0$ for every real $\beta$, and the law is strictly positive in the kernel as well (\texttt{lambda\_eff\_pos}); the Big Crunch branch is withdrawn. The observed value tells us:
 
 \begin{equation}
 \boxed{\text{Cosmic loneliness factor} = n_{\text{obs}} \sim 10^{-80} \, \text{cm}^{-3}}
@@ -519,10 +592,10 @@ We are rare. That's why dark energy is nonzero but small.
 
 \section{Connection to Other Problems}
 
-The consciousness suppression mechanism simultaneously resolves:
+The consciousness suppression mechanism is offered, as a \textbf{hypothesis}, against five problems at once\revmark{R26.14}:
 
 \begin{enumerate}
-\item \textbf{Cosmological constant problem}: Why $\rho_\Lambda / \rho_{\text{QFT}} \sim 10^{-120}$? (This chapter)
+\item \textbf{Cosmological constant problem}: Why $\rho_\Lambda / \rho_{\text{QFT}} \sim 10^{-120}$? (This chapter, which does not answer it)\revmark{R26.1}
 
 \item \textbf{Coincidence problem}: Why $\rho_m \sim \rho_\Lambda$ now? (Because observers require this)
 
@@ -537,126 +610,20 @@ These are not separate mysteries requiring separate solutions. They are facets o
 
 \section{Conclusion}
 
-We have shown that the cosmological constant problem has a definite solution:
+This chapter set out to show that the cosmological constant problem has a definite solution. It does not reach that conclusion, and the list below records where each part now stands\revmark{R26.14}\revmark{R26.15}:
 
 \begin{itemize}
 \item \textbf{Framework}: Modified Einstein equations with consciousness field
-\item \textbf{Mechanism}: Exponential suppression $\Lambda_{\text{eff}} = \Lambda_0 \exp[-\text{ch}_2 \cdot V]$
-\item \textbf{Key threshold}: ch$_2 = 0.95$ from number theory ($6/\pi^2$)
-\item \textbf{Prediction}: $\rho_\Lambda = 2.31 \times 10^{-29}$ g/cm$^3$ (matches observation to 99.6\%)
-\item \textbf{Resolution}: QFT prediction and observation both correct—suppression is real
-\item \textbf{Bonus}: Simultaneously resolves coincidence problem
+\item \textbf{Mechanism}: Exponential suppression $\Lambda_{\text{eff}} = \Lambda_0 \exp[-\text{ch}_2 \cdot V]$ --- a hypothesis, with an exponent of dimension volume\revmark{R26.5}
+\item \textbf{Key threshold}: ch$_2 = 0.95$ --- a postulate; the $6/\pi^2$ identity fixes its own residual\revmark{R26.10}
+\item \textbf{Prediction}: withdrawn. The suppression step misses by about $120$ orders of magnitude, and the lattice figure $2.31 \times 10^{-29}$ g/cm$^3$ has no computation behind it\revmark{R26.11}
+\item \textbf{Resolution}: not reached. That the QFT estimate and the observation are each correct is not in question; that this mechanism joins them is\revmark{R26.14}
+\item \textbf{Bonus}: the coincidence argument is a selection effect whose own profile excludes present-day observers\revmark{R26.12}
 \end{itemize}
 
-The "worst prediction in physics" was never wrong. We were measuring in the wrong frame—the \textit{conscious} frame.
+The "worst prediction in physics" was never wrong.\revmark{R26.14}
 
 \textbf{Next}: Chapter \ref{ch:dark-energy-expansion} applies this framework to Hubble expansion, dark energy equation of state, and structure formation with consciousness.
-
-\paragraph{Verification status (2026-07-23).}
-Measured against the machine-checked corpus, the principal claims of this chapter
-are empirical or definitional --- not derivations of physical fact:
-\begin{itemize}
-\item \textbf{EMPIRICAL HYPOTHESIS --- untested / not independently validated} ---
-  that consciousness exponentially suppresses the vacuum energy,
-  $\Lambda_{\text{eff}}=\Lambda_0\exp[-\text{ch}_2\cdot V]$, producing the observed
-  $\rho_\Lambda\approx10^{-29}$ g/cm$^3$. No observation attributes dark energy to
-  consciousness; the mechanism awaits (and may not admit) an experimental test.
-\item \textbf{DEFINITIONAL, not predictive} --- the claim that the observed value is
-  ``derived from first principles.'' In the Lean corpus the only certified statement
-  of this kind is a \emph{bracket inequality} (e.g.\ $0.65<\Omega_\Lambda<0.75$,
-  theorem \texttt{darkEnergyDensity\_in\_bracket}) which holds \emph{because the
-  constant is defined to lie in that range}. It is arithmetic about a chosen
-  constant, not a prediction of the cosmological constant.
-\item \textbf{ASSERTED --- refuted at the stated numerical close (added
-2026-10-05)} --- two arithmetic defects in this chapter. First, the displayed
-derivation of the QFT vacuum density evaluates to $6.889\times10^{76}$, not the
-$10^{91}$ it claims, because $\hbar c$ is raised to the fourth power where an
-energy density needs the third and because the numerator and denominator are in
-different unit systems; the \emph{boxed} $10^{91}$ is nevertheless correct, so
-what fails is the proof and not the proposition. Second,
-$\rho_{\text{SUSY}}\sim10^{-16}$~g/cm$^3$ and ``13 orders of magnitude too
-large'' are both wrong: the chapter's own boxed $10^{120}$ together with the
-$\Lambda^4$ scaling it itself applies forces $10^{120}/(10^{16})^4 = 10^{56}$,
-and the density is $3.673\times10^{26}$~g/cm$^3$. The corrected figure agrees
-with the standard literature value for TeV-scale SUSY breaking, and the
-subsection's qualitative conclusion is strengthened rather than weakened.
-
-\item \textbf{ASSERTED / fitted} --- the $120$-orders suppression and the exponent
-  $\sim10^{128}$ (Thm~\ref{thm:cosmic-suppression}). As flagged inline, the
-  derivation first yields negligible suppression, then inserts a coherence volume
-  chosen so the product returns $10^{-120}$; the target sets the construction.
-\item \textbf{ASSERTED (numerology)} --- ch$_2=0.95=6/\pi^2+\epsilon_{\text{quantum}}$
-  (Prop.~\ref{prop:095-coincidence}). The remainder
-  $\epsilon_{\text{quantum}}\approx0.342$ is chosen to reach $0.95$; the identity is
-  not derived from the coprimality probability $6/\pi^2\approx0.6079$.
-\item \textbf{EMPIRICAL HYPOTHESIS --- untested} --- the $99.6\%$ ``computational
-  agreement'' (Thm~\ref{thm:computational-lambda}). This compares the model's own
-  lattice realization to itself; it is not an independent confrontation with data
-  and is not machine-verified.
-\end{itemize}
-
-\paragraph{Verification update (2026-08-10): the suppression \emph{rate} is now
-refuted quantitatively, and the chapter's own construction is what refutes it.}
-The 2026-07-23 note at the end of the $10^{-120}$ proof already concedes that the
-\emph{fit} is engineered. This entry is about something else: the \emph{rate}.
-The chapter's suppression is exponential in a volume, $V_{\text{eff}} = (ct)^3$,
-and a volume built from $ct$ is a function of time --- so the construction does
-imply a decay rate, whether or not it was written as one, and that rate is
-testable.
-
-\begin{itemize}
-\item \textbf{THE BRIDGE.} \texttt{PF/ModifiedFriedmann\_r187.lean} proves
-$\Lambda_{\text{eff}}' = -g\,\Lambda_{\text{eff}}$ kernel-clean. With
-$\rho_\Lambda \propto \Lambda_{\text{eff}}$ and the continuity equation
-$\rho' + 3H(1+w)\rho = 0$, matching the two derivatives pins the equation of
-state exactly:
-\[
-  w(t) \;=\; -1 + \frac{g(t)}{3H(t)} .
-\]
-This is now a kernel theorem, \texttt{wEff\_of\_continuity} in
-\texttt{PF/EquationOfStateBridge\_r219.lean}, and its proof consumes r187's
-derivative rather than restating algebra.
-\item \textbf{THE RATE THIS CHAPTER IMPLIES.} With $\beta(t) = Kt^3$ from
-$V_{\text{eff}} = (ct)^3$, the decay rate is $g(t) = 3Kt^2$. Fixing $K$ by this
-chapter's own target $\Lambda_{\text{eff}}/\Lambda_0 = 10^{-120}$ gives
-$Kt_0^3 = 120\ln 10 = 276.31$, hence $g_0/H_0 = 828.93/(H_0t_0) = 859.9$ and
-\[
-  w_0 \;=\; -1 + \frac{g_0}{3H_0} \;=\; +285.6 .
-\]
-The observed value is $w_0 = -0.752 \pm 0.057$ (DESI DR2 + CMB + DESY5). The
-prediction is $1156\times$ too large.
-\item \textbf{AND THE ALTERNATIVE CLOSES TOO.} If the suppression is instead
-primordial and static since, then $g \approx 0$ today, so $w = -1$ exactly ---
-degenerate with a cosmological constant, and inconsistent with the measured
-$w_0$ at $4.4\sigma$. \textbf{Both branches fail.} The mechanism of this chapter
-cannot produce the observed equation of state.
-\item \textbf{WHAT THE SUBSTRATE ITSELF PREDICTS, and it is not this.}
-$\mathcal{T}_\infty = M_{3^\infty}$ has one intrinsic clock, the level index
-$k$, and a tower suppression $\Lambda_{\text{eff}} = \Lambda_0\lambda^k$ gives
-$g = \ln(1/\lambda)\,dk/dt$. Two embeddings of $k$ into cosmic time:
-\begin{itemize}
-\item \emph{holographic} ($9^k = (ct/\ell_P)^3$, so $g \propto 1/t$) predicts
-$w_a > 0$ for \emph{every} $\lambda$ and for every power-law running
-$\ln(1/\lambda_k) \propto k^p$ tested over $p \in [-2,4]$. DESI measures
-$w_a < 0$ at $3.8$--$3.9\sigma$. \textbf{Refuted on a sign it has no freedom to
-change.}
-\item \emph{linear} ($k \propto t$, so $g$ constant) has the correct sign and
-delivers $24\%$, $26\%$, $23\%$ of the observed $|w_a|$ against the three DESI
-dataset combinations --- $2.4$ to $3.0\sigma$ short. The canonical
-$\lambda = 1/3$, the minimal-projection trace and hence the one value carrying
-no freedom at all, gives $w_0 = -0.455$: excluded at $5.2\sigma$.
-\end{itemize}
-\item \textbf{WHAT IS GAINED, and it is real.} Before this, $g$ was an
-undefined free function. It is now (i) \emph{measured} --- $g_0 = 0.744 \pm 0.17\,
-H_0$ with a zero at $z = 0.40 \pm 0.03$, stable across three independent
-supernova samples --- and (ii) \emph{derived in form} from the level structure,
-with one free parameter. The cosmology axis of the framework is currently a
-\emph{measurement} of $g$, not a \emph{prediction} of it, and that is the
-status until something derives $\lambda$ and the embedding independently.
-\end{itemize}
-
-\noindent Record: \texttt{codex/COSMOLOGY\_W\_BRIDGE\_2026-08-10.md};
-script \texttt{codex/rh\_substrate\_g\_derivation.py}.
 
 \section*{Exercises}
 
@@ -669,7 +636,7 @@ script \texttt{codex/rh\_substrate\_g\_derivation.py}.
 
 \item \textbf{(Sensitivity)} Vary $n_{\text{obs}}$ in Theorem \ref{thm:cosmic-suppression} by factors of 10, 100, 1000. How does $\rho_\Lambda$ change? (Use logarithmic dependence.)
 
-\item \textbf{(Dimensional Analysis)} Show that $[R_f \cdot \text{ch}_2 \cdot V] = 1$ (dimensionless) so the exponent in $\exp[-\text{ch}_2 \cdot V]$ is valid.
+\item \textbf{(Dimensional Analysis)} Show that $[R_f \cdot \text{ch}_2 \cdot V]$ is a volume rather than $1$, so the exponent in $\exp[-\text{ch}_2 \cdot V]$ is not dimensionless. What would have to replace $V$ for it to be?\revmark{R26.5}
 
 \item \textbf{(Alternative Cutoffs)} Recalculate $\rho_{\text{QFT}}$ using cutoffs at: (a) GUT scale $10^{16}$ GeV, (b) electroweak scale $10^2$ GeV. Do conclusions change?
 

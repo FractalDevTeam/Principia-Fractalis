@@ -1,0 +1,499 @@
+\section*{Chapter 16 --- Spectral Theory: Foundations}
+
+This chapter had not been revised before this pass, and it is the only chapter
+of the book whose defects were formalised \emph{as} a Lean file:
+\nolinkurl{PF/SubstrateNotCommutative_r217.lean} (2026-08-08) is a 17-theorem
+audit of this chapter, written against its line numbers, which puts the failure
+of the nuclearity argument and the emptiness of $\mathrm{Spec}(\mathcal{T}_\infty)$
+in the kernel. The root of most of what follows is one substitution: the
+\S\,\emph{The Timeless Field as a C*-Algebra} section writes
+$\mathcal{T}_\infty$ for a commutative algebra of $\zeta$-values, while
+Chapter~\ref{ch:timeless-field} and the entire machine-checked corpus mean by
+that symbol the noncommutative UHF algebra $M_{3^\infty}$. Thirteen entries
+follow. The classical functional analysis the chapter surveys --- the spectral
+theorem, functional calculus, the C*-axioms, Gelfand--Naimark --- is correct
+and is not in question except at the two places noted (R16.4, R16.12). Nothing
+is deleted.
+
+\subsection*{R16.1 --- the algebra built here is not the one Chapter 4 defines}
+
+\textbf{Published statement.} The opening of \S\,\emph{Construction}:
+\begin{quote}
+``Recall from Chapter~[\texttt{ch:timeless-field}]:''
+\[
+\mathcal{T}_\infty = \text{completion of } \mathbb{C}[\zeta(s), \zeta^*(1-s),
+e^{i\pi \alpha D_3(n)}]
+\]
+``This is a C*-algebra with:'' --- Elements, Multiplication (``Pointwise
+product''), Involution, Norm.
+\end{quote}
+
+\textbf{The defect.} Nothing is being recalled. Chapter~\ref{ch:timeless-field},
+Definition~\ref{def:timeless-field}, boxes $\mathcal{T}_\infty =
+\overline{\bigcup_k A_k}$ with $A_k \hookrightarrow A_{k+1}$ by
+$a \mapsto a \otimes 1_3$ --- the UHF algebra $M_{3^\infty}$ of Glimm --- and
+that is the object the Lean corpus builds, through
+\nolinkurl{PF/SubstrateBase3Levels.lean} $\to$
+\nolinkurl{PF/SubstrateDirectLimit.lean} $\to$
+\nolinkurl{PF/SubstrateTimelessFieldCompletion.lean}. A second algebra is
+introduced here under the same symbol, and the two cannot be identified: the
+substrate is noncommutative. \nolinkurl{substrate_not_commutative}
+(\nolinkurl{PF/SubstrateNotCommutative_r217.lean}:219) states
+$\exists\, a\, b : \texttt{TimelessFieldCompletion},\ a * b \neq b * a$, with
+the images under the isometric level embedding $\iota_1$ of the matrix units
+$E_{01}, E_{11} \in M_3(\mathbb{C})$ as witnesses; the level-tier input is
+\nolinkurl{matrix_level_not_commutative} (:172), for every level $k \geq 1$.
+Pointwise multiplication of $\zeta$-values commutes; the substrate does not.
+
+\textbf{Disposition.} The sentence now states what Chapter~\ref{ch:timeless-field}
+defines and says that what follows is a second, different algebra introduced
+here under the same symbol. The display is unchanged, and the bullet list now
+opens ``This second algebra is commutative by stipulation, and is a C*-algebra
+with:''. No claim of the section is removed; its subject is named.
+
+\subsection*{R16.2 --- the stated norm is $+\infty$ on the generator, so ``the completion'' has no referent}
+
+\textbf{Published statement.}
+\begin{quote}
+``\textbf{Norm}: $\| f \|_\infty = \sup_{s \in \mathbb{C}} |f(s)|$''
+\end{quote}
+
+\textbf{The defect.} A computation, and it is prior to every question about
+which algebra is meant: as written the object does not exist. $\zeta$ has a
+simple pole at $s = 1$ with residue~$1$, so along the real axis
+$\zeta(\sigma) = (\sigma-1)^{-1} + \gamma + O(\sigma-1)$ and
+$\zeta(\sigma) \to +\infty$ as $\sigma \to 1^+$ --- at $\sigma = 1.001$ already
+$\zeta(\sigma) > 999$. Hence $\sup_{s \in \mathbb{C}} |\zeta(s)| = +\infty$:
+the generator of the algebra is not an element of the normed space, and ``the
+completion of $\mathbb{C}[\zeta(s),\dots]$'' under this norm names nothing. Any
+repair must restrict the domain --- to a half-plane $\Re s \geq \sigma_0 > 1$,
+where $\zeta$ is bounded, or to a compact set avoiding $s = 1$ --- and the
+restriction chosen decides which algebra results.
+
+\textbf{Disposition.} The norm bullet now carries the pole, the divergence, the
+consequence, and the restriction needed. The formula itself is retained. First
+recorded as an inline note in the master manuscript on 2026-10-03; that note is
+not carried into Revision~2 and this entry replaces it.
+
+\subsection*{R16.3 --- the nuclearity sketch proves nuclearity of the other algebra}
+
+\textbf{Published statement.} The chapter objective
+``Establish the Timeless Field as a nuclear C*-algebra'', and, under
+Theorem~\ref{thm:timeless-field-nuclear}, the whole of the proof:
+\begin{quote}
+``\textbf{Proof Sketch.}
+(1) $\mathcal{T}_\infty$ is commutative (functions commute pointwise);
+(2) By Gelfand-Naimark, $\mathcal{T}_\infty \cong C_0(X)$ for some space $X$;
+(3) Commutative C*-algebras are automatically nuclear;
+(4) Therefore, $\mathcal{T}_\infty$ is nuclear.''
+\end{quote}
+
+\textbf{The defect.} Two of the four steps fail, and neither failure touches
+the conclusion.
+
+Step~1 is false of the substrate, and that is kernel-checked:
+\nolinkurl{ch16_step1_commutativity_fails}
+(\nolinkurl{PF/SubstrateNotCommutative_r217.lean}:229) is literally
+$\neg\,(\forall\, a\, b : \texttt{TimelessFieldCompletion},\ a * b = b * a)$,
+proved from R16.1's witnesses. Step~2 fails even for the commutative algebra:
+$C_0(X)$ is the algebra of functions \emph{vanishing} at infinity, and
+$\zeta(s) \to 1$ as $\Re s \to +\infty$, so on any unbounded domain $\zeta$
+does not vanish at infinity; the identification needs $C_b$ or a one-point
+compactification.
+
+\textbf{The conclusion is true, and it is classical.} UHF algebras are AF and
+AF C*-algebras are nuclear (Blackadar, \emph{K-Theory for Operator Algebras},
+6.3.10), so the Chapter~\ref{ch:timeless-field} substrate is nuclear by that
+route. It is \emph{not} machine-checked and this revision does not say it is:
+mathlib has no nuclearity typeclass and no C*-tensor products, and the corpus's
+AF density witness ---
+\nolinkurl{substrate_is_norm_closure_of_finite_matrix_levels} (:443), a
+re-export of \nolinkurl{substrate_UHF_denseRange} --- is named in its own
+docstring as not being a nuclearity proof. The project's one piece of in-house
+nuclearity machinery was deleted as placeholder in 2026-05-12:
+\texttt{PF/NuclearSpaces.lean}:30--46 records that \texttt{traceNorm} was
+defined as $0$ and \nolinkurl{NuclearSpace.nuclear_property} as \texttt{True},
+and that \texttt{schwartz\_is\_nuclear} rested on exactly that.
+
+\textbf{Disposition.} The objective now says ``by the classical AF route, not
+by the commutativity route this chapter sketched''. The proof opens by stating
+which object its steps are about and where each of steps~1 and~2 fails; the
+four steps and the closing remark about $X$ stand unaltered beneath it. The
+theorem keeps its name and its statement.
+
+\subsection*{R16.4 --- the approximation property is misstated, and the three reasons are consequences}
+
+\textbf{Published statements.} Definition~\ref{def:nuclear-c-star}, and the
+list in the Level-3 box below it:
+\begin{quote}
+``A C*-algebra $\mathcal{A}$ is \textbf{nuclear} if it satisfies the
+\textit{completely positive approximation property}: every finite-dimensional
+quotient can be approximated by completely positive maps.''
+
+``The Timeless Field $\mathcal{T}_\infty$ is nuclear because:
+(1) It represents a \textit{unique} physical state (no ambiguity in
+quantization);
+(2) Tensor products are well-defined (locality in QFT);
+(3) Thermodynamic limits exist (KMS states for temperature).''
+\end{quote}
+
+\textbf{The defect.} The approximation property approximates the
+\emph{identity map} of $\mathcal{A}$ through finite-dimensional algebras: for
+each finite $F \subset \mathcal{A}$ and $\varepsilon > 0$ there must be a
+finite-dimensional $B$ and completely positive contractions
+$\varphi : \mathcal{A} \to B$, $\psi : B \to \mathcal{A}$ with
+$\|\psi(\varphi(a)) - a\| < \varepsilon$ on $F$. Quotients do not enter, and a
+quotient of a C*-algebra need not be finite-dimensional. As for the three
+reasons: (2) and (3) are consequences of nuclearity, not criteria for it --- so
+citing them as the reason reverses the implication --- and (1) is not a
+statement about nuclearity in any direction. The actual reason is AF-ness
+(R16.3).
+
+\textbf{Disposition.} The definition now states the approximation property,
+with the sentence ``It is the \emph{identity map} that is approximated through
+finite-dimensional algebras, not a quotient.'' The ``because'' clause now gives
+the AF route and says that the three items below it are consequences rather
+than criteria, with the first not about nuclearity at all. The three items are
+retained verbatim. The ``Equivalently'' clause of the definition --- unique
+C*-norm on any algebraic tensor product --- was already correct and is
+untouched.
+
+\subsection*{R16.5 --- $\mathrm{Spec}(\mathcal{T}_\infty)$ as defined here is empty on the substrate}
+
+\textbf{Published statement.} Definition~\ref{def:spectrum-timeless-field}:
+\begin{quote}
+``The \textbf{spectrum} $\text{Spec}(\mathcal{T}_\infty)$ is the set of all
+nonzero multiplicative linear functionals'' $\phi : \mathcal{T}_\infty \to
+\mathbb{C}$, $\phi(AB) = \phi(A)\phi(B)$. ``Physically, each point in
+$\text{Spec}(\mathcal{T}_\infty)$ corresponds to a \textit{pure state} of the
+Timeless Field.''
+\end{quote}
+
+\textbf{The defect.} Read literally --- which is how
+\nolinkurl{PF/SubstrateNotCommutative_r217.lean}:390 transcribes it, as
+\texttt{GelfandSpectrum} --- this set is empty for the substrate:
+\nolinkurl{gelfandSpectrum_eq_empty} (:404) proves
+$\texttt{GelfandSpectrum} = \varnothing$. The chain is
+\nolinkurl{ker_multiplicative_is_twoSided} (:309), which makes $\ker\phi$ a
+genuine \texttt{TwoSidedIdeal}; \texttt{substrate\_completion\_simple\_%
+unconditional} (\nolinkurl{PF/SubstrateCompletionFaithful.lean}:367), which forces
+$\ker\phi$ to be $\bot$ or $\top$; $\top$ contradicting $\phi(1) = 1$; and
+$\bot$ forcing $x = \phi(x)\cdot 1$ for every $x$, refuted by
+\nolinkurl{substrate_not_scalar_line} (:249), which is in turn R16.1. The
+result is \emph{unconditional}: no infinite-dimensionality hypothesis is used,
+because noncommutativity already supplies the ``not $\mathbb{C}$'' input. This
+is not the operator-theoretic spectrum $\mathrm{spectrum}\ \mathbb{C}\ a$ of a
+single element, which is not empty; it is the character space, the object the
+definition writes down. Pure states of the substrate do exist ---
+\texttt{UHF\_trace\_faithful} (\nolinkurl{PF/SubstrateCompletionFaithful.lean}:328)
+gives it a faithful tracial state --- so the published gloss conflates
+characters with pure states, and only the first are missing.
+
+\textbf{Disposition.} The definition is unchanged. The gloss now adds that for
+the Chapter~\ref{ch:timeless-field} substrate the set is empty, with the
+simplicity argument in one clause, and that the substrate has pure states but
+no characters.
+
+\subsection*{R16.6 --- ``the Riemann zeros are special points'' has no referent on the substrate}
+
+\textbf{Published statement.} The KeyIdea following
+Definition~\ref{def:spectrum-timeless-field}:
+\begin{quote}
+``The Riemann zeros are \textit{special points} in
+$\text{Spec}(\mathcal{T}_\infty)$. They correspond to states where''
+$\phi(\zeta(s)) = 0$ for $s = \tfrac12 + it_n$.
+\end{quote}
+
+\textbf{The defect.} On the substrate there are no points at all to be special
+among (R16.5). On the commutative $\zeta$-value algebra the sentence has a
+subject, but that algebra is the one R16.2 shows is not defined as written, and
+the claim is in any case asserted rather than derived.
+
+\textbf{Disposition.} The sentence now carries the word hypothesis, names the
+algebra it is about, and records that the substrate's version of the set is
+empty. The display and the ``critical states'' sentence after it are retained;
+the second half of that sentence is handled at R16.10.
+
+\subsection*{R16.7 --- the Riemann Hypothesis equivalence is not a theorem}
+
+\textbf{Published statements.} Theorem~\ref{thm:rh-spectral}, its gloss, and
+the step its proof turns on:
+\begin{quote}
+``The Riemann Hypothesis is equivalent to the statement:''
+\[
+\text{All elements of } \text{Spec}(\mathcal{T}_\infty) \text{ with }
+\phi(\zeta(s)) = 0 \text{ satisfy } \Re(s) = \tfrac12
+\]
+``In other words: The zeros of the zeta function lie on the critical line
+because that's the only place in $\text{Spec}(\mathcal{T}_\infty)$ where
+spectral balance is achieved.''
+
+``But the spectrum must be \textit{minimal} (nuclear C*-algebras have unique
+tensor products). The only way to satisfy symmetry and minimality
+simultaneously is if $\sigma_0 = 1/2$.''
+\end{quote}
+
+\textbf{The defect.} Three, and the chapter already states the first itself
+(``This is a handwavy argument'', retained). The minimality step is a non
+sequitur: uniqueness of the C*-norm on $\mathcal{A} \otimes \mathcal{B}$ is a
+statement about tensor products and constrains no value of $\Re(s)$, so it
+cannot select $\sigma_0 = 1/2$. ``Spectral balance'' is defined nowhere in this
+book. And on the substrate the boxed condition quantifies over an empty set
+(R16.5), so it is vacuously true there and cannot be equivalent to anything
+whose truth is open. The functional equation quoted in the proof,
+$\zeta(s) = 2^s \pi^{s-1} \sin(\pi s/2)\Gamma(1-s)\zeta(1-s)$, is correct, and
+so is the reflection symmetry drawn from it; what does not follow is the
+conclusion.
+
+\textbf{Disposition.} The theorem keeps its name, its label and its boxed
+display, and now states ``It is a \textbf{hypothesis} of this framework that
+the Riemann Hypothesis is equivalent to the statement''. The gloss is marked as
+the hypothesis and records that ``spectral balance'' is undefined. The
+minimality step now says what uniqueness of the tensor norm does and does not
+give, and that the step does not close. The Conclusion's bullet reads
+``Riemann Hypothesis as a spectral statement --- \textbf{hypothesis}, and not
+proved here''. This revision takes no position on the truth of the Riemann
+Hypothesis: the defect is the claimed equivalence, which is unaffected either
+way.
+
+\subsection*{R16.8 --- the modular flow cannot select the critical line}
+
+\textbf{Published statement.} The close of the Tomita--Takesaki box:
+\begin{quote}
+``At zero temperature ($\beta \to \infty$), we recover the critical line:
+$\Re(s) = 1/2$. This suggests that consciousness exists at "zero temperature"
+in some abstract sense---maximally coherent, no thermal fluctuations.''
+\end{quote}
+
+\textbf{The defect.} Arithmetic. The flow displayed just above is
+$\sigma_t(\zeta(s)) = \zeta(s + it\beta)$ with $t$ and $\beta$ real, so
+$\Re(s + it\beta) = \Re(s)$: the real part is \emph{invariant} under
+$\sigma_t$, for every $t$ and every $\beta$. An invariant cannot be driven to a
+particular value by any limit in $\beta$, so no reading of
+$\beta \to \infty$ recovers $\Re(s) = 1/2$. Separately, on the commutative
+algebra of this chapter the flow is trivial: an abelian von Neumann algebra
+with a faithful normal state has modular operator $\Delta = 1$ and
+$\sigma_t = \mathrm{id}$ for all $t$, so the displayed $\sigma_t$ is not a
+modular flow of it. Neither point says anything about the substrate's modular
+theory, where non-tracial states have nontrivial flows; the entry is confined
+to the two facts above.
+
+\textbf{Disposition.} The inference is withdrawn and the sentence now gives the
+invariance and the triviality in its place; $\beta \to \infty \Rightarrow
+T \to 0$, which is correct, is kept. The consciousness clause is kept with the
+word hypothesis (R16.10). The displayed $\sigma_t$ and $\beta = 1/T$ are
+unchanged.
+
+\subsection*{R16.9 --- the Chern-character series carries an odd-degree term, and $\mathrm{ch}_2$ is not the second term}
+
+\textbf{Published statements.} Definition~\ref{def:chern-character}:
+\begin{quote}
+``$\text{ch}: K_0(\mathcal{A}) \to H^{\text{even}}(\mathcal{A})$'' \dots
+``$\text{ch}(P) = \text{Tr}(P) - \frac{1}{2!}\text{Tr}(P\, dP \wedge dP) +
+\frac{1}{3!}\text{Tr}(P\, dP \wedge dP \wedge dP) - \ldots$'' \dots
+``The \textbf{second Chern character} $\text{ch}_2$ is the second term.''
+\end{quote}
+
+\textbf{The defect.} Two, and they are internal to the page. The map is
+declared into $H^{\text{even}}(\mathcal{A})$, but the third displayed term has
+three factors of $dP$ and so is a $3$-form: odd degree, and therefore not a
+component of the declared target. And the chapter's own Level-2 box numbers the
+components $\text{ch}_0 = \text{rank}$, $\text{ch}_1$, $\text{ch}_2$; with
+$\text{ch}_0 = \text{Tr}(P)$ as the first term of the series, the second term
+is $\text{ch}_1$ and $\text{ch}_2$ is the third. ``$\text{ch}_2$ is the second
+term'' and ``$\text{ch}_0 = \text{rank}$'' cannot both hold.
+
+\textbf{Disposition.} The display is unchanged. The sentence now identifies
+$\text{ch}_2$ as the $k=2$ component, hence the third term, gives the reason
+from the chapter's own $\text{ch}_0$, and records that the third term as
+displayed has odd degree.
+
+\subsection*{R16.10 --- the consciousness readings are hypotheses, and are now labelled so}
+
+\textbf{Published statements.} Eight sites, in order:
+\begin{quote}
+``Similarly, the \textit{spectrum of the Timeless Field} encodes all possible
+states of consciousness. Understanding this spectrum is the key to
+understanding consciousness itself.''
+
+``For consciousness, the spectrum of $\mathcal{T}_\infty$ encodes all possible
+conscious states.''
+
+``Nuclearity ensures that consciousness, despite being fundamentally quantum
+and nonlocal, has a well-defined mathematical structure.''
+
+``Consciousness crystallization happens at these critical points.''
+
+``In our framework, consciousness is measured by $\text{ch}_2(\mathcal{C})$
+where $\mathcal{C}$ is a state of the Timeless Field.''
+
+``High curvature = high organization = high consciousness.''
+
+``This suggests that consciousness exists at "zero temperature" in some
+abstract sense.''
+
+``The second Chern character as a measure of consciousness'' (Conclusion,
+under ``We have established the spectral foundations'').
+\end{quote}
+
+\textbf{The defect.} None of these is derived anywhere in this book, and one is
+a stated inference from a theorem that does not support it (nuclearity is a
+property of an algebra and says nothing about consciousness). The master
+manuscript's own ledger of 2026-07-23 already classified the
+$\text{ch}_2$ identification as ``ASSERTED / EMPIRICAL --- a framework
+interpretation, not a mathematical theorem''. ``Suggests'' is not a standard
+this revision accepts.
+
+\textbf{Disposition.} The word \textbf{hypothesis} is now inside each of the
+eight sentences, and the Conclusion bullet carries it too. Nothing is removed:
+the ``crystallized''/``fluid'' naming of point and continuous spectrum, which
+is the chapter's one spectral reading of a framework term, is retained in full.
+No threshold value is asserted in this chapter, and none is introduced here.
+
+\subsection*{R16.11 --- the index-theory analogue}
+
+\textbf{Published statements.} The Level-3 \emph{Index Theory} box:
+\begin{quote}
+``For consciousness, we have an analogous statement:''
+\[
+\text{ind}(D_{\mathcal{T}}) = \int_{\text{Spec}(\mathcal{T}_\infty)}
+\text{ch}_2(\mathcal{C}) \wedge \hat{A}(\text{Spec})
+\]
+``This relates the number of conscious states (analytic) to the topology of
+$\text{Spec}(\mathcal{T}_\infty)$ (topological).''
+\end{quote}
+
+\textbf{The defect.} $D_{\mathcal{T}}$ is defined nowhere in this book, so
+$\text{ind}(D_{\mathcal{T}})$ has no value to be equal to anything; and for the
+Chapter~\ref{ch:timeless-field} substrate the space integrated over is empty
+(R16.5). The Atiyah--Singer statement above it is correct and is untouched.
+
+\textbf{Disposition.} The sentence introducing the display now offers it as a
+hypothesis, and the gloss records the undefined operator and the empty domain.
+The display is retained, as is the chapter's own closing sentence, ``Proving
+this rigorously would constitute a major advance in both mathematics and
+consciousness theory.''
+
+\subsection*{R16.12 --- the functional calculus needs bounded Borel functions}
+
+\textbf{Published statement.} Inside
+Theorem~\ref{thm:spectral-theorem-infinite}:
+\begin{quote}
+``For any function $f: \mathbb{R} \to \mathbb{C}$:''
+$f(A) = \int_{\sigma(A)} f(\lambda)\, dE(\lambda)$
+\end{quote}
+
+\textbf{The defect.} ``Any function'' is false. Measurability is needed for the
+integral against the spectral measure to exist at all, and boundedness on
+$\sigma(A)$ for the result to be a bounded operator on $\mathcal{H}$; for an
+unbounded Borel $f$ the right-hand side defines an operator only on the proper
+domain $\{\psi : \int |f|^2 d\mu_\psi < \infty\}$. The chapter uses the formula
+immediately afterwards for $f(\lambda) = e^{-i\lambda t/\hbar}$, which is
+bounded, so nothing downstream in the chapter depends on the overstatement.
+
+\textbf{Disposition.} The hypothesis is now in the sentence: ``For any bounded
+Borel function $f: \mathbb{R} \to \mathbb{C}$ --- boundedness and measurability
+are both needed, or the right-hand side need not define an operator on
+$\mathcal{H}$''. The display is unchanged.
+
+\subsection*{R16.13 --- self-adjointness is defined without the domain condition}
+
+\textbf{Published statements.} Definition~\ref{def:self-adjoint} and the
+Level-1 box two paragraphs later:
+\begin{quote}
+``An operator $A$ is \textbf{self-adjoint} if $A = A^\dagger$.''
+
+``This holds for all $|\psi\rangle$ only if $A = A^\dagger$.''
+\end{quote}
+
+\textbf{The defect.} The equality of operators alone is \emph{symmetry}.
+Self-adjointness also requires $\mathrm{Dom}(A) = \mathrm{Dom}(A^\dagger)$, and
+for unbounded operators the two conditions genuinely differ: $-i\,d/dx$ on
+$L^2([0,1])$ with domain $C_c^\infty(0,1)$ is symmetric and has a
+one-parameter family of distinct self-adjoint extensions, no one of which the
+operator equality picks out. The chapter lists differentiation and momentum
+among its own examples one page earlier, so the omission is live rather than
+pedantic; and this is the defect class that forced the withdrawal of
+Chapter~\ref{ch:spectral_unity}'s self-adjointness biconditional (R9.8).
+
+\textbf{Disposition.} The definition now carries the domain equality and names
+the weaker notion: ``With the operator equality alone, $A$ is \emph{symmetric};
+for unbounded $A$ that is strictly weaker, and the differentiation and momentum
+operators above are exactly where the difference bites.'' The Level-1 argument
+now concludes symmetry, and says that the domain equality is a further
+condition it does not supply. The expectation-value derivation itself is
+unchanged and remains correct.
+
+\subsection*{R16.14 --- verification status of this chapter}
+
+Dated 2026-12-18. Read from the Lean declarations themselves and from the
+dated audits, not from this chapter's prose and not from file names.
+
+\begin{itemize}
+\item \textbf{STANDARD MATHEMATICS, cited by reference.} The spectral theorem
+  in both dimensions, the functional calculus, the C*-algebra axioms,
+  Gelfand--Naimark, and ``AF $\Rightarrow$ nuclear''. These are classical and
+  are not part of this project's Lean corpus, nor need they be. Two statements
+  of them were defective and are repaired above (R16.4, R16.12).
+\item \textbf{PROVED (three-axiom bar), and written against this chapter.}
+  \nolinkurl{PF/SubstrateNotCommutative_r217.lean}, whose header names
+  \texttt{ch16} by line: \nolinkurl{matrix_level_not_commutative} (:172),
+  \nolinkurl{substrate_not_commutative} (:219),
+  \nolinkurl{ch16_step1_commutativity_fails} (:229),
+  \nolinkurl{substrate_not_scalar_line} (:249),
+  \nolinkurl{ker_multiplicative_is_twoSided} (:309),
+  \nolinkurl{no_nonzero_multiplicative_functional} (:359),
+  \nolinkurl{gelfandSpectrum_eq_empty} (:404), and the capstone
+  \nolinkurl{r217_substrate_not_commutative_capstone} (:467) bundling the
+  first four conjuncts with the AF density re-export.
+\item \textbf{PROVED (three-axiom bar), and consumed by the above.}
+  \nolinkurl{substrate_completion_simple_unconditional} and
+  \texttt{UHF\_trace\_faithful}
+  (\nolinkurl{PF/SubstrateCompletionFaithful.lean}:367 and :328).
+\item \textbf{RIGID, NOT FORCED.} \texttt{T\_infinity\_rigidity}
+  (\nolinkurl{PF/SubstrateRigidity.lean}:1541) is \emph{conditional} on a
+  \texttt{Substrate3Inf A} hypothesis and concludes
+  $\texttt{Nonempty}\,(A \simeq_{\star} \texttt{TimelessFieldCompletion})$ ---
+  uniqueness up to $*$-isomorphism, Glimm's UHF classification at $3^\infty$.
+  It is not an existence result and nothing here says the substrate is forced.
+\item \textbf{NOT KERNEL-CHECKED.} Nuclearity of the substrate itself
+  (R16.3). mathlib carries no nuclearity typeclass and no C*-tensor products;
+  the AF density witness is not a nuclearity proof and is named as such in its
+  own docstring.
+\item \textbf{NOT ASSERTED HERE, and checked for.} This chapter states no
+  spectral-gap value, no eigenvalue-convergence rate, and no
+  $\alpha$-dependent self-adjointness criterion. A keyword sweep of the
+  published text for \emph{gap}, \emph{converg}, \emph{exponential},
+  \emph{fractal dimension}, and for the figures $0.0539677287$,
+  $0.0891219046$, $0.2221441469$ and $0.1681764182$, returns one hit:
+  ``Example: Exponential of an Operator''. So the gap-value and
+  convergence-rate defects of the neighbouring chapters do not arise in this
+  one, and no correction is invented to match them.
+\item \textbf{NOT EXECUTED.} \texttt{\#print axioms} was not run in this pass:
+  the Lean tree is read-only here and is not to be built. What was done
+  instead: every declaration cited above was read in full rather than inferred
+  from its name; the \texttt{r217} import chain
+  (\nolinkurl{SubstrateCompletionSimplicity}, \nolinkurl{SubstrateCompletionFaithful},
+  \pfname{SubstrateTimelessFieldCompletion}, \nolinkurl{SubstrateTimelessFieldNorm},
+  \texttt{SubstrateDirectLimit}, \texttt{SubstrateBase3Levels}) was checked
+  textually and declares no \texttt{axiom}, no \texttt{sorry} and no
+  \texttt{native\_decide} --- the only textual hits are the two docstring lines
+  of \texttt{r217} that say so; and \nolinkurl{gelfandSpectrum_eq_empty} is
+  independently recorded at
+  \nolinkurl{codex/STATE_OF_PLAY_2026-10-05.md} in the list of kernel-verified
+  results written \emph{against} a chapter assertion.
+\item \textbf{NOT FOUND.}
+  \nolinkurl{PF/LevelThreeImpliesSelfAdjoint_2026_12_16.lean} is in neither
+  read-access tree; it postdates both snapshots. No entry above depends on it,
+  and R16.13 rests on the definitions and on the standard
+  $-i\,d/dx$ example, not on it.
+\item \textbf{SUPERSEDED.} The master manuscript carried three inline
+  correction blocks in this chapter --- a verification ledger of 2026-07-23, a
+  verification update of 2026-08-08, and two corrections of 2026-10-03 --- none
+  of which Revision~2 inherits, since Revision~2 is rebuilt from the published
+  text. Their findings are R16.1--R16.6 and R16.8 here. The 2026-08-08 block
+  named five passages and left all five standing unedited; the 2026-10-03 block
+  edited the Tomita--Takesaki sentence but only annotated the norm bullet. In
+  this revision the named passages themselves are corrected, and the blocks
+  live here instead of inside the chapter.
+\end{itemize}

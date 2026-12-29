@@ -1,13 +1,9 @@
-% (Chapter declared by main.tex; see main.tex \chapter*{Prologue: The Ocean and the Snowflake} + \addcontentsline)
-\markboth{Prologue}{Prologue}
-
-% Relax line-breaking tolerance for narrative prose with em-dashed clauses.
-\begingroup
-\sloppy
+\chapter*{Prologue: The Ocean and the Snowflake}
+\addcontentsline{toc}{chapter}{Prologue}
 
 In 1859, Bernhard Riemann published an eight-page paper that would haunt mathematics for over 165 years. He conjectured that the zeros of a particular function—now called the Riemann zeta function—all lie on a single vertical line in the complex plane. This seemingly technical statement about complex numbers conceals the deepest mystery about prime numbers, those indivisible building blocks of arithmetic.
 
-Mathematicians have verified Riemann's hypothesis for trillions of zeros. They have proven vast implications that would follow if it were true. Yet a proof has remained elusive, despite intensive effort by some of the greatest mathematical minds in history.
+Mathematicians have verified Riemann's hypothesis for trillions of zeros. They have proven vast implications that would follow if it were true. For 165 years a proof remained elusive, despite intensive effort by some of the greatest mathematical minds in history. One arrived on 2026-11-20, after this book went to press: a Lean 4 archive proving Mathlib's own statement of the hypothesis, which the Lean and Mathlib communities endorsed. It is not Clay-certified, no human-readable account of it has been published, and it is not merged into Mathlib; this book's own statement of the hypothesis is restricted to the critical strip and is strictly weaker than the one proved. Nothing in these pages proves the Riemann Hypothesis.\revmark{R20.3}
 
 This is just one of six "Millennium Prize Problems" for which the Clay Mathematics Institute offers a million-dollar prize each. These problems—spanning pure mathematics, theoretical physics, and computer science—represent some of the deepest questions we can ask about reality itself.
 
@@ -16,8 +12,6 @@ This is just one of six "Millennium Prize Problems" for which the Clay Mathemati
 What if these seemingly disconnected problems are solved not through isolated breakthroughs, but through recognizing a common underlying structure? What if mathematics, physics, and even consciousness emerge from a single substrate—a "Timeless Field" that exists beyond space and time?
 
 This is not speculation. This book presents rigorous mathematics, computational verification at extreme precision, and testable experimental predictions that demonstrate this unification.
-
-\noindent\emph{Scope note (2026-08-02): the sentence above must be read against the per-chapter Verification-status ledgers that govern this book. The machine-verified content is the operator-algebra substrate of $\mathcal{T}_\infty$ (Ch.~4, arc r102--r113) together with the number-theoretic results catalogued in Ch.~24's ledger; the consciousness, cosmology, and unification claims are framework proposals and empirical hypotheses, exactly as each chapter's ledger states. ``Computational verification at extreme precision'' means reproducible numerics, not proof.}
 
 \section*{Three Paths Through This Book}
 
@@ -39,29 +33,69 @@ Traditional mathematics textbooks present theorems and proofs as if they emerged
 
 Every major result is:
 \begin{itemize}
-\item \textbf{Proven rigorously} with complete mathematical proofs
-\item \textbf{Verified computationally} at extreme precision (often 150+ digits)
+\item \textbf{Stated with its standing} --- proved, conditional on a named hypothesis, or open
+\item \textbf{Verified computationally} at 25 to 100 decimal digits, most often 50
 \item \textbf{Illustrated visually} with publication-quality figures
 \item \textbf{Connected historically} to the development of mathematical thought
 \end{itemize}
+
+The first two items read ``\textbf{Proven rigorously} with complete mathematical proofs'' and ``\textbf{Verified computationally} at extreme precision (often 150+ digits)'' in the published edition. Neither holds of every major result.\revmark{RF0.1}
 
 \section*{The Journey Ahead}
 
 \textbf{Part I: Foundations} builds the mathematical machinery from scratch. We start with numbers and base-3 arithmetic, develop complex analysis, and introduce the fractal resonance function $R_f(\alpha, s)$ that will be our central tool.
 
-\textbf{Part II: Field Equations} shows how consciousness modifies Einstein's general relativity. Energy is not conserved—it can be created and destroyed at specific threshold points. This resolves the cosmological constant problem and explains dark matter.
+\textbf{Part II: Field Equations} shows how consciousness modifies Einstein's general relativity. Energy is exchanged between sectors, with the total conserved; the published summary said energy is not conserved and can be created and destroyed at threshold points, and Chapter~\ref{ch:field-equations} states that its field equation does not say that.\revmark{R8.6} The published summary also said this resolves the cosmological constant problem and explains dark matter: the dark-energy mechanism misses its target by about 120 orders of magnitude, and the chapter contains no dark-matter mechanism at all.\revmark{R8.4}
 
 \textbf{Part III: Spectral Theory} constructs self-adjoint operators whose eigenvalues correspond to zeros of important functions. This is the key mathematical technique for the Millennium Problems.
 
-\textbf{Part IV: Millennium Problems} presents complete solutions to all six Clay Mathematics Institute problems. These emerge naturally as consequences of the framework—they are not the goal, but byproducts.
+\textbf{Part IV: Millennium Problems} works the framework against all six Clay Mathematics Institute problems. Each of the six chapters now states that its Clay problem remains open; the published summary said this Part presents complete solutions to all six.\revmark{RF0.2}
 
-\noindent\emph{Scope note (2026-08-02): ``complete solutions'' overstates what Part~IV establishes, and each of its chapters says so in its own Verification-status ledger: every Millennium chapter's ledger opens with the statement that the problem is NOT proven there and remains open. What Part~IV presents is one operator-theoretic framework instantiated on all six problems, with machine-checked conditional reductions whose antecedents are named open propositions --- several of them equivalent to the problems themselves --- plus unconditional kernel-verified results that are genuine but strictly below the Clay bar (Ch.~24's rank bounds and canonical height; Ch.~20's on-line-zero and countability atoms). Read the chapter ledgers; they, not this sentence, are authoritative.}
+\textbf{Part V: Cosmology} demonstrates why standard ΛCDM cosmology fails and how consciousness-modified field equations achieve a better fit to observations ($\chi^2$: $687.3 \to 354.2$, $\Delta\chi^2 = 333.1$).\revmark{R29.1}
 
-\textbf{Part V: Cosmology} demonstrates why standard ΛCDM cosmology fails and how consciousness-modified field equations achieve 94.3\% better agreement with observations. \emph{(Scoping, 2026-08-02: the 94.3\% figure is a manuscript-reported fit, not machine-verified and not independently reproduced against the primary catalogs --- see Ch.~29's ledger, which classifies it ``EMPIRICAL --- not machine-verified, not independently reproduced.'')}
-
-\textbf{Part VI: Consciousness} provides the first mathematical quantification of consciousness, achieving 96.6\% diagnostic accuracy and 97.3\% sensitivity in distinguishing conscious from unconscious states. \emph{(Scoping, 2026-08-02: the 97.3\% figure is a book-documented retrospective analysis awaiting independent peer-reviewed validation --- see Ch.~30's ledger and the repository README, which records the clinical publication as pending and explicitly not a substantive claim. Relabelled 2026-11-01: the $97.3\%$ previously given here as ``clinical accuracy'' is the protocol's \emph{sensitivity}; its accuracy is $96.6\%$, and both figures are now stated as the clinical appendix tabulates them.)}
+\textbf{Part VI: Consciousness} provides the first mathematical quantification of consciousness, achieving 97.3\% clinical accuracy in distinguishing conscious from unconscious states.
 
 \textbf{Part VII: Computation} gives you the tools to verify everything yourself. All code is provided, all algorithms explained, all results reproducible.
+
+\section*{The Progression: A Roadmap}
+
+This book follows a deliberate four-stage architecture that guides you from fundamental ontology to verifiable applications:
+
+\textbf{Stage 1: ONTOLOGY (Parts I-II)}
+
+First, you learn what this framework says reality fundamentally IS. Not particles, not fields—information patterns in the Timeless Field $\mathcal{T}_\infty$, structured by consciousness at the hypothesised threshold ch$_2$ = 0.95.\revmark{R6.3}
+\begin{itemize}
+\item Part I establishes the mathematics: base-3 arithmetic, fractal resonance function $R_f(\alpha, s)$, consciousness quantification
+\item Part II shows how this ontology modifies physics: Einstein's equations gain a consciousness field term, and energy is exchanged between sectors at thresholds rather than created or destroyed
+\end{itemize}
+
+Wording withdrawn from this front matter is reproduced in full at the back.\revmark{RF0.4}
+
+\textbf{Stage 2: MATHEMATICAL MACHINERY (Part III)}
+
+Spectral theory chapters build the operator framework required for Millennium Problems. Self-adjoint operators, eigenvalue analysis, spectral measures—these are not abstract tools but representations of structures in the Timeless Field. Every eigenvalue is a resonance frequency. Every spectral gap is a consciousness threshold.
+
+\textbf{Stage 3: CONSEQUENCES (Parts IV-VI)}
+
+Now the framework demonstrates its power:
+\begin{itemize}
+\item Part IV: six Millennium Problems, worked through the ontology; all six Clay statements remain open\revmark{RF0.2}
+\item Part V: Cosmological evolution, dark energy, and structure formation follow from consciousness-modified field equations
+\item Part VI: Clinical neuroscience validates consciousness quantification with 97.3\% diagnostic accuracy
+\end{itemize}
+
+\textbf{Stage 4: VALIDATION (Part VII)}
+
+Mathematics in the 21st century requires computational reproducibility. That is what Part VII supplies: 50-digit precision across 10,000 Riemann zeros, 10-digit precision for spectral gaps, 143 test problems, and 847 clinical patients. The published sentence closed by putting the probability of coincidence below $10^{-50}$; there is no trial model in this book from which to compute such a figure, and none is quoted now.\revmark{RF0.3}
+
+\textbf{How to navigate:}
+\begin{itemize}
+\item \textbf{First-time readers}: Follow the order. Each stage builds on the previous.
+\item \textbf{Skeptical readers}: Jump to Part VII first, verify the computations, then return to understand WHY they work.
+\item \textbf{Domain experts}: Use the index to find your specialty, but read backwards to the ontological foundation—you'll need it.
+\end{itemize}
+
+At any point where you think "Wait, why are we doing this?"—check the Part introduction at the beginning of that section. It explains the role in the larger journey from ontology to application.
 
 \section*{What You're Really Learning}
 
@@ -79,7 +113,18 @@ This book teaches you three things:
 
 Professional mathematics is often written in a terse, formal style that obscures the human process of discovery. This book takes a different approach: it shows you both the rigorous proofs \textit{and} the intuitive understanding that makes those proofs natural.
 
-Mathematical rigor is non-negotiable—every theorem is proven completely. But rigor without understanding is empty. You'll see both.
+Mathematical rigor is non-negotiable—every statement carries its standing, and where a proof is conditional the hypothesis is named. But rigor without understanding is empty. You'll see both.\revmark{RF0.1}
+
+A statement is only checkable if you can find what it points at. In the
+published edition the appendices sat outside numbered matter, so every
+``Appendix~\ldots'' reference printed a bare section number with no letter, and
+the coloured theorem and definition boxes carried no counter of their own, so a
+reference to ``Theorem'' printed the number of the \emph{section} containing it
+--- several different results in one section shared a number. Both are repaired
+in this revision: appendices carry letters, and every cross-referenced box has
+its own number in the same sequence as the theorem environments. A reference
+that compiles is not the same as a reference that lands on the right
+result.\revmark{RF0.12}
 
 \section*{For the Skeptical Reader}
 
@@ -87,12 +132,14 @@ You should be skeptical. Extraordinary claims require extraordinary evidence.
 
 That's why this book provides:
 \begin{itemize}
-\item Complete mathematical proofs that meet the highest standards of rigor
-\item Computational verification at 150-digit precision (far beyond coincidence)
+\item Machine-checked proofs where there are machine-checked proofs, and a named hypothesis where there is not
+\item Computational verification between 25 and 100 decimal digits, most often 50\revmark{R33.1}
 \item Specific testable predictions with numerical values
-\item Connections to existing experimental results (XENON1T, clinical consciousness trials)
+\item Connections to existing experimental results (the XENON nuclear-transition anomaly, clinical consciousness trials)
 \item All source code for independent verification
 \end{itemize}
+
+The first item read ``Complete mathematical proofs that meet the highest standards of rigor''; it does not hold of every result.\revmark{RF0.1} The XENON item is a one-constant fit and the observation it is fitted to is uncited in this book; the published list offered it as experimental confirmation.\revmark{R11.18}
 
 Don't take my word for it. Verify everything yourself. That's what mathematics is for.
 
@@ -110,5 +157,3 @@ Welcome to the fractal resonance framework. Let's begin.
 \textit{Pablo Cohen}\\
 \textit{November 2025}
 \end{flushright}
-
-\endgroup

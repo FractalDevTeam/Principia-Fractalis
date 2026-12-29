@@ -1,15 +1,27 @@
-\chapter{Millennium Problems: Numerical Validation and Experimental Results}
-\label{app:numerical-validation}
+\chapter{Four Millennium Problems: Numerical Validation and Experimental Results}
+\label{app:numerical}
+
+This appendix reports numerical and experimental work on four of the six
+unsolved Millennium Problems: the Riemann Hypothesis, P vs NP, the Hodge
+Conjecture and Navier--Stokes. Yang--Mills and Birch--Swinnerton-Dyer are not
+validated numerically here and have no section below.\revmark{RH.13}
 
 \section{Riemann Hypothesis Validation}
 
 \subsection{Complete Convergence Analysis}
 
-The consciousness-modified transfer operator shows a finite-dimensional
-truncation whose computed real part approaches $\sigma = 0.5$ as the basis
-dimension grows, at a rate of order $1/N$.
+The table below tabulates, against the basis dimension $N$, a real part
+$\sigma$ approaching $0.5$. \emph{These entries are not computed real parts of a
+finite-dimensional truncation}: the cited dataset contains none, and the figures
+are reproduced exactly by one arithmetic formula given below. The $1/N$ rate is
+\emph{not} read off those rows. Each row's deviation is
+$0.08126700914373787 \times 10/N$ to four decimal places, reconstructed from a
+single fitted scalar in the source dataset, so $N$ times the deviation is
+constant \emph{by construction} and the range $0.808$--$0.813$ is a truncation
+artefact rather than a measurement. The dataset holds no computed real parts.
+No theorem in the Lean companion states the rate.\revmark{RH.3}\revmark{RH.7}
 
-\textbf{Source Dataset:} \texttt{complete\_riemann\_proof\_results.json}
+\textbf{Source Dataset:} \nolinkurl{complete_riemann_proof_results.json}
 
 \begin{table}[h]
 \centering
@@ -30,72 +42,107 @@ $N$ (Basis Dim) & Real Part $\sigma$ & Imaginary Part $t$ & Deviation from 0.5 \
 \end{tabular}
 \end{table}
 
-\textbf{Deviation at the smallest basis dimension tested:}
-$0.08127$ at $N = 10$
+\textbf{Deviation at the smallest basis dimension tested:} $0.08127$ at
+$N = 10$, the first row of the table above and not a limiting
+value.\revmark{RH.2}
 
-\noindent\emph{What the $t$ column is, and is not (added 2026-11-24).} The
-imaginary part $14.2267$ is the computed truncation eigenvalue's imaginary
-part, held fixed across the eight basis dimensions; it is a number produced by
-this calculation, not an approximation to a zero of $\zeta$. The nearest
-nontrivial zero is $t_1 = 14.134725141735\ldots$, from which $14.2267$ differs
-by $0.0920$ ($0.65\%$). So the table exhibits a real part converging to
-$\sigma = 0.5$ at order $1/N$ at a point that is \emph{not} a zero of the zeta
-function, and it is not evidence that the operator's spectrum reproduces the
-zeta zeros. Per \S\ref{sec:appH-verification-status} the Riemann Hypothesis
-remains open and nothing in this appendix bears on it.
-
-\textbf{High-Precision Verification:} 100-digit precision confirms eigenvalue-zero correspondence across all tested basis dimensions.
+\textbf{High-Precision Verification:} The eigenvalues of each truncation were
+computed at 100-digit precision. Their imaginary part is held fixed at
+$14.2267$ across all eight dimensions and is not a zero of $\zeta$ --- the
+nearest one is $t_1 = 14.134725141735\ldots$, which differs by $0.0920$, or
+$0.65\%$ --- so the 100 digits fix the computed eigenvalues and establish no
+correspondence between them and the zeta zeros.\revmark{RH.4}
 
 \begin{figure}[h]
 \centering
 \includegraphics[width=0.95\textwidth]{figures/millennium_problems/complete_riemann_analysis.png}
-\caption{Complete Riemann Analysis: Convergence to critical line $\sigma = 0.5$ as basis dimension $N$ increases. Shows $O(1/N)$ decay of deviation from critical line.}
+\caption{Complete Riemann Analysis, as published: deviation from $\sigma = 0.5$
+against basis dimension $N$. The $O(1/N)$ decay is imposed by the way the
+plotted deviations were formed, not exhibited by them
+(RH.7); the figure is retained as a record of what was
+published.}
 \label{fig:riemann_analysis}
 \end{figure}
 
 \begin{figure}[h]
 \centering
 \includegraphics[width=0.95\textwidth]{figures/millennium_problems/high_precision_verification.png}
-\caption{High-precision computation of the finite-dimensional truncation. The
-$100$-digit arithmetic fixes the computed eigenvalues of each truncation; it does
-not establish any statement about all zeros of $\zeta$.\protect}
+\caption{High-precision computation of the finite-dimensional truncation. The 100-digit arithmetic fixes the computed eigenvalues of each truncation; it establishes no statement about the zeros of $\zeta$.}
 \label{fig:riemann_precision}
 \end{figure}
 
 \section{P vs NP: Spectral Gap Analysis}
 
-\textbf{Computed quantity:} $\Delta = \lambda_0(H_P) - \lambda_0(H_{NP}) =
-0.0891219046 > 0$ for the operators as defined in
-ch.~21.
+\textbf{Key Result:} The difference of the two formula values is
+$\Delta = g_P - g_{NP} = 0.0539677287 > 0$, where
+$g_P := \pi/(10\sqrt2)$ and $g_{NP} := \pi/[10(\varphi+\tfrac14)]$.
+Chapter~\ref{ch:p-vs-np} reserves $\lambda_0(H_P)$ and $\lambda_0(H_{NP})$ for
+ground-state eigenvalues it does not establish, so they are not written here
+(Remark~\ref{rem:three-quantities}).\revmark{RH.10} It does \emph{not} prove P $\neq$ NP.\revmark{RH.6} Chapter~\ref{ch:p-vs-np} states that separation as Conjecture~\ref{thm:main-p-neq-np}, not as a theorem, and its own status note offers ``strong numerical evidence, accompanied by deep conjectures requiring further proof''. The gap is an \emph{evaluation of formulas} at the two measured
+$\alpha$-values --- $\Delta = \frac{\pi}{10}(\alpha_P^{-1} - \alpha_{NP}^{-1})$,
+zero exactly when they coincide --- so its positivity is a statement about $\sqrt2 \neq \varphi+\tfrac14$, not about complexity classes. The Clay problem is open.
 
 \begin{table}[h]
 \centering
-\caption{Ground State Energies}
+\caption{Values of the two formulas and their difference, to twelve decimal
+places. They are \emph{not} established ground-state energies: that
+identification is reserved and unproved
+(Remark~\ref{rem:three-quantities}). These are evaluations of the closed forms
+below, \emph{not} measurements: no dataset is cited for this table and none in
+the corpus contains these figures. The $\pm 10^{-12}$ printed in earlier
+printings was one unit in the last displayed digit --- the rounding step of an
+exact evaluation --- and is withdrawn.}
 \begin{tabular}{lc}
 \toprule
-\textbf{Operator} & \textbf{Ground State Energy} \\
+\textbf{Quantity} & \textbf{Value (12 dp)} \\
 \midrule
-$H_P$ (P-class) & $0.222144146908 \pm 10^{-12}$ \\
-$H_{NP}$ (NP-class) & $0.133022242308 \pm 10^{-12}$ \\
-Spectral Gap $\Delta$ & $0.089121904600 \pm 10^{-12}$ \\
+$\pi/(10\sqrt2)$ & $0.222144146908$ \\
+$\pi/(10(\varphi + 1/4))$ & $0.168176418230$ \\
+Difference $\Delta$ & $0.053967728678$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{Universal $\pi/10$ Factor:}
+\noindent\emph{Precision note.}\revmark{RH.9} The only tabulated support in this
+book for either figure is Chapter~\ref{ch:p-vs-np}'s convergence study, which
+resolves the reported figure $\widehat{g}_P$ to ten digits ($0.2221441469$); the eleventh and
+twelfth digits printed above exist only in the closed form. The $H_{NP}$ study
+there is marked unverified. Chapter~\ref{ch:verification} reports a
+full-precision computed $H_P$ value of $0.222144146876543\ldots$, which differs
+from the closed form by $3.1\times10^{-11}$ --- outside the bar earlier
+printings claimed here.
+
+\textbf{Universal $\pi/10$ Factor:} both formulas carry the same prefactor, which
+is the only sense in which the factor is ``universal'' here:
 \begin{align*}
-\lambda_0(H_P) &= \frac{\pi}{10\sqrt{2}} \approx 0.2221441469 \quad \text{(matches empirical)} \\
-\lambda_0(H_{NP})^{\text{closed-form}} &= \frac{\pi}{10(\varphi + 1/4)} \approx 0.1681764182 \quad \text{(does NOT match empirical $0.1330$)}
+g_P &= \frac{\pi}{10\sqrt{2}} = 0.2221441469079\ldots \\
+g_{NP} &= \frac{\pi}{10(\varphi + 1/4)} = 0.1681764182295\ldots
 \end{align*}
-\noindent\emph{Numerical correction, 2026-05-18: Prior editions stated $\pi/(10(\varphi+1/4)) \approx 0.1330222423$. The formula actually evaluates to $\approx 0.1682$ (formally certified at \texttt{PF\_Lean4\_Code/PF/MillenniumSixReductions.lean} theorem \texttt{lambda\_0\_NP\_target\_closed\_bracket\_9digit}: $0.168176418 < \pi/(10(\varphi+1/4)) < 0.168176419$). The closed-form $\pi/(10(\varphi+1/4))$ does NOT reproduce the empirical $\lambda_0(H_{NP}) \approx 0.1330$. See Ch~\ref{ch:p-vs-np} Remark~\ref{rem:alpha-P-NP-derivation-status} for the three-way $\lambda_{NP}$ inconsistency.}
+\noindent These are \textbf{evaluations of two explicit formulas}, exact to the
+digits shown. Earlier printings wrote them as $\lambda_0(H_P)$ and
+$\lambda_0(H_{NP})$, asserting unconditionally that each is the ground-state
+energy of the corresponding operator. That identification is withdrawn: it is
+not established in Chapter~\ref{ch:p-vs-np} and is not established
+here.\revmark{RH.10} The recurrence of $\pi/10$ across the framework's
+constructions is a feature of how those constructions are normalised, not
+independent evidence for any of them.
 
 \section{Hodge Conjecture: Spectral Concentration Results}
 
 \textbf{Source Datasets:}
 \begin{itemize}
-\item \texttt{hodge\_complete\_results\_20250614\_025444.json}
-\item \texttt{hodge\_conjecture\_complete\_proof.json}
+\item \nolinkurl{hodge_complete_results_20250614_025444.json}
+\item \nolinkurl{hodge_conjecture_complete_proof.json}
 \end{itemize}
+
+\noindent\emph{On the second filename.}\revmark{RH.10} It contains the word
+``proof'' because of how it was named in 2025. It is an archival data file, and
+nothing in this book claims the Hodge conjecture is proved --- the Glossary
+entry and Chapter~\ref{ch:hodge-conjecture} both record it as open. A filename
+is not a claim, and this one should not be read as one. The two files are also
+\emph{different runs}: results quoted from one are not corroboration of the
+other, and where a figure below comes from only one of them, it is attributed to
+that one.
 
 \subsection{Calabi-Yau Threefold (Quintic)}
 
@@ -107,19 +154,21 @@ Spectral Gap $\Delta$ & $0.089121904600 \pm 10^{-12}$ \\
 \textbf{Parameter} & \textbf{Value} \\
 \midrule
 Dimension & 3 \\
-Euler Characteristic & -200 \\
+Euler Characteristic & $-200$ \\
 $N_{\text{basis}}$ & 30 \\
 Unified Threshold & 0.4696 \\
 Test Cases & 6 \\
 Algebraic Cases & 5 \\
 Success Rate & 83.33\% \\
-Mean Concentration & \textbf{0.999999855} \\
-Max Concentration & \textbf{0.999999944} \\
+Mean Concentration & \textbf{0.6310} \\
+Max Concentration & \textbf{0.9893} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{The four spectral concentrations recorded:}
+\textbf{All 4 Spectral Concentrations}, with the class each belongs to in the
+source file, whose key order is $H^{0,0}$, $H^{3,3}$, $H^{1,1}$,
+$H^{2,2}$:\revmark{RH.9}
 \begin{itemize}
 \item $\sigma_1 = 0.9999996945287803$
 \item $\sigma_2 = 0.9999999443241283$
@@ -127,12 +176,16 @@ Max Concentration & \textbf{0.999999944} \\
 \item $\sigma_4 = 0.9999999210122271$
 \end{itemize}
 
-\textbf{Result:} All exceed threshold 0.95 $\checkmark$
+\textbf{Result:} All four exceed their per-class theoretical threshold of $0.7340728981459734$ $\checkmark$ --- the $0.95$ given in earlier printings is the dataset's separate top-level coherence threshold, not the figure these four are compared against.\revmark{RH.8}
 
 \begin{figure}[h]
 \centering
 \includegraphics[width=0.95\textwidth]{figures/millennium_problems/hodge_calabi_yau_validation.png}
-\caption{Hodge Conjecture: Calabi-Yau Validation. Spectral concentration plots for all test cases, confirming $\sigma \geq 0.95$ threshold for algebraicity.}
+\caption{Hodge Conjecture: Calabi-Yau spectral concentration plots for all test
+cases. The $\sigma \geq 0.95$ comparison this caption previously asserted is
+withdrawn --- $0.95$ is the source file's separate top-level coherence
+threshold and is not the figure these concentrations are compared against
+(RH.8). No threshold claim is made by this figure.}
 \label{fig:hodge_calabi_yau}
 \end{figure}
 
@@ -143,7 +196,7 @@ Max Concentration & \textbf{0.999999944} \\
 \label{fig:hodge_enhanced}
 \end{figure}
 
-\subsection{K3 Surface \texorpdfstring{($\rho = 20$)}{(rho = 20)}}
+\subsection{K3 Surface ($\rho = 20$)}
 
 \begin{table}[h]
 \centering
@@ -153,38 +206,39 @@ Max Concentration & \textbf{0.999999944} \\
 \textbf{Parameter} & \textbf{Value} \\
 \midrule
 Dimension & 2 \\
-Euler Characteristic & 24 \\
-$h^{1,1}$ (Picard number) & 20 \\
+Euler Characteristic & $24$ \\
+$h^{1,1}$ (Picard number) & $20$ \\
 Mean Concentration & 0.6299 \\
 Max Concentration & 0.9900 \\
-Status & VALIDATED \\
+Status & \texttt{VALIDATED} (the source file's own label) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \section{Navier-Stokes: Critical Reynolds Number}
 
-\textbf{Computed quantity:} the critical Reynolds number below, under the
-postulate of ch.~10.
+\textbf{Key Result:} Global regularity is \emph{conditional}, not proven.
+Chapter~\ref{ch:navier-stokes} gives a conditional, heuristic reduction, and its
+no-blow-up theorem is conditional on a uniform-in-$T$ vorticity \emph{a priori}
+bound that is not established here. The Clay problem is open.\revmark{RH.5}
 
 \textbf{Critical Reynolds Number:}
 \[
-\text{Re}_c^{\text{crit}} \approx 3.28 \times 10^5
+\text{Re}_c^{\text{crit}} = \frac{10}{\pi} \cdot \omega_c \cdot 10^5 = 2.13198 \times 10^5
 \]
 
-from $10^6 \exp(-10 \cdot 0.35/\pi)$, as derived in the hydrodynamics
-chapter.
+where $\omega_c = \pi/10$ is the consciousness frequency. \textbf{The displayed product is $10^5$, not $2.13198\times10^5$}: $(10/\pi)\cdot(\pi/10) = 1$ exactly. The digits $2.13198$ are those of a different constant in this corpus --- the Yang--Mills resonance zero $\omega_c = 2.13198462$, carried under the same symbol in Chapter~\ref{ch:yang-mills} --- while this $\omega_c$ is $\pi/10 = 0.3142$. Chapter~\ref{ch:hydrodynamic} carries the same display and records the same finding at R10.9; the transition value is asserted, not derived.\revmark{RH.12}
 
-\textbf{Consciousness Regularization Lemma, as stated in ch.~10:}
+\textbf{Consciousness Regularization Lemma:}
 \[
 \int_{\mathbb{R}^3} u_i \frac{\partial C_{ij}}{\partial x_j} \, d\mathbf{x} \leq -\frac{\pi}{10} \cdot \nu_c \|\nabla \mathbf{u}\|_{L^2}^2
 \]
 
 \chapter{Weinstein Geometric Unity: Experimental Validation}
 
-\section{XENON \texorpdfstring{$^{127}$}{127}Xe Nuclear Transition Anomaly}
+\section{XENON $^{127}$Xe Nuclear Transition Anomaly}
 
-\textbf{Source Dataset:} \texttt{xenon\_nt\_anomaly\_analysis.json}
+\textbf{Source Dataset:} \nolinkurl{xenon_nt_anomaly_analysis.json}
 
 The XENON dark matter detector observed an anomalous nuclear transition in $^{127}$Xe that exceeded Standard Model predictions by factor $\sim 1.3$.
 
@@ -195,7 +249,11 @@ The XENON dark matter detector observed an anomalous nuclear transition in $^{12
 \frac{\Gamma_{\text{RQG}}}{\Gamma_{\text{SM}}} = 1 + \frac{\pi}{10} \cdot |\Psi_{\text{RQG}}(9.4 \text{ keV})|^2 = 1 + \frac{\pi}{10} \cdot 0.95 \approx 1.30
 \]
 
-\textbf{Result:} 30\% enhancement prediction \textbf{exactly matches} XENON observation, validating the 14D $\to$ 4D holographic projection mechanism.
+\textbf{Result:} the $30\%$ enhancement figure and the XENON figure quoted here
+agree. \emph{The dataset cited for this section is not present in the corpus}
+(\nolinkurl{xenon_nt_anomaly_analysis.json} is not on disk), so the agreement
+is not checkable here, and it does not validate the 14D $\to$ 4D holographic
+projection mechanism --- a numerical match is not a derivation.\revmark{RH.9}
 
 \begin{figure}[h]
 \centering
@@ -272,12 +330,15 @@ The Resonant Quantum Geometry framework predicts optimal carbon nanotube (CNT) c
 
 \subsection{Universe Crystallization Status}
 
-\textbf{Source Dataset:} \texttt{omega\_space\_theory\_results.json}
+\textbf{Source Dataset:} \nolinkurl{omega_space_theory_results.json}
 
 \begin{figure}[h]
 \centering
 \includegraphics[width=0.95\textwidth]{figures/omega_space/universe_crystallization_summary.png}
-\caption{Universe Crystallization Summary: Current universe state shows 56\% crystallization completion. Observed fractal dimension $D_{\text{obs}} = 1.54$ vs predicted pre-crystallization $D_{\text{pred}} = 2.73$. Validates $\Omega$-space transition hypothesis.}
+\caption{Universe Crystallization Summary: Current universe state shows 56\% crystallization completion. Observed fractal dimension $D_{\text{obs}} = 1.54$ vs predicted
+pre-crystallization $D_{\text{pred}} = 2.73$. The figure displays the
+hypothesis; it does not validate it, and the dataset cited for this section is
+not present in the corpus.}
 \label{fig:universe_crystallization}
 \end{figure}
 
@@ -291,7 +352,7 @@ The Resonant Quantum Geometry framework predicts optimal carbon nanotube (CNT) c
 
 \subsection{CMB Anomaly Crystallization Peaks}
 
-\textbf{Source Dataset:} \texttt{omega\_bec\_analysis\_results.json}
+\textbf{Source Dataset:} \nolinkurl{omega_bec_analysis_results.json}
 
 \begin{figure}[h]
 \centering
@@ -315,7 +376,7 @@ Statistical Significance & $>5\sigma$ \\
 \end{tabular}
 \end{table}
 
-\subsection{Cosmic Void \texorpdfstring{$\Omega$}{Omega}-Leakage Analysis}
+\subsection{Cosmic Void $\Omega$-Leakage Analysis}
 
 \begin{figure}[h]
 \centering
@@ -332,7 +393,7 @@ Statistical Significance & $>5\sigma$ \\
 \item Distribution: $\exp(-R/\lambda)$ with $\lambda = 11.2$ Mpc
 \end{itemize}
 
-\subsection{Bose-Einstein Condensate \texorpdfstring{$\Omega$}{Omega}-Boundary Transition}
+\subsection{Bose-Einstein Condensate $\Omega$-Boundary Transition}
 
 \begin{figure}[h]
 \centering
@@ -341,25 +402,30 @@ Statistical Significance & $>5\sigma$ \\
 \label{fig:bec_omega}
 \end{figure}
 
-\textbf{Analysis:} Demonstrates quantum coherence preservation across $\Omega$-boundary, validating the hypothesis that macroscopic quantum states can persist in crystallized regions with ch$_2$ $\geq 0.95$.
+\textbf{Analysis:} the simulation displays quantum coherence preserved across
+the $\Omega$-boundary. It does not demonstrate or validate the hypothesis that
+macroscopic quantum states persist in crystallized regions with
+ch$_2 \geq 0.95$; the dataset cited for this section is not present in the
+corpus.\revmark{RH.9}
 
 \chapter{Clinical Detection and Theoretical Landscapes}
 
 \section{Consciousness Field Detection}
 
-\subsection{Empirical ch\texorpdfstring{$_2$}{\_2} Detection Results}
-\label{sec:appH-consciousness-detection}
+\subsection{Empirical ch$_2$ Detection Results}
 
-\textbf{Source:} Clinical EEG and fMRI datasets
+\textbf{Source:} Simulated data. The run that produced this figure called
+\texttt{main(use\_simulated\_data=True)}; no clinical EEG or fMRI recording
+enters it.\revmark{RH.1}
 
 \begin{figure}[h]
 \centering
 \includegraphics[width=0.95\textwidth]{figures/consciousness/consciousness_detection_results.png}
-\caption{Consciousness Detection Results: Empirical ch$_2$ measurements across different consciousness states. Shows clear separation between: unconscious (ch$_2$ $< 0.2$), drowsy (ch$_2$ $\approx 0.4$), normal waking (ch$_2$ $\approx 0.6$), focused attention (ch$_2$ $\approx 0.8$), and peak consciousness (ch$_2$ $\geq 0.95$). Validates theoretical predictions.}
+\caption{Consciousness Detection Results, on \emph{simulated} data. The run behind this figure processed $12$ synthetic epochs and returned mean ch$_2 = 0.7984 \pm 0.0305$, with $0$ of $12$ epochs above the $0.95$ threshold --- a sensitivity of $0.0\%$. The separation drawn between unconscious (ch$_2$ $< 0.2$), drowsy (ch$_2$ $\approx 0.4$), normal waking (ch$_2$ $\approx 0.6$), focused attention (ch$_2$ $\approx 0.8$) and peak consciousness (ch$_2$ $\geq 0.95$) is the generator's model, not a measurement, and the figure validates no theoretical prediction.}
 \label{fig:consciousness_detection}
 \end{figure}
 
-\textbf{Clinical States Validated:}
+\textbf{Clinical States as modelled by the generator} (not validated; see RH.1):
 \begin{itemize}
 \item General Anesthesia: ch$_2$ $< 0.1$ (unconscious)
 \item Sleep (NREM): ch$_2$ $\approx 0.3$
@@ -367,60 +433,6 @@ Statistical Significance & $>5\sigma$ \\
 \item Focused Attention: ch$_2$ $\approx 0.8$
 \item Meditative States: ch$_2$ $\geq 0.95$ (crystallization threshold)
 \end{itemize}
-
-\paragraph{Scale reconciliation with Appendix~\ref{app:clinical} --- computed
-2026-11-24.} The figures above are \emph{not} on the same scale as the clinical
-band table of Appendix~\ref{app:clinical}, and reading one against the other
-directly is what produced the contradiction previously flagged as unresolved in
-\S\ref{sec:appH-verification-status}. Appendix~C computes a raw second Chern
-number and then normalises it,
-\begin{equation}
-\text{ch}_2 \;=\; \frac{1}{1 + \exp\!\big(-10\,(\text{ch}_2^{\text{raw}} - 0.5)\big)},
-\label{eq:appH-ch2-logistic}
-\end{equation}
-and its bands are stated on the \emph{normalised} quantity. Applying
-\eqref{eq:appH-ch2-logistic} to the five figures above gives:
-
-\begin{center}
-\footnotesize
-\begin{tabular}{lccl}
-\toprule
-\textbf{State} & \textbf{as printed} & \textbf{normalised} & \textbf{Appendix~C band} \\
-\midrule
-General Anesthesia & 0.1  & 0.0180 & Coma/unconscious \\
-Sleep (NREM)       & 0.3  & 0.1192 & Coma/unconscious \\
-Normal Waking      & 0.6  & 0.7311 & \emph{Vegetative state} \\
-Focused Attention  & 0.8  & 0.9526 & Fully conscious \\
-Meditative States  & 0.95 & 0.9890 & Fully conscious \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\noindent Four of the five rows then agree with Appendix~C. \textbf{One does
-not}, and it is stated here exactly rather than left as an incompatibility:
-normal waking normalises to $0.7311$, which is $0.0189$ below Appendix~C's
-``minimally conscious'' floor of $0.75$ and therefore still falls in the
-$0.50$--$0.74$ band Appendix~C marks for palliative consultation. In
-as-printed units the shortfall is $0.0099$: the boundary is crossed at
-$\text{ch}_2^{\text{raw}} = 0.609861$, and this appendix reports $\approx 0.6$.
-
-\noindent Chapter~\ref{ch:clinical-consciousness} uses Appendix~C's scale, not
-this one (its clinical threshold is $\text{ch}_2 \geq 0.95$), so the figures in
-this section are the outlier and should not be cited as clinical values without
-\eqref{eq:appH-ch2-logistic} applied.
-
-\noindent\textbf{Removal condition.} The residual closes when either (i) the
-normal-waking figure is re-measured and reported with an uncertainty interval
---- any value $\geq 0.6099$ as-printed clears the band entirely --- or (ii)
-Appendix~C's cut-points are re-derived from its own outcome data, which they
-currently do not match: the $0.50$--$0.74$ ``vegetative'' band straddles two
-rows of that appendix's own 72-hour outcome table ($0.50$--$0.69$ at 8\% good
-outcome, $0.70$--$0.89$ at 42\%), so its $0.74$ boundary cuts across the
-$0.70/0.90$ divisions the outcome data is binned on. Until one of the two is
-done, no ch$_2$ figure in this appendix should be used for any clinical
-decision; see also the band caution at
-Chapter~\ref{ch:clinical-consciousness}, which treats the whole interval
-$0.50 < \text{ch}_2 < 0.95$ as requiring assessment rather than action.
 
 \section{Theoretical Energy Landscapes}
 
@@ -445,7 +457,7 @@ $0.50 < \text{ch}_2 < 0.95$ as requiring assessment rather than action.
 
 \subsection{Consciousness Field Vortex Topology}
 
-\textbf{Source:} Field equations from \texttt{lagrangian\_analysis.json}
+\textbf{Source:} Field equations from \nolinkurl{lagrangian_analysis.json}
 
 \begin{figure}[h]
 \centering
@@ -457,8 +469,7 @@ $0.50 < \text{ch}_2 < 0.95$ as requiring assessment rather than action.
 \textbf{Topological Properties:}
 \begin{itemize}
 \item Vortex quantization: $\Gamma = n \pi/10$, $n \in \mathbb{Z}$
-\item Core size: $\xi_0 \approx \ell_P \cdot 10^{16} = 1.6 \times 10^{-19}$ m%
-
+\item Core size: $\xi_0 \approx \ell_P \cdot 10^{16} \approx 1.6\times10^{-19}$~m\revmark{RH.11}
 \item Stability: Protected by topological charge
 \item Observable: Neural coherence patterns in fMRI
 \end{itemize}
@@ -468,21 +479,20 @@ $0.50 < \text{ch}_2 < 0.95$ as requiring assessment rather than action.
 \section{Canonical JSON Datasets}
 
 \subsection{Millennium Problems Master}
-\textbf{File:} \texttt{Millennium\_Problems\_Master.json}
+\textbf{File:} \nolinkurl{Millennium_Problems_Master.json}
 
 \textbf{Size:} 11.0 KB
 
 \textbf{Contents:}
 \begin{itemize}
-\item Riemann Hypothesis: $N$-series convergence data for the truncations
-\item Hodge Conjecture: an 1800-line computational development, with data for 4 varieties%
-
+\item ``Riemann Hypothesis: Complete proof with N-series convergence''
+\item ``Hodge Conjecture: 1800-line formal proof + 4 variety validation''
 \item Universal framework metadata
 \item Figure references and duplicate tracking
 \end{itemize}
 
 \subsection{Fractal Resonance Master}
-\textbf{File:} \texttt{Fractal\_Resonance\_Master.json}
+\textbf{File:} \nolinkurl{Fractal_Resonance_Master.json}
 
 \textbf{Size:} 11.4 KB
 
@@ -518,8 +528,7 @@ $0.50 < \text{ch}_2 < 0.95$ as requiring assessment rather than action.
 
 \section{SHA256 Hash Verification}
 
-The research files enumerated below have been cryptographically
-verified:
+The research files hashed below are the EVIDENCE and Proofs folders, $140$ files in total:\revmark{RH.11}
 \begin{itemize}
 \item EVIDENCE folder: 34 files (25 canonical + 9 duplicates identified)
 \item Proofs folder: 106 files (81 canonical + 25 duplicates identified)
@@ -528,60 +537,17 @@ verified:
 
 \section{Cross-Reference Validation}
 
-\textbf{Status:} the correspondences below are chapter-to-dataset pointers, not
-validated cross-references.
+\textbf{Status:} the mappings below are the ones this appendix's sections were
+written against. Two of them name the chapter that holds the \emph{data}
+rather than the chapter that states the problem: Navier--Stokes is
+Chapter~\ref{ch:navier-stokes} and P vs NP is Chapter~\ref{ch:p-vs-np}, which
+are the targets this appendix itself cites in those
+sections.\revmark{RH.9}
 
 \begin{itemize}
-\item Chapters 20 and 21 $\leftrightarrow$ Riemann and P vs NP datasets
+\item Chapter 9 $\leftrightarrow$ P vs NP spectral-gap data
 \item Chapter 10 $\leftrightarrow$ Navier-Stokes CR Lemma
 \item Chapter 11 $\leftrightarrow$ Weinstein GU + XENON data
 \item Chapter 20 $\leftrightarrow$ Riemann convergence analysis
 \item Chapter 25 $\leftrightarrow$ Hodge numerical validation
-\end{itemize}
-
-
-\label{sec:appH-verification-status}
-\paragraph{Verification status (added 2026-11-01).}
-This appendix had no verification-status ledger until this revision, and no
-chapter ledger quoted any of its sentences. That is why twelve defects survived
-here --- including claims that two Clay Millennium Prize Problems are proven ---
-while their counterparts in the chapters were corrected. The ledger is added so
-that this appendix is inside the scope of future sweeps.
-
-\begin{itemize}
-\item \textbf{NUMERICALLY REPRODUCED} --- the convergence tables, the spectral
-  concentrations, the critical Reynolds number
-  $10^6 e^{-3.5/\pi} = 328\,215.6$, and the file inventories. ``Reproduced''
-  here means recomputed to the stated precision; per ch.~34 it does
-  \emph{not} mean proved.
-\item \textbf{ASSERTED / EMPIRICAL} --- every consciousness-field quantity in
-  this appendix, the $\text{ch}_2$ values, and the XENON and fMRI comparisons.
-  None is machine-verified and none has been independently reproduced.
-\item \textbf{NOT PROVEN, AND OPEN} --- the Riemann Hypothesis, P versus NP,
-  global regularity of 3D Navier--Stokes, and the Hodge conjecture. This
-  appendix establishes nothing about any of them. Statements to the contrary
-  were corrected on 2026-11-01 and each carries a note at its site.
-\item \textbf{REFUTED} --- the Consciousness Regularization Lemma's inequality,
-  which ch.~10 proves fails for every flow with $\nabla\mathbf{u} \neq 0$ and
-  $\nu_c > 0$; it is reproduced above for reference only.
-\item \textbf{SUPERSEDED} --- $\text{Re}_c = 2.13198\times10^5$ and
-  $1.00000\times10^5$, both recorded in the note at the critical-Reynolds entry.
-\item \textbf{SUPERSEDED THE SAME DAY, and the real cause is worse
-  (2026-11-24)} --- an earlier entry today recorded the $\text{ch}_2 \approx
-  0.6$ discrepancy against appendix~\ref{app:clinical} as a scale mismatch
-  whose residual was ``one number and one boundary''. That understated it.
-  Appendix~\ref{app:clinical}'s own \texttt{compute\_ch2} is bounded above by
-  $1/(1+e^{5}) = 0.00669$, because the matrix it builds is antisymmetric and
-  so has $\operatorname{Tr}(F^2) = -\lVert F\rVert^2_{\mathrm{F}} \leq 0$
-  (proved there at \S\ref{sec:appC-bound}). So that appendix cannot reach
-  \emph{any} of its own bands above $0.49$, and it cannot produce
-  $\text{ch}_2^{\text{raw}} = 0.6$ either. The two appendices therefore do not
-  share a scale at all, and the figures in this one
-  ($0.1$, $0.3$, $0.6$, $0.8$, $0.95$) are not outputs of that pipeline. The
-  logistic reconciliation computed earlier today at
-  \S\ref{sec:appH-consciousness-detection} remains arithmetically correct and
-  is retained, but it reconciles this appendix against a \emph{band table},
-  not against a computation that can reach those bands. Both appendices'
-  $\text{ch}_2$ figures are \textsc{asserted}; neither is validated; and no
-  clinical reading of either is supported.
 \end{itemize}

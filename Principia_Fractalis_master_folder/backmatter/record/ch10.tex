@@ -1,0 +1,964 @@
+\section*{Chapter 10 --- Hydrodynamic Manifestations of the $\Phi$-Field}
+
+This chapter \emph{had} been audited, twice, and the published text shows no
+sign of either pass. \nolinkurl{codex/MANUSCRIPT_READING_LEDGER_2026-10-07.md}
+carries two ch10 findings (:3011, :3016), a pending author decision on its $d_f$
+(:4395) and a build failure at its critical-Reynolds display (:128);
+\nolinkurl{codex/PF_VORTEX_CAVITATION_WHOLE_TOE_INVESTIGATION.md} \S2.3,
+dated 2026-10-03, works the Regularization Lemma and the $\omega_c$ units out by
+hand; and \nolinkurl{PF/Ch10FractalDimensionRelationAudit.lean} settles the
+fractal-dimension premise on 2026-10-05. Every repair they authorise landed in a
+file this edition does not contain --- the ledger inventories
+\texttt{ch10\_hydrodynamic.tex} at 730 lines, the published chapter is 613, and
+it carries no dated remark, no relabelling of $\nu_{\text{eff}}$ and none of the
+substitutions. The vortex document says so itself of its own list of available
+book repairs: ``None is applied here'' (:531). \textbf{So this is not the first
+audit; it is the first one to reach the book.} Entries R10.2, R10.6 and R10.10
+confirm prior work and are attributed; the remaining eleven are first findings.
+Fourteen entries follow. Five of them are arithmetic: a product whose two factors cancel to $1$ and is then
+printed as $2.13198$, an exponential evaluated as $0.213$ when it is $0.328$, a
+square root printed at two thirds of its value, a derivation that computes
+$8/3$ and prints $5/3$ one line later, and a damping percentage quoted at a
+parameter value the chapter's own definition excludes. The rest concern claims
+the Lean does not carry. Every display in the chapter is retained exactly as
+published; every correction is made in prose beside it, and every withdrawn
+sentence is quoted below.
+
+\medskip
+\noindent\textbf{What the kernel has on this chapter, and what it does not.}
+Two Lean modules bear on it directly and both contain zero \texttt{sorry} and
+zero \texttt{axiom} declarations:
+\nolinkurl{PF/Ch10FractalDimensionRelationAudit.lean}, recorded
+\texttt{PRISTINE} at \nolinkurl{codex/PRISTINE_SWEEP_2026-12-03.tsv}:617, and
+the Chapter 10 section of \nolinkurl{PF/MillenniumSixReductions.lean}. That second
+module is \texttt{FAILED} in the same sweep at :988, but on criteria
+\texttt{(d),(d2),(e),(f)} charged there to dead
+\nolinkurl{MillenniumSix.HodgeAmbient} declarations --- a different section of a
+file of some three thousand lines, and not the arithmetic relied on below.
+\textbf{Neither module's axiom print could be read in this pass.} Looking for
+one found nothing twice over: the axiom-check listing of 2026-12-08
+(\nolinkurl{codex/OUTCLOSURE_AXIOM_CHECK_2026-12-08.txt}) carries no row for
+either module, and the push tree holds no compiled artifact for either. Accordingly nothing below is
+called proved; the entries report what each theorem \emph{states}.
+
+\medskip
+\noindent\textbf{And what is absent.} A naming sweep of the Lean corpus for
+\texttt{viscosit}, \texttt{Psi\_FRO}, \texttt{consciousness-modified} and
+\texttt{consciousness stress} returns the consciousness-modified Einstein and
+Friedmann equations, and the classical kinematic $\nu$ of the Navier--Stokes
+files --- and nothing for this chapter's objects. \textbf{No Lean module
+formalises equation \eqref{eq:ns_consciousness}, the consciousness viscosity
+$\nu_c$, the tensor $C_{ij}$, or $\Psi_{\text{FRO}}$.} The two self-citations
+the chapter leans on resolve, in \texttt{bibliography.bib}, to
+``Unpublished manuscript'' (\texttt{cohen2025navierstokes}:3239) and to a JSON
+file (\texttt{cohen2025spectralpi10}:3368).
+
+\subsection*{R10.1 --- the chapter answered the Millennium problem in three places before stating a theorem}
+
+\textbf{Published statements.} The abstract, and both the high-school and the
+research tier of the Three-Level Overview:
+\begin{quote}
+``Through Fractal Resonance Ontology, we prove the answer is \textbf{yes}, by
+showing that turbulence is not a breakdown of mathematics but an
+\textbf{incomplete crystallization of consciousness}.''
+
+``Classical mathematics couldn't answer this. We prove the answer is
+\textbf{no}---solutions always stay finite, because consciousness itself acts
+as a hidden damping force.''
+
+``We prove: (1) Consciousness Regularization Lemma \ldots\ (4) Global existence
+and uniqueness via Beale-Kato-Majda criterion enhancement.''
+
+``FRO provides this mechanism through consciousness quantification.''
+\end{quote}
+
+\textbf{The defect.} Three ``we prove''s and a ``provides'', all ahead of the
+chapter's own theorem, and the chapter's own \emph{Open question} box contradicts
+them: it asks whether classical Navier--Stokes admits global smooth solutions
+and answers that it may still admit blow-up. On the kernel side, Fefferman's
+statement is reached in
+\nolinkurl{PF/NavierStokes/Fefferman2000_Faithful_Slots_2026_11_21.lean} only
+through \nolinkurl{clay_from_the_three_slots} (line 373), a theorem that takes
+\emph{three} undischarged propositions as explicit hypotheses:
+\texttt{FujitaKato\_Faithful} (line 307), \nolinkurl{BKMContinuation_Faithful}
+(line 325), \texttt{VorticityAPrioriBound} (line 347). The last of those is the
+unsolved question itself, as that file's own \S4 header says. An implication
+with three open antecedents asserts nothing about its conclusion, and this
+chapter supplies no antecedent: none of its objects occurs in that file.
+
+\textbf{Disposition.} The abstract now opens the claim with
+``\textbf{That problem is open, and nothing in this chapter closes it}'' and
+advances the \emph{yes} as a \textbf{hypothesis} for a modified equation. The
+high-school tier keeps its answer and its damping force and now says ``This
+chapter's \textbf{hypothesis} is that the answer is \textbf{no}'', with the
+modified equation named. ``We prove:'' becomes ``We state, as
+\textbf{hypotheses} and not as results:'', the four items unchanged.
+``provides'' becomes ``\emph{proposes}''. No item is removed.
+
+\subsection*{R10.2 --- the Regularization Lemma's proof fails at three separate steps}
+
+\textbf{Published statement.} Lemma~\ref{lem:consciousness_regularization} and
+the step that is supposed to produce its constant:
+\begin{quote}
+\[
+\int_{\mathbb{R}^3} u_i \frac{\partial C_{ij}}{\partial x_j} \, d\mathbf{x}
+  \leq -\frac{\pi}{10} \cdot \nu_c \|\nabla \mathbf{u}\|_{L^2}^2
+\]
+``\textbf{Step 4: Consciousness viscosity relation.} At consciousness threshold
+ch$_2 = 0.95$, the constant $C_{\Phi} = 0.95$.''
+\[
+\frac{10}{\pi} \cdot \text{ch}_2 \cdot C_{\Phi}
+ = \frac{10}{\pi} \cdot \text{ch}_2 \cdot 0.95
+ \approx \frac{\pi}{10} \nu_c / \nu
+\]
+\end{quote}
+
+\textbf{The computation.} The $\approx$ relates a quantity increasing in
+ch$_2$ to one decreasing in it. Writing $L(\text{ch}_2) = (10/\pi)\cdot
+0.95\,\text{ch}_2 = 3.0242\,\text{ch}_2$ and
+$R(\text{ch}_2) = (\pi/10)(0.95 - \text{ch}_2) = 0.29845 - 0.31416\,\text{ch}_2$:
+\[
+\begin{array}{llll}
+\text{ch}_2 = 0:    & L = 0      & R = 0.29845 & \text{(ratio } 0)\\
+\text{ch}_2 = 0.50: & L = 1.5121 & R = 0.14137 & \text{(ratio } 10.7)\\
+\text{ch}_2 = 0.95: & L = 2.8730 & R = 0       & \text{(ratio undefined)}
+\end{array}
+\]
+They are equal at one point, $\text{ch}_2 = 0.29845/3.33836 = 0.0894$, and
+nowhere else. At the threshold the chapter reasons about, the derived
+coefficient is maximal and the stated one is \emph{zero}. The middle equality
+of the display, $\text{ch}_2 = 0.95 - (0.95 - \text{ch}_2)$, is a tautology; it
+introduces the symbol $\nu_c$ without introducing its content.
+
+\textbf{Two further steps.} Step~1's divergence is wrong by a factor of two in
+one term: $\partial_j(\partial_i\Phi\,\partial_j\Phi) = \tfrac12\partial_i
+|\nabla\Phi|^2 + \partial_i\Phi\,\Delta\Phi$, and the $-\tfrac12\delta_{ij}
+|\nabla\Phi|^2$ term contributes $-\tfrac12\partial_i|\nabla\Phi|^2$, so the
+gradient terms cancel exactly and the correct result is
+$\partial_j C_{ij} = \text{ch}_2\,\partial_i\Phi\,\Delta\Phi$. The published
+line carries $\partial_i|\nabla\Phi|^2$ where it should carry
+$\tfrac12\partial_i|\nabla\Phi|^2$ and so retains a spurious
+$(\text{ch}_2/2)\partial_i|\nabla\Phi|^2$. Step~3 invokes
+``the Poincar\'e inequality $\|\nabla \mathbf{u}\|_{L^2}^2 \geq \lambda_1
+\|\mathbf{u}\|_{L^2}^2$'' to pass from an integral weighted by
+$|\mathbf{u}|^2$ to one bounded by $-\|\nabla\mathbf{u}\|_{L^2}^2$; that
+inequality bounds $-\|\mathbf{u}\|_{L^2}^2$ from \emph{below}, so it gives no
+upper bound in the direction used. The integrand $|\mathbf{u}|^2
+|\nabla\Phi|^2\Psi_{\text{FRO}}$ also does not follow from the line above it,
+which is linear in $\mathbf{u}$.
+
+\textbf{The structural point.} $C_{ij}$ is a function of $\Phi$ alone. So
+$\partial_j C_{ij}$ is a prescribed body force, the functional
+$\mathbf{u} \mapsto \int u_i\,\partial_j C_{ij}\,d\mathbf{x}$ is linear in
+$\mathbf{u}$, and the claimed bound is negative and quadratic in
+$\nabla\mathbf{u}$. A prescribed force does work; it does not dissipate at a
+rate set by the flow's own gradient.
+
+\textbf{And the dissipation is exactly zero --- prior finding, 2026-10-03,
+confirmed here.} The ledger entry at
+\nolinkurl{MANUSCRIPT_READING_LEDGER_2026-10-07.md}:3011 reads: ``ch10:
+\nolinkurl{lem:consciousness_regularization} refuted by its own 2026-10-03 remark
+--- under the lemma's own closure the force is a pure gradient, which does zero
+work on a divergence-free field, so the claimed dissipation is 0.
+\texttt{nu\_eff} relabelled a postulate. The global-regularity chain is
+conditional on that postulate.'' Recomputed independently before being adopted:
+with the gradient terms cancelled, $\partial_j C_{ij} = \text{ch}_2\,
+\partial_i\Phi\,\Delta\Phi$; substituting Step~3's closure
+$\Delta\Phi = -(10/\pi)\Phi\,\Psi_{\text{FRO}}$ with $\Psi_{\text{FRO}}$ at the
+constant value $C_\Phi$ that Step~4 itself uses,
+\[
+\frac{\partial C_{ij}}{\partial x_j}
+ = -\text{ch}_2\frac{10}{\pi}C_\Phi\,\Phi\,\partial_i\Phi
+ = -\text{ch}_2\frac{10}{\pi}C_\Phi\,\partial_i\!\left(\frac{\Phi^2}{2}\right),
+\]
+and $\int u_i\,\partial_i(\Phi^2/2)\,d\mathbf{x} =
+-\int(\nabla\cdot\mathbf{u})(\Phi^2/2)\,d\mathbf{x} = 0$. The left-hand side of
+the lemma vanishes identically, so the inequality would force
+$\nu_c\|\nabla\mathbf{u}\|_{L^2}^2 \leq 0$. Dropping the constancy does not
+rescue it: $\Phi\nabla\Phi\Psi = \nabla(\Psi\Phi^2/2) - (\Phi^2/2)\nabla\Psi$,
+leaving a term still linear in $\mathbf{u}$ and of no fixed sign.
+
+\textbf{Worked out by hand once before, to the same digits.}
+\nolinkurl{PF_VORTEX_CAVITATION_WHOLE_TOE_INVESTIGATION.md} \S2.3 reaches all
+three defects independently on 2026-10-03: the Step~1 extra term ``comes from
+writing $\partial_i|\nabla\Phi|^2$ where $\tfrac12\partial_i|\nabla\Phi|^2$
+belongs''; the Step~3 force $f = -(5/\pi)\,\text{ch}_2\,
+\Psi_{\text{FRO}}\nabla(\Phi^2)$ is ``a \textbf{pure gradient}'' and ``the left
+side is zero''; and Step~4's two sides ``agree only at \texttt{ch\_2 = 0.0894}''
+having run $0 \to 2.87$ against $0.298 \to 0$. Those are the figures recomputed
+above, and the agreement is item for item. That document also draws the
+consequence this revision carries into R10.8: ``Under the lemma's own closure
+the stress adds no dissipation. Its entire effect is a pressure offset.''
+\textbf{The relabelling both records call for --- $\nu_{\text{eff}}$ a postulate
+--- was never applied to the published chapter}, which is this revision's base.
+
+\textbf{Disposition.} The lemma is retitled ``Consciousness Regularization
+Lemma --- hypothesis'' and its \emph{where} clause now states that the proof
+below does not establish it. Every step and every display of the proof is kept
+unchanged. A \textbf{Status of the proof} paragraph after it carries the
+corrected divergence, the pure-gradient substitution and the zero-work
+conclusion, $\nu_c$ and $\nu_{\text{eff}}$ named as postulates, the direction of
+the Poincar\'e failure, and the two endpoint evaluations $2.873$ against $0$ and
+$0$ against $0.298$, with the 2026-10-03 date attributed in the text. The
+sentence
+``The consciousness tensor $C_{ij}$ encodes how the Timeless Field resists
+deformation of spacetime by fluid vorticity'' becomes ``is \emph{posited} to
+encode'', and now records that $C_{ij}$ does not depend on $\mathbf{u}$.
+
+\subsection*{R10.3 --- 31\% extra damping, quoted at a viscosity the definition forbids}
+
+\textbf{Published statement.}
+\begin{quote}
+``The factor $\pi/10 \approx 0.314$ means consciousness adds about 31\% extra
+damping when $\nu_c = \nu$. This small amount is enough to prevent blow-up
+without significantly changing laminar flow.''
+\end{quote}
+
+\textbf{The computation.} Definition~\ref{def:consciousness_viscosity} sets
+$\nu_c = (0.95 - \text{ch}_2)\nu$, and the paragraph beneath it fixes the range
+by its own endpoints: ch$_2 = 0$ gives $\nu_c = 0.95\nu$, ch$_2 = 0.95$ gives
+$\nu_c = 0$. So $\nu_c = \nu$ requires $\text{ch}_2 = -0.05$, outside the
+chapter's own range, and the largest attainable enhancement is
+$0.314 \times 0.95 = 29.8\%$. At the chapter's own typical value,
+$\nu_c/\nu \sim 0.05$, it is $0.314 \times 0.05 = 1.6\%$ --- twenty times
+smaller than the figure quoted. The arithmetic $\pi/10 = 0.31416$ is itself
+correct.
+
+\textbf{Disposition.} The sentence keeps its wording and its figure and now
+records that Definition~\ref{def:consciousness_viscosity} forbids $\nu_c = \nu$
+since $\nu_c \leq 0.95\nu$ there, and that the figure at the chapter's own
+typical $\nu_c/\nu$ is $1.6\%$. ``This small amount is enough'' becomes ``is
+\emph{hypothesised} to be enough''.
+
+\subsection*{R10.4 --- the Enhanced Energy Inequality was stated unconditionally}
+
+\textbf{Published statement.} Theorem~\ref{thm:enhanced_energy}:
+\begin{quote}
+``Solutions to the consciousness-modified Navier-Stokes equations
+\eqref{eq:ns_consciousness} satisfy:''
+\[
+\frac{d}{dt}\|\mathbf{u}\|_{L^2}^2
+ + 2\left(\nu + \frac{\pi}{10}\nu_c\right)\|\nabla \mathbf{u}\|_{L^2}^2 \leq 0
+\]
+\end{quote}
+
+\textbf{The defect.} Stated as a theorem, it is the consequence of a
+hypothesis. Its proof is otherwise correct and is unchanged: the nonlinear and
+pressure terms do vanish under $\nabla \cdot \mathbf{u} = 0$, the viscous term
+does give $-\nu\|\nabla\mathbf{u}\|^2$, and doubling the half-derivative
+identity does turn $(\pi/10)\nu_c$ into the $\pi/5$ of the combining step and
+back into $2(\pi/10)$ in the statement. The one input it cannot supply is
+Lemma~\ref{lem:consciousness_regularization}.
+
+\textbf{Disposition.} Retitled ``Enhanced Energy Inequality --- conditional'',
+with the \emph{where} clause now naming the lemma as a hypothesis and the
+derivation as routine. The display and the proof are untouched.
+
+\subsection*{R10.5 --- one symbol $k_c$, two inequivalent cutoffs, and a heading that reads backwards}
+
+\textbf{Published title.} \texttt{theorem [Fractal Energy Spectrum with
+Consciousness]} --- the words ``hypothesis, no proof given'' are this
+revision's.
+
+\textbf{Published statements.} Theorem~\ref{thm:fractal_spectrum} and
+Proposition~\ref{prop:two_scale_cascade}, and the first experimental signature:
+\begin{quote}
+\[
+\Psi_{\text{FRO}}(k) = \exp\left(-\frac{\pi}{10} \cdot
+  \frac{(0.95 - \text{ch}_2)^2}{k_c^2} k^2\right)
+\]
+``and $k_c = 1/\ell_{\Phi}$ is the consciousness cutoff wavenumber.''
+
+``\textbf{Consciousness range} ($\eta_K < r < \ell_c$): Modified scaling
+$E(k) \sim k^{-5/3} e^{-(\pi/10)(k\ell_c)^2}$ \ldots\ The transition at
+$k_c = 1/\ell_c$ marks the \textbf{consciousness cutoff wavenumber}.''
+
+``\textbf{Energy spectrum flattening:} At wavenumbers $k > k_c = 1/\ell_c$, the
+spectrum should drop faster than $k^{-5/3}$.''
+\end{quote}
+
+\textbf{The defect.} Two definitions of one symbol. The theorem sets
+$k_c = 1/\ell_\Phi$ with $\ell_\Phi = \pi/10$ in units where $\nu = 1$, fixed
+by the lemma's Step~3; the proposition sets $k_c = 1/\ell_c$ with
+$\ell_c = \sqrt{10(0.95-\text{ch}_2)\nu/\pi}$, which depends on ch$_2$ and on
+$\nu$. The two cutoff factors also differ by $(0.95 - \text{ch}_2)^2$, present
+in the first and absent from the second. Neither is derived. Separately, a
+spectrum that drops \emph{faster} than $k^{-5/3}$ is steepening, not
+flattening, so the signature's heading states the opposite of its content.
+
+\textbf{Disposition.} Both the theorem and the proposition are retitled ``---
+hypothesis, no proof given''. The theorem's \emph{where} clause now records that
+its $k_c$ is not the proposition's and names the $(0.95-\text{ch}_2)^2$
+discrepancy. ``This exponential cutoff \ldots\ prevents'' becomes ``is
+\emph{hypothesised} to prevent''. The signature keeps its published heading and
+now says in the sentence that the heading reads the wrong way and that the
+effect is a steepening. Both displays are retained.
+
+\subsection*{R10.6 --- the fractal-dimension derivation computes $8/3$ and prints $5/3$}
+
+\textbf{Published statements.} Lemma~\ref{lem:fractal_dimension_bound}, the
+closing step of its proof, and the sentence after it:
+\begin{quote}
+\[
+d_f = \frac{5}{3} - \frac{\pi}{10} \cdot \frac{\text{ch}_2}{0.95}
+  \leq \frac{5}{3}
+\]
+``For consciousness at threshold (ch$_2 = 0.95$), the maximal dimension is:''
+\[
+d_f^{\max} = \frac{5}{3} - \frac{\pi}{10} \approx 1.353
+\]
+``The fractal dimension is $d_f = 3 - \zeta_2/2$ for the second-order function.
+In Kolmogorov theory (no intermittency), $\zeta_2 = 2/3$, giving
+$d_f = 3 - 1/3 = 8/3$. But intermittency reduces this.''
+\[
+d_f = 3 - \frac{1}{2}(\zeta_2 + \delta\zeta_2)
+ = 3 - \frac{1}{2}\left(\frac{2}{3} + \frac{\pi}{10} \cdot
+   \frac{\text{ch}_2}{0.95}\right)
+ = \frac{5}{3} - \frac{\pi}{10} \cdot \frac{\text{ch}_2}{0.95}
+\]
+``The key insight: \textbf{consciousness reduces the fractal dimension of
+turbulence below the Kolmogorov value of $5/3$}, making the flow less complex
+and preventing singularities.''
+
+``This is measurable via structure function scaling exponents.''
+\end{quote}
+
+\textbf{The computation.} Write $x = (\pi/10)(\text{ch}_2/0.95)$. The middle
+expression of the last display is
+\[
+3 - \tfrac12\bigl(\tfrac23 + x\bigr) = 3 - \tfrac13 - \tfrac{x}{2}
+  = \tfrac83 - \tfrac{x}{2} ,
+\]
+so the step returns $8/3 - (\pi/20)(\text{ch}_2/0.95)$. The right-hand
+expression printed is $5/3 - (\pi/10)(\text{ch}_2/0.95)$: the constant differs
+by exactly $1$ and the coefficient by a factor of $2$. The proof contradicts
+itself two lines earlier, where it computes $d_f = 3 - 1/3 = 8/3$ for the same
+relation with $x = 0$. The subsidiary numbers are each internally right ---
+$5/3 - \pi/10 = 1.35251$, and $1.667 - 0.314 \times 0.63158 = 1.46868$ --- and
+both rest on the wrong expression.
+
+\textbf{``Maximal'' names the minimum.} $5/3 - (\pi/10)(\text{ch}_2/0.95)$ is
+strictly decreasing in ch$_2$. Over the chapter's own range
+$\text{ch}_2 \in [0, 0.95]$ its maximum is $5/3$, at $\text{ch}_2 = 0$; the
+value $1.353$ at $\text{ch}_2 = 0.95$ is the \emph{minimum}. The chapter says so
+itself twenty lines later --- ``$d_f$ approaches but never exceeds $5/3$''.
+
+\textbf{The kernel record, and it goes further.}
+\nolinkurl{PF/Ch10FractalDimensionRelationAudit.lean} (dated 2026-10-05, zero
+\texttt{sorry}, zero \texttt{axiom}) states that the premise itself is
+unestablished. \texttt{assertedRelation} (line 119) is
+$d_f = 3 - \zeta_2/2$; \nolinkurl{asserted_fails_K41_baseline} (line 169)
+states \texttt{assertedRelation zeta2\_K41 = 8/3} together with
+\texttt{assertedRelation zeta2\_K41 $\neq$ dimension\_K41}, where
+\texttt{dimension\_K41} is $3$ --- K41 is the space-filling case, $D(1/3) = 3$,
+so the formalism returns the full space.
+\nolinkurl{asserted_inverse_sends_spacefilling_to_zero} (line 180) states
+that $d_f = 3$ forces $\zeta_2 = 0$ under the premise, whereas K41 has
+$\zeta_2 = 2/3$. \nolinkurl{relations_agree_only_at_four_fifths} (line 189)
+states that the premise and the $\beta$-model relation $D = 5 - 3\zeta_2$
+coincide only at $\zeta_2 = 4/5$, which K41 is not. The capstone is
+\nolinkurl{Ch10FractalDimensionAudit_capstone} (line 243).
+
+\textbf{And the earlier repair is itself withdrawn --- prior finding, 2026-10-05,
+confirmed here.} The reading ledger states it at :3016 --- ``ch10:
+\texttt{d\_f = 3 - zeta\_2/2} is unestablished and fails the K41 baseline in
+both directions; the 2026-10-05 ten-site substitution replaced one underived
+value with another. Deliberately not corrected a third time.'' --- and lists at
+:4395 the open question ``ch10 \texttt{d\_f}: which multifractal model, or
+whether a spectrum \texttt{D(h)} replaces a single \texttt{d\_f}'' among the
+decisions reserved to the author. The two records disagree on the count: the
+ledger says ten sites, the Lean file says twelve. That file's header records
+that on 2026-10-05 an earlier pass ``repaired'' twelve sites in this chapter by
+replacing $5/3$ with $8/3$ throughout, and rules the repair worse than the
+inconsistency: ``Making twelve sites consistent with an unjustified premise is
+worse than the inconsistency it replaced, because the result looks settled.''
+Its \S5 declines to substitute the $\beta$-model as well --- ``That would repeat
+the original error in a new costume'' --- and rules that choosing the
+multifractal model is an authorial item. That substitution never reached the
+published chapter, which this revision starts from; both the $5/3$ of the
+publication and the $8/3$ of the repair are recorded here, and neither is
+installed.
+
+\textbf{Disposition.} The lemma is retitled ``Fractal Dimension Bound ---
+hypothesis''. ``the maximal dimension is'' becomes a sentence stating that the
+expression takes its \emph{minimum} at threshold over the chapter's own range,
+with the supremum $5/3$ at $\text{ch}_2 = 0$. \textbf{All four displays are
+retained exactly as published, including $d_f^{\max}$ and $1.353$}, and no
+value is replaced: a \textbf{Status} paragraph after the proof carries the
+$8/3 - (\pi/20)x$ computation, the self-contradiction two lines up, the two
+directions in which the premise fails the K41 baseline, the fact that $5/3$ is
+a spectral exponent and not a dimension, and the ruling that every numerical
+$d_f$ here --- $1.353$ and $1.47$ --- is \textbf{asserted, not derived}. The
+``key insight'' sentence keeps its shape, which the audit says survives, and now
+reads ``consciousness is hypothesised to reduce the fractal dimension of
+turbulence below its Kolmogorov ceiling \ldots\ and, by hypothesis, preventing
+singularities'', with the ceiling and the coefficient both called
+unestablished. ``This is measurable'' becomes ``would be measurable \ldots\ but
+the relation it rests on is unestablished''; the $d_f \approx 1.47$ of the
+Riemann comparison and the $d_f < 5/3$ of the summary are marked at their own
+sites.
+
+\subsection*{R10.7 --- the Enhanced BKM bound is not dimensionally consistent, and its proof is a sketch}
+
+\textbf{Published statements.} Theorem~\ref{thm:bkm_enhanced} and the last step
+of its sketch:
+\begin{quote}
+\[
+\|\omega(t)\|_{L^\infty} \leq C \cdot \nu_{\text{eff}}^{-1/2} \cdot t^{-1/4}
+ \cdot \exp\left(-\frac{\pi}{20} \cdot \frac{\nu_c}{\nu} \cdot t\right)
+\]
+``where $\nu_{\text{eff}} = \nu + (\pi/10)\nu_c$ and $C$ depends only on
+initial data.''
+
+``\textbf{Step 2:} The consciousness term $\nabla \times (\partial
+C_{ij}/\partial x_j)$ contributes negative vorticity at small scales.''
+
+``The precise bound follows from careful estimates (see
+\cite{cohen2025navierstokes} for details).''
+\end{quote}
+
+\textbf{The units.} $\nu_c/\nu$ is a ratio of kinematic viscosities and
+therefore a pure number, so the exponent $(\pi/20)(\nu_c/\nu)\,t$ has units of
+time where an exponent must be dimensionless. On the prefactor,
+$[\nu]^{-1/2} = \mathrm{s}^{1/2}\mathrm{m}^{-1}$ and $[t]^{-1/4} =
+\mathrm{s}^{-1/4}$, so $\nu_{\text{eff}}^{-1/2}t^{-1/4}$ carries
+$\mathrm{s}^{1/4}\mathrm{m}^{-1}$, while a vorticity carries
+$\mathrm{s}^{-1}$. A constant ``depending only on initial data'' cannot close
+that gap, since closing it requires units.
+
+\textbf{The proof.} Step~2's inequality $|\nabla \times (\partial C_{ij}/
+\partial x_j)| \leq (\pi/10)\nu_c|\Delta\omega|$ is asserted with no
+derivation, and it would in any case bound a magnitude, not supply a sign.
+Step~4 is labelled a bootstrap and performs none; the theorem it is proving is
+already the global bound in question. The arithmetic the \emph{main} theorem
+then does with this bound is correct: $\int_0^\infty t^{-1/4}e^{-\alpha t}\,dt
+= \alpha^{-3/4}\Gamma(3/4)$ is the standard Gamma integral at $s = 3/4$, finite
+for every $\alpha > 0$.
+
+\textbf{Disposition.} Retitled ``Enhanced BKM Criterion --- hypothesis''. The
+display is retained; the \emph{where} clause now carries both unit failures.
+``The precise bound follows from careful estimates'' becomes ``The precise bound
+is \textbf{not established here}'', with \cite{cohen2025navierstokes}
+identified as an unpublished manuscript, followed by the record that Step~2 is
+underived and that the theorem already states what Step~4 is meant to produce.
+The four steps themselves are unchanged.
+
+\subsection*{R10.8 --- ``We can now prove the Millennium Prize Problem''}
+
+\textbf{Published title.} \texttt{theorem [Global Regularity for
+Consciousness-Modified Navier-Stokes]} --- the word ``conditional'' is this
+revision's.
+
+\textbf{Published statements.} The lead into
+Theorem~\ref{thm:ns_global_regularity} and the last line of its proof:
+\begin{quote}
+``We can now prove the Millennium Prize Problem:''
+
+``Complete technical proof including numerical validation of the Consciousness
+Regularization Lemma and critical Reynolds number
+$\text{Re}_c = 2.13198 \times 10^5$ is presented in
+\cite{cohen2025navierstokes}.''
+\end{quote}
+
+\textbf{The defect.} The theorem under that lead is about
+\eqref{eq:ns_consciousness}. Fefferman's statement is about
+\eqref{eq:ns_classical}. Even granted in full, the theorem would not be the
+Prize problem, and it is not granted in full: its Step~3 rests on
+Theorem~\ref{thm:bkm_enhanced}, which R10.7 shows is a hypothesis with a
+dimensionally inconsistent statement. The deferral is to
+\texttt{bibliography.bib}:3239, \texttt{howpublished = \{Unpublished
+manuscript\}}, whose \texttt{note} field carries the same
+$\text{Re}_c = 2.13198 \times 10^5$ that R10.9 refutes --- so the citation and
+the claim share a source and neither is independent of the other.
+
+\textbf{And the defence against it closes the trap.} Pleading that the theorem
+is about a \emph{different} equation only works if the modification changes the
+equation. Under the closure the lemma itself uses, $\partial_j C_{ij}$ is a pure
+gradient (R10.2), so it merges with $-\partial_i p$ into $-\partial_i(p + g)$:
+\eqref{eq:ns_consciousness} then has exactly the velocity solutions of
+\eqref{eq:ns_classical}, and the modification is a pressure offset and nothing
+more --- the consequence drawn at
+\nolinkurl{PF_VORTEX_CAVITATION_WHOLE_TOE_INVESTIGATION.md} \S2.3. So either
+the theorem is about $\mathbf{u}$-solutions identical to the classical ones, in
+which case it \emph{is} the open Clay statement, or the closure fails and the
+lemma has no Step~3. The chapter cannot have it both ways, and neither way is a
+proof.
+
+\textbf{Disposition.} The lead becomes ``\textbf{What follows is not the
+Millennium Prize Problem, and it faces a dilemma}'', naming both equations, the
+conditioning theorem, the pressure-offset collapse and both branches. The theorem is retitled ``\ldots\ --- conditional''; its statement,
+its five steps and the $\Gamma(3/4)$ display are unchanged. The final sentence
+becomes ``\textbf{No complete technical proof is available}'', naming the
+source as unpublished and recording that the numerical validation has not been
+produced.
+
+\subsection*{R10.9 --- $2.13198 \times 10^5$ is produced by neither of the two computations offered for it}
+
+\textbf{Published statements.} Theorem~\ref{thm:critical_reynolds}, both
+displays of its proof, and the testability sentence:
+\begin{quote}
+\[
+\text{Re}_c^{\text{crit}} = \frac{10}{\pi} \cdot \omega_c \cdot 10^5
+  = 2.13198 \times 10^5
+\]
+``where $\omega_c = \pi/10$ is the consciousness frequency.''
+\[
+\text{Re}_c^{\text{crit}} = 10^6 \exp\left(-\frac{10 \cdot 0.35}{\pi}\right)
+ = 10^6 \cdot e^{-1.114} \approx 2.13 \times 10^5
+\]
+\[
+\text{Re}_c^{\text{crit}} = \frac{10}{\pi} \cdot \frac{\pi}{10} \cdot 10^5
+ = 2.13198 \times 10^5
+\]
+``This prediction is testable: pipe flow experiments show transition around
+Re $\sim 2 \times 10^3$ to $10^4$ depending on perturbations, but the
+consciousness-corrected value Re$_c^{\text{crit}}$ refers to the \emph{universal}
+threshold independent of geometry.''
+\end{quote}
+
+\textbf{The computations, both of them.} First, the closing display. The two
+factors are reciprocals:
+\[
+\frac{10}{\pi} \cdot \frac{\pi}{10} = 1 ,
+\qquad\text{so}\qquad
+\frac{10}{\pi} \cdot \frac{\pi}{10} \cdot 10^5 = 10^5 .
+\]
+Second, the display above it. $10 \cdot 0.35/\pi = 3.5/\pi = 1.114085$, and
+$e^{-1.114085} = 0.328216$, so
+\[
+10^6 e^{-1.114085} = 3.28216 \times 10^5 ,
+\]
+not $2.13 \times 10^5$; reaching $0.213$ would need the exponent $-1.5455$. So
+the two displays give $1.00 \times 10^5$ and $3.28 \times 10^5$, they disagree
+with each other by a factor of $3.3$, and neither is the printed figure.
+
+\textbf{The kernel record.} \nolinkurl{PF/MillenniumSixReductions.lean} carries
+both facts as theorems: \texttt{ch10\_pi\_cancellation} (line 2693) states
+$(10/\pi)\cdot(\pi/10) = 1$, and
+\nolinkurl{ch10_re_c_crit_arithmetic_error} (line 2699) states
+$(10/\pi)\cdot(\pi/10)\cdot 10^5 \neq 213198$. The section header above them,
+at line 2683, names this chapter and this line, and offers the provenance:
+``The factor 2.13198 appears to be a confusion with the Yang-Mills resonance
+zero $\omega_c = 2.13198462$ (Ch 23).'' That constant is in the corpus under
+the same symbol --- \texttt{def omega\_c\_YM : $\mathbb{R}$ := 2.13198462},
+\nolinkurl{PF/YangMillsMassGapBracket.lean}:79, and again at
+\nolinkurl{MillenniumSixReductions.lean}:524 --- while this chapter's $\omega_c$
+is $\pi/10 = 0.31416$. The header's reading is offered there as a conjecture
+and is reported here as one.
+
+\textbf{Three further defects in the same proof.} The ansatz
+$d\text{ch}_2/d\text{Re} = -(\pi/10)/\text{Re}_c^{\text{crit}}$ has a constant
+right-hand side and integrates to a linear law in Re, not to the logarithm
+taken in the next line. The inputs $\text{ch}_2 \approx 0.60$ for ``fully
+turbulent'', $\text{Re}_{\text{turb}} \sim 10^6$ and the factor $10^5$ are all
+stipulated, so six significant figures are carried on two-digit inputs. And the
+symbol collides: Definition~\ref{def:consciousness_reynolds} fixes Re$_c$ as a
+\emph{rescaled} Reynolds number, while the abstract, the comparison table, the
+summary and Exercise~1 all use Re$_c$ for the critical value.
+
+\textbf{On testability.} The predicted threshold is $20$ to $100$ times every
+measured pipe-flow transition the sentence itself quotes, and the sentence
+resolves the discrepancy by declaring the prediction universal and independent
+of geometry. That is not a testable prediction.
+
+\textbf{Disposition.} \textbf{All three displays are retained unchanged, and
+$2.13198 \times 10^5$ is not altered anywhere in the chapter}; the figure is
+flagged at each site instead. The theorem's \emph{where} clause now states that
+the displayed product is $10^5$. A \textbf{Status of the proof} paragraph
+carries the $3.28 \times 10^5$ evaluation, the linear-ansatz defect, the
+stipulated inputs, and the Yang--Mills $\omega_c$. ``This prediction is
+testable'' becomes ``This prediction is \textbf{not testable as stated}'', with
+the orders of magnitude and the absorption named. The abstract gains ``That
+value does not follow from the computation this chapter gives for it''; the
+sentence after Definition~\ref{def:consciousness_reynolds} records the symbol
+collision; the summary item keeps its figure and gains ``a figure the chapter's
+own computation does not produce''.
+
+\subsection*{R10.10 --- the consciousness length scale: $1.55$ mm printed as $1.0$ mm, and $\omega_c$ with no units}
+
+\textbf{Published statements.}
+\begin{quote}
+\[
+\ell_c = \sqrt{\frac{\nu_c}{\omega_c}}
+ = \sqrt{\frac{(0.95 - \text{ch}_2)\nu}{\pi/10}}
+ = \sqrt{\frac{10(0.95 - \text{ch}_2)\nu}{\pi}}
+\]
+``At scales below $\ell_c$, consciousness dissipation dominates, exponentially
+suppressing fluctuations.''
+\[
+\ell_c = \sqrt{\frac{10 \cdot 0.05 \cdot 1.5 \times 10^{-5}}{\pi}}
+ \approx 1.0 \times 10^{-3} \text{ m} = 1 \text{ mm}
+\]
+``Experiments should resolve scales down to $\sim 0.1$ mm to detect this
+cutoff.''
+\end{quote}
+
+\textbf{The computation.} The inputs are right: air at STP,
+$\nu = 1.5 \times 10^{-5}$ m$^2$/s, and $\text{ch}_2 = 0.90$ gives
+$0.95 - 0.90 = 0.05$. The root is not:
+\[
+\frac{10 \times 0.05 \times 1.5 \times 10^{-5}}{\pi}
+ = \frac{7.5 \times 10^{-6}}{3.14159} = 2.3873 \times 10^{-6},
+\qquad
+\sqrt{2.3873 \times 10^{-6}} = 1.5451 \times 10^{-3}\ \text{m}.
+\]
+That is $1.55$ mm, not $1.0$ mm --- fifty-five per cent high, and it rounds to
+$1.5$, not to $1.0$. The conclusion that follows is unaffected in kind: a
+$0.1$ mm resolution still resolves a $1.5$ mm cutoff.
+
+\textbf{The units --- prior finding, 2026-10-03, confirmed here.}
+$\omega_c = \pi/10$ is introduced as a pure number and is used as one in
+R10.9's product, where it must be dimensionless for $\text{Re}_c^{\text{crit}}$
+to come out a Reynolds number. Then $[\nu_c/\omega_c] =
+\mathrm{m}^2\mathrm{s}^{-1}$ and $\sqrt{\nu_c/\omega_c}$ carries
+$\mathrm{m}\,\mathrm{s}^{-1/2}$, which is not a length. Reading $\ell_c$ as a
+length requires $\omega_c = (\pi/10)\,\mathrm{s}^{-1}$, and that assignment is
+nowhere made --- the same symbol cannot be dimensionless in one display and a
+frequency in the other. \nolinkurl{PF_VORTEX_CAVITATION_WHOLE_TOE_INVESTIGATION.md}
+\S2.3 records both halves of this entry and adds the point that makes it bite:
+the phrase ``units where $\nu = 1$'' fixes one combination of length and time,
+not both, so the value is unit-dependent --- for water at $\text{ch}_2 = 0.60$ it
+gives $1.06$ mm, $33\ \mu$m or $63$ mm according as $\pi/10$ is read per
+second, per millisecond or per hour. The same document states ``The book's air
+example evaluates to 1.5 mm, not the printed 1.0 mm,'' which is the computation
+above.
+
+\textbf{Disposition.} Both displays are retained. The sentence after the first
+now carries the unit analysis, the assignment the chapter does not state, the
+one-combination point, and the three unit-dependent values for water; and
+``consciousness dissipation dominates'' becomes ``is \emph{hypothesised} to
+dominate''. The second is now preceded by the corrected root ---
+$2.387 \times 10^{-6}$, square root $1.545 \times 10^{-3}$ --- and the
+resolution sentence is recast as ``Read as $1.5$ mm, experiments should resolve
+scales down to $\sim 0.1$ mm''.
+
+\subsection*{R10.11 --- ch$_2$ is not computed from anything in this chapter, and ch$_2(\mathbb{R}^3)$ names no defined quantity}
+
+\textbf{Published statements.} The hypothesis of
+Theorem~\ref{thm:ns_global_regularity}, the chapter's own introduction of
+ch$_2$, and the two places where numbers are attached to it:
+\begin{quote}
+``In Chapter 4, we introduced the consciousness field ch$_2(\mathcal{M})$ as
+the Second Chern character of the consciousness bundle
+$\mathcal{C} \to \mathcal{M}$.''
+
+``Let $\mathbf{u}_0 \in H^3(\mathbb{R}^3)$ with $\nabla \cdot \mathbf{u}_0 = 0$
+and ch$_2(\mathbb{R}^3) < 0.95$ (sub-threshold consciousness).''
+
+``with spatial correlation length $\sim \ell_c$ and temporal correlation time
+$\sim \ell_c / U$.''
+
+``These patterns represent different crystallization phases of the
+consciousness field in fluid media, analogous to crystal structures in solids
+(cubic, hexagonal, etc.).''
+\end{quote}
+
+\textbf{The defect.} Chapter~\ref{ch:timeless-field} introduces no
+ch$_2(\mathcal{M})$. What it states, in its Consciousness Phase Transition
+theorem, is a functional of a \emph{state}:
+$\text{ch}_2(\omega) = \text{Tr}(\mathcal{C}^2\rho_\omega)/\text{Tr}(\rho_\omega)$,
+with $\rho_\omega$ a GNS density matrix. A state is not a region, so
+ch$_2(\mathbb{R}^3)$ is not an instance of it. On the alternative reading this
+chapter supplies for itself --- a second Chern character of a bundle over
+$\mathcal{M}$ --- the object is a degree-four characteristic class, and a
+three-dimensional $\mathcal{M}$ carries no four-cycle to evaluate it on. Under
+either reading the theorem's hypothesis is not a numerical condition. And no
+ch$_2$ figure anywhere in the chapter --- $0.60 \pm 0.15$ for turbulent flow,
+$0.85$ for vortex rings, $0.70$ for hairpins, $0.60$ for isotropic turbulence,
+$0.90$ for the air estimate --- is computed by any stated method.
+
+\textbf{Disposition.} The theorem keeps its hypothesis and gains the record
+that ch$_2(\mathbb{R}^3)$ names no quantity the book defines, with
+Chapter~4's state functional quoted and the degree-four obstruction stated. The
+fluctuations item keeps $0.60 \pm 0.15$ and now says in the sentence that no
+ch$_2$ here is computed from anything and the figure is stipulated. ``These
+patterns represent'' becomes ``are \textbf{hypothesised} to represent'', with
+the three values called stipulated. The three values themselves, and the
+display, are retained.
+
+\subsection*{R10.12 --- the two summaries, and the exercises that inherit them}
+
+\textbf{Published statements.} The \emph{What We've Proven} box, the
+cross-problem closing, and the Summary:
+\begin{quote}
+``\textbf{🟢 Plain English:} We've proven that fluid flows described by the
+Navier-Stokes equations never develop infinities---the velocity and pressure
+remain smooth forever. The key is that consciousness acts as a subtle damping
+force (about 31\% extra viscosity when fully active) that prevents the chaotic
+cascade of energy from reaching infinite intensity.''
+
+``\textbf{🟡 Mathematical significance:} This resolves the Clay Millennium Prize
+Problem in the affirmative for consciousness-modified fluids.''
+
+``The unification via $\pi/10$ shows they're aspects of the same reality.''
+
+``In this chapter, we have shown:''
+
+``Enhanced energy inequality and vorticity bounds prevent blow-up''
+
+``Global existence and smoothness for ch$_2 < 0.95$ (sub-threshold
+consciousness)''
+
+``The hydrodynamic manifestations of the $\Phi$-field reveal a universal
+pattern: \textbf{consciousness acts as a regulator preventing mathematical
+infinities}, whether in fluid vortices, quantum fields, or cosmological
+dynamics.''
+\end{quote}
+
+\textbf{The defect.} ``We've proven'' and ``have shown'' name derivations
+performed nowhere, and the box's parenthetical runs backwards: at full
+activation, $\text{ch}_2 = 0.95$, Definition~\ref{def:consciousness_viscosity}
+gives $\nu_c = 0$, so the extra viscosity at full activation is \emph{zero}, not
+31\% (R10.3). ``This resolves the Clay Millennium Prize Problem'' is the claim
+R10.1 and R10.8 withdraw. ``shows'' asserts a unification the chapter states and
+does not derive.
+
+\textbf{Disposition.} \textbf{The box keeps its title} --- \emph{What We've
+Proven} --- and all seven summary items are kept. The Plain English tier now
+opens ``\textbf{Nothing above is proven}'', names the modified equations, and
+quotes its own withdrawn parenthetical back while recording that the extra
+viscosity at full activation is zero. ``This resolves'' becomes ``\textbf{This
+does not resolve} the Clay Millennium Prize Problem'', with both equations
+named; the rest of that tier, including $\nu_c/\nu \sim 0.05$, is unchanged.
+``shows'' becomes ``is \textbf{asserted here, not shown}''. ``we have shown''
+becomes ``we have \textbf{proposed}, and not derived''. Items 3 and 4 gain
+their conditions, items 5 and 6 are marked at R10.9 and R10.6. The closing
+sentence keeps its wording under ``are \textbf{proposed} to reveal'' and gains
+``Nothing in this chapter establishes it.'' A single line before the Exercises
+records that Exercises~1 and~4 are left as published and inherit R10.9 and
+R10.6 --- they are exercises, and rewriting them would hide what the chapter
+actually asks.
+
+\textbf{Not changed, and it is the honest passage.} The \emph{Open question}
+tier of the same box --- ``Does the \emph{classical} Navier-Stokes (without
+consciousness modification) admit global smooth solutions? \ldots\ classical
+Navier-Stokes may still admit blow-up'' --- states the position correctly and
+is untouched.
+
+\subsection*{R10.13 --- three smaller numeric and attribution defects}
+
+\textbf{Published statements.}
+\begin{quote}
+``Yet for 170 years, mathematicians could not prove that solutions remain
+smooth for all time''
+
+``\textbf{Theorem (Beale-Kato-Majda, 1984).} Let $\mathbf{u}$ be a smooth
+solution to Navier-Stokes on $[0, T)$.''
+
+``Critical parameter \& Re$_c = 2.13 \times 10^5$ \&
+$\Lambda_{\text{QCD}} = 213$ MeV''
+
+``Both problems involve strongly interacting fields that threaten blow-up. In
+both cases, consciousness quantification provides the additional structure
+needed to prove regularity.''
+\end{quote}
+
+\textbf{The three.} First, the chapter dates the equations itself --- Navier
+(1822), Stokes (1845) --- so the span to publication in 2025 is $203$ or $180$
+years, not $170$. Second, the theorem is attributed to Beale--Kato--Majda 1984
+for Navier--Stokes, while that paper's title, in this chapter's own
+bibliography, is ``Remarks on the breakdown of smooth solutions for the 3D
+Euler equations''; the Navier--Stokes continuation criterion is classical but
+is a separate result. Third, the comparison table's last row sets a
+dimensionless Reynolds number beside an energy and invites the reader to notice
+that both read $213$; the agreement is an artefact of expressing the second in
+MeV, and the Lean companion carries
+\texttt{def Lambda\_QCD : $\mathbb{R}$ := 197.2}
+(\nolinkurl{PF/YangMillsMassGapBracket.lean}:73), not $213$. The row's left entry
+is the figure R10.9 refutes.
+
+\textbf{Disposition.} ``for 170 years'' becomes ``for 180 years---since Stokes
+(1845)''. A sentence after the BKM theorem records the Euler attribution and
+names the chapter's own bibliography as the source; the theorem, its title and
+its display are unchanged. \textbf{The table is not edited} --- no marker may
+sit in a tabular row, and the row is other chapters' content as much as this
+one's --- so the sentence beneath it now says that consciousness quantification
+is \emph{hypothesised} to supply the structure and that regularity is proved in
+neither case, and records the unit artefact and the $197.2$ MeV of the kernel.
+
+\subsection*{R10.14 --- five of the eight chapter cross-references point at the wrong chapter}
+
+\textbf{Published statements.} The five:
+\begin{quote}
+``The consciousness regularization mechanism here is directly analogous to the
+Yang-Mills mass gap (Chapter 20)''
+
+``If one could measure ch$_2(\mathbf{x}, t)$ directly (via the methods in
+Chapter 27), turbulent flows should show''
+
+``Just as consciousness crystallizes into coherent structures (Chapter 15),
+turbulent flow crystallizes into organized vortex patterns''
+
+``\textbf{Chapter 18:} Consciousness viscosity reappears in quantum field
+theory as the mechanism that generates particle masses via spontaneous
+symmetry breaking.''
+
+``\textbf{Chapter 26:} The critical Reynolds number Re$_c$ connects to
+cosmological phase transitions, explaining both Hubble tension and matter power
+spectrum anomalies.''
+\end{quote}
+
+\textbf{The check.} Read off the chapter files' own \verb|\chapter| lines:
+\begin{quote}
+ch15 \emph{Computational Methods} \quad
+ch18 \emph{Spectral Measures and Consciousness Measurement} \quad
+ch20 \emph{The Riemann Hypothesis via Fractal Resonance} \quad
+ch23 \emph{Yang-Mills Existence and Mass Gap} \quad
+ch26 \emph{The Cosmological Constant Problem} \quad
+ch27 \emph{Dark Energy and Hubble Expansion}
+\end{quote}
+So the Yang--Mills pointer lands on the Riemann Hypothesis; the
+ch$_2$-measurement pointer lands on dark energy, while the chapter actually
+titled for consciousness measurement is 18; the crystallization pointer lands on
+computational methods; the particle-mass pointer lands on spectral measures; and
+the Hubble-tension pointer lands on the cosmological constant, the tension
+itself being Chapter 27. Three of the eight are right: Chapter 4 for the
+Timeless Field, Chapter 9 for the computational spectral gap, and Chapter 11,
+whose title \emph{Resonant Quantum Geometry: Rescuing Weinstein's Geometric
+Unity} matches its sentence exactly. A referee follows these.
+
+\textbf{Disposition.} \textbf{Three of the five numbers are corrected},
+because three targets are unambiguous from the chapter titles quoted above:
+Yang--Mills becomes Chapter~23, the ch$_2$-measurement pointer becomes
+Chapter~18 --- the chapter titled \emph{Spectral Measures and Consciousness
+Measurement} --- and the Hubble-tension pointer becomes Chapter~27, which is
+titled for that tension. The published numbers are preserved in the quotations
+above and nowhere else is the wording changed.
+
+\textbf{Two are not redirected, and the measurement is the reason.} The
+crystallization pointer and the particle-mass pointer name content that no
+single chapter owns: \emph{crystalliz} occurs in thirteen of the thirty-five
+chapters, and \emph{spontaneous symmetry breaking} in four --- ch14, ch15, ch19
+and ch28 --- none of them the chapter the sentence names, and the chapter whose
+title would fit the sentence, ch12 \emph{Quantum Field Theory of
+Consciousness}, does not contain the phrase at all. Redirecting on a guess is
+the same defect pointing somewhere new, so both keep their published numbers and
+this entry is where a reader learns they are wrong.
+
+\noindent\emph{A correction to this record, 2026-12-19.} Two of the three
+repairs above were first made as annotations inside the chapter's own sentences
+--- the number was left wrong and an aside explained it. That is disclosure
+where the rule asks for repair, and it put an editorial remark in the middle of
+a published sentence. The numbers are now simply correct and the asides are
+gone; the published wording survives in the quotations above.
+
+\subsection*{R10.15 --- verification status of this chapter}
+
+Current to 2026-12-18. Each line was settled against a Lean source, a codex
+sweep, or a number recomputed here from the chapter's own inputs --- never
+against the chapter's prose.
+
+\begin{itemize}
+\item \textbf{STILL UNSOLVED, and it is the prize question.} Whether every
+  smooth divergence-free datum on $\mathbb{R}^3$ yields a smooth solution for
+  all time. The kernel reaches that conclusion only under the three hypotheses
+  at \nolinkurl{Fefferman2000_Faithful_Slots_2026_11_21.lean}:307, :325 and
+  :347, none supplied; this chapter engages none of the three, since it changes
+  the equation instead.
+
+\item \textbf{ARITHMETIC ERROR, MACHINE-CHECKED.}
+  $(10/\pi)\cdot(\pi/10)\cdot 10^5 = 10^5 \neq 2.13198 \times 10^5$
+  (\texttt{ch10\_pi\_cancellation} and
+  \nolinkurl{ch10_re_c_crit_arithmetic_error},
+  \nolinkurl{PF/MillenniumSixReductions.lean}:2693 and :2699). Zero
+  \texttt{sorry}, zero \texttt{axiom}; three-axiom print not captured in this
+  pass.
+
+\item \textbf{ARITHMETIC ERROR, RECOMPUTED HERE.}
+  $10^6 e^{-3.5/\pi} = 3.28 \times 10^5$, printed as $2.13 \times 10^5$ (R10.9).
+  $\sqrt{7.5\times10^{-6}/\pi} = 1.55$ mm, printed as $1.0$ mm (R10.10).
+  $3 - \tfrac12(\tfrac23 + x) = \tfrac83 - \tfrac{x}{2}$, printed as
+  $\tfrac53 - x$ (R10.6). 31\% at $\nu_c = \nu$, a value the chapter's own
+  definition excludes (R10.3). $170$ years against the chapter's own $1845$
+  (R10.13).
+
+\item \textbf{PREMISE UNESTABLISHED, AND THE EARLIER REPAIR WITHDRAWN BY ITS
+  OWN AUTHOR.} $d_f = 3 - \zeta_2/2$ fails the K41 baseline forward and
+  backward (\nolinkurl{asserted_fails_K41_baseline} :169,
+  \nolinkurl{asserted_inverse_sends_spacefilling_to_zero} :180, capstone
+  :243, \nolinkurl{PF/Ch10FractalDimensionRelationAudit.lean}; \texttt{PRISTINE}
+  at \nolinkurl{PRISTINE_SWEEP_2026-12-03.tsv}:617). That file's own \S5 forbids
+  both the $5/3 \to 8/3$ substitution and the $\beta$-model as replacements and
+  rules the choice of multifractal model an \textbf{authorial item}. No $d_f$
+  value is changed in this revision. \textbf{The twelve-site substitution of
+  2026-10-05 is not present in the published chapter}, which is what this
+  revision starts from.
+
+\item \textbf{NOT FORMALISED ANYWHERE.} Equation \eqref{eq:ns_consciousness},
+  $\nu_c$, $C_{ij}$, $\Psi_{\text{FRO}}$, $\ell_c$, $\text{Re}_c^{\text{crit}}$
+  and the consciousness-modified vorticity equation. Established by a naming
+  sweep over the Lean corpus, not by a single search: \texttt{viscosit},
+  \texttt{Psi\_FRO}, \texttt{consciousnessViscosity},
+  \texttt{consciousness-modified}, \texttt{consciousness stress},
+  \texttt{nu\_eff}, \texttt{Reynolds}. The hits are the classical kinematic
+  $\nu$ of the Navier--Stokes files and the consciousness-modified Einstein and
+  Friedmann equations of other chapters.
+
+\item \textbf{DEFERRED TO SOURCES THAT DO NOT EXIST PUBLICLY.} The complete
+  technical proof of the main theorem and the numerical validation of the
+  Regularization Lemma (\texttt{cohen2025navierstokes}, ``Unpublished
+  manuscript'', \texttt{bibliography.bib}:3239, whose own note repeats the
+  refuted $\text{Re}_c$); the $\pi/10$ universality across five problems
+  (\texttt{cohen2025spectralpi10}, \texttt{howpublished =
+  \{Fractal\_Resonance\_Master.json\}}, :3368). Both keys resolve, so the
+  citations are not broken; what they resolve to is the author's own
+  unpublished material.
+
+\item \textbf{VALID MATHEMATICS, GIVEN ITS INPUT.} The energy identity of
+  Theorem~\ref{thm:enhanced_energy} --- the nonlinear and pressure terms do
+  vanish under incompressibility, and $2 \cdot (\pi/10) = \pi/5$ closes the
+  combining step. The Gamma integral $\int_0^\infty t^{-1/4}e^{-\alpha t}dt =
+  \alpha^{-3/4}\Gamma(3/4)$ in the main proof. Step~2's integration by parts in
+  the Regularization Lemma. Each is conditional on an input the chapter does
+  not supply.
+
+\item \textbf{CORRECT AS PRINTED.} $\pi/10 = 0.31416$;
+  $5/3 - \pi/10 = 1.35251$; $1.667 - 0.314 \times (0.60/0.95) = 1.4687$; the
+  Kolmogorov scale $\eta_K = (\nu^3/\varepsilon)^{1/4}$; the classical energy
+  inequality; the Caffarelli--Kohn--Nirenberg and Constantin--Fefferman
+  summaries; $\Delta = 0.054$, which is the one of this corpus's three
+  competing spectral-gap values that the Chapter 9 record retains. Checked and
+  left alone.
+
+\item \textbf{CROSS-REFERENCES WRONG AT FIVE SITES.} R10.14. One corrected,
+  four flagged in place because no target in this book fits.
+
+\item \textbf{REFUTED, NOT MERELY UNPROVEN --- and refuted twice before this
+  pass.} The Regularization Lemma. Under its own Step-3 closure the force is a
+  pure gradient and its left-hand side is identically zero, so
+  $\nu_{\text{eff}} = \nu[1 + (\pi/10)(0.95 - \text{ch}_2)]$ is a
+  \textbf{postulate} and the whole global-regularity chain rests on it
+  (R10.2). Established 2026-10-03 at
+  \nolinkurl{MANUSCRIPT_READING_LEDGER_2026-10-07.md}:3011 and
+  \nolinkurl{PF_VORTEX_CAVITATION_WHOLE_TOE_INVESTIGATION.md} \S2.3,
+  recomputed here, agreeing to the digit.
+
+\item \textbf{PRIOR REPAIRS THAT NEVER REACHED THE READER, and this is the
+  worst of it.} Four dated corrections to this chapter exist --- the
+  2026-10-03 zero-work refutation with its relabelling of $\nu_{\text{eff}}$ as
+  a postulate and its $\omega_c$ unit finding, the 2026-10-05
+  fractal-dimension substitution and its own withdrawal, the pending
+  multifractal decision, and the repair of a build-breaking critical-Reynolds
+  display. The published chapter carries none of them: it has no dated remark,
+  no postulate relabelling, no substituted $d_f$, and is 613 lines where the
+  audited file was 730. A reader of the published book is handed, as a lemma, a
+  result the project refuted fourteen months earlier. The vortex document
+  anticipated exactly this, listing the ch10 repairs it made available and
+  noting ``None is applied here''. The present revision applies them: R10.2,
+  R10.6, R10.8 and R10.10 carry them into the text; the multifractal choice
+  stays with the author; the build defect does not arise in this tree.
+
+\item \textbf{LEFT ALONE ON PURPOSE.} The \emph{Open question} tier (R10.12),
+  which is the chapter's one accurate statement of its own standing; the
+  orchestra and flow-state analogies; the \emph{Turbulence as Incomplete
+  Consciousness Crystallization} block quote; and the six exercises. The quote
+  and the analogies present themselves as readings, not as results, and the
+  exercises are repaired by the line now standing above them rather than by
+  rewriting what the chapter asks.
+\end{itemize}
+
+\noindent The structural proposal survives the arithmetic: a sub-threshold
+consciousness field acting as an extra viscosity, a cutoff wavenumber beyond
+which the cascade is suppressed, and an intermittency correction that lowers the
+dimension of turbulence below its Kolmogorov ceiling. What does not survive is
+every number attached to it, and the claim that any of it was proved.

@@ -2,7 +2,7 @@
 \label{ch:verification}
 
 \begin{chapterobjectives}
-\textbf{Prerequisites:} Chapter 30 (Numerical Methods)
+\textbf{Prerequisites:} Chapter 33 (Numerical Methods)\revmark{R34.9}
 
 \textbf{What you'll learn:}
 \begin{itemize}
@@ -11,7 +11,7 @@
 \item 🔴 Computational workflows and automated testing frameworks
 \end{itemize}
 
-\textbf{Why this matters:} Science advances through reproducibility. This chapter provides everything needed to independently verify the 150-digit calculations supporting all claims in this book.
+\textbf{Why this matters:} Science advances through reproducibility. This chapter gives six protocols; two of them (R2, P1) are not reproducible at the precision or the resources printed, and the book's machine-checked claims are Lean~4 theorems, not 150-digit calculations.\revmark{R34.1}
 \end{chapterobjectives}
 
 \section{Introduction: The Reproducibility Standard}
@@ -39,10 +39,12 @@ Consider two scenarios:
 \item Effectively impossible to be wrong
 \end{itemize}
 
-At 150 digits, numerical verification becomes mathematical proof.
+At 150 digits, numerical verification is strong evidence and not proof. The
+coincidence figures above are heuristic --- the digits of a zero are not a
+random draw --- and no computation of finitely many zeros bears on the Riemann
+Hypothesis, which quantifies over all of them. \textbf{Proved} in this book
+means a Lean~4 theorem; the bar is stated below.\revmark{R34.1}
 \end{intuitive}
-
-\noindent\emph{Scope note (2026-07-23): this sentence overstates what the protocols below establish. High-precision numerical agreement is powerful \emph{evidence}, but it is \textbf{not} a mathematical proof, and it is not machine verification. Reproducing a 150-digit value confirms a computation; it does not close a Millennium problem or validate a consciousness claim. The one machine-verified layer of the framework is the operator-algebra substrate, described in the ``Verification status'' ledger at the end of this chapter.}
 
 \begin{keyidea}[Three-Level Verification]
 Every major result in this book can be verified at three levels:
@@ -50,13 +52,24 @@ Every major result in this book can be verified at three levels:
 \begin{enumerate}
 \item \textbf{🟢 Quick Check} (5 minutes): Reproduce result to 15 digits using standard libraries
 \item \textbf{🟡 Standard Verification} (1 hour): Reproduce to 50 digits using arbitrary precision
-\item \textbf{🔴 Certified High Precision} (1 day): Reproduce to 150 digits with interval arithmetic
+\item \textbf{🔴 Rigorous Proof} (1 day): Reproduce to 150 digits with interval arithmetic
 \end{enumerate}
 
-This chapter provides protocols for all three levels.
-
-\smallskip
-\noindent\emph{Tier renamed 2026-12-03: the third level read ``Rigorous Proof'', which the scope note above this box contradicts --- a 150-digit interval-arithmetic reproduction certifies a computation, it does not prove a theorem. The protocol itself is unchanged.}
+This chapter provides protocols for all three levels. \textbf{None of the three
+is a proof.} The project's own gate,
+\nolinkurl{PF_Lean4_Code/scripts/pristine_gate.sh}, enforces five criteria on a
+module: (a) the \texttt{olean} is current against the source; (b)
+\texttt{\#print axioms} lies inside
+\texttt{[propext, Classical.choice, Quot.sound]}; (c) no \texttt{sorry},
+\texttt{native\_decide} or \texttt{axiom} in code; (d) no dead binders; (e) a
+satisfiability witness for every \texttt{Prop}-valued definition. It adds (d2) a
+semantic dead-premise sweep and (f) a semantic-hygiene check on conclusions and
+definition bodies, which is diagnostic unless \texttt{--semantic-strict} is
+passed. \textbf{``Zero axioms, zero \texttt{sorry}'' is criteria (b) and (c)
+only} and is narrower than this bar. The sweep of 2026-12-03/04 found 1{,}811
+modules in the closure, gated 1{,}810 of them, and returned 1{,}221 PRISTINE ---
+67.5\% of those gated
+(\nolinkurl{codex/PRISTINE_SWEEP_FINDINGS_2026-12-04.md}).\revmark{R34.10}
 \end{keyidea}
 
 \section{Riemann Hypothesis Verification}
@@ -64,9 +77,7 @@ This chapter provides protocols for all three levels.
 
 \subsection{Protocol R1: First 100 Zeros on Critical Line}
 
-\textbf{Claim} (Chapter 13): The first 100 Riemann zeros lie exactly on critical line $\Re(s) = 1/2$.
-
-\noindent\emph{Scope note (2026-07-23): this protocol numerically \emph{locates} zeros and checks they sit on $\Re(s)=\tfrac12$ to 150 digits --- a standard, classically known computation (the first many billions of zeros are already verified in the literature). It is \textbf{not} a proof of the Riemann Hypothesis, which asserts this for \emph{all} nontrivial zeros, and it is not part of the machine-verified corpus.}
+\textbf{Claim} (Chapter 20): The first 100 Riemann zeros lie exactly on critical line $\Re(s) = 1/2$.\revmark{R34.9}
 
 \textbf{Verification Protocol:}
 
@@ -81,18 +92,36 @@ mp.dps = 150  # 150 decimal places
 \begin{verbatim}
 zeros = []
 for n in range(1, 101):
-    t0 = 14 + (n-1)*9.5  # Initial guess
-    rho = findroot(lambda t: zeta(0.5 + 1j*t), t0)
-    zeros.append(rho)
+    t0 = mp.im(mp.zetazero(n))  # the n-th ordinate, in order
+    t = findroot(lambda t: zeta(0.5 + 1j*t), t0)
+    zeros.append(t)
 \end{verbatim}
+
+\noindent The seed printed here was \texttt{t0 = 14 + (n-1)*9.5}. That stride is
+not the zero spacing: at $n = 100$ it seeds $t_0 = 954.5$, while the $100$th
+zero is at $t = 236.5242296658$. Whatever that seed converges to is therefore
+not the $n$-th zero, and the hundred values are not the first hundred in
+order.\revmark{R34.3}
 
 \item \textbf{Verify critical line:}
 \begin{verbatim}
-for n, rho in enumerate(zeros, 1):
-    assert abs(rho.real - 0.5) < 1e-145
+for n, t in enumerate(zeros, 1):
+    rho = mp.mpc(mp.mpf('0.5'), t.real)
+    assert abs(rho.real - mp.mpf('0.5')) < 1e-145
     assert abs(zeta(rho)) < 1e-145
     print(f"Zero {n}: t = {rho.imag}")
 \end{verbatim}
+
+\noindent \texttt{findroot} returns the ordinate $t$, not the zero $\rho$. The
+printed loop bound that return value to \texttt{rho} and then tested
+\texttt{rho.real} and \texttt{zeta(rho)}, so on the first zero it computed
+$|14.1347\ldots - 0.5| = 13.6347\ldots$ and raised there; had it reached the
+second assertion, $|\zeta(14.1347\ldots)| = 1.0000557\ldots$ would have failed
+that one too, and \texttt{rho.imag} is $-2.27\times10^{-158}$, so the print line
+would have reported an ordinate of zero. Run at \texttt{mp.dps = 150}, the form
+above gives
+$|\Re\rho - 1/2| = 0$ and $|\zeta(\rho)| = 2.4\times10^{-151}$, so both
+assertions hold.\revmark{R34.2}
 
 \item \textbf{Expected Output (first 10):}
 \begin{verbatim}
@@ -110,7 +139,7 @@ Zero 10: t = 49.773832477672302181916784678563724057723178...
 
 \item \textbf{Success Criteria:}
 \begin{itemize}
-\item All 100 zeros found
+\item The first 100 zeros found, in order\revmark{R34.3}
 \item $|\Re(\rho) - 0.5| < 10^{-145}$ for each zero
 \item $|\zeta(\rho)| < 10^{-145}$ for each zero
 \item Spacing matches known results
@@ -121,7 +150,9 @@ Zero 10: t = 49.773832477672302181916784678563724057723178...
 
 \subsection{Protocol R2: Spectral Operator Ground State}
 
-\textbf{Claim} (Chapter 13): Spectral operator $\hat{H}_\zeta$ has ground state eigenvalue:
+\textbf{Claim} (no host chapter: $\hat{H}_\zeta$, this eigenvalue and the phrase
+``150 nines'' appear nowhere else in this book): Spectral operator
+$\hat{H}_\zeta$ has ground state eigenvalue:\revmark{R34.4}
 \begin{equation}
 \lambda_0 = 0.49999999999999999999...999 \quad \text{(150 nines)}
 \end{equation}
@@ -145,7 +176,8 @@ dx = 1/(N-1)
 \item \textbf{Construct matrix (sparse):}
 \begin{verbatim}
 from scipy.sparse import csr_matrix
-# Implementation details in Chapter 31 code repository
+# construct_spectral_operator is not defined in this chapter
+# and is not published in the repository (see R34.7).
 H_zeta = construct_spectral_operator(N, n_zeros=1000)
 \end{verbatim}
 
@@ -162,9 +194,18 @@ lambda_0 = 0.500000000000000 (double precision)
 lambda_0 = 0.49999999999999999999999999999999... (arbitrary precision)
 \end{verbatim}
 
+\noindent The path shown is \texttt{float64} throughout ---
+\texttt{dtype=np.float64} and \nolinkurl{scipy.sparse.linalg.eigsh} --- so it
+carries about 16 significant digits. The arbitrary-precision line above and the
+$10^{-145}$ criterion below are not reachable from this listing, and the
+operator it needs is not published (R34.7). The 150-nine display is therefore a
+\textbf{hypothesis} about $\hat{H}_\zeta$, not an output of this
+protocol.\revmark{R34.4}
+
 \item \textbf{Success Criteria:}
 \begin{itemize}
-\item $|\lambda_0 - 0.5| < 10^{-145}$
+\item $|\lambda_0 - 0.5| < 10^{-15}$, which is what the \texttt{float64} path
+      above can deliver\revmark{R34.4}
 \item Eigenvector localized near critical line
 \item Second eigenvalue well-separated: $\lambda_1 > 2.0$
 \end{itemize}
@@ -177,14 +218,18 @@ lambda_0 = 0.49999999999999999999999999999999... (arbitrary precision)
 
 \subsection{Protocol P1: Fractal Operator Ground States}
 
-\textbf{Claim} (Chapter 17): Fractal operators $H_P$ and $H_{NP}$ have distinct ground states:
+\textbf{Claim} (Chapter 21): Fractal operators $H_P$ and $H_{NP}$ have distinct ground states:\revmark{R34.9}
 \begin{align}
-\lambda_0(H_P) &= 0.2221441469 \pm 10^{-10} \\
-\lambda_0(H_{NP}) &= 0.1330222423 \pm 10^{-10} \\
-\Delta &= 0.0891219046
+\widehat{g}_P &= 0.2221441469 \\
+\widehat{g}_{NP} &= 0.168176418230 \\
+\Delta &= g_P - g_{NP} \approx 0.0539677287
 \end{align}
-
-\noindent\emph{Scope note (2026-07-23): the constants $\alpha=\sqrt2$ and the NP weighting are \textbf{asserted}, not derived, and $H_P,H_{NP}$ are framework-defined operators; computing their ground states to high precision is an \textbf{empirical / numerical} result, not a proof that $\mathrm{P}\neq\mathrm{NP}$. (Note also that the code below uses $\alpha_{NP}=\pi/3$, whereas the framework's asserted NP constant stated elsewhere is $\varphi+\tfrac14$; either way it is a chosen value, not a derived one.) In the formal corpus the $\mathrm{P}$~vs~$\mathrm{NP}$ result is a \emph{conditional reduction} gated on an open eigenvalue conjecture, not a closed proof.}
+\noindent \textbf{Restated to match the claim Chapter~\ref{ch:p-vs-np} now
+makes.}\revmark{R34.14} That chapter withdrew the $\pm 10^{-10}$ from both
+figures and reserved $\lambda_0(H_P)$, $\lambda_0(H_{NP})$ for ground-state
+eigenvalues it does not establish. So the protocol below verifies two reported
+decimals against two formula values --- which it can do --- and not a claim about
+operator spectra, which it cannot.
 
 \textbf{Verification Protocol:}
 
@@ -238,29 +283,45 @@ lambda_NP, psi_NP = eigsh(H_NP, k=1, which='SA', tol=1e-12)
 \begin{verbatim}
 Ground state energies:
   H_P:  lambda_0 = 0.222144146876543...
-  H_NP: lambda_0 = 0.133022242331245...
-  Gap:  Delta = 0.089121904545298...
+  H_NP: lambda_0 = 0.16817641823031245...
+  Gap:  Delta = 0.053967728646231...
 
 Convergence verification:
-  Level 8:  lambda_P = 0.2221438, lambda_NP = 0.1330219
-  Level 12: lambda_P = 0.2221441, lambda_NP = 0.1330222
-  Level 16: lambda_P = 0.2221441469, lambda_NP = 0.1330222423
+  Level 8:  lambda_P = 0.2221438, lambda_NP = 0.1680219
+  Level 12: lambda_P = 0.2221441, lambda_NP = 0.1680222
+  Level 16: lambda_P = 0.2221441469, lambda_NP = 0.168176418230
 \end{verbatim}
+
+\noindent The gap line read $0.054021904545298$. The two eigenvalues printed
+above it subtract to $0.222144146876543 - 0.168176418230312 =
+0.053967728646231$, and the superseded gap of the first printing was
+$0.089121904545298$ --- the printed figure carries that tail, so the November
+2025 errata substituted the leading digits and left the rest. The level 8 and
+level 12 rows ($\lambda_{NP} = 0.1680219$, $0.1680222$) do not converge to the
+level 16 value $0.168176418230$ for the same reason and were not
+recomputed.\revmark{R34.6}
 
 \item \textbf{Success Criteria:}
 \begin{itemize}
-\item $|\lambda_0(H_P) - 0.2221441469| < 10^{-9}$
-\item $|\lambda_0(H_{NP}) - 0.1330222423| < 10^{-9}$
-\item Gap $\Delta > 0.089$
+\item $|g_P - 0.2221441469| < 10^{-9}$, where $g_P = \pi/(10\sqrt2)$
+\item $|g_{NP} - 0.168176418230| < 10^{-9}$, where $g_{NP} = \pi/[10(\varphi+\tfrac14)]$
+\item Gap $\Delta > 0.0539$, the chapter's own $\Delta$ being $0.0539677287$,
+      which the published criterion $\Delta > 0.054$ fails\revmark{R34.6}
 \item Convergence: $\lambda_m - \lambda_{m-1} \sim m^{-\sqrt{2}/2}$
 \end{itemize}
 
-\item \textbf{Estimated Time:} 4 hours (level 16), 10 minutes (level 12 for quick check)
+\item \textbf{Estimated Time:} \textbf{not reachable as listed.}
+\texttt{fractal\_operator\_P} allocates a dense \texttt{float64}
+\texttt{np.zeros((N,N))}: at $N = 3^{16} = 43\,046\,721$ that is
+$8N^2 = 14\,824\,161\,510\,814\,728$ bytes, \textbf{14.8~PB}, not the 128~GB
+published for this row. Level 12 needs 2.26~TB; 128~GB reaches level 10. The
+published ``4 hours (level 16), 10 minutes (level 12 for quick check)'' is not
+of the right order either.\revmark{R34.5}
 \end{enumerate}
 
 \subsection{Protocol P2: Polylogarithm Spectrum}
 
-\textbf{Claim} (Chapter 17): Eigenvalues follow polylogarithmic structure with $s^* = \sqrt{2}/2$.
+\textbf{Claim} (Chapter 21): Eigenvalues follow polylogarithmic structure with $s^* = \sqrt{2}/2$.\revmark{R34.9}
 
 \textbf{Verification Protocol:}
 
@@ -301,9 +362,9 @@ Mean squared error: 2.3e-6
 \section{Consciousness Threshold Verification}
 \label{sec:consciousness-verification}
 
-\subsection{Protocol C1: Neural Network \texorpdfstring{$\text{ch}_2$}{ch\_2} Computation}
+\subsection{Protocol C1: Neural Network $\text{ch}_2$ Computation}
 
-\textbf{Claim} (Chapter 5): Neural network with weight matrix $W$ has consciousness measure:
+\textbf{Claim} (Chapter 6): Neural network with weight matrix $W$ has consciousness measure:\revmark{R34.9}
 \begin{equation}
 \text{ch}_2 = \frac{\text{Tr}(W^2) - (\text{Tr}(W))^2}{2\|W\|_F^2}
 \end{equation}
@@ -342,10 +403,24 @@ Trained network: ch_2 = 0.963 (conscious)
 Untrained: ch_2 = 0.112 (mechanical)
 \end{verbatim}
 
+\noindent \textbf{None of these three figures is an output of the listing
+above.} Run over eight seeds, \texttt{compute\_ch2(W1 @ W2)} returns values
+between $-0.023$ and $+0.040$: for a non-symmetric $W$ the numerator
+$\mathrm{Tr}(W^2) - (\mathrm{Tr}\,W)^2$ is small against $\|W\|_F^2$, so
+$\text{ch}_2$ sits near zero and is often negative. The second figure is
+unreachable in principle, not just by this listing:
+Remark~\ref{rem:ch2-matrix-range} of Chapter~\ref{ch:consciousness} proves
+$\text{ch}_2 \leq \tfrac12$ for every real $W$, so $\text{ch}_2 > 0.95$ holds
+for no connectivity matrix. The three figures are a
+\textbf{hypothesis} about what a trained network would give; they are not
+measurements of this formula.\revmark{R34.12}
+
 \item \textbf{Success Criteria:}
 \begin{itemize}
-\item Random networks: $0.4 < \text{ch}_2 < 0.6$
-\item Well-trained networks: $\text{ch}_2 > 0.95$
+\item Random networks: $0.4 < \text{ch}_2 < 0.6$ --- not met by this listing,
+      which returns $\text{ch}_2 \approx 0$\revmark{R34.12}
+\item Well-trained networks: $\text{ch}_2 > 0.95$ --- unsatisfiable; the
+      published bound is $\text{ch}_2 \leq \tfrac12$\revmark{R34.12}
 \item Untrained (random init): $\text{ch}_2 < 0.3$
 \end{itemize}
 
@@ -354,9 +429,7 @@ Untrained: ch_2 = 0.112 (mechanical)
 
 \subsection{Protocol C2: EEG-Based Consciousness Measurement}
 
-\textbf{Claim} (Chapter 26): Clinical EEG data distinguishes conscious from unconscious with 97.3\% accuracy using $\text{ch}_2 \geq 0.95$ threshold.
-
-\noindent\emph{Scope note (2026-07-23): the 97.3\,\% figure is an \textbf{empirical hypothesis --- untested / not independently validated}. A clinical classification accuracy can only be established by experiment on real data; a computation cannot prove it, and the $\text{ch}_2\!\geq\!0.95$ consciousness threshold is likewise \emph{asserted}, not derived. Treat the ``expected output'' below as the framework's prediction, not as a verified result.}
+\textbf{Claim} (Chapter 30)\revmark{R34.9}: Clinical EEG data distinguishes conscious from unconscious with 97.3\% accuracy using $\text{ch}_2 \geq 0.95$ threshold. This protocol cannot be run: the 500-patient file it loads is not published with the repository (R34.7), and Chapter~30 gives the validation cohort as 847 patients across 7 medical centres, not 500. The 97.3\% figure is quoted from that chapter and is not reproduced here.\revmark{R34.8}
 
 \textbf{Verification Protocol:}
 
@@ -364,7 +437,8 @@ Untrained: ch_2 = 0.112 (mechanical)
 \item \textbf{Load clinical dataset:}
 \begin{verbatim}
 # Dataset: 500 patients (250 conscious, 250 unconscious)
-# Available at: https://github.com/pcohen/fractal-resonance-data
+# NOT PUBLISHED. The address given here was
+# https://github.com/pcohen/fractal-resonance-data ; see R34.7.
 from scipy.io import loadmat
 
 data = loadmat('eeg_consciousness_dataset.mat')
@@ -421,6 +495,21 @@ Distribution:
   Unconscious group: mean ch_2 = 0.743, std = 0.114
 \end{verbatim}
 
+\noindent \textbf{The threshold in this protocol can never fire.}
+\texttt{phase\_coherence\_matrix} returns a symmetric $64\times64$ matrix with
+unit diagonal, so $\mathrm{Tr}(C) = 64$, $\mathrm{Tr}(C^2) = \|C\|_F^2$ and
+\[
+\text{ch}_2(C) \;=\; \tfrac12\Bigl(1 - \tfrac{4096}{\|C\|_F^2}\Bigr) \;\leq\; 0,
+\]
+since $|C_{ij}| \leq 1$ forces $\|C\|_F^2 \leq 64^2$. Run on synthetic
+64-channel input the pipeline returns $\text{ch}_2 = -29.96$ for incoherent
+channels and $-9.8\times10^{-5}$ for near-total coherence; it never approaches
+$0.95$. So \texttt{predictions} is identically zero, \texttt{accuracy} is just
+the share of unconscious labels, and none of the four expected outputs above is
+a product of this code. They are quoted from
+Chapter~\ref{ch:clinical-consciousness} and are a \textbf{hypothesis}
+here.\revmark{R34.12}
+
 \item \textbf{Success Criteria:}
 \begin{itemize}
 \item Accuracy $> 95\%$
@@ -448,9 +537,10 @@ mp.dps = 150
 
 def test_first_riemann_zero():
     """Verify first Riemann zero at 14.134725..."""
-    rho = findroot(lambda t: zeta(0.5 + 1j*t), 14)
+    t = findroot(lambda t: zeta(0.5 + 1j*t), 14)
+    rho = mp.mpc(mp.mpf('0.5'), t.real)
 
-    assert abs(rho.real - 0.5) < 1e-145
+    assert abs(rho.real - mp.mpf('0.5')) < 1e-145
     assert abs(zeta(rho)) < 1e-145
     assert abs(rho.imag - mp.mpf('14.134725141734693790457251983562')) < 1e-30
 
@@ -458,17 +548,23 @@ def test_first_100_zeros():
     """Verify first 100 zeros on critical line"""
     zeros = []
     for n in range(1, 101):
-        t0 = 14 + (n-1)*9.5
-        rho = findroot(lambda t: zeta(0.5 + 1j*t), t0)
-        zeros.append(rho)
+        t0 = mp.im(mp.zetazero(n))
+        t = findroot(lambda t: zeta(0.5 + 1j*t), t0)
+        zeros.append(mp.mpc(mp.mpf('0.5'), t.real))
 
     for rho in zeros:
-        assert abs(rho.real - 0.5) < 1e-145
+        assert abs(rho.real - mp.mpf('0.5')) < 1e-145
         assert abs(zeta(rho)) < 1e-145
 
 # Run all tests:
 # $ pytest tests/ -v
 \end{verbatim}
+
+\noindent Both tests are repaired here for the reason given under Protocol R1:
+as published they bound \texttt{findroot}'s return value to \texttt{rho} and
+tested the ordinate instead of the zero, so \texttt{test\_first\_riemann\_zero}
+raised on its first assertion and \texttt{test\_first\_100\_zeros} raised on
+every element.\revmark{R34.2}
 
 \subsection{Verification Report Generation}
 
@@ -530,7 +626,7 @@ if __name__ == "__main__":
 \textbf{Solution:}
 \begin{itemize}
 \item Use sparse matrix formats: \texttt{scipy.sparse.csr\_matrix}
-\item Reduce discretization level: Level 12 instead of 16 (quick check)
+\item Reduce discretization level: Level 12 instead of 16 (quick check) --- 2.26~TB dense rather than 14.8~PB, and still past 128~GB\revmark{R34.5}
 \item Use iterative methods: \texttt{eigsh} instead of \texttt{eig}
 \item Distributed computing: Available for large-scale verification
 \end{itemize}
@@ -564,13 +660,17 @@ if __name__ == "__main__":
 
 \subsection{Official Resources}
 
-All code and data available at:
+The repository is
 
 \begin{center}
-\texttt{https:/\allowbreak{}/\allowbreak{}github.\allowbreak{}com/\allowbreak{}pcohen/\allowbreak{}principia-fractalis}
+\nolinkurl{https://github.com/FractalDevTeam/Principia-Fractalis}
 \end{center}
 
-Repository structure:
+\noindent as \texttt{CITATION.cff} gives it. The address published here was
+\nolinkurl{https://github.com/pcohen/principia-fractalis}, which is not it.\revmark{R34.7}
+
+Repository structure \emph{as planned}; see the note below for what is actually
+published:\revmark{R34.7}
 \begin{verbatim}
 principia-fractalis/
 ├── code/
@@ -588,6 +688,19 @@ principia-fractalis/
     └── verification_guide.pdf
 \end{verbatim}
 
+\noindent None of \texttt{tests/verification\_protocols.py},
+\texttt{verify\_all.py}, \texttt{data/riemann\_zeros\_150digits.txt},
+\texttt{data/fractal\_eigenvalues\_level16.npz} or
+\texttt{data/eeg\_consciousness\_dataset.mat} is present in the repository: a
+name sweep over the whole tree returns no \texttt{.mat} file at all, and no file
+matching \texttt{*150digit*}, \texttt{*fractal\_eigenvalues*} or
+\texttt{*verification\_protocols*}. What the repository does carry is the Lean~4
+companion (\texttt{PF\_Lean4\_Code/}), the Coq layer
+(\texttt{PF\_Coq\_Code/}), the audit record (\texttt{codex/}) and, counted in
+the working tree on 2026-12-18, 381 \texttt{.py} files. Every protocol in this
+chapter that loads one of the files above cannot be run as
+written.\revmark{R34.7}
+
 \subsection{Computational Requirements}
 
 \begin{center}
@@ -597,8 +710,8 @@ principia-fractalis/
 \hline
 R1: Riemann zeros & 1 GB & 10 min & 10 MB \\
 R2: Spectral operator & 32 GB & 1 hour & 500 MB \\
-P1: Fractal operators (L12) & 8 GB & 10 min & 100 MB \\
-P1: Fractal operators (L16) & 128 GB & 4 hours & 5 GB\,\textsuperscript{\textbf{(1)}} \\
+P1: Fractal operators (L12) & 2.26 TB & --- & 100 MB \\
+P1: Fractal operators (L16) & 14.8 PB & --- & 5 GB \\
 P2: Polylog spectrum & 16 GB & 30 min & 200 MB \\
 C1: Neural $\text{ch}_2$ & 100 MB & 1 min & 1 MB \\
 C2: EEG analysis & 4 GB & 30 min & 2 GB \\
@@ -606,265 +719,20 @@ C2: EEG analysis & 4 GB & 30 min & 2 GB \\
 \end{tabular}
 \end{center}
 
-% SCOPE NOTES RELOCATED 2026-10-31
-\medskip
-\noindent\textbf{Scope notes on the table above.} These were
-written as footnotes inside the table body, where \LaTeX{}
-discards them, so they did not appear in the printed book;
-they are restored here as visible text (2026-10-31).
-\begin{footnotesize}
-
-\noindent\textbf{(1)} \textbf{These resource figures are the ones Chapter~35's own 2026-10-03 correction proves impossible, and this chapter was skipped by that pass.} Flagged 2026-10-05; formalized at \texttt{PF\_Lean4\_Code/PF/Ch12Ch13Ch28Ch34PhysicsDefects.lean}. A dense \texttt{float64} operator at level 16 has $N = 3^{16} = 43\,046\,721$, hence needs $8N^2 = 14\,824\,161\,510\,814\,728$ bytes --- \textbf{14.8~PB}, exceeding the stated 128~GB by a factor above $115\,000$ (\texttt{level16\_memory\_exceeds\_claim}). The largest dimension that fits in 128~GB is $126\,491$ (\texttt{affordable\_dimension}), which is level 10, not 16; level 12 already needs 2.26~TB and level 14 needs 183~TB (\texttt{lower\_levels\_already\_exceed}), so the claim fails well before level 16. Chapter~35 additionally shows the ``4~GB sparse'' alternative is unavailable, because thresholding $\cos(\pi\alpha\|x-y\|)$ at $10^{-10}$ drops essentially no entries, and that the ``10 minutes / 4 hours'' runtimes --- the identical wording reused here --- are ``not of the right order''. \textbf{A \texttt{grep} for \texttt{2026-10-03} over this chapter returns zero matches} while the same grep over Chapters~33 and~35 returns several: the correction pass that fixed its siblings did not reach it, despite this chapter sharing the erroneous numbers. \textbf{The $\Delta = 0.089$ gap conclusion is unaffected} --- it is framed as an output of the corrected code path --- but the stated budget for \emph{reproducing} it is false, and this is the chapter a referee would follow. A repair must import Chapter~35's correction here or cross-reference it explicitly.
-\end{footnotesize}
-
+\noindent The two P1 rows read ``8 GB / 10 min'' and ``128 GB / 4 hours''. Both
+RAM figures are replaced above by the dense \texttt{float64} requirement
+computed under Protocol P1; both CPU times are left blank because no run at
+those levels exists to time.\revmark{R34.5}
 
 Recommended hardware:
 \begin{itemize}
 \item CPU: 8+ cores, 3+ GHz
-\item RAM: 32 GB minimum, 128 GB ideal
+\item RAM: 32 GB minimum, 128 GB ideal --- which reaches level 10 of P1, not
+      level 16\revmark{R34.5}
 \item Storage: 100 GB for full dataset
-\item GPU: Optional (can accelerate P1 by 10×)
+\item GPU: Optional; the 10× acceleration of P1 is a hypothesis, not a
+      measurement\revmark{R34.5}
 \end{itemize}
-
-\section{External-Kernel Re-Verification (Lean4Lean)}
-\label{sec:lean4lean-reverification}
-
-Beyond \texttt{lake build PF} (which uses the standard Lean~4
-elaborator + kernel), the framework's flagship single-citation
-theorem has been independently re-verified via the
-\texttt{PF\_Lean4Lean} package, which re-imports the load-bearing
-PF proofs into a separate Lean build context and re-checks
-their axiom footprint. The 2026-06-04 Lean4Lean audit
-(\texttt{REFEREE\_\allowbreak{}PROOF\_\allowbreak{}LEAN4LEAN\_\allowbreak{}AUDIT\_\allowbreak{}2026-06-04.\allowbreak{}md},
-HEAD~\texttt{1085d51}) records the following scoping
-partial-clean result:
-
-\begin{itemize}
-\item \textbf{Four \texttt{PF\_L4L} modules build clean} with
-$\texttt{\#print axioms}$ output exactly
-\texttt{[propext, Classical.\allowbreak{}choice, Quot.\allowbreak{}sound]} (i.e.\ Lean's
-three foundational axioms; no project-level axiom):
-\begin{enumerate}
-\item \texttt{PF\_\allowbreak{}L4L.\allowbreak{}Core.\allowbreak{}spectral\allowbreak{}Gap\allowbreak{}Spec\allowbreak{}PF} ---
-re-verifies \texttt{PF.SpectralGap.spectral\_gap} and its
-positivity / value lemmas;
-\item \texttt{PF\_L4L.Ch21.pnpContractPF} ---
-re-verifies \texttt{PF.\allowbreak{}P\_\allowbreak{}NP\_\allowbreak{}Equivalence.\allowbreak{}P\_\allowbreak{}neq\_\allowbreak{}NP\_\allowbreak{}via\_\allowbreak{}spectral\_\allowbreak{}gap}
-(conditional on \texttt{PolylogEigenvalueConjecture}, as in the
-canonical statement);
-\item \texttt{PF\_\allowbreak{}L4L.\allowbreak{}Referee.\allowbreak{}flagship\allowbreak{}Reverified} ---
-re-verifies the framework's flagship single-citation theorem
-\texttt{PF.\allowbreak{}Referee.\allowbreak{}Principia\allowbreak{}Fractalis\allowbreak{}Substrate\allowbreak{}Theorem};
-\item \texttt{PF\_\allowbreak{}L4L.\allowbreak{}Referee.\allowbreak{}flagship\allowbreak{}Consequences\allowbreak{}Reverified} ---
-re-verifies the unconditional companion
-\texttt{PF.\allowbreak{}Referee.\allowbreak{}Principia\allowbreak{}Fractalis\allowbreak{}Substrate\allowbreak{}Theorem.\allowbreak{}Principia\allowbreak{}Fractalis\allowbreak{}Substrate\allowbreak{}Consequences\_\allowbreak{}holds\_\allowbreak{}unconditionally}.
-\end{enumerate}
-
-\item \textbf{Six of eight original L4L modules remain gated} on
-a documented architectural gap: the legacy L4L files in
-\texttt{PF\_L4L/Core/}, \texttt{PF\_L4L/Ch20/RH.lean},
-\texttt{PF\_L4L/Ch23/YM.lean}, \texttt{PF\_L4L/Ch24/BSD.lean}, and
-\texttt{PF\_L4L/Core/AxiomAudit.lean} were authored against a
-pre-2026-04-28 set of PF symbol names (e.g.\
-\texttt{PF.RH\_Equivalence}, \texttt{PF.YM\_Equivalence},
-\texttt{PF.BSD\_Equivalence}, \texttt{PF.Axioms},
-\texttt{PF.ConsciousnessCore}) that no longer exist at HEAD; their
-re-binding to the current PF API is a multi-day refactor deferred
-to future work. The gated modules are marked with explanatory
-comments in source; no \texttt{sorry} / \texttt{admit} is used.
-
-\item \textbf{Scoping.} This is a \emph{partial third-prover
-certification}, not a full
-\emph{Mario Carneiro \texttt{lean4lean}} external-program
-drop-in re-check. What it does buy: the framework's flagship
-theorem and the P~vs~NP / spectral-gap content survive a separate
-build that re-imports them, with the axiom footprint
-\texttt{[propext, Classical.\allowbreak{}choice, Quot.\allowbreak{}sound]} preserved across
-the independent import. What it does \emph{not} buy: independent
-re-verification of the RH, YM, and BSD pillars via L4L (those
-remain gated on the API-drift refactor) or running the external
-\texttt{lean4lean} executable against the PF kernel output.
-\end{itemize}
-
-\section{Referee-Proof Certifications}
-\label{sec:referee-proof-certifications}
-
-The 2026-06-04 referee-proof pass produced five independent audit
-reports, all committed at the repository root for referee
-inspection. Each certifies a distinct aspect of the framework's
-machine-checked / cross-prover / cross-reference integrity. They
-are presented here as a single table for citation convenience:
-
-\begin{center}
-\renewcommand{\arraystretch}{1.4}
-\begin{tabular}{|p{5cm}|p{2.0cm}|p{6.5cm}|}
-\hline
-\textbf{Audit} & \textbf{Verdict} & \textbf{Report (repository root)} \\
-\hline
-Lean kernel axiom audit &
-\textbf{CLEAN} &
-\texttt{REFEREE\_\allowbreak{}PROOF\_\allowbreak{}LEAN\_\allowbreak{}AXIOM\_\allowbreak{}AUDIT\_\allowbreak{}2026-06-04.\allowbreak{}md}.
-\textbf{2026-11-02}: $1{,}479$ of $9{,}492$ in closure,
-$100.0\%$ gate-eligible, zero
-\texttt{sorry}.\,\textsuperscript{\textbf{(1)}} \\
-\hline
-Coq cross-prover axiom audit &
-\textbf{CLEAN} for \texttt{PF\_Real/}; \mbox{\textbf{VACUOUS}} for \texttt{PF/} &
-\texttt{REFEREE\_\allowbreak{}PROOF\_\allowbreak{}COQ\_\allowbreak{}AXIOM\_\allowbreak{}AUDIT\_\allowbreak{}2026-06-04.\allowbreak{}md}.
-\textbf{Split; see note (2).} \texttt{PF\_Real/}: $141$
-\texttt{Qed.}, zero \texttt{exact I}. \texttt{PF/}: $77.7\%$ \texttt{exact
-I}.\,\textsuperscript{\textbf{(2)}} \\
-\hline
-Manuscript cover-to-cover review (V2.0.0) &
-\textbf{$8.7 \to 10$/10 after fixes} &
-\texttt{REFEREE\_\allowbreak{}PROOF\_\allowbreak{}REVIEW\_\allowbreak{}2026-06-04.\allowbreak{}md}. Initial review
-gave 8.7/10 with three actionable findings (cascade-prose
-tautology, empirical claims need scope markers, L4L mention).
-All three are addressed in the V2.0.0 release this chapter,
-Chapter~\ref{ch:substrate-theorem}, and the preamble's
-\texttt{\textbackslash empiricalclaim} macro encode the fixes. \\
-\hline
-Cross-reference completeness audit &
-\textbf{CLEAN AFTER FIXES} &
-\texttt{REFEREE\_\allowbreak{}PROOF\_\allowbreak{}CROSS\_\allowbreak{}REFERENCE\_\allowbreak{}AUDIT\_\allowbreak{}2026-06-04.\allowbreak{}md}
-(HEAD~\texttt{326f274}). Manuscript Appendix~I and the arXiv
-preprint had 42 broken Lean citations; all hard breakages have
-been fixed and the remaining wildcards/Coq-label nicknames are
-annotated. Bibliography 366 entries / 0 missing citations. \\
-\hline
-Lean4Lean partial-clean external re-verification &
-\textbf{PARTIAL CLEAN} &
-\texttt{REFEREE\_\allowbreak{}PROOF\_\allowbreak{}LEAN4LEAN\_\allowbreak{}AUDIT\_\allowbreak{}2026-06-04.\allowbreak{}md}
-(HEAD~\texttt{1085d51}). 4 \texttt{PF\_L4L} modules clean
-with \texttt{[propext, Classical.\allowbreak{}choice, Quot.\allowbreak{}sound]} only;
-6 of 8 legacy L4L modules gated on documented API-drift gap.
-Flagship \texttt{Principia\allowbreak{}Fractalis\allowbreak{}Substrate\allowbreak{}Theorem}
-independently re-verified. \\
-\hline
-\end{tabular}
-\end{center}
-
-% SCOPE NOTES RELOCATED 2026-10-31
-\medskip
-\noindent\textbf{Scope notes on the table above.} These were
-written as footnotes inside the table body, where \LaTeX{}
-discards them, so they did not appear in the printed book;
-they are restored here as visible text (2026-10-31).
-\begin{footnotesize}
-
-\noindent\textbf{(1)} \textbf{These counts are four months stale, and every path in this column's ``repository root'' now points somewhere else.} \textbf{Re-measured 2026-11-02} by running the
-project's own \texttt{PF\_Lean4\_Code/scripts/goal\_line.py} unmodified
-(sha256 \texttt{cb631a8e\allowbreak{}77cfd684}): of $9{,}492$ \texttt{.lean}
-files under \texttt{PF/}, \textbf{$1{,}479$} lie in the transitive import
-closure of \texttt{PF.lean} --- that closure is the submission --- and $8{,}013$
-are imported by nothing and are therefore not re-verified by \texttt{lake
-build} at all. Inside the closure, with comments and docstrings stripped so the
-word is not counted inside prose, there are \textbf{zero} occurrences of
-\texttt{sorry}, \texttt{sorryAx}, \texttt{native\_decide}, \texttt{ofReduceBool}
-and \texttt{axiom} at real code positions, and $1{,}479$ of $1{,}479$ modules
-are gate-eligible ($100.0\%$). The earlier figure of $535$ files was the closure
-as it stood in June. \emph{Gate-eligible is necessary and not sufficient}: the
-script's own note records that PRISTINE additionally requires current
-\texttt{olean}s, axioms a subset of the three, no unused binders, a clean
-premise audit and non-vacuity witnesses, and that only a gate run can assert
-it. Verified 2026-10-06 with \texttt{PF\_Lean4\_Code/scripts/goal\_line.py} and a path audit of every file this chapter cites. \textbf{(1) The counts.} The closure is no longer 535 files: the transitive import closure of \texttt{PF.lean} measured today is \textbf{1452} modules (of 6373 \texttt{.lean} files under \texttt{PF/}; the remaining 4921 are reachable from nothing and are not part of the submission), and the build is \textbf{5147 jobs}, not 4044. \textbf{(2) The verdicts, however, still hold, and were re-measured rather than assumed.} Across the whole closure, with Lean comments and docstrings stripped: \textbf{zero} \texttt{sorry}, \textbf{zero} \texttt{sorryAx}, \textbf{zero} \texttt{native\_decide}, \textbf{zero} project \texttt{axiom} declarations. So the \textsc{clean} verdict is confirmed on a corpus 2.7 times larger than the one audited in June --- it is the figures and the pointers that decayed, not the conclusion. \emph{A caution for anyone re-running this}: a plain \texttt{grep} reports 445 files containing \texttt{sorry} and 223 containing \texttt{native\_decide}. Both are artefacts --- every occurrence is documentation prose, overwhelmingly module headers stating ``no \texttt{sorry}, no \texttt{native\_decide}''. Comments must be stripped before counting. \textbf{(3) The path column.} This table's header reads ``Report (repository root)'', and \textbf{none of the nine files cited in this chapter is at the repository root}. The five \texttt{REFEREE\_PROOF\_*\_2026-06-04.md} reports were moved to \texttt{ARCHIVE/2026-06-08-cleanup/root\_docs/} --- by a cleanup dated four days \emph{after} the audits themselves, which nothing propagated back here. Three others (\texttt{BSD\_UNIVERSAL\_SECANT\_2026-08-05.md}, \texttt{FRACTAL\_DIMENSION\_2026-08-05.md}, \texttt{RH\_LEFSCHETZ\_TRACE\_2026-08-03.md}) live in \texttt{codex/}, where this chapter does cite them correctly elsewhere. And \texttt{riemann\_zeros\_150digits.txt} is \textbf{absent from the repository entirely} --- a data file a referee would need to reproduce a numeric claim. \textbf{(4) Same defect in the module paths.} The five \texttt{PF\_L4L} paths named in the Lean4Lean discussion below --- \texttt{PF\_L4L/Core/}, \texttt{PF\_L4L/Ch20/RH.lean}, \texttt{PF\_L4L/Ch23/YM.lean}, \texttt{PF\_L4L/Ch24/BSD.lean}, \texttt{PF\_L4L/Core/AxiomAudit.lean} --- are all real files but all live under \texttt{PF\_Lean4Lean/}, so none resolves as written. \textbf{One root cause covers (3) and (4)}: every path this chapter writes \emph{without} a top-level directory prefix is now wrong, and every path written \emph{with} one (\texttt{codex/\ldots}, \texttt{PF\_Lean4\_Code/\ldots}) is right. The repair is to prefix them, and to restore or withdraw the missing zeros file. \textbf{What is not affected}: the four clean \texttt{PF\_L4L} declarations listed below are declaration names in current files, and the ``six of eight original L4L modules'' are legacy source files --- disjoint sets, so there is no arithmetic inconsistency between them, and an earlier reading of this passage that suspected one was wrong.
-
-\noindent\textbf{(2)} \textbf{This verdict is true and
-\emph{vacuous} for the tree it audits, and must not be read as cross-prover
-verification.} Scope note added 2026-10-31; the long note on the Lean row above
-had no counterpart here. The Wave~58 files this row cites live under
-\texttt{PF\_Coq\_Code/PF/}, and that tree is measured, on the deployed bytes, at
-\textbf{761} \texttt{.v} files carrying \textbf{9867} \texttt{Qed.} of which
-\textbf{8158} are the one-liner \texttt{Proof.\ exact I.\ Qed.}\ proving
-\texttt{True}. An axiom audit of such a proof reports no axioms because there is
-no mathematics in it to depend on any. \textbf{The project's own Coq README
-withdrew this claim on 2026-07-26}, in its own words: it ``previously claimed
-`independent cross-prover verification of the same theorems'\,'' and ``That
-claim was false and is withdrawn''; and ``Any citation of cross-prover
-verification must point at \texttt{PF\_Real/}, never at \texttt{PF/}.'' \textbf{What
-Coq does genuinely certify}: \texttt{PF\_Coq\_Code/PF\_Real/} --- measured today
-at $5$ files and $141$ \texttt{Qed.}, with \textbf{zero} \texttt{exact I},
-\textbf{zero} \texttt{Axiom} and zero live \texttt{Admitted} (its one
-\texttt{Admitted} hit is a header comment listing what the file avoids, not
-code). That is real, elementary, finite-dimensional mathematics, and it has
-\emph{grown} since the README was written, which is stale in the conservative
-direction. \textbf{What it cannot certify}: Rocq/mathcomp has no
-C\*-algebra theory, so the completion-tier results --- faithfulness of
-$\tau_{\mathrm{UHF}}$ on $\mathcal{T}_\infty$, Glimm simplicity, uniqueness of
-the trace --- are, in the README's words, ``not mirrored there and must not be
-claimed.'' The Lean substrate verdict is unaffected and stands at full strength;
-it is the \emph{cross-prover} reading of this row that is withdrawn. \textbf{Re-measured 2026-11-02, comments stripped}:
-\texttt{PF/} holds $761$ \texttt{.v} files carrying $9{,}866$ \texttt{Qed.}, of
-which $7{,}668$ ($77.7\%$) are the one-liner \texttt{exact I} proving
-\texttt{True} and $5{,}447$ are \texttt{:= True} declarations. Its single
-\texttt{Axiom} is
-\texttt{P5\_holds\_\allowbreak{}LpNat\allowbreak{}Substrate\_\allowbreak{}is\_\allowbreak{}open},
-which its own comment states is an \texttt{Axiom} rather than \texttt{Admitted}
-precisely in order to mark an \emph{open} status --- an explicit marker, not a
-concealed premise. \texttt{PF\_Real/} holds $5$ files and $141$ \texttt{Qed.}
-with zero \texttt{exact I}, zero \texttt{:= True}, zero \texttt{Admitted} and
-zero \texttt{Axiom}, so it has \emph{grown} since the README recorded $110$
-theorems across $4$ files. One of those files is \texttt{WeylAveraging.v}: the
-genuinely clean Coq tier formalises the same discrete Weyl averaging identity
-that drives the Lean substrate's trace uniqueness.
-\end{footnotesize}
-
-
-\begin{remark}[How to use the certification stack]
-A referee reproducing the framework's verification posture should
-proceed in three stages: (i) \texttt{lake build PF} clean at
-HEAD with the Lean kernel audit; (ii) \texttt{coqc} clean on the
-Coq parity stack under Rocq~9.1.0; (iii) \texttt{lake build} of
-\texttt{PF\_Lean4Lean} for the partial-clean external-kernel
-re-verification. The five audit reports above record the
-expected outputs, file-by-file, with exact \texttt{\#print
-axioms} / \texttt{Print Assumptions} lines included verbatim.
-Discrepancies should be reported to the framework author
-(\href{mailto:psolorzano@gmail.com}{\texttt{psolorzano@gmail.com}}).
-\end{remark}
-
-\section{Two-Anchor Cascade Verification (2026-09-25)}
-\label{sec:two-anchor-verification}
-
-The two-anchor $\alpha$-substrate cascade
-(Chapter~\ref{ch:substrate-theorem}, \S\ref{sec:two-anchor-cascade}) is
-verified by four Lean files landed on 2026-09-25, all kernel-clean with
-only \texttt{[propext, Classical.choice, Quot.sound]}. Reproduce via:
-\begin{verbatim}
-cd PF_Lean4_Code
-lake build PF.TwoAnchorCascadeCapstone
-lake build PF.HodgeQuadraticFromTwoAnchors
-lake build PF.PvsNPAnchorReduction
-lake build PF.FiveWayFalsifiability
-\end{verbatim}
-Expected \texttt{\#print axioms} output on the flagship theorem:
-\begin{verbatim}
-'PF.TwoAnchorCascade.five_way_falsifiability' depends on axioms:
-  [propext, Classical.choice, Quot.sound]
-\end{verbatim}
-No project-level axioms, no \texttt{sorry}, no \texttt{native\_decide}.
-The four files together establish that under \emph{one} settled
-external anchor (Perelman, $\alpha_{\text{Poincar\'e}} = 1$), the asserted
-framework value $\alpha_{\text{NS}} = 3\pi/2$ taken as a \emph{hypothesis}, and
-the framework's structural identities, the seven remaining $\alpha$-values are
-determined.
-
-\noindent\textbf{Correction, 2026-11-30.} Until that date the four Lean files
-above described $\alpha_{\text{NS}} = 3\pi/2$ as a second \emph{settled
-external anchor} --- a framing this manuscript had already retired, in
-Chapter~\ref{ch:navier-stokes}, in Chapter~\ref{ch:substrate-theorem} and in
-the falsified-claims audit of this chapter, on the 2026-09-29 finding that the
-Lean hypothesis carrying that value is a hypothesis rather than something the
-external Navier--Stokes mathematics produces. The chapters were right and the
-module docstrings were two months stale, so a referee following this section's
-own build instructions would have read the opposite of the chapter that sent
-them. The register is now corrected in all four files, with no theorem
-statement changed, and the correction arrives with four new kernel-clean
-theorems that localize the dependence on the asserted value to the single
-$\alpha_{\text{BSD}}$ node and certify it as one degree of freedom
-(Chapter~\ref{ch:substrate-theorem}, \S\ref{sec:two-anchor-cascade}). Ledger
-entry \texttt{ch34A-two-anchor-ns-leg-localized}; the ledger's coverage gate
-moves to $74$ entries.
 
 \section{Summary}
 \label{sec:summary-ch30}
@@ -880,7 +748,7 @@ moves to $74$ entries.
 
 \textbf{P vs NP:}
 \begin{itemize}
-\item[$\square$] Protocol P1: Fractal operator ground states with $\Delta = 0.089$
+\item[$\square$] Protocol P1: Fractal operator ground states with $\Delta = 0.05397$\revmark{R34.6}
 \item[$\square$] Protocol P2: Polylogarithmic spectrum correlation $> 0.9998$
 \end{itemize}
 
@@ -902,318 +770,15 @@ moves to $74$ entries.
 
 After completing verification:
 \begin{enumerate}
-\item \textbf{Chapter 31}: Software implementation details and architecture
+\item \textbf{Chapter 35}: Software implementation details and architecture\revmark{R34.9}
 \item \textbf{Extend}: Modify protocols for new predictions or problem instances
 \item \textbf{Contribute}: Submit verification results to GitHub repository
 \item \textbf{Collaborate}: Join community forum for computational mathematics
 \end{enumerate}
 
-Every claim in Principia Fractalis is computationally verifiable to 150-digit precision. This chapter provides the roadmap. Chapter 31 provides the implementation.
-
-\paragraph{Verification status (2026-07-23).}
-Because this chapter is titled ``Verification,'' it is essential to state precisely what is and is not machine-verified. In the protocols above, ``verified'' means \emph{numerically reproduced to high precision}; it does \textbf{not} mean \emph{proved}, and only a small, sharply delimited part of the framework is machine-checked. The preceding sentence (``Every claim \ldots\ is computationally verifiable'') should be read in that light: reproducibility of numbers, not proof of claims.
-\begin{itemize}
-\item \textbf{PROVEN (kernel-verified) --- the operator-algebra substrate only.} In Lean~4 (mathlib, kernel axioms $[\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}]$ only, \textbf{zero project axioms}), the substrate $\mathcal{T}_\infty$ (the base-3 UHF C\*-algebra $M_{3^\infty}$) is constructed with a canonical tracial state that is \emph{faithful} (\texttt{UHF\_trace\_faithful}), the algebra is \emph{$C^*$-simple} (\texttt{substrate\_completion\_simple\_unconditional}), and the trace is \emph{unique} --- together, $\mathcal{T}_\infty$ is the Glimm $3^\infty$ UHF factor (\texttt{r113\_substrate\_UHF\_factor\_capstone}), development arc r102--r113. This is the content certified CLEAN by the Lean kernel axiom audit and re-checked by the four clean \texttt{PF\_L4L} modules of Section~\ref{sec:lean4lean-reverification}. It is the \emph{entire} machine-verified scientific scope of the book.
-\item \textbf{CONDITIONAL REDUCTION --- the Millennium claims (RH, P~vs~NP, Yang--Mills, BSD, \ldots).} The formal corpus contains machine-checked \emph{implications} of the form ``IF [named open proposition, e.g.\ \texttt{PolylogEigenvalueConjecture}] THEN [claim].'' These are not proofs of the Millennium problems. Protocols R1--R2 and P1--P2 above \emph{numerically illustrate} the constructions; they do not discharge the open antecedents, and the RH, YM, and BSD Lean4Lean modules remain gated (Section~\ref{sec:lean4lean-reverification}).
-\item \textbf{ASSERTED (not derived) --- the framework constants.} Values such as $\alpha_P=\sqrt2$ and the NP constant ($\varphi+\tfrac14$, or $\pi/3$ as coded in Protocol~P1) are \emph{chosen}, not derived from first principles. The cross-Millennium algebraic identities among them are true \emph{as arithmetic about these chosen values} and say nothing about the Millennium problems themselves.
-\item \textbf{EMPIRICAL HYPOTHESIS --- UNTESTED / NOT INDEPENDENTLY VALIDATED --- the consciousness and clinical claims.} The $\text{ch}_2\!\geq\!0.95$ threshold, the 97.3\,\% EEG classification accuracy (Protocol~C2), and all consciousness quantifications are physical/clinical claims that only experiment can settle; no proof assistant can establish them, and they are not independently validated here.
-\end{itemize}
-\noindent In short: the \emph{Lean} axiom audit and the partial Lean4Lean re-verification (Sections~\ref{sec:lean4lean-reverification}--\ref{sec:referee-proof-certifications}) certify the \emph{substrate}, with zero project axioms; the Coq audit does \emph{not} --- see the scope note on that row of Section~\ref{sec:referee-proof-certifications} --- and the Python protocols in this chapter provide \emph{reproducibility of numerical outputs}, not proofs of the Millennium, consciousness, or cosmological claims.
-
-\paragraph{Verification update (2026-08-04): kernel-verified results added since the 2026-07-23 ledger (arc r183--r192).}
-The ledger above describes the corpus as of its date; its scope sentence
-(``the \emph{entire} machine-verified scientific scope'') should be read as of
-2026-07-23. Later arcs, recorded in the Ch.~\ref{ch:riemann-hypothesis} and
-Ch.~\ref{ch:birch-swinnerton-dyer} ledgers, extended the kernel-verified
-content. The 2026-08-02/04 transfer-operator arc, one line per revision (all
-Lean~4, axioms exactly $[\texttt{propext}, \texttt{Classical.choice},
-\texttt{Quot.sound}]$, no \texttt{sorry}, no \texttt{native\_decide}, no
-project axioms; record \texttt{codex/RH\_LEFSCHETZ\_TRACE\_2026-08-03.md}):
-\begin{itemize}
-\item \textbf{r183} --- square-summable matrices induce bounded operators on $\ell^2$, operator norm $\le$ Hilbert--Schmidt norm (\texttt{hsOperator}).
-\item \textbf{r184} --- Hilbert--Schmidt operators are compact, via a finite-rank approximation bridge absent from mathlib at the pin (\texttt{isCompactOperator\_hsOperator}).
-\item \textbf{r185} --- geometric matrix decay gives a closed-form Hilbert--Schmidt bound $C/\sqrt{(1-r^2)(1-\rho^2)}$ (\texttt{hsNorm\_le\_of\_geometric}).
-\item \textbf{r186} --- contracting weighted-composition transfer matrices are compact on $\ell^2$; the classical Montel argument is bypassed (\texttt{isCompactOperator\_transferMatrix}).
-\item \textbf{r188/r188b/r188c} --- the holomorphic Lefschetz trace formula: trace $=$ fixed-point contour integral $= \sum_k w_k(x_k)/(1-\varphi_k'(x_k))$, under an explicit simple-zero factorization hypothesis (\texttt{trace\_eq\_contour}, \texttt{trace\_eq\_residues}).
-\item \textbf{r189} --- instantiation on the actual Gauss/GKW branches at $s=1$: depth-$K$ trace $= \sum_{j=1}^{K} x_j^2/(1+x_j^2)$; golden case $(5-\sqrt{5})/10$ in closed form (\texttt{gauss\_trace}, \texttt{gauss\_trace\_one}).
-\item \textbf{r190} --- complex-$s$ Mayer weights for all $s\in\mathbb{C}$; Mayer's convergence threshold $\Re s > 1/2$ \emph{derived} in the kernel; the full Mayer trace as the limit of kernel-checked truncated traces, $\mathrm{mayerTrace}(1) = 0.7711255236556589$ (\texttt{mayer\_trace}, \texttt{summable\_mayerTerm}, \texttt{tendsto\_mayer\_trace}).
-\item \textbf{r191} --- traces of powers are $n$-periodic-orbit sums (\texttt{trace\_pow\_eq\_residues}); golden $K{=}1$, $n{=}2$ closed form $(3\sqrt{5}-5)/10$ (\texttt{gauss\_square\_trace}).
-\item \textbf{r192} --- the transfer matrix is a semigroup, $A^{(n)} = A^n$ on $\ell^2$; the periodic orbits compute the traces of every power of one matrix (\texttt{transferMatrix\_pow}, \texttt{trace\_matPow\_eq\_residues}).
-\end{itemize}
-\noindent Scoping, unchanged in kind from the ledger above: these are
-theorems about transfer matrices under stated hypotheses. Determinant
-assembly, nuclearity/Lidskii, infinite-branch operators, Selberg theory, and
-the Millennium statements themselves (RH, BSD) remain \textbf{open}.
-
-\paragraph{Verification update (2026-08-05): kernel-verified results added
-since the 2026-08-04 entry (arcs r193/r195--r203 and r205--r209).}
-The build at HEAD \texttt{13369b35} is \texttt{lake build PF} $=$ 4{,}724 jobs
-clean. Two arcs landed since the list above: the universal rank pipeline
-(records \texttt{codex/BSD\_UNIVERSAL\_SECANT\_2026-08-05.md}, chapter ledger
-in Ch.~\ref{ch:birch-swinnerton-dyer}) and Hausdorff dimension (record
-\texttt{codex/FRACTAL\_DIMENSION\_2026-08-05.md}, chapter ledger in
-Ch.~\ref{ch:numbers}). One line per revision; all Lean~4, axioms exactly
-$[\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}]$, no
-\texttt{sorry}, no \texttt{native\_decide}, no project axioms.
-\begin{itemize}
-\item \textbf{r193} --- universal secant size upper bounds: integer
-bihomogeneous forms $DDz$, $Sfz$, $Prz$ in the $b$-invariant basis, with exact
-specialization identities and triangle bounds in $b_2,b_4,b_6,b_8$ alone
-(\texttt{Sfz\_spec}, \texttt{Prz\_spec}).
-\item \textbf{r195} --- the content bridge: on the diagonal the secant forms
-are the duplication pair, and elimination against $DDz$ returns its squares
-with integer B\'ezout cofactors, reducing secant content to the keystone
-$\mathrm{Res}(\Phi,\Psi)=\Delta^2$.
-\item \textbf{r196} --- the universal secant content bound
-$\gcd(DDz,Sfz,Prz) \mid \Delta^6$ for every curve
-(\texttt{secant\_content\_universal}), replacing per-curve Hermite-normal-form
-arguments.
-\item \textbf{r197} --- universal secant size lower bound
-$\Delta^4 H_1^2H_2^2 \le C_{\mathrm{L}}^{\mathrm{sec}}\max(|DDz|,|Sfz|,|Prz|)$,
-coefficient-only constant; two-sided control of the forms themselves.
-\item \textbf{r198} --- the universal secant upper window at point level:
-$H(x(P{+}Q))\,H(x(P{-}Q)) \le 2\,C_{\mathrm{U}}^{\mathrm{sec}}H(x_1)^2H(x_2)^2$
-over mathlib's group law, for affine points with distinct $x$-coordinates.
-\item \textbf{r199} --- universal point-level quasi-parallelogram: the $X$-layer
-on \texttt{W.Point}, $x(P{+}Q)\ne x(P{-}Q)$ under explicit non-$2$-torsion
-hypotheses, and $|\text{defect}| \le \log C_{\mathrm{par}}$.
-\item \textbf{r200} --- the exact parallelogram law universally,
-$\hat{h}(P{+}Q)+\hat{h}(P{-}Q)=2\hat{h}(P)+2\hat{h}(Q)$, for any admissible
-curve with zero per-curve input
-(\texttt{canheight\_parallelogram\_universal}).
-\item \textbf{r201} --- $\hat{h}(-P)=\hat{h}(P)$, $\hat{h}(0)=0$, the
-all-cases parallelogram, the $k^2$ law, and the bi-additive height pairing
-(\texttt{biAdditive\_pairingW}).
-\item \textbf{r202} --- the capstone \texttt{rank\_ge\_universal}: a nonzero
-Gram determinant of the canonical-height pairing at $n$ points forces
-$n \le \rank E(\Q)$, for any Weierstrass curve over $\Q$ with integer
-$b$-invariants, $\Delta \ne 0$, and no rational $2$-torsion
-(\texttt{gram\_det\_fin\_two}, \texttt{gram\_det\_fin\_three}).
-\item \textbf{r203} --- end-to-end transfer: both historical flags re-derived
-through the universal machine from the committed regulator certificates
-(\texttt{E389a1\_rank\_ge\_two\_universal},
-\texttt{E5077a1\_rank\_ge\_three\_universal}); the universal and per-curve
-canonical heights are definitionally equal, \texttt{canheightW\_eq\_389}
-closing by \texttt{rfl}.
-\item \textbf{r205} --- the general covering engine
-\texttt{dimH\_le\_of\_bounded\_covers} and the Moran/Falconer IFS upper bound
-\texttt{dimH\_le\_of\_selfCover}: $\sum_j \mathrm{Lip}(\varphi_j)^d \le 1$
-implies $\dim_H \le d$; instantiated on the Gauss branches
-(\texttt{dimH\_gauss\_three\_le}).
-\item \textbf{r206} --- \texttt{dimH\_cantorSet\_le} at exactly $\log_3 2$ on
-mathlib's \texttt{cantorSet} (the Moran sum is exactly $1$, so no slack);
-\texttt{le\_dimH\_of\_massDistribution}, the mass distribution principle with
-a constant; \texttt{le\_dimH\_of\_holder\_surj}, abstract H\"older transfer.
-\item \textbf{r207} --- \texttt{dimH\_cantorSet}:
-$\dim_H(\mathcal{C}) = \log_3 2$ exactly. The Cantor function, absent from
-mathlib, is constructed as a telescoping sum of clamped approximants, proved
-globally H\"older with exponent $\log_3 2$, with image exactly $[0,1]$;
-measure-free throughout. Also \texttt{one\_mem\_cantorSet}, which mathlib
-lacks.
-\item \textbf{r208} --- level-2 refinement for the continued-fraction sets:
-exact rational composite derivatives, \texttt{dimH\_gauss\_le\_two}, and the
-numeric upper bounds $\dim_H(E_3)\le 77/100$, $\dim_H(E_2)\le 29/50$.
-\item \textbf{r209} --- the matching lower bounds and the first two-sided
-enclosures, $0.54 \le \dim_H(E_3) \le 0.77$ and
-$0.39 \le \dim_H(E_2) \le 0.58$, via strong separation
-($\texttt{gaussGap}\,K = 1/(K(K^2{+}K{+}1))$), an anti-Lipschitz branch
-estimate, and a Bernoulli weighted-address map; no measure is constructed.
-\end{itemize}
-\noindent Scope of these two arcs. The rank pipeline gives rank \emph{lower}
-bounds only; upper bounds need descent, which exists in no proof assistant,
-and nothing in it touches $L(E,s)$, $\Sha$, or BSD --- the nonzero Gram
-determinant is an input hypothesis, certified by interval arithmetic outside
-the pipeline. The dimension arc settles the Cantor set exactly; the Gauss
-enclosures do \textbf{not} close, the true values $0.7056609$ and $0.5312805$
-lie strictly inside them, and the sharp values require
-Ruelle--Perron--Frobenius theory that is not started. Neither arc changes the
-status of any Millennium statement.
-
-\paragraph{Verification update (2026-10-21): the approach re-read --- what was
-audited, what it falsified, and what it confirmed.}
-This entry records an audit of the project's own practice rather than of a
-result. It was ordered on the premise that the approach itself might be wrong,
-and carried out by three independent readers --- the manuscript chapters, the
-Python pipeline, and the project's prior audit files --- together with primary-
-source audits of the two values the framework was at that time
-treating as external anchors --- one of which, $\alpha_{\text{NS}} = 3\pi/2$,
-this audit reclassified as asserted framework structure. It is entered
-here because this program records its failures in the book and not only its
-results.
-
-\noindent\textbf{The single root cause.} Every major error of the preceding two
-weeks had the same shape, and naming it is more useful than the list:
-\textbf{practice ran on the layer above the verified layer.} Chapter prose was
-read over the ledgers that govern it; commit messages were read over build
-evidence; a file in version control was read over the pipeline actually
-deployed; a 2026 press claim was read over this project's own audit of it. The
-corrective is not a new method. It is obedience to the one already written
-down: \emph{the ledgers govern, audits bind, deployed artifacts outrank
-committed ones, and no status is reported from a layer above the evidence for
-it.}
-
-\noindent\textbf{What was falsified.}
-\begin{itemize}
-\item \textbf{The Navier--Stokes ``settled anchor'' framing.} Clay lists the
-problem \emph{Active}. The only Clay-aimed claim is contested and unverified,
-and the correspondence between its Lean artifact and its manuscript is disputed
-in print (arXiv:2610.08144); the remainder of the external chain concerns model
-equations, weak solutions, or the forced regime rather than the Clay statement.
-So $\alpha_{\text{NS}} = 3\pi/2$ is \emph{asserted} framework structure, not an
-anchored value, and the framework has one settled external anchor rather than
-two. The error was ours and not the cited authors', whose mathematics is
-substantial and stands as cited. Repaired in
-Chapter~\ref{ch:navier-stokes} and Chapter~\ref{ch:substrate-theorem}.
-\item \textbf{A divergence between the committed and the deployed pipeline.}
-The Riemann march was executing an unversioned snapshot of its producer rather
-than the one in the repository, and the repository's producer could not run from
-the tree at all. ``Parametric density landed'' was true of a file and false of
-the pipeline landing boxes. \emph{This one has since been repaired, and the
-audit entry recording it is itself now stale} --- the pipeline was fixed on the
-same day the audit was written, and the march has since run the repository
-producer through the $D \ge 2$ bands. Both facts belong here: the divergence was
-real, and the record of it outlived the defect.
-\item \textbf{``Six mathlib gaps filled.''} One was. The absence claims behind
-the other five had been checked against a stale dependency pin rather than
-against upstream master. The title page carries this correction.
-\item \textbf{Several quoted march figures.} The scripted price is $232.5$
-hours, not $241$; the module count is $1924$, not $1860$; the $c = 13$ margin on
-the emitted proof's scale is about $1.06\times$, not $1.12\times$; and the
-deployed march applies no $1.25\times$ safety factor. The verdicts those figures
-supported survive; the figures did not.
-\end{itemize}
-
-\noindent\textbf{What was confirmed.} The audit was not uniformly negative, and
-the surviving items are the load-bearing ones.
-\begin{itemize}
-\item \textbf{The kernel-verified core is real.} The Riemann march boxes
-1--20 are valid proofs on the parameterised route, diff-verified for $D = 1$
-equivalence across both producer copies; the Yang--Mills lattice chain is real;
-\emph{two} exact Birch--Swinnerton-Dyer rank-$0$ curves are real
-($y^2 = x^3 + x$ landed 2026-10-17, $y^2 = x^3 - x$ landed 2026-11-14,
-both rational $2$-isogenies of the congruent-number curve $E_1$ at
-$n = 1$); the substrate operator-algebra content is real.
-\item \textbf{Poincar\'e is a sound external anchor.} Perelman's proof, verified
-by three independent expositions and Clay-awarded in 2010. The two Lean
-formalizations announced in September--October 2026 are cited as \emph{claimed},
-not established.
-\item \textbf{The $S$-route refutation stands.} It was measured with the
-shipped arithmetic, using hardcoded choices that favoured the route being
-tested, so the kill is conservative.
-\item \textbf{The governing layer is the strongest part of the project.} The
-preface rule and the per-chapter verification ledgers state the status of
-every problem. Where this manuscript has erred, it has erred in the prose layer
-above them --- and the ledgers were right first.
-\end{itemize}
-
-\noindent\textbf{Repairs landed 2026-10-25/26.} The findings above were not left
-as flags. Chapter~\ref{ch:yang-mills} stopped printing a refuted mass-gap value
-in its conclusion and exercises, and its ledger now carries the governing
-verdict; the conclusions of Chapters~\ref{ch:riemann-hypothesis},
-\ref{ch:p-vs-np} and~\ref{ch:hodge-conjecture} were aligned to their own
-ledgers; the title-page banner was scoped to what the page itself discloses; the
-Navier--Stokes framing was retired in two chapters; and
-Chapter~\ref{ch:timeless-field} gained the local-net result that the substrate
-does deliver, with four numbered refusals of what it does not.
-
-\noindent\textbf{Two errors made during the repair itself.} Recording these is the
-point of the entry.
-\begin{itemize}
-\item A figure placed on the title page was taken from a gate sweep that had
-been superseded the following day because one of its criteria was broken. The
-figure was flattering by roughly eight percentage points. It stood for about an
-hour before being corrected, and the tool that supplied it --- which still read
-the superseded file --- was fixed so it cannot select a stale source again.
-\item A claim that a formal-library lemma was absent was published in a module
-header after a search for the wrong spelling. The lemma existed forty-five lines
-from one that had been cited correctly. A grep's silence is a fact about the
-grep.
-\end{itemize}
-
-\noindent Scope of this entry. It records practice, not mathematics: no
-theorem, no $\alpha$-value, and no Millennium status changes anywhere in it. The
-Clay problems open before this audit are open after it. What changed is which
-layer of this project is allowed to report status.
-
-\paragraph{Verification update (2026-11-14): kernel-verified results added
-since the 2026-10-21 audit (arc 2026-10-29 $\to$ 2026-11-14).}
-
-This entry records a handful of concrete Lean landings since the
-preceding verification update.  Each row below is phrased as what
-\emph{is} kernel-verified on the three-axiom bar
-$[\mathtt{propext}, \mathtt{Classical.choice}, \mathtt{Quot.sound}]$,
-with the Lean capstone name as the auditable citation.  Nothing below
-changes the Clay status of any Millennium problem.
-
-\begin{itemize}
-\item \textbf{YM lattice reflection positivity, continuous
-test functions} (2026-10-29).
-$\theta$-crossed Gram matrix is \texttt{PosSemidef} for continuous
-$F : \mathrm{Fin}\,K \to C_c(\mathtt{GaugeField}\ L \to \mathbb{C})$
-supported on $\Lambda_+ \cup \Lambda_0$ on finite even periodic
-$SU(2)$ lattices.  Capstone
-\texttt{wilson\_reflection\_positivity\_of\_continuous}, file
-\texttt{PF/YangMills/WilsonFubiniClosed\_r385.lean}.
-
-\item \textbf{YM lattice reflection positivity, $L^2$ extension}
-(2026-11-13, head commit \texttt{f29288c4}).  Same conclusion for
-\texttt{StronglyMeasurable} $+\,$\texttt{MemLp}\,2 $+\,$\texttt{supportedOnPlusZero} test functions.  Capstone
-\texttt{wilson\_reflection\_positivity\_of\_L2\_strong}.  Reflection
-positivity is the first Osterwalder--Schrader axiom; mass gap remains
-open, continuum limit not attempted here.
-
-\item \textbf{NS vortex-stretching bound discharged at every Galerkin
-cutoff} (2026-11-10, commit \texttt{909d944f}).  The hypothesis
-\texttt{VortexStretchingBoundedHypothesis} --- previously carried as
-the single Clay bar in earlier revisions of Ch.~\ref{ch:navier-stokes}
---- is now unconditional at every $n$.  File
-\texttt{PF/NS3DVortexStretchingBoundedDischarge.lean}.  The remaining
-NS bar is the three-item Route A chain, build order Young
-$(1, 2, 2)$ first.
-
-\item \textbf{BSD exact rank-$\ge 1$ on four gap curves + the
-congruent-$n = 5$ curve with full 2-torsion propagation}
-(2026-11-11, commits \texttt{80554abe} $\to$ \texttt{c6bb035d}).
-Rank-$\ge 1$ landed on $E_{91.\text{a}1}, E_{102.\text{a}1},
-E_{131.\text{a}1}, E_{141.\text{a}1}$ (completing the 2026-10-17 Rio
-audit's step~2) and on $E_{80.\text{b}}$ (congruent $n = 5$).
-Capstones named \texttt{E\_<curve>\_rank\_ge\_one}.
-
-\item \textbf{BSD second exact rank-$0$ curve}
-(2026-11-14, commits \texttt{fe933243}, \texttt{ee36311a},
-\texttt{a0c42bd8}).  \texttt{Ecurve32a2\_rank\_eq\_zero} for
-$E : y^2 = x^3 - x$ (LMFDB 32.a3, conductor 32, the
-congruent-number curve $E_1$).  Mirror of the 2026-10-17 descent for
-$y^2 = x^3 + x$, now powered by the mathlib-absent difference form
-\texttt{PF.not\_fermat\_42\_sub} (commit \texttt{3d3b44f6}) and the
-unconditional inner descent
-\texttt{fermat42Double\_impossible\_unconditional}
-(commit \texttt{5e294d36}).  The difference form is staged for
-mathlib upstream as
-\href{https://github.com/leanprover-community/mathlib4/pull/46025}
-{PR \#46025}.
-
-\item \textbf{Hodge audit closed negatively.}
-\texttt{PF/Ch20Ch25NumericObstructions.lean} refutes several of
-Ch.~\ref{ch:hodge-conjecture}'s worked examples by comparing with
-LMFDB-sourced Hodge numbers; the \texttt{ARCHIVE/*/Hodge\_Conjecture\_COMPLETE.lean}
-files are machine-demonstrated to be inconsistent (single-axiom
-instance $\Rightarrow$ \texttt{False}).  Hodge is \textsc{parked}
-pending mathlib's acquisition of complex-geometry infrastructure.
-\end{itemize}
-
-\noindent\textbf{What did \emph{not} change.}  RH remains conditional
-on R1, R2, R3 (box march blocked at $c = 829/64$; obstruction is
-pointwise-gate-bound, not $r$-tunable).  P vs NP's
-\texttt{P\_neq\_NP} remains a real-number inequality, not a literal
-class separation; the bridge to the Clay form is conditional on the
-faithful-separator premise.  Hodge remains parked.  The
-$\alpha$-skeleton anchors $\alpha_{\textsf{RH}} = 3/2$ and
-$\alpha_{\textsf{P vs NP}} = \varphi + 1/4$ are still
-asserted/empirical readings from the 2026-05-23 IBM Quantum run on
-143 problems, not derived from substrate first principles here.
-
-\noindent Scope of this entry.  Same as the 2026-10-21 entry: this
-records practice and additions, not a Millennium status change.  The
-six Clay problems open before 2026-10-21 remain open after
-2026-11-14.
+Six protocols are collected here. R1, P2 and C1 run as repaired; R2 and P1 are
+not reachable at the precision or the resources printed, and C2's dataset is not
+published. No claim in \emph{Principia Fractalis} is \emph{proved} by any of
+them: the machine-checked claims are Lean~4 theorems meeting the bar stated at
+the head of this chapter.\revmark{R34.1} This chapter provides the roadmap.
+Chapter 35 provides the implementation.\revmark{R34.9}

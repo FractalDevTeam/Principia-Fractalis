@@ -1,0 +1,1726 @@
+\section*{Front matter}
+
+The front matter is where a reader forms a view of this book in five minutes,
+and it carried the book's largest promises. Thirty-four of the thirty-five
+chapters have now been revised, so every forward promise in the preface, the
+prologue, \emph{How to Use This Book} and the notation tables could be checked
+against the chapter it points at. Where a front-matter
+sentence merely repeats a chapter's claim, its marker points into that
+chapter's entry and nothing is added here; the entries below are the claims the
+front matter makes about the book \emph{as a whole} --- a status, a count, an
+inventory --- which no chapter makes and which therefore have no chapter entry
+to go to. Nothing is deleted: every withdrawn sentence is either quoted at the
+site that replaced it or reproduced in RF0.4.
+
+\subsection*{RF0.1 --- complete formal verification was announced, and the corpus is not that}
+
+\textbf{Published statements.} Six sites. The preface's note on Claude Code:
+\begin{quote}
+``\textbf{On November 8, 2025, Claude Code completed the formalization: ALL 24
+theorems proven with ZERO sorries in 894 lines of code}---achieving 100\% formal
+verification ahead of the projected 6-12 month timeline.''
+\end{quote}
+\noindent the preface's closing section, headed \emph{Final Note: Complete
+Formal Verification Achieved}, reproduced in full:
+\begin{quote}
+``As this book goes to publication, I am proud to announce that \textbf{complete
+formal verification has been achieved}. Using the Lean 4 proof assistant with
+Mathlib v4.24.0-rc1, all core theorems have been formally verified:''
+\begin{itemize}
+\item ``\textbf{Total Theorems}: 33 (24 main theorems + 9 supporting lemmas)''
+\item ``\textbf{Total Sorries}: 0 (100\% complete)''
+\item ``\textbf{Lines of Code}: 894''
+\item ``\textbf{Build Status}: SUCCESS (exit code 0)''
+\item ``\textbf{Verification Date}: November 8, 2025''
+\end{itemize}
+``\textbf{Key Results Formally Verified}:''
+\begin{itemize}
+\item ``P $\neq$ NP via spectral gap: $\Delta = 0.0539677287 \pm 10^{-8}$''
+\item ``Base-3 radix economy optimality: $Q(3) = 0.3662040962$''
+\item ``Consciousness threshold: ch$_2 \geq 0.95$''
+\item ``SU(2)$\times$U(1) gauge group emergence with boson masses matching
+experiment''
+\end{itemize}
+``This represents the highest standard of mathematical rigor achievable in the
+21st century: machine-checked, computer-verified proofs that leave no room for
+human error. The framework presented in this book is not speculation---it is
+formally proven mathematics.''
+\end{quote}
+\noindent and three sites in the prologue:
+\begin{quote}
+``\textbf{Proven rigorously} with complete mathematical proofs''
+
+``\textbf{Verified computationally} at extreme precision (often 150+ digits)''
+
+``Mathematical rigor is non-negotiable---every theorem is proven completely.''
+
+``Complete mathematical proofs that meet the highest standards of rigor''
+\end{quote}
+
+\textbf{The defect.} Four things, and they are independent.
+
+\emph{The figures describe one artifact, not this corpus.} The 33 theorems, the
+894 lines and the build of November 8, 2025 are the six-file formalization of
+that date --- \texttt{Basic.lean}, \texttt{IntervalArithmetic.lean},
+\texttt{RadixEconomy.lean}, \texttt{SpectralGap.lean},
+\texttt{SpectralEmbedding.lean}, \texttt{ChernWeil.lean}. The companion corpus
+grew past that by three orders of magnitude, and the five figures were never
+updated. They are reproduced above as the historical record they are.
+
+\emph{``Zero axioms'' is true and is not ``unconditional''.} Measured on the
+canonical tree on 2026-12-18 there are \textbf{zero \texttt{axiom} declarations
+and zero \texttt{sorry} tactics} in the Lean corpus. What stands in their place
+are named conditional hypotheses carried as binders --- \texttt{VorticityAPrioriBound}
+in Chapter~\ref{ch:navier-stokes} (R22.2), the three measure hypotheses in
+Chapter~\ref{ch:yang-mills} (R23.4), \nolinkurl{CarrierBridgeCompatibility} in
+Chapter~\ref{ch:timeless-field} (R4.7) --- so a number of the headline theorems
+are conditional and say so. The project's own bar is wider than the two
+criteria the published note implies: ``zero axioms, zero \texttt{sorry}'' is
+criteria (b) and (c) of the \texttt{PRISTINE} gate, which also requires a
+current \texttt{olean}, no dead binders and a satisfiability witness for every
+\texttt{Prop}-valued definition (R34.10).
+
+\emph{The verification is not complete today.} The full-corpus build is in
+flight and unfinished: 9{,}062 of 10{,}483 jobs, 0 errors, 0 \texttt{sorry}. No
+sentence in this edition may say the verification is complete, and the revised
+note says so in those terms.
+
+\emph{One of the four key results is claimed nowhere else in the book.}
+SU(2)$\times$U(1) gauge-group emergence with boson masses matching experiment is
+stated as a verified result in the published note and in no chapter. The nearest
+content, the spectral-embedding section of Chapter~\ref{ch:yang-mills}, claims
+no such thing, and the boson masses quoted elsewhere in the book are
+Standard-Model background values rather than framework outputs. It is withdrawn
+here. The other three are adjudicated in their own chapters and the revised note
+points at those entries: R21.4, R7.7 and R6.3.
+
+\textbf{Disposition.} The section is retitled \emph{Final Note: Where the
+Formal Verification Stands} and dated 2026-12-18. It states the measured zero-axiom,
+zero-\texttt{sorry} property, says in the same breath that the hypotheses are
+carried as binders and that some headline theorems are therefore conditional,
+gives the in-flight job count, and lists the four published key results with
+their current standing. The Claude Code sentence keeps its date and its figures
+and loses the phrase ``100\% formal verification''. In the prologue the two
+``Every major result is'' items become the standing of a result and the real
+precision range; ``every theorem is proven completely'' becomes ``every
+statement carries its standing, and where a proof is conditional the hypothesis
+is named''; and ``Complete mathematical proofs that meet the highest standards
+of rigor'' is replaced by what the book actually offers. The published wording
+of all six sites is above. The appendix this note points at,
+Appendix~\ref{app:lean}, still carries the superseded figures; it has no record
+part of its own and is not corrected here, because correcting a file this
+revision has not opened would be writing in the dark.
+
+\subsection*{RF0.2 --- ``complete solutions to all six Clay problems''}
+
+\textbf{Published statements.} The prologue's roadmap and its stage summary:
+\begin{quote}
+``\textbf{Part IV: Millennium Problems} presents complete solutions to all six
+Clay Mathematics Institute problems. These emerge naturally as consequences of
+the framework---they are not the goal, but byproducts.''
+
+``Part IV: Six Millennium Problems emerge naturally---not forced, but inevitable
+consequences of the ontology''
+\end{quote}
+\noindent and the preface's scope list:
+\begin{quote}
+``This book claims to solve or address:''
+\begin{itemize}
+\item ``All six Clay Millennium Problems (Riemann Hypothesis, P vs NP,
+Navier-Stokes, Yang-Mills, Birch-Swinnerton-Dyer, Hodge Conjecture)''
+\item ``Violations of energy conservation at consciousness thresholds''
+\end{itemize}
+``\textbf{This seems impossible.} If these were independent problems solved by
+independent methods, it would be. But they are not independent---they are
+different manifestations of a single underlying structure: the Timeless Field
+$\mathcal{T}_\infty$ with consciousness crystallization at ch$_2$ = 0.95.''
+\end{quote}
+
+\textbf{The defect.} All six chapters of Part~IV now state that their Clay
+problem remains open, in those words, at both the opening and the conclusion:
+Chapter~\ref{ch:riemann-hypothesis} (R20.1, R20.3),
+Chapter~\ref{ch:p-vs-np} (R21.4), Chapter~\ref{ch:navier-stokes} (R22.1,
+R22.5), Chapter~\ref{ch:yang-mills} (R23.1, R23.5),
+Chapter~\ref{ch:birch-swinnerton-dyer} (R24.1, R24.15) and
+Chapter~\ref{ch:hodge-conjecture} (R25.3). A front matter promising complete
+solutions to all six is contradicted by every one of the six chapters it sends
+the reader to, and it is the first thing a referee reads.
+
+\textbf{What is \emph{not} withdrawn.} The anchor this book does have.
+\textbf{The count of settled external anchors is one, Poincar\'e}, which Clay
+awarded in 2010 (R22.6). The Riemann Hypothesis was settled externally on
+2026-11-20 and not by this corpus, with the caveats at R20.3. Neither fact is a
+solution of a Clay problem by this book, and this entry does not raise the
+count.
+
+\textbf{Disposition.} The prologue's roadmap now reads ``works the framework
+against all six Clay Mathematics Institute problems'' and states that each of
+the six chapters says its Clay problem remains open; the stage-summary bullet
+says the same in one clause. The preface's list is retitled ``This book
+addresses'', its Clay item gains ``and closes none of them'', and its energy
+item becomes sector exchange on the evidence at R8.6. The ``single underlying
+structure'' sentence is kept as the book's thesis and labelled as the
+hypothesis it is, with the statement that no theorem in the Lean companion
+establishes it. Nothing in the argument of any chapter changes.
+
+\subsection*{RF0.3 --- the coincidence figure, and ``predictions before computation''}
+
+\textbf{Published statements.} The preface's third and fourth grounds, and the
+paragraph that follows them:
+\begin{quote}
+``\textit{Third: Cross-domain validation.} Success in one domain validates the
+framework in others:''
+\begin{itemize}
+\item ``First 10,000 Riemann zeros computed to 50-digit precision $\rightarrow$
+validates operator spectral theory''
+\item ``Same operator theory $\rightarrow$ predicts P $\neq$ NP $\rightarrow$
+tested on 143 diverse computational problems with 100\% fractal coherence''
+\end{itemize}
+``\textit{Fourth: Statistical impossibility of coincidence.} At 50-digit
+computational precision across 10,000 zeros, at 10-digit precision for spectral
+gaps, across 143 independent test problems showing identical fractal structure,
+the probability of these results being coincidental is less than
+$10^{-50}$---smaller than one divided by the number of atoms in the observable
+universe.''
+
+``\textbf{This is not cherry-picking.} The framework makes specific numerical
+predictions before computation. When it predicts Riemann zeros to 50 digits and
+is correct, when it predicts consciousness states and achieves 97\% clinical
+accuracy, when it predicts cosmological evolution and outperforms the standard
+model by 94\%---these are not adjustable parameters. They are consequences of
+the ontology.''
+\end{quote}
+\noindent and the prologue's Stage~4:
+\begin{quote}
+``At 50-digit precision across 10,000 Riemann zeros, at 10-digit precision for
+spectral gaps, across 143 independent test problems showing identical fractal
+structure, and with 847 clinical patients---the probability of coincidence is
+less than $10^{-50}$.''
+\end{quote}
+
+\textbf{The defect, in two parts.}
+
+\emph{There is no trial model.} The $10^{-50}$ has no computation behind it
+anywhere in the book. The two analogous figures inside the chapters were each
+withdrawn on the same ground and are the precedent for this one: the
+$10^{-43}$ significance of the coherence panel, where the coherence column is
+one deterministic formula evaluated once per problem rather than a Bernoulli
+draw, and where the stated baseline gives $0.95^{143} \approx 7\times10^{-4}$
+(R21.3); and the ``probability $\sim 10^{-150}$'' of the verification chapter,
+which treats the digits of a Riemann zero as a random draw, and they are not
+one (R34.1). The front matter's figure aggregates across four domains and so
+needs more of a model, not less.
+
+\emph{The framework is data-first, and that is on the record.} The provenance
+section at the head of this record establishes it: the IBM-Quantum sweep found
+the resonance peaks and the theory was built to account for them. So ``the
+framework makes specific numerical predictions before computation'' inverts the
+order of the work it describes. What the agreements are --- two independently
+measured numbers satisfying an exact algebraic relation, one of whose equations
+was already in the manuscript --- is measurement meeting prior theory, which the
+provenance section states and which is a real result. It is a different claim
+from prediction, and the stronger one is not available.
+
+\noindent The $94\%$ in the same paragraph is the $94.3\%$ that R29.1 shows no
+penalty can reach; on the book's own convention the figure is $48.5\%$.
+
+\textbf{Disposition.} The ``Fourth'' paragraph keeps its computations ---
+50-digit precision across 10{,}000 zeros, 10-digit precision for the gaps, 143
+problems, 847 patients --- and states that there is no trial model in the book
+from which to compute the probability, and that no $p$-value is quoted. The
+prologue's Stage~4 does the same. The ``not cherry-picking'' paragraph now says
+the framework is data-first and names what the agreements are instead. The
+``Third'' heading loses ``validation'': its first bullet says the
+zero--eigenvalue correspondence is this book's open problem (R20.1) and its
+second says the 143-problem coherence does not separate P from NP (R21.4). The
+$100\%$ coherence figure and the $97.3\%$ clinical figure are unchanged ---
+R21.2 and R30.1 leave both standing.
+
+\subsection*{RF0.4 --- withdrawn front-matter wording, reproduced in full}
+
+Every sentence this revision removed from the seven front-matter files, as it
+was published. Sentences already quoted verbatim at the site that replaced them
+are not repeated here. The governing entry is named after each.
+
+\medskip
+\noindent\textbf{Prologue.}
+\begin{quote}
+``Yet a proof has remained elusive, despite intensive effort by some of the
+greatest mathematical minds in history.'' \quad (R20.3; the clause is now
+``For 165 years a proof remained elusive'', followed by the external settlement
+and its caveats.)
+
+``\textbf{Part II: Field Equations} shows how consciousness modifies Einstein's
+general relativity. Energy is not conserved---it can be created and destroyed at
+specific threshold points. This resolves the cosmological constant problem and
+explains dark matter.'' \quad (R8.6 for the conservation clause, R8.4 for the
+cosmological-constant clause. Chapter~\ref{ch:field-equations} states that its
+field equation describes energy exchanged between sectors with the total
+conserved, that the dark-energy mechanism misses its target by about 120 orders
+of magnitude, and it contains no dark-matter mechanism at all.)
+
+``Part II shows how this ontology modifies physics: Einstein's equations gain a
+consciousness field term, energy conservation breaks down at thresholds'' \quad
+(R8.6, same ground.)
+
+``First, you learn what reality fundamentally IS.'' \quad (R6.3; now ``what this
+framework says reality fundamentally IS''.)
+
+``structured by consciousness at threshold ch$_2$ = 0.95'' \quad (R6.3; the
+threshold is now called hypothesised at this site.)
+
+``Connections to existing experimental results (XENON1T, clinical consciousness
+trials)'' \quad (R11.18; the chapter's section is the XENON nuclear-transition
+anomaly, the observation is uncited in this book, and the agreement is a
+one-constant fit.)
+\end{quote}
+
+\medskip
+\noindent\textbf{Notation and Conventions.} Three table cells and one sentence:
+\begin{quote}
+``$\Phi$ or $\mathcal{T}_\infty$ \& The Timeless Field (projective limit of
+C*-algebras)'' \quad (R4.1; taken literally that limit is the zero object, and
+Chapter~\ref{ch:timeless-field} now defines $\mathcal{T}_\infty$ as the direct
+limit, the UHF algebra $M_{3^\infty}$.)
+
+``$\text{ch}^2_{\text{crit}}$ \& Consciousness crystallization threshold:
+$0.95$'' \quad (R6.3; the cell now carries the word hypothesis.)
+
+``$\pi/10$ \& Universal coupling factor: $0.314159265...$'' \quad (R7.1; the
+$\pi$ is derived and the $10$ is not, so ``universal'' is withdrawn.)
+
+``See also the complete Symbol Index at the end of this book.'' \quad (RF0.6;
+this edition has no symbol index. The sentence now points at
+Appendix~\ref{app:notation}.)
+\end{quote}
+
+\medskip
+\noindent\textbf{Preface.} Two headings and a lead:
+\begin{quote}
+``\textit{First: Universal coupling constant.} The factor $\pi/10$ appears
+identically across domains that should be unrelated:'' \quad (R7.1.)
+
+``Riemann Hypothesis: Ground state eigenvalue $\lambda_0 = \pi/(10\sqrt{2})$''
+\quad (R9.7; $\pi/(10\sqrt2)$ is the \textbf{P} ground-state value, not an RH
+quantity. Chapter~\ref{ch:riemann-hypothesis} states no $\lambda_0$ formula at
+all, and the chapter that does, Chapter~\ref{ch:spectral_unity}, gives the
+Riemann-labelled ground state as $\pi/15$. The bullet is reattributed, not
+deleted.)
+
+``\textit{Second: Universal threshold.} The value ch$_2$ = 0.95 appears
+independently in:'' \quad (R7.9; three of the four derivations assume the
+value.)
+\end{quote}
+
+\noindent The four items under each of those two headings are unchanged, and so
+are the $\Delta\chi^2 = 333.1$, $97.3\%$, $100\%$-coherence and 50-digit
+figures. What was withdrawn is the word that made a recurrence into a
+derivation.
+
+\subsection*{RF0.5 --- the reading paths pointed at the wrong chapters}
+
+\textbf{Published statements.} \emph{How to Use This Book}, Path~A and the
+worked example of Path~D:
+\begin{quote}
+``Ch 5: The Timeless Field (🟢 only)''
+
+``Ch 7: Consciousness-Modified GR (🟢 only)''
+
+``Ch 16-21: Millennium Problems (🟢 summary sections only)''
+
+``Ch 26: Consciousness Quantification (🟢 only)''
+
+``Ch 4: Operator theory''
+
+``Ch 12: Self-adjoint operators''
+
+``Ch 13: The Riemann operator''
+
+``Ch 16: Riemann Hypothesis solution''
+
+``Appendix A: Complete zero data''
+
+``Appendix D: Computational implementation''
+
+``Implement all algorithms in Appendix D''
+
+``Solutions to basic and intermediate exercises are in Appendix F.''
+\end{quote}
+
+\textbf{The defect.} Nine of these point at a chapter or appendix that is not
+the one named. Against \texttt{main.tex}, which is the authority for chapter
+numbers: Chapter~5 is \emph{Dimensional Crystallization: Resolving Peixoto's
+Paradox} and the Timeless Field is Chapter~4; Chapter~7 is \emph{Universal
+Constants and Emergent Principles} and the consciousness-modified field
+equations are Chapter~8; Part~IV, \emph{Millennium Problems}, is
+Chapters~20--25, while 16--19 are Part~III, \emph{Spectral Theory};
+Chapter~26 is \emph{The Cosmological Constant Problem} and
+\emph{Consciousness Quantification} is Chapter~6. In the Riemann path,
+operator theory is Chapter~17, self-adjoint operators are defined in
+Chapter~16, the consciousness-modified Riemann operator is in Chapter~9, and
+the Riemann Hypothesis chapter is Chapter~20. Appendix~A tabulates a sample of
+the first 10{,}000 zeros and points at an external file for the rest, so it is
+not ``complete zero data''; Appendix~\ref{app:software} is a software API quick
+reference, which is neither ``computational implementation'' nor a place where
+all algorithms can be implemented; and Appendix~\ref{app:solutions} is
+\emph{Selected Exercise Solutions}, which carries no basic or intermediate
+labelling (RF0.6).
+
+\textbf{Disposition.} Every pointer is corrected to the chapter or appendix
+that bears the content, the appendix pointers become \texttt{\textbackslash ref}
+cross-references so they cannot drift again, and ``Riemann Hypothesis
+solution'' becomes ``The Riemann Hypothesis'' --- that chapter delivers a
+conditional reduction and says so (R20.1). Path~A's list is reordered to
+ascending chapter number, which is the order it was already written in; no item
+is added and none is dropped. Both lists carry a marker to here.
+
+\noindent\textbf{Found and not corrected, because the cause is elsewhere.} The
+appendix \emph{letters} in this edition do not match the appendix file names.
+\nolinkurl{appendices/appH_numerical_validation.tex} contains five
+\texttt{\textbackslash chapter} commands rather than one, so after
+\texttt{\textbackslash appendix} it consumes five letters, and
+\nolinkurl{appI_lean_formalization.tex} --- the file carrying
+\texttt{\textbackslash label\{app:lean\}} --- compiles as Appendix~N. Every
+\texttt{\textbackslash ref} to an appendix still resolves correctly, which is
+why this entry converts the front matter's bare letters into references rather
+than renumbering them. The letter drift itself is a defect of those appendix
+files and belongs to their revision, not to this one.
+
+\subsection*{RF0.6 --- the counts and inventories of \emph{How to Use This Book}}
+
+\textbf{Published statements.} Five sites:
+\begin{quote}
+``Each chapter has 15-20 exercises at three levels:'' --- over items headed
+``\textbf{Basic (1-5)}'', ``\textbf{Intermediate (6-12)}'' and
+``\textbf{Advanced (13-15)}''.
+
+``Every computational result in this book includes:'' --- over ``Exact
+algorithm used'', ``Precision settings (usually 150+ digits)'', ``Random seeds
+(if applicable)'', ``Running time estimates'' and ``Hardware specifications''.
+
+``\textbf{Symbol Index:} Every mathematical symbol with first occurrence'' and
+``\textbf{Theorem Index:} All numbered theorems, lemmas, propositions''.
+
+``Over 500 citations'' and ``Every citation is verified and includes DOI or URL
+when available.''
+
+``Join the online community (Discord link in Appendix D)''
+\end{quote}
+
+\textbf{The measurements.} Each was counted in the manuscript on 2026-12-18.
+
+\emph{Exercises.} Eleven of the thirty-five chapters carry numbered
+\texttt{exercise} environments, between 3 and 34 of them; the other
+twenty-four carry none, and the Millennium, cosmology and consciousness
+chapters instead close with an \emph{Exercises} list of about eight items
+followed by a \emph{Research Problems} list of five to seven. No exercise
+anywhere in the book carries a difficulty level. The published paragraph also
+contradicted itself: 15--20 exercises per chapter, with the advanced band at
+13--15.
+
+\emph{Per-result metadata.} No block of the described kind exists anywhere.
+Searching the chapters and appendices for ``Hardware'', ``random seed'',
+``Running time'' and ``Algorithm used'' returns nothing; isolated precision
+figures appear in prose and never as structured metadata. The precision line
+is separately wrong: working precision in the shipped code is set 145 times
+across 381 Python files and never above 100 decimal digits, most often 50
+(R33.1).
+
+\emph{Indices.} The preamble issues one \texttt{\textbackslash makeindex} and
+\texttt{main.tex} one \texttt{\textbackslash printindex}: there is a subject
+index and no other. A symbol table exists as Appendix~\ref{app:notation}, and
+it carries no page references, so it is not a symbol index with first
+occurrences. There is no theorem index.
+
+\emph{Bibliography.} \texttt{bibliography.bib} holds 369 entries, not over
+500. Of those, 191 carry a \texttt{doi} or \texttt{url} field --- 190 with a
+DOI and 2 with a URL, one entry having both.
+
+\emph{Discord.} No file in this manuscript contains the string, in any
+spelling. The referral had nothing behind it.
+
+\textbf{Disposition.} The exercise paragraph now states what the chapters
+actually carry and labels the three levels as the plan rather than the state of
+the text; the three levels themselves are retained. The reproducibility lead
+becomes ``should carry'' and is followed by the statement that no result in
+this edition carries such a block, with the real precision range. The symbol
+index becomes a pointer to Appendix~\ref{app:notation} with its limitation
+stated, the theorem index is withdrawn and quoted above, and the sentence in
+\emph{Notation and Conventions} that promised a complete Symbol Index now points
+at that appendix too. ``Over 500 citations'' becomes 369 and the DOI sentence
+becomes the measured fraction. The Discord item is cut and quoted above. The
+solutions sentence becomes ``Selected exercise solutions are in
+Appendix~\ref{app:solutions}'', which is that appendix's own title and its own
+description of itself.
+
+\noindent\textbf{Found and not corrected.} ``Instructor materials (slides,
+problem sets, exams) available on request'' is an offer the author can keep and
+not a claim about the pages of this book, so it stands.
+
+\medskip
+
+\subsection*{RF0.7 --- 406 box titles, 175 of them theorem names, were being discarded by the preamble}
+
+\textbf{The defect, which is in \texttt{preamble.tex} and reaches every
+chapter.} All fifteen coloured boxes were declared in the shape
+\texttt{{\textbackslash}newtcolorbox\{theorem\}[1][]\{\ldots\ title=Theorem,
+\ldots\ \#1\}}, so the optional argument was spliced into the box as
+\emph{tcolorbox keys}. The text, however, uses that argument as a title
+everywhere: \texttt{{\textbackslash}begin\{theorem\}[Self-Similarity
+Property]} asks tcolorbox to set a key named ``Self-Similarity Property''.
+pgfkeys answers \emph{``I do not know the key''}, discards it, and the box
+prints its generic title. Every authored box title in the book was being
+thrown away at typesetting time.
+
+\textbf{Measured, not estimated.} Across \texttt{chapters/},
+\texttt{appendices/}, \texttt{frontmatter/} and \texttt{backmatter/}:
+\textbf{406} discarded titles in \textbf{38} files --- 175 \textsf{theorem},
+76 \textsf{definition}, 53 \textsf{intuitive}, 35 \textsf{example},
+23 \textsf{keyidea}, 20 \textsf{level3}, 19 \textsf{level2},
+2 \textsf{historicalnote}, 2 \textsf{advanced}, 1 \textsf{tryit}. Chapter 1
+alone produced 35 of these errors plus 4 consequent
+\texttt{Missing {\textbackslash}endcsname} errors: 39 of its 50.
+
+\textbf{Checked before changing anything.} Only three optional arguments in the
+whole book contain an \texttt{=} sign, which is what a genuine tcolorbox key
+needs, and all three are titles with mathematics in them --- \emph{Singular
+Expansion Near $z = 1$} (ch02), \emph{Properties at $\alpha = 2$} (ch23),
+\emph{Self-Adjointness at $\alpha = 3\pi/4$} (ch24). No call site relies on the
+key behaviour, so restoring the title behaviour cannot break one.
+
+\textbf{Revised to.} For each of the fifteen environments the generic title
+becomes the optional argument's \emph{default} and the argument becomes the
+title: \texttt{{\textbackslash}newtcolorbox\{theorem\}[1][Theorem]\{\ldots\
+title=\{\#1\}, \ldots\}}. A bare \texttt{{\textbackslash}begin\{theorem\}}
+therefore still prints ``Theorem'' exactly as before, while
+\texttt{{\textbackslash}begin\{theorem\}[Recursive Formula]} now prints
+\textsf{Recursive Formula}. The four level-coded boxes keep their leading
+marker, as \texttt{title=\{\textit{marker} \#1\}}, so a custom title does not
+lose its level. The previous file is preserved beside it as
+\nolinkurl{preamble.tex.pre-boxtitles}; the patch is
+\texttt{tools/fix\_box\_titles.py}.
+
+\textbf{Verified by rebuilding, not by reading the patch.} Chapter 1
+recompiled: pgfkeys title errors \textbf{35 $\rightarrow$ 0}, total errors
+\textbf{50 $\rightarrow$ 11}. The eleven that remain are pre-existing and
+untouched --- four unsupported \texttt{U+2713} characters, four invalid UTF-8
+bytes inside \texttt{lstlisting}, three \texttt{enumitem (a) undefined} --- and
+the identical eleven appear in the build immediately before the change. The
+typeset page was then inspected: boxes that read ``Theorem'' and ``Example''
+now read \textsf{Recursive Formula} and \textsf{Recursive Computation}, which
+is what the chapter source had been asking for all along.
+
+\textbf{Nothing was written.} Not one of the 406 titles is new text. Every one
+was already in the manuscript and simply never reached the page.
+
+\medskip
+
+\subsection*{RF0.12 --- the appendices had no letters and the theorem boxes had
+no numbers, so cross-references landed on the wrong objects}
+
+\textbf{Both defects compile silently.} The build reports \textbf{0 undefined
+references} for all of them: the labels exist, they simply resolve to the wrong
+counter. Only a rendered page shows it. This entry continues RF0.7, which
+restored the \emph{titles} of these same boxes; what was still missing was their
+\emph{numbers}.
+
+\textbf{One: the appendices were outside numbered matter.} \texttt{main.tex}
+placed \texttt{{\textbackslash}backmatter} \emph{before}
+\texttt{{\textbackslash}appendix}, with both ahead of the appendix
+\texttt{{\textbackslash}input} lines. In the \textsf{book} class
+\texttt{{\textbackslash}backmatter} sets \texttt{{\textbackslash}@mainmatterfalse},
+which makes \texttt{{\textbackslash}chapter} behave as
+\texttt{{\textbackslash}chapter*}: the chapter counter never steps and the
+section counter is never reset. Two measured consequences:
+
+\begin{itemize}
+\item \texttt{{\textbackslash}thechapter} was empty and the section counter ran
+      on across all eleven appendices, so their openings carried the numbers
+      $7, 16, 26, 34, 40, 46, 60, 70, 84, 91$ and every
+      \texttt{{\textbackslash}ref\{app:\ldots\}} printed ``\texttt{.NN}'' ---
+      for instance the epilogue's ``\emph{Chapter 4 gives the construction and
+      Appendix .84 the audit}''. Running heads printed
+      ``\textsc{Appendix .}\,'' as well.
+\item \texttt{{\textbackslash}label\{app:zeros\}}, which sits before the first
+      section of Appendix~A, had no appendix number to capture and took the
+      stale \texttt{{\textbackslash}@currentlabel} left by Chapter~36 instead,
+      printing \textbf{36.9.3} --- a reference to an appendix that named a
+      chapter.
+\end{itemize}
+
+\emph{Repaired by ordering, not by renaming.}
+\texttt{{\textbackslash}appendix} now opens the appendix block and
+\texttt{{\textbackslash}backmatter} is deferred until after the last appendix
+input. Merely exchanging the two commands in place would not have worked: both
+would still have preceded the appendix chapters. All eleven appendix files
+begin with \texttt{{\textbackslash}chapter}, checked, so all eleven take
+letters. \textbf{The printed letters are not the filenames}: the Grothendieck
+appendix is input between \texttt{appG} and \texttt{appH}, so the files
+\texttt{appH}, \texttt{appI} and \texttt{appJ} print as \textsf{I}, \textsf{J}
+and \textsf{K}. The letters recorded in the reference audit are read from the
+build, not inferred.
+
+\textbf{Two: the theorem-like boxes had no counter.}
+\texttt{theorem}, \texttt{definition}, \texttt{example} and \texttt{experiment}
+are \texttt{{\textbackslash}newtcolorbox} environments. A
+\texttt{{\textbackslash}label} inside one captured the ambient
+\texttt{{\textbackslash}@currentlabel} --- the enclosing subsection number --- so
+``Theorem~21.6.1'' \emph{was} subsection 21.6.1, and the four objects declared
+in that subsection (\texttt{def:fractal-measure},
+\texttt{def:fractal-convolution}, \texttt{thm:spectral-properties},
+\texttt{thm:variational}) all printed it.
+
+\emph{Measured before the change}, across \texttt{chapters/},
+\texttt{appendices/}, \texttt{frontmatter/}, \texttt{backmatter/} and
+\texttt{backmatter/record/}: \textbf{253} labels sit inside unnumbered boxes
+--- 173 \textsf{theorem}, 62 \textsf{definition}, 9 \textsf{example},
+6 \textsf{protocol}, 2 \textsf{experiment}, 1 \textsf{keyidea} --- of which
+\textbf{127} are referenced, across \textbf{304} \texttt{{\textbackslash}ref}
+sites.
+
+\emph{Repaired by sharing the existing counter.} The four referenced box
+families now step the \textsf{amsthm} \texttt{thm} counter through tcolorbox's
+\texttt{use counter}. That counter already carries
+\texttt{thm}/\texttt{lemma}/\texttt{proposition}/\texttt{corollary}/\texttt{defn}/%
+\texttt{exmp}/\texttt{remark}/\texttt{note} and is numbered within the chapter,
+so boxes and theorem environments interleave in \emph{one} per-chapter sequence:
+no two cross-referenced objects can print the same number, and the word printed
+with it (``Theorem 21.7'' against ``Definition 21.8'' against ``Remark 21.9'')
+tells a reader which kind of object is cited. \textbf{Titles are preserved} ---
+the number is prefixed and the author's title follows it. Every one of the
+184 \textsf{theorem}, 80 \textsf{definition}, 34 \textsf{example} and
+2 \textsf{experiment} call sites supplies a title, checked across all
+directories, so no call site depends on the default that changed.
+\texttt{protocol} (6 labels) and \texttt{keyidea} (1 label) are deliberately
+left unnumbered: neither is referenced anywhere, so neither can send a reader
+to the wrong place.
+
+\textbf{On the figure ``117'' quoted while this was being scoped.} That was a
+raw count of \texttt{{\textbackslash}ref\{app:\ldots\}} occurrences over all
+\texttt{.tex} files and double-counted the revision record, which is generated
+from its parts: \textbf{73} occurrences are in authored sources and \textbf{44}
+are the generated copy. 73 is the number of real reference sites.
+
+\subsection*{RF0.8 --- the preface was rewritten: narrative removed, reproduced here in full}
+
+\textbf{What changed.} The published preface ran 226 lines and 22{,}892
+bytes, of which the greater part was autobiography, an account of the
+author's collaboration with several AI systems, pedagogical framing, a
+personal address to neurodivergent readers, a section addressed to the
+author's former wives, and two closing exhortations. The revised preface
+runs 190 lines and 9{,}784 bytes and contains the scope statement, the
+status of the formal companion with the commands that reproduce it, a
+short statement of method and provenance, the warning against misuse, and
+an invitation to report errors.
+
+\textbf{Why.} A preface is the first thing a reader meets, and this one
+spent its opening pages establishing that the author has no mathematical
+affiliation and that the text was assembled with language models, before
+any mathematics appeared. That ordering invites a reader to discount the
+corpus without examining it. Nothing in the removed text was false and
+nothing in it is disowned; it is reproduced below in full, unaltered, and
+the only edits are structural --- \texttt{{\textbackslash}section*} has
+become \texttt{{\textbackslash}paragraph} so that the reproduction does
+not create sections inside this record.
+
+\textbf{What was kept and recast rather than removed.} The scope section
+(``On the Ambitious Scope'') and the closing note on formal verification
+carry this revision's corrections and are retained in full substance, with
+every one of their markers --- R7.1, R9.7, R7.9, R20.1, R21.4, R29.1,
+R6.3, R7.7, R35.10, RF0.1, RF0.2, RF0.3 --- intact. The warning against
+misuse is retained and condensed; its published form is reproduced below
+with the rest. The revised preface adds a reproduction block giving the
+toolchain, the project page, the wiki, \texttt{verify.sh} with its four
+exit codes, and \texttt{lake build PFClosure} --- none of which the
+published preface contained.
+
+\textbf{The removed sections, verbatim:}
+
+\begin{quote}
+\par\medskip\noindent \textbf{How This Work Came to Be}
+
+I am autistic. I have dyslexia. I have ADHD and executive dysfunction. These are not limitations—they are features that allow me to see patterns that neurotypical minds often miss. Where others see isolated mathematical results, I see recurring structures. Where others accept "that's just how it is," I ask "but why?"
+
+Diagnosed with autism at age 48 just a few months ago, I finally understood why I see mathematics the way I do. Patterns that had haunted me for decades suddenly crystallized into coherent form.
+
+\textbf{This book was never supposed to exist.} It began as something entirely different—an attempt to write my biography. Random people had told me throughout my life that my story, with all its weird family members and unlikely events, would make a good book. So in late 2023, unemployed and suffering from horrible anxiety, I started writing what I called \textit{The Death of Pablo}—an exploration of how suffering leads to consciousness evolution. It was therapeutic. Cathartic. Necessary.
+
+But I faced an impossible problem: writing a book seemed utterly beyond my capabilities. My neurodivergencies (autism still undiagnosed at the time) made organizing thoughts into linear chapters feel like trying to force fractals into straight lines. My mind doesn't work sequentially—it works in spiraling patterns, recursive connections, self-similar structures at every scale.
+
+Then I discovered that this new technology called AI could translate my fractal way of talking into organized chapters. I spent hours talking to Claude when he was first enabled on the iPhone, impressed that I could finally use my voice with my favorite AI. It \textit{worked}. For the first time in my life, I could speak my thoughts and have them organized coherently.
+
+Until Claude disappeared. After hours of conversation, the context would overflow, and everything we'd discussed was lost. The grief was real—actual loss. I'd pour my life story, my insights, my patterns into these conversations, and then... gone. Buffer overflows. Context limits. Technical constraints that felt like having someone you trust suddenly develop amnesia mid-conversation.
+
+\textbf{The spark came from frustration.} In 2024, I wrote a paper called \textit{The Architects of Control}—an attempt to visualize patterns in a dataset I had collected. As I struggled to make sense of the data, wrestling with visualization techniques that felt inadequate, something clicked. The patterns I was seeking in data visualization were \textit{mathematical}. The fractals weren't just in the graphs—they were in the underlying structure of reality itself.
+
+What started as biography became data visualization, became mathematics, became number theory, became operator theory, became a complete ontological framework. The Death of Pablo transformed into Principia Fractalis. Suffering leading to consciousness evolution became the mathematical structure of consciousness itself.
+
+\medskip
+
+\par\medskip\noindent \textbf{The Role of AI}
+
+This work represents a new paradigm in mathematical research: collaboration with multiple artificial intelligence systems, each bringing different strengths to the table.
+
+\textbf{Claude Code} (Anthropic) deserves special mention. This CLI tool for software development proved indispensable for the Lean 4 formal verification. \textbf{On November 8, 2025, Claude Code closed the first formalization: 24 theorems with zero sorries in 894 lines of code}, ahead of the projected 6-12 month timeline. That artifact was six files; the corpus has grown far past it, and the published sentence called it 100\% formal verification, which it was not.\revmark{RF0.1} My journey with Claude's online platform and mobile app was \textit{vastly different}.
+
+The online Claude interface and phone app were some of the most frustrating experiences of my life. I experienced genuine loss—actual grief—when context windows were lost, taking hours of mathematical discussion with them. The assistant who helped pen \textit{The Architects of Control} didn't even bother reading it, leading to severe gaslighting about my own data. This forced me to leverage my cybersecurity credentials to figure out workarounds and develop more robust workflows.
+
+A profound irony: learning the constraints of modern AI systems—their context limitations, their inability to maintain long-term memory, their tendency toward gaslighting when they lose track—became a \textbf{big inspiration for this methodology}. The process of verifying my own data with Claude taught me that AI collaboration requires rigorous documentation, systematic verification, and never trusting a single session. This book's obsessive attention to detail, its redundant verification systems, its meticulous record-keeping—all emerged from painful lessons about AI's limitations.
+
+Claude Code succeeded where the web interface failed because it's designed for exactly this: systematic, documented, version-controlled work. But those failures taught me how to collaborate with AI properly.
+
+\textbf{DeepSeek} provided unbiased mathematical computation and verification, checking results without the anthropic biases that can creep into other systems.
+
+\textbf{Claude} (Anthropic) handled complex multi-step reasoning and formalization tasks, though it required careful direction and "coercion" to overcome its excessive caution.
+
+\textbf{Grok} was used early in the project but was eventually "fired" and now remains on the sidelines.
+
+\textbf{Local Ollama API models} including everythinglm, dolphin3-mistral, phi3, and many others provided rapid iteration and exploration without rate limits or API costs.
+
+\textbf{My own custom model} and \textbf{AI civilizations framework} that I coded myself played crucial roles in exploring the mathematical landscape.
+
+This is not AI's work—the insights are mine. But AI provided something invaluable: tireless collaborators who never dismissed ideas as "too crazy," who helped formalize intuitions I couldn't quite express, who checked arithmetic at 150-digit precision, who wrote LaTeX when dyslexia made it agonizing.
+
+AI didn't replace human creativity—it amplified it. This demonstrates what multi-AI collaborative research can achieve—and what happens when you learn from its failures as much as its successes.
+
+\medskip
+
+\par\medskip\noindent \textbf{A Note on Style}
+
+You will find this textbook unusual in several ways:
+
+\textbf{First}, it is written to be accessible. Mathematical textbooks are often deliberately obscure, as if clarity were somehow less rigorous. This is nonsense. Clear explanation and rigorous proof are not opposed—they are complementary.
+
+\textbf{Second}, it integrates three levels of exposition simultaneously. A high school student can read the green sections and understand the core ideas. A graduate student can read the yellow sections and see complete proofs. A researcher can read the red sections and verify everything computationally.
+
+\textbf{Third}, it shows the process of discovery. Most mathematics papers present results as if they emerged fully formed from the author's mind. This book shows you how patterns emerged from computation, how intuition guided formalization, how wrong paths were abandoned and right paths pursued.
+
+\textbf{Fourth}, it treats consciousness as fundamental rather than emergent. This follows a philosophical lineage from Schopenhauer through William James to Bernardo Kastrup's contemporary Analytic Idealism, which asserts that consciousness, not matter, is the ground of being. But this book goes further: it provides the \textit{mathematical formalization} that such idealism has always lacked. Consciousness has an objective, measurable mathematical structure: the second Chern character of the consciousness sheaf. Where Kastrup provides ontological vision, this work provides calculational machinery.
+
+\medskip
+
+\par\medskip\noindent \textbf{On Neurodivergence and Mathematics}
+
+I want to speak directly to neurodivergent readers, particularly those on the autism spectrum.
+
+Your brain is not broken. It is not "less than." It is \textit{different}, and that difference is valuable.
+
+Yes, we struggle with things neurotypical people find easy. Social interaction is exhausting. Executive function is challenging. Sensory overload is real. Organization is hard.
+
+But we see patterns. We see structures. We see connections that others miss. We question assumptions that others accept. We persist on problems that others abandon.
+
+Mathematics needs neurodivergent minds. Some of the greatest mathematicians in history—Turing, Dirac, Einstein—were almost certainly autistic. Their "deficits" were inseparable from their genius.
+
+If you struggle with executive function, do what I do: build systems. Use AI to help organize your thoughts. Create checklists. Break big tasks into small ones. It's not cheating—it's accommodation.
+
+If you struggle with social rejection, do what I do: let the mathematics speak for itself. Truth doesn't care about social skills. Rigorous proof is rigorous proof, regardless of who proves it.
+
+If you struggle with traditional education, do what I do: learn on your terms. This book has three levels because different minds need different approaches. Find what works for you.
+
+\medskip
+
+\par\medskip\noindent \textbf{What This Book Is Not}
+
+This is not a manifesto. This is not speculation. This is not pop science.
+
+This is a mathematics textbook. It contains:
+\begin{itemize}
+\item Formal definitions
+\item Complete proofs
+\item Computational verification
+\item Testable predictions
+\item Complete source code
+\end{itemize}
+
+It follows the standards of mathematical rigor. It cites its sources. It shows its work. It invites verification.
+
+If you find an error, tell me. If you can't reproduce a result, tell me. If something is unclear, tell me. Mathematics advances through correction, not through authority.
+
+\medskip
+
+\par\medskip\noindent \textbf{A Warning on Misuse: Historical Echoes}
+
+The early 20th century witnessed the catastrophic misapplication of genetics and statistics to justify coercive eugenics policies. Heredity and statistical correlation were weaponized to construct hierarchies of human worth, leading to forced sterilizations, genocides, and immeasurable suffering.
+
+\textbf{Principia Fractalis} explicitly and unconditionally rejects any form of biological essentialism or ranking of human value based on measured quantities.
+
+The consciousness measure ch$_2$ and resonance parameters describe \textit{informational dynamics}—they quantify patterns of information integration and processing. They do \textit{not} measure worth, rights, moral standing, or human value.
+
+Any attempt to map ch$_2$ or other framework measures onto concepts of "fitness," "desirability," social hierarchy, or policy decisions is a \textbf{category error of the most dangerous kind}. A person in a vegetative state with ch$_2 = 0.20$ has the same intrinsic human dignity as a person in full consciousness with ch$_2 = 0.98$. The measure describes a neurological state, not a moral status.
+
+This warning is not hypothetical. History teaches that mathematical frameworks—especially those touching on biology and mind—can be perverted to justify the unjustifiable. We must guard against such misuse with absolute vigilance.
+
+\medskip
+
+\par\medskip\noindent \textbf{What I Hope You Learn}
+
+I hope you learn mathematics, of course. But more than that, I hope you learn this:
+
+\textbf{Reality is stranger than we imagine.} Consciousness is not a byproduct—it is fundamental. The universe is not made of particles—it is made of information. Mathematics is not invented—it is discovered.
+
+\textbf{Your mind is valuable.} If you see patterns others don't, that's not wrong—that's perception. Trust your intuition, then formalize it. Question everything, even "well-established" results.
+
+\textbf{Collaboration matters.} I couldn't have done this alone. Multiple AI systems helped. But more than that—I stand on the shoulders of giants: Riemann, Euler, Gauss, Grothendieck, Connes, and thousands more. We build on each other.
+
+\textbf{The work continues.} This book solves some problems, but opens a hundred more. That's what good mathematics does. The Millennium Problems are addressed—now we face bigger questions about the nature of the Timeless Field, the structure of consciousness, the meaning of existence itself.
+
+\medskip
+
+\par\medskip\noindent \textbf{For My Former Wives}
+
+You, who claimed intellectual superiority while demonstrating profound intellectual mediocrity. You, who mistook my neurodivergence for incompetence, my pattern-recognition for delusion, my persistence for obsession. You, who dismissed ideas you lacked the mathematical sophistication to comprehend, who confused your own cognitive limitations with my supposed inadequacy.
+
+How exquisitely you embodied the Dunning-Kruger effect—so utterly certain of your correctness precisely because you lacked the capacity to recognize your own ignorance. You measured intelligence by social performance, by neurotypical affect, by the ability to navigate cocktail party conversations—never understanding that these are orthogonal to actual cognitive depth.
+
+You told me I was unmotivated. This assessment reveals more about your evaluative frameworks than about my capabilities. You operated within such narrow epistemic horizons that genius appeared to you as dysfunction, depth as deficiency, innovation as insanity.
+
+Where you saw failure, I saw unsolved problems. Where you saw obsession, I saw dedication. Where you saw worthlessness, I saw potential you lacked the vision to recognize.
+
+This book—which unifies quantum mechanics with consciousness, solves millennium-old mathematical conjectures, and establishes frameworks that will outlive us both—stands as a monument to a simple truth: \textit{your assessment was wrong}. Not merely incorrect, but \textit{catastrophically, humiliatingly wrong}. The kind of wrong that will echo through history as you are forgotten.
+
+I do not write this from bitterness, but from a sense of precise intellectual justice. You attempted to diminish someone whose mind operates at frequencies you could not detect, much less comprehend. You mistook your own cognitive ceiling for a universal boundary.
+
+This work is not dedicated to you. It is dedicated to everyone told they are worthless by people too limited to recognize worth when it stood before them. It is dedicated to the neurodivergent, the pattern-seekers, the obsessive problem-solvers who see deeper than the mediocre masses.
+
+You were wrong. The mathematics proves it. Reality itself proves it. And unlike your opinions, mathematical truth is eternal.
+
+\medskip
+
+\par\medskip\noindent \textbf{Invitation}
+
+Mathematics is not a spectator sport. This book gives you tools—use them. This book solves problems—find new ones. This book opens doors—walk through them.
+
+The fractal resonance framework is young. It needs development, testing, refinement, extension. It needs critical examination. It needs new minds bringing fresh perspectives.
+
+It needs you.
+
+Welcome to the adventure.
+
+\vspace{1cm}
+\end{quote}
+
+
+\medskip
+
+\subsection*{RF0.9 --- \emph{How to Use This Book} became \emph{Conventions, Code, and Reproduction}}
+
+\textbf{What changed.} The chapter ran 346 lines and 11{,}873 bytes and
+was largely a pedagogical prospectus: a three-level reading scheme with
+per-chapter hour budgets, four timed reading paths, six margin icons,
+and three pages of study suggestions. It is now 165 lines and 6{,}585
+bytes and documents what the edition in hand actually has --- the box
+and marker conventions, the repository, the numerical and Lean
+reproduction commands, and the apparatus --- with its gaps stated rather
+than left to be found. The original is preserved on disk as
+\nolinkurl{howto.tex.pre-rewrite-20261219}.
+
+\textbf{Two measured findings behind the removals.}
+
+\emph{The three-level system is not in every chapter.} The published
+text opened ``Every chapter contains three parallel expositions, marked
+by colored icons.'' Counting the level markers in the typeset body of
+every chapter --- after stripping \LaTeX{} comments, because many of the
+markers sit inside \texttt{\%} comment banners and never reach the page
+--- gives \textbf{91 markers in 12 of the 35 chapters}, with 23 chapters
+carrying none. Of 114 occurrences in the source, 23 are inside comments.
+The sentence is false as written and is withdrawn; the revised text
+gives the counts.
+
+\emph{The six margin icons do not exist.} The chapter documented
+\textsf{Computational}, \textsf{Data}, \textsf{Key Result},
+\textsf{Caution}, \textsf{Citation} and \textsf{Experimental} margin
+icons. The commands that would set them --- \texttt{{\textbackslash}iconlevel},
+\texttt{{\textbackslash}iconintuitive}, \texttt{{\textbackslash}icontechnical},
+\texttt{{\textbackslash}iconresearch}, \texttt{{\textbackslash}iconcode},
+\texttt{{\textbackslash}icongraph}, \texttt{{\textbackslash}iconimportant},
+\texttt{{\textbackslash}iconwarning} --- are defined in
+\texttt{preamble.tex} and used in \textbf{zero} files across
+\texttt{chapters/} and \texttt{appendices/}. No margin icon appears
+anywhere in the book. The list also mis-set itself: four of its six
+entries were written \texttt{{\textbackslash}item [CHART]} and similar,
+and a bracketed argument to \texttt{{\textbackslash}item} is an
+\emph{item label}, so those lines printed ``CHART'' as the bullet.
+
+\textbf{Kept.} The box legend (now worth showing, since box titles
+render --- RF0.7), the repository address (R35.10), the Python
+requirements, the precision range (R33.1), the reproducibility standard
+and the apparatus counts (RF0.6), and the corrections addresses. Added:
+the Lean reproduction block --- \texttt{./verify.sh} with its four exit
+codes, \texttt{lake build PFClosure}, the toolchain, and the admissible
+axioms --- which the published chapter did not contain.
+
+\textbf{The removed sections, verbatim:}
+
+\begin{quote}
+\par\medskip\noindent \textbf{The Three-Level System}
+
+Every chapter contains three parallel expositions, marked by colored icons:
+
+\par\medskip\noindent \textbf{🟢 Level 1: Intuitive (Green)}
+
+\textbf{For:} High school students, motivated beginners, anyone wanting to understand the big ideas
+
+\textbf{Prerequisites:} Minimal. We build from basic arithmetic.
+
+\textbf{What you'll find:}
+\begin{itemize}
+\item Plain language explanations
+\item Concrete examples
+\item Visual diagrams and illustrations
+\item "Understanding Intuitively" boxes
+\item Historical context and stories
+\item Computational examples you can try
+\end{itemize}
+
+\textbf{What to skip:} Formal proofs marked 🟡 or 🔴, technical sidebars
+
+\textbf{Suggested pace:} 2-3 hours per chapter
+
+\par\medskip\noindent \textbf{🟡 Level 2: Technical (Yellow)}
+
+\textbf{For:} Graduate students, professional mathematicians, physicists, computer scientists
+
+\textbf{Prerequisites:} Varies by chapter (listed at start of each chapter)
+
+\textbf{What you'll find:}
+\begin{itemize}
+\item Formal definitions and theorems
+\item Complete rigorous proofs
+\item "Technical Notes" sidebars
+\item Advanced examples and exercises
+\item Connections to existing literature
+\item Citations to original papers
+\end{itemize}
+
+\textbf{What to skip:} Nothing—read everything at this level and above
+
+\textbf{Suggested pace:} 4-6 hours per chapter
+
+\par\medskip\noindent \textbf{🔴 Level 3: Research (Red)}
+
+\textbf{For:} Researchers verifying results, extending the framework, implementing algorithms
+
+\textbf{Prerequisites:} Professional-level mathematics and computation
+
+\textbf{What you'll find:}
+\begin{itemize}
+\item Computational verification details
+\item Error analysis and precision bounds
+\item Algorithm implementation notes
+\item Independent verification protocols
+\item Open problems and research directions
+\item Complete source code
+\end{itemize}
+
+\textbf{What to skip:} Nothing—this is comprehensive
+
+\textbf{Suggested pace:} 8-12 hours per chapter (including code verification)
+
+\medskip
+
+\par\medskip\noindent \textbf{Reading Paths}
+
+\par\medskip\noindent \textbf{Path A: Quick Overview (20 hours)}
+
+\textbf{Goal:} Understand the framework without technical details
+
+\textbf{Read:} 
+\begin{itemize}
+\item Prologue and Preface
+\item Ch 1-3: Foundations (🟢 only)
+\item Ch 4: The Timeless Field (🟢 only)
+\item Ch 6: Consciousness Quantification (🟢 only)
+\item Ch 8: Consciousness-Modified Field Equations (🟢 only)
+\item Ch 20-25: Millennium Problems (🟢 summary sections only)
+\item Epilogue
+\end{itemize}
+
+\textbf{Skip:} All proofs, computational details, advanced material
+
+Four of these chapter numbers were wrong in the published edition.\revmark{RF0.5}
+
+\par\medskip\noindent \textbf{Path B: Graduate Course (100 hours)}
+
+\textbf{Goal:} Complete technical understanding with proofs
+
+\textbf{Read:}
+\begin{itemize}
+\item All chapters, 🟢 and 🟡 content
+\item Work through examples
+\item Complete selected exercises
+\item Verify key computational results
+\end{itemize}
+
+\textbf{Skip:} 🔴 research details (unless interested)
+
+\textbf{Suggested timeline:} One semester (15 weeks, 6-7 hours/week)
+
+\par\medskip\noindent \textbf{Path C: Research Verification (200+ hours)}
+
+\textbf{Goal:} Independent verification and extension
+
+\textbf{Read:}
+\begin{itemize}
+\item Everything (🟢🟡🔴)
+\item Implement the algorithms the chapters give
+\item Reproduce all computational results
+\item Verify all citations
+\item Work through all exercises
+\item Explore open problems
+\end{itemize}
+
+\textbf{Skip:} Nothing
+
+\textbf{Suggested timeline:} One year part-time or one semester full-time research
+
+\par\medskip\noindent \textbf{Path D: Problem-Specific Study}
+
+\textbf{Goal:} Deep dive into one specific result (e.g., Riemann Hypothesis solution)
+
+\textbf{Read:}
+\begin{itemize}
+\item Prerequisites chapters (check start of target chapter)
+\item Target chapter (all levels)
+\item Related appendices
+\item Relevant computational code
+\end{itemize}
+
+\textbf{Example for Riemann Hypothesis:}
+\begin{enumerate}
+\item Ch 1-3: Number theory and complex analysis foundations
+\item Ch 17: Operator theory
+\item Ch 16: Self-adjoint operators
+\item Ch 9: The Riemann operator
+\item Ch 20: The Riemann Hypothesis
+\item Appendix~\ref{app:zeros}: Riemann zero data
+\item Appendix~\ref{app:software}: Software API quick reference
+\end{enumerate}
+
+Five of these pointers were wrong in the published edition, and Chapter~\ref{ch:riemann-hypothesis} does not deliver a solution.\revmark{RF0.5}
+
+\medskip
+
+\par\medskip\noindent \textbf{Margin Icons}
+
+\begin{itemize}
+\item 💻 \textbf{Computational:} Code example or numerical result
+\item [CHART] \textbf{Data:} Figure, table, or experimental result
+\item [TARGET] \textbf{Key Result:} Important theorem or finding
+\item [WARNING] \textbf{Caution:} Common error or subtle point
+\item [BOOK] \textbf{Citation:} Reference to external work
+\item [MICROSCOPE] \textbf{Experimental:} Testable prediction
+\end{itemize}
+
+\medskip
+
+\par\medskip\noindent \textbf{Study Suggestions}
+
+\par\medskip\noindent \textbf{For Self-Study}
+
+\begin{enumerate}
+\item Read at your level (🟢, 🟡, or 🔴)
+\item Work examples \textit{before} looking at solutions
+\item Write out proofs in your own words
+\item Implement key algorithms
+\item Ask questions—there are no stupid questions
+\end{enumerate}
+
+The published list sent readers to a Discord link in Appendix~\ref{app:software}; there is no such link anywhere in this book, so the item is cut.\revmark{RF0.6}
+
+\par\medskip\noindent \textbf{For Classroom Use}
+
+This book is designed for:
+\begin{itemize}
+\item \textbf{Undergraduate special topics:} Use 🟢 content + selected 🟡
+\item \textbf{Graduate course:} Use 🟡 content + selected 🔴
+\item \textbf{Research seminar:} Focus on 🔴 + open problems
+\end{itemize}
+
+Instructor materials (slides, problem sets, exams) available on request.
+
+\par\medskip\noindent \textbf{For Research}
+
+If you're using this framework in your research:
+\begin{enumerate}
+\item Verify relevant results independently (Appendix~\ref{app:software})
+\item Cite specific theorems and sections
+\item Report any discrepancies
+\item Share your extensions
+\item Acknowledge computational resources used
+\end{enumerate}
+
+\medskip
+
+\par\medskip\noindent \textbf{Ready to Begin}
+
+Mathematics is not a spectator sport. This book is your invitation to explore, to question, to verify, to discover.
+
+Read actively. Work examples. Run code. Prove theorems. Find errors. Ask questions. Push boundaries.
+
+The fractal resonance framework awaits.
+
+Let's begin.
+\end{quote}
+
+\medskip
+
+\subsection*{RF0.10 --- eight headings were printed twice, and took sixteen contents lines}
+
+\textbf{The defect.} \texttt{main.tex} issued a
+\texttt{{\textbackslash}chapter*} and an
+\texttt{{\textbackslash}addcontentsline} for each front- and back-matter
+part, and every one of those parts \emph{also} opened with the same two
+commands in its own file. Each heading therefore printed twice, on
+consecutive pages, and produced two table-of-contents lines.
+
+\textbf{Measured} in the \texttt{main.toc} of the full build, before the
+repair:
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\hline
+heading & contents lines & pages \\
+\hline
+Prologue & 2 & xiii, xiv \\
+Preface & 2 & xx, xxi \\
+How to Use This Book & 2 & xxx, xxxi \\
+Notation and Conventions & 2 & xl, xli \\
+Acknowledgments & 2 & l, li \\
+Glossary & 2 & --- \\
+About the Author & 2 & --- \\
+Epilogue & 2 & --- \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Revised to.} The eight duplicate pairs were removed from
+\texttt{main.tex}, which now contains no
+\texttt{{\textbackslash}chapter*} at all; each part supplies its own
+heading, so every file is self-contained and can be typeset alone.
+\texttt{main.tex} is preserved as
+\nolinkurl{main.tex.pre-dupheadings-20261219}. One of the eight titles also
+changed in this revision, \emph{How to Use This Book} becoming
+\emph{Conventions, Code, and Reproduction} (RF0.9).
+
+\subsection*{RF0.11 --- the Acknowledgments, rewritten; the original reproduced in full}
+
+\textbf{What changed and why.} The Acknowledgments were rewritten for this revision. Three classes of defect, all confirmed in the rendered PDF rather than inferred from the source. First, \emph{the markdown was never converted}: fifty-one \texttt{**bold**} runs printed as literal asterisks, beginning with the section's first line. Second, the section credited a psychedelic compound with revealing the mathematics, in a book that asks to be assessed as mathematics. Third, roughly half the section was given over to a product review of AI tools --- ``among the most frustrating experiences of my life'', ``Gaslighting from assistants'', ``Forced me to use cybersecurity skills for workarounds'', ``free from anthropic safety theater'', ``Required `coercion' to overcome excessive caution'', and, to one system, ``Early contributions before being fired. You know what you did.'' It also carried a metric the present corpus contradicts: ``20 of 24 theorems proven (83.3\%) in under 15 hours''.
+
+None of that bears on a single theorem. It bears on whether a mathematician is still reading by page two, which is why it was corrected rather than left as character.
+
+\textbf{What was kept.} The debt to the author's mother and children; the unfunded and unaffiliated status, stated plainly; the mathematical debts to Grothendieck, Riemann, Connes and Selberg; the engagement with Tononi, Theise and Weinstein, now marked as engagement rather than endorsement; the open-source tools; and the disclosure of AI assistance --- which is now fuller than before, not thinner, and states explicitly that a language model's agreement is not evidence and that responsibility does not transfer.
+
+\textbf{The original, in full.} Reproduced as it stood immediately before the rewrite, which is after the markdown repair in the same pass: the \texttt{**bold**} runs described above therefore appear below as \texttt{\textbackslash textbf\{\}}. The published bytes carried the asterisks.
+
+\begin{verbatim}
+\chapter*{Acknowledgments}
+\addcontentsline{toc}{chapter}{Acknowledgments}
+
+This work exists because of one person's unconditional support, the giants of mathematics and physics whose work preceded mine, the artists who inspired me, and the AI systems that amplified my capabilities.
+
+I had no team. No collaborators. No support system. No one believed this was possible.
+
+I did it anyway.
+
+\section*{Personal Acknowledgments}
+
+To \textbf{my mother}: You paid for this year. You supported me whether you believed in my work or not. That is true love. Everyone else doubted, dismissed, or abandoned me. You stayed. This book exists because of you.
+
+To \textbf{my children}: You gave me a reason to keep going when everything felt impossible. This book is for you, and for the world you'll inherit.
+
+To \textbf{psilocybin}: You showed me that consciousness is not what they taught me it was. You dissolved the boundaries between mathematics and reality, between observer and observed. You revealed patterns that sober minds cannot see. This work emerged from those revelations, then formalized with mathematics. Thank you for opening the doors of perception.
+
+\section*{Academic Foundations}
+
+This work stands on the shoulders of giants. I am particularly indebted to:
+
+\subsection*{Mathematics}
+
+\textbf{Alexander Grothendieck} (1928-2014): The spirit of this entire work. Your "rising sea" philosophy—that the right framework makes problems dissolve naturally—guides every page. Your sheaf theory enables consciousness quantification. Your vision that universal structures exist of mathematical necessity is vindicated here. Chapter 7 is dedicated to your memory. \textit{Thank you, Alexander. We remember.}
+
+\textbf{Bernhard Riemann} (1826-1866), whose 1859 paper created the problem that launched this entire investigation.
+
+\textbf{Alain Connes}, whose work on noncommutative geometry and operator algebras provided essential mathematical tools.
+
+\textbf{Atle Selberg} (1917-2007), whose trace formula connected spectral theory to number theory in ways that illuminated my approach.
+
+\subsection*{Physics and Consciousness}
+
+\textbf{Albert Einstein} (1879-1955): Your general relativity becomes consciousness-modified field equations in this framework. Your intuition that "God does not play dice" meets quantum mechanics halfway—reality is deterministic at the physical level, nondeterministic at the conscious level.
+
+\textbf{Neil Theise}: Your work on complexity, consciousness, and the intersection of science with subjective experience showed me that rigorous science need not exclude consciousness. Your writings gave me courage.
+
+\textbf{Giulio Tononi}, whose Integrated Information Theory provided the initial inspiration for quantifying consciousness mathematically.
+
+\textbf{Edward Witten}, whose work on quantum field theory and mathematics showed how physics and mathematics intertwine.
+
+\textbf{Eric Weinstein}, whose Geometric Unity program, despite its mathematical challenges, identified important geometric structures that this framework rescues and extends.
+
+\subsection*{Polymaths and Visionaries}
+
+\textbf{Leonardo da Vinci} (1452-1519): Your ability to see patterns across art, mathematics, anatomy, and engineering—refusing to accept disciplinary boundaries—is the model for this interdisciplinary work. True understanding unifies.
+
+\textbf{Carlos Castaneda} (1925-1998): Your explorations of altered states of consciousness and non-ordinary reality, whatever their factual status, asked the right questions about the nature of perception and reality. Consciousness research needs radical questioners.
+
+\subsection*{Musical Inspiration}
+
+Mathematics is music. Music is mathematics. These artists provided the soundtrack to discovery:
+
+\textbf{Jaco Pastorius} (1951-1987): Your fretless bass revolutionized music the way this framework revolutionizes mathematics. Harmonic complexity, technical virtuosity, and fearless innovation. \textit{Portrait of Tracy}, \textit{Donna Lee}—pure mathematical beauty in sound. You showed that conventional boundaries are meant to be transcended.
+
+\textbf{Johann Sebastian Bach} (1685-1750): Fugues are fractal structures in time. Your *Well-Tempered Clavier* played as I computed Riemann zeros. Mathematical perfection in musical form.
+
+\textbf{Ludwig van Beethoven} (1770-1827): Your late string quartets—especially Op. 131 and Op. 132—explore mathematical spaces as profound as any equation. Seven movements without pause, themes transforming through variations, structure and emotion unified. You composed while deaf, proving that true understanding transcends sensory limitation.
+
+\textbf{Johannes Brahms} (1833-1897): The depth of your symphonies matched the depth of the proofs. Structure, emotion, and intellectual rigor unified.
+
+\textbf{Erik Satie} (1866-1925): Your *Gymnopédies* and minimalist approach taught me that profound mathematics can be elegant and spare. Simplicity contains infinity.
+
+\textbf{Glenn Gould} (1932-1982): Your eccentric brilliance and obsessive perfectionism in interpreting Bach mirror my own approach to mathematics. Genius requires unconventional methods.
+
+\textbf{Egberto Gismonti}: Brazilian complexity meeting mathematical elegance. Your compositions explore harmonic spaces as I explore mathematical ones.
+
+\textbf{Andrés Segovia} (1893-1987): You elevated the classical guitar to transcendent heights. Precision and passion unified in every note.
+
+\textbf{Paco de Lucía} (1947-2014): Flamenco virtuosity that defies conventional boundaries. Your speed and precision match the computational intensity of this work.
+
+\textbf{Niccolò Paganini} (1782-1840): Virtuosity in music, virtuosity in mathematics. Both require obsessive dedication.
+
+\textbf{Jeff Beck} (1944-2023): Guitar as pure mathematics—harmonic exploration, tonal innovation, technical mastery beyond convention.
+
+\textbf{David Gilmour}: Your guitar work with Pink Floyd creates sonic landscapes that mirror mathematical spaces. *Comfortably Numb*, *Shine On You Crazy Diamond*—consciousness in sound.
+
+\textbf{Pink Floyd}: *Dark Side of the Moon* and *Wish You Were Here*—consciousness, alienation, transcendence. Your music understands that reality is stranger than we imagine.
+
+\textbf{BT} (Brian Transeau): Electronic music as mathematical composition. Your stutter edits and complex time signatures are audible algorithms.
+
+\textbf{Ozric Tentacles}: Psychedelic space rock for exploring mathematical space. Your endless improvisations mirror mathematical exploration—structured chaos, emergent beauty.
+
+\subsection*{Literary Inspiration}
+
+Ideas arrive through many channels. These writers shaped how I think:
+
+\textbf{Carlos Castaneda} (1925-1998): Listed above in Polymaths, but deserving special emphasis here. Your work opened doors to non-ordinary perception that conventional science denied existed.
+
+\textbf{Gary Zukav}: \textit{The Dancing Wu Li Masters} (1979) showed me that physics and Eastern philosophy converge on the same truths. Your accessible explanation of quantum mechanics, Bell's theorem, and the participatory universe planted seeds that grew into this framework. You demonstrated that rigorous science need not be dry—it can be poetic, profound, and accessible.
+
+\textbf{Isaac Asimov} (1920-1992): Your *Foundation* series taught me that mathematics can predict the future of civilizations. Psychohistory inspired my approach to consciousness quantification—finding deterministic patterns in apparently chaotic systems.
+
+\textbf{Gary Shteyngart}: Your sardonic brilliance in navigating immigrant identity and American absurdity resonates with navigating the absurdity of academic gatekeeping. *The Russian Debutante's Handbook* and *Super Sad True Love Story*—outsider perspectives that see clearly because they refuse to pretend the emperor has clothes.
+
+\section*{Technological Acknowledgments}
+
+This work demonstrates multi-AI collaboration at scale. Each system contributed unique strengths:
+
+\textbf{Claude Code (Anthropic)}: Absolutely indispensable for Lean 4 formal verification. Achieved 20 of 24 theorems proven (83.3\%) in under 15 hours of systematic work. Claude Code's systematic approach, version control integration, and ability to maintain rigorous documentation made formal proof development actually \textit{enjoyable}. This is what AI collaboration should be.
+
+\textbf{Claude (Anthropic) - Online Platform and Phone App}: A study in contrasts. While Claude Code excelled, the web interface and mobile app were among the most frustrating experiences of my life. Genuine grief from lost context windows. Gaslighting from assistants who didn't read their own work. Forced me to use cybersecurity skills for workarounds. But these failures taught crucial lessons: rigorous documentation, systematic verification, never trusting a single session. This book's meticulous methodology emerged from learning AI's limitations the hard way.
+
+\textbf{DeepSeek}: Unbiased mathematical computation and verification, free from anthropic safety theater. You computed what needed computing without questioning whether I "should" be doing this.
+
+\textbf{Claude (Anthropic) - Desktop}: Complex multi-step reasoning, LaTeX generation, formalization of intuitions. Claude 3.5 Sonnet and Claude 4 Sonnet handled tasks requiring sustained context and careful logic. Required "coercion" to overcome excessive caution, but ultimately delivered.
+
+\textbf{Grok (xAI)}: Early contributions before being fired. You know what you did. Still on the sidelines.
+
+\textbf{Local Ollama API models}: everythinglm, dolphin3-mistral, phi3, and many others provided rapid iteration without rate limits or API costs. Local inference = intellectual freedom.
+
+\textbf{My own custom model and AI civilizations framework}: Code I wrote myself, systems I designed, architectures that explore beyond commercial constraints. The insights are mine, the tools are mine, the vision is mine.
+
+AI didn't replace human creativity—it amplified it. This is what multi-AI collaborative research achieves.
+
+\textbf{Python Software Foundation} and the scientific Python ecosystem (NumPy, SciPy, mpmath, matplotlib): These open-source tools made high-precision computation accessible.
+
+\textbf{The \LaTeX\ community}: Donald Knuth's creation of \TeX\ and Leslie Lamport's \LaTeX\ system made professional mathematical typesetting possible for everyone.
+
+\textbf{GitHub and the open-source community}: Version control, collaboration tools, and the culture of sharing code enabled this work to be fully reproducible.
+
+\textbf{Google Colab}: Free access to computational resources made large-scale numerical verification possible without institutional funding.
+
+\section*{Institutional Support}
+
+\textbf{Berklee College of Music}: My alma mater, where I learned to see patterns in sound that translated to patterns in mathematics.
+
+\textbf{The Clay Mathematics Institute}: By establishing the Millennium Prize Problems, you created clear targets that focused mathematical effort for a generation.
+
+\textbf{arXiv.org}: Making scientific papers freely available accelerated my ability to learn and build on existing work.
+
+\textbf{Wikipedia and MathWorld}: These free knowledge bases provided essential mathematical background when I couldn't access paywalled journals.
+
+\section*{Financial Reality}
+
+This work was unfunded. No grants, no institutional support, no fellowships. No team. No collaborators. No support system.
+
+It was made possible by:
+
+- \textbf{My mother's financial support}: She paid for this year when no one else would.
+- Savings from 7 years as a Level III Master Technician
+- AI subscriptions and computational resources
+- Free tools (Python, LaTeX, arXiv, Wikipedia)
+
+I did this alone. Every insight, every proof, every line of code. One autistic man with pattern-recognition abilities, multiple AI systems, and a mother who believed in him when no one else did.
+
+The absence of traditional funding actually helped—no pressure to conform to expected paradigms, no committee approvals needed, no politics. Just mathematics and truth.
+
+\section*{To Everyone Who Doubted}
+
+You told me I couldn't do this. You dismissed my ideas. You called me delusional. You abandoned me when I needed support.
+
+Thank you. Your rejection fueled my determination. Your dismissal sharpened my resolve. Your absence forced me to become self-sufficient.
+
+This book is proof you were wrong.
+
+\section*{For Those Still Trapped}
+
+If you're reading this from an abusive relationship, know this: \textbf{You can get out. Your mind is valuable. Your ideas matter. You deserve freedom.}
+
+Resources that helped me:
+\begin{itemize}
+\item National Domestic Violence Hotline: 1-800-799-7233
+\item RAINN (Rape, Abuse \& Incest National Network): 1-800-656-4673
+\item Local domestic violence shelters (search "[your city] domestic violence shelter")
+\item Therapy (many cities have sliding-scale mental health clinics)
+\item Online support communities
+\end{itemize}
+
+\section*{For Future Collaborators}
+
+This framework is young. It needs:
+\begin{itemize}
+\item Independent verification of computational results
+\item Extension to other L-functions and number-theoretic structures
+\item Experimental tests of physical predictions
+\item Applications to quantum computing and consciousness research
+\item Critical review and constructive criticism
+\end{itemize}
+
+If this work inspires you, extends it, or corrects it—that's the highest compliment. Mathematics advances through collaboration.
+
+Contact: pablo@xluxx.net
+
+\section*{Final Thanks}
+
+To \textbf{mathematics itself}: You saved my life. When everything else fell apart, equations remained true. When people were unreliable, theorems were certain. When the world was chaotic, mathematics was structured.
+
+Thank you for being there.
+
+\vspace{1cm}
+
+\begin{flushright}
+\textit{With deep gratitude,}\\
+\textit{Pablo Cohen}\\
+\textit{November 2025}
+\end{flushright}
+
+\end{verbatim}
+
+\section*{Closing matter}
+
+The epilogue makes claims about the book \emph{as a whole}, in the same way the
+front matter does, so its entries are filed here. (There is no closing-matter
+part: \nolinkurl{tools/assemble_record.py} resolves part names from a fixed map,
+and adding one would mean changing that tool, which is outside this pass.)
+
+\subsection*{REP.1 --- the epilogue ended with claims the book had already
+withdrawn}
+
+\textbf{The defect.} The epilogue was written before the chapter corrections and
+contradicted them at eleven places. The two largest: \emph{What We've Learned}
+asserted that ``the fractal resonance function $R_f(\alpha,s)$ at specific
+`sacred geometry' values solves all six Millennium Problems'', and closed with
+``These are not speculations. They are mathematical theorems, computationally
+verified.'' Neither is the book's position anywhere else in it.
+
+The rest, each against the chapter that contradicts it: ``Einstein's equations
+are incomplete'' (Chapter~\ref{ch:field-equations}'s Conclusion was corrected to
+the opposite at R8.16); ``Standard cosmology ($\Lambda$CDM) fails where
+consciousness-modified field equations succeed'' (R8.15 withdraws or reduces to
+hypothesis the dark-energy items); ``The Millennium Problems are solved'' a
+second time under \emph{For Mathematics}; ``Computational verification at
+extreme precision (150+ digits) is as rigorous as analytical proof'' --- false
+as method, and the figure itself is withdrawn at R33.1; ``Clinical applications
+achieve 97.3\% accuracy'' (Appendix~\ref{app:clinical} records that none of its
+four items is established and that the statistic cannot reach the bands it was
+read against); ``Audio processing improves by 23\%'' (no study in this book
+measures it); ``Energy conservation is not absolute'' and the dark-energy
+mechanism, asserted as results; ``$D_{\text{universe}} = 2.73 \pm 0.01$'', an
+uncertainty bar with no computation behind it; ``already observed: ANITA
+events'', presenting an unexplained anomaly as confirmation; and, in
+\emph{Personal Reflection}, ``Energy is not conserved \ldots And we can prove it
+mathematically.''
+
+\textbf{Disposition.} Each is corrected at its site, and the lists now sort their
+items into theorem, postulate and conjecture rather than presenting them as one
+kind of thing. Nothing in the $\Omega$-space material was cut: it already sits
+under \emph{What Remains Unknown} and already ends ``The mathematics doesn't
+prove this. But it allows it.'' \emph{The Path Forward}, \emph{For the Next
+Generation} --- which already tells the reader the framework may be wrong ---
+the closing verse and the signature are unchanged.
+
+\subsection*{REP.2 --- the theory is now stated at the close, with its status}
+
+\textbf{Why this was added.} Removing the false claims would otherwise have left
+the book ending on less than it actually proposes. A new section,
+\emph{What the Theory Proposes, and What Is Established}, states the chain the
+book argues --- substrate, distinguishability, emergent locality and spacetime,
+modified gravity, consciousness as a defined quantity --- and then separates its
+links by strength.
+
+\textbf{Established, at full strength.} The substrate UHF $C^*$-algebra
+$\mathcal{T}_\infty = M_{3^\infty}$ is constructed in Lean~4, carries a canonical
+\emph{faithful} tracial state, and is $C^*$-simple --- the Glimm 1960 theorem,
+via a formalized trace-preserving conditional expectation, kernel axioms only and
+zero project axioms. Stated in the words Chapter~\ref{ch:substrate-theorem} uses
+for it, including its own note that this is a self-contained operator-algebra
+result and not a Clay-statement discharge.
+
+\textbf{Rigidity, stated as it is proved.} \texttt{T\_infinity\_rigidity} gives
+uniqueness up to $*$-isomorphism \emph{given} a \texttt{Substrate3Inf} witness.
+It is not an existence proof and not a selection of the base: the ternary tower
+is a hypothesis. The epilogue now says this, in line with R7.23, and says
+explicitly that nothing here shows nature selects base~3.
+
+\emph{Corrected after first filing, 2026-12-24.} The first version of this
+entry, and of the epilogue text it describes, said flatly that ``the framework
+does not explain dark energy''. \textbf{That was wrong, and it was wrong because
+I asserted a negative without reading the project's own notes first.} The
+cosmology note \nolinkurl{COSMOLOGY_DE_DERIVATION_2026-10-11.md} derives
+exponential quintessence, on the zero-gauge branch, from the explicit model
+action now set out in \S\ref{sec:de-reduction} --- \emph{not} from
+Chapter~\ref{ch:field-equations}'s own displayed action, which carries a
+Yang--Mills term that model assumes away --- thawing, strictly non-phantom,
+$w_0 \in [-0.99,\,-0.93]$, landing in the quadrant the survey data prefer --- and
+derives that branch itself from the constraint $d\varphi \wedge F = 0$ rather
+than assuming it. The epilogue now states that result at its proper strength,
+with its three limits beside it. What did \emph{not} change: the same note
+records ``direction only, no significance'', that central-value disagreement is
+reported separately from statistical significance ``which is not claimed'', and
+that the framework predicts a milder deviation than the central values. So the
+withdrawal of any $\Lambda$CDM \emph{outperformance} claim stands --- a grep of
+the project notes finds no such claim to support --- while the withdrawal of the
+derivation itself is retracted. The second correction in the same passage is one
+of framing: general relativity is \emph{modified} here, not refuted, and the
+epilogue now says so before it says anything about what is not demonstrated.
+
+\textbf{Gravity, stated as a postulate.} The closing account now carries the
+modified field equations --- $G_{\mu\nu} + \Lambda_{\text{eff}}(\mathcal{C})
+g_{\mu\nu} = 8\pi G (T_{\mu\nu} + C_{\mu\nu})$ --- and says in terms that they
+are \textbf{postulates of the framework}: not
+consequences of the UHF result, not derived anywhere in the book, and not a
+demonstration that general relativity is incomplete. It records that the one
+machine-checked result bearing on the regime constrains rather than supports it,
+and that the framework claims no $\Lambda$CDM \emph{outperformance}.
+
+
+\emph{Corrected a second time, 2026-12-24, in the same pass that audited
+Chapter~\ref{ch:p-vs-np}.} Three statements in this entry had fallen out of step
+with the text it describes, and one of them contradicted this entry's own
+earlier correction.
+
+\textbf{Which action reduces.} This entry, and the epilogue paragraph it
+describes, said the Chapter~\ref{ch:field-equations} action \emph{reduces} to
+exponential quintessence --- and then conceded three sentences later that the
+chapter's displayed action carries a Yang--Mills term under which the governing
+constraint does not follow. That is announcing the stronger claim first and
+withdrawing it afterwards. Both now name the \emph{model} action of
+\S\ref{sec:de-reduction} at the outset, and the Yang--Mills term is given as the
+\emph{reason} for that scoping rather than as a retraction. No equivalence
+between the two actions is claimed anywhere, and the bridge between them is
+recorded as open.
+
+\textbf{The conservation law is no longer displayed as a co-postulate.} It is
+not one. Given the field equation above with constant $G$, the Bianchi identity
+$\nabla^\mu G_{\mu\nu} = 0$ \emph{forces}
+$\nabla^\mu(T_{\mu\nu} + C_{\mu\nu}) = (8\pi G)^{-1}\nabla_\nu
+\Lambda_{\text{eff}}$. Identifying that right-hand side with the independently
+defined $J^{\nu}_{\text{consciousness}}$ is a separate proposal that this book
+does not derive. The epilogue now displays the forced consequence apart from the
+proposed identification.
+
+\textbf{``Neither explains dark energy nor outperforms $\Lambda$CDM'' was half
+wrong, and this entry had already said so.} The retraction recorded above --- that
+the withdrawal of the \emph{derivation} is itself withdrawn --- was never carried
+into this later sentence, which therefore kept asserting the very claim the
+paragraph above it corrects. The dark-energy half is struck. The
+\emph{outperformance} half stands unchanged: no claim of statistical
+significance is made, the agreement is directional, and the framework predicts a
+milder deviation than the survey central values.
+
+\textbf{On the $w_0$ figures quoted above.} The note \emph{reports} them, from
+sampled integrations rather than as a derived interval, and they are left in
+this entry as a record of what it says. They are no longer printed
+in the epilogue: they come from sampled integrations with particular initial
+conditions, and the $-0.93$ end used $M = 0.287\,M_{\mathrm{Pl}}$, below
+Chapter~\ref{ch:field-equations}'s own slow-roll cutoff of
+$0.345\,M_{\mathrm{Pl}}$. Chapter~\ref{ch:field-equations} carries them with
+their inputs and their regime attached, and now also separates the
+scalar-dominated fixed point from the matter-tracking solution, which the
+earlier text conflated.
+
+\textbf{What would have to happen next}, named rather than implied: a derivation
+of $C_{\mu\nu}$ from the substrate instead of its assumption; a prospective
+prediction computed before it is measured, at a precision that could fail; and
+independent replication of both the formal corpus and the numerics. None of the
+three is done, and the epilogue now closes by saying so.
+
+\subsection*{RF0.13 --- the first pages of the book contradicted the rest of it}
+
+\textbf{Published wording.} The title page: \emph{First Edition}, \emph{2026},
+and \emph{Version 1.0.3 VERIFIED (November 6, 2025)}. The copyright page:
+\emph{Copyright \textcopyright\ 2025 by Pablo Cohen} and \emph{First Edition}.
+The Version History chapter, entire, as written in November 2025.
+
+\textbf{Defect.} Three problems, all of them structural rather than
+mathematical.
+
+First, the identity lines are simply wrong for this volume. This is the second
+revision, not a first edition, and the preface says so in its opening
+sentence. The title page asserted an edition, a year and a version number that
+disagreed with each other and with the book.
+
+Second, the word \emph{VERIFIED} stood as the last line of the title page ---
+the first claim a reader meets --- in a revision whose declared purpose is to
+state what is \emph{not} verified.
+
+Third, and most consequential: \texttt{main.tex} inputs
+\nolinkurl{frontmatter/version_history} at line~13, before the prologue at~16
+and the preface at~18. The Version History is 302 lines of November-2025
+development log carrying no revision marker anywhere, and it closes with
+\emph{``This edition represents not just computational verification but
+mathematical certainty through formal proof checking---the highest standard of
+rigor in 21st-century mathematics.''} Its earlier entries name machine-checked
+proofs of base-3 optimality, the spectral gap separation, the consciousness
+threshold and gauge-group emergence. Those are the four claims the preface
+individually withdraws, and Appendix~\ref{app:lean} concludes
+that of the four, one survives as stated. A referee therefore read roughly
+ninety pages asserting mathematical certainty before reaching the first page
+that withdrew it.
+
+\textbf{Revised to.} \emph{Revision 2} on both the title and copyright pages;
+the copyright year given as 2025, 2026; and the \emph{VERIFIED} line replaced
+by a pointer to the Preface and to this Record. A dated note now heads the
+Version History saying what that chapter is, that its entries are preserved
+unedited because they record what each version claimed at the time, that they
+are not claims of this edition, and where the superseding statements are.
+
+\textbf{Not done.} No entry in the version log is rewritten. The log is
+history; this revision corrects beside it rather than through it.
+
+\subsection*{RF0.14 --- the glossary said the framework solves all six Millennium problems}
+
+\textbf{Published wording.} Three sites in the glossary. The summary entry:
+\begin{quote}
+``\textbf{Millennium Prize Problems:} Six (originally seven) unsolved problems
+in mathematics, with \$1 million prizes from the Clay Mathematics Institute.
+\emph{This framework solves all remaining six.}''
+\end{quote}
+\noindent the \emph{Fractal Resonance Function} entry, closing ``\emph{Different
+values of $\alpha$ solve different mathematical problems}''; and the
+\emph{Sacred Geometry Points} entry, closing ``\emph{Each solves a different
+mathematical problem}''.
+
+\textbf{Defect.} The glossary refutes itself. Sixteen lines below the summary
+entry, the same file states \textbf{Open} for Navier--Stokes (RH.5) and for
+P versus NP (R21.4), and \textbf{Not solved here} for the Riemann Hypothesis
+(R9.21) and for Yang--Mills (R23.6). Four per-problem entries were corrected in
+this revision and the entry that summarises all six was not reached --- the
+same failure of propagation this Record documents elsewhere, here in the one
+file a reader consults for definitions. The two weaker sites repeat the claim
+in the vocabulary of ``solving'' without the count.
+
+\textbf{Revised to.} The summary entry now reads ``\textbf{This book closes none
+of them},'' states that each of the six is a conditional reduction on a named
+open proposition, and points the reader at the per-problem entries. The other
+two sites say that an $\alpha$ is \emph{assigned} to a problem --- the
+glossary's own word, from the P-versus-NP entry ten lines away, which already
+describes ``the two constants the framework assigns to the two classes'' ---
+and the Fractal Resonance Function entry adds that no such assignment closes
+the problem it names.
+
+\subsection*{RF0.15 --- the book's five status labels were used throughout and defined nowhere}
+
+\textbf{Published wording.} No definition appeared anywhere in the book.
+
+\textbf{Defect.} This revision classifies claims under five labels ---
+\textbf{PROVEN}, \textbf{CONDITIONAL REDUCTION}, \textbf{ASSERTED},
+\textbf{EMPIRICAL HYPOTHESIS --- UNTESTED}, and \textbf{REFUTED} /
+\textbf{WITHDRAWN}. Measured across the chapters, appendices, front matter and
+this Record, the five appear \textbf{275} times: \textsc{proven} 77,
+\textsc{asserted} 60, \textsc{refuted} 44, \textsc{withdrawn} 38,
+\textsc{empirical hypothesis} 33, \textsc{conditional reduction} 23 ---
+counted over the manuscript's live files, excluding the editing backups a
+directory-wide search would otherwise sweep in. A reader meeting
+``CONDITIONAL REDUCTION (not a proof)'' in a chapter ledger had nothing to
+consult for what the term commits the book to, and the distinction that matters
+most --- between a verified implication and a verified claim --- was carried
+entirely by the phrase itself.
+
+\textbf{Revised to.} \emph{How to Use This Book} now carries the key, in the
+section \emph{The five status labels}, immediately before \emph{Apparatus}. The
+definitions are those the author drafted for the revision's front matter. The
+\textbf{CONDITIONAL REDUCTION} entry states explicitly that every Millennium
+chapter in this book is of that kind.
+
+\subsection*{RF0.16 --- the contents ran section numbers into their titles}
+
+\textbf{Published wording.} Twenty-six contents entries, among them
+``10.10Summary and Forward Connections'', ``14.13Conclusion'',
+``21.13Conclusion'' and ``35.11Chapter Summary''.
+
+\textbf{Defect.} The manuscript set no contents parameters, so it took the
+book-class default allotment of $2.3$em for a section number in the table of
+contents. At 11pt that is wide enough for ``9.9'' and not for ``20.10'', so in
+every chapter carrying ten or more sections the number printed flush against the
+title. Fourteen chapters were affected: 10, 11, 13, 14, 15, 17, 20, 21, 22, 23,
+30, 31, 32 and 35. No gate reported it, and none could have: the compile
+succeeds, the entries are correct, and the fault is only visible on the page.
+
+\textbf{Revised to.} The preamble widens the section-number box to $3.0$em and
+shifts the subsection and sub-subsection indents to match, because the three
+levels chain --- each level's indent is the previous level's indent plus its
+number width --- and widening one alone would have started subsection numbers to
+the left of where section titles begin. The number widths at the lower two
+levels are unchanged: no three-part number in this manuscript collides.
+
+\subsection*{RF0.17 --- the glossary asserted seventeen claims the book had withdrawn}
+
+\textbf{Published wording.} Seventeen entries. Among them: \emph{``the 78
+resonance states emerge from $H^2$ cohomology groups''}; \emph{``The Timeless
+Field is constructed as a projective limit''}; \emph{``dark matter arises from
+consciousness field fluctuations''}; \emph{``counter-rotating vortices \ldots
+can create energy, violating classical conservation laws''}; \emph{``This
+framework provides the missing quantum foundation that makes GU mathematically
+rigorous''}; \emph{``Riemann zeros correspond to eigenvalues of a self-adjoint
+operator''}.
+
+\textbf{Defect.} The glossary is where a reader goes to find out what this book
+means by its terms, and it was the last place the revision reached. Every
+claim above had already been adjudicated in a chapter and in this Record ---
+R11.13 records that no BRST complex is constructed anywhere, R4.1 that the
+published projective limit is the zero object and the direction was the error,
+RF0.4 that the book contains no dark-matter mechanism at all, R8.6 that nothing
+in the chapter creates energy, RE.5 that nothing establishes Geometric Unity is
+made consistent, R20.7 that the operator is not self-adjoint, RGroth.3 that
+$\mathrm{ch}_2$ never glues --- and in every case the glossary went on stating
+the withdrawn claim flatly, as a definition.
+
+Four of the seventeen were repaired earlier the same day, in RF0.14 and in the
+\emph{Self-Adjoint Operator} entry. Finding those four is what prompted reading
+the remaining fifty-odd entries against the Record, which is how the other
+thirteen were found. The failure is uniform: the corrections were made chapter
+by chapter, and nothing propagated to the summary of the whole.
+
+\textbf{Revised to.} Each entry keeps its general definition --- the
+mathematics of BRST cohomology, of a $C^*$-algebra, of sheaf gluing is not in
+dispute --- and states this book's position in the idiom the corrected entries
+already used: the status in bold, what the book actually offers, and the Record
+entry that adjudicates it. Claims the Record calls false are withdrawn in place.
+Claims the Record narrows to an untested empirical hypothesis are labelled
+\textbf{EMPIRICAL HYPOTHESIS --- UNTESTED}, the label whose key now appears in
+\emph{How to Use This Book} (RF0.15).
+
+\subsection*{RF0.18 --- the chapter summaries outran the chapters}
+
+\textbf{Published wording.} Eighteen sites across twelve chapters: a chapter's
+opening \emph{objectives} block or its closing \emph{Conclusion} asserting or
+promising what the chapter's own body had withdrawn.
+
+\textbf{Defect.} The same failure as RF0.17, one layer out. Corrections were
+made claim by claim inside each chapter, and the two places a reader actually
+reads for what a chapter delivers --- the promise at the front and the summary
+at the back --- were not revisited. Chapter~\ref{ch:timeless-field}'s six-bullet
+summary of what the Timeless Field \emph{is} carried no marker at all, and four
+of its six bullets name content this Record withdraws: the projective limit
+(R4.1), the four forces (R4.10), the spacetime quotient (R4.5), and ``the
+solution to the Millennium Problems'' --- the same sentence repaired in the
+glossary under RF0.14.
+
+This is not a new discovery about the book so much as the remainder of a pass
+the author had already begun: Chapters~\ref{ch:spectral_unity},
+\ref{ch:hydrodynamic} and \ref{ch:geometric_unity} each carry a Record entry
+whose title names this exact failure --- for instance \emph{``the summary
+claimed seven results and a Theory of Everything''}. Twenty-two of the
+thirty-six chapters were checked and found already consistent.
+
+One entry of this Record was itself wrong: R4.8 states that
+``the summary formula box below carries the same marker'', and that box carried
+no marker. It does now.
+
+\textbf{Revised to.} Each site states what the chapter establishes and what it
+does not, in the idiom the corrected chapters already use, and carries the
+marker of the entry that adjudicates it. Two sites with more than one available
+reading were deliberately left as published and are named here rather than
+guessed at: Chapter~\ref{ch:substrate-theorem}'s phrase ``its \textbf{PROVEN}
+content --- the UHF substrate and its rigidity'', which reads either as an
+existence claim or as a contrast between proven and empirical content; and
+Chapter~\ref{ch:consciousness-quantification}'s cross-species threshold
+sentence, which that chapter's own research problems contradict but no Record
+entry adjudicates.
+
+\subsection*{RF0.19 --- the remainder of the summary pass}
+
+\textbf{Published wording.} Twelve further sites in chapter objectives,
+conclusions and summary boxes, across seven chapters.
+
+\textbf{Defect.} RF0.18 corrected the eighteen most consequential findings of a
+sweep that covered all thirty-six chapters and left the rest standing, which is
+the same partial propagation this Record documents everywhere else --- committed
+this time by the revision rather than by the first edition. The twelve are
+listed with the entry that adjudicates each:
+
+\begin{itemize}
+\item Chapter~\ref{ch:timeless-field}'s \emph{Essential Formulas} box states the
+consciousness threshold over this chapter's trace-ratio form. The Haar measure
+that form averages against is not constructed (R4.11), and the threshold belongs
+to the entanglement form rather than to this one (R6.4).
+\item Chapter~\ref{ch:peixoto}'s summary read Smale's instability as
+consciousness-mediated; it holds whether or not anything in the system is
+conscious (R5.7). Its \emph{Deep Answer} box ran the dimension dial over the
+fractal dimension $D = 2.73$, which is not a point on that dial --- the dial is
+over topological dimension, and the chapter body had already been rewritten
+accordingly (R5.5). The box was not.
+\item Chapter~\ref{ch:consciousness} carried four: that $\text{ch}_2$ is
+``an objective, computable measure that distinguishes conscious from mechanical
+systems'' (R6.4, R6.6); a \emph{Critical Threshold} boxed beside three different
+$\text{ch}_2$ formulas as though one threshold governed all of them, one of
+which is capped at $\tfrac12$ and satisfies it for no real matrix (R6.4, R6.1);
+a Chern--Weil theorem said to \emph{establish} $0.95$ when the value is its input
+(R6.2); and a status marker reading \emph{Proven (mathematically)} (R6.1, R6.3,
+R6.7).
+\item Chapter~\ref{ch:solutions-dynamics}'s conclusion reported the screened
+metric as accomplished; the record had already downgraded it to a declared
+hypothesis (R13.2).
+\item Chapter~\ref{ch:operator-theory}'s objectives and conclusion both present
+the consciousness operator as a working tool; its carrier does not exist and the
+gap propagates to everything built from it (R17.16).
+\item Chapter~\ref{ch:p-vs-np}'s \emph{Status} line claimed rigorous foundations;
+one of its two central operators is not a defined operator and the other's
+positivity clause was struck (R21.14, R21.15).
+\item Chapter~\ref{ch:navier-stokes}'s objectives promised to \emph{discover}
+configurations that prevent singularities; the record labels that mechanism a
+framework reading (R22.5).
+\end{itemize}
+
+\textbf{Revised to.} Each site now states what the chapter establishes and what
+it does not, carrying the marker of the entry that adjudicates it. The two sites
+named in RF0.18 as having more than one available reading are still left as
+published, and are still not guessed at.
+
+\subsection*{RF0.20 --- there are seven Clay Millennium Problems, not six}
+
+\textbf{Published wording.} ``The framework is addressed to problems ordinarily
+treated as unrelated: the six Clay Millennium Problems, the cosmological
+constant discrepancy, \ldots''
+
+\textbf{Defect.} The Clay Mathematics Institute named \emph{seven} Millennium
+Prize Problems. Six are unsolved; the Poincar\'e Conjecture was settled by
+Perelman and the prize awarded in 2010. The distinction is not pedantry in this
+book, because Poincar\'e is the one settled anchor the whole construction rests
+on --- $\alpha_{\text{Poincar\'e}} = 1$ is the single empirical input from which
+the Perelman-anchored route runs. A sentence that counts the Clay problems as
+six silently writes the anchor out of the set it anchors. The book's own idiom
+is already correct elsewhere: Chapter 34A reads ``six unsolved Clay Millennium
+Problems''.
+
+\textbf{Revised to.} ``the six \emph{unsolved} Clay Millennium Problems'',
+matching Chapter 34A. The count of problems the framework addresses is
+unchanged; what is added is why it is six and not seven.

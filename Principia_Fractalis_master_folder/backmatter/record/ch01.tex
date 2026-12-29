@@ -1,0 +1,562 @@
+\section*{Chapter 1 --- The Magic of Three}
+
+\subsection*{R1.1 --- ``the most compact representation'' (figure caption)}
+
+\textbf{Published wording.} \emph{The number 27 represented in different bases.
+Notice how base-3 (ternary) gives the most compact representation: just
+``1000''. This compactness is one reason why base-3 is mathematically elegant.}
+
+\textbf{Defect.} False as stated. In base 3, $27 = 1000$, four digits; it is
+$33$ in base 8, $27$ in base 10 and $1\mathrm{B}$ in base 16 --- two digits
+each --- and a single digit in base 60. Base 3 gives the \emph{longest} of
+these, not the shortest. The ``elegance'' inference rested on the false premise
+and went with it.
+
+\textbf{Revised to.} The true and more useful observation: a leading $1$
+followed by zeros is the signature of an exact power of the base, which is what
+$27 = 3^3$ exhibits.
+
+\subsection*{R1.2 --- $D_3(n) \equiv n \pmod 3$ was false}
+
+\textbf{Published theorem.} \emph{Modular Property. For any
+$n \in \mathbb{N}$: $D_3(n) \equiv n \pmod 3$.}
+
+\textbf{Published proof, final step, verbatim.}
+\begin{quote}
+But also:
+$$D_3(n) = \sum_{k=0}^{m} d_k \equiv d_0 \pmod{3}$$
+Therefore $D_3(n) \equiv n \pmod{3}$.
+\end{quote}
+
+\textbf{Defect.} The step discards $\sum_{k \ge 1} d_k$, which need not be
+divisible by 3, so it does not follow; and the conclusion is false.
+Counterexample: $n = 4 = 11_3$, so $D_3(4) = 2$ while $4 \equiv 1 \pmod 3$.
+
+\textbf{Published remark, verbatim.} \emph{Theorem 1.x shows that $D_3(n)$
+contains the same information as $n \bmod 3$, but with additional fractal
+structure. This generalizes the classical ``casting out nines'' divisibility
+rule.} Both sentences inherit the error: $D_3(n)$ does not carry $n \bmod 3$,
+and the base-3 analogue of casting out nines is a statement about $n \bmod 2$.
+
+\textbf{Revised to.} $n \equiv d_0 \pmod 3$ --- the last base-3 digit alone,
+which is the first half of the published proof and is correct as given. The
+digit-\emph{sum} congruence in base $b$ is modulo $b-1$, so in base 3 it
+governs $n \bmod 2$, which is this chapter's own parity rule. The summary item
+and the surrounding remark were corrected to match.
+
+\subsection*{R1.3 --- the Cantor dimension is proved, and is the only thing here that is}
+
+The chapter cites $\log 2/\log 3$ for the Cantor set's Hausdorff dimension.
+Since 2026-08-05 it is a theorem of this project's own corpus, which is worth
+one sentence in the text because it is the only claim in Chapter 1 with a
+machine proof behind it.
+
+\textbf{Verified for this revision, from the source and not from a header:}
+\nolinkurl{PF/CantorFunction_r207.lean} line 	extbf{666} declares
+\texttt{theorem dimH\_cantorSet : dimH cantorSet = ENNReal.ofReal (Real.logb 3 2)}
+--- this revision first recorded line 687, which was wrong, and the
+number is corrected here against the file on 	exttt{origin/master};
+\texttt{\#print axioms dimH\_cantorSet} is present at that line. The file
+carried exactly one occurrence of the string \texttt{sorry}, in the
+docstring sentence asserting its absence, and after the hygiene rewrite of
+2026-12-19 (which renamed those notes so that a reviewer's
+\texttt{grep} returns only genuine occurrences) it carries none. The
+compiled olean exists, and the module is imported at
+\texttt{PF.lean} line 1076, so it lies inside the gated build closure. The
+axiom audit for the arc is recorded in
+\nolinkurl{codex/FRACTAL_DIMENSION_2026-08-05.md}, which reports only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} and no
+\texttt{sorryAx}. The \texttt{\#print axioms} directive was not re-executed for
+this revision because the toolchain was held by a running build; the evidence
+above is the audit record plus the compiled artefact.
+
+\textbf{The verification report the first pass bolted into the chapter body is
+reproduced here in full, unaltered:}
+
+\begin{quote}
+\par\medskip\noindent \textbf{Verification update (2026-08-05): the Hausdorff dimension of the
+Cantor set is now kernel-certified (arc r205--r209).}
+The value $\log 2/\log 3$ quoted informally in this chapter --- and in the
+box-counting remark of Section~\ref{sec:digital-sum-patterns} --- is, for the Cantor
+set itself, now a machine-checked theorem rather than a citation. The record
+is \nolinkurl{codex/FRACTAL_DIMENSION_2026-08-05.md}. Every result below is
+Lean~4 with axioms exactly $[\texttt{propext}, \texttt{Classical.choice},
+\texttt{Quot.sound}]$, no \texttt{sorry}, no \texttt{native\_decide}, no
+project axioms.
+
+\begin{itemize}
+\item \textbf{The Moran/Falconer upper bound (r205).} A general covering
+engine \nolinkurl{dimH_le_of_bounded_covers}, with no dynamics in it, and
+above it the classical iterated-function-system bound: for a bounded set
+covered by the images of its contracting Lipschitz branches,
+$\sum_j \mathrm{Lip}(\varphi_j)^d \le 1$ implies $\dim_H \le d$. mathlib has
+\texttt{dimH} but no IFS, Moran, or thermodynamic-formalism theory at the pin;
+that layer was built here.
+\item \textbf{The mass distribution principle and H\"older transfer (r206).}
+\nolinkurl{le_dimH_of_massDistribution} restates mathlib's
+\texttt{le\_hausdorffMeasure} with a constant, and
+\texttt{le\_dimH\_of\_holder\_surj} gives $r \cdot \dim_H F \le \dim_H E$ for a
+H\"older-$r$ surjection $E \to F$. The arithmetic identity
+$(1/3)^{\log_3 2} = 1/2$ makes the Moran sum for the Cantor set exactly $1$,
+so the upper bound sits precisely at the classical value, with no slack.
+\item \textbf{The result (r207).}
+\[
+\texttt{dimH\_cantorSet} \;:\; \dim_H(\mathcal{C}) = \log_3 2
+\approx 0.63092975357,
+\]
+on mathlib's own \texttt{cantorSet}. To our knowledge the Hausdorff dimension
+of the Cantor set --- of any nontrivial fractal --- had not previously been
+formalized in a proof assistant. The lower half required the \emph{Cantor
+function}, which mathlib does not have; it is constructed here as a
+telescoping sum of clamped approximants, proved continuous, monotone, and to
+satisfy both functional equations, then shown globally H\"older with exponent
+$\log_3 2$, and its image proved to be exactly $[0,1]$. The whole argument is
+measure-free: no Cantor--Lebesgue measure, no Frostman lemma, no product
+measures. A side result mathlib also lacks, $1 \in \mathcal{C}$, was proved
+along the way.
+\item \textbf{Certified enclosures for the continued-fraction sets
+(r208, r209).} For $E_K$, the set of reals in $[0,1]$ whose continued-fraction
+digits are all at most $K$, the branches are M\"obius rather than
+similarities, so the dimension is the root of no finite Moran equation and
+only enclosures are available. Level-2 refinement gives the upper bounds, and
+a Bernoulli weighted-address map --- built by the same clamped-telescoping
+technique as the Cantor function, with no measure constructed --- gives the
+lower bounds:
+\[
+0.54 \le \dim_H(E_3) \le 0.77,
+\qquad
+0.39 \le \dim_H(E_2) \le 0.58 .
+\]
+\end{itemize}
+
+\noindent \textbf{What is not proved.} The Gauss enclosures do not close. The
+true values, $\dim_H(E_3) = 0.7056609$ and $\dim_H(E_2) = 0.5312805$
+(Jenkinson--Pollicott), lie strictly inside the certified intervals, and the
+certified endpoints must not be quoted as approximations to them. Closing the
+gap requires the equilibrium state --- Ruelle--Perron--Frobenius theory, which
+exists in no proof assistant --- and that work is not started. Nothing in this
+arc bears on the framework's wider claims: it is a dimension computation for
+two specific self-similar sets, and it says nothing about $D_3(n)$, whose
+box-counting statement above remains a citation.
+\end{quote}
+
+\textbf{The priority sentence, checked 2026-12-19, and what it may now say.}
+The reproduction above is the August 2026 report as written, and one of its
+sentences --- ``To our knowledge the Hausdorff dimension of the Cantor set
+--- of any nontrivial fractal --- had not previously been formalized in a
+proof assistant'' --- is \textbf{true of its own date and false in the present
+tense}. It is left unaltered above because that block is a historical
+reproduction; this note is the correction, and no sentence of this edition
+makes the claim in the present tense.
+
+\emph{The priority itself stands, and is dated and public.} The declaration
+was pushed in commit \texttt{f927e54a}, committer date
+\textbf{2026-08-06T02:02:45Z}, to the public repository
+\nolinkurl{FractalDevTeam/Principia-Fractalis}; the commit message carries the
+priority sentence, so the disclosure is timestamped by a third party.
+\texttt{dimH\_cantorSet} is at \nolinkurl{PF/CantorFunction_r207.lean:666}.
+
+\emph{What has appeared since, in date order.} An independent Lean~4
+formalisation of the same statement --- together with the symmetric Moran case
+$\dim_H(\mathcal{C}_a) = \log 2/\log a^{-1}$ --- was committed by Sascha
+Troscheit, a fractal-geometry researcher, at
+\nolinkurl{sascha2718/lean-geometric-measure-theory},
+\nolinkurl{GeometricMeasureTheory/Hausdorff/CantorSets.lean}, first commit
+\textbf{2026-09-16}, which is \textbf{42 days} after this one. Also since:
+homogeneous Moran sets with a Frostman lower-bound stack
+(\nolinkurl{123yhxie-a11y/moran-lean}, 2026-09-08); the exact Hausdorff and
+box dimensions of the Sierpi\'nski gasket (2026-09-22, with
+\texttt{arXiv:2609.30235}); a Rocq port of Federer (2026-11-02); and
+\nolinkurl{google-deepmind/formal-papers} (2026-12-04), which contains both
+\texttt{dimH\_cantorSet} and a full iterated-function-system library with
+Moran's equation and the Mauldin--Urba\'nski pressure formula. On the evidence
+assembled, this remains the \emph{first} such formalisation, by those 42 days
+--- but a submission must say ``first, in August 2026'' and not ``not
+previously'', because the second form is now false and a referee's first
+search returns Troscheit.
+
+\emph{What is unchanged.} \textsc{Mathlib} master at 2026-12-19 still computes
+\textbf{no} fractional dimension anywhere: \texttt{dimH} occurs in two files,
+\texttt{logb 3 2} and \texttt{log 2 / log 3} are absent tree-wide, and there
+are no hits for Moran, Hutchinson, IFS or self-similar.
+\texttt{CantorSet.lean} states \nolinkurl{cantorSet_eq_union_halves} --- the
+self-similarity identity itself --- and draws no dimension from it.
+Box-counting dimension (PR \#42041) and the Frostman mass-distribution
+principle (PR \#43599) are open and unmerged. And
+\nolinkurl{Mathlib.Analysis.SpecialFunctions.CantorFunction} \textbf{does not
+exist and never has}: the only \texttt{cantorFunction} in \textsc{Mathlib} is
+\texttt{Cardinal.cantorFunction} in \nolinkurl{Mathlib/Analysis/Real/Cardinality.lean},
+a different object on $\mathbb{N} \to \mathrm{Bool}$ whose headline property is
+injectivity --- which the devil's staircase provably lacks. The sentence
+``which mathlib does not have'' therefore stands unweakened.
+
+\emph{What this arc does not establish, and must not be read as.} r205 is an
+\emph{upper}-bound Moran/Falconer covering engine
+(\nolinkurl{dimH_le_of_bounded_covers}), with a separate lower-bound address
+engine in r209/r210. There is no sharp Moran equality under the open set
+condition here and no attractor is constructed, so no general Moran priority
+is claimed --- only the dimension of the specific sets named above.
+
+\emph{A second undated absence claim in the same reproduction.} The quoted
+report also says the equilibrium state needed to close the Gauss enclosures
+--- Ruelle--Perron--Frobenius theory --- ``exists in no proof assistant''.
+That is the same undated past-tense construction as the sentence above and
+carries the same exposure. It was re-checked on 2026-12-19 against
+\textsc{Mathlib} master, where there are zero occurrences of Moran,
+Hutchinson, iterated function systems, self-similar sets or
+thermodynamic formalism, and against the Isabelle AFP, Rocq, HOL~Light,
+Mizar, Metamath and PVS, none of which carry the theory either; Isabelle and
+HOL~Light have no Hausdorff measure at all. The claim therefore held on that
+date. It should nonetheless be written as ``as of December 2026'' wherever it
+is repeated, because an absence claim about a live research area decays, and
+the Cantor sentence above shows how quickly: it was overtaken in six weeks.
+
+\subsection*{R1.4 --- the growth examples were asymptotics, not maxima}
+
+\textbf{Published wording.} \emph{$n = 1000 \Rightarrow \max D_3 \approx 13$};
+\emph{$n = 1{,}000{,}000 \Rightarrow \max D_3 \approx 25$.}
+
+\textbf{Defect.} Both are $2\log_3 n$ rounded, i.e.\ the asymptotic law stated
+immediately above them, not the maximum the line claims to give. The maximum is
+exact: $\max_{m \le n} D_3(m) = 2\lfloor \log_3 n \rfloor$, attained by the
+all-$2$s numeral. At $n = 1000$ that is $2222222_3 = 728 \le 1000$ with digit
+sum $12$; at $n = 10^6$ it is twelve $2$s, $531440 \le 10^6$, digit sum $24$.
+
+\textbf{Revised to.} $12$ and $24$, written as exact maxima. (The first
+revision pass corrected $25 \to 24$ and left $13$ standing, which was
+inconsistent.)
+
+\subsection*{R1.5 --- the $\alpha$ preview}
+
+\textbf{Published wording.} \emph{$\alpha = 1/2$: Connects to Riemann
+Hypothesis; $\alpha = \phi$ (golden ratio): Connects to Hodge conjecture;
+$\alpha = e$: Connects to Yang-Mills mass gap.}
+
+\textbf{Defect.} Two of the three values disagree with the framework's own
+$\alpha$ table, which has $\alpha_{\mathrm{RH}} = 3/2$ and
+$\alpha_{\mathrm{YM}} = 2$. ``Encode'' also overstates the relation: the
+$\alpha$ values are empirical anchors --- for $\alpha_{\mathrm{RH}}$,
+explicitly an asserted reading from a hardware run, not derived from the
+substrate --- so the preview promises a derivation the book does not contain.
+
+\textbf{Revised to.} $3/2$, $\varphi$, $2$, with ``associated with'' in place
+of ``encode'' and the word \emph{hypothesis} in the sentence.
+
+\subsection*{R1.6 --- a placeholder for a figure that already existed}
+
+The published text contains a prose placeholder --- \emph{[Figure 1.4: Plot of
+$D_3(n)$ \ldots]} followed by a bulleted description of what the figure
+``would show'' --- for a figure that is already drawn earlier in the same
+chapter as \texttt{fig:fractalstaircase}. Replaced by a reference to it.
+
+\subsection*{R1.8 --- withdrawn passages of this chapter, reproduced in full}
+
+Three passages of published text were dropped in an earlier pass of this
+revision and survive in neither place that could hold them: the revised chapter
+does not carry them, and no entry above quotes them. This edition's rule is that
+corrections are collected here in full and the text keeps a small marker
+pointing back, so a passage that exists nowhere at all is a defect in the
+revision and not in the published book. All three follow in their published
+wording, each with the entry that withdrew it and what that entry found. None is
+reinstated above the line; the corrections stand as made. The passage that
+opened a numbered environment has its delimiters shown as literal text, so
+reproducing it here adds no second example and no duplicate label.
+
+\begin{quote}
+\verb|\begin{example}[Running the Code]|
+
+When you run this code, you'll find:
+\begin{itemize}
+\item Maximum value grows logarithmically (roughly $\log_3(n)$)
+\item Minimum value is always 1 (at powers of 3)
+\item There's no simple period—the pattern is fractal, not periodic
+\end{itemize}
+
+\verb|\end{example}|
+\end{quote}
+
+\noindent\emph{The worked example that follows the chapter's Python listing,
+with the first of its three findings as published. R1.4 withdrew ``roughly
+$\log_3(n)$'' for the reason it withdrew the two worked figures a few pages
+later: the line gives the asymptotic law where it promises the maximum, and the
+maximum is exactly $2\lfloor \log_3 n \rfloor$ --- twice the stated rate. The
+other two findings in the list are untouched and still stand in the chapter.}
+
+\medskip
+
+\begin{quote}
+\begin{center}
+\textit{[Figure 1.4: Plot of $D_3(n)$ for $n = 1$ to 81, showing self-similar structure]}
+
+\textit{[This figure would show:]}
+\begin{itemize}
+\item \textit{X-axis: $n$ from 1 to 81}
+\item \textit{Y-axis: $D_3(n)$ from 0 to 8}
+\item \textit{The characteristic "fractal staircase" pattern}
+\item \textit{Annotations showing the three main "blocks" that repeat}
+\end{itemize}
+\end{center}
+\end{quote}
+
+\noindent\emph{The figure placeholder in full, bullets included. R1.6 records
+that the figure being asked for is already drawn earlier in the same chapter as
+\texttt{fig:fractalstaircase}; the placeholder became a reference to it, and the
+bulleted description of what the figure ``would show'' went out with the
+placeholder it described.}
+
+\medskip
+
+\begin{quote}
+\textbf{Key Insights:}
+\begin{itemize}
+\item The function $R_f(\alpha, s)$ generalizes the Riemann zeta function $\zeta(s)$ (which corresponds to $\alpha = 0$)
+\item Different values of $\alpha$ encode different mathematical structures:
+  \begin{itemize}
+  \item $\alpha = 1/2$: Connects to Riemann Hypothesis\index{Riemann Hypothesis}
+  \item $\alpha = \phi$ (golden ratio): Connects to Hodge conjecture\index{Hodge conjecture}
+  \item $\alpha = e$: Connects to Yang-Mills mass gap\index{Yang-Mills theory}
+  \end{itemize}
+\item The fractal structure of $D_3(n)$ (Section 1.4) is what allows $R_f(\alpha, s)$ to exhibit resonance at critical values
+\end{itemize}
+\end{quote}
+
+\noindent\emph{The ``Key Insights'' list of the Chapter~\ref{ch:resonance}
+preview, with its three $\alpha$ assignments. R1.5 withdrew two of the three as
+disagreeing with the framework's own table, which carries
+$\alpha_{\mathrm{RH}} = 3/2$ and $\alpha_{\mathrm{YM}} = 2$, and withdrew
+``encode'' along with them: the $\alpha$ values are empirical anchors, so the
+word promised a derivation from $D_3$ that the book does not contain.}
+
+\medskip
+
+\subsection*{R1.12 --- the digit sum of $2\cdot 3^k-1$ was one too low}
+
+\textbf{Published wording.} \emph{Show that $D_3(2 \cdot 3^k - 1) = 2k$ for all
+$k \geq 1$.}
+
+\textbf{Defect.} In base $3$, $2\cdot 3^k-1$ is a leading $1$ followed by $k$
+twos, so its digit sum is $1+2k$. Checked for $k = 1,\ldots,7$: $5 = (12)_3$
+gives $3$; $17 = (122)_3$ gives $5$; $53 = (1222)_3$ gives $7$; and so on
+through $4373 = (12222222)_3$, which gives $15$. The printed value is never
+attained.
+
+\textbf{Revised to.} $D_3(2\cdot 3^k - 1) = 2k+1$.
+
+
+\subsection*{R1.7 --- verification status of this chapter}
+
+The substance is now a single line in the chapter: Chapter 1's number theory is
+classical and proved in the text, and is not part of this project's Lean
+corpus; the sole exception is R1.3. The status block the first pass bolted into
+the chapter body is reproduced here in full, unaltered:
+
+\begin{quote}
+\par\medskip\noindent \textbf{Verification status (2026-07-23).}
+Per the per-chapter verification protocol, the status of this chapter's principal claims:
+\begin{itemize}
+\item \textbf{STANDARD MATHEMATICS} --- the scaling law $D_3(3^k n) = D_3(n)$ (Theorem~\ref{thm:d3-scaling}), the recursive/addition identities, and the base-$b$ digit-sum congruence $n \equiv D_b(n) \pmod{b-1}$ with its base-3 parity specialization (Theorem~\ref{thm:digital-sum-modular}, Theorem~\ref{thm:parity-rule}) are classical elementary number theory. The proofs given here are correct and complete; they are ``standard-by-reference'' rather than part of the project's Lean~4 kernel corpus, which formalizes the operator-algebra substrate (Chapter~\ref{ch:timeless-field}), not base-3 digit arithmetic.
+\item \textbf{STANDARD MATHEMATICS} --- the self-similar/``fractal'' description of $D_3(n)$ and its logarithmic growth $\max_{m\le n} D_3(m)\sim 2\log_3 n$ are elementary consequences of the base-3 representation; the fractal language is descriptive, not a claim requiring machine verification.
+\item \textbf{ASSERTED (framework interpretation)} --- the previewed claim that $D_3$ is the ``seed'' of a resonance function that ``solves the Millennium Problems'' is a thesis about later chapters, not a result of this chapter; its status is treated where those claims are made (see the corresponding chapters' verification ledgers).
+\end{itemize}
+\end{quote}
+
+\medskip
+
+\subsection*{R1.9 --- the box-counting dimension $\log 2/\log 3$ was the Cantor set's, attached to the wrong object}
+
+\textbf{Published wording, verbatim} (the \textsf{Fractal Dimension} advanced
+box of Section~\ref{sec:digital-sum-patterns}):
+\begin{quote}
+\emph{The sequence $\{D_3(n)\}_{n=1}^{\infty}$ exhibits fractal behavior with a
+well-defined Hausdorff dimension. The growth rate satisfies:}
+$$\max_{1 \leq n \leq 3^k} D_3(n) = 2k$$
+\emph{This logarithmic growth is characteristic of fractals. The box-counting
+dimension can be computed as:}
+$$\dim_{\text{box}}(\{(n, D_3(n))\}) = \frac{\log 2}{\log 3} \approx 0.631$$
+\emph{This relates to the Cantor set, another base-3 fractal structure. For
+details, see Mandelbrot and Falconer.}
+\end{quote}
+
+\noindent Every line above was checked character for character against the
+published file
+\nolinkurl{Principia_Fractalis_FINAL_PUBLICATION_2025-11-08/chapters/ch01_numbers.tex};
+the only departure is that the two \texttt{{\textbackslash}cite} keys of the
+last sentence are rendered here as the authors' names.
+
+\textbf{Defect.} Three claims, of which one is true and two are not.
+
+\emph{The growth rate is correct.} $\max_{1 \le n \le 3^k} D_3(n) = 2k$ was
+checked for $k = 1, \ldots, 12$ against $D_3$ computed digit by digit, with no
+discrepancy; it is attained at $n = 3^k - 1$, all of whose $k$ ternary digits
+are $2$. It is retained.
+
+\emph{The Hausdorff claim is false as stated.} $\{(n, D_3(n)) : n \in
+\mathbb{N}\}$ is a countable set, and by countable stability of Hausdorff
+measure every countable set has Hausdorff dimension $0$. The dimension is
+``well-defined'' only in the sense of being zero, which is not what the
+sentence conveys.
+
+\emph{The box-counting value is the Cantor set's, not this graph's.} It was
+measured, with one box-counter applied to three sets so that the instrument
+checks itself:
+
+\begin{center}
+\begin{tabular}{lr}
+\hline
+set & box-count slope \\
+\hline
+Cantor set (base-3 digits avoiding 1), $3^{13}$ points & $0.63093$ \\
+graph $\{(n, D_3(n))\}$, $n < 3^{13}$ & $1.03095$ \\
+graph, correlation dimension (4000-point sample) & $1.06965$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\noindent The same counter returns $\log 2/\log 3 = 0.630930$ on the Cantor set
+to five decimal places --- so the counter is sound --- and does not return it on
+the graph of $D_3$ at any scale from $3^{1}$ to $3^{12}$. The figure $0.631$
+belongs to the Cantor set, which this chapter already discusses correctly in
+Section~\ref{subsec:cantor-connection} and which R1.3 records as the one
+machine-proved statement in the chapter. The sentence ``this relates to the
+Cantor set'' is where the number came from; it was carried across to a
+different set.
+
+\textbf{Revised to.} The box retains the growth rate with its proof, is
+retitled \textsf{Growth Rate}, and states plainly that no fractal dimension is
+attached to $\{D_3(n)\}$: the graph is countable, hence of Hausdorff dimension
+$0$, and $\log 2/\log 3$ is the Cantor set's. No replacement dimension is
+asserted for the graph. The measured slope near $1$ above is a coarse-scale
+figure for a finite point set and is reported here as evidence against $0.631$,
+not as a value to put in its place. Where a dimension genuinely does arise from
+$D_3$ it is derived in R1.11.
+
+\textbf{Kept deliberately.} The bullet ``this logarithmic growth is
+characteristic of fractals'' survives in \emph{Fractal Dimension (Informal)},
+where it is offered as description rather than as a dimension and is not false.
+Only the box's version went, because there it introduced a numerical claim that
+did not follow from it.
+
+\medskip
+
+\subsection*{R1.10 --- a computed figure for the self-similarity}
+
+\textbf{Added, nothing removed.} Section~\ref{sec:fractal-structure} carried one
+hand-drawn Ti\emph{k}Z staircase, \nolinkurl{figures/ch01_fractal_staircase}
+(Figure~\ref{fig:fractalstaircase}). It is unchanged and still typeset. A second
+figure now follows it, \nolinkurl{figures/fractal/d3_staircase_hires.png}
+(Figure~\ref{fig:d3-staircase-computed}), generated from the definition by
+\nolinkurl{tools/make_fractal_figures.py}: $D_3$ on all $3^5$ integers
+below $3^5$, then the three blocks of length $3^4$, each shifted down by its own
+leading digit and drawn on a single axis.
+
+\textbf{Why a second figure rather than a redrawing.} The published figure
+asserts self-similarity and asks the reader to accept it. The computed figure
+exhibits it: the three shifted blocks are plotted over one another and the
+largest difference between any two of them, across all $3^4$ points, is
+\textbf{$0$} --- printed on the figure itself. The recurrence used to build the
+array was additionally checked against $D_3$ computed by repeated division at
+300 random points, with no disagreement.
+
+\medskip
+
+\subsection*{R1.11 --- where a fractal dimension actually comes from}
+
+\textbf{Added to Section~\ref{subsec:fractal-dimension}}, as the repair
+promised by R1.9: having removed a dimension that was not there, the revision
+states the one that is. Every step follows from the chapter's
+\emph{Addition Property}, Theorem~\ref{thm:d3-addition}, already proved there.
+(Not Theorem~\ref{thm:d3-self-similarity}, the \emph{Self-Similarity Property}
+$D_3(3^k n) = D_3(n)$, which is the scaling law and is weaker than what the
+derivation needs; a first draft of this entry cited it and was corrected.)
+
+\textbf{The derivation, in full.} Because the base-3 digits of $a$ and of
+$r < 3^m$ sit in disjoint positions, $D_3(a\cdot 3^m + r) = D_3(a) + D_3(r)$,
+which is Theorem~\ref{thm:d3-addition} verbatim.
+Summing $x^{D_3(n)}$ over the three leading digits factors the sum, giving
+$\sum_{n<3^K} x^{D_3(n)} = (1+x+x^2)^K$. Setting $x = e^{i\pi\alpha}$ and
+writing $S_m = \sum_{n<m} e^{i\pi\alpha D_3(n)}$, $c = 1+x+x^2$, the same
+decomposition gives $S_{3^K} = c^K$ and
+$S_{j\cdot 3^K + r} = S_{j\cdot 3^K} + x^{j} S_r$. Dividing by $c^{K+1}$
+exhibits the normalised path as the union of three copies of itself under
+$f_j(z) = ((1 + \cdots + x^{j-1}) + x^{j} z)/c$. Since $|x| = 1$ these are
+similitudes of one common ratio $1/|c| = 1/|1+2\cos\pi\alpha|$, and
+$f_j(1) = f_{j+1}(0)$, so the pieces join and the limit is a continuous curve.
+Moran's equation then gives similarity dimension
+$\log 3/\log|c| = 1/\sigma(\alpha)$.
+
+\textbf{Numerically checked before it was written.} Over
+$\alpha \in \{0,\allowbreak 0.1,\allowbreak 0.2,\allowbreak 0.2718,\allowbreak 0.3806,\allowbreak 0.5,\allowbreak 0.9,\allowbreak 1.3,\allowbreak 1.75,\allowbreak 2/3\}$ and
+$K \le 9$: the concatenation law had \textbf{0} violations in 20{,}000 random
+trials; $|S_{3^K} - c^K| \le 3.9\times 10^{-10}$; the three-copy relation held
+to $1.3\times 10^{-9}$; and $\log 3/\log|c|$ agreed with $1/\sigma$ to
+$2.2\times 10^{-16}$, machine precision.
+
+\textbf{What is \emph{not} claimed, stated in the chapter and repeated here.}
+The maps contract only for $\sigma > 0$, so for $\sigma \le 0$ there is no
+attractor. The curve lies in the plane only for $\sigma \ge 1/2$, the threshold
+falling at $\alpha = 0.380718\ldots$ where $|c| = \sqrt{3}$. And the similarity
+dimension equals the Hausdorff dimension only under the open set condition,
+which is \textbf{not} established here; absent it, Moran's value is an upper
+bound. The general Moran/Falconer covering bound
+\nolinkurl{dimH_le_of_bounded_covers} is machine-checked in this project's
+corpus (arc r205, recorded at R1.3); these particular curves are not, and the
+text says so.
+
+\textbf{Figures.} \nolinkurl{figures/fractal/phase_walk_attractors_hires.png}
+(Figure~\ref{fig:phase-walk-attractors}), the path at six values of $\alpha$
+over all $3^{11} = 177{,}147$ steps, and
+\nolinkurl{figures/fractal/phase_walk_3d_hires.png}
+(Figure~\ref{fig:phase-walk-3d}), the same path in three dimensions at
+$\alpha = 1/3$ beside $\sigma(\alpha)$. In both, the closed form
+$|S_{3^K}| = |1+2\cos\pi\alpha|^K$ was recomputed against the summed path in
+every panel; the largest disagreements were $9.0\times 10^{-9}$ and
+$1.1\times 10^{-11}$ respectively, and both are printed on the figures.
+
+\textbf{Two exact values worth recording, and nothing inferred from them.} At
+$\alpha = 1/3$, $\cos(\pi/3) = 1/2$, so $|c| = 2$ exactly and the Moran value
+is exactly $\log_2 3 = 1.5849625\ldots$. And $\sigma(\alpha) = 0$ exactly at
+$\alpha = \tfrac12, 1, \tfrac32$, these being the only points of $[0,2)$ where
+$|1 + 2\cos\pi\alpha| = 1$. Both are elementary consequences of
+$\sigma = \log_3|1+2\cos\pi\alpha|$. They are recorded as arithmetic. No
+connection is drawn here between them and any $\alpha$ value appearing
+elsewhere in the book.
+
+\textbf{A figure generated and deliberately not used.}
+\nolinkurl{figures/fractal/d3_generating_identity.png} plots both sides of
+$\sum_{n<3^K} x^{D_3(n)} = (1+x+x^2)^K$, summed independently, agreeing to
+$1.5\times 10^{-11}$. It is not typeset in Chapter 1, whose text states the
+identity in one line and does not need a page for it; it is left in the
+repository for the resonance chapter, where the phase sums are the subject.
+
+\subsection*{R1.13 --- the digital-root exercise computed $D_3(100)$ wrongly and asked for the wrong invariant}
+
+\textbf{Published wording.} \emph{For example, $DR_3(100) = DR_3(D_3(100)) =
+DR_3(2) = 2$. Find a closed-form formula for $DR_3(n)$ in terms of $n \bmod 3$.}
+
+\textbf{Defect.} Two separate errors. First, $100 = (10201)_3$, so
+$D_3(100) = 4$, not $2$; the displayed chain asserts a false equality, and
+arrives at the right final answer only by accident. Second, base-$3$ digit sums
+preserve parity, not residue mod~$3$, because $3 \equiv 1 \pmod 2$. Computing
+$DR_3$ for every $n < 400$: the value is $1$ for every odd $n$ and $2$ for
+every even $n$, with no dependence on $n \bmod 3$ at all --- $n = 3, 9, 243$
+all give $1$ while $n = 6, 12, 244$ all give $2$.
+
+\textbf{Revised to.} The example now reads $100 = (10201)_3$, $D_3(100) = 4$,
+$DR_3(100) = D_3(4) = 2$, and the exercise asks for $DR_3(n)$ in terms of
+$n \bmod 2$.
+
+\subsection*{R1.14 --- the worked base-3 conversion of $987654321$ is not that number}
+
+\textbf{Published wording.} \emph{Convert to base-3:
+$987654321 = (2111222010202101210)_3$}, and \emph{Sum digits: $D_3(n) =
+2+1+1+1+2+2+2+0+1+0+2+0+2+1+0+1+2+1+0 = 21$.}
+
+\textbf{Defect.} The printed digit string, read in base $3$, is $975{,}268{,}155$
+--- a different number. The base-$3$ representation of $987{,}654{,}321$ is
+$(2112211110001000200)_3$, whose digit sum is $15$, not $21$. The conversion was
+checked in both directions. The worked example's conclusion that $n$ is odd
+survives, since $15$ is also odd, but every digit of the displayed work was
+wrong.
+
+\textbf{Revised to.} The correct numeral and the digit sum $15$, with the
+parity step restated as $15 \bmod 2 = 1$.

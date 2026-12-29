@@ -109,7 +109,14 @@ theorem substrate_LambdaQCD_candidate_well_defined
 
     The substrate content of Problem 3a at Prop level: there exists a
     substrate-native function `f : ℝ → ℝ → ℝ` encoding the candidate
-    Λ_QCD mechanism `f(M_Planck, Im(s_1)) = M_Planck · exp(−10·Im(s_1)/π)`. -/
+    Λ_QCD mechanism `f(M_Planck, Im(s_1)) = M_Planck · exp(−10·Im(s_1)/π)`. 
+    SCOPE (2026-12-17, vacuity gate). Shape (i): the existential is witnessed by
+    the closed form itself -- `fun M s => M * Real.exp (-10 * s / Real.pi)` always
+    exists, so this `Prop` asserts that the candidate formula CAN BE WRITTEN, not
+    that it is correct, and not that Λ_QCD takes that value. The physics claim is
+    not formalised here and `lambdaQCD_candidate_discharged_via_substrate` is not
+    evidence for it. -/
+-- VACUITY BANNER: typed citation carrier, no mathematical content.
 def LambdaQCDCandidateSubstrateConjecture : Prop :=
   ∃ (f : ℝ → ℝ → ℝ),
     ∀ (M_Planck Im_s1 : ℝ),
@@ -146,7 +153,14 @@ theorem substrate_L3_cyclic_expectation_eq_ln_three :
 
     The substrate content of Problem 3b at Prop level: there exists
     a real number equal to `ln 3` as the target cyclic-state
-    expectation of the ternary-boundary operator L_3. -/
+    expectation of the ternary-boundary operator L_3. 
+    SCOPE (2026-12-17, vacuity gate). Shape (i): `∃ expectation : ℝ,
+    expectation = Real.log 3` is closed by `⟨Real.log 3, rfl⟩`. It says a real
+    number equal to `ln 3` exists. It says NOTHING about the operator `L₃`, about
+    `Adj(E₆) ⊗ V_std(H₃)`, or about any cyclic state's expectation value. The
+    ternary-shift entropy motivation above is a motivation, not a consequence of
+    this `Prop`. -/
+-- VACUITY BANNER: typed citation carrier, no mathematical content.
 def L3OperatorSubstrateConjecture : Prop :=
   ∃ (expectation : ℝ), expectation = Real.log 3
 
@@ -184,7 +198,16 @@ theorem substrate_alpha_BSD_eq_three_pi_over_k :
 /-- **Problem 3c — AlphaBSDkFourSubstrateConjecture (Prop level)**.
 
     The substrate content of Problem 3c at Prop level: there exists a
-    natural number k with substrate_alpha_skeleton 6 = 3π/k and k = 4. -/
+    natural number k with substrate_alpha_skeleton 6 = 3π/k and k = 4. 
+    SCOPE (2026-12-17, vacuity gate). Shape (ii): with `k` pinned to `4` the
+    existential is removable, and what remains --
+    `substrate_alpha_skeleton 6 = 3 * Real.pi / 4` -- is DEFINITIONAL:
+    `substrate_alpha_skeleton` is a literal nine-arm `match` whose arm 6 is
+    `3 * Real.pi / 4`. The supporting theorem
+    `substrate_alpha_BSD_eq_three_pi_over_k` is `show …; push_cast; ring`, i.e.
+    unfolding plus a numeral cast. Nothing here derives `k = 4`; the table
+    stipulates it. -/
+-- VACUITY BANNER: typed citation carrier, no mathematical content.
 def AlphaBSDkFourSubstrateConjecture : Prop :=
   ∃ (k : ℕ),
     substrate_alpha_skeleton 6 = 3 * Real.pi / (k : ℝ) ∧ k = 4

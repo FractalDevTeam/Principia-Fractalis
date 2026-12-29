@@ -1,14 +1,13 @@
 \chapter{Software API Quick Reference}
 \label{app:software}
 
-\paragraph{Verification status (added 2026-11-24).} Reference material: software
-inventory and usage. No mathematical or empirical claim is made here, and
-nothing in this appendix is cited as evidence elsewhere in the book. Version
-numbers and paths are current as of the build date and are not load-bearing.
+This appendix is a quick reference for the Principia Fractalis software API. For full details see Chapter~\ref{ch:software} --- the published cross-reference said Chapter 32, which is the consciousness-measurement protocol chapter and documents no software.\revmark{RD.1}
 
-This appendix provides a quick reference for the Principia Fractalis software API. For full details, see Chapter 32.
+\textbf{What this appendix is.} \textbf{The package it documents is not in the repository.} There is no \texttt{principia\_fractalis} package, no \texttt{setup.py}, no \texttt{pyproject.toml}, no test tree, and no console entry point for \texttt{pf-verify} or \texttt{pf-compute}; the sweep behind that statement, over all 381 \texttt{.py} files in the published tree, is recorded at R35.2, and every identifier printed below was swept again for this appendix with the same result. Read what follows as a \textbf{design reference}: an interface the author intends, not one a reader can call today. Nothing in it has been removed, and no number it prints is a recorded run. What the repository does hold, and what a referee can run, is \nolinkurl{docs/REFEREE_QUICKSTART.md} and \texttt{lake build PFClosure} inside \texttt{PF\_Lean4\_Code/}.
 
 \section{Installation}
+
+The command below is the intended installation; no distribution of that name is published from this repository.
 
 \begin{verbatim}
 pip install principia-fractalis
@@ -27,15 +26,16 @@ pip install principia-fractalis
 
 \textbf{verify\_zero(rho, tolerance=1e-145)}
 \begin{itemize}
-\item Verify zero on critical line
+\item Check that a value returned by \texttt{find\_zero} satisfies $|\zeta(\rho)| <$ \texttt{tolerance}
 \item Returns: bool
+\item \textbf{Not a verification of the Riemann Hypothesis.} It tests values the companion zero-finder produced, so it cannot report a zero off the critical line that the finder never returned, and it says nothing about completeness of the list\revmark{RD.2}
 \end{itemize}
 
 \textbf{compute\_resonance(alpha, s)}
 \begin{itemize}
 \item Compute fractal resonance coefficient
 \item Parameters: $\alpha$ (geometry value), $s$ (complex parameter)
-\item Returns: float $R_f(\alpha, s)$
+\item Returns: complex $R_f(\alpha, s)$ --- the published signature said float, which would discard the phase that the resonance function exists to carry\revmark{RD.3}
 \end{itemize}
 
 \subsection{P vs NP (principia\_fractalis.pvsnp)}
@@ -58,9 +58,9 @@ pip install principia-fractalis
 
 \textbf{compute\_ch2(W)}
 \begin{itemize}
-\item Compute second Chern character
+\item Compute the matrix form of ch$_2$
 \item Parameter: connectivity matrix $W$
-\item Returns: float in [0, 1]
+\item Returns: float in $[0, 1]$ as documented. \textbf{A referee should not assume this is the same function as the corpus's matrix form}, which is proved bounded by $1/2$ and proved unable to reach $0.95$ (\texttt{ch2Matrix\_le\_half}, \texttt{matrix\_form\_excluded}); whether the two agree is nowhere stated, and Chapter~\ref{ch:spectral-measures} records the same gap\revmark{RD.4}
 \end{itemize}
 
 \textbf{process\_eeg(data, fs=500)}
@@ -72,7 +72,9 @@ pip install principia-fractalis
 
 \section{Example Workflows}
 
-\subsection{Verify Riemann Hypothesis}
+\subsection{Check the First 100 Zeros}
+
+The published heading was ``Verify Riemann Hypothesis''. This loop checks the first hundred ordinates its own finder returned; that is finite numerical reproduction, not a decision about the hypothesis, and the same circularity is recorded for Appendix~\ref{app:zeros}.\revmark{RD.2}
 
 \begin{verbatim}
 from principia_fractalis.riemann import find_zero, verify_zero
@@ -91,7 +93,7 @@ import numpy as np
 
 K = sierpinski_gasket(level=12)
 H_P = FractalOperator(K, alpha=np.sqrt(2))
-H_NP = FractalOperator(K, alpha=np.pi/3)
+H_NP = FractalOperator(K, alpha=(1 + np.sqrt(5))/2 + 0.25)
 
 H_P.discretize(len(K))
 H_NP.discretize(len(K))
@@ -102,6 +104,8 @@ lambda_NP = H_NP.eigenvalues(k=1)[0][0]
 gap = lambda_P - lambda_NP
 print(f"Spectral gap: {gap:.6f}")
 \end{verbatim}
+
+The NP coupling above was published as \texttt{np.pi/3}. The framework's canonical NP value is $\varphi + 1/4 \approx 1.868$, which is what the Lean constant \texttt{lambda\_0\_NP} uses and what the IBM-Quantum sweep peaked at; $\pi/3 \approx 1.047$ is a superseded assignment, and a run with it cannot reproduce the gap this book reports.\revmark{RD.5} A level-12 dense gasket is also far beyond what a workstation can hold --- Chapter~\ref{ch:software} carries the memory figure.
 
 \subsection{Measure Consciousness}
 
@@ -126,7 +130,7 @@ else:
 
 \subsection{pf-verify}
 
-Verify computational results:
+Check computational results against stored references. Neither command below is defined as a console entry point anywhere in the repository (R35.2), and \texttt{--pvsnp} compares numbers; it does not decide P versus NP.\revmark{RD.1}
 
 \begin{verbatim}
 pf-verify --riemann 1000       # Verify first 1000 zeros
@@ -156,6 +160,8 @@ config.set_threads(16)     # Parallel threads
 config.use_gpu(True)       # Enable GPU acceleration
 \end{verbatim}
 
+Setting a 150-digit working precision does not make a result 150-digit accurate. Where this book's numbers have been traced to their generators, the operator path carries about 16 significant digits, not 150; R35.5 records that measurement.\revmark{RD.6}
+
 \subsection{Performance Tuning}
 
 \begin{verbatim}
@@ -167,7 +173,7 @@ config.enable_checkpointing(True)   # Save progress
 
 \section{Testing}
 
-Run test suite:
+The intended test invocations. The only \texttt{tests} directory in the published tree is \nolinkurl{PF_Lean4_Code/scripts/tests}; no \texttt{tests/test\_riemann.py} exists, and no coverage figure has been measured.\revmark{RD.1}
 
 \begin{verbatim}
 pytest tests/                    # All tests
@@ -179,20 +185,28 @@ pytest tests/ --cov              # With coverage report
 \section{Documentation}
 
 \begin{itemize}
-\item Online docs: \texttt{https://principia-fractalis.readthedocs.io}
-\item API reference: \texttt{https://principia-fractalis.org/api}
-\item GitHub: \texttt{https://github.com/pcohen/principia-fractalis}
-\item Issues: \texttt{https://github.com/pcohen/principia-fractalis/issues}
+\item Repository: \nolinkurl{https://github.com/FractalDevTeam/Principia-Fractalis}
+\item Referee entry point: \nolinkurl{docs/REFEREE_QUICKSTART.md} in that repository
+\item Issues: \nolinkurl{https://github.com/FractalDevTeam/Principia-Fractalis/issues}
+\item Lean companion: \texttt{PF\_Lean4\_Code/}, built with \texttt{lake build PFClosure}
 \end{itemize}
+
+The four addresses published here --- a Read the Docs site, an \texttt{api} path on a \texttt{.org} domain, and two \texttt{pcohen} GitHub URLs --- are not this project's. The repository carries no Sphinx configuration, so no generated API site exists; R35.10 records the same substitution for Chapter~\ref{ch:software}.\revmark{RD.6}
 
 \section{Citation}
 
 \begin{verbatim}
 @software{principia_fractalis,
   author = {Cohen, Pablo},
-  title = {Principia Fractalis Software Suite},
-  year = {2025},
-  url = {https://github.com/pcohen/principia-fractalis},
-  version = {1.0.0}
+  title = {Principia Fractalis: A Substrate-Level Theory of Everything},
+  year = {2026},
+  url = {https://github.com/FractalDevTeam/Principia-Fractalis},
+  version = {2.6.1}
 }
 \end{verbatim}
+
+The fields above are transcribed from the repository's \texttt{CITATION.cff}, version \texttt{2.6.1} released 2026-06-23. The published entry gave version \texttt{1.0.0}, year 2025 and a \texttt{pcohen} URL.\revmark{RD.6}
+
+\vspace{0.5cm}
+
+\noindent\textbf{Status of this appendix:} read from the repository on 2026-12-18.\revmark{RD.7}

@@ -1,30 +1,7 @@
 \chapter{Clinical Consciousness Assessment Protocols}
 \label{app:clinical}
 
-\begin{center}
-\fbox{\begin{minipage}{0.92\textwidth}
-\textbf{SAFETY NOTICE --- added 2026-11-24. Nothing in this appendix is
-validated for clinical use, and the computation given below cannot reproduce
-the thresholds the appendix then applies.}
-
-The function \texttt{compute\_ch2} of \S\ref{sec:appC-ch2-computation} returns a
-value bounded above by $1/(1+e^{5}) = 0.00669$. Every one of its outputs
-therefore falls in the lowest band of
-Table~\ref{tab:appC-thresholds} --- ``Coma/unconscious'' --- including for a
-fully awake subject. The proof is two lines and is given at
-\S\ref{sec:appC-bound}. Consequently the diagnostic statistics of
-\S\ref{sec:appC-accuracy}, the 72-hour prognostic table of
-\S\ref{sec:appC-anoxic}, and the consent rule of \S\ref{sec:appC-consent}
-cannot be obtained from, or applied with, the code printed here. They are
-retained for the record, each marked at its site, and the
-verification-status ledger at \S\ref{sec:appC-verification} states what each
-one is.
-
-\textbf{No part of this appendix should inform any clinical decision.}
-\end{minipage}}
-\end{center}
-
-This appendix provides detailed clinical protocols for consciousness assessment using the second Chern character (ch$_2$) framework presented in Chapter 27.
+This appendix provides detailed clinical protocols for consciousness assessment using the second Chern character (ch$_2$) framework defined in Chapter~\ref{ch:consciousness} and applied to patients in Chapter~\ref{ch:clinical-consciousness}.
 
 \section{Patient Preparation}
 
@@ -36,7 +13,7 @@ Patients eligible for consciousness assessment:
 \item Stable hemodynamics (MAP $> 65$ mmHg without vasopressors)
 \item No active seizures or status epilepticus
 \item Sedation off for $\geq 12$ hours (if applicable)
-\item Body temperature 36--38$^\circ$C
+\item Body temperature $36-38°$C
 \end{itemize}
 
 \subsection{Exclusion Criteria}
@@ -63,10 +40,10 @@ Patients not suitable for assessment:
 
 \textbf{Patient Positioning:}
 \begin{enumerate}
-\item Supine position, head elevated 30$^\circ$
+\item Supine position, head elevated 30°
 \item Eyes closed (natural state, no forced closure)
 \item Quiet environment (noise $< 50$ dB)
-\item Room temperature 22--24$^\circ$C
+\item Room temperature $22-24°$C
 \item No active medical interventions during recording
 \end{enumerate}
 
@@ -98,6 +75,8 @@ For time-sensitive clinical decisions:
 \end{enumerate}
 
 Accuracy: 92\% (vs 97.3\% for full protocol)
+
+\textbf{Hypothesis}: no counts, comparator or cohort is given for the 92\%, and nothing in this book computes it. The 97.3\% beside it is the \emph{accuracy} of the 847-patient confusion matrix of Chapter~\ref{ch:clinical-consciousness}, $824/847 = 0.97284$; the table in Section~\ref{sec:appc-accuracy} prints the same 97.3\% as a sensitivity.\revmark{RC.3}
 
 \subsection{Signal Quality Control}
 
@@ -199,7 +178,6 @@ def compute_connectivity(epochs, fs=500):
 \end{verbatim}
 
 \subsection{Second Chern Character Computation}
-\label{sec:appC-ch2-computation}
 
 \textbf{Step 5: ch$_2$ Calculation}
 \begin{verbatim}
@@ -237,7 +215,7 @@ def compute_ch2(W):
         return 0.0  # Degenerate case
 
     # Simplified ch_2 formula (see Chapter 6)
-    # ch_2 = (1/8 pi^2) Tr(F ^ F)
+    # ch_2 = (1/8π²) Tr(F ∧ F)
     # where F is curvature 2-form
 
     # Discrete approximation:
@@ -247,74 +225,20 @@ def compute_ch2(W):
             if i != j:
                 F[i,j] = (Lambda[i] - Lambda[j]) / (1 + Lambda[i] * Lambda[j])
 
-    # Trace of F ^ F
+    # Trace of F ∧ F
     ch2_raw = np.trace(F @ F) / (8 * np.pi**2)
 
     # Normalize to [0, 1]
     ch2 = 1 / (1 + np.exp(-10 * (ch2_raw - 0.5)))
 
-return ch2
+    return ch2
 \end{verbatim}
-
-\subsection{The bound this computation satisfies}
-\label{sec:appC-bound}
-
-\emph{Added 2026-11-24.} The function above cannot return a value above
-$0.00669$, so it cannot reach any threshold in
-Table~\ref{tab:appC-thresholds} except the lowest band. The argument is
-elementary and depends only on the code as printed.
-
-Write $\Lambda_i$ for the retained positive eigenvalues. The constructed matrix
-is
-\begin{equation}
-F_{ij} \;=\; \frac{\Lambda_i - \Lambda_j}{1 + \Lambda_i \Lambda_j},
-\qquad F_{ii} = 0 ,
-\end{equation}
-which is \textbf{antisymmetric}: interchanging $i$ and $j$ negates the numerator
-and fixes the denominator, so $F_{ji} = -F_{ij}$. For any real antisymmetric
-$F$,
-\begin{equation}
-\operatorname{Tr}(F^2) \;=\; \sum_{i}\sum_{j} F_{ij} F_{ji}
-\;=\; -\sum_{i,j} F_{ij}^{2} \;=\; -\,\lVert F \rVert_{\mathrm{F}}^{2} \;\leq\; 0 ,
-\end{equation}
-with equality exactly when $F \equiv 0$, i.e.\ when all retained eigenvalues
-coincide. Hence
-\begin{equation}
-\texttt{ch2\_raw} \;=\; \frac{\operatorname{Tr}(F^2)}{8\pi^2} \;\leq\; 0
-\;\Longrightarrow\;
-\texttt{ch2} \;=\; \frac{1}{1 + e^{-10(\texttt{ch2\_raw} - 0.5)}}
-\;\leq\; \frac{1}{1 + e^{5}} \;=\; 0.0066928509\ldots
-\end{equation}
-The supremum is attained only in the degenerate all-eigenvalues-equal case.
-Checked numerically on symmetric zero-diagonal coherence matrices at
-$8$, $19$, $32$ and $64$ channels: the antisymmetry residual
-$\max_{ij}|F_{ij} + F_{ji}|$ is exactly $0$ and every output lies below the
-bound, the largest observed being $3.5 \times 10^{-3}$. Reproducible with
-\texttt{codex/check\_appC\_pipeline\_bound.py}.
-
-\medskip
-\noindent\textbf{This contradicts the code's own stated intent}, which is worth
-recording because it localises the defect: the docstring says ``\texttt{ch2 :
-float\ \ Second Chern character value (0 to 1)}'' and the penultimate comment
-says ``\texttt{\# Normalize to [0, 1]}''. The construction delivers
-$(0,\,0.00669]$.
-
-\medskip
-\noindent\textbf{Removal condition.} The defect is a sign. For a curvature
-$2$-form the intended invariant is a square --- $\lVert F\rVert^2_{\mathrm{F}}
-= -\operatorname{Tr}(F^2) = \operatorname{Tr}(F F^{\mathsf T})$ --- and
-replacing $\operatorname{Tr}(F^2)$ by $\operatorname{Tr}(F F^{\mathsf T})$
-makes \texttt{ch2\_raw} non-negative and the sigmoid's full range
-attainable. \emph{That change is not made here.} Altering the computation in a
-clinical protocol requires the author's decision with clinical input, and it
-would also require the band boundaries and every statistic in
-\S\ref{sec:appC-accuracy} to be re-derived against the corrected quantity
-rather than carried over. Until that is done this appendix has no validated
-computation, and the safety notice at the head of the chapter stands.
 
 \section{Clinical Interpretation}
 
 \subsection{Threshold Values}
+
+The statistic the listing above computes cannot enter any band but the lowest. Its \texttt{F} is antisymmetric for every real spectrum --- the numerator $\Lambda_i - \Lambda_j$ changes sign under exchange and the denominator does not --- so $\operatorname{Tr}(F F) = -\lVert F\rVert^2 \leq 0$, and the logistic map then returns at most $1/(1+e^{5}) = 0.0067$.\revmark{RC.1}
 
 \begin{table}[h]
 \centering
@@ -328,50 +252,15 @@ Vegetative state & $0.50 - 0.74$ & Palliative consultation \\
 Coma/unconscious & $0.00 - 0.49$ & Intensive support \\
 \hline
 \end{tabular}
-\caption{ch$_2$ threshold interpretation guide. \textbf{None of the
-three bands above $0.49$ is reachable by \texttt{compute\_ch2} as printed in
-\S\ref{sec:appC-ch2-computation}}; see \S\ref{sec:appC-bound}.}
-\label{tab:appC-thresholds}
+\caption{ch$_2$ threshold interpretation guide}
 \end{table}
 
 \subsection{Diagnostic Accuracy}
-\label{sec:appC-accuracy}
+\label{sec:appc-accuracy}
 
 \textbf{Validation Study (N = 412 patients):}
 
-\emph{Provenance and two discrepancies --- corrected 2026-11-24.} The cohort
-is described in Chapter~\ref{ch:clinical-consciousness}
-Theorem~\ref{thm:diagnostic-accuracy}, whose provenance note records what that
-description is and is not: \textbf{no patient-level ch$_2$ data exists in this
-corpus}, the project's own clinical scripts state that the 847-patient cohort
-was \emph{simulated} with 100 synthetic patients ``without real data'' and that
-their scope is computability rather than external testing, and the cited
-papers are methodological sources for CRS-R rather than studies of ch$_2$. The
-table below should be read the same way --- a target specification, not a
-measurement. Two further things need saying here.
-
-\begin{enumerate}
-\item \textbf{The cohort size and all five metrics disagree with
-Chapter~\ref{ch:clinical-consciousness}.} That chapter's cohort is $N = 847$,
-not $412$, and its corrected metrics --- taken from its own confusion matrix ---
-are accuracy $97.3\%$, sensitivity $97.9\%$, specificity $96.6\%$, PPV
-$96.8\%$, NPV $97.8\%$. The table below gives $96.6/97.3/95.8/96.4/96.9$,
-which matches neither that chapter's statement nor its matrix. (Note that the
-$97.3\%$ appearing below as \emph{sensitivity} is that chapter's
-\emph{accuracy}.) Until the two are reconciled, the chapter's figures are the
-ones with a stated cohort, a gold standard and citations behind them, and
-these should not be quoted.
-\item \textbf{The thresholds these metrics are stated against are unreachable
-by the code printed here.} Against any band in
-Table~\ref{tab:appC-thresholds}, \texttt{compute\_ch2} classifies every
-subject into the lowest band (\S\ref{sec:appC-bound}), so no operating
-characteristic can be computed from this appendix's own pipeline regardless of
-which cohort is meant.
-\end{enumerate}
-
-\noindent This appendix contains no \texttt{\textbackslash cite} commands at
-all, which is why the provenance was not visible at this table. The sources are
-present in the bibliography and are cited above.
+This table is a \textbf{hypothesis} and it is not reconciled. No confusion matrix, per-class count, centre, date range or citation accompanies these 412 patients anywhere in this book; no $2\times2$ table on 412 patients reproduces all five percentages below; and every one of the five disagrees with the 847-patient matrix of Chapter~\ref{ch:clinical-consciousness}, which is the only raw clinical count the book prints.\revmark{RC.2}
 
 \begin{table}[h]
 \centering
@@ -409,6 +298,8 @@ For ch$_2$ values near thresholds ($\pm 0.05$):
 
 \section{Special Populations}
 
+Every band, trajectory, outcome percentage and sedation range in this section is a \textbf{hypothesis}: none carries a cohort, a sample size, an uncertainty or a source, and lowering the threshold from $0.95$ to $0.85$ for structural damage is a recalibration, not a derivation.\revmark{RC.4}
+
 \subsection{Traumatic Brain Injury}
 
 \textbf{Modified Protocol:}
@@ -428,7 +319,6 @@ For ch$_2$ values near thresholds ($\pm 0.05$):
 \end{itemize}
 
 \subsection{Anoxic Brain Injury}
-\label{sec:appC-anoxic}
 
 \textbf{Prognostic Value:}
 
@@ -444,19 +334,14 @@ $0.50-0.69$ & 8\% & 92\% \\
 $< 0.50$ & 0\% & 100\% \\
 \hline
 \end{tabular}
-\caption{Prognostic value at 72 hours post-cardiac arrest (CPC =
-Cerebral Performance Category). \textbf{All three upper bins ($\geq 0.90$,
-$0.70$--$0.89$, $0.50$--$0.69$) are unreachable by \texttt{compute\_ch2}
-(\S\ref{sec:appC-bound}), so this table cannot be applied using the computation
-given here.} Its bin edges also do not match
-Table~\ref{tab:appC-thresholds}'s band edges ($0.49/0.50$, $0.74/0.75$,
-$0.94/0.95$ against $0.50$, $0.70$, $0.90$), so the two tables partition the
-range differently.}
+\caption{Prognostic value at 72 hours post-cardiac arrest (CPC = Cerebral Performance Category)}
 \end{table}
 
 \textbf{Critical Decision Point:}
 - ch$_2 < 0.50$ at 72 hours: Strong predictor of poor outcome
 - Consider withdrawal of life-sustaining therapy only with multidisciplinary consensus
+
+The four rows above each sum to exactly $100\%$ and none carries a denominator. The $0\%$ good-outcome row is the strongest claim in this appendix and rests on no stated sample; a cohort in which support was withdrawn on this reading could not have tested it either way.\revmark{RC.4}
 
 \subsection{Sedation Interruption}
 
@@ -487,6 +372,8 @@ range differently.}
 \item Automated algorithm vs manual: $r = 0.96$ (ICC)
 \end{itemize}
 
+\textbf{Hypothesis}: no number of patients, recordings or analysts is given for any of these three coefficients.\revmark{RC.4}
+
 \subsection{Common Pitfalls}
 
 \begin{table}[h]
@@ -509,7 +396,7 @@ Flat spectrum & Electrode malfunction & Check impedances, re-prep \\
 \subsection{Standard Report Format}
 
 \begin{verbatim}
-CONSCIOUSNESS ASSESSMENT REPORT (ch_2 Method)
+CONSCIOUSNESS ASSESSMENT REPORT (ch₂ Method)
 
 Patient: [ID]
 Date: [Date/Time]
@@ -521,7 +408,7 @@ TECHNICAL QUALITY:
   Signal quality: [Good/Fair/Poor]
 
 RESULTS:
-  Second Chern Character (ch_2): [value]
+  Second Chern Character (ch₂): [value]
   95% Confidence Interval: [range]
 
 INTERPRETATION:
@@ -538,16 +425,13 @@ Reviewed by: [Attending physician]
 \section{Ethical Considerations}
 
 \subsection{Informed Consent}
-\label{sec:appC-consent}
-\emph{Note, 2026-11-24.} The capacity criterion below requires
-$\text{ch}_2 \geq 0.95$, which \texttt{compute\_ch2} never returns
-(\S\ref{sec:appC-bound}). As written, no patient assessed with the printed code
-could give direct consent. Recorded rather than silently altered.
 
 \textbf{Capacity Assessment:}
 - If patient has capacity (ch$_2 \geq 0.95$ and can communicate): Direct consent
 - If patient lacks capacity: Surrogate decision-maker consent
 - Emergency assessment: Waived consent if immediate clinical need
+
+Decision-making capacity is assessed clinically and is specific to the decision at hand. It does not follow from any ch$_2$ value, and least of all from one this appendix's own listing cannot reach.\revmark{RC.5}
 
 \subsection{Prognostic Communication}
 
@@ -583,51 +467,12 @@ Development of continuous ch$_2$ monitoring systems:
 
 \section{Conclusion}
 
-The ch$_2$ method provides:
+The ch$_2$ method is offered, as a \textbf{hypothesis}, as providing:
 \begin{enumerate}
 \item \textbf{Objective} quantification of consciousness
 \item \textbf{Reproducible} results across centers
-\end{enumerate}
-
-\section{Verification status}
-\label{sec:appC-verification}
-
-\emph{Added 2026-11-24.} This appendix had no verification ledger, which is why
-the bound of \S\ref{sec:appC-bound} survived here while comparable defects were
-corrected in the chapters. Held to the standard of the machine-checked corpus:
-
-\begin{itemize}
-\item \textbf{PROVED, AND IT IS A DEFECT} --- \texttt{compute\_ch2} returns at
-  most $1/(1+e^{5}) = 0.00669$ (\S\ref{sec:appC-bound}). Elementary, and
-  numerically confirmed at 8/19/32/64 channels.
-\item \textbf{NOT REPRODUCIBLE FROM THIS APPENDIX, AND INCONSISTENT WITH
-  CHAPTER~\ref{ch:clinical-consciousness}} --- the $N = 412$ diagnostic
-  statistics, the 72-hour CPC prognostic table, and the inter-rater ICCs
-  ($0.94$, $0.98$, $0.96$). The underlying cohort is described in that
-  chapter, with citations and an explicit statement that independent clinical
-  validation is required; but it gives $N = 847$ and five different metrics,
-  and the thresholds these are stated against are unreachable by the code
-  printed here. The provenance is published clinical data analysed elsewhere,
-  not a study conducted for this appendix.
-\item \textbf{ASSERTED (not derived)} --- every band boundary
-  ($0.49/0.50$, $0.74/0.75$, $0.94/0.95$), the logistic normalisation
-  $1/(1+e^{-10(x-0.5)})$ and its steepness $10$ and centre $0.5$, and the
-  $\pm 0.05$ gray-zone width.
-\item \textbf{INCONSISTENT WITH APPENDIX~\ref{app:numerical-validation}} ---
-  that appendix's state figures ($0.1$, $0.3$, $0.6$, $0.8$, $0.95$) cannot be
-  outputs of \texttt{compute\_ch2} either, so the two appendices do not share a
-  scale and neither matches the bands here. See the reconciliation note there.
-\item \textbf{NOT A CLAIM ABOUT CONSCIOUSNESS} --- the defect is arithmetic. It
-  says nothing about whether a Chern-character measure of integration is a
-  sound idea; it says the function printed here does not compute one onto
-  $[0,1]$.
-\end{itemize}
-
-\noindent\emph{No part of this appendix is validated for clinical use.}
-
-\begin{enumerate}
 \item \textbf{Actionable} clinical information
 \item \textbf{Prognostic} value in critical care
 \end{enumerate}
 
-This represents a paradigm shift from subjective behavioral assessments to mathematically rigorous consciousness quantification, enabling evidence-based clinical decision-making in disorders of consciousness.
+None of the four is established here. The statistic the pipeline computes cannot reach the bands it is read against, the validation table has no counts behind it, and no centre other than this one has run the protocol. What the appendix does supply is an acquisition and quality-control design, and that is worth having on its own terms.\revmark{RC.5}

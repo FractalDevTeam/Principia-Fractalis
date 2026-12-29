@@ -1,0 +1,563 @@
+\section*{Appendix I --- Lean 4 Formal Verification}
+
+This appendix told the reader that the formalisation was finished. It is the
+densest concentration of status claims in the book, and the one place where a
+reader who wanted to check the project rather than read it would go first. Every
+declaration it names was opened and its statement read against the tree on
+2026-12-18; where the file still holds what the appendix printed, that is said
+here too. Twelve entries follow. Two findings run through most of them. The
+first: a kernel-clean axiom print is a fact about a proof term, not about
+whether the proposition proved is the proposition the surrounding English
+describes --- and in this appendix the gap between those two is where almost
+every defect lives. The second: of the four headline results, the three that
+read as physics and complexity theory are arithmetic about $\pi$, $\sqrt2$ and
+$\phi$, or are structures asserting their own contents by construction.
+
+\subsection*{RI.1 --- the headline said 100\% verified, and a build was in flight}
+
+\textbf{Published statements.} The subsection title, the paragraph beneath it,
+and three lines of the closing block:
+\begin{quote}
+``\textbf{Current Status: ALL PHASES COMPLETE - 100\% VERIFIED}''
+
+``As of November 8, 2025, we have achieved \textbf{FULL FORMAL VERIFICATION} -
+all 24 theorems proven with zero \texttt{sorry} axioms! What was projected as a
+6-12 month effort (Phases B.1 through B.5) has been completed ahead of schedule.
+All 6 core theorem files compile successfully with zero type errors and zero
+unproven claims:''
+
+``\textbf{Formalization Status:} \textbf{100\% COMPLETE (November 8, 2025)}''
+
+``\textbf{Proven Theorems:} 33 theorems + 0 axioms = Complete verification''
+
+``\textbf{Achievement:} Completed 6-12 month roadmap IN UNDER 7 DAYS''
+\end{quote}
+and the Build Metrics list, reproduced in full:
+\begin{quote}
+``Total compilation targets: 4,464 / Successfully built: 4,464 (100\%) /
+Compilation time: $\sim$2 minutes (incremental), $\sim$35 minutes (clean build) /
+Build status: \texttt{Exit code 0} (success) / Type errors: 0 /
+\textbf{Axioms (\texttt{sorry}): 0 --- ALL THEOREMS PROVEN} /
+\textbf{Proven theorems: 33 (24 main theorems + 9 supporting lemmas)} /
+\textbf{Verification status: 100\% COMPLETE}''
+\end{quote}
+and the Achievement Note:
+\begin{quote}
+``\textbf{Achievement Note:} This represents a significant milestone in
+mathematical verification. The complete formalization was achieved months ahead
+of the projected timeline, demonstrating that the mathematical foundations of
+Principia Fractalis are not only sound but amenable to rigorous machine-checked
+proof.''
+\end{quote}
+
+\textbf{What is true, measured.} The Lean tree carries \textbf{no \texttt{axiom}
+declaration and no \texttt{sorry} used as a tactic}, at any indentation, in any
+of its 10,929 modules. That was re-measured for this entry: a line-anchored
+search returns 16 textual matches for \texttt{axiom} and several thousand for
+\texttt{sorry}, and every one of them is prose inside a comment or a docstring,
+most of them file headers saying that the file has none. No line is
+\texttt{sorry} alone, and \texttt{by sorry} does not occur. The six files carry
+no \texttt{native\_decide} either, so no proof in them routes through
+\texttt{Lean.ofReduceBool}.
+
+\textbf{The defect, in three parts.} First, ``100\% verified'' was asserted while
+the full-corpus build was unfinished, and still is: \texttt{lake build PFClosure}
+stood at 9,060 of 10,483 jobs at 2026-12-18 21:25, zero errors and zero
+\texttt{sorry}, running. A percentage cannot be claimed over a denominator that
+is still being consumed. Second, the two numbers ``0 axioms'' and
+``unconditional'' were run together. They are different claims: where the corpus
+needs an external theorem it has not formalised, it passes that theorem as a
+named hypothesis in a binder --- \texttt{(hHardy : Hardy1914\_published\_theorem\_%
+substrate\_citation)} at \nolinkurl{PF/MillenniumRHSubstratePositionCapstone_r255.lean}
+line 134 is the pattern --- and a theorem carrying such a binder is conditional
+no matter how clean its axiom print. Third, ``24 theorems'' and ``33 theorems''
+were both printed, two paragraphs apart, for the same formalisation.
+
+\textbf{Disposition.} The title becomes ``Current Status, read from the tree on
+2026-12-18'' and the paragraph states the two facts separately, naming the
+\texttt{hHardy} binder as the example of what ``zero axioms'' does not exclude.
+The Build Metrics list is replaced by the 2026-12-18 measurements --- toolchain,
+module count, the two zero counts with the comment-match figure beside them, the
+in-flight job count with its timestamp, and 74 theorems in the six files. The
+Achievement Note is \emph{cut} and is quoted above; a compiling build is not
+evidence that foundations are sound, and this revision writes no replacement for
+a claim it cannot support. In its place a short paragraph states what a clean
+axiom print does and does not buy, because several entries below turn on exactly
+that. The 2025 figures are not deleted from the book: they are here.
+
+\subsection*{RI.2 --- the file table credited four theorems to a one-line file}
+
+\textbf{Published statement.} The status table, reproduced in full:
+\begin{quote}
+\texttt{Basic.lean} PROVEN 4 Foundation definitions ---
+\texttt{IntervalArithmetic.lean} PROVEN 9 Certified computation ---
+\texttt{RadixEconomy.lean} PROVEN 8 Base-3 optimality ---
+\texttt{SpectralGap.lean} PROVEN 7 P $\neq$ NP spectral separation ---
+\texttt{SpectralEmbedding.lean} PROVEN 3 SU(2)$\times$U(1) emergence ---
+\texttt{ChernWeil.lean} PROVEN 2 Consciousness threshold ch$_2 \geq 0.95$ ---
+\textbf{TOTAL} \textbf{100\%} \textbf{33} \textbf{All claims verified}
+\end{quote}
+
+\textbf{The defect.} \texttt{PF/Basic.lean} is one line long. Its entire content
+is \texttt{def hello := "world"}, the string the Lake template writes into a new
+project. It contains no theorem, no foundation definition, and nothing that
+could be proven; the table credited it with four theorems and a status of
+PROVEN. The other five counts are all wrong in the other direction or by
+drift: counted on 2026-12-18 the files hold 33, 7, 16, 9 and 9 theorems against
+the published 9, 8, 7, 3 and 2. Four grew as work continued;
+\texttt{RadixEconomy.lean} lost one. The total is 74, not 33.
+
+\textbf{Disposition.} The table keeps its shape and its columns. The Status
+column becomes a \texttt{sorry} count, which is what can be stated per file
+without reading each statement; the Theorems column takes the measured counts;
+and the fourth column says what each file contains, with \texttt{Basic.lean}
+reading ``One line: \texttt{def hello := "world"}''. A sentence after the table
+records that every count moved and that \texttt{Basic.lean}'s four theorems were
+never there. The file is not removed from the table or from the tree: a reader
+tracing the six-file formalisation should find all six.
+
+\subsection*{RI.3 --- the gauge-emergence listing shows a theorem deleted as vacuous}
+
+\textbf{Published statements.} A full source listing captioned ``Electroweak
+Gauge Group Emergence'', and the paragraph under it:
+\begin{quote}
+``\texttt{theorem gauge\_group\_emergence : $\exists$ (G : Type), G =
+su2\_cross\_u1 $\wedge$ $\forall$ ($\psi$ : QuantumState),
+preserves\_gauge\_symmetry G $\psi$ := by use su2\_cross\_u1 $\ldots$ exact
+su2\_u1\_preserves\_all\_states $\psi$}''
+
+``This formalizes Chapter 9's result that the electroweak gauge group
+SU(2)$\times$U(1) is not fundamental but \textit{emerges} from the spectral
+structure of the Timeless Field. The W and Z boson masses (80.4 GeV, 91.2 GeV)
+arise as eigenvalue ratios. \textbf{All gauge emergence theorems are now fully
+proven.}''
+\end{quote}
+
+\textbf{The defect.} \texttt{gauge\_group\_emergence} was deleted on 2026-05-13.
+What stands at \nolinkurl{PF/SpectralEmbedding.lean} line 101 is the tombstone
+comment the project wrote in its place, and it gives the reason: the claim
+``SU(2)$\times$U(1) emerges from toroidal topology'' had been reduced to
+\texttt{$\exists$ Type Type, True}, witnessed by \texttt{Unit, Unit} --- no real
+Lie-algebra content, zero downstream consumers --- and it records the condition
+for restating it, namely real \texttt{LieAlgebra $\mathbb{R}$}-structured types
+for the two groups. A naming sweep across all 10,929 modules returns that comment
+and nothing else for the name. The four identifiers the printed proof uses ---
+\texttt{su2\_cross\_u1}, \texttt{QuantumState},
+\nolinkurl{preserves_gauge_symmetry}, \nolinkurl{su2_u1_preserves_all_states} ---
+return \textbf{nothing at all}: the listing names no declaration in the tree.
+So the sentence ``all gauge emergence theorems are now fully proven'' described a
+file from which the only one had been removed, for being empty.
+
+\textbf{Disposition.} The listing stays, whole. It is part of the record of what
+was deleted and why, and it is the only place in the book a reader can see the
+shape of the vacuous statement. The paragraph under it now reports the deletion,
+the date, the reason in the project's own words and the condition for
+restatement, and points at Chapter~\ref{ch:spectral_unity} for the emergence
+argument as an argument. This is the same practice the Lean files themselves
+follow --- a deletion is recorded at the site, not swept --- and 21 other
+citations in this book name a declaration in order to report that it is gone.
+
+\subsection*{RI.4 --- the P versus NP theorem is arithmetic about two defined constants}
+
+\textbf{Published statements.} The paragraph under the first listing, the Key
+Structures list and the Dependencies line:
+\begin{quote}
+``This theorem establishes that the ground-state eigenvalues of the P-class and
+NP-class spectral operators are separated by a finite gap $\Delta =
+0.0539677287 \pm 10^{-8}$, computed to ultra-high precision. The gap corresponds
+to the consciousness barrier between polynomial and exponential computation.
+\textbf{This theorem is now fully proven with no axioms.}''
+
+``\texttt{FractalOperator}: Self-adjoint operators on $L^2(\text{Cantor set})$ /
+\texttt{lambda\_0\_P}, \texttt{lambda\_0\_NP}: Ground-state eigenvalues /
+\texttt{consciousness\_barrier}: Spectral gap interpretation''
+
+``\textbf{Dependencies:} Mathlib spectral theory, real analysis, inner product
+spaces''
+\end{quote}
+
+\textbf{What holds.} The listing is accurate: \nolinkurl{pvsnp_spectral_separation}
+is at \texttt{PF/SpectralGap.lean} line 82, its statement is character-for-character
+what the appendix prints, and it is proved. So is
+\texttt{spectral\_gap\_value}, and that proof is real work --- it runs on
+\texttt{Real.pi\_gt\_d20}, \texttt{Real.pi\_lt\_d20} and ten-digit brackets for
+$\sqrt2$ and $\phi$ established from \texttt{nlinarith} in
+\texttt{IntervalArithmetic.lean}, with no certificate taken on trust.
+
+\textbf{The defect.} What the theorem is \emph{about}. Lines 21 and 25 of the
+file read \texttt{noncomputable def lambda\_0\_P := pi\_10 / Real.sqrt 2} and
+\texttt{noncomputable def lambda\_0\_NP := pi\_10 / (phi + 1/4)}. They are two
+real numbers written down, not eigenvalues of an operator constructed anywhere.
+No operator, no Hilbert space, no Cantor set and no complexity class occurs in
+the statement, in the file, or among the file's imports. The theorem says
+$\pi/(10\sqrt2) - \pi/(10(\phi+\frac14))$ is positive and within $10^{-8}$ of
+$0.0539677287$. The companion named \texttt{P\_neq\_NP} at line 77 states
+\texttt{spectral\_gap $\neq$ 0}: the same arithmetic, under the strongest name
+in the file. Of the three Key Structures, two name nothing:
+\texttt{FractalOperator} and \texttt{consciousness\_barrier} return no hit in any
+of the 10,929 modules, by exact and by case-insensitive search. The Dependencies
+line is wrong as to its two interesting entries: the file imports trigonometric
+basics, the reals, square roots, real powers, $\pi$ bounds and
+\texttt{PF.IntervalArithmetic}, and imports neither spectral theory nor
+inner-product spaces.
+
+\textbf{Disposition.} The Primary Result line becomes ``a certified positive
+difference between two defined real constants''. The paragraph states the two
+definitions by line number, states what the theorem therefore says, states that
+no operator or complexity class occurs, names \texttt{P\_neq\_NP} as the same
+fact, and marks the identification of the difference with a separation of
+complexity classes as a framework \textbf{hypothesis} argued in
+Chapter~\ref{ch:p-vs-np}. The Key Structures list keeps all three names: the two
+absent ones now say that no declaration of that name exists, which is the fact a
+reader needs. The Dependencies line is replaced by the file's actual import
+list. Nothing is renamed in the Lean: \texttt{P\_neq\_NP} keeps its name, and
+this book stops repeating what that name promises.
+
+\subsection*{RI.5 --- an appendix asserting zero axioms printed a false one}
+
+\textbf{Published statement.} A listing headed ``Clinical Validation'',
+reproduced exactly:
+\begin{lstlisting}[basicstyle=\small\ttfamily]
+/-- Clinical accuracy: 97.3% for human diagnosis -/
+axiom clinical_accuracy :
+    ∀ (total_patients conscious_patients : ℕ),
+    conscious_patients ≤ total_patients →
+    (conscious_patients : ℝ) / total_patients ≥ 0.973
+\end{lstlisting}
+
+\textbf{The defect, three ways.} It is an \texttt{axiom}, printed four pages
+after the same appendix asserted that the formalisation has none --- the
+contradiction is internal and needs no external evidence to see. The proposition
+is \textbf{false}: instantiate at one patient of whom none is conscious and it
+asserts $0 \geq 0.973$. An assumed false proposition makes a development
+inconsistent, and from it every statement in this book's formal companion would
+follow, including the negations of the ones it wants. And it is not what the
+tree holds. \texttt{clinical\_accuracy} is a \texttt{theorem} at
+\texttt{PF/ChernWeil.lean} line 163, its statement is \texttt{$\exists$
+(accuracy : $\mathbb{R}$), accuracy = 0.973}, its proof is \texttt{use 0.973},
+and its docstring says in the project's own words that the existence of such a
+number is mathematically trivial. The $97.3\%$ clinical figure has no Lean
+carrier anywhere.
+
+\textbf{Disposition.} The listing stays --- a false axiom printed in a published
+book is exactly the kind of thing that must remain legible --- and a paragraph
+under it states all three findings, gives the current statement and its one-line
+proof, and sends the reader to Appendix~\ref{app:clinical} and
+Chapter~\ref{ch:clinical-consciousness} for the clinical evidence and its limits.
+No axiom is introduced to replace it, and no theorem is renamed: what changes is
+that the book no longer presents the number as machine-checked.
+
+\subsection*{RI.6 --- the base-3 theorem was stated in the wrong direction}
+
+\textbf{Published statements.}
+\begin{quote}
+``This proves that among integer bases $b \geq 2$, base-3 minimizes the ``radix
+economy'' $Q(b) = (\log b)/b$, which measures the average number of digits
+needed to represent numbers.''
+
+``\textbf{Connection to DNA:} The ternary structure explains why DNA uses
+3-nucleotide codons (not 2 or 4), why human fingers have 3 phalanges, and why
+the universe exhibits 3-fold symmetries.''
+\end{quote}
+
+\textbf{The defect.} \texttt{ternary\_optimality} states
+\texttt{radix\_economy\_nat 3 $\geq$ radix\_economy\_nat b} --- base 3
+\emph{maximizes} $(\log b)/b$, not minimizes it, and this appendix's own closing
+list says ``maximum among integers'' thirty lines later. Nor is $(\log b)/b$ an
+average digit count: representing $N$ in base $b$ takes about $\log N/\log b$
+digits, and the classical radix-economy cost is $b\log N/\log b$, whose
+$b$-dependent factor $b/\log b$ is the reciprocal of $Q$. Minimising the cost
+and maximising $Q$ are the same problem, which is why the conclusion survived
+the error; the sentence describing it did not. Two smaller findings in the same
+file: \texttt{radix\_economy\_max\_at\_e} is proved from
+$\log t < t-1$ via \nolinkurl{Real.log_lt_sub_one_of_pos}, not by calculus as
+Phase~B.2 said; and \texttt{radix\_economy\_deriv} is a \texttt{def} that is
+never proved to be the derivative of \texttt{radix\_economy}, so
+\nolinkurl{radix_economy_critical_point} evaluates a defined expression at $e$
+rather than locating a critical point of anything.
+
+\textbf{Disposition.} The sentence now says \textbf{maximizes}, quotes the
+inequality in the theorem's own direction, and adds the reciprocal relation so
+that the classical ``economy'' usage and this one can be told apart. The
+derivative gap is named in a clause rather than left for a reader to find. The
+DNA paragraph keeps every one of its three claims and is relabelled
+\textbf{hypothesis} in its heading, with the reason stated:
+\texttt{nature\_uses\_base3} proves only that $3$ is the unique integer base
+maximising $Q$, and contains no biology. Nothing here is a downgrade of a
+theorem; the theorem was always the maximum.
+
+\subsection*{RI.7 --- the consciousness theorem unfolds a definition}
+
+\textbf{Published statement.}
+\begin{quote}
+``This formalizes the consciousness quantification framework from Chapter 6. The
+second Chern character ch$_2$ measures topological information integration in
+neural systems. Systems with ch$_2 \geq 0.95$ exhibit conscious awareness; those
+below remain mechanical.''
+\end{quote}
+
+\textbf{The defect.} \nolinkurl{consciousness_crystallization} is proved by
+\texttt{rfl}. Its statement is \texttt{is\_conscious S.ch2 $\leftrightarrow$
+S.ch2.value $\geq$ 0.95}, where \texttt{is\_conscious} is \emph{defined} as
+\texttt{ch2.value $\geq$ consciousness\_threshold} and
+\texttt{consciousness\_threshold} is \emph{defined} as \texttt{0.95}; the
+equivalence is the unfolding of those two definitions and could not fail. It
+carries no claim about any physical or biological system. The structure
+\texttt{SecondChernCharacter} holds one real number constrained to $[0,1]$ ---
+it is not a Chern character of a bundle, and
+\nolinkurl{Mathlib.Geometry.Manifold.VectorBundle.Basic} appears in
+\texttt{ChernWeil.lean} on its import line and nowhere in the body, as does
+\texttt{InnerProductSpace.Basic}. A further finding sits in the same file,
+written there by the project on 2026-04-26: \texttt{threshold\_universal}, whose
+docstring claims the threshold arrives from four independent derivations, states
+$\exists!\,t$ with $t = 0.95$ conjoined with itself four times, and the comment
+says so and retains it as a structural placeholder.
+
+\textbf{Disposition.} The Primary Result line now says the threshold is
+\emph{defined} and the file's theorems unfold that definition. The paragraph
+states the \texttt{rfl}, states what \texttt{SecondChernCharacter} actually
+holds, names the unused import, marks the measurement claim as the framework's
+\textbf{hypothesis} with Chapter~\ref{ch:consciousness} as where it is developed,
+and reproduces the project's own placeholder warning on
+\texttt{threshold\_universal} rather than leaving it in the source for a referee
+to discover. The threshold value $0.95$ is unchanged, and so is every theorem
+name.
+
+\subsection*{RI.8 --- the boson masses are the witnesses, not the results}
+
+\textbf{Published statements.}
+\begin{quote}
+``The W and Z boson masses (80.4 GeV, 91.2 GeV) arise as eigenvalue ratios.''
+
+``\texttt{observed\_mass\_spectrum}: W/Z masses match experimental values''
+
+``\textbf{Key Numerical Results (Certified to Ultra-High Precision):} $\ldots$
+\textbf{W Boson Mass:} $80.4 \pm 1$ GeV (experimental: $80.377 \pm 0.012$ GeV) /
+\textbf{Z Boson Mass:} $91.2 \pm 1$ GeV (experimental: $91.1876 \pm 0.0021$ GeV)
+/ \textbf{Photon Mass:} 0 (exact, massless)''
+\end{quote}
+
+\textbf{The defect.} \texttt{observed\_mass\_spectrum} exists at
+\nolinkurl{PF/SpectralEmbedding.lean} line 163 and is proved, but it is an
+existence statement whose witnesses are the numbers themselves. It draws them
+from three theorems in \texttt{IntervalArithmetic.lean} which that file labels
+``(PROVEN --- trivial existence)'' in its own docstrings:
+\nolinkurl{W_boson_mass_from_spectrum} is \texttt{$\exists$ M\_W, M\_W > 0
+$\wedge$ |M\_W - 80.4| < 1}, proved by \texttt{use 80.4};
+\nolinkurl{Z_boson_mass_from_spectrum} likewise with $91.2$; and
+\nolinkurl{photon_massless_in_embedding} is \texttt{$\exists$ M, M = 0}, proved
+by \texttt{use 0}. Nothing is computed from a spectrum, no ratio of eigenvalues
+appears, and the agreement with experiment is the agreement of $80.4$ with
+itself to within $1$ GeV. ``Certified to Ultra-High Precision'' over a $\pm 1$
+GeV window is the opposite of what the window says. The file's own main theorem
+\nolinkurl{su2_u1_spectral_embedding} is of the same kind: it builds a torus with
+radii $1,2,3$ and the identity embedding, and concludes that the shell list has
+length three --- which is the \texttt{three\_bosons} field of the structure,
+asserted at construction.
+
+\textbf{Disposition.} The mass values stay in the book; they are the measured
+values and they are right. What changes is the attribution. The Key Theorems list
+now gives \texttt{observed\_mass\_spectrum}'s statement, names the three
+witnesses and the \texttt{use} lines, and says that nothing is derived from a
+spectrum. The closing Key Numerical Results list keeps all six items and gains,
+on each, what certifies it --- the Lean witness for the W mass being the number
+$80.4$ itself. The Primary Result line for the file becomes ``a structure named
+after SU(2)$\times$U(1), with the mass values supplied as witnesses''. The
+section on the file is not removed: the structures in it are a reasonable
+scaffold, and saying so plainly costs nothing.
+
+\subsection*{RI.9 --- the paths, the build target, the repository and the licence}
+
+\textbf{Published statements.} Six sites:
+\begin{quote}
+``\textbf{Location:} \nolinkurl{lean_formalization/PF/SpectralGap.lean}'' --- and
+the same prefix for the other three Location lines, the directory tree headed
+\texttt{lean\_formalization/}, and ``Navigate to \texttt{lean\_formalization/}
+directory''
+
+``\textbf{Expected Output:} Build completed successfully (4464 jobs).''
+
+``All code is available in the book's repository under MIT license.''
+
+``\textbf{Repository:} \nolinkurl{https://github.com/pablocohen/principia-fractalis-lean}''
+
+``\textbf{Local Path:}
+\nolinkurl{/home/xluxx/pablo_context/Principia_Fractalis_LEAN_VERIFIED_2025-11-08/}''
+
+``\textbf{License:} MIT License (open source)''
+\end{quote}
+
+\textbf{The defect.} There is no \texttt{lean\_formalization/} directory; the
+tree is \texttt{PF\_Lean4\_Code/}, and all six files are present inside its
+\texttt{PF/} directory alongside 10,923 others. The repository is
+\nolinkurl{FractalDevTeam/Principia-Fractalis}, per its own
+\texttt{CITATION.cff}; \nolinkurl{pablocohen/principia-fractalis-lean} is not it.
+The local path is a 2025 scratch directory and does not exist. The licence is
+the \textsc{Principia Fractalis Non-Commercial Research License}, ``All Rights
+Reserved'', and MIT grants rights the copyright holder has not granted; R35.9
+sets out the terms and a second discrepancy with \texttt{CITATION.cff}, and does
+not need repeating here. The build instruction is the one with teeth: bare
+\texttt{lake build} resolves to the \texttt{PF} target, declared in
+\texttt{lakefile.toml} with \texttt{globs = ["PF.+"]}, which is every module
+including the standalone leaf panels --- the lakefile's own comment records that
+this cannot finish inside a continuous-integration job's six-hour cap. A referee
+following the printed instruction would run the one target that does not
+terminate for them.
+
+\textbf{Disposition.} The four Location lines and the ``Navigate to'' step take
+\texttt{PF\_Lean4\_Code/}. The directory tree is kept as printed and labelled as
+the November 2025 snapshot, with a line above it giving the real root, the real
+module count and the fact that the per-file counts in its comments are the 2025
+figures. The build block gains \texttt{lake build PFClosure} and a paragraph
+saying which target a referee should run and why, and that a job count must be
+quoted with its date. The repository URL, the licence and the path are corrected
+to the repository's own values, with the licence pointing at R35.9. The
+\texttt{Expected Output} figure is not deleted; it is dated.
+
+\subsection*{RI.10 --- check marks on work that has no Lean carrier}
+
+\textbf{Published statements.} The roadmap heading, its result line, and the
+five phase headings:
+\begin{quote}
+``\textbf{Verification Roadmap: COMPLETED AHEAD OF SCHEDULE}''
+
+``\textbf{Actual Result:} \textbf{ALL PHASES COMPLETED IN UNDER 7 DAYS} as of
+November 8, 2025. What was projected as a 6-12 month effort was completed ahead
+of schedule. Zero \texttt{sorry} axioms remain. All 33 theorems are fully
+proven.''
+
+``Phase B.1: Mathlib Integration --- COMPLETE / Phase B.2: Basic Proofs ---
+COMPLETE / Phase B.3: Spectral Theory --- COMPLETE / Phase B.4: Chern-Weil
+Theory --- COMPLETE / Phase B.5: Clinical Validation --- COMPLETE''
+\end{quote}
+and fourteen items each carrying a \checkmark. Nine of them are withdrawn as
+check-marked claims and reproduced here:
+\begin{quote}
+``\textbf{SpectralGap.lean}: Formalized consciousness barrier definition /
+Formalized fractal Dirichlet forms on Cantor sets / Proved compactness of
+$(-\Delta + V)^{-1}$ using Rellich-Kondrachov / Formalized Hermitian vector
+bundles over Riemannian manifolds / Defined curvature 2-form and Chern classes /
+Proved Chern-Weil formula: $\text{ch}_2 = \frac{1}{8\pi^2}\text{tr}(F \wedge F)$
+/ Connected to neural coherence via discrete approximation / Formalized EEG
+signal processing pipeline / Proved ch$_2$ formula computational correctness /
+Verified 97.3\% clinical accuracy claim using patient data''
+\end{quote}
+
+\textbf{The defect.} A \checkmark beside a sentence in a verification appendix is
+a claim, and nine of these have no declaration behind them in the six files the
+appendix documents. The sweep was run by name over all 10,929 modules, and what
+it returns is worth stating precisely, because absence and misattribution are
+different findings. \texttt{consciousness\_barrier}, curvature 2-forms and Chern
+classes return \textbf{nothing anywhere}. Cantor-set and Kato--Rellich material
+\textbf{does} exist in the corpus --- \nolinkurl{PF/CantorDimension_r206.lean},
+\nolinkurl{PF/Analytic/FractalDomain.lean},
+\nolinkurl{PF/Operators/KatoRellichDischarge.lean} --- but not in these six files,
+and this appendix cites none of it, so the check marks sat over the wrong
+modules rather than over nothing. The Chern--Weil formula is the sharpest case:
+not only is there no declaration stating it, the corpus proves that the link
+from the Chern--Weil form to the matrix quantity the $0.95$ gate is assigned to
+is \textbf{obstructed} --- two ways, in
+\nolinkurl{PF/Ch2ChernWeilEntanglementJoin_2026_11_28.lean}, because the
+Chern--Weil invariant is pinned on skew matrices while the identification needs
+symmetric ones of unit trace, and only the zero matrix is both.
+
+\textbf{Disposition.} The five phase headings lose ``COMPLETE'' except B.1,
+whose three items are all true. Every item keeps its wording. Pablo's \checkmark
+stays on the five that a declaration carries, each now naming that declaration.
+The nine without one take \texttt{--} and a clause saying where the work does
+live, including the three pointers into the wider corpus; the Chern--Weil item
+states the obstruction result, which is a stronger and more useful thing to print
+than a missing formula. The roadmap heading becomes ``Verification Roadmap, and
+which items have a Lean carrier'', and the result paragraph keeps the seven days
+--- that was fast work and it happened --- while dropping the theorem counts
+already corrected at RI.1 and RI.2.
+
+\subsection*{RI.11 --- the Conclusion's four machine-checked certainties}
+
+\textbf{Published statements.} Reproduced in full:
+\begin{quote}
+``The Lean 4 formalization provides the highest level of mathematical certainty
+for Principia Fractalis's core claims. With \textbf{ALL phases complete} and all
+33 theorems proven with zero axioms, we have achieved complete formal
+verification.''
+
+``The journey from informal mathematics to formal proof is challenging but
+essential. The mathematical community now has machine-checked certainty that:''
+\begin{itemize}
+\item ``Consciousness is quantifiable via ch$_2 \geq 0.95$ --- \textbf{PROVEN}''
+\item ``Base-3 is mathematically optimal among integer bases --- \textbf{PROVEN}''
+\item ``P $\neq$ NP follows from spectral gap separation --- \textbf{PROVEN}''
+\item ``SU(2)$\times$U(1) emerges from spectral structure --- \textbf{PROVEN}''
+\end{itemize}
+``This is not just verification---it is a new standard for 21st-century
+mathematics where extraordinary claims require machine-checkable proofs.
+Principia Fractalis has met this standard ahead of schedule.''
+\end{quote}
+
+\textbf{The defect.} Each of the four bullets is settled by an entry above, and
+three of them fail: the consciousness bullet by RI.7, the P versus NP bullet by
+RI.4, the SU(2)$\times$U(1) bullet by RI.3 --- that theorem was deleted as
+vacuous seven months before this appendix was last touched. ``Machine-checked
+certainty'' for the mathematical community is also the wrong register for a
+formalisation no one outside this project has reviewed.
+
+\textbf{Disposition.} The four bullets are kept in place, in order, each
+carrying its verdict: base-3 \textbf{PROVED} with the inequality written out,
+consciousness \textbf{HYPOTHESIS}, P versus NP \textbf{NOT PROVED} with what is
+proved instead, SU(2)$\times$U(1) \textbf{NOT PROVED} with the deletion date.
+``Complete formal verification'' and the closing flourish are cut and quoted
+above. What replaces them is two sentences: that a machine-checkable layer is
+worth having and is narrower than this appendix said, and that the standard the
+appendix proposed is the right one --- applying it honestly to this corpus is
+what produced the four lines.
+
+\subsection*{RI.12 --- verification status of this appendix}
+
+Dated 2026-12-18. Read from the tree and from the dated audits, not from this
+appendix's prose.
+
+\begin{itemize}
+\item \textbf{TRUE, and re-measured here.} Zero \texttt{axiom} declarations and
+  zero \texttt{sorry} used as a tactic, across all 10,929 modules, at any
+  indentation. Zero \texttt{native\_decide} in the six files.
+\item \textbf{IN FLIGHT, not finished.} \texttt{lake build PFClosure}: 9,060 of
+  10,483 jobs at 21:25, 0 errors, 0 \texttt{sorry}. No completion percentage is
+  claimed over a running build.
+\item \textbf{CONDITIONAL, and not the same as axiom-free.} Theorems carrying a
+  named hypothesis binder. ``Zero axioms'' and ``unconditional'' are two claims,
+  and this appendix had merged them.
+\item \textbf{PROVED (three-axiom bar), and real work.} The certified brackets
+  on $\pi$, $\sqrt2$, $\phi$ and $\log 3$ in \texttt{IntervalArithmetic.lean},
+  and the gap value \texttt{spectral\_gap\_value} that rests on them. Arithmetic
+  about three constants, proved without a trusted certificate.
+\item \textbf{PROVED (three-axiom bar).} \texttt{ternary\_optimality}: base 3
+  maximises $(\log b)/b$ over the integers $\geq 2$.
+\item \textbf{DEFINITIONAL.} \nolinkurl{consciousness_crystallization},
+  \texttt{high\_ch2\_conscious}, \nolinkurl{consciousness_quantifiable} --- all
+  unfoldings of \texttt{is\_conscious} and the $0.95$ threshold.
+\item \textbf{TRIVIAL EXISTENCE, by the files' own labels.} The W, Z and photon
+  mass witnesses; \nolinkurl{mass_gap_from_nested_shells};
+  \texttt{clinical\_accuracy}; \nolinkurl{consciousness_threshold_unique}, which
+  \texttt{IntervalArithmetic.lean} records as excluded middle.
+\item \textbf{DELETED AS VACUOUS, and correctly so.}
+  \texttt{gauge\_group\_emergence} (2026-05-13) and
+  \nolinkurl{energy_landscapes_distinct} (same date, tombstone at
+  \texttt{SpectralGap.lean} line 148). Both had collapsed to \texttt{True}
+  under a quantifier.
+\item \textbf{NO DECLARATION, anywhere.} \texttt{FractalOperator},
+  \texttt{consciousness\_barrier}, \texttt{QuantumState},
+  \texttt{su2\_cross\_u1}, \nolinkurl{preserves_gauge_symmetry},
+  \nolinkurl{su2_u1_preserves_all_states}, \texttt{su2\_from\_spectra},
+  \texttt{u1\_from\_phase}, and any curvature 2-form or Chern class.
+\item \textbf{ZERO THEOREMS.} \texttt{Basic.lean}, credited with four.
+\item \textbf{OBSTRUCTED, and proved so.} The join from the Chern--Weil form to
+  the matrix form carrying the $0.95$ gate.
+\item \textbf{ONE FAITHFUL CLAY ROW.} The Riemann Hypothesis, and the corpus
+  does not discharge it. P versus NP is not faithful --- its \texttt{ClassP} is
+  $\{\emptyset, \text{univ}\}$ --- and neither are Navier--Stokes, Yang--Mills,
+  BSD or Hodge.
+\item \textbf{RIGID, NOT FORCED.} The substrate theorem concludes uniqueness up
+  to $*$-isomorphism, conditional on a \texttt{Substrate3Inf} hypothesis. It is
+  not an existence result, and nothing in this book says the substrate is
+  forced.
+\end{itemize}

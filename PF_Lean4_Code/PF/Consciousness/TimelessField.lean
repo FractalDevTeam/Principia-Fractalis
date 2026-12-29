@@ -166,7 +166,7 @@ in the direction that **understates** what the corpus proves:
 * `PF/SubstrateAutomorphismQuotientCollapse.lean` (r333, 2026-09-17): every
   **continuous** unital ℂ-algebra endomorphism of `T_∞` preserves `UHF_trace`.
   So the trace-preserving condition defining `Aut_0` at `ch04:460` is satisfied
-  by all of them, the dimension count at `ch04:477-489` subtracts a thing from
+  by all of them, the dimension count at `ch04 \ref{sec:spacetime-emergence} (line ~561)` subtracts a thing from
   itself, and the quotient identifies everything with everything.
 * `PF/SubstrateInnerAutomorphismNontrivial.lean` (r334): closes the escape that
   `Aut` might itself be trivial. `conjBy_uInf_ne_id` exhibits a nontrivial
@@ -181,7 +181,7 @@ explicit hypothesis, not derived from C*-isometry. Nothing is claimed about
 discontinuous automorphisms. The collapse is of the construction *as written*;
 it is not a proof that spacetime fails to emerge.
 
-The manuscript already records this at `ch04:494-499` (added 2026-10-25):
+The manuscript already records this at `ch04 \ref{thm:force-emergence} (line ~578)` (added 2026-10-25):
 *"the quotient Aut/Aut_0 is a single point, and the surviving candidate
 Out(T_∞) waits on a classification the chapter itself lists as open."* This
 docstring was the stale side of that pair, by a month.
@@ -200,7 +200,7 @@ def SpacetimeEmergence
   -- gauge automorphisms is 4-dimensional spacetime `M^4`.
   Nonempty (TimelessFieldType φ → TimelessFieldType φ)
 
-/-- **Force unification** (ch04 `thm:force-emergence`, `ch04:743-751`): the
+/-- **Force unification** (ch04 `thm:force-emergence`, `ch04:862-751`): the
 four fundamental forces appear as automorphism subgroups (`Diff`, `U(1)`,
 `SU(2)`, `SU(3)`).
 
@@ -211,7 +211,7 @@ reference.
 
 **Conditionally refuted, not open.** `PF/SubstrateGaugeSubgroupsCollapse.lean`
 (r336) proves that to the extent such a subgroup acts by conjugation -- the only
-action the chapter exhibits, at `ch04:768` -- it preserves `UHF_trace` and so
+action the chapter exhibits, at `ch04:887` -- it preserves `UHF_trace` and so
 lies inside the `Aut_0` that `thm:spacetime-emergence` divides out. The forces
 are quotiented away by the construction meant to produce the spacetime they act
 on. r336 is careful about what that does *not* say: it is no claim that `U(1)`,

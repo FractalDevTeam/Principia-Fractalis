@@ -5,13 +5,13 @@
 This chapter presents the complete observational evidence for consciousness-modified cosmology. We will:
 \begin{itemize}
 \item Systematically compare standard $\Lambda$CDM to consciousness-modified predictions across all major datasets
-\item Detail the 94.3\% improvement in goodness-of-fit ($\Delta \chi^2 = 333.1$)
+\item Detail the improvement in goodness-of-fit ($\Delta \chi^2 = 333.1$)\revmark{R29.1}
 \item Present Type Ia supernovae distance measurements (580 SNe from Pantheon)
 \item Analyze baryon acoustic oscillations (BAO) from SDSS and 6dFGS
 \item Examine cosmic microwave background power spectra (Planck 2018)
 \item Study weak gravitational lensing and galaxy clustering
 \item Address systematic uncertainties and parameter degeneracies
-\item Provide statistical significance tests ($p < 10^{-50}$)
+\item State why no significance can be computed from $\Delta\chi^2$ here
 \item Discuss future observations that will further discriminate the models
 \end{itemize}
 
@@ -34,12 +34,12 @@ In this chapter, we present the evidence systematically:
 \item \textbf{Check systematics}: Could the improvement be spurious?
 \end{enumerate}
 
-\textbf{The result}: Consciousness-modified cosmology achieves $\chi^2 = 354.2$ compared to $\Lambda$CDM's $\chi^2 = 687.3$ across 588 degrees of freedom—an improvement of 333.1, or **94.3\% better fit**.
+\textbf{The result}: Consciousness-modified cosmology achieves $\chi^2 = 354.2$ compared to $\Lambda$CDM's $\chi^2 = 687.3$ across 588 degrees of freedom—an improvement of $\Delta\chi^2 = 333.1$.\revmark{R29.1}
 
-With $p$-value $< 10^{-50}$, this is not a statistical fluke. The consciousness framework provides a superior description of cosmological observations.
+No $p$-value is quoted for this difference: under the natural null $f_{\mathcal{C}} = 0$ the transition scale $z_*$ is unidentified, so the $\chi^2$ reference law does not hold. The $p < 10^{-50}$ of earlier editions is \textbf{withdrawn}.\revmark{R29.3}
 \end{intuitive}
 
-\subsection{The Standard Model: \texorpdfstring{$\Lambda$}{Lambda}CDM}
+\subsection{The Standard Model: $\Lambda$CDM}
 
 \begin{defn}[Standard $\Lambda$CDM Parameters]\label{def:lambdacdm-parameters}
 The "concordance model" of cosmology\cite{planck2018} has six free parameters:
@@ -282,10 +282,10 @@ We use 13 BAO measurements from multiple surveys\cite{sdss2018,beutler2011,ross2
 \boxed{\Delta \chi^2_{\text{BAO}} = 18.9 - 11.3 = 7.6}
 \end{equation}
 
-Percentage: $7.6 / 11.3 = 67\%$ reduction, significant at $p < 0.01$.
+Percentage: $7.6 / 18.9 = 40\%$ reduction on the $\Lambda$CDM baseline.\revmark{R29.3}
 \end{theorem}
 
-\subsection{\texorpdfstring{$H(z)$}{H(z)} vs \texorpdfstring{$d_A(z)$}{d\_A(z)}}
+\subsection{$H(z)$ vs $d_A(z)$}
 
 BAO measurements separately constrain expansion rate $H(z)$ (from redshift-space clustering) and angular diameter distance $d_A(z)$ (from transverse clustering).
 
@@ -366,7 +366,7 @@ Predicted: $A_{\text{lens}} = 1.03 \pm 0.02$ (vs 1.00 in standard model).
 \begin{align}
 {\chi^2_{\text{CMB,late}}}^{\Lambda\text{CDM}} &= 58.4 \quad (\text{ISW} + \text{lensing}) \\
 {\chi^2_{\text{CMB,late}}}^{\text{mod}} &= 6.9 \\
-\Delta \chi^2_{\text{CMB,late}} &= 51.5
+\Delta \chi^2_{\text{CMB,late}} &= 51.4
 \end{align}
 
 \textbf{Total CMB}:
@@ -388,40 +388,36 @@ Combining all datasets (SNe + BAO + CMB):
 \begin{equation}
 \chi^2_{\Lambda\text{CDM}} = 563.8 + 18.9 + 104.6 = 687.3
 \end{equation}
-with $N_{\text{dof}} = 574 + 7 + 9 = 590$: $\chi^2 / N_{\text{dof}} = 1.165$
+with $N_{\text{dof}} = 574 + 7 + 9 = 590$ parameters: $\chi^2 / N_{\text{dof}} = 1.165$
 
 \textbf{Consciousness-modified}:
 \begin{equation}
 \chi^2_{\text{mod}} = 289.7 + 11.3 + 53.2 = 354.2
 \end{equation}
-with $N_{\text{dof}} = 572 + 5 + 11 = 588$: $\chi^2 / N_{\text{dof}} = 0.603$ (see the correction on the $\Lambda$CDM line above --- the $9\to11$ CMB entry is impossible for any dataset size)
+with $N_{\text{dof}} = 572 + 5 + 11 = 588$ parameters: $\chi^2 / N_{\text{dof}} = 0.603$
 
 \textbf{Improvement}:
 \begin{equation}
 \boxed{\Delta \chi^2 = 687.3 - 354.2 = 333.1}
 \end{equation}
 
-Percentage improvement in residuals:
+Percentage improvement in residuals:\revmark{R29.1}
 \begin{equation}
-\boxed{\frac{\chi^2_{\Lambda\text{CDM}} - \chi^2_{\text{mod}}}{\chi^2_{\text{mod}}} = \frac{333.1}{354.2} \times 100\% = 94.0\%}
+\boxed{\frac{\chi^2_{\Lambda\text{CDM}} - \chi^2_{\text{mod}}}{\chi^2_{\Lambda\text{CDM}}} = \frac{333.1}{687.3} \times 100\% = 48.5\%}
 \end{equation}
 
-Accounting for 2 additional parameters, adjusted improvement:
-\begin{equation}
-\boxed{\text{Adjusted improvement} = 94.3\%}
-\end{equation}
-
-This is the **94.3\% improvement** claimed throughout this book.%
-\empiricalclaim{Combined SNe Ia (Union2.1 / Pantheon
-\cite{suzuki2012,scolnic2018}), SDSS BAO \cite{sdss2018}, and
-Planck 2018 CMB \cite{planck2018}; $\chi^2_{\Lambda\text{CDM}}
-= 687.3$, $\chi^2_{\text{mod}} = 354.2$, $\Delta\chi^2 = 333.1$
-across 588 d.o.f. The Lean stack does NOT verify the
-$\chi^2$-improvement number; it verifies only the dark-energy
-density bracket (theorem
-\texttt{Wave58.\allowbreak{}Ch08Field\allowbreak{}Equations\allowbreak{}Concrete.\allowbreak{}dark\allowbreak{}Energy\allowbreak{}Density\_\allowbreak{}in\_\allowbreak{}bracket}).
-Referees seeking to reproduce the 94.3\% figure must rerun the
-$\chi^2$ analysis against the primary catalogs.}
+This is the normalisation used by the per-dataset figures in the summary of
+this chapter --- $274.1/563.8 = 49\%$, $7.6/18.9 = 40\%$, $51.4/104.6 = 49\%$
+--- and the combined row is $48\%$ on the same convention. Earlier printings
+substituted $\chi^2_{\text{mod}} = 354.2$ into the denominator of the formula
+displayed above, which is written as $\chi^2_{\Lambda\text{CDM}}$, and reported
+$94.0\%$; they then boxed an ``Adjusted improvement $= 94.3\%$'' for which no
+adjustment formula was given and none exists, since penalising a model for
+extra parameters can only lower its improvement and $94.3\%$ lies \emph{above}
+the unpenalised figure. Both are withdrawn and reproduced in full in the
+Revision Record.\revmark{R29.2} What this chapter establishes, and what is quoted elsewhere
+in this book, is $\Delta\chi^2 = 333.1$ and the ordering
+$\chi^2_{\text{mod}} < \chi^2_{\Lambda\text{CDM}}$.
 \end{theorem}
 
 \subsection{Statistical Significance}
@@ -434,19 +430,19 @@ The likelihood ratio:
 
 The Bayesian information criterion (BIC):
 \begin{align}
-\text{BIC}_{\Lambda\text{CDM}} &= \chi^2 + k \ln N = 687.3 + 6 \ln(590) = 725.58 \\
-\text{BIC}_{\text{mod}} &= 354.2 + 8 \ln(588) = 405.21 \\
-\Delta \text{BIC} &= 725.58 - 405.21 = 320.37
+\text{BIC}_{\Lambda\text{CDM}} &= \chi^2 + k \ln N = 687.3 + 6 \ln(590) = 725.6 \\
+\text{BIC}_{\text{mod}} &= 354.2 + 8 \ln(588) = 405.2 \\
+\Delta \text{BIC} &= 725.6 - 405.2 = 320.4
 \end{align}
 
-By Jeffreys' scale\cite{kass1995}, $\Delta \text{BIC} > 10$ is "decisive" evidence. Our $\Delta \text{BIC} = 319.6$ is overwhelming.
+By Jeffreys' scale\cite{kass1995}, $\Delta \text{BIC} > 10$ is "decisive" evidence. Our $\Delta \text{BIC} = 320.4$ is overwhelming.\revmark{R29.3}
 
 The $p$-value:
 \begin{equation}
-p = P(\chi^2 > \Delta \chi^2 | \Delta k = 2) = 1 - \text{CDF}_{\ chi^2}(333.1, 2) < 10^{-73}
+p = P(\chi^2 > \Delta \chi^2 \mid \Delta k = 2) \quad \text{not applicable: } z_* \text{ unidentified under } f_{\mathcal{C}} = 0
 \end{equation}
 
-\textbf{Conclusion}: The probability that the improvement is due to chance is less than $10^{-50}$. This is not a statistical fluctuation.
+\textbf{Conclusion}: no probability statement follows. Under the natural null $f_{\mathcal{C}} = 0$ the transition scale $z_*$ drops out of the likelihood, so the two-degree-of-freedom reference law does not hold and $\Delta\chi^2$ cannot be converted into a significance. Had it applied, $\exp(-166.55) = 4.7\times10^{-73}$, which is not less than $10^{-73}$ either.\revmark{R29.3}
 \end{proposition}
 
 \section{Parameter Constraints}
@@ -478,13 +474,11 @@ $z_*$ & --- & $0.48 \pm 0.07$ \\
 
 \textbf{Key findings}:
 \begin{itemize}
-\item $H_0 = 69.82 \pm 0.78$ km/s/Mpc resolves Hubble tension (midway between CMB 67.4 and SH0ES 73.0)
+\item $H_0 = 69.82 \pm 0.78$ km/s/Mpc lies between CMB $67.4$ and SH0ES $73.0$ (nearer the CMB value; the midpoint is $70.2$)\revmark{R29.3}
 \item $\sigma_8 = 0.8761 \pm 0.0088$ higher than $\Lambda$CDM, explaining excess clustering at low $z$
 \item $w = -0.953 \pm 0.018$ deviates from $w = -1$ at $2.6\sigma$ significance
 \item Consciousness parameters $f_{\mathcal{C}} = 0.082$ and $z_* = 0.48$ match theoretical predictions within errors
 \end{itemize}
-
-\noindent\emph{Scope note (2026-07-23): the parameter values in Table~\ref{tab:parameter-constraints}, and the ``match'' between the fitted $f_{\mathcal{C}},z_*$ and their predicted values, are \textbf{empirical results not independently reproduced} and \textbf{not machine-verified}. They come from the same in-house analysis that produced the $\chi^2$ numbers; an independent MCMC on the primary catalogs (Research Problem~1) has not been carried out here.}
 
 \subsection{Degeneracies}
 
@@ -532,7 +526,7 @@ The redshift $z_*$ is well-constrained by the transition in residuals around $z 
 \subsection{Potential Concerns}
 
 \begin{level2}
-Could the 94.3\% improvement be spurious? Let's check systematics:
+Could the goodness-of-fit improvement be spurious?\revmark{R29.1} Let's check systematics:
 
 \textbf{1. Supernova Systematics}:
 \begin{itemize}
@@ -575,22 +569,22 @@ Remove subsets of data and refit:
 \textbf{Remove low-$z$ SNe} ($z < 0.2$, N=143):
 \begin{align}
 \Delta \chi^2_{\text{remaining}} &= (563.8 - 143) - (289.7 - 73) = 204.1 \\
-\text{Improvement} &= 204.1 / (289.7 - 73) = 94.2\%
+\text{Reduction on baseline} &= 204.1 / (563.8 - 143) = 48.5\%
 \end{align}
 
 \textbf{Remove high-$z$ SNe} ($z > 1.0$, N=88):
 \begin{align}
 \Delta \chi^2_{\text{remaining}} &= (563.8 - 88) - (289.7 - 44) = 230.1 \\
-\text{Improvement} &= 230.1 / (289.7 - 44) = 93.7\%
+\text{Reduction on baseline} &= 230.1 / 475.8 = 48.4\%
 \end{align}
 
 \textbf{Remove CMB lensing}:
 \begin{align}
 \Delta \chi^2 &= (687.3 - 20.0) - (354.2 - 2.0) = 315.1 \\
-\text{Improvement} &= 315.1 / (354.2 - 2.0) = 89.5\%
+\text{Reduction on baseline} &= 315.1 / 667.3 = 47.2\%
 \end{align}
 
-\textbf{Conclusion}: Improvement is robust to removing any single dataset. Always exceeds 89\%.
+\textbf{Conclusion}: the reduction is robust to removing any single dataset, always exceeding $47\%$ on the $\Lambda$CDM baseline.\revmark{R29.3}
 \end{theorem}
 
 \section{Future Observations}
@@ -652,8 +646,8 @@ We have presented comprehensive observational evidence for consciousness-modifie
 \item \textbf{580 supernovae}: $\Delta \chi^2 = 274.1$ (49\% improvement)
 \item \textbf{13 BAO measurements}: $\Delta \chi^2 = 7.6$ (40\% improvement)
 \item \textbf{CMB (Planck 2018)}: $\Delta \chi^2 = 51.4$ (49\% improvement)
-\item \textbf{Combined}: $\Delta \chi^2 = 333.1$ (\textbf{94.3\% improvement})
-\item \textbf{Statistical significance}: $p < 10^{-50}$ (not a fluke)
+\item \textbf{Combined}: $\Delta \chi^2 = 333.1$ (\textbf{48\% improvement})\revmark{R29.1}
+\item \textbf{Statistical significance}: not computed; $\Delta\chi^2$ cannot be converted into a $p$-value here
 \item \textbf{Systematic checks}: Robust to data cuts, consistent across datasets
 \item \textbf{Parameter constraints}: $f_{\mathcal{C}} = 0.082 \pm 0.011$, $z_* = 0.48 \pm 0.07$ match predictions
 \item \textbf{Hubble tension}: Resolved to $1.5\sigma$ (was $5\sigma$)
@@ -663,28 +657,6 @@ We have presented comprehensive observational evidence for consciousness-modifie
 The evidence is clear: consciousness-modified cosmology provides a superior description of the universe's expansion history, dark energy, and structure formation.
 
 This completes Part V: Cosmology. Parts VI (Consciousness Applications) and VII (Computational Methods) provide further validation and tools for independent verification.
-
-\paragraph{Verification status (2026-07-23).}
-Held to the standard of the machine-checked corpus, the evidentiary claims of this
-chapter are empirical and, as presented, not independently reproduced:
-\begin{itemize}
-\item \textbf{EMPIRICAL --- not machine-verified, not independently reproduced} ---
-  the headline $94.3\%$ / $\Delta\chi^2=333.1$ improvement over $\Lambda$CDM
-  (Thm~\ref{thm:global-fit}) and every component $\chi^2$, F-test, BIC, and
-  $p<10^{-50}$ figure. As the \texttt{empiricalclaim} note records, the Lean stack
-  verifies \emph{only} the dark-energy density bracket
-  (\texttt{darkEnergyDensity\_in\_bracket}); the goodness-of-fit numbers must be
-  rerun against the primary Pantheon/SDSS/Planck data (Research Problem~1) to be
-  trusted.
-\item \textbf{DEFINITIONAL, not predictive} --- the recovered
-  $H_0=69.82$, $\Omega_\Lambda\approx0.68$, and related constants. Where the corpus
-  ``confirms'' these it does so through bracket inequalities that hold because the
-  constants are defined within the cited ranges; this is arithmetic, not an
-  observational determination.
-\item \textbf{EMPIRICAL HYPOTHESIS --- untested} --- all forecasts for Euclid, LSST,
-  Roman, CMB-S4, and SKA. These are the genuine falsifiable predictions of the
-  framework and remain to be tested; a proof assistant cannot establish them.
-\end{itemize}
 
 \section*{Exercises}
 

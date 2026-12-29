@@ -19,6 +19,15 @@ This directory contains the current Millennium Problems paper, the substrate's e
 
 ## Prior-work manuscripts (substrate-tier named-anchor sources)
 
+**These are historical sources, not current claims.** They are cited for the
+constructions and computations in them. Where a prior manuscript asserts that a
+Millennium Problem is solved — notably *Unified Solutions to the Millennium
+Prize Problems* and *P versus NP via Spectral Methods* — **that assertion is
+superseded** and does not reflect the project's position. The current position
+is the root [`README.md`](../README.md), *What is not claimed*: no Millennium
+Prize problem is claimed as solved. A citation to one of these manuscripts is a
+citation to its mathematics, never to its headline.
+
 The author's accumulated prior-work record across seven manuscripts and certifications, each preserved here and cited from the corpus as substrate-tier named-anchor sources:
 
 | Directory | Source manuscript |

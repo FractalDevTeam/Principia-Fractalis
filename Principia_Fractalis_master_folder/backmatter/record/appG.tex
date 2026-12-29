@@ -1,0 +1,343 @@
+\section*{Appendix G --- Notation and Symbols}
+
+A notation table has one job, and the published one failed it in a particular
+way: wherever this book attaches a symbol to two things, or two symbols to one
+thing, the table chose and said nothing. Six entries follow. Five are of that
+kind --- two names for the digit sum, two meanings for Euler's letter, two
+conventions for the natural numbers, five functions behind ch$_2$, and two jobs
+each for $H$ and $\Omega$ --- and the sixth concerns the one row in the
+Millennium table that says ``solved''. No row was deleted;
+rows were split, annotated, or joined by a row naming the other meaning, and the
+published wording of every row that changed is quoted below. Rows are shown as
+source, because a tabular row outside its tabular is not something a quotation
+can carry. Lean is transcribed with \texttt{Nat} for the natural-number type,
+which the sources write in Unicode.
+
+\subsection*{RG.1 --- one digit sum under two names, and the table listed only the name the chapters avoid}
+
+\textbf{Published statement.}
+\begin{verbatim}
+$S_3(n)$ & Base-3 digital sum of $n$ \\
+\end{verbatim}
+
+\textbf{The defect.} The function has two names in this book and the table gave
+the minority one without saying it was a synonym. The front-matter notation
+chapter defines it at its line~32 as ``$D_3(n)$ \& Digital sum of $n$ in base-3
+(sum of ternary digits)''; Chapter~\ref{ch:numbers} writes $D_3$ throughout,
+including in four of its five basic exercises; and the resonance display in
+Chapter~3 writes $D_3$ inside the exponent. Swept over
+\texttt{chapters/}, \texttt{appendices/} and \texttt{frontmatter/}, the string
+$S_3$ occurs in four files and in only two of them does it mean the digit sum:
+Appendix~\ref{app:zeros}, which heads a table with ``Base-3 digit sums $S_3(n)$
+for the first 100 zero indices'' and states its periodicity as
+$S_3(n+9) = S_3(n)$, and Appendix~\ref{app:solutions}, which proves the scaling
+law in the same letter. The third file is this appendix. The fourth is
+Chapter~\ref{ch:constants}, whose line~535 writes ``\textbf{Maximum
+entanglement}: $S_3 = \log 3 > S_2 = \log 2$'' --- an entropy, not a digit sum,
+which is a second reason this letter should not be left to carry the function
+alone. The formal carrier settles which name is canonical: the
+definition at \nolinkurl{PF/EulerFactorThree_r214.lean}:112 is documented in its
+own docstring as ``$D_3(n)$: the sum of the base-3 digits of $n$'', citing
+\texttt{ch03\_resonance.tex}:49. A reader meeting $S_3$ in an appendix and $D_3$
+in every chapter had nothing in this table telling them the two are one
+function.
+
+\textbf{Disposition.} The row is split in two. $D_3(n)$ takes the definition and
+is marked the canonical name; $S_3(n)$ is listed immediately beneath it as the
+same function, with the two appendices that use it named. A sentence after the
+table records which parts of the book use which, and that the published table
+listed only one of them.
+
+\subsection*{RG.2 --- the constants table named the wrong Euler, and left both resonance values unassigned}
+
+\textbf{Published statements.} Three rows:
+\begin{verbatim}
+$e \approx 2.71828$ & Euler's constant \\
+$\sqrt{2} \approx 1.41421$ & Square root of 2 \\
+$\pi/3 \approx 1.04720$ & Sacred geometry value \\
+\end{verbatim}
+
+\textbf{The defect, in three parts.}
+\begin{enumerate}
+\item $2.71828$ is Euler's \emph{number}. ``Euler's constant'' is the
+  Euler--Mascheroni constant $\gamma = 0.57721566490153286061$, which the
+  published table did not list at all --- so the name given here pointed at a
+  quantity the table omitted, and a reader had no row to be redirected to.
+  The letter is overloaded besides: the front-matter table gives, at its
+  line~171, ``$e$ \& Elementary charge: $1.602176634 \times 10^{-19}$ C
+  (exact)''.
+\item $\sqrt{2}$ and $\pi/3$ were listed as bare arithmetic in a table of this
+  framework's special constants, while both are framework assignments: $\sqrt2$
+  is the P resonance value and $\pi/3$ is a \emph{superseded} assignment for NP.
+  The value that replaced it, $\varphi + 1/4 = 1.8680339887498948482$, was absent
+  from the table entirely, although it is what
+  \texttt{PF/SpectralGap.lean}:25 uses --- \texttt{lambda\_0\_NP := pi\_10 /
+  (phi + 1/4)} --- and what Chapter~\ref{ch:p-vs-np} asks the reader to verify
+  in its third exercise. A table of the framework's constants that omits one of
+  its two resonance values and prints its retired predecessor without comment
+  inverts which of them a reader will trust.
+\item The $10$ in $\pi/10$ is not an analytic consequence of anything in this
+  corpus. Chapter~\ref{ch:constants} is where that is adjudicated, and its own
+  R7.1 withdraws the polylogarithm derivation the earlier printings offered for
+  the factor.
+\end{enumerate}
+
+\textbf{Disposition.} The $e$ row is corrected to ``Euler's number'' with the
+contrast stated in the row itself, and a $\gamma$ row is added beneath it.
+A $\varphi + 1/4$ row is added and named as the NP resonance value; the
+$\sqrt{2}$ row gains ``the framework's P resonance value''; and the $\pi/3$ row
+keeps ``Sacred geometry value'' and gains ``a superseded NP assignment''. A
+paragraph after the table carries the Euler distinction, the elementary-charge
+overload, and the status of the $10$.
+
+\subsection*{RG.3 --- this book's $\mathbb{N}$ and the companion's \texttt{Nat} are different sets}
+
+\textbf{Published statement.} The row, which this revision keeps:
+\begin{verbatim}
+$\mathbb{N}$ & Natural numbers $\{1, 2, 3, \ldots\}$ \\
+\end{verbatim}
+
+\textbf{The defect.} The convention is the book's and it is stated correctly.
+What was missing is that the Lean companion uses the other one, and that the
+front matter already says so: its table lists both $\mathbb{N} =
+\{1, 2, 3, \ldots\}$ and $\mathbb{N}_0 = \{0, 1, 2, 3, \ldots\}$ at its lines~13
+and~14, while this appendix listed only the first. The formal carrier of the
+digit sum is defined over Lean's \texttt{Nat}, which begins at zero:
+\begin{verbatim}
+def digitSum3 (n : Nat) : Nat := (Nat.digits 3 n).sum
+\end{verbatim}
+at \nolinkurl{PF/EulerFactorThree_r214.lean}:112, with a simp lemma two lines later
+stating \texttt{digitSum3 0 = 0}. So a sentence quantified over $\mathbb{N}$ in
+this book and over \texttt{Nat} in the companion is quantified over different
+sets, and one point of difference is not hypothetical. The scaling law that
+Appendix~\ref{app:solutions} proves ``for all $n \in \mathbb{N}$'' is carried
+formally as \texttt{digitSum3\_three\_mul (m : Nat) (hm : m != 0)} at line~128
+of the same file. The hypothesis is inherited from the list lemma it is proved
+through, \texttt{digits\_three\_mul} at line~118, whose own docstring records
+why: \texttt{Nat.digits 3 0} is the empty list, so that lemma's conclusion fails
+at zero. The digit-sum identity itself does survive there, both sides being
+zero; the route by which the companion proves it does not, and a reader
+comparing the two statements needs to be told which quantifier each one carries.
+
+\textbf{Disposition.} An $\mathbb{N}_0$ row is added directly beneath
+$\mathbb{N}$, naming it the convention of the Lean code. The sentence after the
+table gives both conventions, quotes the definition of \texttt{digitSum3} and
+its value at zero, and states that where the difference bites the Lean
+convention governs. The $\mathbb{N}$ row is unchanged.
+
+\subsection*{RG.4 --- five functions are called ch$_2$ and the published table named two of them}
+
+\textbf{Published statement.}
+\begin{verbatim}
+ch$_2$ & Second Chern character \\
+\end{verbatim}
+
+\textbf{The five, and where each lives.} The topological form,
+$\frac{1}{8\pi^2}\operatorname{tr}(F \wedge F)$, which is what ``second Chern
+character'' names. The matrix form on a connectivity matrix,
+\texttt{ch2Matrix}, at line~59 of
+\nolinkurl{VortexCavitationBridgeChecks.lean}. The entanglement
+form $1 - \operatorname{tr}(\rho^2)$, which is the quantity the churn and EEG
+work measures. The normalised measure of the front matter, written ch$^2$ and
+defined at its line~110 as a ratio of integrals,
+$\int_X \text{ch}_2(C_X) \wedge \omega^{\dim X - 2} / \int_X \omega^{\dim X}$.
+And Chapter~\ref{ch:neuroscience-iit}'s EEG band ratio. Three of the five are
+kept off the $0.95$ gate by the kernel, each in a different way: the matrix form
+is capped at $1/2$ by \texttt{ch2Matrix\_le\_half}; the band ratio is unbounded
+above, so $0.95$ is not a threshold for it at all
+(\texttt{band\_ratio\_excluded}, \nolinkurl{PF/Ch2ThresholdSelection.lean}:386);
+and the Chern--Weil form carries no number while its normaliser is not shown
+finite, the arithmetic of that being \texttt{unpinned\_quotient} at line~369 of
+the same file. Which of the five a sentence means therefore decides whether the
+sentence is about an attainable quantity.
+
+\textbf{The link between the first two is obstructed, and the obstruction is a
+theorem.} \nolinkurl{PF/Ch2ChernWeilEntanglementJoin_2026_11_28.lean} is the
+file that reports it. Its line~140 states that a matrix which is both skew and
+symmetric is zero; its line~158 states, with the quantifier and the connectives
+written out in \textsc{ascii},
+\begin{verbatim}
+theorem no_density_shape_is_skew :
+    not exists W : Matrix n n R,
+      W.transpose = -W and W.IsSymm and W.trace = 1
+\end{verbatim}
+which is the obstruction itself: the Chern--Weil invariant is pinned on skew
+matrices, the identification of the matrix form with the entanglement form
+requires a symmetric argument of unit trace, and the only matrix in both classes
+has trace zero. Line~167 adds that the Frobenius norm vanishes there too, so
+\texttt{ch2Matrix} is $0/0$ at the single common point and the identification's
+own positivity hypothesis fails as well. The file's header states a sharper
+consequence it also carries: on the Chern--Weil class \texttt{ch2Matrix} is the
+constant $-1/2$ for every skew matrix of nonzero Frobenius norm, while the
+degree-four invariant attains every real value there, so no function of
+\texttt{ch2Matrix} can reproduce it. The file contains no \texttt{sorry} and
+requests \texttt{\#print axioms} for those declarations at its lines 347--351.
+
+\textbf{Disposition.} The ch$_2$ row keeps ``Second Chern character'' and names
+it the topological form, with the display. Three rows are added beneath it for
+the matrix, entanglement and front-matter forms, each with what bounds it or
+what it measures. A paragraph after the table states, in bold, that the symbol
+does not determine which function is meant, records the half-bound and the
+obstruction, and points at R6.8 for the three numerical calibrations of ch$_2$
+that still disagree. This table names them apart; it does not reconcile them,
+and says so.
+
+\subsection*{RG.5 --- where the book uses a symbol twice, the appendix picked one}
+
+\textbf{Published statements.} The opening sentence and three rows:
+\begin{quote}
+``This appendix lists all major notation used throughout the book.''
+\end{quote}
+\begin{verbatim}
+$H$ & Hamiltonian operator \\
+$\Phi$ & Consciousness field \\
+$\Omega$ & Ocean of Timeless Existence \\
+\end{verbatim}
+
+\textbf{The defect.} Each of the three rows is correct and each is half of the
+truth, and in one case both halves are inside this one appendix. $H$ is the
+Hamiltonian in the Operators table and the Hubble parameter eight rows later in
+the Cosmology table, with nothing between them to say so. $\Omega$ is worse,
+because its two meanings share a table: the Cosmology table lists
+$\Omega_m, \Omega_\Lambda$ as density parameters and then $\Omega$ as the Ocean
+of Timeless Existence, which is not a density of anything, and the rule that
+separates them --- a subscript --- is never stated. $\Phi$ is the consciousness
+field here and the Timeless Field in the front matter, whose table gives, at its
+line~145, ``$\Phi$ or $\mathcal{T}_\infty$ \& The Timeless Field: the UHF
+algebra $M_{3^\infty}$''. A fourth letter has the same problem without a
+published row to quote: the table listed $\xi(s)$, the completed zeta function,
+while the front matter at its line~53 also gives ``$\xi(\alpha)$ \& Resonance
+coefficient: $\lim_{N \to \infty} \frac{1}{N}\sum_{n=1}^{N} |R_f(\alpha, n)|$'',
+which Chapter~\ref{ch:dark-energy-expansion} uses inside an energy density. And ``all
+major notation'' is the sentence that made the omissions invisible: a reader who
+believed it had no reason to look elsewhere.
+
+\textbf{Disposition.} ``all major notation'' becomes ``the major notation'', and
+the opening sentence now states the policy --- where a symbol carries more than
+one meaning, the table says so rather than choosing --- and enumerates the six
+overloaded symbols so a reader can check them off. The $H$ row names the Hubble
+parameter and where it lives; the $\Phi$ row names the Timeless Field and where;
+the $\Omega$ row states the subscript rule; a $\xi(\alpha)$ row is added beside
+$\xi(s)$. A sentence after the Cosmology table records that $H$ and $\Omega$ are
+both doubled within that single table and that the published table stated
+neither. No meaning is removed from any row.
+
+\subsection*{RG.6 --- ``solved'' is right for exactly one row, and the external Riemann proof does not add a second}
+
+\textbf{Published statement.} The row this revision keeps, in a table this
+revision does not otherwise alter:
+\begin{verbatim}
+PC & Poincaré conjecture (solved) \\
+\end{verbatim}
+
+\textbf{What the row is worth, and what it is not.} The row is correct, and it
+is the only one in that table that is: Perelman settled the Poincaré conjecture
+in 2003 and Clay awarded it in 2010. The project's own ledger records the same
+thing and, in the same breath, what the ledger is careful not to claim.
+\nolinkurl{PF/Referee/BookClaimLedger_2026_11_21.lean}:358 carries the entry for
+the conjecture with \texttt{register := .unstatable} and
+\texttt{inventoryStatus := "not expressible at this pin"}, its note closing
+``Settled externally by Perelman 2003 (Clay-awarded 2010) and formalised by
+nobody''; line~375 carries this framework's own Poincaré discharge with
+\texttt{register := .analogue} and a note opening ``TRUE, and NOT the Poincare
+conjecture''. So the one solved row is solved by somebody else, and the book's
+encoding of it is an analogue --- which is precisely why the row needed a
+sentence rather than a correction.
+
+\textbf{And the Riemann row, which a reader of late 2026 will ask about.} A
+Lean-verified proof of Mathlib's own \texttt{RiemannHypothesis} was released on
+2026-11-20 and the Lean and Mathlib communities stated confidence in it the
+following day. The ledger's entry for it, at line~436 of the same file, carries
+\texttt{register := .external} with an empty \texttt{leanName}, and its note
+records what is still outstanding: ``NOT Clay-certified (publication, two years,
+general acceptance still required).'' That register is pinned by the file's own
+\texttt{ledger\_registers} theorem, which asserts
+\texttt{entry\_rh\_external.register = .external} at line~3121 and breaks if the
+entry is upgraded. An external settlement is not a settled anchor in this
+table's sense, and RH stays where it was.
+
+\textbf{Disposition.} The table is unchanged. A paragraph after it states that
+Poincaré is the one Clay-awarded item in the list, names Perelman and the 2010
+award, records that the other six remain on Clay's unsolved list and that this
+book's chapters on them state what each reduces to, and then gives the November
+2026 Riemann result with its three caveats --- not merged into Mathlib, no
+human-readable account, not counted here as a settled anchor.
+
+\subsection*{RG.7 --- verification status of this appendix}
+
+Read on 2026-12-18 from the front-matter notation chapter, the chapters that use
+each symbol, and the Lean sources. This entry has no marker in the appendix: the
+first item below concerns a row whose change is a disclosure with no defect to
+correct, and the rest are statements about the whole table.
+
+\begin{itemize}
+\item \textbf{FORMAL CARRIER --- a row recorded here because it has no marker of
+  its own, and the revised text overstates the absence.} The published row
+\begin{verbatim}
+$H_P$, $H_{NP}$ & P and NP operators \\
+\end{verbatim}
+  now reads ``framework objects, no formal carrier'', and a row for
+  $\lambda_{0,P}, \lambda_{0,NP}$ is added beneath it giving both closed forms
+  and noting that those two constants \emph{are} in the Lean. The second half of
+  that is right and the first half is too strong, which a sweep of the tree for
+  this entry settles. Declarations of both names exist:
+  \texttt{H\_P\_universal} and \texttt{H\_NP\_universal} at
+  \nolinkurl{PF/UniversalAlphaOperatorFamily.lean}:174 and~180, members of a
+  structure whose $\alpha$ fields are \texttt{Real.sqrt 2} and
+  \texttt{phi + 1/4} --- the latter proved by \texttt{rfl} at line~234 --- and
+  \texttt{H\_P\_at}, a bounded kernel operator on \texttt{Lp} at
+  \nolinkurl{PF/Analytic/HPGeneralOperator.lean}:44, with
+  \texttt{H\_P\_at\_isSelfAdjoint} at~57. What a referee needs is the gate
+  verdict rather than the absence: \textbf{neither module is \texttt{PRISTINE}}.
+  \nolinkurl{UniversalAlphaOperatorFamily} fails criterion~(d2) with
+  \texttt{DEAD: HAlphaUniversal.kernel} --- the structure's kernel field is
+  unused --- and \texttt{HPGeneralOperator} fails~(d2) with its spectral formula
+  recorded as a contained hypothesis, at lines 1622 and 197 of the sweep. So the
+  carriers exist and what they lack is a clean verdict, which is a different and
+  weaker statement than the row now makes. \emph{Repaired 2026-12-19}: the row
+  no longer says there is no carrier. It now reads ``carriers exist in the Lean,
+  but neither module clears the project's own gate'' and points here. The
+  distinction matters in the direction that costs ground --- asserting the
+  absence of a formalisation that exists understates the corpus, and an
+  understatement is as much a defect of this record as an overstatement would
+  be.
+
+\item \textbf{OVERLOADED, NOW DECLARED.} ch$_2$, $\Phi$, $\xi$, $H$, $\Omega$
+  and $e$ (RG.1--RG.5), of which the ch$_2$ family alone supplies five distinct
+  functions. The appendix's opening sentence now lists all six, so a reader can
+  check them off. Declaring an overload is not resolving it.
+
+\item \textbf{NAMED APART, NOT RECONCILED.} The ch$_2$ forms (RG.4). Their three
+  numerical calibrations still disagree, which R6.8 holds and this table does
+  not touch. Separating the names is the prerequisite for that work, not the
+  work.
+
+\item \textbf{STATED IN LEAN; BAR CERTIFIED FOR TWO MODULES, NOT CAPTURED FOR
+  THE THIRD.} Four modules carry a \texttt{PRISTINE} verdict in
+  \nolinkurl{codex/PRISTINE_SWEEP_2026-12-03.tsv}: \texttt{Ch2ThresholdSelection}
+  at its line~643, \nolinkurl{VortexCavitationBridgeChecks} at~725,
+  \texttt{EulerFactorThree\_r214} at~839 and \texttt{SpectralGap} at~1462 ---
+  criterion~(b) of \nolinkurl{scripts/pristine_gate.sh} being the three-axiom
+  containment, enforced over every declaration in the module. The obstruction
+  file of RG.4, \nolinkurl{Ch2ChernWeilEntanglementJoin_2026_11_28.lean}, has
+  \textbf{no row in that sweep} and no entry in
+  \nolinkurl{codex/OUTCLOSURE_AXIOM_CHECK_2026-12-08.txt}; it contains zero
+  \texttt{sorry} and requests the prints in-file, but the print is not captured
+  in this pass. \emph{Removal condition}: one sweep row.
+
+\item \textbf{EXTERNAL, CITED NOT DERIVED.} Perelman's settlement of the
+  Poincaré conjecture and its 2010 award; the November 2026 Lean proof of
+  Mathlib's \texttt{RiemannHypothesis} (RG.6). Neither is this framework's
+  result and the table claims neither.
+
+\item \textbf{A FRAMEWORK ASSIGNMENT, NOT A DERIVATION.} The $10$ in the
+  universal coupling (RG.2), and the association of $\sqrt2$ and
+  $\varphi + 1/4$ with the two complexity classes. The constants are exact; what
+  they are constants \emph{of} is the framework's proposal.
+
+\item \textbf{NOT TOUCHED, DELIBERATELY.} The Differential Geometry, Quantum
+  Field Theory, Fractal Geometry and Abbreviations tables, every row of which
+  carries one meaning used one way; and the Typographical Conventions, Index
+  Conventions and Units sections, which are the author's own house style and
+  state nothing this record can check.
+\end{itemize}

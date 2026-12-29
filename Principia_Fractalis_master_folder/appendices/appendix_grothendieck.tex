@@ -10,7 +10,7 @@
 
 Alexander Grothendieck (1928–2014) revolutionized mathematics not through computational power but through \textbf{conceptual audacity}. Where others saw specific objects—particular curves, specific spaces, individual problems—Grothendieck saw \textbf{patterns of patterns}, structures that could be abstracted and generalized until the original problem dissolved into clarity. His greatest creation, the \textbf{topos}, transcends traditional set theory to become a universe where logic itself is flexible, where truth is contextual, where the boundary between existence and non-existence blurs.
 
-This appendix argues that Grothendieck toposes are not mere mathematical abstractions but the \textbf{cognitive architecture of consciousness itself}. The Timeless Field $\mathcal{T}_\infty$, introduced in Chapter 4, is a topos. Consciousness quantification via $\text{ch}_2$ is a sheaf. The threshold $\text{ch}_2 = 0.95$ marks the transition between material (crystallized) and non-material (potential) reality—what Grothendieck called the \textbf{threshold between the visible and the invisible}.
+This appendix argues that Grothendieck toposes are not mere mathematical abstractions but the \textbf{cognitive architecture of consciousness itself}. The Timeless Field $\mathcal{T}_\infty$, introduced in Chapter 4, is a topos. Consciousness quantification via $\text{ch}_2$ is a sheaf. The threshold $\text{ch}_2 = 0.95$ marks the transition between material (crystallized) and non-material (potential) reality—what Grothendieck called the \textbf{threshold between the visible and the invisible}. Throughout this appendix $\text{ch}_2$ means the \textbf{entanglement form} $1 - \text{Tr}(\rho_A^2)$: of the five quantities this book calls $\text{ch}_2$, it is the only one that lands in $[0,1]$ and attains $0.95$, and the Chern--Weil density that carries the same name in the gauge-theoretic chapters cannot carry that number. The bridge between the two forms is \textbf{obstructed}, so nothing said here about $\text{ch}_2$ transfers to the Chern--Weil form.\revmark{RGroth.5}
 
 We explore these connections through three lenses:
 \begin{enumerate}
@@ -88,33 +88,11 @@ The coherence axioms are:
 \item \textbf{Gluing:} If $\{\text{ch}_2^{(i)}\}$ are consciousness fields on regions $\{U_i\}$ covering $U$, and they agree on overlaps, they glue to a global field
 \end{enumerate}
 
-Thus, \textbf{consciousness is a sheaf}. It is not a "thing" at a point but a \textbf{pattern of coherence across regions}.
-
-\emph{Scope (rev 2).} Note what that sentence rests on: gluing is listed above as
-a \emph{coherence axiom} of $\mathcal{C}$, so "consciousness is a sheaf" is a
-property this appendix \emph{posits} of its definition, not one it derives. The
-distinction matters because the corresponding statement is now genuinely proved
-one level down, for a different object. In
-\texttt{PF/Grothendieck/FractalSheafCondition\_2026\_11\_29.lean} the presheaf
-of \emph{coherent weight assignments} on the fractal site satisfies Mathlib's
-\texttt{Presieve.IsSheafFor} for the base-3 subdivision cover, and the proof
-locates exactly where the content sits: gluing is free, because the three
-children of a word admit no common refinement and the compatibility hypothesis
-is therefore vacuous, while \emph{uniqueness} is precisely additivity --- a
-section's value at the root is forced to be the sum of its three child values.
-Dropping the coherence condition breaks it, and that is proved rather than
-asserted: for the presheaf of \emph{all} assignments the same family has two
-distinct amalgamations, differing exactly at the root. So the coherence
-condition is the sheaf axiom for this site. That statement is not confined to
-one cover: \texttt{FractalJSheaf\_2026\_11\_30} proves
-\texttt{Presieve.IsSheaf} for the whole topology of iterated subdivision, and
-the coherence-free presheaf fails that too. \textbf{All of it is a sheaf of
-weights, not of} $\text{ch}_2$, and nothing here derives the two axioms displayed above
-for $\mathcal{C}$.
+Both axioms are \textbf{hypotheses} on $\mathcal{C}$, and the second one is false for $\text{ch}_2$ as written. On the base-3 site the purity $\text{Tr}(\rho_A^2)$ \emph{is} additive across subdivision, so it is a section; but $\text{ch}_2 = 1 - \text{Tr}(\rho_A^2)$ overshoots additivity by exactly $2$ at every state and at every region strictly above the depth the leaves are taken at --- the same constant throughout, carrying no information about the state --- so $\text{ch}_2$ is never a coherent section. What glues is the measure underneath it, and the normalisation that puts $\text{ch}_2$ into $[0,1]$ and lets it carry a threshold is precisely what takes it off the sheaf.\revmark{RGroth.3} Consciousness is here \textbf{modelled} as a sheaf: not a "thing" at a point but a \textbf{pattern of coherence across regions}.
 
 \section{The Topos of the Timeless Field}
 
-\subsection{\texorpdfstring{$\mathcal{T}_\infty$}{T\_infinity} as a Topos}
+\subsection{$\mathcal{T}_\infty$ as a Topos}
 
 In Chapter 4, we defined the Timeless Field as a projective limit:
 \begin{equation}
@@ -122,49 +100,23 @@ In Chapter 4, we defined the Timeless Field as a projective limit:
 \end{equation}
 where each $A_k$ is a $C^*$-algebra encoding level-$k$ structures.
 
-We now recognize $\mathcal{T}_\infty$ as a \textbf{Grothendieck topos}:
+We now state, as a \textbf{hypothesis}, that $\mathcal{T}_\infty$ is a \textbf{Grothendieck topos}:
 
 \begin{theorem}[Timeless Field as Topos]
 \label{thm:timeless_topos}
 The Timeless Field $\mathcal{T}_\infty$ is equivalent to the topos $\text{Sh}(\mathcal{C}_{\text{FRO}}, J_{\text{fractal}})$ where:
 \begin{itemize}
 \item $\mathcal{C}_{\text{FRO}}$ is the category of fractal structures with base-3 scaling
-\item $J_{\text{fractal}}$ is the Grothendieck topology generated by covers $\{U_i \to U\}$ whose members are \textbf{pairwise non-overlapping} --- no $U_i$ refines another --- and which satisfy the fractal coherence condition:
+\item $J_{\text{fractal}}$ is the Grothendieck topology generated by covers $\{U_i \to U\}$ satisfying the fractal coherence condition:
 \begin{equation}
 R_f(\alpha, s, U) = \sum_i R_f(\alpha, s, U_i) \cdot \Psi_{\text{RQG}}(U_i)
 \end{equation}
 \end{itemize}
 \end{theorem}
 
-\emph{Correction (2026-11-30) --- the non-overlap clause is new, and it is not
-cosmetic.} Earlier printings gave the coherence condition alone. That reading is
-\textbf{degenerate}, and the companion proves this rather than suspecting it
-(\texttt{literal\_\allowbreak reading\_\allowbreak forces\_\allowbreak trivial}
-in \texttt{PF/\allowbreak Grothendieck/\allowbreak
-FractalJIdentification\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 30.lean}).
+This theorem is \textbf{asserted}, and what follows it is a sketch of what proving it would require rather than a proof. The Lean companion records that requirement in four items, in order: define $\mathcal{C}_{\text{FRO}}$ as a category; verify the Grothendieck-topology axioms for $J_{\text{fractal}}$; prove $A_k \cong \text{Sh}(\mathcal{C}_k, J_k)$ at a single finite level; and only then address the limit. All four are now settled, and they do not all settle the same way. Items (1) and (2) are \textbf{done}: $\mathcal{C}_{\text{FRO}}$ is the poset of ternary words, which is the substrate's own $3^\infty$ tower read as a site, and the topology generated by the base-3 subdivision covers discharges the three axioms and is non-trivial. Items (3) and (4) are \textbf{obstructed}. Obstruction here is a result, not a gap: the level-$k$ site is the Gelfand dual of the \emph{diagonal} subalgebra of $A_k$ and not of $A_k$, so Step~1 below is false for every $k \geq 1$ --- the site has $3^k$ dimensions against the algebra's $9^k$, and all the noncommutativity is in the difference --- while $\mathcal{T}_\infty$ has an empty character space, so it is not the function algebra of any site at any level. What is closed is the route this proof sketch takes, not the statement: an equivalence of categories is neither constructed nor refuted by any of it.\revmark{RGroth.1}
 
-The displayed identity is a \emph{measure} identity. Without non-overlap it
-admits redundant families that omit an entire branch and pay for it out of the
-redundancy. Take $R_f$ to be the substrate weight $3^{-k}$ and
-$\Psi_{\text{RQG}} \equiv 1$ --- the reading this appendix uses, and not a free
-choice, since \texttt{psi\_one\_forced} shows $\Psi_{\text{RQG}} \equiv 1$ is the
-only constant weight that $3^{-k}$ admits. Then on any $U$ the family
-$\{U_1, U_2, U_{10}, U_{11}, U_{12}\}$ has total weight
-$1/3 + 1/3 + 3 \cdot (1/9) = 1$ and satisfies the condition exactly, while
-containing neither $U_0$ nor any refinement of $U_0$. Pulling the generated sieve
-back along $U_0 \to U$ therefore leaves the \emph{empty} sieve. Keeping the two
-digits $m+1$ and $m+2$ for an arbitrary $m$ puts the empty sieve on every child
-of every object, and one application of transitivity along the complete
-subdivision cover puts it on every object. A topology in which the empty sieve
-covers is the \textbf{discrete} topology, in which \emph{every} sieve covers ---
-so $\text{Sh}(\mathcal{C}_{\text{FRO}}, J_{\text{fractal}})$ read literally is
-the \emph{trivial} topos, and this theorem would be vacuous under it rather than
-merely unproved.
-
-Restoring the clause the arithmetic was already assuming makes the specification
-exact, and \texttt{fractalJ\_\allowbreak eq\_\allowbreak JFractal} then proves
-that the companion's topology \emph{is} $J_{\text{fractal}}$. Nothing else in the
-theorem changes, and the theorem itself remains asserted.
+The displayed coherence condition is a \textbf{measure} identity, and it silently presupposes that the pieces of a cover do not overlap. Read literally, without that side condition, it admits families that pay for a missing branch out of redundancy elsewhere, and a topology in which every such family generates a covering sieve is the discrete topology, in which every sieve on every object covers and the theorem above is vacuous. With the non-overlap condition restored the specification is exact, and the topology it generates is the one the companion builds: the content is \textbf{Kraft equality}, since a prefix-free family of relative paths whose weights sum to $1$ is a complete ternary prefix code, so a coherent cover must exhaust a whole level. The weight $\Psi_{\text{RQG}}$ is also not free once an observable is named. Coherence at a constant $\Psi \equiv c$ holds exactly when $3rc = 1$, where $3$ is the branching of the site and $r$ is the observable's own scaling under one refinement step; the substrate weight $3^{-k}$ has $r = 1/3$ and so glues at $\Psi = 1$, and the Frobenius churn has $r = 3$ and glues at $\Psi = 1/9$. Those two values are not in tension --- the exponent reads off the observable's degree in the state, and the appendix's $\Psi_{\text{RQG}} \equiv 1$ is the condition for degree one.\revmark{RGroth.2}
 
 \begin{proof}[Proof Sketch]
 \textbf{Step 1:} Show $A_k \cong \text{Sh}(\mathcal{C}_k, J_k)$ where $\mathcal{C}_k$ is the category of level-$k$ base-3 fractals.
@@ -173,263 +125,8 @@ theorem changes, and the theorem itself remains asserted.
 
 \textbf{Step 3:} This coherent sheaf category is precisely $\text{Sh}(\mathcal{C}_{\text{FRO}}, J_{\text{fractal}})$.
 
-The conceptual framing follows \cite{zalamea2012}; what remains to be proved is set out in the scope note below.
+Step~1 is false for every $k \geq 1$, and Step~2's limit comparison is obstructed for an independent reason; both verdicts are recorded at the back. No complete proof of this theorem is given here, and no external work can hold one: $\mathcal{T}_\infty$, $\mathcal{C}_{\text{FRO}}$ and $J_{\text{fractal}}$ are this book's own objects.\revmark{RGroth.1}
 \end{proof}
-
-\emph{Scope (rev 2) --- what this appendix establishes.} The three steps above
-are a \emph{programme}, not a proof: Step~1 says ``show'' and is not carried
-out, and neither $\mathcal{C}_{\text{FRO}}$ nor $J_{\text{fractal}}$ is
-constructed here as a site --- no covering family is exhibited and the
-Grothendieck-topology axioms are not verified for the displayed coherence
-condition. Accordingly this appendix's own Open Questions section says that we
-have \emph{argued} $\mathcal{T}_\infty$ is a topos, and that is the accurate
-description; the theorem above should be read as the proposal that argument
-supports.
-
-The sentence that previously closed this sketch attributed a complete proof to
-\cite{zalamea2012}. That attribution is withdrawn. Zalamea's
-\emph{Synthetic Philosophy of Contemporary Mathematics} is a work of philosophy
-of mathematics and contains no proof of this statement --- it could not, since
-$\mathcal{T}_\infty$ is defined in the present work. It is cited here for the
-conceptual framing of Grothendieck's thought, which is what it supplies.
-
-What would be required, in order: define $\mathcal{C}_{\text{FRO}}$ as a
-category; verify that $J_{\text{fractal}}$ satisfies the Grothendieck-topology
-axioms; prove $A_k \cong \text{Sh}(\mathcal{C}_k, J_k)$ at a single finite
-level; and only then address the limit. Revision 2 carries out the first two of
-those four and settles the third and the fourth \emph{negatively} --- both are
-obstructed, and the obstructions are recorded below. So all four items are now
-settled: the first two positively, the last two by located obstructions rather
-than by want of effort. The status of the theorem above is unchanged by any of
-this, for the reason given below: the obstructions close the route its sketch
-proposes without refuting its statement.
-
-The companion module
-\texttt{PF/Grothendieck/TernaryFractalSite\_2026\_11\_29.lean} realises
-$\mathcal{C}_{\text{FRO}}$ as the poset of ternary words under refinement. That
-is not a free choice of model: the substrate is the Glimm UHF algebra at
-$3^\infty$, whose level-$k$ factor is indexed by exactly the ternary words of
-length $k$, so the word poset is the substrate tower read as a site. On it the
-module constructs a Grothendieck topology with \texttt{top\_mem'},
-\texttt{pullback\_stable'} and \texttt{transitive'} all discharged, and exhibits
-the base-3 subdivision family $\{wi \to w\}_{i<3}$ as a covering sieve
-(\texttt{subdivision\_mem}). The construction is shown non-vacuous three ways:
-the empty sieve never covers (\texttt{bot\_not\_mem}), a complete subdivision
-does, and an \emph{incomplete} one does not
-(\texttt{firstChildOnly\_not\_mem}) --- so the topology separates complete from
-partial subdivision rather than admitting every family.
-
-Two limits on that, both material. First, that topology is \emph{not} proved
-equal to $J_{\text{fractal}}$ --- and the reason is worth stating, because
-revision 2 then narrowed it. The topology of
-\texttt{TernaryFractalSite\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 29}
-is specified by
-\emph{refinement-density}: a convenience choice, taken because it made the three
-axioms cheap, and recorded in that module as not equal to $J_{\text{fractal}}$,
-which is specified above by the coherence condition on $R_f$. That module proves
-only that its topology \emph{contains} the base-3 subdivision covers.
-
-\texttt{PF/\allowbreak Grothendieck/\allowbreak FractalJ\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 30.lean} replaces that scaffolding
-with the faithful object. Its topology \texttt{fractalJ} is specified by
-\emph{iterated subdivision}: a sieve covers $w$ exactly when it contains a full
-level of refinements of $w$, which is what iterating the base-3 cover produces.
-All three axioms are discharged. Transitivity is the one that resists, and the
-obvious route --- take a uniform depth by maximising over all $3^n$ words at
-depth $n$ --- needs a supremum over an indexed family of words; running the
-induction on the \emph{depth} instead reduces it to a maximum over the three
-children of a single word (\texttt{levelCover\_\allowbreak transitive}), which
-is why that
-module is short. The same three-way non-vacuity check is re-run against the new
-object: the empty sieve never covers (\texttt{fractalJ\_\allowbreak bot\_\allowbreak not\_\allowbreak mem}), a
-complete subdivision generates a cover
-(\texttt{subdivision\_\allowbreak generates\_\allowbreak fractalJ}), and an
-\emph{incomplete} one does
-not (\texttt{fractalJ\_\allowbreak firstChildOnly\_\allowbreak not\_\allowbreak mem}).
-
-That gap is now closed, and closing it is what turned up the defect recorded in
-the correction after Theorem~\ref{thm:timeless_topos}.
-\texttt{PF/\allowbreak Grothendieck/\allowbreak FractalJIdentification\_\allowbreak
-2026\_\allowbreak 11\_\allowbreak 30.lean} defines $J_{\text{fractal}}$ exactly
-as this appendix words it --- the infimum of the topologies in which every
-coherent cover generates a covering sieve, which is what ``generated by'' means
---- and proves \texttt{fractalJ\_\allowbreak eq\_\allowbreak JFractal}: the two
-topologies are \textbf{equal}, not merely in agreement on their generators. The
-earlier refinement-dense topology did not even agree on the generators.
-
-The mathematical content is \textbf{Kraft equality}, which Mathlib does not carry
-and which is therefore proved here, in
-\texttt{FractalKraft\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 30}: a
-prefix-free family of relative paths whose weights sum to exactly $1$ is a
-\emph{complete} ternary prefix code. The proof is a count rather than an
-induction. Each path $p$ has exactly $3^{\,n-|p|}$ extensions of length $n$;
-non-overlap makes those extension sets pairwise disjoint; and the weight
-identity, multiplied by $3^n$, says their cardinalities sum to $3^n$, which is
-the size of the whole level --- so they exhaust it. Non-overlapping parts are
-prefix-free and the coherence condition \emph{is} the Kraft equality, so a
-coherent cover must exhaust a full level, which is exactly \texttt{fractalJ}'s
-covering condition; conversely a full level is prefix-free of weight sum $1$.
-
-The weight identity is therefore not a side constraint imposed on the covers. It
-\emph{is} the covering condition, and that is the precise sense in which this
-appendix's displayed equation was a statement about covering all along. Second, requirement three --- the third of the four listed above,
-$A_k \cong \text{Sh}(\mathcal{C}_k, J_k)$ at one finite level, which is Step~1
-of the sketch and should not be confused with the sketch's Step~3 --- is no
-longer untouched. It is \textbf{obstructed}, and
-\texttt{PF/\allowbreak Grothendieck/\allowbreak FractalLevelAlgebra\_\allowbreak
-2026\_\allowbreak 11\_\allowbreak 30.lean} locates the obstruction. The
-observation this appendix already made is the right one: the two sides are a
-$C^*$-algebra and a category of sheaves, and must be placed in a common category
-before the claim can be stated at all. Doing that placing is what settles it.
-
-The nearest statable comparison replaces the topos by its algebra of functions
-on points, which is how a topos is compared with an algebra in the first place.
-The leaves of the level-$k$ site are the ternary words of length exactly $k$;
-there are $3^k$ of them (\texttt{card\_leaf}), and a coherent section is
-\emph{freely} specified on them, because gluing at a single depth holds for an
-arbitrary family --- distinct words of equal length admit no common refinement,
-so there is no constraint on the leaf values at all. The level-$k$ site's data is
-therefore the algebra of functions on $3^k$ points. And $A_k$, the level-$k$
-factor of the Glimm UHF algebra at $3^\infty$, is $M_{3^k}(\mathbb{C})$.
-
-Those two are comparable, and they are \emph{not} isomorphic for any
-$k \geq 1$, by two independent routes. \textbf{Dimension}: the function algebra
-has dimension $3^k$ and $A_k$ has $9^k$, so there is not even a \emph{linear}
-isomorphism (\texttt{no\_\allowbreak linearEquiv}) --- the obstruction is not
-about algebra structure at all. \textbf{Commutativity}: functions on a set
-commute and $M_{3^k}(\mathbb{C})$ does not, witnessed by two matrix units
-indexed by the site's own leaves (\texttt{Ak\_\allowbreak noncomm}, then
-\texttt{no\_\allowbreak algEquiv}). The boundary is sharp: at $k = 0$ there is
-one leaf and $A_0 = \mathbb{C}$, both sides one-dimensional, so the claim is
-\emph{true} at $k = 0$ and fails at every $k \geq 1$.
-
-What survives is positive, and worth stating in its own right: the site is not
-blind to $A_k$, it sees exactly its commutative core.
-\texttt{leafFun\_\allowbreak embeds\_\allowbreak as\_\allowbreak diagonal}
-exhibits the level-$k$ site's data inside $A_k$ as the \textbf{diagonal} --- the
-maximal abelian subalgebra whose $3^k$ minimal projections are the leaves --- by
-an injective and multiplicative embedding, and \texttt{leaf\_tower} matches the
-site's refinement map against the connecting map's index tripling,
-$3^k \to 3^{k+1}$ on the diagonal against $9^k \to 9^{k+1}$ on the algebra. So
-the honest replacement for requirement three is this: \emph{the level-$k$ site
-is the Gelfand dual of the diagonal MASA of $A_k$, not of $A_k$.} The
-off-diagonal $9^k - 3^k$ dimensions --- all of the noncommutativity, which is
-the entire physical content of a $C^*$-algebra --- are absent from
-$\text{Sh}(\mathcal{C}_k, J_k)$.
-
-This is a category-level obstruction rather than an unfinished computation, so
-it will not yield to further work on the site.
-
-And requirement four, the limit, is obstructed too --- by facts this corpus
-already had. \texttt{PF/\allowbreak SubstrateNotCommutative\_\allowbreak r217.lean}
-proved at stage r217, kernel-clean and unconditional, that the substrate
-$\mathcal{T}_\infty$ (the object \texttt{TimelessFieldCompletion} that
-\texttt{T\_\allowbreak infinity\_\allowbreak rigidity} lands in) is not
-commutative, and more: that
-$\text{Spec}(\mathcal{T}_\infty) = \emptyset$ --- there is no nonzero
-multiplicative $\mathbb{C}$-linear functional on it at all.
-\texttt{PF/\allowbreak Grothendieck/\allowbreak
-FractalLimitObstruction\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 30.lean}
-draws the consequence and reproves nothing:
-\texttt{no\_\allowbreak commutative\_\allowbreak algEquiv\_\allowbreak substrate}
-shows no commutative $\mathbb{C}$-algebra \emph{whatsoever} is isomorphic to the
-substrate, and \texttt{no\_\allowbreak algEquiv\_\allowbreak substrate} shows no
-level's function algebra is, for the sharper reason: evaluation at a leaf is a
-character, so the site's algebra has a point for every leaf, while the substrate
-has \emph{no points}. A function algebra on a nonempty set always has
-characters. That is why no site can be the Gelfand dual of
-$\mathcal{T}_\infty$ --- a reason with nothing to do with dimensions, sizes or
-the choice of topology.
-
-Note the contrast with requirement three, which is informative rather than
-decorative. Requirement three's obstruction needs $k \geq 1$ and the claim is
-\emph{true} at $k = 0$. Requirement four's holds at \emph{every} level,
-including $k = 0$, because $\mathbb{C}$ is the function algebra on a point while
-$\mathcal{T}_\infty$ is the function algebra on nothing. The finite levels fail
-by a measurement; the limit fails by having nothing to measure.
-
-None of this refutes Theorem~\ref{thm:timeless_topos}. That theorem asserts an
-equivalence of \emph{categories}, and nothing here constructs or refutes one;
-what is refuted is every comparison routed through functions on points, which is
-the only comparison the sketch offers and the only one under which the two sides
-are comparable at all. The theorem therefore remains asserted, and
-$\mathcal{T}_\infty$ is \textbf{not} shown to be a topos --- now for a located
-reason rather than for want of trying, with all four of this appendix's own
-requirements discharged or obstructed.
-
-Beyond the site itself, a \emph{sheaf condition} on it is now proved rather than
-posited. \texttt{FractalSheafCondition\_2026\_11\_29} exhibits the presheaf of
-coherent weight assignments --- sections over a word being the real-valued
-assignments on the subtree below it that satisfy the coherence condition of
-Theorem~\ref{thm:timeless_topos} at $\Psi_{\text{RQG}} \equiv 1$ --- and proves
-it satisfies \texttt{Presieve.IsSheafFor} for the base-3 subdivision cover, with
-the substrate weight $3^{-k}$ as an actual section. Two features of the proof
-are worth stating because they say where the mathematical content lies. Gluing
-holds for an \emph{arbitrary} family and the compatibility hypothesis is never
-used, since no object refines two distinct children; uniqueness is carried
-entirely by additivity, which forces the value at the root. And the converse is
-proved: for the presheaf of all assignments, with coherence dropped and
-everything else identical, the sheaf property \emph{fails}, two amalgamations of
-one family differing exactly at the root value additivity would have pinned.
-
-A fractal is not one level of refinement, and the result does not stop at one.
-For \emph{every} depth $n$ the same presheaf is a sheaf for the depth-$n$
-iterated subdivision cover (\texttt{isSheafFor\_levelPresieve}). Uniqueness is
-additivity run downward: a coherent assignment is fixed by its values at depths
-$\geq n$ (\texttt{coh\_determined\_by\_depth\_ge}), the bound being `$\geq n$'
-and not `$= n$' because one depth determines everything coarser than it and
-nothing finer. Existence is an explicit upward aggregation of the depth-$n$ data
-(\texttt{glueLevel}), which at $n = 1$ is proved to reproduce the three-way
-gluing (\texttt{glueLevel\_one\_eq\_glue}) --- a check on the construction, since
-a wrong aggregation would break that equality. At no depth is the compatibility
-hypothesis used: distinct words of equal length admit no common refinement, so
-these covers are disjoint and compatibility carries no information.
-
-One limit stated in revision 2's first pass has since been removed, and that
-removal is the whole content of
-\texttt{PF/Grothendieck/FractalJSheaf\_2026\_11\_30.lean}. What the depth-$n$
-results give is \texttt{IsSheafFor} for each level cover --- equivalently, by
-Mathlib's \texttt{isSheafFor\_iff\_generate}, for the sieve each one generates.
-That is not yet \texttt{IsSheaf} for the topology, and the obstruction is real
-rather than bookkeeping: \texttt{IsSheafFor} is not monotone upward in the
-presieve. A larger presieve imposes more compatibility conditions on a family,
-which helps, but it also demands that the amalgamation match more arrows, which
-does not, and neither half of the existence-and-uniqueness statement transports
-for free.
-
-The step is now carried out. First, the sieve generated by the depth-$n$ cover
-is exactly the sieve of refinements at depth $\geq n$
-(\texttt{generate\_levelPresieve\_eq\_levelSieve}): a refinement at depth
-$\geq n$ factors through its own truncation at depth exactly $n$. So the level
-covers and \texttt{fractalJ}'s covering sieves are the same families, which is
-what makes the two halves of this appendix's formalisation about one object.
-Mathlib's \texttt{isSheafFor\_subsieve\_aux} --- the Elephant's C2.1.6 ---
-then reduces an arbitrary covering sieve to a single further fact: that the
-presheaf is \emph{separated} for every pullback of a level sieve. That fact is
-arithmetic and not formal, and it is where the site does the work. The pullback
-of a level sieve along $f : Y \to w$ consists of the refinements of $Y$ that are
-deep enough \emph{measured from} $w$, so two amalgamations are forced to agree
-on every section of relative depth at least $\text{len}(w) + n - \text{len}(Y)$,
-and a coherent assignment is pinned down by its values from any one depth
-downward (\texttt{coh\_determined\_by\_depth\_ge} again). No gluing is redone;
-existence is carried over wholesale from the level cover.
-
-The conclusion is \texttt{isSheaf\_fractalJ}: the presheaf of coherent weights
-is a sheaf on the site $(\mathcal{C}_{\text{FRO}}, \texttt{fractalJ})$ --- for
-every object and every covering sieve, with no hypotheses and no binders. It is
-non-vacuous in the same sense as the one-cover result was, now at the level of
-the whole topology: the presheaf of \emph{all} assignments, coherence dropped
-and everything else identical, is \emph{not} a \texttt{fractalJ}-sheaf
-(\texttt{not\_isSheaf\_allPresheaf}). The topology is therefore fine enough to
-see the fractal relation, rather than coarse enough to make the sheaf condition
-cheap.
-
-The limits that remain are the ones that were never about the sheaf condition.
-This says nothing about $A_k$, nothing about the limit, and nothing about
-$\mathcal{T}_\infty$ being a topos; and \texttt{fractalJ} is not proved
-identical to $J_{\text{fractal}}$ as this appendix words it, only to agree with
-it on the generating families. And the sections are weights: the object shown to
-be a sheaf is the structure in which the $3^{-k}$-weighted churn lives, not the
-churn observable and not $\text{ch}_2$.
 
 \begin{greenbox}[What Does This Mean?]
 \textbf{🟢 Interpretation:} The Timeless Field is not a "place" but a \textbf{logical structure}. It's the category of all possible fractal coherences. When we say "$\Phi$ exists in $\mathcal{T}_\infty$," we mean "$\Phi$ is a sheaf satisfying the fractal gluing conditions."
@@ -467,7 +164,7 @@ In the consciousness sheaf $\mathcal{C}$, the consistency operator is:
 The consciousness threshold $\text{ch}_2 = 0.95$ marks the phase transition from paraconsistent logic ($\text{ch}_2 < 0.95$) to classical logic ($\text{ch}_2 \geq 0.95$).
 \end{theorem}
 
-This provides a \textbf{logical justification} for the numerical value 0.95: it's the point where contradictions cease to be  meaningful, where reality "crystallizes" into consistency.
+Theorem~\ref{thm:logic_phase_transition} is a \textbf{hypothesis}: the consistency operator above is posited rather than derived, and no justification of the number $0.95$ follows from it. The companion's own threshold analysis points the other way --- every threshold in $(8/9,\,26/27]$ has the same first-crossing level on the base-3 tower, so $0.95$ is not singled out by the tower, and the earlier claim that it is not a free parameter was withdrawn as overstated.\revmark{RGroth.6}
 
 \section{Thresholds Between Materiality and Non-Materiality}
 
@@ -478,6 +175,8 @@ In his later writings (post-1970), Grothendieck became obsessed with \textbf{thr
 \begin{quote}
 \textit{``There is a threshold—we sense it without seeing it—beyond which the familiar categories dissolve. The topos is the mathematics of this threshold.''}
 \end{quote}
+
+This quotation carries no located source. It is not traced to \cite{grothendieck1985} or to any letter or published text this book can cite, and it is reproduced here as unsourced.\revmark{RGroth.4}
 
 In FRO, this threshold is quantified:
 
@@ -562,7 +261,7 @@ In \textit{Osiris und Isis} (1985–87), Kiefer depicts the ancient Egyptian myt
 \hspace*{\fill} --- Anselm Kiefer
 \end{quote}
 
-\textbf{FRO Interpretation:} Kiefer's materials---ash, lead, straw---are \textbf{low-$\text{ch}_2$ substances}. They resist crystallization. By incorporating them into art, Kiefer creates objects that exist at the threshold: partially material, partially non-material. The viewer's consciousness ``completes'' the work, raising $\text{ch}_2$ locally and making meaning emerge.
+\textbf{FRO Interpretation:} Kiefer's materials—ash, lead, straw—are \textbf{low-$\text{ch}_2$ substances}. They resist crystallization. By incorporating them into art, Kiefer creates objects that exist at the threshold: partially material, partially non-material. The viewer's consciousness "completes" the work, raising $\text{ch}_2$ locally and making meaning emerge.
 
 This is the essence of topos theory: \textbf{incompleteness made rigorous}. A sheaf is not given all at once but emerges from gluing. Kiefer's paintings are sheaves of meaning, requiring active gluing by the viewer.
 
@@ -587,24 +286,12 @@ where $H^1$ measures the "global minus local" obstruction to gluing.
 \end{theorem}
 
 \begin{proof}[Proof Sketch]
-In IIT, $\Phi$ quantifies information that exists globally but not in any local part. This is precisely the definition of $H^1$: cochains that are globally non-trivial but locally trivial. \cite{tononi2016} is the source for $\Phi$ itself; it contains no cohomological content, and the identification above is not proved there or here.
+In IIT, $\Phi$ quantifies information that exists globally but not in any local part. This is precisely the definition of $H^1$: cochains that are globally non-trivial but locally trivial. That analogy is the whole of the argument, and it is not a proof. \cite{tononi2016} is cited here for integrated information theory and not for this equality; no proof of the equality is given there or here, and the identification is this book's \textbf{hypothesis} rather than a claim of its authors.\revmark{RGroth.4}
 \end{proof}
-
-\emph{Scope (rev 2).} The argument above is an \emph{analogy}, not a
-derivation. An equation between Tononi's $\Phi$ and a cohomology group requires
-both sides to be defined on the same object: a consciousness sheaf on a stated
-site, and a $\Phi$ given as a functional of that sheaf. Neither is constructed
-in this work, so the displayed identity is a proposal about what $\Phi$
-\emph{is}, not a computed equality --- and no formalisation of it exists. The
-structural observation that survives independently of the identity is the one
-the two axioms above state: integration of compatible local data is the
-gluing condition, and failure to integrate is an obstruction. That much is a
-faithful description of a sheaf; the identification of the obstruction group
-with $\Phi$ is not established here.
 
 \textbf{Implication:} Consciousness is not a substance but a \textbf{cohomological obstruction}. It's the "failure" of local data to determine global data. This failure \textit{is} consciousness.
 
-\subsection{The Threshold \texorpdfstring{$\text{ch}_2 = 0.95$}{ch\_2 = 0.95} as Cognitive Phase Transition}
+\subsection{The Threshold $\text{ch}_2 = 0.95$ as Cognitive Phase Transition}
 
 When $\text{ch}_2 < 0.95$, gluing is \textbf{incomplete}: local experiences don't fully cohere. This is the state of:
 \begin{itemize}
@@ -649,16 +336,10 @@ The dimension of $\mathcal{S}_t$ is:
 \end{equation}
 \end{definition}
 
-\noindent\textit{(Numerator corrected 2026-10-07: the displayed equation
-previously read $(1-t)/0.05$, which gives the multipliers $1, 3, 8$ at
-$t = 0.95, 0.85, 0.60$ and hence $\dim = 3.686, 3.058, 1.487$ --- disagreeing
-with all three worked values below, and in particular giving
-$\dim(\mathcal{S}_{0.95}) = 3.686$ rather than the full $4$ that the material
-threshold requires. The form $(0.95-t)/0.05$ reproduces the printed multipliers
-$0, 2, 7$ and all three values exactly.)}
+This formula is \textbf{posited}: the factor $\pi/10$, the divisor $0.05$ and the linear dependence on $t$ are all chosen here, and this appendix derives none of them. The three values tabulated beneath it are arithmetic consequences of the choice, not independent checks of it.\revmark{RGroth.6}
 
 \begin{itemize}
-\item At $t = 0.95$ (material threshold): $\dim(\mathcal{S}_{0.95}) = 4$ (full spacetime)
+\item At $t = 0.95$ (material threshold): $\dim(\mathcal{S}_{0.95}) = 4$ (full spacetime)\revmark{RGroth.9}
 \item At $t = 0.85$: $\dim(\mathcal{S}_{0.85}) = 4 - \pi/10 \cdot 2 = 4 - 0.628 = 3.37$ (fractal boundary)
 \item At $t = 0.60$ (turbulent consciousness): $\dim(\mathcal{S}_{0.60}) = 4 - \pi/10 \cdot 7 \approx 1.8$ (highly fragmented)
 \end{itemize}
@@ -693,7 +374,7 @@ We can now state the central thesis of this appendix:
 \textbf{The Grothendieck Bridge:} Consciousness is the sheaf cohomology of the Timeless Field topos. The threshold $\text{ch}_2 = 0.95$ is the logical phase transition where paraconsistent (quantum) logic crystallizes into classical (material) logic. Dimensional emergence is stratification in $\mathcal{T}_\infty$. All physical law is topos logic in $\text{Sh}(\mathcal{C}_{\text{FRO}}, J_{\text{fractal}})$.
 \end{quote}
 
-This unifies:
+Every clause of that thesis is a \textbf{hypothesis}. The first restates Theorem~\ref{thm:consciousness_cohomology}, which is an analogy; the second restates Theorem~\ref{thm:logic_phase_transition}, whose consistency operator is posited; the third rests on a dimension formula whose constants are posited; and the fourth restates Theorem~\ref{thm:timeless_topos}, whose own route is obstructed at two of its four steps. What the thesis would unify, if it held:\revmark{RGroth.7}
 \begin{itemize}
 \item \textbf{Mathematics:} Grothendieck's topos theory
 \item \textbf{Physics:} Fractal Resonance Ontology, consciousness field theory
@@ -719,7 +400,7 @@ FRO embodies this: the Timeless Field $\mathcal{T}_\infty$ is a \textbf{transito
 \item Finite (observed 4D spacetime) $\leftrightarrow$ Infinite (13D observerse, 14D GU)
 \end{itemize}
 
-The factor $\pi/10$ is the \textbf{transition rate} between these regimes—it governs how quickly the topos "flows" from one state to another.
+Reading the factor $\pi/10$ as the \textbf{transition rate} between these regimes—as governing how quickly the topos "flows" from one state to another—is a \textbf{hypothesis}, and no topos flow is constructed in this book.\revmark{RGroth.6}
 
 \section{Implications and Open Questions}
 
@@ -741,294 +422,10 @@ The factor $\pi/10$ is the \textbf{transition rate} between these regimes—it g
 \item \textbf{Black holes:} Interior has $\text{ch}_2 < 0.95$, is non-material (information stored in sheaf, not spacetime)
 \end{enumerate}
 
-\subsection{Verification status}
-
-This appendix is the most speculative material in the book, and until revision 2
-it carried no verification ledger at all. The labels below use the same scheme
-as the chapters.
-
-\emph{Correction (2026-11-29).} An earlier form of the sentence above said this
-appendix was the \emph{only} file in the manuscript making theorem-shaped claims
-without a ledger. That was false, and a referee can check it in one pass.
-\textbf{Two} chapters still have none: Chapter~12, with eight theorem
-environments, and Chapter~22, with ten. Neither carries the canonical
-\textbf{Verification status} block the rest of the book uses --- Chapter~12 has
-dated scope notes and Chapter~22 a verification \emph{update} of 2026-10-30, but
-a scope note is not a per-claim ledger. Chapter~31 was the third such chapter
-until 2026-11-29, when the ledger its own scope note had long promised was
-finally written; it is now in place. These two are the outstanding item in the
-rev-2 ledger sweep, and they are recorded here rather than left for the reader
-to find.
-
-\begin{itemize}
-\item \textbf{ASSERTED (not derived)} --- Theorem~\ref{thm:timeless_topos},
-  $\mathcal{T}_\infty \simeq \text{Sh}(\mathcal{C}_{\text{FRO}},
-  J_{\text{fractal}})$. The accompanying sketch is a three-step programme whose
-  first step is not carried out and the identification of $A_k$ with a sheaf
-  category is not proved. The \emph{site}, however, is now constructed:
-  revision 2's \texttt{TernaryFractalSite\_2026\_11\_29} builds
-  $\mathcal{C}_{\text{FRO}}$ as a category together with a Grothendieck
-  topology on it, all three axioms verified and the base-3 subdivision covers
-  exhibited. That discharges the first two of the four requirements listed
-  after the proof sketch. It does not prove this theorem, and the constructed
-  topology is not claimed to be $J_{\text{fractal}}$. A sheaf condition on that
-  site is proved as well (\texttt{FractalSheafCondition\_2026\_11\_29}): the
-  presheaf of coherent weights satisfies \texttt{Presieve.IsSheafFor} for the
-  subdivision cover and provably fails it once coherence is dropped. That is a
-  sheaf of weights rather than of $\text{ch}_2$, and is still not this theorem.
-  Since 2026-11-30 it is no longer confined to one presieve.
-  \texttt{FractalJ\_2026\_11\_30} replaces the refinement-dense scaffolding
-  with \texttt{fractalJ}, the topology of iterated subdivision, and
-  \texttt{FractalJSheaf\_2026\_11\_30} proves \texttt{IsSheaf} for that
-  topology as a whole (\texttt{isSheaf\_fractalJ}), with the coherence-free
-  presheaf provably failing it (\texttt{not\_\allowbreak isSheaf\_\allowbreak
-  allPresheaf}). And \texttt{FractalJIdentification\_\allowbreak
-  2026\_\allowbreak 11\_\allowbreak 30} closes the identification:
-  \texttt{fractalJ} \textbf{is} $J_{\text{fractal}}$ as specified above
-  (\texttt{fractalJ\_\allowbreak eq\_\allowbreak JFractal}), by Kraft equality.
-  The same file proves that the specification \emph{without} its non-overlap
-  clause forces the discrete topology, which is the defect the correction after
-  the theorem records. Requirement (2) of the four is therefore discharged for
-  the book's own object rather than for a convenient one. Requirement (3) is
-  settled \textbf{negatively}: \texttt{FractalLevelAlgebra\_\allowbreak
-  2026\_\allowbreak 11\_\allowbreak 30} proves that $A_k$ and the level-$k$
-  site's function algebra are not isomorphic for any $k \geq 1$ --- by dimension
-  ($3^k$ against $9^k$, ruling out even a linear isomorphism) and independently
-  by commutativity --- while exhibiting the site's data inside $A_k$ as the
-  diagonal MASA, which is what the site is actually dual to. Requirement (4),
-  the limit, is settled \textbf{negatively} as well:
-  \texttt{FractalLimitObstruction\_\allowbreak 2026\_\allowbreak 11\_\allowbreak
-  30} draws on r217's unconditional
-  $\text{Spec}(\mathcal{T}_\infty) = \emptyset$ to show that no commutative
-  algebra at all --- in particular no level's function algebra, at any level
-  including $k=0$ --- is isomorphic to the substrate, because the site's algebra
-  has a character per leaf and the substrate has none. All four requirements are
-  therefore settled, the first two positively. None of this is this theorem, and
-  the obstructions do not refute it: they remove the route the sketch
-  proposed.
-\item \textbf{ASSERTED (not derived)} ---
-  Theorem~\ref{thm:consciousness_cohomology}, $\Phi(\mathcal{C}) =
-  H^1(\mathcal{C}, \mathbb{R})$. Supported by analogy; both sides would first
-  have to be defined on a common object. No formalisation.
-\item \textbf{STANDARD MATHEMATICS} --- the expository material on sheaves,
-  toposes and Grothendieck topologies in Sections 2 and 3, which is textbook
-  content and is not claimed as original.
-\item \textbf{EMPIRICAL HYPOTHESIS --- UNTESTED} --- the identification of
-  $\text{ch}_2 = 0.95$ as a cognitive phase transition, and the readings of
-  relativity, cosmology and black-hole interiors in sheaf terms. These are
-  interpretations; none is derived here and none is measured.
-\item \textbf{SCOPE} --- the artistic sections (Tarkovsky, Gehry, Kiefer) are
-  offered as analogy and carry no mathematical claim.
-\end{itemize}
-
-One connection the spine asserts was \emph{absent} from this manuscript, and
-revision 2 supplies half of it. The Lean companion proves that the Frobenius
-churn scales by exactly $3$ under the substrate's own connecting map, so that
-the $3^{-k}$-weighted churn is the quantity that descends to
-$\mathcal{T}_\infty$; that weight was found operator-side, by hand. On the site
-constructed in \texttt{TernaryFractalSite\_2026\_11\_29} the same weight is not
-a choice. The coherence condition displayed in
-Theorem~\ref{thm:timeless_topos}, taken at $\Psi_{\text{RQG}} \equiv 1$, is
-exact additivity across subdivision; additivity alone pins the \emph{class} of
-admissible weights to the Bernoulli products of total mass one
-(\texttt{prodWeight\_coherent}), and adding the substrate's own level-symmetry
-together with normalisation picks out $3^{-k}$ \emph{uniquely}
-(\texttt{coherent\_eq\_uniformWeight}). The converse holds too:
-$\Psi_{\text{RQG}} \equiv 1$ is the only constant weight that the substrate's
-$3^{-k}$ satisfies (\texttt{psi\_one\_forced}). Both hypotheses are shown
-load-bearing, so the uniqueness is sharp rather than an artefact of
-over-strong assumptions --- an asymmetric Bernoulli weight is coherent and
-normalised but is not $3^{-k}$, and the zero assignment is coherent and
-symmetric but is not $3^{-k}$ either. Two independent routes, the UHF
-connecting map and the gluing arithmetic of the site, therefore select the same
-weight, with no fitted constant anywhere.
-
-The other half --- which earlier printings of this section called the larger
-half, and said was open --- is now closed, and closed positively. The churn
-observable \emph{is} related to the gluing arrow. It glues at a different weight
-than the substrate weight does, and the reason is that the churn is
-\textbf{quadratic} in the state while the weight is linear.
-
-\texttt{FractalChurn\allowbreak Gluing\_\allowbreak 2026\_\allowbreak
-11\_\allowbreak 30} proves one identity that covers both quantities. Write an observable as scaling by $r$ at each refinement step. Then
-the coherence condition displayed in Theorem~\ref{thm:timeless_topos}, taken at
-a constant $\Psi_{\text{RQG}} \equiv c$, is satisfiable, for an observable
-that vanishes nowhere, exactly when
-\begin{equation}
-3 \, r \, c = 1,
-\end{equation}
-where the $3$ is the branching of the site, $r$ is the observable's own scaling
-and $c$ is the gluing weight
-(\texttt{scaling\_\allowbreak determines\_\allowbreak psi} for necessity,
-\texttt{coherentW\_\allowbreak of\_\allowbreak scaling} for sufficiency).
-Substituting the two values, neither of which is posited here:
-
-\begin{itemize}
-\item the substrate weight $3^{-k}$ has $r = 1/3$, and the identity forces
-  $c = 1$ --- which \emph{recovers} \texttt{psi\_one\_forced}, proved separately
-  and by a different route above, so the identity is checked against an
-  independently established instance rather than asserted and used once;
-\item the \textbf{Frobenius churn} has $r = 3$, and the identity then forces
-  $c = 1/9$. That value of $r$ is not an assumption either; see below.
-\end{itemize}
-
-The churn's scaling factor is the companion's own theorem.
-\texttt{churnFrobenius\_\allowbreak substrateEmbed\allowbreak Matrix}, in
-\texttt{ChurnUHF\allowbreak Scaling\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 26},
-proves that the churn multiplies by exactly $3$ under the UHF connecting map,
-and it is re-exported as \texttt{churn\_\allowbreak one\_\allowbreak
-step\_\allowbreak ratio} so that the hypothesis used above is discharged by a
-kernel-checked fact about the actual Frobenius churn rather than posited.
-
-And $1/9 = (1/3)^2$. The churn is a squared distance ---
-\texttt{churnFrobenius} is one half the sum of squared entry norms --- so it has
-degree two in the state, where the weight has degree one. \textbf{The gluing
-weight's exponent reads off the observable's degree.} The site does not prefer
-the weight over the churn; it assigns each observable its own coherence
-condition, and $\Psi_{\text{RQG}} \equiv 1$ is the condition for degree one.
-
-That also turns the gap this section used to record into an identity. At
-$\Psi_{\text{RQG}} \equiv 1$ the churn is coherent \emph{if and only if it
-vanishes identically}
-(\texttt{churn\_\allowbreak coherent\_\allowbreak at\_\allowbreak psi\_\allowbreak
-one\_\allowbreak iff\_\allowbreak zero}), because the condition reads
-$F = 9F$. So the sheaf of coherent weights genuinely does not carry the churn,
-exactly as stated before --- but because $3 \cdot 3 \cdot 1 = 9 \neq 1$, and not
-for want of a result.
-
-Finally the two sheaves are the same object.
-\texttt{coherentW\_\allowbreak one\_\allowbreak ninth\_\allowbreak iff\_\allowbreak
-rescaled} shows that $F$ satisfies the churn condition precisely when
-$w \mapsto (1/9)^{\,\text{depth}(w)} F(w)$ satisfies the weight condition, both
-being the single pointwise statement that $9F(w)$ equals the sum over the three
-children. So the sheaf of churn values on
-$(\mathcal{C}_{\text{FRO}}, \texttt{fractalJ})$ is the sheaf of coherent weights
-composed with a rescaling, and everything already proved for that sheaf ---
-separatedness at every depth, existence at every depth, and
-\texttt{isSheaf\_\allowbreak fractalJ} --- transports across it. No second
-gluing argument is required, and none is given.
-
-The restriction to one fixed pair of states is also removable, and
-\texttt{FractalPair\allowbreak Churn\_\allowbreak 2026\_\allowbreak
-11\_\allowbreak 30} removes it. A \emph{localized} state at relative depth $n$
-assigns an amplitude to each of the $3^n$ leaves of a subtree; given two of
-them, write $C(w)$ for the churn accumulated \emph{inside} $w$'s subtree, and
-let restriction along $U_i \to U$ be restriction of the pair to that child's
-subtree. Then for every $w$ strictly above depth $n$
-\begin{equation}
-C(w) = \sum_{i < 3} C(U_i),
-\end{equation}
-with \textbf{no weight at all} (\texttt{churnBelow\_\allowbreak additive}) ---
-which is the coherence condition of
-Theorem~\ref{thm:timeless_topos} at $\Psi_{\text{RQG}} \equiv 1$, the very
-condition the sheaf of coherent weights satisfies. For localized pairs the churn
-is therefore not merely \emph{related} to the gluing arrow; it is a section of
-the same sheaf.
-
-The proof is a partition rather than a computation. The depth-$n$ leaves below
-$w$ split, by the first digit of their relative path, into the depth-$n$ leaves
-below each child; the three pieces are disjoint because those digits differ; and
-the churn is a sum over leaves. So the churn is additive \emph{because it is a
-measure and the subtrees partition}. It is also not a statement about zero:
-\texttt{churnBelow\_\allowbreak pos\_\allowbreak of\_\allowbreak ne} gives
-strict positivity as soon as the two states differ at a single leaf.
-
-And it is the genuine Frobenius churn, on exactly the subalgebra this appendix
-has already shown the site to be dual to.
-\texttt{frobeniusSq\_\allowbreak diagonal} proves that the Frobenius squared
-distance between two \emph{diagonal} states is precisely that leaf sum, the
-off-diagonal entries cancelling in pairs --- and the diagonal is what
-requirement three's positive half identified as the site's Gelfand dual. The two
-results lock together: the site sees the diagonal MASA, and on the diagonal MASA
-the churn glues additively.
-
-That leaves an apparent tension worth settling explicitly, since this appendix
-now carries both $\Psi_{\text{RQG}} \equiv 1/9$ and $\Psi_{\text{RQG}} \equiv 1$
-for the churn. They are two presheaf structures on the same observable, and what
-differs is the restriction map. At $1/9$ the sections are one \emph{global} pair
-of states viewed at successively finer levels through the UHF connecting map,
-which replicates the state and so triples its Frobenius norm. At $1$ the
-sections are a pair \emph{localized} to a subtree, with the churn totalled over
-that subtree. The distinction is a theorem and not a remark:
-\texttt{scalesBy\_\allowbreak three\_\allowbreak and\_\allowbreak
-additive\_\allowbreak forces\_\allowbreak zero} shows that an observable which
-is both would vanish identically, so no nonzero churn can satisfy the two
-conditions at once and the readings cannot be conflated.
-
-What remains outside all of this: $C(w)$ is additive above depth $n$ and not
-below it, a depth-$n$ pair being level-$n$ data, so it is a section on the
-level-$n$ site rather than on all of $\mathcal{C}_{\text{FRO}}$ --- extending it
-downward to a global section is what the depth-$n$ sheaf theorem already does,
-uniquely. And none of it touches the obstructions at requirements three and
-four, which compare the site with $A_k$ and with the substrate --- a different
-question from which observables glue on the site.
-
-\medskip
-
-\emph{And $\text{ch}_2$.} Every result above closed with the remark that none of
-it concerned $\text{ch}_2$. That remark is now removable, for one of the five
-forms, and which form it is matters more than the theorem.
-
-The 2026-10-05 settlement \emph{splits} the name from the threshold. The name
-$\text{ch}_2$ belongs to the normalised Chern--Weil density, and that form
-\textbf{cannot carry a number as written}: $\mathrm{Tr}(F \wedge F)$ is not
-sign-definite, the normaliser is a family indexed by the rank, and
-$\text{Ch}_2 \geq 0$ is open. The threshold $0.95$ belongs instead to the
-\textbf{entanglement form} $1 - \mathrm{Tr}(\rho_A^2)$, the only one of the five
-that is rigorous, lands in $[0,1]$ and attains $0.95$. \textbf{What follows is
-about the entanglement form and nothing else}, and it uses
-\texttt{Ch2Threshold\allowbreak Selection}'s own
-\texttt{ch2\allowbreak OfPurity} and
-\texttt{threshold\_\allowbreak iff\_\allowbreak purity} rather than reproving
-them.
-
-The positive half is that the \emph{purity} glues. For the diagonal states the
-site carries --- and it carries exactly those, being the Gelfand dual of the
-diagonal MASA --- the purity of a state is a sum of squares over leaves, so
-writing $P(w)$ for the contribution of $w$'s subtree,
-\texttt{purityBelow\_\allowbreak additive} gives
-$P(w) = \sum_{i<3} P(U_i)$ by the same partition argument as the pair-churn. The
-purity is a measure and measures add, so \emph{the purity is a section of the
-coherent-weight sheaf}.
-
-The obstruction is that $\text{ch}_2 = 1 - P$ is an \emph{affine} function of
-that section, and the constant is fatal.
-\texttt{ch2Below\_\allowbreak defect} proves
-\begin{equation}
-\Bigl(\sum_{i<3} \text{ch}_2(U_i)\Bigr) - \text{ch}_2(U) = 2
-\end{equation}
-for \emph{every} state and every $U$ above depth $n$. The defect is a universal
-constant: it carries no information about the state, because summing three
-copies of the $1$ in $1-P$ triples a constant that additivity requires to
-vanish. So $\text{ch}_2$ is never a section of the sheaf
-(\texttt{ch2Below\_\allowbreak not\_\allowbreak coherent}) --- the same fact as
-``a nonzero constant is never coherent'', seen through the affine offset.
-\textbf{The normalisation that puts $\text{ch}_2$ in $[0,1]$, and so lets it
-carry a threshold at all, is exactly what takes it off the sheaf.} That is why
-this site relates to weights rather than to $\text{ch}_2$, stated now as an
-identity rather than as an absence.
-
-But the \emph{gate} needs no such thing, because the threshold is a statement
-about the purity. Since $0.95 \leq \text{ch}_2$ iff $P \leq 1/20$, and $P$ is a
-section, \textbf{the gate is a sublevel set of a coherent weight on the fractal
-site} (\texttt{gate\_\allowbreak iff\_\allowbreak purity\_\allowbreak section}).
-It is attained there, with an explicit depth: the uniform state on the $3^n$
-leaves has purity exactly $3^{-n}$, so the gate is crossed at relative depth
-$3$, on $27$ leaves. That is the single-factor statement; the bipartite one,
-which forces tower level $\geq 6$, is already in the companion and is cited, not
-redone.
-
-Two standing cautions, repeated here so that nothing above is read as more than
-it is. ``$0.95$ is not a free parameter'' was \textbf{withdrawn as overstated}
---- every threshold in $(8/9, 26/27]$ has the same first-crossing level. And the
-clinical chapters compute \emph{none} of the five forms, so their
-$\geq 0.95$ findings concern a different observable and are not evidence about
-this gate.
-
 \subsection{Open Questions}
 
 \begin{enumerate}
-\item \textbf{Can we measure $\text{ch}_2$ directly?} Chapter 27 proposes EEG-based methods. Can topos-theoretic tools refine this?
+\item \textbf{Can we measure $\text{ch}_2$ directly?} Chapter~\ref{ch:clinical-consciousness} proposes EEG-based methods. Can topos-theoretic tools refine this?\revmark{RGroth.9}
 
 \item \textbf{Is the universe a topos?} We've argued $\mathcal{T}_\infty$ is a topos. But is the observed universe $\mathcal{M}^4$ also a topos, or merely a geometric space within a topos?
 
@@ -1041,11 +438,13 @@ this gate.
 
 \section{Conclusion: Mathematics as Consciousness}
 
-Grothendieck's final work, *Récoltes et Semailles* (*Reapings and Sowings*), is a 1000-page reflection on his mathematical journey. Near the end, he writes:
+Grothendieck's final work, \emph{Récoltes et Semailles} (\emph{Reapings and Sowings}), is a 1000-page reflection on his mathematical journey. Near the end, he writes:
 
 \begin{quote}
 \textit{``Mathematics is not a game. It is an exploration of the infinite, an encounter with the divine. The topos is the vessel for this encounter.''}
 \end{quote}
+
+This quotation, like the threshold quotation earlier in this appendix, carries no located source in \cite{grothendieck1985} or anywhere else this book can cite, and is reproduced as unsourced.\revmark{RGroth.4}
 
 Fractal Resonance Ontology takes this seriously: the Timeless Field $\mathcal{T}_\infty$ is not an abstract construct but \textbf{the structure of reality itself}. It is a topos because reality \textit{is logic}—not Boolean logic, but the flexible, contextual, paraconsistent logic of consciousness.
 
@@ -1053,14 +452,4 @@ The consciousness threshold $\text{ch}_2 = 0.95$ is the Grothendieck boundary: t
 
 In this sense, every conscious observer is a \textbf{topos morphism}: we map the Timeless Field (sheaf of potential) to spacetime (sheaf of actuality). Consciousness is not passive observation but \textbf{active gluing}—we make reality coherent by integrating local to global.
 
-Grothendieck glimpsed this. His toposes were not just mathematics but \textbf{architecture of mind}. FRO completes his vision by quantifying the threshold, deriving the dimensions, and predicting the observable signatures.
-
-The bridge is built. We can now cross.
-
-% V1.2.1 (Revision Two): embedded appendix-local thebibliography
-% removed; all keys are in the master bibliography.bib.
-% Original list (commented for provenance):
-%   grothendieck1985, zalamea2012, topoi_architectural,
-%   johnstone2002, maclanemoerdijk, lawvere_rosebrugh,
-%   tarkovsky1989, gehry2001, kiefer2009, tononi2016,
-%   priest2002, lurie2009.
+Grothendieck glimpsed this. His toposes were not just mathematics but \textbf{architecture of mind}. What this appendix adds to that reading is a site and a topology --- both now constructed, both kernel-checked --- and two obstructions where the equivalence was expected; the threshold is posited, the dimensions are not derived, and the observable signatures are predictions awaiting measurement.\revmark{RGroth.7}

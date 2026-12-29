@@ -1,5 +1,19 @@
 # arXiv Submission: P ≠ NP via Spectral Gap Separation
 
+> **STATUS — superseded prior work, retained for the record. Read this
+> first.**
+>
+> This manuscript's central claim — a proof of P ≠ NP via a spectral
+> gap — is **not maintained**. The project's current position is in the
+> root [`README.md`](../../README.md) under *What is not claimed*: **no
+> Millennium Prize problem is claimed as solved**, and the P-vs-NP material is
+> carried as a conjecture with its hypotheses named, not as a separation.
+>
+> The submission instructions below are historical. They describe the 2025
+> position and were not acted on as written. Nothing in this directory should be
+> read as a live result.
+
+
 ## Files
 
 - `p_neq_np_spectral.tex` - Main paper (LaTeX)

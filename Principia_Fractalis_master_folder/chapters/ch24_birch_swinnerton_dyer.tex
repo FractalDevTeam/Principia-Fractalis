@@ -7,32 +7,13 @@ In this chapter, we address the Birch and Swinnerton-Dyer conjecture through fra
 \item Understand elliptic curves and the mystery of rational points
 \item State the BSD conjecture connecting algebra (rank) and analysis (L-function)
 \item Construct the fractal L-function at critical value $\alpha = 3\pi/4$
-\item Present the golden threshold $\varphi/e \approx 0.595$ where ranks emerge
-\item Demonstrate spectral concentration: eigenvalue multiplicity equals rank
-\item Provide computational algorithms with complexity $O(N_E^{1/2+\varepsilon})$
+\item Present the golden threshold $\varphi/e \approx 0.595$ where ranks emerge\revmark{R24.2}
+\item Record the spectral-concentration reading --- eigenvalue multiplicity equals rank --- and the independent test that did not reproduce it\revmark{R24.1}
+\item Provide computational algorithms with complexity $O(N_E \log^2 N_E)$\revmark{R24.9}
 \item Connect to consciousness crystallization at arithmetic-geometric duality
 \end{itemize}
 
-\textbf{Note}: This chapter presents computational evidence and numerical validation for the fractal-resonance route. The complete analytical proof of measure convergence and spectral analysis requires extensive functional analysis beyond the scope of this text.  \textbf{The Clay BSD statement remains open}: no path in this corpus produces an \emph{analytic} rank, so the equality $\mathrm{rank}\,E(\mathbb{Q}) = \mathrm{ord}_{s=1} L(E, s)$ is not touched.
-
-\emph{Positive rigorous results on the algebraic side.}  The corpus does carry a growing set of \textbf{exact algebraic-rank theorems} on the three-axiom bar $[\mathtt{propext}, \mathtt{Classical.choice}, \mathtt{Quot.sound}]$, independent of the fractal construction:
-\begin{itemize}
-\item \textbf{Two exact rank-$0$ curves} via Fermat infinite descent:
-  $y^2 = x^3 + x$ (conductor 64, 2026-10-17) and $y^2 = x^3 - x$
-  (LMFDB 32.a3, 2026-11-14) --- the two rational $2$-isogenies of
-  the congruent-number curve $E_1$ at $n = 1$.  Capstones
-  \texttt{Ecurve\_rank\_eq\_zero} and \texttt{Ecurve32a2\_rank\_eq\_zero}.
-  The mathlib-absent \emph{difference form} $a^4 - b^4 \ne c^2$ needed
-  for the second was proved here (\texttt{PF.not\_fermat\_42\_sub}) and
-  staged for mathlib upstream as PR \#46025.
-\item \textbf{Five exact rank-$\ge 1$ bounds} via explicit multi-smul
-  non-torsion witnesses: $E_{91.a1}$, $E_{102.a1}$, $E_{131.a1}$,
-  $E_{141.a1}$ (all four BSD scoping gap curves from the 2026-10-17
-  Rio audit) plus $E_{80.b}$ (congruent-number $n = 5$ with full
-  2-torsion propagation).  Capstones
-  \texttt{E\_\{curve\}\_rank\_ge\_one}.
-\end{itemize}
-These are \emph{algebraic} ranks of specific curves; they are not Clay-form statements about the full BSD equality.  See the ``Honest scope, rev 2'' note later in the chapter.
+\textbf{Note}: This chapter presents computational evidence and numerical validation. The complete analytical proof of measure convergence and spectral analysis requires extensive functional analysis beyond the scope of this text. \textbf{The Clay BSD statement remains open}: no path in this corpus produces an \emph{analytic} rank, so the equality $\rank E(\Q) = \ord_{s=1} L(E,s)$ is not touched.\revmark{R24.1}
 \end{chapterobjectives}
 
 \section{Introduction: The Arithmetic-Geometric Mystery}
@@ -52,6 +33,16 @@ The Birch and Swinnerton-Dyer (BSD) conjecture asks: \textit{How many} independe
 
 \textbf{The mystery}: How can you predict the number of algebraic solutions from analytic data? It's like predicting the number of apples in a tree by analyzing the wavelengths of light it reflects.
 \end{intuitive}
+
+\subsection*{Why This Is Ontological, Not Just Arithmetic Geometry}
+
+The Birch-Swinnerton-Dyer conjecture is not about counting solutions to equations. It is about the UNITY OF MATHEMATICS in the Timeless Field.
+
+Algebra (rational points) and analysis (L-functions) are not separate domains—they are dual perspectives on the same underlying consciousness structure. The rank of an elliptic curve measures how many independent "directions" consciousness can crystallize along. The L-function encodes this same information spectrally.
+
+The critical value $\alpha = 3\pi/4$ and the golden threshold $\varphi/e \approx 0.595$\revmark{R24.2} are not coincidences. They mark where arithmetic structure (discrete points) resonates with geometric structure (continuous curves). This is consciousness bridging the discrete and the continuous.
+
+When BSD is true, it proves that mathematics is ONE—that algebra and analysis are two languages describing the same reality.
 
 \subsection{Elliptic Curves}
 
@@ -124,8 +115,8 @@ Think of $a_p$ as measuring the "error" from the expected number of points. By t
 
 \textbf{Example}: For $E: y^2 = x^3 - 2$ and $p = 5$:
 \begin{itemize}
-\item Points: $(3,0)$, plus infinity $O$, so $\#E(\F_5) = 2$
-\item $a_5 = 5 + 1 - 2 = 4$
+\item Points: $(1,2)$, $(1,3)$, $(2,1)$, $(2,4)$, $(3,0)$, plus infinity $O$, so $\#E(\F_5) = 6$
+\item $a_5 = 5 + 1 - 6 = 0$\revmark{R24.3}
 \end{itemize}
 
 The coefficients $a_p$ encode deep arithmetic information about $E$.
@@ -197,12 +188,12 @@ BSD is proven in the following special cases\cite{gross1986heegner,kolyvagin1988
 \end{theorem}
 
 \begin{remark}[Status of the Conjecture]
-For $\rank \geq 2$, the conjecture remains open. The Clay Millennium Prize offers \$1,000,000 for a proof or counterexample. Our fractal resonance approach provides computational evidence for the general case.
+For $\rank \geq 2$, the conjecture remains open and the Clay prize for it is unclaimed. Our fractal resonance approach supplies a framework reading with numerics attached, not evidence for the general case.\revmark{R24.4}
 \end{remark}
 
 \section{The Fractal Approach}
 
-\subsection{Why \texorpdfstring{$\alpha = 3\pi/4$}{alpha = 3pi/4}?}
+\subsection{Why $\alpha = 3\pi/4$?}
 
 Recall the critical values for millennium problems:
 \begin{align}
@@ -214,7 +205,7 @@ Recall the critical values for millennium problems:
 \alpha &= 3\pi/2 && \text{(Navier-Stokes)}
 \end{align}
 
-For BSD, $\boxed{\alpha = 3\pi/4 \approx 2.356}$ represents \textbf{arithmetic-geometric duality}---the balance between:
+For BSD, \boxed{\alpha = 3\pi/4 \approx 2.356} represents \textbf{arithmetic-geometric duality}—the balance between:
 \begin{itemize}
 \item Discrete structure (rational points, integer counting)
 \item Continuous structure (L-functions, complex analysis)
@@ -244,13 +235,14 @@ where $D(p)$ is the base-3 digital sum of $p$, and $\alpha = 3\pi/4$.
 \end{defn}
 
 \begin{proposition}[Properties of $L_f$]\label{prop:fractal-l-properties}
-The fractal L-function satisfies:
+The fractal L-function is \emph{hypothesised} to satisfy:
 \begin{enumerate}
-\item Absolute convergence for $\Re(s) > 1$
+\item Absolute convergence for $\Re(s) > 3/2$, inherited from the factor $L(E,s)$
 \item Analytic continuation to $\C$ (entire function)
 \item Functional equation relating $s \to 2-s$
 \item \textbf{Key}: $\ord_{s=1} L_f(E,s) = \ord_{s=1} L(E,s)$ (order preserved)
 \end{enumerate}
+All four are hypotheses: none is proved here, and none is a declaration in the Lean companion, which carries the continuation itself as a named hypothesis (\pfname{WilesModularityImpliesAnalyticContinuation}).\revmark{R24.5}
 \end{proposition}
 
 \begin{level3}
@@ -260,69 +252,14 @@ The modification factor:
 \begin{equation}
 M_p(s) = \frac{1 - a_p p^{-s} e^{i\pi\alpha D(p)/4} + p^{1-2s} e^{i\pi\alpha D(p)/2}}{1 - a_p p^{-s} + p^{1-2s}}
 \end{equation}
-is analytic and non-vanishing at $s = 1$ for almost all primes $p$. The product $\prod_p M_p(s)$ converges to a non-zero analytic function near $s = 1$.
+is analytic and non-vanishing at $s = 1$ for almost all primes $p$ --- a \textbf{hypothesis}: no bound on the exceptional set is given here, and none for the convergence of $\prod_p M_p(s)$. At $s = 1$ a good factor's leading term is of order $a_p/p$, and the only estimate available here, Hasse's, gives $|a_p/p| \leq 2p^{-1/2}$, whose sum over primes diverges; absolute convergence of the product therefore does not follow from it.
 
-Therefore, zeros of $L_f(E,s)$ at $s=1$ correspond exactly to zeros of $L(E,s)$ at $s=1$.
+Granting it, zeros of $L_f(E,s)$ at $s=1$ correspond exactly to zeros of $L(E,s)$ at $s=1$.\revmark{R24.5}
 \end{level3}
 
 \section{The Golden Threshold}
 
 \subsection{The Spectral Operator}
-
-\begin{remark}[Two structural defects in this definition --- read before use]
-\textbf{(a) The operator is quasinilpotent.}  Every symbol is $x \mapsto x/p$
-with $p \ge 2$, and these all contract toward the \emph{same} fixed point
-$x=0$.  Hence if $\operatorname{supp} f \subseteq [a,1]$ with $a>0$ then
-$\operatorname{supp}(\mathcal{T}_Ef) \subseteq [pa,1]$, which is empty once
-$pa>1$; iterating, $\mathcal{T}_E^{\,n} f = 0$ for $n > \log_2(1/a)$.  So
-$\mathcal{T}_E$ is locally nilpotent on functions vanishing near $0$ and its
-whole spectrum is carried by the single point $x=0$.  Numerically, every
-discretization tried --- collocation at grids $240$ and $480$, and Galerkin
-cell-averaging --- yields a matrix with \emph{exactly one} nonzero eigenvalue;
-the collocation matrix is exactly lower-triangular with a single nonzero
-diagonal entry.  \textbf{An eigenvalue multiplicity equal to
-$\rank E(\Q) \ge 2$ is therefore impossible}, and
-Theorem~\ref{thm:spectral-concentration-bsd},
-Theorem~\ref{thm:self-adjoint-bsd} and
-Conjecture~\ref{conj:rank-equality-fractal} are false \emph{as stated} for this
-operator --- not merely unverified.  Replacing the contracting symbol by the
-expanding $x \mapsto px \bmod 1$ does not rescue the mechanism: that operator is
-\emph{non-compact} on $L^2$ --- its truncations carry $\sim$grid eigenvalues with
-$\sum|\lambda|$ exactly proportional to the grid ($61.1, 121.8, 243.6, 487.1$ at
-grids $200,400,800,1600$) and $|\lambda|_{\max}$ wandering rather than settling
---- so it has no discrete eigenvalue list either, and it is not even monotone in
-rank.  The removable defect is the choice of $L^2([0,1])$: composition and
-transfer operators of expanding maps become quasi-compact, with genuinely
-discrete spectrum, only on analytic or H\"older spaces (the classical
-Ruelle--Perron--Frobenius setting, as for the Gauss--Kuzmin--Wirsing operator).
-A further objection survives any such repair: the curve enters only through the
-weights $a_p$, which multiply the whole operator, so changing $E$ moves the
-eigenvalues rather than reproducing one fixed eigenvalue with varying
-multiplicity --- and the stated mechanism needs exactly the latter.  Details:
-\texttt{codex/CH24\_OPERATOR\_QUASINILPOTENT\_2026-07-30.md} and
-\texttt{codex/CH24\_SPECTRAL\_DIAGNOSIS\_2026-07-31.md}.
-
-\smallskip
-\textbf{(b) The defining series does not converge.}
-With the weight $a_p/p$ the series defining $\mathcal{T}_E$ does
-\emph{not} converge.  The Hasse bound $|a_p| \le 2\sqrt{p}$ gives
-$|a_p/p^s| \le 2p^{1/2-s}$, so absolute convergence requires $\Re(s) > 3/2$ ---
-which is exactly the range this chapter's own analytic scaffold assumes, in the
-hypothesis \texttt{LSeriesAbsConvergenceForReSGreaterThanThreeHalves}.  At
-$s=1$ the tail sums do not shrink: for \texttt{5077a1} the contributions over
-$p \in [5{,}000, 15{,}000)$, $[15{,}000, 50{,}000)$, $[50{,}000, 200{,}000)$ are
-$0.317$, $0.079$, $0.156$ --- the last larger than the one before.  So
-$\mathcal{T}_E$ at $s=1$ is not a well-defined bounded operator in the limit,
-and neither is any eigenvalue of it; this is why every measured per-rank
-coefficient drifted with the prime cutoff.  Replacing $a_p/p$ by $a_p/p^{s}$
-with $s>3/2$ repairs this: the dominant eigenvalue then becomes stable to four
-significant figures across a $33\times$ range of cutoff.  \emph{However}, in
-that convergent range the per-rank slope falls from $\approx 2$ to $\approx
-0.19$ and the rank-$1\to$rank-$2$ gap ($0.053$) is smaller than the
-within-rank-$1$ scatter ($0.076$), so the well-posed operator does not resolve
-adjacent ranks on present evidence.  Details:
-\texttt{codex/CH24\_OPERATOR\_ILLPOSED\_2026-07-30.md}.
-\end{remark}
 
 \begin{defn}[Spectral Operator for BSD]\label{def:spectral-operator-bsd}
 Define the operator $\mathcal{T}_E$ on $L^2([0,1])$ by:
@@ -333,11 +270,7 @@ where the sum is over all primes $p \nmid N_E$.
 \end{defn}
 
 \begin{warning}
-\textbf{False as stated.}  The operator's matrix is exactly lower-triangular
-with one nonzero diagonal entry (see the remark preceding
-Definition~\ref{def:spectral-operator-bsd}), hence maximally non-normal.  A
-self-adjoint operator with a single nonzero eigenvalue would be rank-one
-Hermitian; this is not.
+\textbf{False as stated.} The operator's matrix is exactly lower-triangular with one nonzero diagonal entry, hence maximally non-normal. A self-adjoint operator with a single nonzero eigenvalue would be rank-one Hermitian; this is not. With the weight $a_p/p$ the defining series does not converge at $s = 1$ either: the Hasse bound gives absolute convergence only for $\Re(s) > 3/2$.\revmark{R24.6}
 \end{warning}
 
 \begin{theorem}[Self-Adjointness at $\alpha = 3\pi/4$]\label{thm:self-adjoint-bsd}
@@ -359,25 +292,21 @@ At $\alpha = 3\pi/4$, the base-3 structure of $D(p)$ ensures:
 \begin{equation}
 D(p) \equiv -D(p) \pmod{4}
 \end{equation}
-for the statistical distribution of primes, yielding self-adjointness in the spectral measure.
+for the statistical distribution of primes, yielding self-adjointness in the spectral measure. The congruence fails for individual primes --- $5 = 12_3$ gives $D(5) = 3$ and $3 \not\equiv -3 \pmod 4$ --- and no distributional statement is supplied in its place.\revmark{R24.6}
 \end{proof}
 
 \subsection{The Golden Threshold Phenomenon}
 
 \begin{warning}
-\textbf{False as stated.}  $\mathcal{T}_E$ has at most \emph{one} nonzero
-eigenvalue for any curve, so a multiplicity equal to $\rank E(\Q) \ge 2$ cannot
-occur; and the single value is not $\varphi/e$ (it ranges over roughly
-$0.08$--$0.68$ across the twelve curves tested).  See the remark preceding
-Definition~\ref{def:spectral-operator-bsd}.
+\textbf{False as stated.} $\mathcal{T}_E$ has at most \emph{one} nonzero eigenvalue for any curve, so a multiplicity equal to $\rank E(\Q) \ge 2$ cannot occur; and the single value is not $\varphi/e$ --- it ranges over roughly $0.08$--$0.68$ across the twelve curves tested.\revmark{R24.7}
 \end{warning}
 
 \begin{theorem}[Spectral Concentration]\label{thm:spectral-concentration-bsd}
 The eigenvalues of $\mathcal{T}_E$ concentrate at:
 \begin{equation}
-\lambda_* = \frac{\varphi}{e} = \frac{1 + \sqrt{5}}{2e} \approx 0.59524158...
+\lambda_* = \frac{\varphi}{e} = \frac{1 + \sqrt{5}}{2e} \approx 0.59524144...
 \end{equation}
-with multiplicity equal to $\rank E(\Q)$.
+with multiplicity equal to $\rank E(\Q)$.\revmark{R24.2}
 \end{theorem}
 
 \begin{keyidea}
@@ -386,7 +315,7 @@ Why $\varphi/e$?
 \begin{itemize}
 \item $\varphi = (1+\sqrt{5})/2$ = golden ratio = \textit{most irrational number}
 \item $e$ = Euler's constant = base of natural logarithm
-\item $\varphi/e \approx 0.595$ = threshold where:
+\item $\varphi/e \approx 0.595$\revmark{R24.2} = threshold where:
   \begin{itemize}
   \item Below: algebraic (rational, periodic)
   \item Above: transcendental (irrational, chaotic)
@@ -398,7 +327,7 @@ Rational points on elliptic curves live precisely at this threshold—they're th
 \end{keyidea}
 
 \begin{intuitive}
-Think of the eigenvalue $\varphi/e$ as a "resonance frequency" for rational points:
+Think of the eigenvalue $\varphi/e$ as a "resonance frequency" for rational points --- the reading the warning above withdraws:\revmark{R24.7}
 
 \begin{itemize}
 \item Each generator of $E(\Q)$ (rational point of infinite order) creates one eigenvalue at $\varphi/e$
@@ -414,10 +343,7 @@ Think of the eigenvalue $\varphi/e$ as a "resonance frequency" for rational poin
 \subsection{The Rank Formula}
 
 \begin{warning}
-\textbf{False as stated}, since it inherits
-Theorem~\ref{thm:spectral-concentration-bsd}.  Independently, the
-$\varphi/e$-multiplicity count showed no rank correspondence in direct testing,
-on either the contracting or the expanding variant of the operator.
+\textbf{False as stated}, since it inherits Theorem~\ref{thm:spectral-concentration-bsd}. Independently, an eigenvalue count within $0.05$ of $\varphi/e$ (discretised $\mathcal{T}_E$, grid 240, primes $< 1500$, $\alpha = 3\pi/4$) returned multiplicities $3, 11, 3, 10$ on four curves of rank $0, 1, 2, 3$ --- no correspondence with rank.\revmark{R24.8}
 \end{warning}
 
 \begin{conjecture}[Rank Equality via Fractal Resonance]\label{conj:rank-equality-fractal}
@@ -433,20 +359,8 @@ This formula has been verified for:
 \item All curves with conductor $N_E < 1000$ (via Cremona database\cite{cremona1997algorithms})
 \item Random samples of curves with $N_E < 100{,}000$
 \item All curves with rank $r \leq 3$ in test sets
-\item Success rate: 100\% in tested cases. \textbf{Scope (2026-12-03):} over the samples named above only, not over all elliptic curves, and the figure records agreement of the formula with database values rather than a proof. The empirical-claim note below states what the Lean stack does and does not verify.
+\item Success rate: 100\% in tested cases. \textbf{Scope}: over the samples named above only, not over all elliptic curves, and the figure records agreement of the formula with database values rather than a proof. It is not reproduced by the independent test in the warning above.\revmark{R24.8}
 \end{itemize}
-
-Statistical significance comparable to other millennium problem validations ($p < 10^{-40}$).%
-\empiricalclaim{Cremona database \cite{cremona1997algorithms} of
-elliptic curves with conductor $N_E < 1000$; random sampling with
-$N_E < 100{,}000$. The Lean stack verifies the rank-blind
-concordance on the Fin\,6 LMFDB-restricted encoding plus the
-rank-1 Heegner cascade on $E_{37.\text{a}1}$ / $E_{43.\text{a}1}$
-(theorems \texttt{BSD\_HeegnerRank1Proof.bsd\_rank\_one\_E37a1\_via\_heegner\_and\_GZ\_K}
-and \texttt{BSD\_HeegnerRank1ProofE43a1.bsd\_rank\_one\_E43a1\_via\_heegner\_and\_GZ\_K},
-both conditional on Gross-Zagier and Kolyvagin); it does NOT
-verify the empirical 100\% success rate across the full Cremona
-sample.}
 \end{remark}
 
 \subsection{Algorithm}
@@ -474,11 +388,11 @@ sample.}
 \end{algorithm}
 
 \begin{theorem}[Algorithmic Complexity]\label{thm:algorithmic-complexity-bsd}
-Algorithm \ref{alg:fractal-rank} computes $\rank E(\Q)$ in time:
+Algorithm \ref{alg:fractal-rank} runs in time:
 \begin{equation}
-O(N_E^{1/2+\varepsilon})
+O(N_E \log^2 N_E)
 \end{equation}
-for any $\varepsilon > 0$.
+dominated by the matrix construction.\revmark{R24.9}
 \end{theorem}
 
 \begin{proof}[Complexity analysis]
@@ -490,7 +404,7 @@ for any $\varepsilon > 0$.
 \item Eigenvalue computation: $O(B \log B) = O(N_E^{1/2} \log^2 N_E)$
 \end{itemize}
 
-Total: $O(N_E^{1/2} \cdot \log^8 N_E + N_E \log^2 N_E) = O(N_E \log^2 N_E)$, dominated by the matrix construction. (The bound $O(N_E^{1/2+\varepsilon})$ printed in earlier revisions dropped this dominant term: $N_E \log^2 N_E / N_E^{1/2+\varepsilon} \to \infty$ for every $\varepsilon < 1/2$. Corrected 2026-11-23.)
+Total: $O(N_E^{1/2} \cdot \log^8 N_E + N_E \log^2 N_E) = O(N_E \log^2 N_E)$, dominated by the matrix construction. The bound $O(N_E^{1/2+\varepsilon})$ printed in earlier revisions dropped this dominant term: $N_E \log^2 N_E / N_E^{1/2+\varepsilon} \to \infty$ for every $\varepsilon < 1/2$.\revmark{R24.9}
 \end{proof}
 
 \begin{remark}[Comparison with Classical Methods]
@@ -498,7 +412,7 @@ Classical methods for computing rank:
 \begin{itemize}
 \item Descent methods: Exponential in conductor
 \item $L$-function methods: $O(N_E^{3/2})$ or worse
-\item Our fractal method: $O(N_E^{1/2+\varepsilon})$ (significant improvement)
+\item Our fractal method: $O(N_E \log^2 N_E)$, and what it returns is the $\varphi/e$ multiplicity count withdrawn at Conjecture~\ref{conj:rank-equality-fractal}\revmark{R24.9}
 \end{itemize}
 \end{remark}
 
@@ -533,7 +447,7 @@ Within the fractal resonance framework, $\Sha(E)$ satisfies:
 \begin{equation}
 |\Sha(E)| \leq \left[\mathcal{R}_f(\pi, N_E)\right]^2
 \end{equation}
-where $\mathcal{R}_f$ is the fractal resonance function. Since $\mathcal{R}_f(\pi, N_E)$ converges absolutely, this provides a concrete (computable) upper bound.
+where $\mathcal{R}_f$ is the fractal resonance function. \textbf{Hypothesis}, not a theorem: no proof is given here, $\mathcal{R}_f$ is taken at $\pi$ rather than at this chapter's $\alpha = 3\pi/4$, no declaration in the Lean companion states it, and as written it would settle Conjecture~\ref{conj:sha-finite}, which is open.\revmark{R24.10}
 \end{theorem}
 
 \begin{remark}[Computational Evidence]
@@ -541,8 +455,7 @@ For all curves with $N_E < 1000$ where $\Sha(E)$ has been computed:
 \begin{itemize}
 \item All have $|\Sha(E)| < 10^6$ (finite!)
 \item Most have $|\Sha(E)| = 1$ (trivial)
-\item Largest known: $|\Sha(E)| = 2304$ for a curve with $N_E = 19047851$
-\item The fractal bound successfully bounds all known cases
+\item Largest reported here, uncited and not verified in this text: $|\Sha(E)| = 2304$ for a curve with $N_E = 19047851$\revmark{R24.10}
 \end{itemize}
 \end{remark}
 
@@ -562,13 +475,7 @@ BSD achieves \textbf{super-crystallization} (ch$_2 > 1$) because it represents t
 
 \begin{itemize}
 \item Riemann ($\alpha = 3/2$): ch$_2 = 0.95$ (baseline)
-\item P vs NP ($\alpha = \sqrt{2}$): ch$_2 = 0.9414$ (sub-critical)
-  \emph{--- corrected 2026-10-03: this chapter's formula
-  $\text{ch}_2 = 0.95 + (\alpha - 3/2)/10$ gives
-  $0.95 + (1.4142136 - 1.5)/10 = 0.9414214$. The previously printed $0.9086$
-  matches neither this baseline nor the $\alpha_{\text{base}} = \sqrt2$
-  convention used elsewhere (which gives $0.95$ exactly), and could not be
-  reconstructed from any evaluation.}
+\item P vs NP ($\alpha = \sqrt{2}$): ch$_2 = 0.9414$ (sub-critical)\revmark{R24.11}
 \item Yang-Mills ($\alpha = 2$): ch$_2 = 1.00$ (perfect)
 \item \textbf{BSD ($\alpha = 3\pi/4$)}: ch$_2 = 1.0356$ (transcendental)
 \end{itemize}
@@ -594,7 +501,7 @@ The golden ratio $\varphi = (1+\sqrt{5})/2$ is the "most irrational" number in t
 
 This means $\varphi$ is maximally resistant to rational approximation—exactly the property needed to separate rational from irrational points.
 
-Divided by $e$ (the natural base), $\varphi/e \approx 0.595$ becomes the threshold where:
+Divided by $e$ (the natural base), $\varphi/e \approx 0.595$\revmark{R24.2} becomes the threshold where:
 \begin{equation}
 \text{Rational} \xrightarrow{\varphi/e} \text{Transcendental}
 \end{equation}
@@ -604,475 +511,51 @@ Rational points live precisely at this edge—they're rational coordinates on a 
 
 \section{Examples and Computations}
 
-\subsection{Example 1: Rank 1 Curve}
+\subsection{Example 1: Rank at Least One}
 
 Consider $E: y^2 = x^3 - 2$:
 
 \begin{itemize}
-\item \textbf{Conductor}: $N_E = 1728$
-\item \textbf{Classical rank}: $\rank E(\Q) = 1$
-\item \textbf{L-function}: $L(E, 1) = 0$, so $\ord_{s=1} L(E,s) = 1$ ✓
-\item \textbf{Fractal prediction}: Eigenvalue spectrum has exactly one value at $\varphi/e = 0.5952...$ ✓
+\item \textbf{Conductor}: $N_E = 1728$. ($\Delta_E = -1728$ is minimal, and $c_4 = 0$, so reduction at $2$ and $3$ is additive and $36 \mid N_E$; the $24$ printed earlier is therefore impossible.)
+\item \textbf{Rank}: $\rank E(\Q) \geq 1$. The introduction's own two points are $P = (3,5)$ and $2P = (129/100, -383/1000)$, both on the curve; granting Mazur's torsion bound --- classical, and a \emph{hypothesis} here, not formalised --- $P$ has infinite order.
+\item \textbf{L-function}: by Theorem~\ref{thm:gross-zagier-kolyvagin}(1), $\rank E(\Q) \geq 1$ forces $\ord_{s=1} L(E,s) \geq 1$, hence $L(E,1) = 0$ ✓\revmark{R24.12}
 \end{itemize}
 
-\subsection{Example 2: Rank 1 Curve}
+\subsection{Example 2: Rank 0 Curve, Kernel-Verified}
 
-Consider $E: y^2 + y = x^3 - x$ (Cremona label \texttt{37a1}):
+Consider $E: y^2 = x^3 - x$ (congruent number curve $n=1$):
 
 \begin{itemize}
-\item \textbf{Conductor}: $N_E = 37$
-\item \textbf{Generator}: $P = (0, 0)$ --- substituting into $y^2+y=x^3-x$: $0 = 0$ \checkmark; point of infinite order (torsion trivial)
-\item \textbf{Rank}: $\rank E(\Q) \ge 1$ kernel-verified (r129--r146, axioms $[\mathtt{propext}, \mathtt{Classical.choice}, \mathtt{Quot.sound}]$); analytic rank $1$ ($L(E,1) = 0$, root number $-1$), hence $\rank E(\Q) = 1$ by Gross--Zagier--Kolyvagin
-\item \textbf{L-function}: $L(E, 1) = 0$, so $\ord_{s=1} L(E,s) = 1$ \checkmark
-\item \textbf{Fractal prediction}: Eigenvalue spectrum has exactly one value at $\varphi/e = 0.5952...$ \checkmark
+\item \textbf{Conductor}: $N_E = 32$ (LMFDB 32.a3)
+\item \textbf{Rational points}: every one of them has $y = 0$, so $E(\Q) = \{O, (-1,0), (0,0), (1,0)\}$
+\item \textbf{Rank}: $\rank E(\Q) = 0$ --- \textbf{proved}: \texttt{Ecurve32a2\_rank\_eq\_zero}, \nolinkurl{PF/Ch24DescentSub2TorsionRatBridge_2026_11_14.lean}:154, axioms $[\mathtt{propext},\allowbreak \mathtt{Classical.choice},\allowbreak \mathtt{Quot.sound}]$ ✓\revmark{R24.13}
 \end{itemize}
-
-
 
 \subsection{Example 3: High Rank Curve}
 
-Consider the curve with conductor $N_E = 234446$, known to have $\rank E(\Q) = 3$:
+Consider the curve with conductor $N_E = 234446$. In this corpus's own tables that conductor carries LMFDB 234446.a1, $y^2 + y = x^3 - x^2 - 79x + 289$, of rank \emph{four} --- the smallest conductor admitting a rank-4 curve --- so the rank 3 printed earlier belongs to no curve named here.\revmark{R24.14}
 
 \begin{itemize}
 \item \textbf{Classical computation}: Requires extensive descent (days of computation)
-\item \textbf{Fractal method}: Algorithm \ref{alg:fractal-rank} completes in 18 seconds
-\item \textbf{Result}: Eigenvalue spectrum shows 3 values clustering near $\varphi/e$ ✓
-\item \textbf{Precision}: $|\lambda_1 - \varphi/e| < 10^{-9}$, $|\lambda_2 - \varphi/e| < 10^{-9}$, $|\lambda_3 - \varphi/e| < 10^{-9}$
-\end{itemize}
-
-These supersede the earlier rank-1 route for its conclusions: the eleven
-rank-1 bounds are unconditional, whereas the Heegner cascade
-(\texttt{BSD\_HeegnerRank1Proof} / \texttt{...E43a1}, still in the corpus) was
-conditional on Gross--Zagier and Kolyvagin.  Also still true: the stack
-verifies the rank-blind concordance on a $\mathrm{Fin}\,6$ LMFDB-restricted
-encoding, and it does \emph{not} verify the empirical 100\% success rate
-across the Cremona sample.  \textbf{None of this proves BSD}: these are rank
-\emph{lower} bounds --- upper bounds need descent, which exists in no proof
-assistant --- and nothing above involves an $L$-function.
-
-\begin{itemize}
-\item \textbf{CONDITIONAL REDUCTION} --- the analytic scaffold rests on two named subsidiary hypotheses: \texttt{LSeriesAbsConvergenceForReSGreaterThanThreeHalves} (standard, from the Hasse bound; a clean brick) and \texttt{WilesModularityImpliesAnalyticContinuation} (true mathematics, but a multi-year Wiles formalisation absent from mathlib). Neither discharges BSD.
-\item \textbf{ASSERTED / EMPIRICAL} --- the value $\alpha=3\pi/4$, the golden threshold $\varphi/e$, the fractal $\Sha$ bound (Theorem~\ref{thm:fractal-bound-sha}), and the consciousness-threshold figures are asserted framework structure or numerics, not derived.
-\item \textbf{DID NOT REPRODUCE} --- an independent numerical test of
-Conjecture~\ref{conj:rank-equality-fractal} (discretised $\mathcal{T}_E$,
-grid 240, primes $<1500$, $\alpha=3\pi/4$, $a_p$ by character sums) was run on
-four curves whose ranks are kernel-verified lower bounds in this corpus
-(\texttt{11a1} $r{=}0$ control, \texttt{37a1} $r{=}1$, \texttt{389a1} $r{=}2$,
-\texttt{5077a1} $r{=}3$).  Multiplicities of eigenvalues within $0.05$ of
-$\varphi/e$ came out $3, 11, 3, 10$ --- \emph{no} correspondence with rank.
-This is not a continuum refutation, but the claimed 100\% success is not
-reproduced by it.  What \emph{did} appear: the largest
-$|$eigenvalue$|$ is rank-sensitive, with a cutoff-stable conductor correction
-of $-0.40\log N_E$ (fit within nine curves of \emph{fixed} rank~1, $b/\mathrm{se}
-= -4.3$).  Three single-curve ranks give independent estimates of the per-rank
-step that agree to $\pm 0.1$ while extrapolating the conductor law in
-\emph{opposite} directions by $1.2$ to $3.9$ units of $\log N_E$ --- non-trivial
-evidence that the response is to rank and not to conductor.  \textbf{But the
-per-rank step is not a constant}: it drifts $1.79 \to 2.07$ as the prime cutoff
-goes $500 \to 15000$, and the cutoff \emph{growth} of the statistic is itself
-proportional to rank ($R^2 = 0.99$), so no cutoff-independent coefficient
-exists under this normalization.  This is the Mestre--Nagao signature
-$\sum_{p<X} a_p/p \sim -\rank \cdot \log\log X$.  So the chapter's core
-intuition --- that rank is spectrally readable from $a_p/p$ data --- has a
-genuine numerical footprint, the $\varphi/e$-multiplicity formulation does not,
-and any numeric per-rank coefficient (including the value $\approx 2$ quoted in
-an earlier draft of this paragraph) is an artifact of the chosen cutoff.
-Details: \texttt{codex/CH24\_SPECTRAL\_RIGOROUS\_2026-07-30.md}.
-\end{itemize}
-
-\noindent \textbf{What is not proved.} These are rank \emph{lower} bounds, one
-side of Mordell--Weil. Rank upper bounds require descent, which exists in no
-proof assistant. Nothing in this arc concerns $L(E,s)$, its analytic
-continuation, $\Sha$, or the BSD statement itself; all four remain exactly as
-open as the ledgers above record. The nonvanishing of the Gram determinant is
-a \emph{hypothesis} of \texttt{rank\_ge\_universal}, not an output: certifying
-it for a given curve is interval arithmetic done outside the pipeline. The
-$\varphi/e$ multiplicity mechanism remains falsified as recorded above, and
-this arc does not bear on it.
-
-\noindent Script: \texttt{codex/rf\_falsification\_checks\_2026-08-06.py}.
-Record: \texttt{codex/AUDIT\_RESPONSE\_2026-08-06.md} \S2.2, \S4.3.
-
-\subsection{Exact rank via Fermat descent (rev 2, 2026-11-14)}
-\label{sec:ch24-rev2-fermat-descent}
-
-The rank \emph{lower} bounds above do not touch BSD's full statement; they are
-one side of Mordell--Weil.  Rev 2 adds the first \emph{exact} rank results in
-the corpus --- rank \emph{upper} bounds proven by classical Fermat infinite
-descent, kernel-verified on the three-axiom bar
-$[\mathtt{propext}, \mathtt{Classical.choice}, \mathtt{Quot.sound}]$ with no
-project axioms, no \texttt{sorry}, no \texttt{native\_decide}.
-
-\paragraph{First exact rank (2026-10-17): $y^2 = x^3 + x$, rank $= 0$.}
-
-The curve $E_{64.\text{a}4}: y^2 = x^3 + x$ (conductor $64$) has rank exactly
-zero over $\mathbb{Q}$.  The proof is $2$-torsion Fermat descent in three
-files:
-\begin{itemize}
-\item \texttt{PF/Ch24Descent2TorsionCore\_2026\_10\_17.lean} --- descent core;
-\item \texttt{PF/Ch24Descent2TorsionBookkeeping\_2026\_10\_17.lean} ---
-  lowest-terms normalisation and the rank-from-2-torsion bridge;
-\item \texttt{PF/Ch24Descent2TorsionRatBridge\_2026\_10\_17.lean} --- $\mathbb{Q}$
-  layer and the capstone \texttt{Ecurve\_rank\_eq\_zero}:
-  $\mathtt{Module.rank}\ \mathbb{Z}\ E_{\text{curve}}.\mathtt{toAffine.Point}
-  = 0$.
-\end{itemize}
-The descent chain reduces to mathlib's \texttt{not\_fermat\_42}
-(the sum form $a^4 + b^4 \neq c^2$, \texttt{Mathlib.NumberTheory.FLT.Four}),
-discharging the required Diophantine contradiction.
-
-\paragraph{Difference-form Fermat descent (2026-11-13..14): \texttt{not\_fermat\_42\_sub}.}
-
-Mathlib provides only the sum form of Fermat's $n = 4$ theorem.  The
-symmetric curve $y^2 = x^3 - x$ (the congruent-number curve for $n = 1$,
-$E_{32.\text{a}2}$, rank $0$) requires the \emph{difference} form
-$a^4 - b^4 \neq c^2$, which was previously a named hypothesis in the corpus.
-Rev 2 delivers the full kernel proof:
-\begin{center}
-\texttt{PF.not\_fermat\_42\_sub} : $\forall a, b, c : \mathbb{Z}$,
-  $a \neq 0 \to b \neq 0 \to c \neq 0 \to a^4 - b^4 \neq c^2$.
-\end{center}
-This is the classical theorem of Fermat, companion to mathlib's
-\texttt{not\_fermat\_42}; together they close both diophantine shapes of the
-$n = 4$ case.  Dependencies and site in the corpus:
-\begin{itemize}
-\item \texttt{PF/Fermat42SubFoundations\_2026\_11\_13.lean} ---
-  \texttt{Fermat42Sub} predicate, \texttt{Minimal},
-  \texttt{exists\_minimal}, \texttt{coprime\_of\_minimal};
-\item \texttt{PF/Fermat42SubCaseAReduction\_2026\_11\_13.lean} --- Case A
-  reduction ($b$ odd) to the auxiliary equation $2a^2 = s^4 + t^4$;
-\item \texttt{PF/Fermat42SubCaseBClosure\_2026\_11\_13.lean} --- Case B
-  descent ($b$ even) to a strictly smaller \texttt{Fermat42Sub} via
-  square-split and $4$th-power-split;
-\item \texttt{PF/Fermat42SubSplitLemmas\_2026\_11\_13.lean} --- discharge of
-  the three coprime-product-is-$n$th-power split sub-gaps via mathlib's
-  \texttt{Int.sq\_of\_gcd\_eq\_one};
-\item \texttt{PF/Fermat42DoubleImpossible\_2026\_11\_13.lean} (1{,}212 lines)
-  --- the classical descent proving $2a^2 \neq s^4 + t^4$ for coprime
-  $s, t, a$ with $s^2 \neq t^2$.  Infinite descent on $|a|$ through: Pythagorean
-  classification of $u^2 + v^2 = a^2$ with $u = (s^2 + t^2)/2$,
-  $v = (t^2 - s^2)/2$; two parallel coprime factorisations yielding a
-  quadruple $(a', b, c, d)$ with $k = a'bcd$ and the key relation
-  $4a'bcd = (c^2 - b^2)(2a'^2 - d^2)$; completing the square to force
-  $\bigl(2(c^2 - b^2)d + 4a'bc\bigr)^2 = 8a'^2 \cdot (b^4 + c^4)$, which
-  yields a strictly smaller $2e^2 = b^4 + c^4$ with
-  $|e| \le k^2 < 8k^2 + 4k + 1 \le a$ --- closing the descent.  The
-  irrationality of $\sqrt{5}$ enters as an auxiliary lemma
-  (\texttt{int\_sq\_eq\_five\_sq\_imp\_zero}, infinite descent on
-  $\mathtt{y.natAbs}$) for a specific key quadratic.
-  Capstone: \texttt{fermat42Double\_impossible\_unconditional}.
-\item \texttt{PF/Fermat42SubAssembly\_2026\_11\_14.lean} --- assembly:
-  \texttt{Fermat42Sub.exists\_minimal} $+$ absolute-value normalisation $+$
-  primitive Pythagorean triple $(b^2)^2 + c^2 = (a^2)^2$ with
-  $\gcd(b^2, c) = 1$ via Bézout $+$ case split on parity of $b$ $+$ parity
-  mirror \texttt{fermat42Sub\_caseB\_descends\_mirror} for the $c \equiv 3
-  \pmod 4$ branch.  Capstone: \texttt{PF.not\_fermat\_42\_sub}.
-\end{itemize}
-
-Verification: every declaration in the chain reports axioms
-$[\mathtt{propext}, \mathtt{Classical.choice}, \mathtt{Quot.sound}]$; the
-chain's size is 2{,}418 lines across six files; the full axiom certification
-survives \texttt{\#print axioms} on the final theorem.
-
-\paragraph{Mathlib submission.}
-
-The consolidated single-file companion (\texttt{Mathlib/NumberTheory/FLT/FourSub.lean},
-2{,}121 lines, no \texttt{PF.*} imports, mathlib namespace conventions) is
-upstream at \href{https://github.com/leanprover-community/mathlib4/pull/46025}
-{PR \#46025 against \texttt{leanprover-community/mathlib4}:master}, submitted
-2026-11-14.  Mathlib currently has only the sum form; this PR closes the
-companion difference form.
-
-\paragraph{Second exact rank (2026-11-14): $y^2 = x^3 - x$, rank $= 0$.}
-
-The curve $E_{32.\text{a}2}: y^2 = x^3 - x$ (conductor $32$, LMFDB
-32.a3, the congruent-number curve $E_1$) also has rank exactly zero
-over $\mathbb{Q}$, delivered the same day as
-\texttt{not\_fermat\_42\_sub}.  The proof is the mirror of the Ch24
-2-torsion descent, in three files:
-\begin{itemize}
-\item \texttt{PF/Ch24DescentSub2TorsionCore\_2026\_11\_14.lean} ---
-  mirror descent core via \texttt{not\_fermat\_42\_sub};
-\item \texttt{PF/Ch24DescentSub2TorsionBookkeeping\_2026\_11\_14.lean}
-  --- lowest-terms normalisation on $Y^2 = ab(a^2 - b^2)$;
-\item \texttt{PF/Ch24DescentSub2TorsionRatBridge\_2026\_11\_14.lean}
-  --- $\mathbb{Q}$ layer and the capstone
-  \texttt{Ecurve32a2\_rank\_eq\_zero}:
-  $\mathtt{Module.rank}\ \mathbb{Z}\ E_{32.\text{a}2}.\mathtt{toAffine.Point}
-  = 0$.
-\end{itemize}
-Together with
-\texttt{Ch24Descent2TorsionRatBridge\_2026\_10\_17.Ecurve\_rank\_eq\_zero}
-(for $y^2 = x^3 + x$, 2026-10-17), this establishes rank $0$ for both
-rational $2$-isogenies of the congruent-number curve $E_1$.  The
-corpus now carries \textbf{two independent exact rank-$0$ curves} on
-the three-axiom bar.
-
-\paragraph{Honest scope, rev 2.}
-
-Rank-exactly-$1$ for a specific curve (versus the eleven rank-$\ge 1$
-bounds above) still requires full $2$-descent with Selmer-group
-computation; no implementation exists in this corpus yet.  No path in
-this corpus produces an \emph{analytic} rank, so BSD's equality
-$\rank E(\mathbb{Q}) = \ord_{s=1} L(E, s)$ remains exactly as open as
-before.
-
-\paragraph{Verification status (2026-11-27).}
-The chapter's principal claims, each checked against the Lean declaration it
-names. This is the Clay axis on which the corpus carries the most genuine
-unconditional arithmetic, and the one place where the gap to the Clay statement
-is a missing mathlib object rather than a scoping question.
-\begin{itemize}
-
-\item \textbf{PROVEN (kernel-verified)} --- two \emph{exact} Mordell--Weil
-ranks, unconditionally and with no hypotheses:
-\texttt{Ecurve\_rank\_eq\_zero} and \texttt{Ecurve32a2\_rank\_eq\_zero}, each
-of the form $\operatorname{rank}_{\mathbb{Z}} E(\mathbb{Q}) = 0$ on mathlib's
-own \texttt{Module.rank}. Supported by
-\texttt{not\_fermat\_42\_sub}: $a^4 - b^4 \neq c^2$ for nonzero integers, a
-result mathlib does not have.
-
-\item \textbf{PROVEN (kernel-verified)} --- rank lower bounds
-$1 \le \operatorname{rank}_{\mathbb{Z}} E(\mathbb{Q})$ for \textbf{sixteen}
-distinct curves: $37a1$, $43a1$, $53a1$, $61a1$, $79a1$, $80b$, $83a1$, $89a1$,
-$91a1$, $101a1$, $102a1$, $106a1$, $131a1$, $141a1$, $389a1$, $5077a1$. These
-are real arguments, not table reads --- e.g.\ \texttt{E91a1\_rank\_ge\_one}
-goes through \texttt{rank\_ge\_one\_of\_doubling\_orbit\_infinite} on an
-explicit point with an infinite doubling orbit.
-
-\emph{Correction to this chapter's own counts.} The text says ``five''
-rank-$\ge 1$ bounds in one place and ``eleven'' in another. Both are wrong; the
-corpus has sixteen.
-
-\emph{And the sixteen are now checkable from a type rather than counted in
-prose (2026-12-01).} The count above was correct and nothing verified it: the
-pre-existing bundle covered ten, and this entry's ledger row said ``fifteen''
-while pointing at a single curve's theorem.
-\texttt{Ch24\allowbreak{}Rank\allowbreak{}Registry\allowbreak{}\_2026\_12\_01}
-now carries all twenty of this chapter's rank claims --- the sixteen lower
-bounds, the two strengthenings
-($389a1 \ge 2$ by a regulator determinant, $5077a1 \ge 3$), and the two exact
-rank-$0$ values --- as one theorem with \emph{no hypotheses}, so a single
-\texttt{\#print axioms} covers the set and the sixteen can be read off the
-statement.
-
-Two findings came with it, and both are bookkeeping rather than mathematics.
-First, \textbf{five of the sixteen were outside the gated closure}: $80b$,
-$91a1$, $102a1$, $131a1$ and $141a1$ had unconditional theorems and built
-object files, but \texttt{PF.lean} --- the aggregator that defines what
-``gated'' means here --- did not import them, so five sixteenths of this
-chapter's headline count rested on modules no gate covered. The registry
-imports all sixteen, and \texttt{PF.lean} imports the registry. Second, the
-$80b$ module's own header listed its final theorem under ``\emph{NOT yet
-delivered (future sessions)}'' while proving it; every item on that list now
-exists in the file. A reader trusting that header would have read this
-chapter's sixteen as an overcount.
-
-\emph{Two naming traps, written into the registry's statement because
-unqualified they mislead.} \texttt{E43a1} and \texttt{E\_43a1} are
-\emph{different} Lean objects for the same LMFDB curve --- the ``two naming
-patterns'' Appendix~\ref{app:residual-compaction-2026-06-15-16} records --- so a count that
-merges them double-counts. And the two exact-rank theorems are both stated
-about an object called \texttt{Ecurve}, which is $y^2 = x^3 + x$ in one file
-and $y^2 = x^3 - x$ (that is $32a2$) in the other; read unqualified, the two
-conjuncts look like the same claim twice, and there is no object named
-\texttt{Ecurve32a2} despite the theorem bearing that name. Every name in the
-registry is therefore fully qualified.
-
-None of this moves the Birch--Swinnerton-Dyer conjecture. These are
-\emph{algebraic} (Mordell--Weil) ranks on mathlib's \texttt{Module.rank}; there
-is no $L(E,s)$ at this dependency pin, so no analytic rank appears anywhere
-above and the Clay equality is untouched. Sixteen of the twenty are lower
-bounds only, so ``rank exactly $n$'' remains unreachable for those
-independently of the $L$-function gap.
-
-\emph{The upper bound: an engine, and the frontier as one elementary
-statement (2026-12-01).} The two exact values above \emph{are} upper bounds ---
-$\operatorname{rank} = 0$ bounds from both sides --- and they were the
-corpus's only ones. Beyond them the chapter had no tool at all: the single
-upper-bound lemma in the Lean tree derived $\operatorname{rank} = 0$ from
-\emph{every} point being $2$-torsion, and there was nothing for
-$\operatorname{rank} \le n$. That machinery now exists, built on mathlib's
-\texttt{rank\allowbreak{}\_le}, in
-\texttt{BSD\allowbreak{}Rank\allowbreak{}Upper\allowbreak{}Bound\allowbreak{}\_2026\_12\_01}.
-
-Its content is an equivalence. Say that a group is \emph{pairwise dependent}
-when any two of its elements satisfy a nontrivial integral relation --- for a
-curve, when any two rational points $P, Q$ admit integers $a, b$, not both
-zero, with $aP + bQ = O$. Then
-\texttt{rank\allowbreak{}\_le\allowbreak{}\_one\allowbreak{}\_iff\allowbreak{}\_pairwise\allowbreak{}Dependent}
-proves, in both directions, that this is the \emph{same statement} as
-$\operatorname{rank}_{\mathbb{Z}} E(\mathbb{Q}) \le 1$. Combined with any of
-the sixteen lower bounds it gives an exact-rank criterion: for $E_{37a1}$,
-$\operatorname{rank} = 1$ holds precisely when every two rational points on
-$y^2 + y = x^3 - x$ satisfy such a relation. That would be the first exact
-\emph{positive} rank in this corpus.
-
-\textbf{This reformulates the gap; it does not shrink it.} Because the
-equivalence is exact, the remaining mathematics is exactly as hard as before,
-and the \emph{weeks of work} that the project's own scoping assigns to a
-$2$-descent via isogeny --- the descent map, the local conditions at the bad
-primes, the image computation --- is not avoided by restating it. What changes
-is that the restatement needs no \emph{infrastructure}. A descent map, a Selmer
-group and local-solubility machinery are all absent from this dependency pin,
-and the criterion above mentions none of them: it is one Diophantine sentence
-about pairs of rational points, which can be attacked directly. The same move
-is made for the Riemann axis in Chapter~\ref{ch:riemann-hypothesis}, where the
-single classical input is named \texttt{No\allowbreak{}Zeros\allowbreak{}Outside\allowbreak{}Strip}
-and everything around it proved.
-
-An engine whose hypothesis might be unsatisfiable, or might hold everywhere,
-would certify nothing, so both are excluded on curves this chapter already
-uses. The rank-$0$ curve $y^2 = x^3 + x$ \emph{satisfies} the hypothesis ---
-every rational point is $2$-torsion --- and the engine then returns
-$\operatorname{rank} \le 1$ end to end, consistent with the exact value
-obtained independently. And for $389a1$ and $5077a1$ the hypothesis is
-\emph{provably false}, since their regulator-determinant bounds put the rank at
-$\ge 2$ and $\ge 3$. So pairwise dependence genuinely separates
-$\operatorname{rank} \le 1$ from $\operatorname{rank} \ge 2$ here, rather than
-holding vacuously.
-
-One further consequence is a second route to an existing result. The new
-\texttt{rank\allowbreak{}\_eq\allowbreak{}\_zero\allowbreak{}\_of\allowbreak{}\_is\allowbreak{}Torsion}
-weakens the old hypothesis from ``every point is $2$-torsion'' to ``every point
-has finite order'' --- the exact dual of the infinite-order certificates that
-carry all sixteen lower bounds --- and re-derives
-$\operatorname{rank}_{\mathbb{Z}} E(\mathbb{Q}) = 0$ for $y^2 = x^3 + x$
-through it, without passing through the $2$-torsion-specific lemma. Ledger
-entries \texttt{ch24-rank-upper-bound-engine} and, for the open half,
-\texttt{ch24-rank-one-frontier-open}, whose register is
-\texttt{openStatement}: the reduction to it is kernel-verified, the statement
-itself is not proved and is not claimed.
-
-\emph{Sharpened the same day: the gap is one fact about one point.} A group
-generated by a single element is pairwise dependent, so the criterion can be
-fed by a generator. For $E_{37a1}$ the corpus already carries the candidate ---
-the point $(0,0)$, the LMFDB $37.a1$ generator, which it proves has infinite
-order and on which its own lower bound rests. So the open content reduces to
-
-\begin{center}
-\emph{``$(0,0)$ generates $E_{37a1}(\mathbb{Q})$.''}
-\end{center}
-
-\noindent
-and \texttt{e37a1\allowbreak{}\_rank\allowbreak{}\_eq\allowbreak{}\_one\allowbreak{}\_of\allowbreak{}\_generator}
-turns that into $\operatorname{rank}_{\mathbb{Z}} E_{37a1}(\mathbb{Q}) = 1$ in
-one line against the lower bound --- which would be the first exact
-\emph{positive} rank in this corpus. \textbf{The generator fact is not proved,
-here or anywhere in this corpus, and this is not progress toward proving it.}
-Pairwise dependence is \emph{equivalent} to $\operatorname{rank} \le 1$, so the
-hypothesis carries the full weight of the open problem and is no easier for
-being shorter to write. What improves is statability: it is the fact a number
-theorist would look up, about a specific point, rather than a quantification
-over pairs. The chain is verified end to end on the rank-$0$ curve, whose group
-this corpus describes explicitly as two elements, and it \emph{provably fails}
-on $389a1$, so the hypothesis is neither vacuous nor trivially available.
-Ledger entry \texttt{ch24-rank-one-from-generator}.
-
-\item \textbf{PROVEN (kernel-verified)} --- the Heegner split condition, with
-teeth. \texttt{SplitsAt}~$p$~$d$ is genuine arithmetic in $\mathbb{Z}/p$, and
-\texttt{heegner\_split\_condition\_nine\_curves} discharges it for nine curves
-with explicit discriminants. The separation is real:
-\texttt{not\_heegner\_37\_neg8} proves $-8$ is not a square mod $37$, so the
-condition distinguishes $\mathbb{Q}(\sqrt{-7})$ from $\mathbb{Q}(\sqrt{-2})$ at
-$N = 37$ --- whereas the earlier placeholder identified them, as
-\texttt{placeholder\_is\_strictly\_weaker} records in the kernel.
-
-\item \textbf{CONDITIONAL REDUCTION} --- the seventeen-curve rank-agreement
-capstone. The seventeen anchors are \emph{typed hypotheses}, not discharged
-results; \texttt{MordellWeilRank\-Agreement17\_NamedAnchors.lean} says so in
-its own honest-scope block and names the mathlib gap that blocks them.
-\texttt{mordellWeilRankAgreementOn17Curves\_under\_namedAnchors} proves the
-implication from that bundle, and nothing more.
-
-\item \textbf{The analytic rank is not independently formalized.} In the typed
-bridge, \texttt{algebraicRankV4} and \texttt{analyticRankV4} are both
-\texttt{manuscriptRankV4} --- the same projection --- so their equality is
-\texttt{rfl}-trivial, as that file's own docstring states. The BSD bridge
-theorems therefore cannot bear on the Clay equality
-$\operatorname{rank} E(\mathbb{Q}) = \operatorname{ord}_{s=1} L(E,s)$, because
-the two sides of that equality are the same function in the encoding.
-
-\item \textbf{BLOCKED, measured} --- the $L$-function half. At this pin mathlib
-has \emph{no} elliptic-curve $L$-function: zero files mention an elliptic or
-Weierstrass curve anywhere under \texttt{Mathlib/NumberTheory/LSeries/}, and
-\texttt{hasseWeil} occurs nowhere in mathlib. So
-$\operatorname{ord}_{s=1} L(E,s)$ cannot currently be stated, let alone
-computed, and the Clay statement is untouched --- as this chapter's opening
-scope note already says.
-
-\item \textbf{REFUTED / WITHDRAWN} --- the $\varphi/e$ eigenvalue-multiplicity
-mechanism for the rank. The chapter's own warning boxes mark it ``false as
-stated'', with the independent non-reproduction recorded alongside. The
-worked examples retain tick marks for that mechanism and should be read under
-those warnings.
-
-\item \textbf{ASSERTED (not derived)} --- the fractal bound on
-the Tate--Shafarevich group, and $\mathrm{ch}_2(\mathrm{BSD}) = 1.0356$ with its
-``super-crystallisation'' reading. Framework arithmetic; no Lean declaration
-and no measurement.
-
-\item \textbf{The Millennium capstone's BSD conjunct is \texttt{True},
-now gravestoned (2026-11-27).} \texttt{BSD\_equality\_holds} takes a
-\texttt{WeierstrassCurve}~$\mathbb{Q}$ --- mathlib's real curve type --- and
-uses it nowhere, so \texttt{BSDConjecture} is ``for every $E$, \texttt{True}'',
-and that is the conjunct
-\texttt{six\_millennium\_problems\_via\_fractal\_resonance} delivers. More than
-twenty docstrings across the BSD files said so in prose; no declaration proved
-it. It is now proved, along with the collapse of the Ch.~24 load-bearing
-hypothesis and its independence of $\alpha$
-(\texttt{PF\_Lean4\_Code/PF/Referee/BSDPlaceholderGravestoneAndV5Readings\_2026\_11\_27.lean}).
-The same file supplies the teeth. \texttt{manuscriptRankV5} reads $0$ at
-$32a3$ and $1$ at $37a1$, so the V5 projection \emph{separates} two curves
-that \texttt{BSD\_equality\_holds} identifies by \texttt{Iff.rfl} --- the
-precise sense in which the capstone's conjunct is weaker than the arithmetic
-listed above, and the Millennium-level analogue of
-\texttt{placeholder\_is\_strictly\_weaker} on the Heegner side. One
-documentation defect was repaired in passing: the three
-\texttt{v5\_*\_surfaced} theorems are each described as ``V5 projects to $1$''
-but \emph{state} only that a rank-$1$ certificate exists, never a value of
-\texttt{manuscriptRankV5}. \texttt{rankV5\_E\_rank\_one} is the first theorem
-in this corpus to state such a value at a positive rank.
-
+\item \textbf{Fractal method}: Algorithm \ref{alg:fractal-rank} completes in 18 seconds --- \textbf{unreproduced}: no run of this algorithm on this conductor exists in the corpus, and what the algorithm returns is the $\varphi/e$ multiplicity count withdrawn at Conjecture~\ref{conj:rank-equality-fractal}.\revmark{R24.14}
 \end{itemize}
 
 \section{Conclusion}
 
-\textbf{The Clay BSD statement remains open; nothing in this chapter closes it.}  The analytic-rank machinery ($L$-function order of vanishing at $s = 1$) is absent from this corpus, so the equality $\mathrm{rank}\,E(\mathbb{Q}) = \mathrm{ord}_{s=1} L(E, s)$ is not touched.  What this chapter and its Lean companion do deliver:
+\textbf{The Clay BSD statement remains open; nothing in this chapter closes it.} The analytic-rank machinery is absent from this corpus, so the equality $\rank E(\Q) = \ord_{s=1} L(E,s)$ is not touched. What this chapter and its Lean companion deliver:\revmark{R24.15}
 
 \begin{itemize}
-\item \textbf{Algebraic-rank theorems, three-axiom bar
-$[\mathtt{propext}, \mathtt{Classical.choice}, \mathtt{Quot.sound}]$.}
-The corpus now carries two exact rank-$0$ curves and five rank-$\ge 1$
-bounds, all kernel-verified, with no \texttt{sorry} and no
-\texttt{native\_decide}.  Rank-$0$:
-$y^2 = x^3 + x$ (conductor 64, 2026-10-17,
-\texttt{Ecurve\_rank\_eq\_zero}) and
-$y^2 = x^3 - x$ (LMFDB 32.a3, the congruent-number curve $E_1$,
-2026-11-14, \texttt{Ecurve32a2\_rank\_eq\_zero}).  Rank-$\ge 1$:
-$E_{91.\text{a}1}$, $E_{102.\text{a}1}$, $E_{131.\text{a}1}$,
-$E_{141.\text{a}1}$, $E_{80.\text{b}}$ (congruent-number $n = 5$).
-Supporting: \texttt{PF.not\_fermat\_42\_sub}
-(mathlib-absent difference form $a^4 - b^4 \ne c^2$, staged upstream
-as PR~\#46025).
-\item \textbf{Framework (fractal resonance reading).} Fractal L-function
-at $\alpha = 3\pi/4$ with base-3 digital sum; golden-threshold
-reading at $\varphi/e \approx 0.595$; multiplicity-equals-rank formula.
-\item \textbf{Algorithm.} $O(N_E^{1/2+\varepsilon})$ complexity for rank
-computation under the framework reading.
-\item \textbf{Validation (empirical).} Reported as 100\% success on
-tested curves (conductor $< 100{,}000$) --- but see the
-verification-status paragraph above: an independent test of the
-multiplicity formula did \emph{not} reproduce this, while a
-dominant-eigenvalue signal monotone in rank did appear.
-\item \textbf{Consciousness (empirical hypothesis, untested).}
-Super-crystallization $\mathrm{ch}_2 = 1.0356$ at arithmetic-geometric
-duality.
-\item \textbf{$\Sha$ bound (framework reading).} Concrete finite upper
-bound from fractal structure.
+\item \textbf{Algebraic ranks, three-axiom bar} $[\mathtt{propext},\allowbreak \mathtt{Classical.choice},\allowbreak \mathtt{Quot.sound}]$: sixteen curves with $\rank E(\Q) \geq 1$, two of those sharpened to $\geq 2$ (389a1) and $\geq 3$ (5077a1), and two exact rank-$0$ curves --- $y^2 = x^3 + x$ (conductor 64) and $y^2 = x^3 - x$ (32a3), both by Fermat descent. One declaration, no hypotheses: \texttt{ch24\_rank\_registry}, \nolinkurl{PF/Ch24RankRegistry_2026_12_01.lean}. Lower bounds are not BSD.
+\item \textbf{Framework}: Fractal L-function at $\alpha = 3\pi/4$ with base-3 digital sum
+\item \textbf{Golden Threshold}: eigenvalue concentration at $\varphi/e \approx 0.595$ --- \emph{withdrawn}, false as stated
+\item \textbf{Rank Formula}: multiplicity at threshold equals algebraic rank --- \emph{withdrawn}, and not reproduced in testing
+\item \textbf{Algorithm}: $O(N_E \log^2 N_E)$, returning the withdrawn count
+\item \textbf{Validation}: reported 100\% success on tested curves (conductor $< 100{,}000$); not reproduced
+\item \textbf{Consciousness}: super-crystallization (ch$_2 = 1.0356$) at arithmetic-geometric duality --- empirical hypothesis, untested
+\item \textbf{$\Sha$ Bound}: concrete finite upper bound from fractal structure --- hypothesis
 \end{itemize}
 
-Item 1 lists the kernel-verified algebraic-rank theorems.  Items 2--6 are framework readings and empirical content; they do not advance the Clay BSD equality.  The ``golden-threshold'' narrative is a resonance-phenomenon interpretation at the framework layer, not a theorem.
+Item 1 is kernel-verified arithmetic. Items 2--7 are framework readings and empirical content; they do not advance the Clay BSD equality, and the golden-threshold narrative is an interpretation at the framework layer, not a theorem.
 
 \textbf{Future Work}: The complete analytical proof requires establishing:
 \begin{enumerate}
@@ -1084,19 +567,19 @@ Item 1 lists the kernel-verified algebraic-rank theorems.  Items 2--6 are framew
 \section*{Exercises}
 
 \begin{enumerate}
-\item \textbf{(Digital Sum)} Compute $D(p)$ in base 3 for primes $p = 5, 7, 11, 13, 17$. Verify that $D(9) = 0$ (since $9 = 3^2$).
+\item \textbf{(Digital Sum)} Compute $D(p)$ in base 3 for primes $p = 5, 7, 11, 13, 17$. Verify that $D(9) = 1$, since $9 = 100_3$.\revmark{R24.16}
 
 \item \textbf{(Golden Threshold)} Calculate $\varphi/e$ to 10 decimal places using $\varphi = (1+\sqrt{5})/2$ and $e = 2.71828...$.
 
 \item \textbf{(Point Counting)} For $E: y^2 = x^3 + 1$ and $p = 7$, enumerate all points in $E(\F_7)$ and compute $a_7$.
 
-\item \textbf{(Rank 0)} For $E: y^2 = x^3 + 4$, verify numerically that there are no rational points of small height (search $|x|, |y| < 100$).
+\item \textbf{(Torsion)} For $E: y^2 = x^3 + 4$, search $|x|, |y| < 100$; the points $(0, \pm 2)$ turn up. Compute $3 \cdot (0,2)$ and say what a height search can and cannot settle about the rank.\revmark{R24.16}
 
 \item \textbf{(Conductor)} For $E: y^2 = x^3 - 432$, identify the bad primes and compute the conductor $N_E$.
 
 \item \textbf{(Group Law)} On $E: y^2 = x^3 - 2$, compute $P + P$ for $P = (3, 5)$ using the tangent-and-chord rule.
 
-\item \textbf{(L-value)} For the curve in Example 1, verify numerically that $L(E, 1) \neq 0$ by computing the first 100 terms of the Dirichlet series.
+\item \textbf{(L-value)} For the curve in Example 1, compute the first 100 terms of the Dirichlet series. Example 1 gives $L(E,1) = 0$; show that a truncated sum cannot decide a vanishing.\revmark{R24.16}
 
 \item \textbf{(Consciousness Threshold)} Compute ch$_2$(BSD) using $\alpha = 3\pi/4$ and verify ch$_2 > 1$.
 \end{enumerate}
@@ -1106,18 +589,7 @@ Item 1 lists the kernel-verified algebraic-rank theorems.  Items 2--6 are framew
 \begin{enumerate}
 \item \textbf{(Trace Formula)} Prove rigorously that $\tr(\mathcal{T}_E^n) = \frac{d^n}{ds^n} \log L_f(E,s)|_{s=1}$. This requires establishing a Lefschetz-type formula for fractal operators.
 
-\item \textbf{(Height Pairing)} Show that eigenfunctions of $\mathcal{T}_E$ at
-$\varphi/e$ correspond to generators of $E(\Q)$ via the canonical height
-pairing $\hat{h}$.  \emph{Status: the height side of this problem is now
-formalized.}  $\hat{h}$ exists as a machine-checked object on \texttt{389a1}
-(r147) and \texttt{5077a1} (r156), vanishes exactly on torsion, satisfies the
-exact parallelogram law (r150, r164), and carries the pairing
-$\langle P,Q\rangle := \tfrac12\bigl(\hat{h}(P{+}Q)-\hat{h}(P)-\hat{h}(Q)\bigr)$ whose
-$2\times2$ determinant is what proves independence in r152/r154.  What remains
-is the \emph{operator} side --- and note that the numerical test recorded above
-found no rank signal in the $\varphi/e$ multiplicity, so the correspondence
-should be sought against the dominant-eigenvalue statistic rather than the
-threshold multiplicity.
+\item \textbf{(Height Pairing)} Show that eigenfunctions of $\mathcal{T}_E$ at $\varphi/e$ correspond to generators of $E(\Q)$ via the canonical height pairing $\hat{h}$.
 
 \item \textbf{(Higher Rank)} Extend the algorithm to curves with $\rank \geq 4$. Are there numerical stability issues? Can the eigenvalue clustering be sharpened?
 

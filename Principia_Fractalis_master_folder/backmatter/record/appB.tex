@@ -1,0 +1,222 @@
+\section*{Appendix B --- BRST Cohomology and Ghost Fields}
+
+The apparatus in this appendix is standard and correctly stated; what the
+published text does not do is distinguish the parts it quotes from the
+literature, the parts it asserts, and the one number it claims to compute. Six
+entries follow. The Faddeev--Popov motivation, the transformation rules, the
+gauge-fixed action, the ghost propagator, the effective action, the fractal
+operator decomposition and the localization formula are all left exactly as
+published. Nothing is deleted.
+
+\medskip
+\noindent\textbf{One measured fact, stated here so it is not misread as support.}
+The corpus contains no BRST complex. What it contains is arithmetic:
+\texttt{brst\_H2\_eq\_78} is $(78 : \mathbb{N}) = 78$ closed by \texttt{rfl},
+with $78 = 48 + 26 + 4$ closed by \texttt{decide}
+(\nolinkurl{PF/Consciousness/WeinsteinGUResonantRescue.lean}), restated as
+\nolinkurl{C17_brst_78_is_arithmetic}
+(\nolinkurl{PF/SubstrateTheoremContent_r216.lean}:330) whose own docstring records
+that the Lean statement ``contains \textbf{no BRST complex}, no cohomology group,
+no differential, no gauge algebra, and no $E_6$''. The falsifiability registry
+agrees at \nolinkurl{PF/Referee/FalsifiabilityRegistryV2.lean}:477 --- ``What is NOT
+formalized: any BRST complex, any cohomology group, any connection to
+$\dim E_6$, any measurement protocol''. Those identities are cited nowhere in
+this appendix and are cited nowhere in this part as support for anything. They
+belong to Chapter~11's record and stay there.
+
+\subsection*{RB.1 --- nilpotency was asserted, and the section that verifies it does not}
+
+\textbf{Published statements.} Two sites, the property and its verification:
+\begin{quote}
+``\textbf{Key property:} $s^2 = 0$ (nilpotency)''
+
+``\textbf{Verification of nilpotency:}''
+\[
+\{Q, Q\} = \int d^3x \, g f^{abc} \left[ c^a E^b \partial \cdot c^c +
+\tfrac{g}{2} c^a c^b c^c \bar{\pi}^d f^{dec} \right] = 0 \quad
+\text{(Jacobi identity)}
+\]
+\end{quote}
+
+\textbf{The defect.} The first is a true statement of Yang--Mills BRST theory
+and it is not derived here, which would be unremarkable if the appendix did not
+then claim to verify it. The display does not. Its first line is asserted rather
+than obtained from the charge written above it; it is not index-balanced --- in
+$f^{dec}$ the index $e$ occurs exactly once and is contracted with nothing, and
+$c$ occurs three times across $c^c$, $f^{abc}$ and $f^{dec}$; and ``Jacobi
+identity'' names a step instead of taking it. Since $\{Q,Q\} = 2Q^2$, the second
+line of the display is the nilpotency the display was meant to establish.
+
+\textbf{Disposition.} Both the property and the display are kept, and the
+section title ``Verification of nilpotency'' is kept for cross-reference
+continuity. The property now says in the sentence that it is the standard
+Yang--Mills result, taken from the literature, not derived here, and that no
+BRST complex is formalized in the Lean companion. A sentence after the display
+states the three things wrong with it, in order. The remedy for the display is
+to do the computation; a revision that silently removed it would hide that the
+computation is owed.
+
+\subsection*{RB.2 --- the physical states were said to \emph{be} the cohomology, and the positivity that needs is asserted}
+
+\textbf{Published statements.} The quotient, and the quartet claim:
+\begin{quote}
+``Physical Hilbert space is BRST cohomology:
+$\mathcal{H}_{\text{phys}} = \ker Q_{\text{BRST}} / \operatorname{im}
+Q_{\text{BRST}}$''
+
+``These cancel in physical observables (positive and negative norm pairs).''
+\end{quote}
+
+\textbf{The defect.} ``Is'' is the load-bearing word and the appendix does not
+earn it. Taking the quotient of the kernel by the image is a definition of a
+vector space; calling that space the physical Hilbert space requires the
+quotient to carry a positive-definite inner product, and that is exactly what
+the quartet mechanism is for. The quartet subsection then asserts the
+cancellation without computing a single norm: the four-element set it displays
+is a labelling of states, not a decomposition of the state space, and nothing
+shows that the indefinite directions pair off.
+
+\textbf{Disposition.} Nothing is deleted. The quotient display is unchanged and
+a sentence after it states that the identification is a hypothesis, not a
+consequence of anything above, and names the positivity it needs. The quartet
+sentence is kept and now continues that no norm is computed anywhere in the
+appendix, so the positivity the earlier subsection requires is not in hand. The
+ghost-number grading, which is correct as stated, is untouched.
+
+\subsection*{RB.3 --- three cohomological identifications, each asserted}
+
+\textbf{Published statements.} Three sites, in the order they appear:
+\begin{quote}
+``BRST cohomology is sheaf cohomology $H^*(G, \mathcal{O}_G)$'', with
+``$\mathcal{H}_{\text{phys}} = H^0(G, \mathcal{O}_G) =
+\{\text{gauge-invariant operators}\}$''
+
+``Differential $\delta: C^p \to C^{p+1}$ is the BRST operator!''
+
+``BRST cohomology is actually equivariant cohomology $H^*_G(\mathcal{M})$ where
+$\mathcal{M}$ is the space of connections.''
+\end{quote}
+
+\textbf{The defect.} All three are stated flat, with no comparison map in any of
+them. $G$ is a group, not a space carrying a cover, so $H^*(G, \mathcal{O}_G)$
+has no site behind it as written, and the degree-zero identity is asserted and
+not computed. The \v{C}ech differential of the next subsection acts on a cover
+of configuration space while $s$ acts on fields; declaring them equal with an
+exclamation mark is the identification, and there is no map between the
+complexes. The word ``actually'' in the third does the same work a third time:
+the Cartan differential $d_G = d + \iota_V$ is written down correctly and is
+never matched to the BRST operator defined earlier in the appendix.
+
+\textbf{Disposition.} All three identifications, their displays and the
+\v{C}ech complex are kept in full. Each now carries a sentence saying it is
+asserted, or an identification by analogy, and naming what is missing: a site
+for the first, a chain map for the second, and the matching of the Cartan model
+to the BRST complex for the third. These are plausible identifications and two
+of them are standard in the literature; what this appendix supplies is the
+statement, not the proof, and the text now says which.
+
+\subsection*{RB.4 --- the mass gap number is not computed from anything in this appendix}
+
+\textbf{Published statements.} Three sites:
+\begin{quote}
+``$\lambda_1 = \frac{g^2}{\sqrt{2\pi}} R_f(\sqrt{2}) = 0.732864...$ (in natural
+units)'' --- ``The sacred geometry value $\sqrt{2}$ determines the gap!''
+
+``Agreement within experimental error!''
+
+``Perfect match!''
+\end{quote}
+
+\textbf{The defect.} The coupling $g$ is never fixed anywhere in the appendix,
+so $\left(g^2/\sqrt{2\pi}\right) R_f(\sqrt{2})$ does not evaluate to $0.732864$
+or to anything else. The same number is produced a second time in the spectral
+gap calculation, from
+$\left(g^2/\sqrt{2\pi}\right) \cdot 0.9876 \cdot \text{vol}_f(K)$, which adds an
+unfixed fractal volume to the unfixed coupling; the two displays agree on the
+answer and neither determines the other. $\sqrt{2}$ is the argument chosen for
+$R_f$, so ``determines'' reverses the dependency. The comparison table carries no
+citation on any of its three rows --- no lattice computation, no glueball
+measurement, no uncertainty budget --- and its middle row is the asserted number,
+so ``Agreement within experimental error'' compares the assertion with two
+unsourced figures. ``Perfect match'' then restates the table.
+
+\textbf{Disposition.} Both displays, the table and the correlation functions are
+kept exactly as published. The sacred-geometry sentence is rewritten to say that
+$0.732864$ is asserted and not computed, to name both unfixed quantities, and to
+say that $\sqrt{2}$ is the chosen argument of $R_f$ rather than a derived one.
+``Agreement within experimental error!'' and ``Perfect match!'' are
+\emph{withdrawn}, quoted above, and replaced by statements of what the table and
+the correlation-function comparison actually contain. No hedged substitute is
+written for either exclamation.
+
+\subsection*{RB.5 --- the appendix was said to complete the foundation for a solution}
+
+\textbf{Published statement.} The last sentence:
+\begin{quote}
+``This completes the mathematical foundation for the Yang-Mills mass gap
+solution presented in Chapter 20.''
+\end{quote}
+
+\textbf{The defect.} ``Completes'' and ``solution'' are both unsupported by the
+appendix they close. Nothing above is machine-checked, the gap value is asserted
+(RB.4), the cohomological identifications are analogies (RB.3), and the
+identification of the physical states with the cohomology needs a positivity
+that is not established (RB.2). The Summary immediately above restates the same
+five claims as achievements.
+
+\textbf{Disposition.} The Summary's nine bullets are kept verbatim and a
+sentence after them states which of them the appendix asserts rather than
+derives. The closing sentence is \emph{withdrawn} and quoted above; its
+replacement says that nothing in the appendix solves the Yang--Mills mass gap
+problem and nothing here is machine-checked, and states positively what the
+appendix does supply --- the standard BRST apparatus, stated, and the
+fractal-measure reading of it.
+
+\subsection*{RB.7 --- the opening sentence pointed at the wrong chapter}
+
+\textbf{Published wording.} \emph{supplementing Chapter 20's treatment of the
+mass gap problem.}
+
+\textbf{Defect.} Chapter~20 is the Riemann Hypothesis. Yang--Mills and the
+mass gap is Chapter~\ref{ch:yang-mills}. The same wrong number appears in the
+closing sentence quoted at RB.5, whose disposition fixed the overclaim in that
+sentence and not the chapter number, which stayed live in the first line of
+the appendix.
+
+\textbf{Revised to.} A \texttt{\textbackslash ref} to the Yang--Mills chapter,
+so the pointer cannot drift again.
+
+
+\subsection*{RB.6 --- verification status of this appendix}
+
+Dated 2026-12-18. This appendix cites no Lean theorem and no Lean theorem cites
+it.
+
+\begin{itemize}
+\item \textbf{NOT FORMALIZED, and not partly.} Any BRST complex, any BRST
+  cohomology group, any differential, any gauge algebra. The corpus's own
+  registry says so (\nolinkurl{PF/Referee/FalsifiabilityRegistryV2.lean}:477), and
+  \nolinkurl{C17_brst_78_is_arithmetic} says it again of the one declaration
+  whose name suggests otherwise.
+\item \textbf{STANDARD, taken from the literature.} $s^2 = 0$ for Yang--Mills
+  BRST, the Faddeev--Popov equivalence, the ghost propagator, the quartet
+  mechanism as a theorem of the literature. Correct, and not derived here.
+\item \textbf{ASSERTED.} $\mathcal{H}_{\text{phys}}$ as the cohomology (RB.2);
+  the sheaf, \v{C}ech and equivariant identifications (RB.3); the spectral
+  projection $P_{\text{phys}} = \lim e^{-Q^2 T}$ and the fractal-measure form of
+  $Q$; the gluon/ghost assignment to the Sierpi\'nski gasket and its dual.
+\item \textbf{NOT COMPUTED.} $\Delta m = 0.732864$ GeV. Two displays, two
+  unfixed quantities, one answer (RB.4).
+\item \textbf{UNCITED.} All three rows of the mass-gap comparison table, and the
+  lattice figure $0.73(5)$ GeV quoted beneath it.
+\item \textbf{A DIGIT COINCIDENCE, unexplained.} $0.7329$ occurs at three sites
+  in this appendix and nowhere else in the book except
+  Appendix~\ref{app:weinstein}, where the posited fractal dimension is
+  $13.7329$. Found by sweeping the tree while checking that appendix's own
+  absence claim; recorded at RE.2, where the digits are set out. Neither number
+  is derived and no passage relates them.
+\item \textbf{OPEN --- and it is the Clay problem.} Existence of a Yang--Mills
+  quantum field theory on $\mathbb{R}^4$ with a mass gap. Nothing in this
+  appendix closes it, and the appendix no longer says it completes a foundation
+  for anything that does.
+\end{itemize}
