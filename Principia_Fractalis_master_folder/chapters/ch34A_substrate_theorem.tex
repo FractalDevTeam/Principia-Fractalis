@@ -286,7 +286,7 @@ $\nabla u$ mathlib gap; substrate composite is axiom-free
 under Fujita-Kato hypothesis.
 
 \emph{Rev 2 addition (2026-11-10): the previously-named
-\nolinkurl{VortexStretchingBoundedHypothesis} is discharged at
+\pfname{VortexStretchingBoundedHypothesis} is discharged at
 every Galerkin truncation $n$ on the three-axiom bar.} File
 \texttt{PF/\allowbreak{}NS3DVortexStretchingBoundedDischarge.lean},
 commit \texttt{909d944f}.  Remaining Clay bar: Route A three-item
@@ -1726,7 +1726,7 @@ open \emph{only} outside the Dwork locus --- was wrong in its implication: the
 geometric content is open for \textbf{every} instance, the Fermat and Dwork
 cases included, exactly as at the trivialisation noted for the Hodge chapter.
 The open target is the typed
-\nolinkurl{Voisin2007GeneralQuinticCycleClassExistsHypothesis}, which does carry
+\pfname{Voisin2007GeneralQuinticCycleClassExistsHypothesis}, which does carry
 the Voisin 2007 obstruction. Nothing is withdrawn: the Lean theorem stands and
 is correctly described in its own file; this sentence is what had drifted.
 Still open on the generic non-CM smooth
@@ -2082,7 +2082,7 @@ canonical \emph{faithful} tracial state (\texttt{UHF\_trace\_faithful})
 and is $C^*$-simple (\nolinkurl{substrate_completion_simple_unconditional},
 the Glimm 1960 theorem), via a formalized trace-preserving conditional
 expectation. This closes what had previously been a named residual
-(\nolinkurl{SubstrateUHFCompletionPositiveFaithfulnessSubstrateConjecture})
+(\pfname{SubstrateUHFCompletionPositiveFaithfulnessSubstrateConjecture})
 and is documented in full in Chapter~\ref{ch:timeless-field} and the
 companion paper \emph{Formalizing a Faithful Tracial State on the UHF
 Algebra $M_{3^\infty}$}. This is a self-contained operator-algebra result
@@ -2359,7 +2359,7 @@ problems or about physics, as
 \S\ref{subsec:substrate-consequences-invariants} records.
 
 \item \textbf{CONDITIONAL REDUCTION --- documentary only} --- the Substrate
-Theorem \nolinkurl{PrincipiaFractalisSubstrateTheorem} \
+Theorem \pfname{PrincipiaFractalisSubstrateTheorem} \
 ($\texttt{PFSubstrateAntecedents} \to \texttt{PFSubstrateConsequences}$). Its
 proof discards the antecedent, and we recorded why on 2026-08-08 in
 \nolinkurl{PF/SubstrateTheoremContent_r216.lean}: the consequences hold under
@@ -2418,7 +2418,7 @@ occurrences of \texttt{sorry} in code and \textbf{zero}
 
 \noindent\emph{Project axioms.} \textbf{Zero} --- in the import closure and in
 the tree alike. The axiom bar for every claim-bearing theorem is
-$[\mathtt{propext}, \mathtt{Classical.choice},\allowbreak \mathtt{Quot.sound}]$, the three
+$[\mathtt{propext},\allowbreak \mathtt{Classical.choice},\allowbreak \mathtt{Quot.sound}]$, the three
 that come with the kernel; a literal empty list is unreachable over the reals,
 and the marker to watch for is \texttt{sorryAx}, of which there are also none.
 The last project axioms in the tree stood in a single root module that nothing

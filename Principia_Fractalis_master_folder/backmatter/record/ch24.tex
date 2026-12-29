@@ -162,9 +162,9 @@ $|a_p/p| \leq 2p^{-1/2}$, and $\sum_p p^{-1/2}$ diverges.
 the cancellation needed for a nonzero analytic product near one, its functional
 equation, or entire continuation.'' On the Lean side, the continuation is a
 \emph{named hypothesis}, not a theorem:
-\nolinkurl{WilesModularityImpliesAnalyticContinuation}
+\pfname{WilesModularityImpliesAnalyticContinuation}
 (\nolinkurl{PF/BSD_LSeriesConvergenceScaffold.lean}:512), alongside
-\nolinkurl{LSeriesAbsConvergenceForReSGreaterThanThreeHalves} (:477) --- whose name
+\pfname{LSeriesAbsConvergenceForReSGreaterThanThreeHalves} (:477) --- whose name
 states the $3/2$ threshold. A naming sweep of the repository for a numerical
 evaluation of $L_f$ (patterns \texttt{*bsd*}, \texttt{*elliptic*},
 \texttt{*curve*}, \texttt{*spectral*}, \texttt{*digital*}, and content greps for
@@ -657,7 +657,7 @@ $\rank E(\Q) = \ord_{s=1} L(E,s)$. There is no Hasse--Weil $L$-function at this
 Lean pin, so the analytic side of the equality cannot even be stated in the
 companion, let alone computed. Nothing in this chapter closes it.
 \item \textbf{PROVED (three-axiom bar
-$[\mathtt{propext}, \mathtt{Classical.choice},\allowbreak \mathtt{Quot.sound}]$).} The
+$[\mathtt{propext},\allowbreak \mathtt{Classical.choice},\allowbreak \mathtt{Quot.sound}]$).} The
 chapter's whole Mordell--Weil picture in one hypothesis-free declaration:
 \texttt{ch24\_rank\_registry},
 \nolinkurl{PF/Ch24RankRegistry_2026_12_01.lean}:197. Sixteen curves with
@@ -694,7 +694,7 @@ corrected in the text.
 \item \textbf{CONDITIONAL, and the theorem name does not say so.}
 \nolinkurl{bsd_rank_one_E37a1_via_heegner_and_GZ_K}
 (\nolinkurl{PF/BSD_HeegnerRank1Proof.lean}:69) takes
-\nolinkurl{GrossZagier1986HeegnerPointNonTorsion} and
+\pfname{GrossZagier1986HeegnerPointNonTorsion} and
 \nolinkurl{Kolyvagin1990HeegnerToRankOne} as hypotheses; neither is formalised from
 first principles. The unconditional rank-$\geq 1$ bounds in the registry come from
 the non-torsion certificates, not from this cascade.

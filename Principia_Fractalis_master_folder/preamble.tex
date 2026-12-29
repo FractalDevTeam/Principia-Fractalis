@@ -966,7 +966,7 @@
 % is 48 characters with nowhere to break, and sat 68pt into a 72pt margin.
 % These are break OPPORTUNITIES -- a name that fits is set unchanged.
 \makeatletter
-\g@addto@macro\UrlBreaks{\do\A\do\B\do\C\do\D\do\E\do\F\do\G\do\H\do\I\do\J\do\K\do\L\do\M\do\N\do\O\do\P\do\Q\do\R\do\S\do\T\do\U\do\V\do\W\do\X\do\Y\do\Z}
+%% A-Z trial removal: \g@addto@macro\UrlBreaks{...A-Z...}
 \makeatother
 
 % --- Back-matter running heads ---------------------------------------
@@ -978,5 +978,16 @@
 \usepackage{etoolbox}
 \AtBeginEnvironment{theindex}{%
   \markboth{\MakeUppercase{\indexname}}{\MakeUppercase{\indexname}}}
+
+% --- Names with no separator at all ----------------------------------------
+% A long CamelCase Lean name has no /, . or _ to break at. Putting A-Z into
+% the global \UrlBreaks solves that but makes TeX prefer a capital break
+% wherever it has the choice: measured, lines ending right after a capital
+% went 19 -> 128, "Principia-F / ractalis" among them. So A-Z lives here
+% instead, on a command used only for names that have nowhere else to break.
+% \pfname sets exactly as \nolinkurl does -- \urlstyle{tt}, no colour, no
+% hyperlink -- and differs only in being allowed to break at a capital.
+\DeclareUrlCommand\pfname{\urlstyle{tt}%
+  \def\UrlBreaks{\do\/\do\.\do\-\do\_\do\:\do\A\do\B\do\C\do\D\do\E\do\F\do\G\do\H\do\I\do\J\do\K\do\L\do\M\do\N\do\O\do\P\do\Q\do\R\do\S\do\T\do\U\do\V\do\W\do\X\do\Y\do\Z}}
 
 % End of preamble

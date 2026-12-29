@@ -244,7 +244,7 @@ about where they stand. The nearest thing to the lemma above is
 \nolinkurl{T3_sym_apply_isCompactOperator_of_HSNuclearWitness},
 \nolinkurl{PF/Analytic/T3SymCompactnessAttempt.lean}:181--185, which does conclude
 \texttt{IsCompactOperator (T3\_sym.apply)} --- from a hypothesis
-\nolinkurl{T3SymHilbertSchmidtNuclearWitness} on the operator's continuous-linear
+\pfname{T3SymHilbertSchmidtNuclearWitness} on the operator's continuous-linear
 wrapper. That hypothesis, at :138--143, is
 \[
 \exists\,S,\ (\forall n,\ \mathrm{IsSelfAdjoint}(S\,n)) \wedge
@@ -254,7 +254,7 @@ wrapper. That hypothesis, at :138--143, is
 Three further predicates in the family have that same body up to a rename and,
 in one case, a bounding sequence: \texttt{T3SymFiniteRankTower}
 (\nolinkurl{T3SymCompactWitness.lean}:163--167),
-\nolinkurl{T3SymCompactSelfAdjointApproximation}
+\pfname{T3SymCompactSelfAdjointApproximation}
 (\nolinkurl{T3SymFiniteRankTowerDischarge.lean}:140--145) and
 \texttt{T3SymMercerTail} (\nolinkurl{T3SymCompactApproxDischarge.lean}:224--229).
 The corpus proves two of them equal by \texttt{Iff.rfl}
@@ -269,7 +269,7 @@ T3\_sym is compact'' (\nolinkurl{T3SymCompactWitness.lean}:73--76), ``Does NOT p
 \texttt{IsCompactOperator T3\_sym.apply} unconditionally''
 (\nolinkurl{T3SymCompactnessAttempt.lean}:75), and ``this does NOT prove
 \texttt{IsCompactOperator T3\_sym\_CLM}''
-(\nolinkurl{T3SymMercerTailT3SymDischarge.lean}:208). Six modules of the family were
+(\pfname{T3SymMercerTailT3SymDischarge.lean}:208). Six modules of the family were
 read in full for this entry; none contains a \texttt{sorry} or declares an
 axiom, and their transitive closure was not audited.
 
@@ -576,13 +576,13 @@ the corpus consumes them. And in every conditional RH theorem of that file ---
 :554, :599, :749, :796 --- surjectivity onto the non-trivial zeros appears as a
 named hypothesis of the statement. The corpus files it under its own name:
 \nolinkurl{codex/FRAMEWORK_CLAIMS_GAP_INVENTORY_2026-11-15.md}:96 lists
-\nolinkurl{RHSpectralSurjectivityConjecture} among the antecedents of the
+\pfname{RHSpectralSurjectivityConjecture} among the antecedents of the
 Hilbert--P\'olya reduction and records, at :97, ``the implication; the
 antecedents are open''.
 
 \textbf{Surjectivity has a module of its own in the companion, and a conditional
 refutation at the first carrier tried.}
-\nolinkurl{RHSpectralSurjectivityConjecture},
+\pfname{RHSpectralSurjectivityConjecture},
 \nolinkurl{PF/RHSurjectivityConjecture.lean}:72--75, is
 \[
 \forall\,s : \mathbb{C},\ 0 < s.\mathrm{re} \to s.\mathrm{re} < 1 \to
@@ -705,7 +705,7 @@ $\{\psi_k\}$. One of the two must go, and the appendix needs both.
 obituary at line 3792 recording that the ``Weyl-asymptotic claim was reduced to
 $\exists\,C\,\alpha > 0,\ \mathrm{True}$, witnessed by 1, 1''. What the companion
 carries under the name Weyl today is a different statement and is also a
-hypothesis: \nolinkurl{CompactSelfAdjointWeylSingularValueDecay}
+hypothesis: \pfname{CompactSelfAdjointWeylSingularValueDecay}
 (\nolinkurl{PF/Analytic/CompactSelfAdjointNatEigenvalueWeylDecayDischarge.lean}:185)
 is a named Prop about every compact symmetric operator on a Hilbert space, and
 it is consumed, never proved --- \nolinkurl{T3SymEigenvalueExtraction_of_W1_W2}
@@ -822,7 +822,7 @@ dead and unwitnessed fields named at RJ.10 and for
   \nolinkurl{T3SymCompactApproxDischarge},
   \nolinkurl{T3SymFiniteRankTowerDischarge},
   \nolinkurl{T3SymMercerTailDischarge} and
-  \nolinkurl{T3SymMercerTailT3SymDischarge}. Read in full for RJ.5: none proves
+  \pfname{T3SymMercerTailT3SymDischarge}. Read in full for RJ.5: none proves
   compactness of this operator without a compactness-shaped hypothesis, each
   says so in its own docstring, and the four witness predicates they trade in
   are one predicate under four names. No \texttt{sorry}, no axiom declaration in
@@ -832,12 +832,12 @@ dead and unwitnessed fields named at RJ.10 and for
   \texttt{T3SymMercerTail}'s approximants are ``INTENDED (but not formally
   constrained here)'' per its own docstring
   (\nolinkurl{T3SymCompactApproxDischarge.lean}:216--220); and\\
-  \nolinkurl{CompactSelfAdjointWeylSingularValueDecay} and its enumeration
+  \pfname{CompactSelfAdjointWeylSingularValueDecay} and its enumeration
   companion (\nolinkurl{CompactSelfAdjointNatEigenvalueWeylDecayDischarge.lean}:185
   and :164) are named Props standing in for the compact-operator spectral
   theorem this mathlib pin lacks --- consumed as hypotheses throughout, proved
   nowhere; and
-  \nolinkurl{T3SymMercerTailT3SymDischarge}'s docstring at :162 announces a
+  \pfname{T3SymMercerTailT3SymDischarge}'s docstring at :162 announces a
   \nolinkurl{bundleA_three_of_three_from_compactness} that the file does not
   contain --- the declaration at :176 is
   \nolinkurl{bundleA_two_of_three_from_witness_compactness}.
@@ -858,7 +858,7 @@ dead and unwitnessed fields named at RJ.10 and for
 
 \item \textbf{NAMED CONJECTURE, WITH A MODULE AND A PARTIAL NEGATIVE RESULT.}
   Part 2 of the bijection proof is
-  \nolinkurl{RHSpectralSurjectivityConjecture},
+  \pfname{RHSpectralSurjectivityConjecture},
   \nolinkurl{PF/RHSurjectivityConjecture.lean}:72--75.
   \nolinkurl{PF/RHSpectralSurjectivityAttempt.lean} refutes it conditionally at the
   reference carrier, the image there being bounded by $10/\pi \approx 3.183$
