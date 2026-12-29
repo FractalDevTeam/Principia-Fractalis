@@ -1,0 +1,44 @@
+\chapter*{Colophon}
+\addcontentsline{toc}{chapter}{Colophon}
+\markboth{\MakeUppercase{Colophon}}{\MakeUppercase{Colophon}}
+
+\noindent
+This book is set in Latin Modern at 11 point, on letter paper, in the
+\texttt{book} class with one-inch margins.
+
+\vspace{0.5cm}
+
+\noindent
+It is typeset with pdf\TeX\ 3.141592653-2.6-1.40.28 (\TeX\ Live 2025). The
+build of record is four passes, not three: \texttt{pdflatex}, then
+\texttt{bibtex}, then \texttt{makeindex}, then \texttt{pdflatex} three times
+more. The contents, the marginal revision markers and the cross-references
+from those markers into the Record of Revisions do not reach a fixed point
+in fewer.
+
+\vspace{0.5cm}
+
+\noindent
+This revision runs to 1{,}470 pages across 36 chapters and their appendices.
+It carries 1{,}086 marginal revision markers, and a Record of Revisions of
+574 entries assembled from 49 per-chapter parts. The index holds 446 entries. That page count includes this page: a
+colophon is part of the book it describes.
+
+\vspace{0.5cm}
+
+\noindent
+The formal companion is written in Lean~4 and comprises 10{,}930 modules. It
+is pinned to toolchain \texttt{leanprover/lean4:v4.24.0-rc1} and to
+\texttt{mathlib} at revision \texttt{eed770a4}. It contains no incomplete
+proof and declares no axiom of its own; \texttt{\#print axioms} on its
+claim-bearing theorems reports \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}, which are the three
+axioms Lean's own mathematical library rests on.
+
+\vspace{0.5cm}
+
+\noindent
+Built 29 December 2026. A colophon cannot name the commit that contains it,
+since recording a hash changes it; the repository's history is the record of
+which source produced which printing, and the address is on the copyright
+page.
