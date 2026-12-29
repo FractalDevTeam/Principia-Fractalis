@@ -1924,6 +1924,77 @@ Problems''.
 \textbf{Revised to.} ``the six \emph{unsolved} Clay Millennium Problems'',
 matching Chapter 34A. The count of problems the framework addresses is
 unchanged; what is added is why it is six and not seven.
+
+\subsection*{RF0.21 --- the title page did not say what Revision 2 is}
+
+\textbf{Published wording.} The title page carried the revision number and, as
+corrected at RF0.13, the line ``What is established, and what is not, is stated
+in the Preface and itemised in the Record of Revisions.''
+
+\textbf{Defect.} Accurate, and insufficient at the place it stands. The title
+page is the whole of what a reader sees before deciding what they are holding
+--- on a repository listing, a preprint page, or a download --- and
+``Revision 2'' alone does not distinguish a corrected edition from an expanded
+one. The direction of the change is the single most load-bearing fact about
+this revision, and it was stated only on page~xx of the Preface, which a reader
+reaches after deciding whether to read at all.
+
+\textbf{Revised to.} The title page now says what this edition is: a
+substantially revised and extended one, whose every sharpened, corrected or
+withdrawn claim is itemised at the back with the first edition's wording quoted
+verbatim beside it.
+
+An earlier draft of this line borrowed the Preface's phrase, ``differs from the
+first principally in what it no longer asserts''. That register belongs in the
+Preface, where the book is being exact about its own claims, and not on the
+title page, which is the whole of what a reader sees on a repository listing
+before deciding whether to open the book: there it reads as a notice of
+retractions. It also understates the revision, which \emph{adds} the Record of
+Revisions, the Lean cross-reference appendix and the marker apparatus that ties
+each corrected sentence to its adjudication. The Preface keeps its own wording
+unchanged.
+
+\subsection*{RF0.22 --- the formal development, stated on the title page}
+
+\textbf{Published wording.} The title page said nothing about the Lean
+development. A reader learned of it first in the Preface, and learned its
+verification status later still.
+
+\textbf{Defect.} The formal companion is the part of this work that a reader
+can check without taking anything on trust, and it was the part the book
+mentioned last. The title page is what a reader sees on a repository listing
+or a preprint page before deciding whether to open the book at all.
+
+\textbf{Revised to.} The title page now states three measured quantities:
+$10{,}930$ modules; no incomplete proof anywhere in the corpus; and no axiom
+of the project's own, the development resting on the same three axioms as
+Lean's mathematical library --- \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}. Each is reproducible by a reader in a single command,
+and the commands are given in the repository's referee quickstart.
+
+It also records that Appendix~P maps the principal claims of each of the
+thirty-six chapters to the theorems that verify them --- verified before
+printing by counting the chapters the appendix actually covers in the rendered
+book, which is $1$ through $36$.
+
+\emph{The priority claim, and the form it is written in.} A first draft of this
+entry refused any claim of precedence outright. That was an overcorrection. The
+sentence that cannot be written is the undated superlative --- ``the first time
+anything this elaborate has been built in Lean'' is false, since Lean's own
+mathematical library is far larger and the Liquid Tensor Experiment, the
+Polynomial Freiman--Ruzsa project, the Fermat's Last Theorem project and
+HepLean are all substantial developments in the same system. What can be
+written, and is, is the dated and scoped form that scholarly practice uses:
+\emph{to the author's knowledge, as of December 2026}, and restricted to the
+comparison class that is actually at issue --- a book-length treatment issued
+\emph{with} a machine-checked companion. None of the developments just named is
+a monograph, so none of them falsifies it. The claim is about kind, not rank,
+and that is why it holds.
+
+\emph{What is still not claimed.} That the formalisation establishes the
+framework's physical content. What the kernel checks is stated theorem by
+theorem in Appendix~P, and the scope notes in the chapters say in each case
+what is proved and what is assumed.
 \section*{Chapter 1 --- The Magic of Three}
 
 \subsection*{R1.1 --- ``the most compact representation'' (figure caption)}
@@ -15989,8 +16060,8 @@ interference is perfect.''
 \item \textbf{The formula cannot reach the quoted figure at any $\alpha$.} The
   corrected resonance condition forces $s^\star \ge 0.9954$ and hence
   $\omega \le 1.0046$, so the gap formula caps at $62.3$~MeV for every $\alpha$
-  --- a factor of $23.7$ below the lattice $0^{++}$ glueball at
-  ${\sim}1475$~MeV. Reaching $420.43$~MeV would require $\omega = 6.783$.
+  --- a factor of $27.4$ below the lattice $0^{++}$ glueball at
+  ${\sim}1710$~MeV. Reaching $420.43$~MeV would require $\omega = 6.783$.
 \end{enumerate}
 
 \textbf{Disposition.} \emph{No mass-gap value is claimed by this chapter.}
@@ -16033,8 +16104,8 @@ ratios match lattice calculations within 5-10\%.''
 \textbf{The defect.} This cannot be corroboration, because the quantity being
 compared has no input (R23.1). The two-decade agreement with the
 $400$--$500$~MeV window is coincidental, and the chapter's own ceiling of
-$62.3$~MeV sits a factor of $23.7$ below the lattice $0^{++}$ glueball at
-${\sim}1475$~MeV that the same remark quotes.
+$62.3$~MeV sits a factor of $27.4$ below the lattice $0^{++}$ glueball at
+${\sim}1710$~MeV that the same remark quotes (R23.8).
 
 \textbf{Disposition.} The agreement is withdrawn at all three sites. The remark
 is retitled ``Lattice reference values, and what is compared against them'' and
@@ -16246,6 +16317,31 @@ what the past tense removed, and what is restored here, is the word
 
 \medskip
 
+\subsection*{R23.8 --- the lattice glueball mass, and the ratio derived from it}
+
+\textbf{Published wording.} ``$m_{0^{++}} = 1475 \pm 70$ MeV in quenched QCD'',
+attributed to Morningstar and Peardon (1999) and Chen \emph{et al.}\ (2006);
+and, derived from it, ``a factor of $23.7$'' between that value and this
+chapter's ceiling of $62.3$~MeV, printed at four sites.
+
+\textbf{Defect.} Two problems, one of them internal to the book. The scalar
+glueball in quenched lattice QCD sits near $1.7$~GeV, not near $1.475$~GeV, so
+the figure does not represent the sources cited for it. And Chapter~34A, on the
+same physics and citing the same literature, already reads ``vs lattice
+$1710$''---so the book quoted two different values for one quantity. The error
+did not stay in one line: because the chapter compares its own ceiling against
+the lattice number, $1475/62.3 = 23.7$ propagated into a derived factor at four
+further sites, which is the pattern this Record exists to catch.
+
+\textbf{Revised to.} $1710$~MeV, which is the value Chapter~34A already used, so
+the two now agree; and the derived factor becomes $1710/62.3 = 27.4$ at every
+site that prints it. The quoted uncertainty $\pm 70$ is retained as published
+and was not re-derived.
+
+\emph{Nothing is reinstated by this.} R23.1 and R23.2 are unaffected: the
+chapter still supplies no absolute mass scale, and a \emph{larger} lattice value
+only widens the distance between that scale and the ceiling the chapter can
+reach. The correction makes the comparison honest, not favourable.
 \section*{Chapter 24 --- Birch and Swinnerton-Dyer Conjecture}
 
 Three of the entries below are the author's own adjudications, dated and carried
