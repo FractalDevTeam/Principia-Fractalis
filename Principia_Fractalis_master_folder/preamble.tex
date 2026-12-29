@@ -969,4 +969,14 @@
 \g@addto@macro\UrlBreaks{\do\A\do\B\do\C\do\D\do\E\do\F\do\G\do\H\do\I\do\J\do\K\do\L\do\M\do\N\do\O\do\P\do\Q\do\R\do\S\do\T\do\U\do\V\do\W\do\X\do\Y\do\Z}
 \makeatother
 
+% --- Back-matter running heads ---------------------------------------
+% fvextra does \RequirePackage{lineno} (fvextra.sty:34), and with lineno
+% loaded the \@mkboth that book.cls issues inside theindex's
+% \twocolumn[...] no longer takes effect: from the first build with
+% fvextra the Index pages inherited BIBLIOGRAPHY from the section before
+% them. Set the mark explicitly so it does not depend on that path.
+\usepackage{etoolbox}
+\AtBeginEnvironment{theindex}{%
+  \markboth{\MakeUppercase{\indexname}}{\MakeUppercase{\indexname}}}
+
 % End of preamble
