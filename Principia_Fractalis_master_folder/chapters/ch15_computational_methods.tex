@@ -6,7 +6,7 @@ In this chapter, we develop computational techniques for solving consciousness-m
 \begin{itemize}
 \item Formulate numerical relativity with consciousness
 \item Implement finite difference and spectral methods
-\item Develop Monte Carlo simulations for consciousness dynamics
+\item Develop Monte Carlo\index{Monte Carlo} simulations for consciousness dynamics
 \item Create software tools for practical calculations
 \item Establish verification and validation procedures
 \item Provide complete worked examples with code
@@ -115,7 +115,7 @@ This display is a \textbf{hypothesis} about the source, not a definition of one:
 $R_f(\alpha,\cdot)$ is complex-valued, so the right-hand side is not in general
 the real symmetric tensor the field equation requires, and which real part or
 modulus is meant, the units, the conservation law, and the map from a spatial
-point $\mathbf{x}$ to the Dirichlet-series argument are all
+point $\mathbf{x}$ to the Dirichlet\index{Dirichlet}-series argument are all
 unspecified.\revmark{R15.3}
 
 The constraint equations (\ref{eq:hamiltonian-constraint}, \ref{eq:momentum-constraint}) must be satisfied at all times. In practice, numerical errors cause constraint violations, which grow exponentially unless controlled.
@@ -492,7 +492,7 @@ For smaller-scale simulations, Python suffices:
 
 \textbf{NumPy/SciPy}: Basic numerics, FFTs, ODE solvers
 
-\textbf{SymPy}: Symbolic tensor calculus (compute connection coefficients, Riemann tensor, etc.)
+\textbf{SymPy}: Symbolic tensor calculus (compute connection coefficients, Riemann\index{Riemann} tensor, etc.)
 
 \textbf{mpmath}: Arbitrary precision for computing Riemann zeros and $R_f(\alpha, s)$
 
@@ -848,4 +848,4 @@ repository:
 \item Test predictions against observations
 \end{itemize}
 
-This completes Part II: Field Equations. Part III begins our exploration of spectral theory, showing how the Timeless Field's spectrum encodes the structure of mathematics and consciousness.
+This completes Part II: Field Equations. Part III begins our exploration of spectral theory, showing how the Timeless Field\index{Timeless Field}'s spectrum encodes the structure of mathematics and consciousness.

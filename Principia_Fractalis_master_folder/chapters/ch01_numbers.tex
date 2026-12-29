@@ -100,7 +100,7 @@ You might wonder: "If base-10 is convenient for humans and base-2 is convenient 
 The answer will become clear throughout this book, but here's a preview:
 
 \begin{keyidea}[The Magic of Three]
-Base-3 is not arbitrary—it appears throughout nature and human biology:
+Base-3\index{base-3} is not arbitrary—it appears throughout nature and human biology:
 \begin{itemize}
 \item \textbf{Human Anatomy:} Each of our 4 fingers has 3 phalanges (bone segments). Our ancestors counted by using the thumb to point at each phalange segment: 1, 2, 3 on the index finger, then 4, 5, 6 on the middle finger, and so on. This gives us natural base-3 counting up to 12 on one hand (4 fingers × 3 segments). While base-10 counts fingers, base-3 counts the \textit{segments within} fingers.
 \item \textbf{Physics:} Quantum systems often have three-way symmetries (particle triality, three generations of matter, three color charges in quarks)
@@ -158,7 +158,7 @@ Detailed solutions are in Appendix F, Section F.1.
 
 Now comes the key concept for this entire framework: the \textbf{digital sum}.
 
-\begin{definition}[Digital Sum in Base-3]
+\begin{definition}[Digital Sum\index{digital sum} in Base-3]
 For any positive integer $n$, write it in base-3. The \textbf{digital sum}\index{digital sum}\index{D3@$D_3(n)$} $D_3(n)$ is simply the sum of its base-3 digits.
 \end{definition}
 
@@ -303,7 +303,7 @@ The pattern repeats at three scales:
 
 And this continues forever! Groups of 81, groups of 243, groups of 729...
 
-\begin{keyidea}[Fractal Self-Similarity]
+\begin{keyidea}[Fractal Self-Similarity\index{self-similarity}]
 A fractal is a pattern that looks similar at different scales. The famous Mandelbrot set, coastlines, and branching trees all exhibit this property.
 
 The $D_3(n)$ function is fractal because:
@@ -475,7 +475,7 @@ $k$ ternary digits contributes at most $2$.
 
 No fractal dimension is attached to the sequence $\{D_3(n)\}$ here.\revmark{R1.9}
 The set $\{(n, D_3(n)) : n \in \mathbb{N}\}$ is countable, so its Hausdorff
-dimension is $0$; and $\log 2/\log 3$ is the dimension of the Cantor set, a
+dimension is $0$; and $\log 2/\log 3$ is the dimension of the Cantor\index{Cantor} set, a
 different object, treated on its own terms in
 Section~\ref{subsec:cantor-connection}. A dimension \emph{does} arise from
 $D_3$, but for the planar curve its phases trace rather than for its graph;
@@ -905,7 +905,7 @@ is $0$: the self-similarity is exact, not approximate.}
 
 The visual pattern we observed can be stated precisely:
 
-\begin{theorem}[Scaling Law for $D_3$]
+\begin{theorem}[Scaling Law\index{scaling law} for $D_3$]
 \label{thm:d3-scaling}\index{scaling law}
 For any positive integers $n$ and $k$:
 \begin{equation}
@@ -1470,14 +1470,14 @@ where $\alpha \in \mathbb{R}$ is a parameter and $s \in \mathbb{C}$ with $\text{
 
 \textbf{Key Insights:}
 \begin{itemize}
-\item The function $R_f(\alpha, s)$ generalizes the Riemann zeta function $\zeta(s)$ (which corresponds to $\alpha = 0$)
+\item The function $R_f(\alpha, s)$ generalizes the Riemann\index{Riemann} zeta function $\zeta(s)$ (which corresponds to $\alpha = 0$)
 \item Different values of $\alpha$ are \emph{associated} with different
 mathematical structures --- hypothesis, not derivation; the $\alpha$ values are
 empirical anchors, not consequences of the substrate\revmark{R1.5}:
   \begin{itemize}
   \item $\alpha = 3/2$: Riemann Hypothesis\index{Riemann Hypothesis}
-  \item $\alpha = \varphi$ (golden ratio): Hodge conjecture\index{Hodge conjecture}
-  \item $\alpha = 2$: Yang-Mills mass gap\index{Yang-Mills theory}
+  \item $\alpha = \varphi$ (golden ratio): Hodge\index{Hodge} conjecture\index{Hodge conjecture}
+  \item $\alpha = 2$: Yang-Mills\index{Yang-Mills} mass gap\index{Yang-Mills theory}
   \end{itemize}
 \item The fractal structure of $D_3(n)$ (Section 1.4) is what allows $R_f(\alpha, s)$ to exhibit resonance at critical values
 \end{itemize}
@@ -1539,7 +1539,7 @@ see Chapter~\ref{ch:riemann-hypothesis}.)\revmark{R1.5} (This requires numerical
 \item \textbf{Arithmetic structure} (divisibility, parity, modular congruences)
 \item \textbf{Geometric structure} (fractal self-similarity, scaling laws)
 \item \textbf{Computational utility} (fast algorithms for checksums, hashing, primality)
-\item \textbf{Analytic depth} (connection to Dirichlet series and the Riemann zeta function)
+\item \textbf{Analytic depth} (connection to Dirichlet\index{Dirichlet} series and the Riemann zeta function)
 \end{itemize}
 
 The journey from $D_3(n)$ to the fractal resonance function $R_f(\alpha, s)$ is the heart of this book. We've laid the foundation—base-3 arithmetic, digital sums, divisibility rules, and fractal structure. In the chapters ahead, we'll build the full mathematical apparatus: complex analysis (Chapter 2), operator theory (Chapter 4), and finally the solutions to the Millennium Problems (Chapters 8-12).

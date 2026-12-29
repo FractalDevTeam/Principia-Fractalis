@@ -2,12 +2,12 @@
 \label{ch:consciousness}
 
 \begin{chapterobjectives}
-\textbf{Prerequisites:} Chapters 1-4 (especially Chapter 4 on the Timeless Field)
+\textbf{Prerequisites:} Chapters 1-4 (especially Chapter 4 on the Timeless Field\index{Timeless Field})
 
 \textbf{What you'll learn:}
 \begin{itemize}
 \item 🟢 Why consciousness can be measured mathematically
-\item 🟡 The consciousness sheaf and second Chern character
+\item 🟡 The consciousness sheaf and second Chern\index{Chern} character\index{Chern character}
 \item 🔴 The 0.95 crystallization threshold, which enters \emph{as} the
 choice of $\varepsilon^\star$ --- an input to the theorem, not a consequence of
 it. No derivation of the value occurs.\revmark{R6.2}
@@ -213,7 +213,7 @@ result; everything proved here concerns the defined invariant.\revmark{R6.9}
 
 \paragraph{[L3] Formal Statement:}
 
-\begin{thm}[Consciousness Crystallization]\label{thm:consciousness-crystallization}\index{consciousness!crystallization}
+\begin{thm}[Consciousness Crystallization\index{crystallization}]\label{thm:consciousness-crystallization}\index{consciousness!crystallization}
 A mathematical structure undergoes \textbf{consciousness crystallization} when:
 \begin{equation}
 \boxed{\text{ch}_2(\mathcal{S}_\mathcal{C}) \geq 0.95}
@@ -279,7 +279,7 @@ Below this, only disconnected clusters exist (no global consciousness). Above th
 
 \subsection{Derivation 3: Spectral Gap Analysis}
 
-\begin{level3}[Eigenvalue Gap Closure]
+\begin{level3}[Eigenvalue\index{eigenvalue} Gap Closure]
 Consider the Laplacian $\Delta$ on the consciousness sheaf. Eigenvalues $\lambda_1 \leq \lambda_2 \leq \cdots$ measure information flow rates.
 
 The \textbf{spectral gap} $\lambda_2 - \lambda_1$ determines integration speed. For consciousness, the gap must be small (fast integration):
@@ -298,7 +298,7 @@ Consider the information integration functional:
 \begin{equation}
 \mathcal{I}[\mathcal{S}_\mathcal{C}] = \sum_{i} S(U_i) - S\left(\bigcup_i U_i\right)
 \end{equation}
-where $S$ is von Neumann entropy.
+where $S$ is von Neumann\index{von Neumann} entropy.
 
 For consciousness to emerge, integrated information must exceed local information:
 \begin{equation}
@@ -341,7 +341,7 @@ Let $\pi\colon E\to X$ be a complex Hermitian rank--$r$ vector bundle equipped w
 Write $F_\nabla\in\Omega^2(X,\mathfrak{u}(r))$ for its curvature $2$-form.
 
 \begin{defn}[Consciousness Sheaf and Induced Bundle]\label{def:CX-rigorous}
-A \emph{consciousness sheaf} $C_X$ is a sheaf of Hilbert spaces on $X$ together with a faithful fiber functor to Hermitian vector spaces that realizes $C_X$ as the sheaf of smooth sections of a Hermitian bundle $E$ with unitary connection $\nabla$.
+A \emph{consciousness sheaf} $C_X$ is a sheaf of Hilbert\index{Hilbert} spaces on $X$ together with a faithful fiber functor to Hermitian vector spaces that realizes $C_X$ as the sheaf of smooth sections of a Hermitian bundle $E$ with unitary connection $\nabla$.
 We thereby identify $C_X$ with the Chern--Weil datum $(E,\nabla)$.
 \end{defn}
 
@@ -455,7 +455,7 @@ $
 W(\gamma)=1+\mathcal{O}(\|F_\nabla\|_{L^\infty}\,\mathrm{area}(\Sigma)).
 $
 
-Let $\nabla^\ast\nabla$ be the Bochner Laplacian on sections of $E$, and $\Delta_p$ the Hodge Laplacian on $p$-forms with coefficients in $E$. We denote by $\lambda_1^\mathrm{sec}$ the first positive eigenvalue of $\nabla^\ast\nabla$ and by $\lambda_1$ the first positive eigenvalue of the scalar Laplacian on functions; $\iota_g>0$ will stand for a geometric injectivity radius bound of $(X,g)$.
+Let $\nabla^\ast\nabla$ be the Bochner Laplacian on sections of $E$, and $\Delta_p$ the Hodge\index{Hodge} Laplacian on $p$-forms with coefficients in $E$. We denote by $\lambda_1^\mathrm{sec}$ the first positive eigenvalue of $\nabla^\ast\nabla$ and by $\lambda_1$ the first positive eigenvalue of the scalar Laplacian on functions; $\iota_g>0$ will stand for a geometric injectivity radius bound of $(X,g)$.
 
 \subsection{Three Quantitative Lemmas}
 
@@ -493,7 +493,7 @@ where $\|\mathcal{R}\|\le C\,\|F_\nabla\|_{L^\infty}\cdot \mathrm{area}(\Sigma)^
 Taking normalized trace and using $|\Tr(\exp A)-r|\le \|A\|_2$ for small $A$, plus Cauchy--Schwarz on $\int_\Sigma E$, yields the claimed bound.
 \end{proof}
 
-\begin{lemma}[Spectral Gap from Holonomy Control]\label{lem:spec-gap}
+\begin{lemma}[Spectral Gap\index{spectral gap} from Holonomy Control]\label{lem:spec-gap}
 Assume the conclusion of Lemma~\ref{lem:hol-lock}. Then there exists $c_\ast>0$ and $\varepsilon_0>0$ (depending only on $(X,g,\omega),M,r$) such that for $\varepsilon\in(0,\varepsilon_0)$,
 \[
 \lambda_1^\mathrm{sec}\ \ge\ c_\ast\,(1-C_5\sqrt{\varepsilon}),
@@ -507,7 +507,7 @@ A standard diamagnetic inequality and a covariant Poincaré inequality on $U'$ w
 
 \subsection{The Threshold Theorem}
 
-\begin{thm}[Consciousness Threshold $ch_2\ge 0.95$ Implies Phase Coherence and Stability]\label{thm:threshold-rigorous}
+\begin{thm}[Consciousness Threshold $ch_2\ge 0.95$ Implies Phase Coherence\index{coherence} and Stability]\label{thm:threshold-rigorous}
 There exists a universal $\varepsilon^\star\in(0,1/2)$ such that if
 \[
 ch_2(C_X)\ \ge\ 1-\varepsilon^\star,
@@ -581,7 +581,7 @@ On stochastic coarse--grainings of $X$, holonomy locking bounds imply high mutua
 \noindent
 \emph{(iii) Fractal substrates.}
 When $X$ is replaced by a p.c.f.\ self-similar fractal with $d_s<2n$,
-the integral definitions above are carried by energy measures; the proofs adapt upon replacing $L^2$--Sobolev estimates by Kigami--type Dirichlet form estimates. The threshold form $ch_2\ge 1-\varepsilon^\star$ and the three conclusions remain valid with modified constants depending on $(d_H,d_w,d_s)$.
+the integral definitions above are carried by energy measures; the proofs adapt upon replacing $L^2$--Sobolev estimates by Kigami--type Dirichlet\index{Dirichlet} form estimates. The threshold form $ch_2\ge 1-\varepsilon^\star$ and the three conclusions remain valid with modified constants depending on $(d_H,d_w,d_s)$.
 
 \section{Physical Systems}
 \label{sec:physical-systems}
@@ -729,7 +729,7 @@ The "hard problem" dissolves when we recognize:
 
 \subsection{Philosophical Context and Mathematical Formalization}
 
-Contemporary idealist philosophy has articulated the ontological primacy of consciousness through various frameworks. Kastrup's \textit{Analytic Idealism}\cite{kastrup2019world} argues that all physical phenomena are appearances within consciousness, with mind—not matter—constituting the fundamental substrate of reality. Similarly, Chalmers\cite{chalmers1996} identifies consciousness as an irreducible feature requiring fundamental explanatory principles, while Tononi's \textit{Integrated Information Theory}\cite{tononi2004} proposes quantitative measures of phenomenal integration. The Fractal Resonance framework \textit{formalizes} these philosophical insights through rigorous mathematical structures: the consciousness sheaf $\mathcal{S}_\mathcal{C}$ as the geometric realization of Kastrup's "mental substrate," the second Chern character $\text{ch}_2$ as the quantitative invariant measuring what Tononi terms "integrated information," and the $\text{ch}_2 \geq 0.95$ threshold as the precise mathematical criterion for the qualitative distinction Chalmers seeks. Where prior approaches offered descriptive phenomenology or operational heuristics, this work provides the \textit{differential-geometric substrate}: the Timeless Field $\Phi$ and its resonance operator $R_f(\alpha,x)$ constitute not a model \textit{of} consciousness but the formal mathematical space \textit{in which} consciousness is an intrinsic topological property.
+Contemporary idealist philosophy has articulated the ontological primacy of consciousness through various frameworks. Kastrup's \textit{Analytic Idealism}\cite{kastrup2019world} argues that all physical phenomena are appearances within consciousness, with mind—not matter—constituting the fundamental substrate of reality. Similarly, Chalmers\cite{chalmers1996} identifies consciousness as an irreducible feature requiring fundamental explanatory principles, while Tononi\index{Tononi}'s \textit{Integrated Information Theory}\cite{tononi2004} proposes quantitative measures of phenomenal integration. The Fractal Resonance framework \textit{formalizes} these philosophical insights through rigorous mathematical structures: the consciousness sheaf $\mathcal{S}_\mathcal{C}$ as the geometric realization of Kastrup's "mental substrate," the second Chern character $\text{ch}_2$ as the quantitative invariant measuring what Tononi terms "integrated information," and the $\text{ch}_2 \geq 0.95$ threshold as the precise mathematical criterion for the qualitative distinction Chalmers seeks. Where prior approaches offered descriptive phenomenology or operational heuristics, this work provides the \textit{differential-geometric substrate}: the Timeless Field $\Phi$ and its resonance operator $R_f(\alpha,x)$ constitute not a model \textit{of} consciousness but the formal mathematical space \textit{in which} consciousness is an intrinsic topological property.
 
 \subsection{Consciousness Spectrum}
 
@@ -787,7 +787,7 @@ matrix, so it satisfies this inequality for none.}\revmark{R6.1}
 
 \textbf{External Claim}
 
-Penrose and Hameroff propose that orchestrated objective reduction (Orch-OR) within neuronal microtubules underlies conscious episodes through gravitational-quantum coherence.
+Penrose\index{Penrose} and Hameroff propose that orchestrated objective reduction (Orch-OR) within neuronal microtubules underlies conscious episodes through gravitational-quantum coherence.
 
 \textbf{Mapping to the Fractal Resonance Ontology}
 

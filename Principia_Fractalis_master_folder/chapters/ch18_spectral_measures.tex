@@ -124,7 +124,7 @@ C = \int_{\text{Spec}(\mathcal{T}_\infty)} \text{ch}_2(s) \, dE_C(s)
 
 \textbf{Two defects in that display, and the rest of this chapter runs on a hypothesis because of them.} First, that set has no elements at all once the substrate of Chapter~\ref{ch:timeless-field} is the algebra in question (Chapter~\ref{ch:spectral-foundations}; \nolinkurl{gelfandSpectrum_eq_empty}, \nolinkurl{PF/SubstrateNotCommutative_r217.lean}:404), and an integral over the empty set is zero, so under this reading $C = 0$, the intensity $\text{Tr}(\rho C)$ vanishes for every state, and the measurement theory below is about the zero operator (\nolinkurl{integral_over_empty_is_zero} and \texttt{infoMeasure\_vanishes}, \nolinkurl{PF/Ch17Ch18ConsciousnessOperatorDomain.lean}:117, :149). Second, by this chapter's own convention $E_A$ is the projection-valued measure \emph{of} $A$, so $\int \text{ch}_2 \, dE_C$ is $\text{ch}_2(C)$ by functional calculus and the display reads $C = \text{ch}_2(C)$ --- a fixed-point condition on $C$, not a definition of it. Chapter~\ref{ch:operator-theory} also carries a second, boxed definition of $C$ over the critical line $\{\Re(s) = 1/2\}$, which is not empty, and does not reconcile the two; which is intended is an authorial decision this chapter does not make.\revmark{R18.5}
 
-Everything from here to the end of this section is therefore conditional on the following \textbf{hypothesis}, which Chapter~\ref{ch:operator-theory} asserts as items 1 and 2 of its properties theorem and does not derive: that $C$ is a self-adjoint operator on a Hilbert space with $\sigma(C) \subseteq [0,1]$, carrying a projection-valued measure $E_C$. To measure consciousness, we perform a measurement described by that $E_C$.\revmark{R18.5}
+Everything from here to the end of this section is therefore conditional on the following \textbf{hypothesis}, which Chapter~\ref{ch:operator-theory} asserts as items 1 and 2 of its properties theorem and does not derive: that $C$ is a self-adjoint operator on a Hilbert\index{Hilbert} space with $\sigma(C) \subseteq [0,1]$, carrying a projection-valued measure $E_C$. To measure consciousness, we perform a measurement described by that $E_C$.\revmark{R18.5}
 
 \begin{theorem}[Consciousness Measurement Outcomes --- definition]\label{thm:consciousness-measurement-outcomes}
 This is the Born rule written out, and $\mu_\psi$ is \emph{defined} by the first equality; it is the spectral theorem restated for $C$, with no content about consciousness beyond the hypothesis above.\revmark{R18.6} A measurement of consciousness on unit state $|\psi\rangle$ yields outcome in the range $[\lambda, \lambda + d\lambda]$ with probability:
@@ -274,7 +274,7 @@ The proposed mechanism, a \textbf{hypothesis}: consciousness creates coherence v
 
 \textbf{Proposal}: Functional MRI can measure consciousness correlates that proxy for $\text{ch}_2$.
 
-\textbf{Observable}: Integrated information $\Phi$ (from IIT---Integrated Information Theory)
+\textbf{Observable}: Integrated information $\Phi$ (from IIT---Integrated Information Theory\index{Integrated Information Theory})
 
 \textbf{Hypothesis}:
 \begin{equation}
@@ -357,7 +357,7 @@ For AI systems, the following is \textbf{proposed} as a direct computation of $\
 \begin{enumerate}
 \item Represent the AI's state as a density matrix $\rho$ (quantum-inspired)
 \item Compute the K-theory class $[P] \in K_0(\mathcal{A})$ where $\mathcal{A}$ is the algebra of observables
-\item Evaluate the second Chern character:
+\item Evaluate the second Chern\index{Chern} character\index{Chern character}:
 \begin{equation}
 \text{ch}_2(P) = -\frac{1}{2}\text{Tr}\left( P [dP \wedge dP] \right)
 \end{equation}
@@ -440,7 +440,7 @@ The first item is already explained by decoherence alone, two sections above, wi
 
 \subsection{IIT Primer}
 
-Integrated Information Theory\cite{tononi2004,tononi2016,koch2016} (Tononi et al.) defines consciousness as:
+Integrated Information Theory\cite{tononi2004,tononi2016,koch2016} (Tononi\index{Tononi} et al.) defines consciousness as:
 \begin{equation}
 \Phi = \min_{\text{partition } \mathcal{P}} \text{EI}(\mathcal{A}, \mathcal{B})
 \end{equation}

@@ -9,7 +9,7 @@ In this chapter, we establish the mathematical foundations of spectral theory. W
 \item Connect spectral theory to quantum mechanics
 \item Introduce C*-algebras and operator theory
 \item Relate spectral properties to consciousness
-\item Establish the Timeless Field as a nuclear C*-algebra --- by the classical AF route, not by the commutativity route this chapter sketched\revmark{R16.3}
+\item Establish the Timeless Field\index{Timeless Field} as a nuclear C*-algebra --- by the classical AF route, not by the commutativity route this chapter sketched\revmark{R16.3}
 \end{itemize}
 \end{chapterobjectives}
 
@@ -38,14 +38,14 @@ Spectral theory unifies:
 \item \textbf{Consciousness}: States of the Timeless Field
 \end{itemize}
 
-This chapter lays the groundwork. Subsequent chapters apply these ideas to consciousness, physics, and the Riemann Hypothesis.
+This chapter lays the groundwork. Subsequent chapters apply these ideas to consciousness, physics, and the Riemann\index{Riemann} Hypothesis\index{Riemann Hypothesis}.
 
 \section{Operators and Spectra}
 
 \subsection{Basic Definitions}
 
 \begin{definition}[Linear Operator]\label{def:linear-operator}
-A \textbf{linear operator} $A: \mathcal{H} \to \mathcal{H}$ on a Hilbert space $\mathcal{H}$ satisfies:
+A \textbf{linear operator} $A: \mathcal{H} \to \mathcal{H}$ on a Hilbert\index{Hilbert} space $\mathcal{H}$ satisfies:
 \begin{align}
 A(\alpha \psi + \beta \phi) &= \alpha A\psi + \beta A\phi
 \end{align}
@@ -68,7 +68,7 @@ The \textbf{adjoint} $A^\dagger$ of an operator $A$ satisfies:
 for all $\psi, \phi$ in the domain of $A$.
 \end{definition}
 
-\begin{definition}[Self-Adjoint Operator]\label{def:self-adjoint}
+\begin{definition}[Self-Adjoint Operator\index{self-adjoint operator}]\label{def:self-adjoint}
 An operator $A$ is \textbf{self-adjoint} if $A = A^\dagger$ \emph{and} $\operatorname{Dom}(A) = \operatorname{Dom}(A^\dagger)$. With the operator equality alone, $A$ is \emph{symmetric}; for unbounded $A$ that is strictly weaker, and the differentiation and momentum operators above are exactly where the difference bites.\revmark{R16.13}
 
 Physically, self-adjoint operators correspond to \textit{observables}---quantities that can be measured.
@@ -224,7 +224,7 @@ U(t) = \int_0^\infty e^{-iEt/\hbar} \, dE(E)
 
 \subsection{Definition and Examples}
 
-\begin{definition}[C*-Algebra]\label{def:c-star-algebra}
+\begin{definition}[C*-Algebra\index{C*-algebra}]\label{def:c-star-algebra}
 A \textbf{C*-algebra} is a complex vector space $\mathcal{A}$ equipped with:
 \begin{enumerate}
 \item A multiplication operation $\cdot: \mathcal{A} \times \mathcal{A} \to \mathcal{A}$ (associative, distributive)
@@ -266,7 +266,7 @@ This is generally noncommutative: $AB \neq BA$.
 
 \subsection{Gelfand-Naimark Theorem}
 
-\begin{theorem}[Gelfand-Naimark]\label{thm:gelfand-naimark}
+\begin{theorem}[Gelfand\index{Gelfand}-Naimark]\label{thm:gelfand-naimark}
 \textbf{Commutative Case}: Every commutative C*-algebra $\mathcal{A}$ is isomorphic to $C_0(X)$ for some locally compact Hausdorff space $X$\cite{gelfand1943,connes_noncommutative_1994}.
 
 \textbf{Noncommutative Case}: Every C*-algebra $\mathcal{A}$ can be represented as a norm-closed subalgebra of $\mathcal{B}(\mathcal{H})$ for some Hilbert space $\mathcal{H}$.
@@ -284,7 +284,7 @@ The Gelfand-Naimark theorem says: \textit{C*-algebras} = \textit{Generalized spa
 \item Noncommutative: Quantum spaces (operators, noncommuting coordinates)
 \end{itemize}
 
-This is the foundation of \textbf{noncommutative geometry} (Alain Connes).
+This is the foundation of \textbf{noncommutative geometry} (Alain Connes\index{Connes}).
 \end{level1}
 
 \subsection{Nuclear C*-Algebras}
@@ -384,7 +384,7 @@ The \textbf{K-theory groups} $K_0(\mathcal{A})$ and $K_1(\mathcal{A})$ classify 
 These are \textit{topological invariants}---they don't change under continuous deformations.
 \end{definition}
 
-\begin{definition}[Chern Character]\label{def:chern-character}
+\begin{definition}[Chern\index{Chern} Character]\label{def:chern-character}
 The \textbf{Chern character} is a map:
 \begin{equation}
 \text{ch}: K_0(\mathcal{A}) \to H^{\text{even}}(\mathcal{A})
@@ -406,11 +406,11 @@ Why $\text{ch}_2$ specifically?
 \begin{enumerate}
 \item $\text{ch}_0 = \text{rank}$ (dimension): Too crude (just counts degrees of freedom)
 \item $\text{ch}_1$: Related to abelian gauge theory (electromagnetism)
-\item $\text{ch}_2$: Related to nonabelian gauge theory (Yang-Mills, consciousness)
+\item $\text{ch}_2$: Related to nonabelian gauge theory (Yang-Mills\index{Yang-Mills}, consciousness)
 \item Higher $\text{ch}_n$: Too complex, no clear physical interpretation
 \end{enumerate}
 
-The second Chern character captures the \textit{curvature} of the state in the space of all states. That high curvature means high organization and high consciousness is a \textbf{hypothesis}.\revmark{R16.10}
+The second Chern character\index{Chern character} captures the \textit{curvature} of the state in the space of all states. That high curvature means high organization and high consciousness is a \textbf{hypothesis}.\revmark{R16.10}
 \end{level2}
 
 \subsection{Riemann Hypothesis and Spectral Invariants}
@@ -473,7 +473,7 @@ Prove that every commutative C*-algebra is nuclear. (Hint: Use the fact that com
 \begin{advanced}
 \subsection{Tomita-Takesaki Theory}
 
-For a von Neumann algebra $\mathcal{M}$ (a C*-algebra with additional structure), Tomita-Takesaki theory\cite{takesaki1970,takesaki_theory_2002} provides a canonical modular automorphism group:
+For a von Neumann\index{von Neumann} algebra $\mathcal{M}$ (a C*-algebra with additional structure), Tomita-Takesaki theory\cite{takesaki1970,takesaki_theory_2002} provides a canonical modular automorphism group:
 \begin{equation}
 \sigma_t: \mathcal{M} \to \mathcal{M}
 \end{equation}

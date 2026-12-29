@@ -63,7 +63,7 @@ demonstration that the answer is no.
 
 P vs NP is not a question about algorithms or computer science. It is a question about REALITY'S COMPUTATIONAL STRUCTURE.
 
-Solving (P) versus checking (NP) are not arbitrary computational categories—they represent fundamentally different energetic processes in the Timeless Field. Verification requires minimal consciousness activation (any ch$_2$ suffices). But creative problem-solving—generating solutions from scratch—requires crossing the consciousness threshold ch$_2$ = 0.95.
+Solving (P) versus checking (NP) are not arbitrary computational categories—they represent fundamentally different energetic processes in the Timeless Field\index{Timeless Field}. Verification requires minimal consciousness activation (any ch$_2$ suffices). But creative problem-solving—generating solutions from scratch—requires crossing the consciousness threshold ch$_2$ = 0.95.
 
 Within this framework the spectral gap $\Delta = 0.0539677287$ between $H_P$
 and $H_{NP}$ is read as the energy cost of consciousness crystallization, and
@@ -142,7 +142,7 @@ This measure quantifies the "consciousness content" of computational structures�
 
 \subsection{The Digital Sum Function: Key to Separation}
 
-\begin{defn}[Base-3 Digital Sum]\label{def:digital-sum}
+\begin{defn}[Base-3\index{base-3} Digital Sum\index{digital sum}]\label{def:digital-sum}
 For $n \in \mathbb{N}$ with base-3 expansion $n = \sum_{k=0}^{m} d_k \cdot 3^k$ where $d_k \in \{0,1,2\}$:
 \begin{equation}
 D(n) = \sum_{k=0}^{m} d_k
@@ -178,7 +178,7 @@ The base-3 digital sum satisfies:
 
 \subsection{From Turing Machines to Operators}
 
-To construct operators encoding P and NP, we must embed discrete computation into a continuous Hilbert space.
+To construct operators encoding P and NP, we must embed discrete computation into a continuous Hilbert\index{Hilbert} space.
 
 \begin{definition}[Prime-Power Configuration Encoding]\label{def:config-encoding}
 For a Turing machine $M = (Q, \Sigma, \Gamma, \delta, q_0, q_{\text{accept}}, q_{\text{reject}})$ and configuration $C = (q, w, i)$ (state, tape, head position):
@@ -416,7 +416,7 @@ accumulating only at $0$, so $\lambda_k \to 0$ as $k \to
 
 \begin{proof}
 \textbf{Compactness}: for $a > 1$ the series defining $V_P$ converges
-uniformly on $K \times K$ by the Weierstrass $M$-test with $M_n = a^{-n}$, so
+uniformly on $K \times K$ by the Weierstrass\index{Weierstrass} $M$-test with $M_n = a^{-n}$, so
 $V_P$ is continuous, hence bounded and measurable, and termwise
 \begin{equation}
 \begin{split}
@@ -805,7 +805,7 @@ The two formula values differ by\revmark{R21.2}\revmark{R21.13}
 \end{equation}
 \noindent This is an exact identity between two explicit real numbers and its
 positivity is arithmetic. It is \emph{not} a statement about the spectrum of any
-operator: the earlier heading ``Spectral Gap'' and the earlier reading of
+operator: the earlier heading ``Spectral Gap\index{spectral gap}'' and the earlier reading of
 $\Delta$ as $\lambda_0(H_P) - \lambda_0(H_{NP})$ are withdrawn, because no
 ground-state eigenvalue of either operator is established here.
 This difference is arithmetic about the two measured $\alpha$-values; the
@@ -856,7 +856,7 @@ For the specific kernel $V_P$ with $\alpha = \sqrt{2}$ given in \eqref{eq:kernel
 \begin{equation}
 \lambda_k = \frac{1}{a^k} \Re\left[\mathrm{Li}_1\left(e^{i\pi \alpha^k}\right)\right]
 \end{equation}
-where the polylogarithm $\mathrm{Li}_1(z) = -\log(1-z)$ is evaluated on a physical Riemann sheet determined by the operator's monodromy along self-similar paths in the complex plane.
+where the polylogarithm $\mathrm{Li}_1(z) = -\log(1-z)$ is evaluated on a physical Riemann\index{Riemann} sheet determined by the operator's monodromy along self-similar paths in the complex plane.
 \end{conjecture}
 
 \begin{heuristic}[Ground State Branch Selection]\label{heur:branch-selection}
@@ -1457,7 +1457,7 @@ d_H(L_1, L_2) = \sum_{n=1}^{\infty} \frac{1}{2^n} \cdot \frac{|L_1^{(n)} \triang
 where $L^{(n)} = L \cap \{0,1\}^n$ and $\triangle$ is symmetric difference.
 \end{definition}
 
-\begin{theorem}[Fractal Dimension of P --- covering exponent posited]\label{thm:dim-p}
+\begin{theorem}[Fractal Dimension\index{fractal dimension} of P --- covering exponent posited]\label{thm:dim-p}
 \emph{Hypothesis: the covering exponent below is posited, not computed; the
 proof sketch that follows assumes it.}\revmark{R21.10} Under that assumption the
 box-counting dimension of $(\text{P}, d_H)$ is:
@@ -1604,7 +1604,7 @@ If P = NP, then as metric spaces we would expect:
 \emph{The justification previously given here is false and is withdrawn.}
 Homeomorphic metric spaces do \emph{not} have equal fractal dimensions ---
 Hausdorff and box dimension are not topological invariants, as the cited
-reference itself states: the Cantor set ($\dim_H = \log_3 2 = 0.6309$) is
+reference itself states: the Cantor\index{Cantor} set ($\dim_H = \log_3 2 = 0.6309$) is
 homeomorphic to its own square ($\dim_H = 1.2619$). What survives needs no
 topology: if P $=$ NP then P and NP are the same set, hence the same metric
 space, hence of equal dimension. The separation therefore rests entirely on the
@@ -1832,7 +1832,7 @@ Develop open-source software implementing:
 \begin{enumerate}
 \item Fractal basis construction (finite approximation spaces $P_n$)
 \item Matrix element computation: $\langle \varphi_i, H_V \varphi_j \rangle$ via Galerkin method
-\item Eigenvalue computation with rigorous error bounds
+\item Eigenvalue\index{eigenvalue} computation with rigorous error bounds
 \item Convergence study across approximation levels $n = 4, 6, 8, \ldots, 20$
 \item Extrapolation to $n \to \infty$ with Richardson acceleration
 \end{enumerate}
@@ -1844,7 +1844,7 @@ Develop open-source software implementing:
 
 \subsection{Connections to Other Millennium Problems}
 
-\begin{problem}[Riemann Hypothesis Connection]\label{prob:riemann-connection}
+\begin{problem}[Riemann Hypothesis\index{Riemann Hypothesis} Connection]\label{prob:riemann-connection}
 Investigate the relationship between the operator spectrum $\{\lambda_k\}$ and zeros of the Riemann zeta function $\{\rho_n\}$.
 
 \textbf{Conjecture}: There exists a trace formula:
@@ -1856,7 +1856,7 @@ for appropriate test functions $f$.
 This would link P vs NP to the Riemann Hypothesis through spectral duality (Chapter \ref{ch:riemann-hypothesis}).
 \end{problem}
 
-\begin{problem}[Yang-Mills Mass Gap]\label{prob:yang-mills-connection}
+\begin{problem}[Yang-Mills\index{Yang-Mills} Mass Gap]\label{prob:yang-mills-connection}
 Study the operator $H_{NP}$ as a non-perturbative analog of Yang-Mills theory. The golden ratio modulation may encode confinement mechanisms similar to the Yang-Mills mass gap.
 
 \textbf{Hypothesis}: the difference $\Delta = g_P - g_{NP}$ of

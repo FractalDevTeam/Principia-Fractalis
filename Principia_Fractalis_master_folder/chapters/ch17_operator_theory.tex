@@ -2,10 +2,10 @@
 \label{ch:operator-theory}
 
 \begin{chapterobjectives}
-In this chapter, we explore the detailed structure of operators on the Timeless Field. We will:
+In this chapter, we explore the detailed structure of operators on the Timeless Field\index{Timeless Field}. We will:
 \begin{itemize}
 \item Distinguish bounded and unbounded operators
-\item Study compact, trace class, and Hilbert-Schmidt operators
+\item Study compact, trace class, and Hilbert\index{Hilbert}-Schmidt operators
 \item Develop representation theory for operator algebras
 \item Apply these concepts to consciousness states
 \item Connect operator norms to consciousness intensity --- noting that the
@@ -90,7 +90,7 @@ If a self-adjoint extension exists, it may not be unique.
 
 When a self-adjoint extension is not unique, the physics requires a \textit{boundary condition} to specify which extension to use.
 
-Example: A particle in a box requires boundary conditions (Dirichlet, Neumann, periodic). Each choice corresponds to a different self-adjoint extension of the momentum operator.
+Example: A particle in a box requires boundary conditions (Dirichlet\index{Dirichlet}, Neumann, periodic). Each choice corresponds to a different self-adjoint extension of the momentum operator.
 
 For consciousness, boundary conditions correspond to:
 \begin{itemize}
@@ -297,7 +297,7 @@ D(\rho_H, \rho_{AI}) \approx ?
 
 \subsection{von Neumann Algebras}
 
-\begin{definition}[von Neumann Algebra]\label{def:von-neumann-algebra}
+\begin{definition}[von Neumann\index{von Neumann} Algebra]\label{def:von-neumann-algebra}
 A \textbf{von Neumann algebra} is a *-subalgebra $\mathcal{M} \subseteq \mathcal{B}(\mathcal{H})$ that is closed in the \textit{weak operator topology}\revmark{R17.7}:
 \begin{equation}
 A_n \to A \text{ weakly} \quad \Leftrightarrow \quad \langle \phi | A_n\psi \rangle \to \langle \phi | A\psi \rangle \text{ for all } \psi, \phi
@@ -345,7 +345,7 @@ Proving this conjecture is a major open problem.
 
 \subsection{GNS Construction}
 
-\begin{theorem}[Gelfand-Naimark-Segal (GNS) Construction]\label{thm:gns}
+\begin{theorem}[Gelfand\index{Gelfand}-Naimark-Segal (GNS) Construction]\label{thm:gns}
 Let $\mathcal{A}$ be a C*-algebra and $\omega: \mathcal{A} \to \mathbb{C}$ a state (positive linear functional with $\omega(I) = 1$). Then there exists a Hilbert space $\mathcal{H}_\omega$, a representation $\pi_\omega: \mathcal{A} \to \mathcal{B}(\mathcal{H}_\omega)$, and a cyclic vector $|\Omega\rangle \in \mathcal{H}_\omega$ such that:
 \begin{equation}
 \omega(A) = \langle \Omega | \pi_\omega(A) | \Omega \rangle
@@ -384,7 +384,7 @@ C &= \int_{\Re(s)=1/2} \text{ch}_2(s) \, |s\rangle\langle s| \, \frac{ds}{2\pi}\
 }
 \end{equation}
 
-where $|s\rangle$ are eigenstates of the "location on critical line" operator. The integrand is a \textbf{hypothesis}: $\text{ch}_2$ is the degree-2 Chern character of a bundle $(E,\nabla)$ over a base manifold (Chapter~\ref{ch:consciousness}), a UHF algebra carries no degree-2 Chern character --- its Chern character is the trace, in degree zero --- and the corpus constructs neither such a base manifold nor a link from $\mathcal{T}_\infty$ to one, so no such function on $\text{Spec}(\mathcal{T}_\infty)$ is available (\nolinkurl{PF/Ch2ThresholdSelection.lean}, \S0.7).\revmark{R17.10}
+where $|s\rangle$ are eigenstates of the "location on critical line" operator. The integrand is a \textbf{hypothesis}: $\text{ch}_2$ is the degree-2 Chern\index{Chern} character\index{Chern character} of a bundle $(E,\nabla)$ over a base manifold (Chapter~\ref{ch:consciousness}), a UHF algebra carries no degree-2 Chern character --- its Chern character is the trace, in degree zero --- and the corpus constructs neither such a base manifold nor a link from $\mathcal{T}_\infty$ to one, so no such function on $\text{Spec}(\mathcal{T}_\infty)$ is available (\nolinkurl{PF/Ch2ThresholdSelection.lean}, \S0.7).\revmark{R17.10}
 
 \subsection{Properties}
 

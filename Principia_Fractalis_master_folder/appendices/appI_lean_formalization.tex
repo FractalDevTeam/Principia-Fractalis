@@ -3,7 +3,7 @@
 
 \section{Overview}
 
-Principia Fractalis presents revolutionary claims about consciousness quantification, P vs NP, and the fundamental structure of reality. Such extraordinary claims require extraordinary evidence. Beyond numerical verification (Appendix~\ref{app:numerical}) and software implementation (Appendix~\ref{app:software}), we provide \textbf{formal verification} of core theorems using the Lean 4 proof assistant.
+Principia Fractalis presents revolutionary claims about consciousness quantification, P vs NP, and the fundamental structure of reality. Such extraordinary claims require extraordinary evidence. Beyond numerical verification (Appendix~\ref{app:numerical}) and software implementation (Appendix~\ref{app:software}), we provide \textbf{formal verification} of core theorems using the Lean 4\index{Lean 4} proof assistant.
 
 Formal verification means that mathematical proofs are checked by computer with absolute certainty—no human error, no logical gaps, no ambiguity. If Lean accepts a proof, the theorem is mathematically certain (modulo the axioms of mathematics itself). What the kernel does not check is that the proposition stated is the proposition intended: a name, a docstring and a chapter cross-reference are human writing, and the kernel reads none of them.\revmark{RI.1} Every claim in this appendix was therefore re-read against the declaration it cites, and where the declaration says less than the name promises, this appendix now says so in the sentence.
 
@@ -13,7 +13,7 @@ Lean 4 is a modern proof assistant and functional programming language developed
 
 \begin{itemize}
 \item \textbf{Mathlib}: Extensive mathematics library (v4.24.0-rc1) with $>100,000$ proven theorems
-\item \textbf{Dependent Type Theory}: Natural framework for spectral operators and Hilbert spaces
+\item \textbf{Dependent Type Theory}: Natural framework for spectral operators and Hilbert\index{Hilbert} spaces
 \item \textbf{Active Development}: Growing community, rapid improvements, strong support
 \item \textbf{Performance}: Fast compilation, efficient proof checking
 \item \textbf{Integration}: Can call Lean code from other languages for hybrid verification
@@ -116,7 +116,7 @@ theorem gauge_group_emergence :
 \item \texttt{su2\_from\_spectra}: \textbf{no declaration of this name exists} anywhere in the Lean tree
 \item \texttt{u1\_from\_phase}: \textbf{no declaration of this name exists} anywhere in the Lean tree
 \item \texttt{observed\_mass\_spectrum} (line 163): \emph{exists and is proved.} It asserts that there exist two resonance frequencies with $\alpha_1 > \alpha_0$ and a \texttt{MassSpectrum} whose photon mass is $0$ and whose W and Z fields lie within $1$ GeV of $80.4$ and $91.2$. The witnesses it uses are $\alpha_0 = 1$, $\alpha_1 = 2$ and the numbers $80.4$, $91.2$, $0$ themselves, drawn from \nolinkurl{W_boson_mass_from_spectrum}, \nolinkurl{Z_boson_mass_from_spectrum} and \nolinkurl{photon_massless_in_embedding} in \texttt{IntervalArithmetic.lean}, each of which that file labels ``(PROVEN --- trivial existence)'' and proves by \texttt{use 80.4} and the like. \textbf{Nothing is derived from a spectrum}; the measured values are the witnesses.\revmark{RI.8}
-\item \texttt{rescues\_geometric\_unity} (line 255): \emph{exists and is proved.} Its content is that $\kappa/(1+\kappa) < 1$ for $\kappa > 0$, via \texttt{regularization\_bounded}. Nothing in the statement refers to Geometric Unity, to a divergence, or to a curvature; Appendix~\ref{app:weinstein} carries that reading.
+\item \texttt{rescues\_geometric\_unity} (line 255): \emph{exists and is proved.} Its content is that $\kappa/(1+\kappa) < 1$ for $\kappa > 0$, via \texttt{regularization\_bounded}. Nothing in the statement refers to Geometric Unity\index{geometric unity}, to a divergence, or to a curvature; Appendix~\ref{app:weinstein} carries that reading.
 \item \nolinkurl{su2_u1_spectral_embedding} (line 190): the file's own ``Main theorem''. It builds a three-shell torus with radii $1,2,3$, identity embedding and the mass witnesses above, and concludes that the shell list has length $3$ and the masses are the stated ones. The three bosons are the \texttt{three\_bosons} field of the structure, asserted by construction.
 \end{itemize}
 
@@ -173,7 +173,7 @@ theorem consciousness_crystallization
   rfl
 \end{lstlisting}
 
-The listing is the current text of the file, lines 21--41, and \nolinkurl{consciousness_crystallization} is proved --- by \texttt{rfl}. That is the whole of it: \texttt{is\_conscious} is \emph{defined} as \texttt{ch2.value $\geq$ consciousness\_threshold} and \texttt{consciousness\_threshold} is \emph{defined} as \texttt{0.95}, so the equivalence is a definitional unfolding and carries no claim about any system.\revmark{RI.7} \texttt{SecondChernCharacter} is a structure holding one real in $[0,1]$; it is not a Chern character of a bundle, and \nolinkurl{Mathlib.Geometry.Manifold.VectorBundle.Basic} is imported by this file and never used in its body. That ch$_2$ measures topological information integration in neural systems, and that systems above $0.95$ are conscious while those below are mechanical, is the framework's \textbf{hypothesis}, developed in Chapter~\ref{ch:consciousness}. The file's own \texttt{threshold\_universal} carries a warning the project wrote into it on 2026-04-26: its four ``independent derivations'' are the equation $t = 0.95$ repeated four times, and it is retained as a structural placeholder.
+The listing is the current text of the file, lines 21--41, and \nolinkurl{consciousness_crystallization} is proved --- by \texttt{rfl}. That is the whole of it: \texttt{is\_conscious} is \emph{defined} as \texttt{ch2.value $\geq$ consciousness\_threshold} and \texttt{consciousness\_threshold} is \emph{defined} as \texttt{0.95}, so the equivalence is a definitional unfolding and carries no claim about any system.\revmark{RI.7} \texttt{SecondChernCharacter} is a structure holding one real in $[0,1]$; it is not a Chern\index{Chern} character\index{Chern character} of a bundle, and \nolinkurl{Mathlib.Geometry.Manifold.VectorBundle.Basic} is imported by this file and never used in its body. That ch$_2$ measures topological information integration in neural systems, and that systems above $0.95$ are conscious while those below are mechanical, is the framework's \textbf{hypothesis}, developed in Chapter~\ref{ch:consciousness}. The file's own \texttt{threshold\_universal} carries a warning the project wrote into it on 2026-04-26: its four ``independent derivations'' are the equation $t = 0.95$ repeated four times, and it is retained as a structural placeholder.
 
 \textbf{Three Consciousness Regimes:}
 \begin{lstlisting}[basicstyle=\small\ttfamily]
@@ -326,8 +326,8 @@ noncomputable def classify_regime
 \subsection{Phase B.3: Spectral Theory}
 
 \begin{itemize}
-\item[--] Formalized fractal Dirichlet forms on Cantor sets --- not in these six files; the tree's Cantor material is \nolinkurl{PF/CantorDimension_r206.lean} and \nolinkurl{PF/Analytic/FractalDomain.lean}, which this appendix does not cite
-\item[--] Proved compactness of $(-\Delta + V)^{-1}$ using Rellich-Kondrachov --- not in these six files; \nolinkurl{PF/Operators/KatoRellichDischarge.lean} is where the corpus's Kato--Rellich work sits
+\item[--] Formalized fractal Dirichlet\index{Dirichlet} forms on Cantor\index{Cantor} sets --- not in these six files; the tree's Cantor material is \nolinkurl{PF/CantorDimension_r206.lean} and \nolinkurl{PF/Analytic/FractalDomain.lean}, which this appendix does not cite
+\item[--] Proved compactness of $(-\Delta + V)^{-1}$ using Rellich-Kondrachov --- not in these six files; \nolinkurl{PF/Operators/KatoRellichDischarge.lean} is where the corpus's Kato\index{Kato}--Rellich work sits
 \item[\checkmark] Computed ground-state eigenvalues numerically with interval arithmetic --- \texttt{lambda\_0\_P\_precise}, \texttt{lambda\_0\_NP\_precise}
 \item[\checkmark] Verified spectral gap $\Delta = 0.0539677287 \pm 10^{-8}$ with certified error bounds --- \texttt{spectral\_gap\_value}, from \texttt{Real.pi\_gt\_d20} and 10-digit brackets on $\sqrt2$ and $\phi$
 \end{itemize}
@@ -390,7 +390,7 @@ With the core verification complete, contributions are welcome in these areas:
 The Lean 4 formalization is the layer of this book where a claim can be checked by a machine rather than argued. That is worth having, and it is narrower than this appendix once said. Of the four results it listed as machine-checked certainties, one survives as stated:\revmark{RI.11}
 
 \begin{itemize}
-\item Base-3 is mathematically optimal among integer bases --- \textbf{PROVED}, in the precise sense that $(\log 3)/3 \geq (\log b)/b$ for every integer $b \geq 2$ (\texttt{ternary\_optimality})
+\item Base-3\index{base-3} is mathematically optimal among integer bases --- \textbf{PROVED}, in the precise sense that $(\log 3)/3 \geq (\log b)/b$ for every integer $b \geq 2$ (\texttt{ternary\_optimality})
 \item Consciousness is quantifiable via ch$_2 \geq 0.95$ --- \textbf{HYPOTHESIS}. \nolinkurl{consciousness_crystallization} unfolds a definition; the threshold is stipulated, not derived
 \item P $\neq$ NP follows from spectral gap separation --- \textbf{NOT PROVED}. What is proved is that a difference of two defined real constants is positive
 \item SU(2)$\times$U(1) emerges from spectral structure --- \textbf{NOT PROVED}. The theorem that said so was deleted as vacuous in May 2026

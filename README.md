@@ -272,7 +272,7 @@ the papers.
 
 | Path | Content |
 |---|---|
-| `Principia_Fractalis_master_folder/` | The book *Principia Fractalis*, **revision 2** — LaTeX source + `main.pdf`. The source in this folder is what produces that PDF: 1,467 pp as built 2026-12-29, 0 LaTeX errors, 0 undefined citations, 0 undefined references. Revision 2 attaches a marginal marker to every corrected claim and carries a per-chapter Record of Revisions in the back matter. |
+| `Principia_Fractalis_master_folder/` | The book *Principia Fractalis*, **revision 2** — LaTeX source + `main.pdf`. The source in this folder is what produces that PDF: 1,468 pp as built 2026-12-29, 0 LaTeX errors, 0 undefined citations, 0 undefined references. Revision 2 attaches a marginal marker to every corrected claim and carries a per-chapter Record of Revisions in the back matter. |
 | `Papers/uhf_faithful_trace_glimm_2026-07-23.{tex,pdf}` | **Today's headline paper.** Full ITP-style presentation of the UHF $M_{3^\infty}$ faithful-trace + Glimm-simplicity result (15 pp; kernel-verified at HEAD `d5ad2881`) |
 | `Papers/principia_fractalis_alpha_skeleton_2026-07-13.{tex,pdf}` | Canonical framework paper (Wiles-pattern skeleton, 17 pp): the α-skeleton, the twelve invariants, and the substrate-level reductions of the Clay axes to the enumerated substrate-tier conjectures |
 | `Papers/principia_fractalis_millennium_problems_2026-07-13.{tex,pdf}` | Extended companion (73 pp): the full substrate-level Theory-of-Everything paper — Clay-bundle substrate reductions, ΛCDM rebuttal, Weinstein-GU $H^2=78$, base-3 ternary, Grothendieck-topos consciousness, $T_3^{\mathsf{sym}}$ N=25000 spectral resonance data, Filtration Theorem 8.X.1, Extremal-Trace Conjecture 8.X.2 |
@@ -390,7 +390,7 @@ pdflatex main && bibtex main && makeindex main \
   && pdflatex main && pdflatex main && pdflatex main
 # Four pdflatex passes, not three: the contents, the ~2,200 marginal
 # revision markers and the Record of Revisions cross-references do not
-# settle in three. Expected: 1,467 pages, 0 errors, 0 undefined references.
+# settle in three. Expected: 1,468 pages, 0 errors, 0 undefined references.
 #
 # To regenerate the Record of Revisions from its per-chapter parts:
 #   python3 tools/assemble_record.py

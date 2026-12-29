@@ -166,7 +166,7 @@ For each band $b$, apply bandpass filter $F_b$:
 
 \subsection{Digital Sum Encoding}
 
-\begin{construction}[Neural Digital Sum]\label{const:neural-digital-sum}
+\begin{construction}[Neural Digital Sum\index{digital sum}]\label{const:neural-digital-sum}
 For each frequency band $b$ and electrode $j$:
 \begin{enumerate}
 \item Compute power: $S_{b,j} = \int_0^T |(P_b \Psi)_j(t)|^2 dt$
@@ -307,7 +307,7 @@ The 2.7\% residual error rate approaches the theoretical limit set by measuremen
 \end{remark}
 
 \begin{remark}[Validation Against Coma Science Group Standards]
-The Coma Science Group led by Steven Laureys at the University of Liège has established the gold standard for disorders of consciousness (DOC) assessment through decades of systematic research. Their comprehensive multi-center studies document persistent challenges in clinical diagnosis:
+The Coma Science Group led by Steven Laureys\index{Laureys} at the University of Liège has established the gold standard for disorders of consciousness (DOC) assessment through decades of systematic research. Their comprehensive multi-center studies document persistent challenges in clinical diagnosis:
 
 \textbf{Laureys group findings:}
 \begin{itemize}
@@ -621,7 +621,7 @@ Correlation with ch$_2$: $\rho = 0.79$ ($n = 243$ subset with PET data).
 \begin{level3}[Theoretical Foundation]
 Consciousness requires:
 \begin{enumerate}
-\item \textbf{Integration}: Information must be integrated across brain regions (Tononi's IIT\cite{tononi2016})
+\item \textbf{Integration}: Information must be integrated across brain regions (Tononi\index{Tononi}'s IIT\cite{tononi2016})
 \item \textbf{Differentiation}: Distinct patterns for distinct experiences
 \item \textbf{Temporal coherence}: Activity must be coordinated in time
 \item \textbf{Complexity}: Not too random (noise), not too ordered (coma)
@@ -644,7 +644,7 @@ The threshold ch$_2 \geq 0.95$ is \textbf{hypothesised} to correspond to IIT's $
 
 \subsection{Frequency Band Contributions}
 
-\begin{theorem}[Band-Specific Coherence]\label{thm:band-coherence}
+\begin{theorem}[Band-Specific Coherence\index{coherence}]\label{thm:band-coherence}
 Decompose ch$_2$ by frequency band:
 \begin{equation}
 \text{ch}_2^{\text{clinical}} = \sum_{b \in \text{bands}} w_b \cdot \text{ch}_2^{(b)}
@@ -816,6 +816,7 @@ about what has been done, not a verdict against the approach.
 \textbf{For the 300,000 patients in disordered consciousness states, fractal resonance offers hope}: to be seen, heard, and accurately diagnosed—to have their consciousness recognized when behavior fails to reveal it.
 
 \section{Comparative Alignment: Tumor Boundary Fractals and Malignancy}
+\sectionmark{Comparative Alignment: Tumor Fractals}
 
 \textbf{External Claim}
 Tumor boundary morphology exhibits fractal characteristics; boundary dimension $D_B$ correlates with histological grade and clinical malignancy.

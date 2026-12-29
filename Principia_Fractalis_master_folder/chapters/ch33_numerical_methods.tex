@@ -22,7 +22,7 @@
 \begin{intuitive}[Why 150 Digits?]
 Your calculator stores numbers with about 15 decimal digits of precision using standard "floating-point" arithmetic. This is fine for everyday calculations, but catastrophically inadequate for verifying mathematical conjectures.
 
-Example: Computing the first Riemann zero at $\rho_1 = \frac{1}{2} + 14.134725\ldots i$ requires:
+Example: Computing the first Riemann\index{Riemann} zero at $\rho_1 = \frac{1}{2} + 14.134725\ldots i$ requires:
 \begin{itemize}
 \item \textbf{15 digits}: Sufficient to locate the zero
 \item \textbf{50 digits}: Sufficient to verify it satisfies $\zeta(\rho_1) = 0$
@@ -134,7 +134,7 @@ Inverse iteration applies power method to $(A - \sigma I)^{-1}$, which has eigen
 
 For large sparse matrices, the \textbf{implicitly restarted Arnoldi} (IRA) method is the state-of-the-art:
 
-\begin{defn}[Arnoldi Iteration]\label{def:arnoldi}\index{Arnoldi iteration}
+\begin{defn}[Arnoldi\index{Arnoldi} Iteration]\label{def:arnoldi}\index{Arnoldi iteration}
 Starting from $v_1$ with $\|v_1\| = 1$, build orthonormal basis $\{v_1, \ldots, v_m\}$ for Krylov subspace $\mathcal{K}_m = \text{span}\{v_1, Av_1, A^2v_1, \ldots, A^{m-1}v_1\}$ via Gram-Schmidt:
 \begin{align}
 \text{For } j &= 1, \ldots, m: \\

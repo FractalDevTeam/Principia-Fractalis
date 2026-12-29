@@ -19,7 +19,7 @@ pip install principia-fractalis
 
 \textbf{find\_zero(n)}
 \begin{itemize}
-\item Find $n$-th Riemann zero
+\item Find $n$-th Riemann\index{Riemann} zero
 \item Returns: complex number $\rho_n = 0.5 + it_n$
 \item Example: \texttt{rho = find\_zero(1)} $\rightarrow$ 0.5 + 14.1347...j
 \end{itemize}
@@ -74,7 +74,7 @@ pip install principia-fractalis
 
 \subsection{Check the First 100 Zeros}
 
-The published heading was ``Verify Riemann Hypothesis''. This loop checks the first hundred ordinates its own finder returned; that is finite numerical reproduction, not a decision about the hypothesis, and the same circularity is recorded for Appendix~\ref{app:zeros}.\revmark{RD.2}
+The published heading was ``Verify Riemann Hypothesis\index{Riemann Hypothesis}''. This loop checks the first hundred ordinates its own finder returned; that is finite numerical reproduction, not a decision about the hypothesis, and the same circularity is recorded for Appendix~\ref{app:zeros}.\revmark{RD.2}
 
 \begin{verbatim}
 from principia_fractalis.riemann import find_zero, verify_zero
@@ -130,7 +130,7 @@ else:
 
 \subsection{pf-verify}
 
-Check computational results against stored references. Neither command below is defined as a console entry point anywhere in the repository (R35.2), and \texttt{--pvsnp} compares numbers; it does not decide P versus NP.\revmark{RD.1}
+Check computational results against stored references. Neither command below is defined as a console entry point anywhere in the repository (R35.2), and \texttt{--pvsnp} compares numbers; it does not decide P versus NP\index{P versus NP}.\revmark{RD.1}
 
 \begin{verbatim}
 pf-verify --riemann 1000       # Verify first 1000 zeros

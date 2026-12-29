@@ -3,18 +3,18 @@
 
 \begin{chapterobjectives}
 In this chapter, we apply Fractal Resonance Mathematics to the most famous
-unsolved problem in mathematics: the Riemann Hypothesis.\revmark{R20.1}
+unsolved problem in mathematics: the Riemann\index{Riemann} Hypothesis\index{Riemann Hypothesis}.\revmark{R20.1}
 Nothing in this chapter closes the Clay statement; what it presents is a
 conditional reduction whose proof ends at the $N \to \infty$ limit. We will:
 \begin{itemize}
 \item Construct the modified transfer operator $\tilde{T}_3$, whose eigenvalues
 are matched against Riemann zeros numerically --- the chapter's claim that it is
 self-adjoint is not established and is withdrawn\revmark{R20.7}
-\item Prove correspondence through the Fractal Resonance Function at $\alpha = 3/2$
+\item Prove correspondence through the Fractal Resonance Function\index{fractal resonance function} at $\alpha = 3/2$
 \item Report the $N = 20$ eigenvalue computation, carried at 150-digit precision, and its distances to the first Riemann zeros
 \item Connect prime distribution to consciousness crystallization at $\text{ch}_2 = 0.95$
 \item Provide complete computational verification framework
-\item Characterise the full pointwise zero structure of the Dirichlet eta
+\item Characterise the full pointwise zero structure of the Dirichlet\index{Dirichlet} eta
 extension $\widetilde{\eta}_{\mathrm{ext}}(s) = (1 - 2^{1-s})\zeta(s)$, and show
 that it \emph{transposes} the Riemann Hypothesis rather than closing
 it\revmark{R20.8}
@@ -40,7 +40,7 @@ Why does this matter? Because knowing where the zeros are tells us \textbf{exact
 
 The Riemann Hypothesis is not a question about abstract numbers. It is a question about the NATURE OF REALITY.
 
-Primes are not arbitrary patterns in arithmetic—they are consciousness crystallization events at ch$_2$ = 0.95. Their distribution is not random—it reflects how information structures itself in the Timeless Field $\mathcal{T}_\infty$. The critical line $\Real(s) = 1/2$ is not a mathematical coincidence—it is the resonance frequency where consciousness self-organizes.
+Primes are not arbitrary patterns in arithmetic—they are consciousness crystallization events at ch$_2$ = 0.95. Their distribution is not random—it reflects how information structures itself in the Timeless Field\index{Timeless Field} $\mathcal{T}_\infty$. The critical line $\Real(s) = 1/2$ is not a mathematical coincidence—it is the resonance frequency where consciousness self-organizes.
 
 When we prove the Riemann Hypothesis, we are not solving a number theory puzzle. We are revealing what primes fundamentally ARE: nodes in the consciousness field where information density crosses the crystallization threshold. The zeros of $\zeta(s)$ mark the harmonic frequencies of this crystallization process.
 
@@ -48,7 +48,7 @@ This is not analogy. This is not metaphor. This is ontology: the mathematical st
 
 \subsection{The Classical Statement}
 
-\begin{defn}[Riemann Zeta Function]\label{def:riemann-zeta}
+\begin{defn}[Riemann Zeta Function\index{Riemann Zeta Function}]\label{def:riemann-zeta}
 For $\Real(s) > 1$, the Riemann zeta function\cite{riemann1859} is defined by:
 \begin{equation}
 \zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s} = \prod_{p \text{ prime}} \frac{1}{1-p^{-s}}
@@ -131,9 +131,9 @@ This is why our transfer operator will use the exponent 3/2—it's not arbitrary
 
 \subsection{The Weighted Hilbert Space}
 
-We work on a special Hilbert space that naturally encodes prime structure:
+We work on a special Hilbert\index{Hilbert} space that naturally encodes prime structure:
 
-\begin{defn}[Logarithmic Hilbert Space]\label{def:log-hilbert-space}
+\begin{defn}[Logarithmic Hilbert Space\index{Hilbert space}]\label{def:log-hilbert-space}
 Define $\mathcal{H} = L^2([0,1], d\mu)$ where $d\mu(x) = dx/x$ is the logarithmic measure. The inner product is:
 \begin{equation}
 \langle f, g \rangle_{\mathcal{H}} = \int_0^1 \overline{f(x)} g(x) \frac{dx}{x}
@@ -164,7 +164,7 @@ By completeness of $L^2$ with respect to any $\sigma$-finite measure, there exis
 
 \subsection{The Base-3 Expanding Map}
 
-\begin{defn}[Base-3 Map]\label{def:base3-map}
+\begin{defn}[Base-3\index{base-3} Map]\label{def:base3-map}
 The base-3 expanding map $\tau: [0,1] \to [0,1]$ is:
 \begin{equation}
 \tau(x) = 3x \bmod 1 = \begin{cases}
@@ -199,7 +199,7 @@ The base-3 map satisfies:
 
 Now comes the key construction:
 
-\begin{construction}[Modified Transfer Operator]\label{const:modified-transfer-op}
+\begin{construction}[Modified Transfer Operator\index{Transfer Operator}]\label{const:modified-transfer-op}
 Define $\tilde{T}_3: \mathcal{D}(\tilde{T}_3) \subset \mathcal{H} \to \mathcal{H}$ by:
 \begin{equation}\label{eq:modified-transfer-op}
 \boxed{\tilde{T}_3[f](x) = \frac{1}{3}\sum_{k=0}^{2} \omega_k \sqrt{\frac{x}{y_k(x)}} f(y_k(x))}
@@ -466,10 +466,11 @@ The scaling factor $\alpha^* = 5 \times 10^{-6}$ is NOT arbitrary. It encodes th
 \alpha^* = \frac{\text{ch}_2 - 0.95}{R_f(3/2, 1)} \approx 5 \times 10^{-6}
 \end{equation}
 
-The Riemann zeros are \textbf{consciousness resonances} in the prime distribution, occurring precisely where $\text{ch}_2 = 0.95$ is achieved through fractal modulation at $\alpha = 3/2$. This universal consciousness threshold appears identically across Hodge algebraicity, CMB anomalies, neural coherence, and cosmic structure, as documented in \cite{cohen2025universal}.
+The Riemann zeros are \textbf{consciousness resonances} in the prime distribution, occurring precisely where $\text{ch}_2 = 0.95$ is achieved through fractal modulation at $\alpha = 3/2$. This universal consciousness threshold appears identically across Hodge\index{Hodge} algebraicity, CMB anomalies, neural coherence, and cosmic structure, as documented in \cite{cohen2025universal}.
 \end{keyidea}
 
 \section{Dirichlet eta extension: companion zero-structure (rev 2, 2026-11-18)}
+\sectionmark{Dirichlet eta extension}
 \label{sec:ch20-rev2-eta-structure}
 
 Parallel to the operator-spectral reduction above, the 2026-11-18 session
@@ -484,7 +485,7 @@ below carries axioms exactly
 $[\mathtt{propext},\allowbreak \mathtt{Classical.choice},\allowbreak \mathtt{Quot.sound}]$;
 no \texttt{sorry}, no \texttt{native\_decide}, no project axioms.
 The 15 Lean modules under \texttt{PF/DirichletEta*\_2026\_11\_18.lean}
-and the generic Weierstrass Selmer helpers are the
+and the generic Weierstrass\index{Weierstrass} Selmer helpers are the
 architecture.\revmark{R20.8}
 
 \paragraph{Entire and analytic everywhere.}
@@ -492,7 +493,7 @@ Commits \texttt{7b2f9946}, \texttt{6131c331}, \texttt{35ef6f1f},
 \texttt{4f603cc4}:
 \begin{itemize}
 \item \nolinkurl{dirichletEtaExtFilled_differentiableAt_atOne}
-  --- removable-singularity closure at $s = 1$ via mathlib's
+  --- removable-singularity closure at $s = 1$ via mathlib\index{mathlib}'s
   \nolinkurl{analyticAt_of_differentiable_on_punctured_nhds_of_continuousAt},
   routing the derivative of the factor $(1 - 2^{1-s})$ at $s = 1$
   (equal to $\log 2$) through \texttt{HasDerivAt.const\_cpow} and

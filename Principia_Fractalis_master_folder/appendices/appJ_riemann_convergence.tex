@@ -3,7 +3,7 @@
 
 \section*{Overview}
 
-This appendix was absent from Revision 2 until 2026-12-19, when the file and its input line in \texttt{main.tex} were restored from the published edition.\revmark{RJ.1} Its claim to provide the complete mathematical proof of convergence to the critical line referenced in Chapter~\ref{ch:riemann-hypothesis} is \textbf{withdrawn}: that chapter carries the $N \to \infty$ limit as open work in two places, and nothing below closes it.\revmark{RJ.2} What this appendix sets out, as a \textbf{hypothesis}, is the convergence of the truncated transfer operator $\tilde{T}_3|_N$ eigenvalues to the Riemann zeros as $N \to \infty$. The argument proceeds through three main stages: functional analytic framework, eigenvalue convergence, and the bijection with Riemann zeros.
+This appendix was absent from Revision 2 until 2026-12-19, when the file and its input line in \texttt{main.tex} were restored from the published edition.\revmark{RJ.1} Its claim to provide the complete mathematical proof of convergence to the critical line referenced in Chapter~\ref{ch:riemann-hypothesis} is \textbf{withdrawn}: that chapter carries the $N \to \infty$ limit as open work in two places, and nothing below closes it.\revmark{RJ.2} What this appendix sets out, as a \textbf{hypothesis}, is the convergence of the truncated transfer operator $\tilde{T}_3|_N$ eigenvalues to the Riemann\index{Riemann} zeros as $N \to \infty$. The argument proceeds through three main stages: functional analytic framework, eigenvalue convergence, and the bijection with Riemann zeros.
 
 \section{Introduction}
 
@@ -13,7 +13,7 @@ The convergence of the truncated transfer operator $\tilde{T}_3|_N$ eigenvalues 
 
 \subsection{The Hilbert Space Setting}
 
-\begin{definition}[Base Transfer Operator]
+\begin{definition}[Base Transfer Operator\index{Transfer Operator}]
 The transfer operator $\tilde{T}_3$ acts on $L^2([0,1])$ via
 \[
 (\tilde{T}_3 f)(x) = \sum_{j=0}^{2} e^{2\pi i s_3(\lfloor 3^N x \rfloor + j)/3^N} \cdot f\left(\frac{x+j}{3}\right)
@@ -44,7 +44,7 @@ where $I_j = [j/3, (j+1)/3]$ and $\phi_j(x)$ encodes the phase from $s_3$.
 \[
 \int_0^1 \int_0^1 |K(x,y)|^2 \, dx \, dy = 3 < \infty
 \]
-making $\tilde{T}_3$ Hilbert-Schmidt, hence compact. That integral is correct for the kernel displayed in step~1, and the kernel displayed in step~1 is not the kernel of the operator defined above: integrating it against $f$ gives $3^{1/2}\sum_{j} e^{2\pi i \phi_j(x)} \int_{I_j} f(y)\,dy$, which depends on $f$ through three numbers and so has rank at most $3$, whereas the operator evaluates $f$ at the point $(x+j)/3$. Compactness is therefore a \textbf{hypothesis} of this appendix, and it is a hypothesis in the Lean companion too: the theorem asserting it was deleted there on 2026-05-13, and the module family built since concludes compactness of this operator only from a witness that is equivalent to compactness itself.\revmark{RJ.5}
+making $\tilde{T}_3$ Hilbert\index{Hilbert}-Schmidt, hence compact. That integral is correct for the kernel displayed in step~1, and the kernel displayed in step~1 is not the kernel of the operator defined above: integrating it against $f$ gives $3^{1/2}\sum_{j} e^{2\pi i \phi_j(x)} \int_{I_j} f(y)\,dy$, which depends on $f$ through three numbers and so has rank at most $3$, whereas the operator evaluates $f$ at the point $(x+j)/3$. Compactness is therefore a \textbf{hypothesis} of this appendix, and it is a hypothesis in the Lean companion too: the theorem asserting it was deleted there on 2026-05-13, and the module family built since concludes compactness of this operator only from a witness that is equivalent to compactness itself.\revmark{RJ.5}
 \end{proof}
 
 \begin{lemma}[Self-adjointness --- hypothesis]
@@ -94,7 +94,7 @@ The rate below is a \textbf{hypothesis}: steps 1 and 2 of the proof derive $O(3^
 
 \subsection{Spectral Perturbation Theory}
 
-\begin{theorem}[Eigenvalue Convergence Rate --- hypothesis]
+\begin{theorem}[Eigenvalue\index{eigenvalue} Convergence Rate --- hypothesis]
 \label{thm:eigenvalue-convergence}
 The rate below is a \textbf{hypothesis}: it is read off Theorem~\ref{thm:operator-convergence}, which is itself a hypothesis, and the Lean companion's theorem for exactly this rate was deleted on 2026-05-13.\revmark{RJ.7}
 Let $\lambda_k^{(N)}$ be the $k$-th eigenvalue of $\tilde{T}_3|_N$ and $\lambda_k$ the $k$-th eigenvalue of $\tilde{T}_3$. Then
@@ -147,7 +147,7 @@ Let $\psi_k^{(N)}$ and $\psi_k$ be normalized eigenvectors corresponding to $\la
 \end{proposition}
 
 \begin{proof}
-By standard perturbation theory for isolated eigenvalues (Kato's theorem):
+By standard perturbation theory for isolated eigenvalues (Kato\index{Kato}'s theorem):
 
 1. \textbf{Resolvent expansion}: Near an isolated eigenvalue $\lambda_k$,
 \[
@@ -179,7 +179,7 @@ maps eigenvalues to points on the critical line. This fixes no function: every $
 
 \begin{theorem}[Main Bijection Theorem --- hypothesis]
 \label{thm:main-bijection}
-The statement below contains the Riemann Hypothesis: asserting that the non-trivial zeros are exactly the points $1/2 + i \cdot g(\lambda_k)$ places every non-trivial zero on the critical line. It is a \textbf{hypothesis} of this appendix, and the surjectivity half of it is the one hypothesis the Lean companion's RH chain still carries.\revmark{RJ.10}
+The statement below contains the Riemann Hypothesis\index{Riemann Hypothesis}: asserting that the non-trivial zeros are exactly the points $1/2 + i \cdot g(\lambda_k)$ places every non-trivial zero on the critical line. It is a \textbf{hypothesis} of this appendix, and the surjectivity half of it is the one hypothesis the Lean companion's RH chain still carries.\revmark{RJ.10}
 There exists a bijection between:
 \begin{itemize}
 \item The eigenvalues $\{\lambda_k\}_{k=1}^{\infty}$ of $\tilde{T}_3$
@@ -199,7 +199,7 @@ We establish both directions of the correspondence.
 \]
 where $\tilde{T}_3(s)$ incorporates the parameter $s = \sigma + it$.
 
-2. \textbf{Zero correspondence}: By the trace formula (generalizing Selberg's trace formula),
+2. \textbf{Zero correspondence}: By the trace formula (generalizing Selberg\index{Selberg}'s trace formula),
 \[
 \log \Delta(s) = - \sum_{n=1}^{\infty} \frac{1}{n} \text{Tr}(\tilde{T}_3(s)^n)
 \]

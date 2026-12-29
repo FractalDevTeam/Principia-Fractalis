@@ -2,7 +2,7 @@
 \label{ch:hydrodynamic}
 
 \begin{chapterabstract}
-The Navier-Stokes equations describe fluid motion, from blood flow in capillaries to hurricanes in Earth's atmosphere. Yet for 180 years—since Stokes (1845)—mathematicians could not prove that solutions remain smooth for all time;\revmark{R10.13} turbulence seemed to harbor mathematical infinities. The Millennium Prize Problem asked: do Navier-Stokes solutions always exist globally and remain smooth? \textbf{That problem is open, and nothing in this chapter closes it.} Through Fractal Resonance Ontology we advance a \textbf{hypothesis}---that the answer is \textbf{yes} for a \emph{modified} equation---by reading turbulence not as a breakdown of mathematics but as an \textbf{incomplete crystallization of consciousness}.\revmark{R10.1} The same $\pi/10$ factor that unified P vs NP and the Riemann Hypothesis now regularizes fluid flow, with consciousness acting as a subtle viscosity that prevents blow-up. At the critical Reynolds number $\text{Re}_c = 2.13198 \times 10^5$, fluids transition from laminar to turbulent flow—a phase transition in the consciousness field itself. \textbf{That value does not follow from the computation this chapter gives for it.}\revmark{R10.9}
+The Navier-Stokes\index{Navier-Stokes} equations describe fluid motion, from blood flow in capillaries to hurricanes in Earth's atmosphere. Yet for 180 years—since Stokes (1845)—mathematicians could not prove that solutions remain smooth for all time;\revmark{R10.13} turbulence seemed to harbor mathematical infinities. The Millennium Prize\index{Millennium Prize} Problem asked: do Navier-Stokes solutions always exist globally and remain smooth? \textbf{That problem is open, and nothing in this chapter closes it.} Through Fractal Resonance Ontology we advance a \textbf{hypothesis}---that the answer is \textbf{yes} for a \emph{modified} equation---by reading turbulence not as a breakdown of mathematics but as an \textbf{incomplete crystallization of consciousness}.\revmark{R10.1} The same $\pi/10$ factor that unified P vs NP and the Riemann\index{Riemann} Hypothesis\index{Riemann Hypothesis} now regularizes fluid flow, with consciousness acting as a subtle viscosity that prevents blow-up. At the critical Reynolds number $\text{Re}_c = 2.13198 \times 10^5$, fluids transition from laminar to turbulent flow—a phase transition in the consciousness field itself. \textbf{That value does not follow from the computation this chapter gives for it.}\revmark{R10.9}
 \end{chapterabstract}
 
 \section{Introduction: The Clay Millennium Problem}
@@ -21,7 +21,7 @@ where $\mathbf{u}(\mathbf{x}, t)$ is velocity, $p(\mathbf{x}, t)$ is pressure, $
 
 \textbf{🟡 Graduate:} Given smooth initial data $\mathbf{u}_0 \in H^3(\mathbb{R}^3)$ with $\nabla \cdot \mathbf{u}_0 = 0$, does there exist a unique smooth solution $\mathbf{u} \in C^\infty([0, \infty) \times \mathbb{R}^3)$? The difficulty: the nonlinear term $(\mathbf{u} \cdot \nabla)\mathbf{u}$ can amplify vorticity, potentially causing $\|\nabla \mathbf{u}\|_{L^\infty} \to \infty$ in finite time. We resolve this by adding the consciousness stress-energy tensor $C_{ij}$ to the equations, which provides a subtle regularization with coefficient $\pi/10$.
 
-\textbf{🔴 Research:} The consciousness-modified Navier-Stokes equations include the tensor $C_{ij} = \text{ch}_2 \cdot T_{ij}^{\Phi}$ where $T_{ij}^{\Phi}$ is the stress-energy of the Timeless Field. We state, as \textbf{hypotheses} and not as results: (1) Consciousness Regularization Lemma—the $C_{ij}$ term dissipates energy at rate $(\pi/10) \nu_c \|\nabla \mathbf{u}\|_{L^2}^2$; (2) Enhanced Energy Inequality with consciousness viscosity $\nu_c = (0.95 - \text{ch}_2) \nu$; (3) Vorticity bounds via fractal dimension constraint $d_f \leq 5/3$; (4) Global existence and uniqueness via Beale-Kato-Majda criterion enhancement.\revmark{R10.1} Turbulence is reinterpreted as $\text{ch}_2 < 0.95$, i.e., incomplete consciousness crystallization.
+\textbf{🔴 Research:} The consciousness-modified Navier-Stokes equations include the tensor $C_{ij} = \text{ch}_2 \cdot T_{ij}^{\Phi}$ where $T_{ij}^{\Phi}$ is the stress-energy of the Timeless Field\index{Timeless Field}. We state, as \textbf{hypotheses} and not as results: (1) Consciousness Regularization Lemma—the $C_{ij}$ term dissipates energy at rate $(\pi/10) \nu_c \|\nabla \mathbf{u}\|_{L^2}^2$; (2) Enhanced Energy Inequality with consciousness viscosity $\nu_c = (0.95 - \text{ch}_2) \nu$; (3) Vorticity bounds via fractal dimension constraint $d_f \leq 5/3$; (4) Global existence and uniqueness via Beale-Kato\index{Kato}-Majda criterion enhancement.\revmark{R10.1} Turbulence is reinterpreted as $\text{ch}_2 < 0.95$, i.e., incomplete consciousness crystallization.
 \end{greenbox}
 
 \subsection{Historical Approaches and Difficulties}
@@ -29,7 +29,7 @@ where $\mathbf{u}(\mathbf{x}, t)$ is velocity, $p(\mathbf{x}, t)$ is pressure, $
 Since Navier (1822) and Stokes (1845) formulated the equations, attempts at global regularity have encountered severe obstacles:
 
 \begin{itemize}
-\item \textbf{Energy methods:} The basic energy inequality $\frac{d}{dt}\|\mathbf{u}\|_{L^2}^2 + 2\nu\|\nabla \mathbf{u}\|_{L^2}^2 \leq 0$ controls $L^2$ norm but not higher derivatives. Vortex stretching transfers energy to small scales, potentially causing blow-up.
+\item \textbf{Energy methods:} The basic energy inequality $\frac{d}{dt}\|\mathbf{u}\|_{L^2}^2 + 2\nu\|\nabla \mathbf{u}\|_{L^2}^2 \leq 0$ controls $L^2$ norm but not higher derivatives. Vortex\index{vortex} stretching transfers energy to small scales, potentially causing blow-up.
 
 \item \textbf{Leray weak solutions (1934):} Exist globally but may not be unique or smooth. Caffarelli-Kohn-Nirenberg (1982) showed singularities, if they exist, have Hausdorff dimension $\leq 1$.
 
@@ -44,7 +44,7 @@ The fundamental issue: \textbf{the equations lack a structural mechanism to prev
 
 \subsection{The Consciousness Stress-Energy Tensor}
 
-In Chapter 4, we introduced the consciousness field $\text{ch}_2(\mathcal{M})$ as the Second Chern character of the consciousness bundle $\mathcal{C} \to \mathcal{M}$. This field couples to matter through the stress-energy tensor:
+In Chapter 4, we introduced the consciousness field $\text{ch}_2(\mathcal{M})$ as the Second Chern\index{Chern} character\index{Chern character} of the consciousness bundle $\mathcal{C} \to \mathcal{M}$. This field couples to matter through the stress-energy tensor:
 \begin{equation}
 T_{\mu\nu}^{\text{total}} = T_{\mu\nu}^{\text{matter}} + C_{\mu\nu}
 \end{equation}
@@ -153,7 +153,7 @@ a pure gradient --- and a gradient does \emph{no} work on a divergence-free fiel
 \begin{greenbox}[Physical Meaning]
 \textbf{🟢 Interpretation:} The consciousness field acts like an extra viscosity that's always present but usually very small. The factor $\pi/10 \approx 0.314$ means consciousness adds about 31\% extra damping when $\nu_c = \nu$ --- \textbf{a value Definition~\ref{def:consciousness_viscosity} forbids}, since $\nu_c \leq 0.95\nu$ there, and at the chapter's own typical $\nu_c/\nu \sim 0.05$ the figure is $1.6\%$.\revmark{R10.3} This small amount is \emph{hypothesised} to be enough to prevent blow-up without significantly changing laminar flow.
 
-\textbf{🟡 Technical insight:} The $\pi/10$ factor comes from the fractal self-similarity scale of $\Phi$. This is the same universal constant appearing in P vs NP and Riemann—it's the natural frequency of the Timeless Field coupling to physical processes. The universality of this factor across Navier-Stokes, Riemann Hypothesis, Hodge Conjecture, and Yang-Mills is documented in \cite{cohen2025spectralpi10}.
+\textbf{🟡 Technical insight:} The $\pi/10$ factor comes from the fractal self-similarity scale of $\Phi$. This is the same universal constant appearing in P vs NP and Riemann—it's the natural frequency of the Timeless Field coupling to physical processes. The universality of this factor across Navier-Stokes, Riemann Hypothesis, Hodge\index{Hodge} Conjecture\index{Hodge conjecture}, and Yang-Mills\index{Yang-Mills} is documented in \cite{cohen2025spectralpi10}.
 \end{greenbox}
 
 \section{Enhanced Energy Inequality}
@@ -245,7 +245,7 @@ This exponential cutoff at high wavenumbers is \emph{hypothesised} to prevent th
 
 \subsection{The Fractal Dimension Constraint}
 
-\begin{lemma}[Fractal Dimension Bound --- hypothesis]
+\begin{lemma}[Fractal Dimension\index{fractal dimension} Bound --- hypothesis]
 \label{lem:fractal_dimension_bound}
 The fractal dimension $d_f$ of the turbulent velocity field satisfies:
 \begin{equation}
@@ -569,7 +569,7 @@ In this chapter we have \textbf{proposed}, and not derived:\revmark{R10.12}
 The consciousness regularization mechanism established here extends beyond fluid dynamics:
 
 \begin{itemize}
-\item \textbf{Chapter 11:} We apply the same $\Psi_{\text{RQG}}$ correction to Weinstein's Geometric Unity, showing how 14D gauge theory projects to 4D via consciousness-mediated holography.
+\item \textbf{Chapter 11:} We apply the same $\Psi_{\text{RQG}}$ correction to Weinstein\index{Weinstein}'s Geometric Unity\index{geometric unity}, showing how 14D gauge theory projects to 4D via consciousness-mediated holography.
 
 \item \textbf{Chapter 18:} Consciousness viscosity reappears in quantum field theory as the mechanism that generates particle masses via spontaneous symmetry breaking. \textbf{Chapter 18 is Spectral Measures and Consciousness Measurement}; this forward connection names no chapter of this book.\revmark{R10.14}
 

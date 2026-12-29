@@ -14,8 +14,8 @@ and the computational verification protocols (Chapter~\ref{ch:verification}).
 the Principia Fractalis framework is best read as one unified claim
 rather than seventy-eight independent attacks.
 \item \emph{Level 2:} The five \emph{antecedents} on which the
-framework rests (Timeless Field substrate; $\alpha$-rigidity
-skeleton; Perelman anchor; IBM empirical anchor; the 143-problem
+framework rests (Timeless Field\index{Timeless Field} substrate; $\alpha$-rigidity
+skeleton; Perelman\index{Perelman} anchor; IBM empirical anchor; the 143-problem
 universal coherence) and the twenty-five \emph{consequences} they
 determine.
 \item \emph{Level 3:} The machine-checked statement of the
@@ -64,7 +64,7 @@ single implication
 At the time of writing, the Principia Fractalis Lean codebase
 records \emph{eighty-one axiom-free attack landings} across the
 six unsolved Clay axes and the seventh (Perelman) anchor, plus
-cosmology, consciousness, Weinstein-GU rescue, and counter-rotating
+cosmology, consciousness, Weinstein\index{Weinstein}-GU rescue, and counter-rotating
 vortex content. The meta-theorem of
 \S\ref{sec:substrate-meta-theorem} is the file
 \begin{center}
@@ -83,7 +83,7 @@ the end of this chapter.\revmark{R34.16} Zero project
 axioms; the substrate theorem depends only on Lean's three
 foundational axioms \texttt{propext},
 \texttt{Classical.choice}, \texttt{Quot.sound} (i.e.\ what every
-mathlib-style theorem depends on).
+mathlib\index{mathlib}-style theorem depends on).
 \end{keyidea}
 
 The remainder of this chapter is organised as follows.
@@ -217,8 +217,8 @@ clarity, but they are bundled as a single typed Prop
 
 \begin{description}
 \item[\textnormal{(C1) Riemann Hypothesis.}]
-$\alpha_{\text{RH}} = 3/2$, and the four Hilbert-P\'olya
-formulations~--- Berry-Keating; Connes' adelic; Bost-Connes;
+$\alpha_{\text{RH}} = 3/2$, and the four Hilbert\index{Hilbert}-P\'olya
+formulations~--- Berry-Keating; Connes\index{Connes}' adelic; Bost-Connes;
 the framework's $T_3^{\text{sym}}$~--- collapse to one at the
 mathlib-API granularity. Lean witness:
 \texttt{Hilbert\allowbreak{}Polya\allowbreak{}Identification\allowbreak{}Precise.hilbert\_\allowbreak{}polya\_\allowbreak{}implies\_\allowbreak{}RH}.
@@ -272,7 +272,7 @@ this corpus's own
 Rank-$\ge 1$ on
 $E_{91.\text{a}1}, E_{102.\text{a}1}, E_{131.\text{a}1},
 E_{141.\text{a}1}, E_{80.\text{b}}$ via explicit multi-smul
-non-torsion witnesses, no Heegner machinery, no Gross-Zagier
+non-torsion witnesses, no Heegner\index{Heegner} machinery, no Gross-Zagier
 conditional.  These advance the \emph{algebraic} side only; the
 Clay BSD equality (analytic rank = algebraic rank) remains open.
 
@@ -283,7 +283,7 @@ on the trivial datum (Wave~58 cascade). Lean witness:
 \texttt{NSSmoothness\allowbreak{}Proof\allowbreak{}Attempt\allowbreak{}Via\allowbreak{}Alpha\allowbreak{}Rigidity.ns\_\allowbreak{}smoothness\_\allowbreak{}composite\_\allowbreak{}substrate\_\allowbreak{}discharge}.
 Scope: lifting to literal Clay requires the named
 $\nabla u$ mathlib gap; substrate composite is axiom-free
-under Fujita-Kato hypothesis.
+under Fujita\index{Fujita}-Kato\index{Kato} hypothesis.
 
 \emph{Rev 2 addition (2026-11-10): the previously-named
 \pfname{VortexStretchingBoundedHypothesis} is discharged at
@@ -291,17 +291,17 @@ every Galerkin truncation $n$ on the three-axiom bar.} File
 \texttt{PF/\allowbreak{}NS3DVortexStretchingBoundedDischarge.lean},
 commit \texttt{909d944f}.  Remaining Clay bar: Route A three-item
 ordered chain (Young for $L^1 \star L^2 \to L^2$ first;
-Schwartz dense in $L^2$ via mollification; Galerkin $\to$ weak
+Schwartz\index{Schwartz} dense in $L^2$ via mollification; Galerkin $\to$ weak
 formulation).
 
 \item[\textnormal{(C5) Hodge conjecture.}]
-The typed Clay-Hodge statement is discharged on the
+The typed Clay-Hodge\index{Hodge} statement is discharged on the
 general-surface substrate encoding (with multi-substrate
 extension to K3, abelian, CY3 (2,2), CY4 (1,1)/(2,2)/(3,3)
 slices). Lean witness:
 \texttt{Voisin2007General\allowbreak{}Quintic\allowbreak{}Precision.hodge\_\allowbreak{}clay\_\allowbreak{}gap\_\allowbreak{}isolated\_\allowbreak{}to\_\allowbreak{}voisin\_\allowbreak{}2007}.
 Scope: codim~$\ge 2$ on the general smooth quintic
-outside the Dwork locus remains the named Voisin~2007
+outside the Dwork locus remains the named Voisin\index{Voisin}~2007
 obstruction.
 
 \item[\textnormal{(C6) P vs NP.}]
@@ -619,7 +619,7 @@ joint energy-like quantity. Lean witness:
 
 \begin{description}
 \item[\textnormal{(C13) Decoherence threshold $\text{ch}_2 = 19/20 = 0.95$.}]
-The second Chern character at the crystallisation threshold is
+The second Chern\index{Chern} character\index{Chern character} at the crystallisation threshold is
 \emph{exactly} $19/20$. Lean witness:
 \texttt{Quantum\allowbreak{}Classical\allowbreak{}Decoherence\allowbreak{}Threshold.threshold\_\allowbreak{}ch2\_\allowbreak{}eq\_\allowbreak{}zero\_\allowbreak{}point\_\allowbreak{}95}.
 
@@ -643,7 +643,7 @@ IIT integrated-information parameter $\Phi_{\text{IIT}}$
 The eleven-field bundle including
 $|\Psi_{\text{RQG}}|^2 = \text{ch}_2 = 0.95$, the holographic
 projection $\mathbb{R}^{13} \to \mathbb{R}^4$, and the rest
-of the Geometric Unity rescue (Appendix~\ref{app:weinstein}).
+of the Geometric Unity\index{geometric unity} rescue (Appendix~\ref{app:weinstein}).
 Lean witness:
 \texttt{Weinstein\allowbreak{}GUResonant\allowbreak{}Rescue.weinstein\_\allowbreak{}GU\_\allowbreak{}rescued\_\allowbreak{}capstone}.
 
@@ -1802,7 +1802,7 @@ substrate-rigidity.
 maximum quantum-computer speedup gap
 $\Delta_{QC} = \pi/(10\alpha_P) - \pi/(10\alpha_{NP}) \approx 0.054$,
 giving $1/\Delta_{QC} \approx 18.5\times$ (testable on IBM cloud
-$\le 127$ qubits via Shor scan; corrects manuscript Ch~7 line~203
+$\le 127$ qubits via Shor\index{Shor} scan; corrects manuscript Ch~7 line~203
 propagation error).
 
 \item \texttt{Minimal\allowbreak{}Rigidity\allowbreak{}Forces\allowbreak{}Consciousness\allowbreak{}Quantification} ---
@@ -2080,7 +2080,7 @@ r102--r112 established, kernel-only and with zero project axioms, that the
 substrate UHF $C^*$-algebra $\mathcal{T}_\infty = M_{3^\infty}$ carries a
 canonical \emph{faithful} tracial state (\texttt{UHF\_trace\_faithful})
 and is $C^*$-simple (\nolinkurl{substrate_completion_simple_unconditional},
-the Glimm 1960 theorem), via a formalized trace-preserving conditional
+the Glimm\index{Glimm} 1960 theorem), via a formalized trace-preserving conditional
 expectation. This closes what had previously been a named residual
 (\pfname{SubstrateUHFCompletionPositiveFaithfulnessSubstrateConjecture})
 and is documented in full in Chapter~\ref{ch:timeless-field} and the
@@ -2158,7 +2158,7 @@ and Alp\"oge landed a Lean-verified Euler blow-up proof on
 Lean-formalized the Navier--Stokes and Euler blow-up results on
 2026-09-08~\cite{openai2026navierstokes,openai2026navierstokeslean}
 in the \nolinkurl{openai/NavierStokesAndEuler} repository
-(Lean 4.34.0-rc2, mathlib). The Clay Institute's formal prize review
+(Lean 4\index{Lean 4}.34.0-rc2, mathlib). The Clay Institute's formal prize review
 is deliberately unhurried and OpenAI declined to claim the prize on
 the basis that the formalized statements address the (C)/(D)
 alternatives rather than the primary Clay conjecture; those are

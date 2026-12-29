@@ -2,7 +2,7 @@
 \label{ch:complex}
 
 \begin{chapterobjectives}
-\textbf{Prerequisites:} Chapter 1 (Numbers and Base-3 Arithmetic), multivariable calculus
+\textbf{Prerequisites:} Chapter 1 (Numbers and Base-3\index{base-3} Arithmetic), multivariable calculus
 
 \textbf{What you'll learn:}
 \begin{itemize}
@@ -13,7 +13,7 @@
 
 \textbf{Why this matters:} This chapter establishes the exact analytic
 framework used in all downstream chapters, particularly the P vs NP monodromy
-arguments (Chapter~\ref{ch:p-vs-np}) and the Riemann Hypothesis
+arguments (Chapter~\ref{ch:p-vs-np}) and the Riemann\index{Riemann} Hypothesis\index{Riemann Hypothesis}
 (Chapter~\ref{ch:riemann-hypothesis}). Every definition, theorem and label here
 is referenced later. The result the framework builds on is
 Corollary~\ref{cor:Li-monodromy}: the monodromy of $\Li_s$ about $z = 1$ is
@@ -173,7 +173,7 @@ Section~\ref{sec:polylogarithms} depend.\revmark{R2.6}
 Let $f$ be holomorphic on a domain $U \subset \C$ and $z_0 \in U$. A \textbf{germ} at $z_0$ is an equivalence class of pairs $(V, g)$ where $z_0 \in V \subset U$ is open, $g$ is holomorphic on $V$, and two pairs $(V_1, g_1)$, $(V_2, g_2)$ are equivalent if $g_1 = g_2$ on some neighborhood of $z_0$.
 \end{definition}
 
-\begin{definition}[Analytic Continuation Along a Path]\index{analytic continuation}\label{def:analytic-continuation}
+\begin{definition}[Analytic Continuation\index{analytic continuation} Along a Path]\index{analytic continuation}\label{def:analytic-continuation}
 Given a continuous path $\gamma: [0,1] \to \C$ and a germ of $f$ at $\gamma(0)$, an \textbf{analytic continuation of $f$ along $\gamma$} is a family of germs $\{(V_t, f_t)\}_{t \in [0,1]}$ such that:
 \begin{enumerate}
 \item $f_0$ agrees with the germ of $f$ at $\gamma(0)$
@@ -298,7 +298,7 @@ hypothesis of Theorem~\ref{thm:Li-expansion}.\revmark{R2.2}
 \section{Polylogarithms and Jonquières Expansion}
 \label{sec:polylogarithms}
 
-The polylogarithm $\Li_s(z)$ is essential for understanding the singularity structure of Dirichlet series near $z = 1$.
+The polylogarithm $\Li_s(z)$ is essential for understanding the singularity structure of Dirichlet\index{Dirichlet} series near $z = 1$.
 
 \subsection{Definition and Integral Representation}
 
@@ -412,7 +412,7 @@ Let $\sum_{n=1}^{\infty} f_n$ be a series of holomorphic functions on a domain $
 \end{lemma}
 
 \begin{proof}
-Uniform convergence on compact sets implies uniform convergence on contours, which justifies interchange of summation and integration by the Weierstrass M-test. Holomorphicity follows from Morera's theorem (Theorem~\ref{thm:morera}). Termwise differentiation follows from Cauchy's formula for derivatives (Corollary~\ref{cor:CIF-derivatives}).
+Uniform convergence on compact sets implies uniform convergence on contours, which justifies interchange of summation and integration by the Weierstrass\index{Weierstrass} M-test. Holomorphicity follows from Morera's theorem (Theorem~\ref{thm:morera}). Termwise differentiation follows from Cauchy's formula for derivatives (Corollary~\ref{cor:CIF-derivatives}).
 \end{proof}
 
 \subsection{Abel's Theorem}

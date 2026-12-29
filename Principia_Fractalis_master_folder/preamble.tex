@@ -7,7 +7,11 @@
 % ============================================
 
 % Page layout and formatting
-\usepackage[letterpaper,margin=1in,includefoot]{geometry}
+% headheight: fancyhdr needs >= 13.59999pt for this book's running head and
+% geometry was allocating 12pt, which emitted 96 warnings per build. Told to
+% geometry rather than set by hand afterwards, so the page layout is computed
+% around the right figure instead of disagreeing with it.
+\usepackage[letterpaper,margin=1in,includefoot,headheight=14pt]{geometry}
 \usepackage{fancyhdr}
 \usepackage{setspace}
 
