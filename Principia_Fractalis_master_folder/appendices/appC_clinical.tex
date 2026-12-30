@@ -240,6 +240,16 @@ def compute_ch2(W):
 
 The statistic the listing above computes cannot enter any band but the lowest. Its \texttt{F} is antisymmetric for every real spectrum --- the numerator $\Lambda_i - \Lambda_j$ changes sign under exchange and the denominator does not --- so $\operatorname{Tr}(F F) = -\lVert F\rVert^2 \leq 0$, and the logistic map then returns at most $1/(1+e^{5}) = 0.0067$.\revmark{RC.1}
 
+The obvious repair --- tracing $F F^{\mathsf{T}}$ instead, which is $+\lVert F\rVert^2$ --- has
+been run on this listing and is \emph{not} sufficient, for a reason that has nothing to do
+with the sign. On a rank-one connectivity matrix, the case of perfect coherence across all
+channels, the positive-spectrum filter retains a single eigenvalue, so \texttt{n < 2} and
+the function returns its degenerate $0.0$: maximal coherence classifies as coma under either
+sign. What the construction measures is the \emph{spread} of the positive spectrum, and
+maximal coherence has no spread. Changing the sign would also saturate the logistic map at
+a mean off-diagonal coherence near $0.5$, leaving a usable range of roughly $0.1$ to $0.4$.
+The algorithm is therefore left as published rather than half-repaired.\revmark{RC.9}
+
 \begin{table}[h]
 \centering
 \begin{tabular}{lcc}

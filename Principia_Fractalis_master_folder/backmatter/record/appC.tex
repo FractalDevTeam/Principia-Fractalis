@@ -286,3 +286,59 @@ three upper bands are unreachable by the computation as written rather than reco
 and that no action in the table should be taken on a ch$_2$ value. No row, range or action
 is altered: the arithmetic defect is RC.1's and the algorithm remains unchanged pending the
 author's decision on the sign, so the table is marked rather than rewritten.
+
+\subsection*{RC.9 --- the one-character repair was run, and it is not the repair}
+
+\textbf{The standing disposition.} RC.1 proves this appendix's \texttt{compute\_ch2} cannot
+leave the lowest band, and the project's own note recorded the remedy as a sign ---
+$\operatorname{Tr}(F F^{\mathsf{T}})$ rather than $\operatorname{Tr}(F F)$ --- deliberately
+not applied, because altering a clinical computation is the author's call and because every
+band would need re-deriving.
+
+\textbf{What was done.} The sign was applied in a scratch copy and the listing was run
+unmodified in every other respect, on $19$-channel connectivity matrices --- this
+appendix's own montage --- at a range of mean off-diagonal coherence. Measured rather than
+reasoned about:
+
+\begin{center}
+\begin{tabular}{lcc}
+\hline
+\textbf{Input} & $\operatorname{Tr}(F F)$ & $\operatorname{Tr}(F F^{\mathsf{T}})$ \\
+\hline
+identity (no coupling)      & $0.0067$ & $0.0067$ \\
+coherence $\rho = 0.1$      & $0.0008$ & $0.0525$ \\
+coherence $\rho = 0.3$      & $0.0000$ & $0.7883$ \\
+coherence $\rho = 0.5$      & $0.0000$ & $0.9999$ \\
+coherence $\rho = 0.9$      & $0.0000$ & $1.0000$ \\
+all-ones (total coherence)  & $0.0000$ & $0.0000$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Three findings, and the third decides it.} The sign is \emph{necessary}: it takes
+the output range from width $0.0067$ to width $1$. It is \emph{not sufficient}: with
+$\text{raw} = \lVert F\rVert^2/(8\pi^2)$ reaching $8.57$ on this input and a logistic gain
+of $10$, the map saturates past $\text{raw} \approx 1.2$, so every coherence above
+$\rho \approx 0.5$ reads \emph{fully conscious} and the usable range is roughly $0.1$ to
+$0.4$. And the deciding one: \textbf{total coherence returns $0$ under both signs.} An
+all-ones matrix has rank one, the positive-spectrum filter keeps a single eigenvalue,
+\texttt{n < 2} holds, and the function returns its degenerate $0.0$. A perfectly coherent
+brain classifies as coma whichever product is traced.
+
+That last fact is structural. The construction measures the \emph{spread} of the positive
+spectrum; maximal coherence has no spread. No choice of sign addresses it, and a statistic
+read as increasing in coherence cannot vanish at maximal coherence.
+
+\textbf{Disposition: the algorithm is left exactly as published.} Applying the sign alone
+would replace a classifier that is obviously broken --- every patient in the bottom band,
+which RC.1 states on the page --- with one that is plausibly broken, agreeing with
+expectation across the mid-range and failing at the extreme that matters most. For a
+clinical computation that is the worse of the two, and it is not a change to make on
+arithmetic grounds alone.
+
+\textbf{Removal condition}, now specific rather than ``needs clinical input'': a repair must
+supply all three of (i) a traced product that is non-negative, (ii) a normalisation whose
+logistic argument does not saturate across the physiological range of the input, and
+(iii) a defined value at rank-one and near-rank-one spectra, where the present degenerate
+branch returns $0$. Bands re-derived against whatever that construction turns out to be,
+and the four actions of the interpretation table revisited against them.
