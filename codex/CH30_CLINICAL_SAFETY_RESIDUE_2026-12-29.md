@@ -63,6 +63,17 @@ matching `*consciousness_dataset*`. The cited address
 LaTeX prose. Acer session memory of 2026-06-01 already recorded
 "847-patient cohort (Ch 30 ch_2 = 97.3%) NOT in-repo".
 
+**[self]** Scope of that negative, stated so it is not over-read. The sweeps covered both
+machines' home directories, every PF clone, and `/mnt/d` — i.e. everywhere project data
+lives. To close the one gap that left, a targeted search for `*eeg_consciousness*` and
+`*consciousness_dataset*` was run on 2026-12-29 across every accessible Legion volume
+(`D: E: G: I:` and the whole of `C:\Users\psolo`, depth 5): **no match**. An exhaustive
+walk of all seven mounted volumes was attempted and abandoned — it exhausted memory twice
+and is not load-bearing. A dataset sitting unreferenced on some external disk would change
+nothing: the book cites a repository path that does not exist (§1.2), the published
+pipeline cannot produce the published figures whatever it is fed (§1.1), and nothing was
+ever committed (§1.3).
+
 ### 1.3 Git history: nothing was removed, because nothing was ever there
 
 **[swept, spot-checked]** Across 48 git repositories on both machines, the number of paths
