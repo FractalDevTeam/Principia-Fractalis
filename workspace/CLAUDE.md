@@ -33,7 +33,7 @@ Defined in `frontmatter/howto.tex` and `frontmatter/prologue.tex`:
 
 ---
 
-## Provenance lives in `Papers/` -- read it before any absence claim
+## Absence claims: search where a thing would be DEFINED, not where it is used
 
 **The papers came before the book.** *The Timeless Field --- The Fractal Resonance
 Ontology* was deposited 2025-04-06; eleven more followed inside that year. The external
@@ -67,6 +67,45 @@ paper's posture is usually the correct one, and the repair is to **import its wo
 rather than draft new wording. The author has written the careful version already; the
 recurring defect in this corpus is that it did not propagate to the page where a reader
 meets the claim.
+
+### The operational test
+
+That same day produced a third wrong absence claim, and it was not about the papers at all:
+*"nothing in this book states what `ch_2 = 0` denotes"*, written after searching ch30, ch31,
+ch32 and the consciousness papers. The answer is in **ch04**, where the K-theory is
+constructed: the Chern character is the natural map `K_0 -> H^even`,
+`K_0(T_inf) = Z[1/3]` classifies projections, and the normalised dimension at level `k`
+runs over `{0, 3^-k, 2*3^-k, ..., 1}`. Zero is the class of the zero projection -- no
+subspace at all -- and the least non-zero value is `3^-k`. The floor was never undefined.
+
+The three failures share one shape. **The search went to where the thing is USED, not to
+where it would be DEFINED.** Cohort provenance is not in the clinical chapter but in the
+paper citing it. Benchmark citations are not in `bibliography.bib` but in the paper's own
+bibliography. The floor of a K-theoretic invariant is not in the chapters applying the index
+but in the chapter constructing the K-theory.
+
+So, before writing that anything is absent, unsupported, undefined, missing or fabricated:
+
+1. **Ask where it would live if it existed**, and search there first. "Where is this used?"
+   is a different question and answers nothing about existence.
+2. **Name both lists in the finding** -- the layers searched and the layers not searched.
+   A finding that cannot name what it skipped is not finished. The candidate layers are
+   `Papers/`, **every** chapter rather than the topical ones, `PF_Lean4_Code/PF/` (the Lean
+   frequently defines what the prose assumes), `codex/`, `backmatter/record/`, git history,
+   and the Acer's non-repo trees.
+3. **Prefer "I did not find it in X, Y, Z" to "it does not exist."** The first is a
+   measurement; the second is a claim about the whole corpus, and three times out of three
+   that claim was false.
+
+### The author's standing position
+
+*"Nothing I put there was fake."* Treat this as the prior, because it keeps being borne
+out: the 847 cohort was flanked against five correctly-cited published benchmarks, the
+"real EEG data" was a genuine third-party PhysioNet recording honestly reported at 12
+epochs and 0.0% sensitivity, and the `ch_2` floor was defined in ch04 all along. What is
+actually wrong in this corpus is almost never invented content. It is **a vetted correction
+that did not propagate** -- so when something looks fabricated, find the withdrawal, then
+look earlier and in the layer you have not opened.
 
 ---
 
