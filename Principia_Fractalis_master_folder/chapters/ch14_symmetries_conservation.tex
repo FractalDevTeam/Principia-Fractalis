@@ -34,10 +34,18 @@ sides written covariantly:\revmark{R14.1}
 \begin{equation}
 G_{\mu\nu} + \Lambda_{\text{eff}}(\mathcal{C}) g_{\mu\nu} = 8\pi G \left( T_{\mu\nu} + C_{\mu\nu} \right)
 \end{equation}
-are not arbitrary. They are not \textit{required} by symmetry principles either:
-no derivation of them exists in this book or in the machine-checked corpus, and
-Chapter \ref{ch:field-equations} states them as postulates.\revmark{R14.2} This
-chapter explores those principles and their consequences.
+are not arbitrary. They are not \textit{required} by symmetry principles either ---
+but the earlier wording here, that no derivation of them exists in this book or in the
+machine-checked corpus and that Chapter~\ref{ch:field-equations} states them as postulates,
+is withdrawn. That chapter \emph{derives} them: it writes the action
+$S_{\text{EH}} + S_{\text{matter}} + S_{\text{YM}} + S_{\text{consciousness}}$ and varies it
+with respect to $g_{\mu\nu}$ to obtain exactly the equation displayed above, and
+\nolinkurl{PF/LambdaEffFromAction.lean} carries the same variation. What symmetry does not
+fix is the \emph{choice} of $S_{\text{consciousness}}$: the Einstein--Hilbert, matter and
+Yang--Mills terms are standard, the consciousness term is posited, and so the field
+equations follow from an action that is itself a modelling decision rather than a
+consequence of invariance.\revmark{R14.2} This chapter explores those principles and their
+consequences.
 
 \section{Diffeomorphism Invariance}
 
@@ -819,8 +827,12 @@ untested: the chapter derives nothing about T, its only candidate T-violating
 term vanishes identically, and locality --- which the CPT theorem needs --- is
 what $\Lambda_{\text{eff}}$ gives up
 \item Spontaneous symmetry breaking in the early universe is
-\textbf{conditional} on a potential this book has not written down; the one
-displayed here has its only minimum at zero for every $\lambda > 0$
+\textbf{conditional} on a potential other than the one displayed in this chapter, whose only
+minimum is at zero for every $\lambda > 0$. The claim that this book has not written such a
+potential down is withdrawn: Chapter~\ref{ch:early-universe} gives
+$V(\mathcal{C}) = \tfrac{\lambda}{4}(\mathcal{C}^2 - v^2)^2$ with
+$\langle\mathcal{C}\rangle = v \neq 0$ below the critical temperature. What is unresolved is
+that the two potentials differ in form and the book does not reconcile them
 \item Scale invariance in the massless limit gives $C^\mu_\mu = 0$, which is
 necessary for conformal invariance and not sufficient
 \end{itemize}
