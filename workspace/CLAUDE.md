@@ -97,15 +97,35 @@ So, before writing that anything is absent, unsupported, undefined, missing or f
    measurement; the second is a claim about the whole corpus, and three times out of three
    that claim was false.
 
-### The author's standing position
+### When in doubt, you are wrong
 
-*"Nothing I put there was fake."* Treat this as the prior, because it keeps being borne
-out: the 847 cohort was flanked against five correctly-cited published benchmarks, the
-"real EEG data" was a genuine third-party PhysioNet recording honestly reported at 12
-epochs and 0.0% sensitivity, and the `ch_2` floor was defined in ch04 all along. What is
-actually wrong in this corpus is almost never invented content. It is **a vetted correction
-that did not propagate** -- so when something looks fabricated, find the withdrawal, then
-look earlier and in the layer you have not opened.
+Pablo's words, 2026-12-29, after the fourth wrong finding of one session: *"these are all
+your mistakes when in doubt you are wrong."* This is not a disposition to weigh. It is the
+governing prior, and it fires **before** a sweep rather than after it.
+
+The record it was issued on, one session, four for four -- every one a confident claim that
+the book lacked something, every one false:
+
+| Claimed missing | Where it actually was |
+|---|---|
+| the 847-patient cohort's backing | `Papers/` -- flanked against five correctly-cited benchmarks |
+| the book's benchmark citations | `Papers/` -- the paper's own bibliography |
+| any definition of `ch_2 = 0` | **ch04**, where the K-theory is constructed |
+| the research-ethics statement | **`frontmatter/preface.tex`**, section "On misuse" |
+
+The fourth is the clearest. The sweep searched clinical-trial vocabulary -- IRB, Helsinki,
+HIPAA, consent, registration -- and the statement is written in moral vocabulary: *"a person
+in a vegetative state at `ch_2 = 0.20` has precisely the dignity of a person at
+`ch_2 = 0.98`."* A keyword sweep cannot see a subject it has not named, and four of them in
+one day could not.
+
+So, operationally: **a conflict between what you have measured and what the book says is
+evidence against your reading first.** Re-read before reporting. Report what you looked at,
+not what you concluded about the corpus. And never write that the author invented something
+-- *"nothing I put there was fake"* has held every time it has been tested. What is actually
+wrong here is almost never invented content; it is **a vetted correction that did not
+propagate**. When something looks fabricated, find the withdrawal, then look earlier, and in
+the layer you have not opened.
 
 ---
 
