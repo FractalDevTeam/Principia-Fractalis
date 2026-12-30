@@ -136,6 +136,68 @@ credited as written:
 
 Computability of the formula is a real result. It is not a validation study.
 
+### 1.6 THE PAPERS LAYER — read after the author's correction, and it changes the finding
+
+Everything in §1.1-1.5 was measured without reading `Papers/`. The author's correction on
+2026-12-29 was "the dataset was not ours — read the other papers, we did not make this up."
+He is right, and the sections above were framed wrongly. What the papers actually contain:
+
+**The published-benchmark anchoring is real, extensive and exact.** `Papers/
+principia_fractalis_millennium_problems_2026-07-06.tex:1261` ("Match 3") flanks the figure
+against the DoC literature with PMIDs. Three spot-checks against PubMed on 2026-12-29, all
+**exact**:
+
+| Cited as | Actual |
+|---|---|
+| "AUC ~ 0.77 on n = 327 across two centres" (Engemann 2018, PMID 30285102) | 327 recordings, 148 UWS + 179 MCS, Paris Pitie-Salpetriere + Liege, predictive AUC ~0.77 |
+| "100% sens / 100% spec on the benchmark population and 94.7% sensitivity for MCS detection in n=81 DoC patients" (Casarotto 2016, PMID 27717082) | 100% sens and spec on a 150-subject benchmark; 94.7% MCS sensitivity; 38 MCS + 43 VS = 81 |
+| "15% (16/104) covert-consciousness rate" (Claassen 2019, PMID 31242361) | 16 of 104 unresponsive patients (15%) |
+
+Also cited correctly in the same passage: Casali 2013 (PMID 23946194), Comolatti 2019
+(PMID 31133480), Casarotto 2024 (PMID 38440949), Schnakers 2009 (PMID 19622138, the 41%),
+Sitt 2014, Giacino 2014. This is a competent literature review and none of it is invented.
+
+**The papers never claim the 847 as the authors' own measurement.** A grep of every paper
+in `Papers/from_academia/` returns **no** instance of 847, 97.3% with a cohort, "7 medical
+centers" or "2015-2024". The only place the figure appears outside the book is the
+millennium-problems paper, which marks it, repeatedly and unprompted:
+
+> "External peer-reviewed publication of the specific 847-patient analysis is pending; the
+> figure is presented here as the substrate's standing book-documented claim flanked
+> against the published-benchmark range below."
+
+> "Independent peer-reviewed clinical validation of the specific 847-patient retrospective
+> analysis is forward-runnable and is not part of this paper's substantive claims; the
+> substrate is not claiming independent external validation of the analysis at the time of
+> this submission."
+
+> "the substrate makes no clinical-decision-grade claims in this paper, and any application
+> to medical decisions requires prior independent peer-reviewed clinical validation."
+
+and it enumerates exactly what release would require: "(i) raw EEG corpus, (ii) the c_2
+signal-processing pipeline source, (iii) per-patient c_2 values with CRS-R labels,
+(iv) partner-institution IRB approval, on PhysioNet or equivalent open-data repository."
+
+The same paper applies that discipline elsewhere without being asked: it flags Matches
+11-13 as one catalogue rather than three independent detections, records the Redinbaugh
+14.1 Hz prediction as **not** corroborated (observed ~50 Hz gamma), and marks the S_8
+growth-suppression `k = 0.5` as a one-parameter fit. That is referee-grade self-criticism.
+
+**"Real EEG data" meant PhysioNet, and was reported honestly.**
+`Papers/from_academia/consciousness_detection_report.tex`, dated 2025-07-19, is the source
+of the appH figure. Its abstract says "using real EEG data" — and the real data is the
+PhysioNet Sleep-EDF recording, a genuine third-party public dataset. The report states its
+own result plainly in its results table: **12 epochs, mean ch_2 = 0.7984 +/- 0.0305, 0
+above threshold, sensitivity 0.0%** — and lists "expand validation across larger datasets
+including coma and anesthesia states" under *Future Directions*. Nothing in it is
+overstated. `RH.1` and this report agree exactly.
+
+**So the defect is not invention. It is that Chapter 30 states as a completed study what
+every paper carefully marks as pending.** The correct posture exists, in the author's own
+prose, and never reached the chapter. That is the same propagation failure as every other
+defect in this revision, and it has the same remedy: import the wording that already
+exists rather than draft new wording.
+
 ---
 
 ## 2. What the manuscript already discloses — so the residue is narrow
@@ -292,6 +354,14 @@ Recorded because a residue document that misstates its own evidence is worse tha
   its own closing line "It is NOT committed." That was true the day it was written;
   `git ls-files` confirms it is tracked now. The record survived. What failed was the
   queue, not the preservation.
+- **The largest one.** §1.1-1.5 were written without reading `Papers/` at all — four
+  sweeps covered code, data, git history and `codex/`, and none covered the twelve papers.
+  On that incomplete basis this file reported that the chapter "arrived fully formed" with
+  nothing behind it, which reads as a finding of invention. It is not one. The papers carry
+  an exact, PMID-verified benchmark layer and state the 847 analysis as pending in three
+  separate places (§1.6). The author's own standing note is that the papers came before the
+  book; this is the second time in one session that a conclusion was reached before that
+  layer was read, and the correct reading order is papers first.
 
 ---
 
@@ -303,9 +373,24 @@ where a reader meets the claim. R-4 has one right answer and does not depend on 
 decision about the cohort. R-5 and R-7 are the 2026-10-08 safety finding, re-opened here.
 R-6 and R-8 are single-line fixes elsewhere in the corpus.
 
-Whether Chapter 30 and Appendix C can stand as validation studies at all is **authorial and
-Pablo-only** — it is a material scope change to a published chapter, and this document does
-not presume it. What this document fixes is that the finding is on a dated instrument again
-instead of only in an October ledger that every subsequent campaign read past.
+**The remedy indicated by §1.6 is import, not invention.** The millennium-problems paper
+already states the correct posture in the author's own words — the analysis is
+book-documented and pending external publication, it is not an independent validation, no
+clinical-decision-grade claim is made, and medical application requires prior peer-reviewed
+validation. Chapter 30 says none of this. The repair is to carry that posture into the
+chapter at the four unmarked sites (R-1, R-2, R-3) rather than to draft fresh language, and
+to let the published-benchmark range the paper assembled — Schnakers 41%, Engemann AUC 0.77
+on n=327, Casarotto PCI on n=81, Claassen 16/104 — stand where the chapter currently
+asserts a result of its own.
+
+Two things are not settled by that and remain open on their own merits. First, ch34's proof
+that the published pipeline cannot exceed zero (§1.1) is independent of provenance: it is a
+defect in the printed computation, not in the data, and it is why R-1 cannot be resolved by
+a scope note alone. Second, a chapter that presents a completed human-subjects retrospective
+needs the documentation named in R-5 or needs to stop presenting one.
+
+Whether Chapter 30 and Appendix C are reframed to the papers' posture or restructured
+further is **authorial and Pablo-only** — it is a material change to a published chapter,
+and this document does not presume it.
 
 No manuscript line was changed in writing this file.
