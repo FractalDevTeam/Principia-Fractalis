@@ -9956,11 +9956,18 @@ machine-checked corpus; Chapter \ref{ch:field-equations} states them, boxed, as
 a definition. The sentence promises that the chapter will exhibit the
 requirement, and the chapter never returns to it.
 
-\textbf{Disposition.} The claim is withdrawn in place: ``They are not
-\textit{required} by symmetry principles either: no derivation of them exists in
-this book or in the machine-checked corpus, and Chapter
-\ref{ch:field-equations} states them as postulates.'' The ``not arbitrary''
-opening and the closing sentence are kept.
+\textbf{Disposition, revised 2026-12-30.} The first disposition withdrew the
+promise and left in place the sentence ``no derivation of them exists in this book or in the
+machine-checked corpus, and Chapter~\ref{ch:field-equations} states them as postulates''.
+\emph{That sentence is false on both halves and is now itself withdrawn.}
+Chapter~\ref{ch:field-equations} derives the field equations: it writes the action
+$S_{\text{EH}} + S_{\text{matter}} + S_{\text{YM}} + S_{\text{consciousness}}$ under the
+heading \emph{Derivation from the Action Principle} and varies it with respect to
+$g_{\mu\nu}$ to obtain the equation Chapter~14 displays four lines earlier, and
+\nolinkurl{PF/LambdaEffFromAction.lean} carries the same variation. The chapter now says
+instead what survives, and is the stronger point: symmetry does not fix the \emph{choice} of
+$S_{\text{consciousness}}$, so the equations follow from an action that is itself a modelling
+decision. The ``not arbitrary'' opening and the closing sentence are kept.
 
 \subsection*{R14.3 --- the covariance theorem proves a fact about $C^{\mu\nu}$ and concludes one about the field equations}
 
@@ -10451,7 +10458,18 @@ paragraph is inserted at the head of the phase-transition subsection giving the
 derivative, the unique minimum, the sign $m_C^2 < 0$ that a broken vacuum would
 need, and the two places in Chapter \ref{ch:qft-consciousness} it contradicts;
 everything in the subsection is then labelled \textbf{conditional} on a potential
-this book has not written down. The exercise at the end of the chapter that asks
+other than the one displayed in this chapter.
+
+\textbf{Correction, 2026-12-30.} The wording first used here and in the chapter --- a
+potential ``this book has not written down'' --- is withdrawn. The book does write one down:
+Chapter~\ref{ch:early-universe} gives $V(\mathcal{C}) =
+\tfrac{\lambda}{4}(\mathcal{C}^2 - v^2)^2$ and states
+$\langle\mathcal{C}\rangle = v \neq 0$ below the critical temperature, a Mexican hat with a
+nonzero minimum, in the chapter about the very epoch this item names. What is unresolved is
+that the two potentials differ in form and the book does not reconcile them; that, and not an
+absence, is the finding.
+
+The exercise at the end of the chapter that asks
 for ``the critical value $\lambda_c$ below which spontaneous symmetry breaking
 occurs'' has no answer under this potential; it is unmarked and unedited, and is
 recorded in R14.20.
@@ -13183,8 +13201,17 @@ $65$~THz figure is what ``optical, not neural'' names.
 
 \textbf{Disposition.} The theorem is retitled ``Consciousness Prevents
 Decoherence --- hypothesis'' and its first line says so, scoped to the fact that
-no module of the Lean companion names decoherence --- one module mentions
-dephasing and one a master equation, and neither bears on this theorem. The boxed display is retained unchanged. A paragraph closes
+no module of the Lean companion \emph{proves} it.
+
+\textbf{Correction, 2026-12-30.} This entry first scoped the retitling to the claim that no
+module of the companion \emph{names} decoherence. That is false and is withdrawn. A
+case-insensitive sweep of \nolinkurl{PF_Lean4_Code/PF/} for ``decoher'' returns eight files,
+one of them \nolinkurl{PF/Consciousness/QuantumClassicalDecoherenceThreshold.lean} --- 401
+lines, no \texttt{sorry}, named for the word --- and this same volume's Appendix~K cites it
+three times, including \texttt{decoherence\_threshold\_capstone}. Chapter~18 was denying a
+module Appendix~K cites by name. What the module carries is a threshold dichotomy at
+$\text{ch}_2 = 0.95$, not the exponential law this theorem displays, so the theorem remains
+a hypothesis for the reason now printed in the chapter. The boxed display is retained unchanged. A paragraph closes
 the proof sketch with $\alpha = \hbar\omega_0/(k_B T)$, the $65$~THz figure, the
 two undefined terms, and the statement that a proof sketch is not a proof --- it
 was labelled one, and that label is kept. The \emph{keyidea}'s paradox sentence
@@ -14024,7 +14051,15 @@ $(1/4\pi)\ln^2(T/2\pi)$ reaches at $T \approx 4640$, about $4{,}100$ zeros. Any
 target whatever is reachable by choosing $N_{\text{eff}}$, so with
 $N_{\text{eff}}$ free the conjecture predicts nothing, and with
 $N_{\text{eff}} = 3$ held fixed it predicts $6.25$ and is refuted. The other two
-rescues are not quantified anywhere in this book.
+rescues are not applied to this sum anywhere in this book.
+
+\textbf{Correction, 2026-12-30.} The wording first used here and in the chapter --- that the
+other two rescues ``are not quantified anywhere in this book'' --- is withdrawn for
+renormalization group running. The renormalization group equations
+$\mathrm{d}\alpha_i^{-1}/\mathrm{d}\ln Q = -b_i/2\pi$ are written down forty lines later in
+the same chapter, and asymptotic freedom is quantified ten lines later. What is absent is
+their application to \emph{this} sum. Fractal resonance amplification is genuinely
+unquantified, and the chapter says so itself.
 
 \textbf{Disposition.} Conjecture~\ref{conj:alpha-from-zeta} and all three
 rescues are retained. ``This is off by a factor of $21.93$. Clearly the simple
@@ -22308,8 +22343,19 @@ defect with the sign reversed --- taking a claim a living author may well hold
 and crediting it to this book. This revision has not read either paper, so it
 asserts neither direction and says only what it can see: there is no quotation
 and there was no citation. The mapping sentence now refers to the frame-dragging term
-those papers compute rather than to ``Mallett's prediction'', and says that
-$\tau_f$ is undefined in this book. The mechanism, the predicted observable, the
+those papers compute rather than to ``Mallett's prediction''.
+
+\textbf{Correction, 2026-12-30.} This entry had the mapping sentence also say that $\tau_f$
+is undefined in this book, and that was printed in the appendix. It is false and is
+withdrawn. Chapter~\ref{ch:dark-energy-expansion} defines $\tau_f$ for the identical action
+term: ``$\delta S = \int \tau_f \omega \, d\mu_f$, where $\tau_f$ is a dimensionless
+phase-shift parameter and $\omega$ is the angular velocity or strain amplitude. Observed LIGO
+strain limits and Gravity Probe~B nodal precession constrain $|\tau_f| < 10^{-8}$.'' The
+appendix now says what is actually missing --- a value for $\tau_f$ from the substrate ---
+which is why the observable stays a proportionality. Note that the appendix's own
+$|\tau_f| < 10^{-18}$ is not in conflict with that bound: the first is a falsification
+threshold, the second a current observational constraint, and the ten orders between them are
+the experimental improvement the prediction needs. The mechanism, the predicted observable, the
 falsification test and Pablo's ``$\triangle$ \emph{Proposed}'' status glyph are
 untouched --- that section is the honest part of the appendix and it is the
 model for the rest of it.
@@ -22369,8 +22415,12 @@ Dated 2026-12-18.
   and the see-saw plus fractal correction for neutrino masses. The section
   already calls them predictions; none is derived in the appendix and none
   carries an error bar.
-\item \textbf{UNDEFINED SYMBOL.} $\tau_f$, on which the ring-laser alignment and
-  its falsification bound $|\tau_f| < 10^{-18}$ both depend.
+\item \textbf{UNQUANTIFIED SYMBOL} (recorded here as \textsc{undefined symbol}
+  until 2026-12-30, which was wrong). $\tau_f$ is defined in
+  Chapter~\ref{ch:dark-energy-expansion}, as a dimensionless phase-shift parameter bounded by
+  $|\tau_f| < 10^{-8}$ observationally. What the substrate does not supply is a value for it,
+  so the ring-laser alignment and its falsification bound $|\tau_f| < 10^{-18}$ depend on a
+  quantity the framework does not predict.
 \item \textbf{CITATIONS, where there were none.} Four added:
   \cite{weinstein2021} for the framework being read, and
   \cite{mallett2000laserring} and \cite{mallett2003timeloop} for the ring-laser
@@ -23810,7 +23860,20 @@ convergence table in a different section of this appendix.
 The P-vs-NP section printed $0.222144146908 \pm 10^{-12}$,
 $0.168176418230 \pm 10^{-12}$ and $0.053967728678 \pm 10^{-12}$. That section
 cites no dataset --- the appendix's \texttt{Source Dataset} lines all belong to
-other sections --- and no file in the corpus contains those three figures. All
+other sections.
+
+\textbf{Correction, 2026-12-30.} This entry added that no file in the corpus contains those
+three figures, and that was printed in the appendix's caption. It is false three ways over:
+the figures are in the table the caption describes, at
+\nolinkurl{chapters/ch09_spectral_unity.tex} lines 99, 287 and 721, and in
+\nolinkurl{PF/SpectralGap.lean}, which asserts
+$|\lambda_0^{\text{NP}} - 0.168176418230| < 10^{-9}$ as a theorem. Whether they are also
+\emph{measurements} is likewise not settled against the project:
+\nolinkurl{Papers/PriorWork_AlphaUniqueness_Nov2025/ALPHA_UNIQUENESS_CERTIFICATION.md}
+records both values under the heading \emph{Empirical Input}, ``from computational validation
+across 143 problems (10-digit precision)'', sourced to Chapter~21. The defensible claim ---
+that the section cites no dataset --- is kept, and the identification of these closed forms
+with ground-state energies remains reserved. All
 three are the closed forms printed twelve lines below the table, evaluated to
 twelve decimal places: $\pi/(10\sqrt2) = 0.2221441469079\ldots$,
 $\pi/(10(\varphi+1/4)) = 0.1681764182295\ldots$, difference

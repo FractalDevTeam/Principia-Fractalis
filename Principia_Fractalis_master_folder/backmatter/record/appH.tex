@@ -259,7 +259,20 @@ convergence table in a different section of this appendix.
 The P-vs-NP section printed $0.222144146908 \pm 10^{-12}$,
 $0.168176418230 \pm 10^{-12}$ and $0.053967728678 \pm 10^{-12}$. That section
 cites no dataset --- the appendix's \texttt{Source Dataset} lines all belong to
-other sections --- and no file in the corpus contains those three figures. All
+other sections.
+
+\textbf{Correction, 2026-12-30.} This entry added that no file in the corpus contains those
+three figures, and that was printed in the appendix's caption. It is false three ways over:
+the figures are in the table the caption describes, at
+\nolinkurl{chapters/ch09_spectral_unity.tex} lines 99, 287 and 721, and in
+\nolinkurl{PF/SpectralGap.lean}, which asserts
+$|\lambda_0^{\text{NP}} - 0.168176418230| < 10^{-9}$ as a theorem. Whether they are also
+\emph{measurements} is likewise not settled against the project:
+\nolinkurl{Papers/PriorWork_AlphaUniqueness_Nov2025/ALPHA_UNIQUENESS_CERTIFICATION.md}
+records both values under the heading \emph{Empirical Input}, ``from computational validation
+across 143 problems (10-digit precision)'', sourced to Chapter~21. The defensible claim ---
+that the section cites no dataset --- is kept, and the identification of these closed forms
+with ground-state energies remains reserved. All
 three are the closed forms printed twelve lines below the table, evaluated to
 twelve decimal places: $\pi/(10\sqrt2) = 0.2221441469079\ldots$,
 $\pi/(10(\varphi+1/4)) = 0.1681764182295\ldots$, difference
