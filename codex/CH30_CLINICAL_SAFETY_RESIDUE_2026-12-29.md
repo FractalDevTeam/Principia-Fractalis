@@ -1,0 +1,300 @@
+# ch30 clinical safety residue — what the 2026-10-08 finding still leaves open
+
+*Dated 2026-12-29. Written because Claude DUO asked whether the EEG studies can be
+backed, and the answer turned out to be one the project had already reached and then
+lost track of. This file overwrites nothing and changes no manuscript line. It exists
+so that one specific finding — filed PUBLICATION-BLOCKING and safety-critical on
+2026-10-08 — stops falling out of campaign queues.*
+
+Tree: `pf-clean-20261225`, branch `cleanup/strip-stale-artifacts-2026-12-25`, head `49b3d0f13`.
+
+---
+
+## 0. The standing instruction already exists
+
+`workspace/CLAUDE.md:80`, under *"Corrections — do not re-cite these as valid / These
+are known defects Pablo found and disclosed himself"*:
+
+> **The clinical cohort is synthetic.** ch30 described 847 patients against a CRS-R gold
+> standard. The project's own script says it runs a **100-patient (20 per class)
+> *synthetic* cohort** — "the closest we can get to simulating the 847-patient Ch 30
+> cohort **without real data**." [...] **Never state or imply 847 real patients.**
+
+The rule is in the repository and is tracked. Chapter 30 carries 16 instances of `847`.
+This document is about that gap and nothing else.
+
+---
+
+## 1. Evidence position — closed on three independent surfaces
+
+Each line below was measured on 2026-12-29. Items marked **[self]** were verified
+directly in this session; items marked **[swept]** come from three parallel sweeps whose
+figures were spot-checked against the tree.
+
+### 1.1 The published pipeline cannot produce the published numbers — proved
+
+**[self]** `chapters/ch34_verification.tex:505`. The protocol's own
+`phase_coherence_matrix` returns a symmetric 64x64 matrix with unit diagonal, so
+`Tr(C) = 64` and
+
+    ch_2(C) = (1/2)(1 - 4096/||C||_F^2) <= 0,
+
+since `|C_ij| <= 1` forces `||C||_F^2 <= 64^2 = 4096`. On synthetic 64-channel input it
+returns `-29.96` for incoherent channels and `-9.8e-5` for near-total coherence. It never
+approaches `0.95`, so `predictions` is identically zero. `R34.12` already records that the
+four "Expected Output" figures are quoted from ch30 rather than produced by the code.
+
+The companion result for the appendix is `R C.*` / `bfa02f21`: appC's `compute_ch2` is
+bounded above by `1/(1+e^5) = 0.00669` because `F` is antisymmetric, so every band above
+"coma" is unreachable and a fully awake subject classifies as comatose. The algorithm was
+deliberately left unchanged — the fix is a sign, `Tr(F F^T)`, and it is the author's call
+with clinical input. That remains correct and remains open.
+
+### 1.2 The dataset does not exist and never did
+
+**[self]** `R34.7` records a whole-tree name sweep: no `.mat` file anywhere, nothing
+matching `*consciousness_dataset*`. The cited address
+`github.com/pcohen/fractal-resonance-data` is not the project's repository
+(`CITATION.cff` gives `FractalDevTeam/Principia-Fractalis`).
+
+**[swept]** No `.mat`, `.fif`, `.bdf`, `.gdf`, `.set`, `.vhdr`, `.h5`, `.hdf5`,
+`.parquet`, `.sav` or `.dta` exists anywhere on either machine. The tokens `CRS`, `FDG`,
+`MC-047`, `MC-203`, `0.9728` return zero hits across 12,379 code files; they exist only in
+LaTeX prose. Acer session memory of 2026-06-01 already recorded
+"847-patient cohort (Ch 30 ch_2 = 97.3%) NOT in-repo".
+
+### 1.3 Git history: nothing was removed, because nothing was ever there
+
+**[swept, spot-checked]** Across 48 git repositories on both machines, the number of paths
+ever appearing in history whose name contains `patient` is **0**. Every distinctive figure
+— `MC-047`, `MC-203`, `0.9728`, `824/847`, `402/9/14/422`, `FDG-PET` — first appears in
+the repository's **first commit**, `8de30271f` "Initial commit: Principia Fractalis v3.4
+Complete", inside
+`1_BOOK_LATEX_SOURCE/chapters/ch30_clinical_consciousness.tex`.
+
+**[self]** Confirmed by direct read of that commit: line 222 of the chapter at
+`8de30271f` already reads "Retrospective analysis of 847 patients across 7 medical centers
+(2015-2024)", and the file carries 15 instances of `847` at that commit. The chapter
+arrived fully formed, with no data, script or notebook accompanying it.
+
+Caveat on the method: `git rev-list --all` walks reachable commits only. A dataset
+committed and removed by a history rewrite before any push, then garbage-collected, would
+be invisible. No trace of such an operation was found (no `refs/original/*`, no
+`filter-branch` backup refs, no commit message referring to a history rewrite of data).
+Non-git backup directories (`pfbak/`, `pf-backups/`, the Acer's `cleanup-2026-04-22`) were
+outside that sweep's surface.
+
+### 1.4 How 847 became a theorem
+
+**[self]** `ARCHIVE/2026-06-16-orphans/ClinicalValidation_COMPLETE.lean:77-90`:
+
+```lean
+axiom main_clinical_cohort : ClinicalCohort
+axiom patient_count_847 : main_clinical_cohort.total_count = 847
+axiom accuracy_973_percent : |accuracy_rate main_clinical_cohort - 0.973| < 0.001
+axiom low_prediction_error : mean_absolute_error main_clinical_cohort < 0.02
+```
+
+and at `:294`, `axiom independent_validation` asserting a further 200-patient cohort. The
+cohort is postulated, never constructed; `accuracy_rate` folds over `cohort.patients`, a
+list that cannot be populated because the cohort is an axiom. Both copies of this file
+(`ARCHIVE/2026-06-16-orphans/`, `ARCHIVE/2026-06-08-cleanup/PF_Lean4_Code_orphans/`) are
+**tracked and therefore public**.
+
+This file is not imported by `PFClosure` and does not affect any axiom count. It is listed
+here because it is the mechanism by which an empirical claim acquired the surface form of a
+theorem, and because it is publicly readable.
+
+### 1.5 What the real data is
+
+**[swept]** Two PhysioNet Sleep-EDF files under
+`ARCHIVE/2026-06-08-cleanup/dirs/FRAMEWORK_APPLICATION/Real_EEG_validation/raw_data/physionet-sleep-data/`
+— **one healthy 33-year-old woman, recorded 24 April 1989**, plus a truncated download.
+The fetcher `01_download_sleep_edf.py` requested 10 subjects; one arrived; there is no
+`02_*` analysis script beside it. The files were fetched and never processed.
+
+The clinical implementation that does exist is genuine and runs: 4th-order zero-phase
+Butterworth band filtering, the `floor(1000*integral|phi_b|^2)` quantizer, and the
+time-averaged phase-weighted sum, across five modules under `FRAMEWORK_APPLICATION/`. All
+of it is driven by `np.random.default_rng` generators. Its own docstring
+(`clinical_ch2_verification/full_cohort_experiment.py:12-14`) is accurate and should be
+credited as written:
+
+> This is the closest we can get to simulating the 847-patient Ch 30 cohort without real
+> data. Establishes COMPUTABILITY of the formula and its operating point.
+
+Computability of the formula is a real result. It is not a validation study.
+
+---
+
+## 2. What the manuscript already discloses — so the residue is narrow
+
+The November and December campaigns did land most of this. Recording it here so the
+remaining gap is not overstated.
+
+| Site | Status |
+|---|---|
+| `ch07:634` | **Disclosed in chapter text** — "the 847-patient cohort is not backed by patient-level data in this corpus" |
+| `appH:425`, `appH` record `RH.1` | **Disclosed** — figure generated by `main(use_simulated_data=True)`, 12 synthetic epochs, 0 of 12 above threshold, sensitivity 0.0% |
+| `appC:344` (`RC.4`) | **Disclosed** — the 0% good-outcome row "rests on no stated sample; a cohort in which support was withdrawn on this reading could not have tested it either way" |
+| `appC:263` (`RC.2`) | **Disclosed** — the 412-patient table "is a hypothesis and it is not reconciled" |
+| `appC:434` (`RC.5`) | **Disclosed** — capacity "does not follow from any ch_2 value" |
+| `ch30:214` (`R30.7`) | **Disclosed** — the 0.95 threshold is "a classification convention, not a derived value" |
+| `ch34:432` (`R34.8`) | **Disclosed** — "This protocol cannot be run"; 500-vs-847 named |
+| `ch30` record `R30.12` | **Disclosed** — "EMPIRICAL HYPOTHESIS — UNTESTED", naming the cohort, the seven centres, the blinding, both correlations and both case studies |
+
+---
+
+## 3. THE RESIDUE — what is still open, with locations
+
+### R-1. The end-of-life section carries no scope marker. **Highest priority.**
+
+**[self]** `chapters/ch30_clinical_consciousness.tex:694-702` tells a reader:
+
+> If ch_2 < 0.50 and declining over 6+ months: [...] Palliative withdrawal may be
+> ethically justified
+
+and `:719`: "If ch_2 < 0.50 and stable/declining: Discuss prognosis with family. Consider
+palliative care."
+
+The only revision marker anywhere in that section is `R30.11` at `:705` — which documents
+**a missing `$` delimiter**. A reader who sees a revision marker beside withdrawal-of-care
+guidance, and checks it, finds a typesetting repair.
+
+This is the sharpest item in the file. appC's equivalent passage got `RC.4`. ch30's did
+not. The quantity these thresholds are stated in provably cannot exceed zero under the
+chapter's own published computation (§1.1).
+
+*Removal condition:* either the passage is withdrawn, or it carries a marker and a record
+entry stating that no measurement supports any threshold in it.
+
+### R-2. Both case studies are unmarked.
+
+**[self]** `:417-428` (Patient MC-047) and `:430-440` (Patient MC-203) carry **zero**
+markers. MC-047 prints "38-year-old male, basilar artery stroke", the quoted message
+"I AM AWARE. PLEASE HELP.", and "Family was preparing to withdraw life support". `R30.12`
+names both case studies as untested, but that disclosure is in the back matter; the
+examples themselves read as reported clinical events. The 2026-10-07 ledger (entry 209)
+holds that they "can function as hypothetical illustrations only, not validation events",
+and (entry 208) that MC-203's reading "reverses the stated gold standard rather than
+predicting it".
+
+*Removal condition:* each example carries a marker, or is withdrawn.
+
+### R-3. The cohort's first presentation and the chapter opening are unmarked.
+
+**[self]** `:5` ("validated across 847 patients", in the chapter objectives) and `:222`
+(the cohort table itself) carry no marker. 16 instances of `847` in the chapter; 3 lines
+carry a marker. A reader meets the claim on the chapter's first page and the disclosure
+1,100 pages later.
+
+### R-4. ch30:51 misdescribes a real paper by living authors.
+
+**[self]** The line reads "Meta-analysis of 14 studies (n=847 patients)
+shows\cite{schnakers2009}". Per PubMed, Schnakers et al. 2009, *BMC Neurology* 9:35,
+PMID 19622138, doi:10.1186/1471-2377-9-35, is a **prospective study of 103 patients** —
+one cohort, not a meta-analysis, not 14 studies, not n=847. Four defects at one line:
+
+1. design — single prospective cohort, called a meta-analysis;
+2. "14 studies" — there is one;
+3. `n=847` — the paper has 103, and 847 is the book's own figure;
+4. the conditional is inverted. The book writes `P(VS diagnosis | actually MCS) ~ 0.41`;
+   Schnakers measured 18 of 44 patients *diagnosed* VS were MCS, i.e. the converse. The
+   chapter's own next sentence states it correctly, so the equation contradicts the prose
+   two lines below it.
+
+A fifth: `P(coma diagnosis | actually MCS) ~ 0.15` has no support in the cited paper; what
+it reports in that direction is 4 of 41 (10%) MCS-diagnosed patients having emerged.
+
+The 41% itself is real and correctly sourced. `ch30:15` (40%) and `ch30:314` (37-43%) are
+in bounds — 43% is from the paper's own background.
+
+This is the only item in the set that misattributes a study design and sample size to
+named researchers rather than overstating the book's own data, and it is the only one with
+no record entry. **It has one right answer regardless of any decision about the cohort**,
+since the paper has 103 patients either way.
+
+*Removal condition:* the theorem states the study as published and a record entry carries
+the correction.
+
+### R-5. Research-ethics documentation is still zero.
+
+`MANUSCRIPT_READING_LEDGER_COMPLETE_2026-10-08.md:72-84`, verified then by exhaustive grep
+and **re-verified book-wide on 2026-12-29 [self]**: IRB 0, ethics committee/approval 0,
+study-level informed consent 0, Helsinki/HIPAA/GDPR/de-identification 0, trial
+registration/preregistration 0, funding/COI 0, inclusion or exclusion criteria 0,
+cross-validation/held-out set 0 — for ch30 and appC both.
+
+A book-wide search on 2026-12-29 returns hits at only three sites, all in appC
+(`:8` Inclusion Criteria, `:19` Exclusion Criteria, `:427` Informed Consent), and all three
+govern **prospective clinical use** — a how-to for future application, not documentation of
+a study that was conducted. The 2026-10-08 ledger's own annotation said exactly this and
+it is still correct.
+
+That finding was filed **PUBLICATION-BLOCKING**. §2.1 of the same ledger (the MIT-licence
+defect) carries an explicit action line; §2.2 carries none. The word "ethics" appears in no
+codex document dated after 2026-10-08. The finding was preserved — the file is tracked —
+but it was never entered on any later queue, ordered-missing list, or Pablo-only decision
+list.
+
+### R-6. One live document still asserts the refuted figure.
+
+`TOE_THIRD_PERSON_SYNTHESIS_2026-11-16.md:88`: "97.3% accuracy over 847 patients. Its
+>= 0.95 findings are consistent cross-channel evidence with the entanglement-form
+threshold." Written six weeks after the refutation, in a document framed as an external
+reader's assessment.
+
+*Removal condition:* that line is struck or annotated.
+
+### R-7. The band thresholds contradict the project's own normative values.
+
+**[self]** `appH:432-433` gives "Sleep (NREM): ch_2 ~ 0.3" and "Normal Waking: ch_2 ~ 0.6".
+Under appC's diagnostic bands a healthy awake adult classifies as vegetative and a sleeping
+one as comatose. The 2026-10-08 ledger flagged this "Safety-critical." appH's own caption
+now states the band separation "is the generator's model, not a measurement", which
+addresses appH's side; the appC band table it contradicts is a separate site.
+
+### R-8. Third-party data redistributed without licence or attribution.
+
+The two PhysioNet EDFs (63 MB) are tracked and public. `GITHUB_REPO_AUDIT_2026-11-16.md`
+files this at Severity 9: "redistributed with no accompanying licence or attribution file
+anywhere in the tree". `.gitignore` names the live path
+`FRAMEWORK_APPLICATION/Real_EEG_validation/raw_data/`, but the copy lives under
+`ARCHIVE/2026-06-08-cleanup/dirs/...`, outside the pattern. This is a licensing exposure,
+not a scientific one, and it is independent of everything above.
+
+---
+
+## 4. Corrections to claims made while compiling this file
+
+Recorded because a residue document that misstates its own evidence is worse than none.
+
+- A sweep reported that ch30's cohort breakdown omits the Coma group, leaving "143 of 847
+  unlisted". **False.** `ch30:224-228` lists Coma 143, VS/UWS 267, MCS- 189, MCS+ 156,
+  EMCS 92, and `143+267+189+156+92 = 847` exactly. The genuine discrepancy is a different
+  table: the five-group stratified accuracies at `:362` pin 821 correct against the
+  matrix's 824 (`R30.4`), which is already recorded.
+- An earlier reading of this session treated appC's 19-channel specification (`appC:34`) as
+  contradicting ch30's 64-channel cohort (`ch30:233`). **Not a defect.** `ch32:79-80`
+  specifies "Minimum 19 channels" and "Recommended 64 channels". Consistent.
+- This file originally described the 2026-10-08 ledger as uncommitted, on the strength of
+  its own closing line "It is NOT committed." That was true the day it was written;
+  `git ls-files` confirms it is tracked now. The record survived. What failed was the
+  queue, not the preservation.
+
+---
+
+## 5. Disposition
+
+Items R-1, R-2 and R-3 are propagation failures of a correction the project already made:
+the disclosure exists in the back matter and in ch07, and did not reach the chapter text
+where a reader meets the claim. R-4 has one right answer and does not depend on any
+decision about the cohort. R-5 and R-7 are the 2026-10-08 safety finding, re-opened here.
+R-6 and R-8 are single-line fixes elsewhere in the corpus.
+
+Whether Chapter 30 and Appendix C can stand as validation studies at all is **authorial and
+Pablo-only** — it is a material scope change to a published chapter, and this document does
+not presume it. What this document fixes is that the finding is on a dated instrument again
+instead of only in an October ledger that every subsequent campaign read past.
+
+No manuscript line was changed in writing this file.
