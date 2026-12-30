@@ -2048,6 +2048,33 @@ a title page cannot carry is the paragraph about it, which is why that sits
 on the copyright page instead. Nothing is cut, and RF0.21 and RF0.22 are reworded
 here so that they describe where the sentences actually are --- a Record that
 misdescribes the book is worse than no Record.
+
+\subsection*{RF0.25 --- the prologue announced a clinical result the papers call pending}
+
+\textbf{Published wording.}
+\begin{quote}
+``\textbf{Part VI: Consciousness} provides the first mathematical quantification of
+consciousness, achieving 97.3\% clinical accuracy in distinguishing conscious from
+unconscious states.''
+
+``Part VI: Clinical neuroscience validates consciousness quantification with 97.3\%
+diagnostic accuracy''
+\end{quote}
+
+\textbf{The defect.} Both sentences are on the reader's first pages and neither carried a
+marker. The verb in the second is the problem: \emph{validates}. The project's own
+papers state three separate times that external peer-reviewed publication of the
+847-patient analysis is pending, that it is not an independent validation, and that no
+clinical-decision-grade claim is made --- and Chapter~\ref{ch:clinical-consciousness} now
+carries that posture at every site where the cohort is presented (R30.13). The prologue
+announced the stronger claim the chapter had just withdrawn. This is the summary layer
+outrunning the chapters, the same pattern recorded in RF0.14--RF0.19.
+
+\textbf{Revised to.} ``Proposes a mathematical quantification'' and ``reports a
+retrospective analysis at 97.3\% accuracy against expert consensus diagnosis'', in both
+cases with publication stated as pending and a pointer to the chapter, where the published
+comparison literature now sits. The figure itself is unchanged, as is the claim to
+priority in quantification; what is withdrawn is the assertion that it has been validated.
 \section*{Chapter 1 --- The Magic of Three}
 
 \subsection*{R1.1 --- ``the most compact representation'' (figure caption)}
@@ -21729,6 +21756,26 @@ prose. Nothing here is machine-checked and no Lean theorem is cited by it.
 \item \textbf{NOT CLINICAL GUIDANCE.} The band-to-action mapping, the
   withdrawal decision point and the consent rule. RC.1, RC.4, RC.5.
 \end{itemize}
+
+\subsection*{RC.8 --- the band table carried no marker, and its third column is an action}
+
+\textbf{Published wording.} The table captioned ``ch$_2$ threshold interpretation guide'',
+whose rows map ch$_2$ ranges to clinical actions: \emph{Normal care}, \emph{Enhanced
+monitoring}, \emph{Palliative consultation}, \emph{Intensive support}.
+
+\textbf{The defect.} RC.1 proves that the listing above the table cannot leave the lowest
+band --- \texttt{F} is antisymmetric for every real spectrum, so
+$\operatorname{Tr}(FF) = -\lVert F\rVert^2 \leq 0$ and the logistic map returns at most
+$1/(1+e^5) = 0.0067$. That marker sits on the paragraph stating the bound. It does not sit
+on the table, which is the part of the page a reader acts on, and which assigns
+\emph{Palliative consultation} to a band the computation cannot reach. A proof that a band
+is unreachable is not a warning against acting on it; the two had to be in the same place.
+
+\textbf{Revised to.} The caption now states that the table is not a care protocol, that the
+three upper bands are unreachable by the computation as written rather than recommended,
+and that no action in the table should be taken on a ch$_2$ value. No row, range or action
+is altered: the arithmetic defect is RC.1's and the algorithm remains unchanged pending the
+author's decision on the sign, so the table is marked rather than rewritten.
 \section*{Appendix D --- Software API Quick Reference}
 
 Seven entries. What this appendix prints is an interface: the signatures of

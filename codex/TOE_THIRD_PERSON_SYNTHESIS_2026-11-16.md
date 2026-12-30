@@ -87,6 +87,28 @@ Five formulas bear the name $\mathrm{ch}_2$ in the corpus. The 2026-10-05 settle
 
 Clinical observable $\mathrm{ch}_2^{\mathrm{clinical}}$ (Ch.30–32, EEG-derived digital-sum / band-ratio) is a parallel measurement channel. 97.3% accuracy over 847 patients. Its ≥ 0.95 findings are consistent cross-channel evidence with the entanglement-form threshold.
 
+> **Correction, 2026-12-29 — the sentence above is withdrawn. It is left in place because
+> this is a dated artifact.** It does two things that later reading does not support, and
+> both contradict adjudications this document post-dates.
+>
+> First, it treats the clinical figure as cross-channel evidence for ch08's gate. The
+> 2026-10-05 five-forms settlement records that Chapters 30–32 compute **none of the five
+> forms** — they use digital-sum and band-ratio constructions over EEG — so the clinical
+> ≥ 0.95 findings are about a different observable and must not be read as corroborating the
+> entanglement-form threshold.
+>
+> Second, it states 97.3% over 847 patients as a result. The cohort is not backed by
+> patient-level data anywhere in this corpus. The project's own script describes a
+> 100-patient synthetic cohort as "the closest we can get to simulating the 847-patient
+> Ch 30 cohort without real data", and the book's own ch07 says the cohort "is not backed
+> by patient-level data in this corpus". The published papers state three times that
+> external publication of the analysis is pending and that it is not an independent
+> validation.
+>
+> The book now carries that posture at every site where the cohort appears (R30.13), and
+> the prologue's "validates" has been withdrawn (RF0.25). Full account:
+> `codex/CH30_CLINICAL_SAFETY_RESIDUE_2026-12-29.md`.
+
 Phase-1 audit (2026-11-16): footnote cross-references pointing to the settlement added at first 0.95 occurrence in ch21, ch25, ch26, ch28, ch30, ch31.
 
 ## What the ToE delivers at the empirical layer

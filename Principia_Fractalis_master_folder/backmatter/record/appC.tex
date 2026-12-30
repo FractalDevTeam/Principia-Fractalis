@@ -266,3 +266,23 @@ prose. Nothing here is machine-checked and no Lean theorem is cited by it.
 \item \textbf{NOT CLINICAL GUIDANCE.} The band-to-action mapping, the
   withdrawal decision point and the consent rule. RC.1, RC.4, RC.5.
 \end{itemize}
+
+\subsection*{RC.8 --- the band table carried no marker, and its third column is an action}
+
+\textbf{Published wording.} The table captioned ``ch$_2$ threshold interpretation guide'',
+whose rows map ch$_2$ ranges to clinical actions: \emph{Normal care}, \emph{Enhanced
+monitoring}, \emph{Palliative consultation}, \emph{Intensive support}.
+
+\textbf{The defect.} RC.1 proves that the listing above the table cannot leave the lowest
+band --- \texttt{F} is antisymmetric for every real spectrum, so
+$\operatorname{Tr}(FF) = -\lVert F\rVert^2 \leq 0$ and the logistic map returns at most
+$1/(1+e^5) = 0.0067$. That marker sits on the paragraph stating the bound. It does not sit
+on the table, which is the part of the page a reader acts on, and which assigns
+\emph{Palliative consultation} to a band the computation cannot reach. A proof that a band
+is unreachable is not a warning against acting on it; the two had to be in the same place.
+
+\textbf{Revised to.} The caption now states that the table is not a care protocol, that the
+three upper bands are unreachable by the computation as written rather than recommended,
+and that no action in the table should be taken on a ch$_2$ value. No row, range or action
+is altered: the arithmetic defect is RC.1's and the algorithm remains unchanged pending the
+author's decision on the sign, so the table is marked rather than rewritten.
