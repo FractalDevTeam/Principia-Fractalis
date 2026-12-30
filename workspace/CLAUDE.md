@@ -15,7 +15,7 @@ One book plus the machine-checked proof layer that backs it. The book is a **tex
 | Lean4Lean | `PF_Lean4Lean/` | 41 modules | Independent kernel re-check of selected results. |
 | Coq 8.18 | `PF_Coq_Code/` | 766 `.v` | **Declaration-level shape mirror only** — see Corrections. |
 | Book (LaTeX) | `Principia_Fractalis_master_folder/` | 37 chapters, 15 appendices, 79 `.tex` | V2.6.1, ~918 pp. |
-| Papers | `Papers/` | 50 `.tex` | Standalone manuscripts + `from_academia/` PDFs. |
+| Papers | `Papers/` | 50 `.tex` | **The provenance layer. Predates the book -- read before any absence claim; see below.** Standalone manuscripts + `from_academia/` PDFs. |
 | Decision record | `codex/` | 263 `.md` | Dated scoping/defect/verdict notes. Authoritative on *why*. |
 | Referee-facing | `docs/` | 10 `.md` | Quickstart, citation cards, pre-loaded audit responses. |
 
@@ -30,6 +30,43 @@ Defined in `frontmatter/howto.tex` and `frontmatter/prologue.tex`:
 - 🔴 **Research** — professional. Verify everything computationally.
 
 15–20 exercises per chapter across all three. **When asked about book content, always ask or infer which level the answer is for.** The green path is the project's purpose, not a concession.
+
+---
+
+## Provenance lives in `Papers/` -- read it before any absence claim
+
+**The papers came before the book.** *The Timeless Field --- The Fractal Resonance
+Ontology* was deposited 2025-04-06; eleven more followed inside that year. The external
+anchoring and the scope caveats were written there first, and in several places a paper's
+posture is **stricter** than the corresponding chapter's.
+
+**Binding rule.** Before asserting that anything in the book is unsupported, unsourced,
+fabricated, absent from the corpus, or made up: **read `Papers/` first.** A sweep of code,
+data, `git` history and `codex/` does not reach it, and all four can return a confident
+wrong answer together.
+
+**This has now fired twice, the second time expensively.** On 2026-12-29 four parallel
+sweeps concluded that ch30's 847-patient cohort had nothing behind it.
+`Papers/principia_fractalis_millennium_problems_2026-07-06.tex:1261` in fact holds an
+exact, PMID-verified benchmark layer -- Engemann 2018 (n=327, two centres, AUC 0.77),
+Casarotto 2016 (n=81 DoC, 94.7% MCS sensitivity), Claassen 2019 (16/104), all three
+verified against PubMed that day and exact down to the sample sizes -- states in three
+separate places that external publication of the 847 analysis is **pending** and "is not
+part of this paper's substantive claims", and enumerates the release requirements including
+partner-institution IRB approval. The same paper flags its own Matches 11--13 as one
+catalogue rather than three independent detections, records the 14.1 Hz thalamic prediction
+as **not** corroborated, and marks the $S_8$ growth-suppression $k = 0.5$ as a
+one-parameter fit.
+
+The real defect was narrower and opposite in character to the one reported: **the chapter
+states as completed what the papers carefully mark as pending.** Full write-up:
+`codex/CH30_CLINICAL_SAFETY_RESIDUE_2026-12-29.md`.
+
+**Corollary, and it generalises.** Where a chapter and a paper disagree about scope, the
+paper's posture is usually the correct one, and the repair is to **import its wording**
+rather than draft new wording. The author has written the careful version already; the
+recurring defect in this corpus is that it did not propagate to the page where a reader
+meets the claim.
 
 ---
 
