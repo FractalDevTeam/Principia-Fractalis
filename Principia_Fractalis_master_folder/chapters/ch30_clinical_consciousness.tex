@@ -2,7 +2,10 @@
 \label{ch:clinical-consciousness}
 
 \begin{chapterobjectives}
-In this chapter, we translate fractal resonance theory from mathematics to clinical neuroscience, presenting a quantitative framework for consciousness measurement validated across 847 patients. We will:
+In this chapter, we translate fractal resonance theory from mathematics to clinical neuroscience, presenting a quantitative framework for consciousness measurement together with a
+retrospective analysis of 847 patients. External peer-reviewed publication of that
+analysis is pending and it is not an independent validation of the
+framework.\revmark{R30.13} We will:
 \begin{itemize}
 \item Define clinical consciousness coherence $\text{ch}_2^{\text{clinical}}$ from EEG/fMRI data
 \item Present 97.3\% diagnostic accuracy across disorders of consciousness (DOC)
@@ -48,13 +51,16 @@ We need objective, quantitative consciousness measurement. Fractal resonance pro
 \end{defn}
 
 \begin{theorem}[Misdiagnosis Rates]\label{thm:misdiagnosis}
-Meta-analysis of 14 studies (n=847 patients) shows\cite{schnakers2009}:
+Schnakers et al.\ prospectively assessed 103 patients with disorders of
+consciousness, comparing the clinical consensus diagnosis of the medical team against the
+JFK Coma Recovery Scale--Revised\cite{schnakers2009}:
 \begin{align}
-P(\text{VS diagnosis} \mid \text{actually MCS}) &\approx 0.41 \\
-P(\text{coma diagnosis} \mid \text{actually MCS}) &\approx 0.15
+P(\text{actually MCS} \mid \text{VS diagnosis}) &= 18/44 \approx 0.41 \\
+P(\text{emerged from MCS} \mid \text{MCS diagnosis}) &= 4/41 \approx 0.10
 \end{align}
 
-Up to 41\% of patients diagnosed as vegetative are actually minimally conscious.
+Up to 41\% of patients diagnosed as vegetative are actually minimally
+conscious.\revmark{R30.13}
 \end{theorem}
 
 \begin{keyidea}
@@ -233,6 +239,18 @@ Retrospective analysis of 847 patients across 7 medical centers (2015-2024):
 \textbf{Fractal Measurement}: 20-minute resting-state EEG (64-channel), compute ch$_2^{\text{clinical}}$ per Definition \ref{def:clinical-ch2}.
 
 \textbf{Blinding}: Fractal analysis performed by automated algorithm, blinded to clinical diagnosis and behavioral assessments.
+
+\textbf{Status of this cohort.} External peer-reviewed publication of this analysis is
+pending; it is a book-documented retrospective and not an independent validation of
+ch$_2^{\text{clinical}}$. No analysis code, instrument log, trial registration or
+research-ethics reference is cited for it anywhere in this book, and no patient-level data
+for it is published with the repository. Independent citation of the figures below would
+require release of the raw recordings, the signal-processing source, the per-patient
+ch$_2$ values with their CRS-R labels, and partner-institution ethics approval. The
+baseline these figures should be read against is the one standardized re-assessment
+establishes --- about $41\%$ of vegetative-state diagnoses are reclassified as minimally
+conscious\cite{schnakers2009} --- and the published comparison literature is set out in
+Section~ef{sec:ch30-benchmarks}.\revmark{R30.13}
 \end{theorem}
 
 \subsection{Diagnostic Accuracy}
@@ -412,9 +430,60 @@ EMCS & 92 & 98.9\% & 0.98 $\pm$ 0.03 \\
 \label{fig:ch2-distribution}
 \end{figure}
 
+\subsection{The Published Comparison Literature}
+\label{sec:ch30-benchmarks}
+
+The figures above should be read against what the published disorders-of-consciousness
+literature reports, since that literature --- and not this chapter --- is what a reader can
+independently verify. Each benchmark below is stated at the strength its own source
+supports.
+
+\begin{itemize}
+\item \textbf{Bedside assessment.} Standardized re-assessment with the CRS-R reclassifies
+  about $41\%$ of clinical-consensus vegetative-state diagnoses as minimally conscious, in
+  a prospective series of $103$ patients\cite{schnakers2009}. This is the baseline any
+  candidate measure must beat.
+\item \textbf{Resting-state EEG with machine learning.} A systematic screen of $181$
+  high-density recordings found low-frequency power, signal complexity and information
+  exchange to be the most reliable electrophysiological signatures of the conscious
+  state\cite{sitt2014eeg}. Trained on $327$ recordings from patients with disorders of
+  consciousness --- $148$ in unresponsive wakefulness syndrome and $179$ minimally
+  conscious, drawn from two independent centres, alongside $66$ healthy controls --- a
+  multivariate classifier generalises across sites and protocols at a predictive area
+  under the curve of approximately $0.77$\cite{engemann2018ml}. That figure, not $100\%$,
+  is the operating point resting-state EEG currently reaches.
+\item \textbf{Perturbational complexity.} Perturbing cortex with transcranial magnetic
+  stimulation and compressing the evoked response gives the Perturbational Complexity
+  Index\cite{casali2013pci}. On a benchmark population of $150$ subjects who could confirm
+  their own state, an empirical cutoff separated conscious from unconscious conditions with
+  $100\%$ sensitivity and specificity; applied to $81$ unresponsive patients it detected
+  minimally conscious state with $94.7\%$ sensitivity and identified $9$ of $43$
+  vegetative-state patients with complexity values in the conscious
+  range\cite{casarotto2016pci}. This is the strongest independently validated result in the
+  field, and it requires TMS rather than resting-state EEG alone.
+\item \textbf{Covert consciousness in acute injury.} Among $104$ unresponsive patients in
+  intensive care, EEG responses to spoken motor commands revealed brain activation in $16$
+  ($15\%$), and those patients were more likely to reach functional independence at twelve
+  months\cite{claassen2019cmd}.
+\end{itemize}
+
+\noindent
+Two things follow for this chapter. First, the phenomenon it addresses is real and
+substantial: a large fraction of unresponsive patients retain consciousness that bedside
+assessment misses, and this is established independently of any claim made here. Second,
+the appropriate comparison for ch$_2^{\text{clinical}}$ is the AUC $\approx 0.77$ of
+resting-state EEG classification and the TMS-based Perturbational Complexity Index, against
+both of which it has not been tested. The index is structurally comparable to PCI --- both
+are normalized indices crossing a threshold --- but the two normalizations are different and
+no mapping between them has been established.\revmark{R30.13}
+
 \subsection{Case Studies: Covert Consciousness}
 
 \begin{example}[Patient MC-047: Locked-In Syndrome]
+\textit{Illustrative case. No site, registry identifier, case report, consent reference or
+source dataset accompanies this patient anywhere in this book; it is not a validation
+event.}\revmark{R30.13}
+
 \textbf{Initial presentation}: 38-year-old male, basilar artery stroke. No spontaneous movement, no verbal output, eyes open.
 
 \textbf{Initial diagnosis}: Vegetative state (GCS = 6, CRS-R = 5).
@@ -427,6 +496,11 @@ EMCS & 92 & 98.9\% & 0.98 $\pm$ 0.03 \\
 \end{example}
 
 \begin{example}[Patient MC-203: Minimally Conscious]
+\textit{Illustrative case, on the same footing as the preceding one. Note also that MCS$-$
+is defined by reproducible evidence of awareness, so reading this patient's responses as
+reflexive sets the measure against the gold standard rather than predicting
+it.}\revmark{R30.13}
+
 \textbf{Presentation}: 52-year-old female, traumatic brain injury. Inconsistent command-following (responds 2/10 trials).
 
 \textbf{Initial diagnosis}: MCS- (CRS-R = 11).
@@ -703,6 +777,21 @@ If ch$_2 < 0.50$ and declining over 6+ months:
 \end{itemize}
 
 \textbf{Borderline cases} (0.50 < ch$_2 < 0.95$): Require careful assessment, serial measurements, family consultation.\revmark{R30.11}
+
+\medskip
+\noindent\textbf{This section makes no clinical-decision-grade claim.} Any application of
+ch$_2^{\text{clinical}}$ to a medical decision requires prior independent peer-reviewed
+clinical validation, which has not been carried out. Two further facts bear directly on the
+thresholds above and are stated here rather than left to the back matter. The verification
+protocol this book prints for ch$_2^{\text{clinical}}$ returns values at or below zero
+(Chapter~\ref{ch:verification}) --- and zero on this scale is not the bottom of the
+measurable range but absolute non-existence, below vacuum, a state no living patient
+occupies. An output there is therefore not a reading of diminished consciousness; it is
+evidence that the printed normalization is wrong, and the repair is a sign rather than a
+recalibration. And the ch$_2 < 0.50$ stratum is the one this chapter's own prognostic table
+reports as 12 of 189 recovered. The thresholds
+are a proposed protocol awaiting validation and must not be used to guide
+care.\revmark{R30.13}
 \end{keyidea}
 
 \begin{remark}[Ethical Framework]

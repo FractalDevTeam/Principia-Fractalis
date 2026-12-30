@@ -394,3 +394,54 @@ further is **authorial and Pablo-only** — it is a material change to a publish
 and this document does not presume it.
 
 No manuscript line was changed in writing this file.
+
+---
+
+## 6. Disposition log — what was applied later the same day
+
+The repairs below were applied after §5 was written, all under `R30.13`, on the author's
+instruction to fix the recurrence first and then address the chapter. Nothing was deleted
+from the manuscript.
+
+| Item | State | What was done |
+|---|---|---|
+| **R-1** end-of-life section unmarked | **ADDRESSED, not closed** | The section now carries the papers' own gate: no clinical-decision-grade claim, and no application to a medical decision without prior independent peer-reviewed validation. It also states the two facts bearing hardest on the thresholds. The underlying sign defect in the printed computation is **still open** and is the author's call with clinical input, so this item is not closed. |
+| **R-2** case studies unmarked | **CLOSED** | Both examples open with a marked scope line; MC-203 additionally records the MCS$-$ gold-standard inversion. |
+| **R-3** cohort presentation unmarked | **CLOSED** | `ch30:5` and the cohort theorem both carry the posture: publication pending, not an independent validation, and what independent citation would require. |
+| **R-4** Schnakers misdescribed | **CLOSED** | Stated as published — prospective, 103 patients, CRS-R — with both conditionals in the direction the paper measures them and the unsupported figure withdrawn. |
+| **R-5** research-ethics documentation | **OPEN** | Unchanged. Supplying it, or ceasing to present a completed human-subjects retrospective, is authorial. |
+| **R-6** `TOE_THIRD_PERSON_SYNTHESIS:88` | **OPEN** | Single line, not yet struck. |
+| **R-7** band contradiction with appH | **OPEN** | appH's side is disclosed; the appC band table is not. |
+| **R-8** PhysioNet licence/attribution | **OPEN** | Licensing exposure, independent of the above. |
+
+**Two things were added that §3 did not ask for, because reading `Papers/` made them
+obvious.**
+
+First, the chapter gained *The Published Comparison Literature*
+(`sec:ch30-benchmarks`). The book's `bibliography.bib` held **none** of the five benchmark
+studies the paper anchors on — `casali2013pci`, `sitt2014eeg`, `casarotto2016pci`,
+`engemann2018ml`, `claassen2019cmd` were all absent — so the chapter asserted a result
+where the paper stood on five external anchors, and a referee reading only the book saw no
+comparison literature at all. All five entries were taken from PubMed on 2026-12-29 rather
+than from the paper's bibliography, so the book's versions are independently verified. The
+new subsection states each at the strength its own abstract supports and says plainly that
+the appropriate comparison for ch$_2^{\text{clinical}}$ is Engemann's AUC $\approx 0.77$
+and the TMS-based complexity index, against neither of which it has been tested.
+
+Second, a correction to this file's own repair. The gate paragraph first read that the
+printed protocol "cannot return a value above zero, let alone above 0.95". The author:
+*"ZERO MEANS DEATH ABSOLUTE NON EXISTENCE NOT EVEN A VACUME."* That phrasing treated $0$ as
+the floor of a measurable range; on this framework's scale it is absolute non-existence,
+below vacuum, and no living patient occupies it. So an output at or below $0$ is not a
+reading of diminished consciousness — it is evidence the printed normalization is wrong,
+which matches the diagnosis already on record that the repair is a sign. Checking that
+correction surfaced a further defect, now recorded in `R30.13`: **nothing in this book
+states what $\text{ch}_2 = 0$ denotes.** Every band boundary above the floor is specified
+and the floor is not, which is exactly why the bad phrasing passed unnoticed.
+
+**Build of record, measured at one basis.** Baseline at `HEAD` before these patches:
+1,470 pages, 14,336,225 B, 1 error, 0 undefined control sequences, 0 undefined citations,
+0 undefined references, 1 multiply-defined warning, 19 overfull and 533 underfull hboxes,
+446 index entries. The single error is `ch20_riemann_hypothesis.tex:356`, an infinite-glue
+shrink in a `longtable` being split, and it is **pre-existing** — an earlier commit message
+of mine claiming "0 TeX errors" was wrong, and was quoted rather than measured.
