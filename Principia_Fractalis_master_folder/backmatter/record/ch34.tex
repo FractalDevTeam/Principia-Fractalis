@@ -283,6 +283,19 @@ carry. The dataset comment in Protocol~C2 is replaced by ``\# NOT PUBLISHED''
 with the withdrawn address quoted beside it. Nothing in the tree is deleted: it
 is a plan, and it is now labelled as one.
 
+
+
+\textbf{Correction, 2026-12-30.} This entry's sweep reported
+\texttt{construct\_spectral\_operator} as ``not published in the repository'', and that
+sentence was printed inside Protocol~R2's own listing. It is false: a function of that name
+is published at \nolinkurl{Papers/from_academia/11-Birch and Swinnerton-Dyer.tex}, line 673,
+with a complete body that builds a sparse operator over primes from Frobenius traces, and it
+is called twenty lines later. What is true, and is what the listing now says, is that the
+published function builds $T_E$ for an elliptic curve from $(E, B)$ rather than the zeta
+operator this protocol calls with $(N, \texttt{n\_zeros}=1000)$ --- so Protocol~R2 still
+cannot be run as printed. The sweep missed it because it searched the book and the Lean
+companion and not the Papers layer, which is where the chapters were written from.
+
 \subsection*{R34.8 --- Protocol C2 cannot be run, and its cohort disagrees with Chapter 30}
 
 \textbf{Published statement.}

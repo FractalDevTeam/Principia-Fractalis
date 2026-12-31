@@ -176,8 +176,11 @@ dx = 1/(N-1)
 \item \textbf{Construct matrix (sparse):}
 \begin{verbatim}
 from scipy.sparse import csr_matrix
-# construct_spectral_operator is not defined in this chapter
-# and is not published in the repository (see R34.7).
+# construct_spectral_operator is not defined in this chapter.
+# A function of this name IS published, in the Papers layer, but it
+# builds T_E for an elliptic curve from (E, B) -- not this zeta
+# operator, and not with this signature. So R2 cannot be run as
+# printed (see R34.7).
 H_zeta = construct_spectral_operator(N, n_zeros=1000)
 \end{verbatim}
 

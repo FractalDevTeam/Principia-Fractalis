@@ -287,7 +287,12 @@ note says so in those terms.
 
 \emph{One of the four key results is claimed nowhere else in the book.}
 SU(2)$\times$U(1) gauge-group emergence with boson masses matching experiment is
-stated as a verified result in the published note and in no chapter. The nearest
+stated as a verified result in the published note. The claim first made here, that it is
+stated in no chapter, is withdrawn (2026-12-30):
+Chapter~\ref{ch:yang-mills} carries a subsection headed \emph{Spectral Embedding of
+$SU(2)\times U(1)$ Curvature Forms} and argues it there, and
+Appendix~\ref{app:lean} carries a listing captioned \emph{Electroweak Gauge
+Group Emergence}. What no chapter does is \emph{verify} it, which is the defect. The nearest
 content, the spectral-embedding section of Chapter~\ref{ch:yang-mills}, claims
 no such thing, and the boson masses quoted elsewhere in the book are
 Standard-Model background values rather than framework outputs. It is withdrawn
@@ -613,15 +618,25 @@ when available.''
 \texttt{exercise} environments, between 3 and 34 of them; the other
 twenty-four carry none, and the Millennium, cosmology and consciousness
 chapters instead close with an \emph{Exercises} list of about eight items
-followed by a \emph{Research Problems} list of five to seven. No exercise
-anywhere in the book carries a difficulty level. The published paragraph also
+followed by a \emph{Research Problems} list of five to seven. The claim first made here, that no exercise anywhere in
+the book carries a difficulty level, is withdrawn (2026-12-30): eighteen exercise items do,
+in the prologue's own three tiers --- six in Chapter~\ref{ch:spectral_unity}, six in
+Chapter~\ref{ch:hydrodynamic} and six in Chapter~\ref{ch:geometric_unity}. The sweep behind
+it counted the \texttt{exercise} \emph{environment}, of which none of the 81 is tagged, and
+not the list form the same paragraph had just described. What is true is that no
+\texttt{exercise} environment carries one, and that the tiers are applied unevenly. The published paragraph also
 contradicted itself: 15--20 exercises per chapter, with the advanced band at
 13--15.
 
-\emph{Per-result metadata.} No block of the described kind exists anywhere.
-Searching the chapters and appendices for ``Hardware'', ``random seed'',
-``Running time'' and ``Algorithm used'' returns nothing; isolated precision
-figures appear in prose and never as structured metadata. The precision line
+\emph{Per-result metadata.} No block of exactly the described kind exists. The
+stronger claim first made here --- that none exists anywhere, and that searching for
+``Hardware'', ``random seed'', ``Running time'' and ``Algorithm used'' returns nothing ---
+is withdrawn (2026-12-30): those four strings are not the book's vocabulary.
+Appendix~\ref{app:zeros} has a section \emph{Computational Details} whose first subsection is
+\emph{Hardware Used}, listing processor, memory, precision and total computation time, and
+Chapter~\ref{ch:verification} is built from \emph{Expected Output} and \emph{Estimated Time}
+blocks with a per-protocol resource table. What is true is that these are not uniform and do
+not accompany each result. The precision line
 is separately wrong: working precision in the shipped code is set 145 times
 across 381 Python files and never above 100 decimal digits, most often 50
 (R33.1).
@@ -1795,9 +1810,10 @@ operator''}.
 \textbf{Defect.} The glossary is where a reader goes to find out what this book
 means by its terms, and it was the last place the revision reached. Every
 claim above had already been adjudicated in a chapter and in this Record ---
-R11.13 records that no BRST complex is constructed anywhere, R4.1 that the
-published projective limit is the zero object and the direction was the error,
-RF0.4 that the book contains no dark-matter mechanism at all, R8.6 that nothing
+R11.13 records that no BRST complex is constructed in Chapter~\ref{ch:geometric_unity}
+or the kernel, R4.1 that the published projective limit is the zero object and the direction
+was the error, RF0.4 that Chapter~\ref{ch:field-equations} contains no dark-matter
+mechanism, R8.6 that nothing
 in the chapter creates energy, RE.5 that nothing establishes Geometric Unity is
 made consistent, R20.7 that the operator is not self-adjoint, RGroth.3 that
 $\mathrm{ch}_2$ never glues --- and in every case the glossary went on stating
@@ -1817,6 +1833,21 @@ entry that adjudicates it. Claims the Record calls false are withdrawn in place.
 Claims the Record narrows to an untested empirical hypothesis are labelled
 \textbf{EMPIRICAL HYPOTHESIS --- UNTESTED}, the label whose key now appears in
 \emph{How to Use This Book} (RF0.15).
+
+
+
+\textbf{Two scope corrections to this entry, 2026-12-30.} The list above first read ``no
+BRST complex is constructed anywhere'' and ``the book contains no dark-matter mechanism at
+all''. Both widen findings that were correctly scoped where they were made, and both are
+false in the wider form. R11.13 is scoped to Chapter~\ref{ch:geometric_unity} and the kernel,
+and Appendix~\ref{app:brst} presents the standard apparatus in prose --- the nilpotent $s$,
+the charge $Q_{\mathrm{BRST}}$, the cohomology $\mathcal{H}_{\mathrm{phys}}$ --- while saying
+itself, precisely, that ``no BRST complex is formalized anywhere in the Lean companion''.
+RF0.4 is scoped to Chapter~\ref{ch:field-equations}, and the book offers two dark-matter
+candidates elsewhere: consciousness boson stars at $m_C \sim 10^{-22}$~eV
+(Chapter~\ref{ch:solutions-dynamics}) and the consciousino
+(Chapter~\ref{ch:symmetries-conservation}). The glossary defect this entry records is real;
+two of the findings it cited in support were overstated in the citing.
 
 \subsection*{RF0.18 --- the chapter summaries outran the chapters}
 
@@ -20121,6 +20152,19 @@ that are absent, says how that was measured, and says what the repository does
 carry. The dataset comment in Protocol~C2 is replaced by ``\# NOT PUBLISHED''
 with the withdrawn address quoted beside it. Nothing in the tree is deleted: it
 is a plan, and it is now labelled as one.
+
+
+
+\textbf{Correction, 2026-12-30.} This entry's sweep reported
+\texttt{construct\_spectral\_operator} as ``not published in the repository'', and that
+sentence was printed inside Protocol~R2's own listing. It is false: a function of that name
+is published at \nolinkurl{Papers/from_academia/11-Birch and Swinnerton-Dyer.tex}, line 673,
+with a complete body that builds a sparse operator over primes from Frobenius traces, and it
+is called twenty lines later. What is true, and is what the listing now says, is that the
+published function builds $T_E$ for an elliptic curve from $(E, B)$ rather than the zeta
+operator this protocol calls with $(N, \texttt{n\_zeros}=1000)$ --- so Protocol~R2 still
+cannot be run as printed. The sweep missed it because it searched the book and the Lean
+companion and not the Papers layer, which is where the chapters were written from.
 
 \subsection*{R34.8 --- Protocol C2 cannot be run, and its cohort disagrees with Chapter 30}
 
