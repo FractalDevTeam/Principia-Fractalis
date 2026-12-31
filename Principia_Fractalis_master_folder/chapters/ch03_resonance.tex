@@ -321,9 +321,18 @@ and ``evidence for $P \neq NP$''. The claim is withdrawn.\revmark{R3.3} Two
 reasons, either sufficient:
 
 \begin{itemize}
-\item \textbf{The quantity is undefined.} $R_f(\alpha,\cdot)$ is a Dirichlet
-series. No operator, no spectrum and no gap is constructed for it anywhere in
-this chapter or this book, so ``$\Delta_P$'' names nothing.
+\item \textbf{The quantity names the wrong object.} $R_f(\alpha,\cdot)$ is a
+Dirichlet series, and no operator, spectrum or gap is constructed \emph{for the series} ---
+here, in Chapter~\ref{ch:p-vs-np}, or anywhere else. What
+Chapter~\ref{ch:p-vs-np} does construct is a fractal convolution operator $H_P$ on
+$L^2(\mathcal{X},\mu)$ (Construction~\ref{const:h-p}), proves compactness, self-adjointness
+and discrete spectrum for it (Theorem~\ref{thm:spectral-properties}, scoped there to $H_P$
+alone), and names a gap $\Delta = \pi/(10\sqrt2) - \pi/(10(\varphi+\tfrac14)) \approx
+0.0539677287$. So ``$\Delta_P$'' is not empty --- it names that gap. But $\alpha$ enters
+Chapter~\ref{ch:p-vs-np}'s kernel only as a phase $e^{i\pi\alpha D(\mathrm{encode}(x))}$, and
+nothing relates the Dirichlet series to that operator's spectrum. The gap is real and
+belongs to a different object than this section is discussing. An earlier printing of this
+item said $\Delta_P$ names nothing; that is withdrawn.
 \item \textbf{The arithmetic does not close.}
 $0.1687359842 - 0.0539677287 = 0.1147682555$, not the stated $0.0446140796$ ---
 an error of $0.0701541759$.

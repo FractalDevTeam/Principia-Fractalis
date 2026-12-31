@@ -64,9 +64,19 @@ $\Delta_{NP} = 0.1687359842$. The gap separation is
 $\Delta_{NP} - \Delta_P = 0.0446140796$. This irreducible gap provides evidence
 for $P \neq NP$.} With \emph{``Full proof in Chapter 8.''}
 
-\textbf{Defect 1 --- the quantity is undefined.} $R_f(\alpha,\cdot)$ is a
-Dirichlet series. No operator, spectrum or gap is constructed for it in this
-chapter or anywhere in the book, so $\Delta_P$ names nothing.
+\textbf{Defect 1 --- the quantity names the wrong object.} $R_f(\alpha,\cdot)$ is a
+Dirichlet series, and no operator, spectrum or gap is constructed \emph{for the series}
+anywhere in the book. The claim first made here, that none is constructed at all and that
+$\Delta_P$ therefore names nothing, is withdrawn (2026-12-31).
+Chapter~\ref{ch:p-vs-np} constructs $H_P$ on $L^2(\mathcal{X},\mu)$
+(Construction~\ref{const:h-p}), proves compactness, self-adjointness and discrete spectrum
+for it (Theorem~\ref{thm:spectral-properties}, explicitly scoped to $H_P$ and stating that
+$H_{NP}$'s printed definition does not define an operator at all), and gives the gap in
+closed form as $\pi/(10\sqrt2) - \pi/(10(\varphi+\tfrac14)) \approx 0.0539677287$ --- which
+is the very figure this entry adjudicates. $\Delta_P$ names that gap. What is missing is any
+relation between the Dirichlet series and that spectrum: $\alpha$ enters the kernel only as
+a phase $e^{i\pi\alpha D(\mathrm{encode}(x))}$. The defect is a category mismatch, which is
+both sharper and checkable where an absence claim was neither.
 
 \textbf{Defect 2 --- the arithmetic does not close.} Recomputed:
 $0.1687359842 - 0.0539677287 = 0.1147682555$, against the stated
@@ -270,8 +280,10 @@ This irreducible gap provides evidence for $P \neq NP$.
 
 \noindent\emph{The Complexity Separation theorem as published. R3.3 withdraws
 it on three counts: no operator or spectrum is constructed for
-$R_f(\alpha,\cdot)$ in this chapter or anywhere in the book, so $\Delta_P$ names
-nothing; the stated difference does not close, $0.1687359842 - 0.0539677287$
+$R_f(\alpha,\cdot)$ \emph{as a series} anywhere in the book, so $\Delta_P$ names a gap
+belonging to Chapter~\ref{ch:p-vs-np}'s operator $H_P$ rather than to the series this
+theorem is about --- the ``names nothing'' wording first used here is withdrawn, since that
+gap is constructed and has a closed form; the stated difference does not close, $0.1687359842 - 0.0539677287$
 being $0.1147682555$; and the proof is deferred to a chapter that contains no
 treatment of complexity.}
 
