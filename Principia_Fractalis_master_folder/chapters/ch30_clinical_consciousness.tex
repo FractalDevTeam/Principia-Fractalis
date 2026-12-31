@@ -467,6 +467,35 @@ supports.
   months\cite{claassen2019cmd}.
 \end{itemize}
 
+\subsubsection*{The measure's own literature}
+
+Separately from diagnostic performance, ch$_2^{\text{clinical}}$ belongs to a recognised
+class of instrument. As constructed in Definition~\ref{def:clinical-ch2} it is a
+time-averaged, phase-weighted sum over band-electrode terms --- that is, a
+\emph{cross-frequency} measure, in which the phase of activity in one band weights
+contributions from others. That class has an established literature, and this book should be
+measured against it.
+
+\begin{itemize}
+\item \textbf{The phenomenon.} Theta-band phase ($4$--$8$~Hz) modulates high-gamma power
+  ($80$--$150$~Hz) in human neocortex, and different behavioural tasks evoke distinct
+  coupling patterns across the cortex\cite{canolty2006theta}.
+\item \textbf{The measure.} Phase-amplitude coupling can be quantified as a
+  Kullback--Leibler distance between the empirical amplitude distribution over phase bins
+  and the uniform distribution; that index is benchmarked against seven other
+  cross-frequency measures\cite{tort2010pac}. \textbf{These are the criteria a phase-based
+  measure has to satisfy, and this book does not satisfy them as printed}: the computation
+  given for ch$_2^{\text{clinical}}$ in Appendix~\ref{app:clinical} cannot return a value
+  above zero, so it is not yet a valid coupling index in this sense. The repair is identified
+  there and is not made here.
+\item \textbf{A current application.} Frontal low-frequency phase modulating parietal gamma
+  at $30$--$50$ and $50$--$70$~Hz tracks a scored cognitive variable, on a $32$-channel
+  $10$--$20$ montage at $512$~Hz with impedances below $10$~k$\Omega$\cite{khalil2025pac} ---
+  acquisition parameters close to those Appendix~\ref{app:clinical} specifies. Those
+  participants are healthy adults performing a creativity task, so the comparison is to the
+  \emph{method}, not to any clinical finding.
+\end{itemize}
+
 \noindent
 Two things follow for this chapter. First, the phenomenon it addresses is real and
 substantial: a large fraction of unresponsive patients retain consciousness that bedside
