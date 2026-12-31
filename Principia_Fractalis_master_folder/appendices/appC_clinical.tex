@@ -31,7 +31,12 @@ Patients not suitable for assessment:
 
 \textbf{Equipment Required:}
 \begin{enumerate}
-\item 19-channel EEG system (10-20 international system)
+\item EEG system of \textbf{at least 20 channels}. The 19-channel 10-20
+  montage first specified here cannot reach this appendix's own $0.95$ band:
+  the repaired statistic of Section~\ref{sec:appc-repair} has ceiling
+  $1 - 1/n$ on an $n$-channel montage, which is $0.9474$ at $n = 19$ and first
+  reaches $0.95$ at $n = 20$ (\texttt{ceiling\_threshold\_iff\_dimension},
+  \nolinkurl{PF/Ch2ThresholdSelection.lean})\revmark{RC.10}
 \item Impedance meter (target: $< 5$ k$\Omega$ per electrode)
 \item Signal amplifier (gain: 10,000x, bandwidth: 0.1-100 Hz)
 \item A/D converter (sampling rate: 500 Hz minimum, 16-bit)
@@ -234,6 +239,167 @@ def compute_ch2(W):
     return ch2
 \end{verbatim}
 
+\subsection{The Repaired Computation}
+\label{sec:appc-repair}
+
+The listing above is kept because it is the record of what was actually run. It
+is not the computation this protocol should use, and its defect is not the sign.
+Remark~\ref{rem:ch2-five-forms} settles that $\text{ch}_2$ names five distinct
+quantities in this corpus, and assigns the \emph{threshold} to the entanglement
+form of Proposition~\ref{prop:quantum-consciousness} --- the only one of the five
+that is rigorous, lies in $[0,1]$, and attains $0.95$. The listing above computes
+none of the five: its $F$ is antisymmetric, it divides by $8\pi^2$ rather than by
+any norm of $F$, and it then pushes the result through a logistic centred at
+$0.5$. Tracing $FF^{\mathsf T}$ instead leaves the second and third of those
+standing, which is why the sign repair of RC.9 was found insufficient. What
+follows computes the designated form.\revmark{RC.10}
+
+\begin{verbatim}
+def compute_connectivity(epochs, fs=500):
+    """Coherence connectivity. REPAIRED: unit diagonal.
+
+    A channel is perfectly coherent with itself. The listing
+    above fills only off-diagonal entries, leaving W_ii = 0,
+    which makes Tr(W) = 0 and sends the statistic below to
+    0 for every input.
+    """
+    n_channels = epochs.shape[1]
+    n_epochs = epochs.shape[0]
+    W = np.zeros((n_channels, n_channels))
+
+    for epoch in epochs:
+        for i in range(n_channels):
+            for j in range(i+1, n_channels):
+                f, Cxy = coherence(epoch[i], epoch[j], fs,
+                                   nperseg=256)
+                alpha_idx = (f >= 8) & (f <= 13)
+                W[i,j] += np.mean(Cxy[alpha_idx])
+                W[j,i] = W[i,j]
+
+    W /= n_epochs
+    np.fill_diagonal(W, 1.0)   # <-- the repair
+    return W
+
+
+def compute_ch2(W):
+    """ch_2 as the entanglement form:  1 - Tr(rho^2).
+
+    rho = W / Tr(W), the normalised connectivity matrix.
+
+    Range [0, 1 - 1/n] on an n-channel montage: 0 at a single
+    global mode (a pure state) and 1 - 1/n at n equal
+    independent modes. Reaching 0.95 requires n >= 20.
+
+    DECREASING in global coherence. This is a complexity
+    statistic, not a synchrony statistic.
+    """
+    W = (W + W.T) / 2
+    eigenvalues, _ = eigh(W)
+
+    # Estimated magnitude-squared coherence need not be
+    # positive semi-definite. Project onto the PSD cone.
+    eigenvalues = np.clip(eigenvalues, 0.0, None)
+
+    total = eigenvalues.sum()
+    if total <= 0:
+        return float('nan')    # no signal: absent, not coma
+
+    p = eigenvalues / total    # spectrum of rho; sums to 1
+    purity = float(np.sum(p**2))   # Tr(rho^2), in (0, 1]
+
+    return 1.0 - purity
+\end{verbatim}
+
+\noindent\textbf{What changed, and why each change was needed.}
+
+\begin{enumerate}
+\item \textbf{The diagonal --- a second defect, and it is in the connectivity
+  function.} The published loop fills only off-diagonal entries. A zero diagonal
+  gives $\operatorname{Tr}(W) = 0$, one surviving eigenvalue after projection, and
+  so purity $1$ and $\text{ch}_2 = 0$ for every input whatsoever. This was
+  invisible while RC.1's logistic bound dominated the output, and RC.9 did not
+  exercise it: that entry's ``identity (no coupling)'' row is a unit-diagonal
+  matrix, so RC.9 tested \texttt{compute\_ch2} on proper coherence matrices and
+  never on \texttt{compute\_connectivity}'s actual output.
+\item \textbf{The statistic.} $\text{ch}_2 = 1 - \operatorname{Tr}(\rho^2)$. No
+  traced product of $F$ with itself, no $8\pi^2$, and \emph{no logistic}: the
+  quantity lies in $[0, 1-1/n]$ by construction, so nothing has to be squashed
+  into range afterwards and nothing saturates.
+\item \textbf{The degenerate branch.} The \texttt{n < 2} early return is gone. At
+  a single global mode $\rho$ is a pure state and the form returns $0$ --- which
+  is \texttt{pure\_state\_is\_zero} in
+  \nolinkurl{PF/Ch2ThresholdSelection.lean}, a theorem, and not an accident of a
+  spectrum filter. A null connectivity matrix returns \texttt{nan}: no signal is
+  an \emph{absent} measurement, not a measurement of coma.
+\end{enumerate}
+
+\noindent\textbf{Measured on this appendix's own 19-channel montage}, uniform
+off-diagonal coherence $\rho$, all three statistics on identical matrices:
+
+\begin{center}
+\begin{tabular}{lccc}
+\hline
+\textbf{Input} & \textbf{published} & \textbf{sign-repaired} & \textbf{repaired} \\
+ & $\operatorname{Tr}(FF)$ & $\operatorname{Tr}(FF^{\mathsf T})$ & $1-\operatorname{Tr}(\rho^2)$ \\
+\hline
+identity (no coupling)     & $0.0067$ & $0.0067$ & $0.9474$ \\
+coherence $\rho = 0.1$     & $0.0018$ & $0.0248$ & $0.9379$ \\
+coherence $\rho = 0.3$     & $0.0000$ & $0.4832$ & $0.8621$ \\
+coherence $\rho = 0.5$     & $0.0000$ & $0.9984$ & $0.7105$ \\
+coherence $\rho = 0.9$     & $0.0000$ & $1.0000$ & $0.1800$ \\
+all-ones (total coherence) & $0.0000$ & $0.0000$ & $0.0000$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\noindent The middle column is \emph{fixture-sensitive} and the right-hand one is
+not. RC.9 reports its figures at a range of \emph{mean} off-diagonal coherence,
+and a uniform-$\rho$ matrix has only two distinct eigenvalues, so it carries no
+spectral spread; on a scattered fixture RC.9's $0.0525$ at $\rho = 0.1$ falls
+inside the measured range $0.0428$--$0.0698$, and its mid-range values are
+reproduced. The sign-repaired statistic moves from $0.4832$ to $0.9897$--$1.0000$
+at $\rho = 0.3$ when scatter is introduced. The designated form moves by at most
+$0.049$ across both fixtures and every seed, stays monotone in $\rho$, and
+respects its ceiling throughout.\revmark{RC.10}
+
+\noindent\textbf{The montage is one channel short.} The ceiling $1 - 1/n$ is
+attained only at maximal mixing, and $0.95$ sits above it for every montage
+smaller than $20$ channels:
+
+\begin{center}
+\begin{tabular}{lcc}
+\hline
+\textbf{Montage} & \textbf{Ceiling $1-1/n$} & \textbf{$0.95$ reachable} \\
+\hline
+$n = 6$ (bedside DoC arrays)  & $0.8333$ & no \\
+$n = 19$ (10-20, as specified here) & $0.9474$ & \textbf{no} \\
+$n = 20$ (minimum that works) & $0.9500$ & yes \\
+$n = 64$ (Chapter~\ref{ch:clinical-consciousness}'s cohort) & $0.9844$ & yes \\
+\hline
+\end{tabular}
+\end{center}
+
+\noindent This is not a numerical accident of the implementation. It is
+\texttt{ceiling\_threshold\_iff\_dimension}, which states that
+$19/20 \leq 1 - 1/d$ holds exactly when $20 \leq d$, and
+\texttt{threshold\_iff\_purity}, which states that the threshold is the condition
+$\operatorname{Tr}(\rho^2) \leq 1/20$ --- a statement about effective dimension,
+not about signal strength. The equipment requirement has been corrected
+accordingly.
+
+\noindent\textbf{Two things this repair does not establish, stated so that they
+are not read into it.} First, the step from a normalised coherence matrix to a
+density matrix is an \emph{operationalization}, not a theorem: the form, its
+range and the threshold arithmetic are inherited from
+Proposition~\ref{prop:quantum-consciousness} and from the Lean module above, but
+nothing proves that the alpha-band coherence matrix of a scalp montage \emph{is}
+the reduced density matrix of anything. Second, the repair is not a validation.
+The statistic now spans its bands and carries the right ceiling; whether it
+separates clinical states has not been tested on any cohort, and the direction it
+implies --- complexity rather than synchrony, so that a hypersynchronous brain
+reads \emph{low} --- agrees with the comparison literature collected in
+Section~\ref{sec:ch30-benchmarks} but has not been measured against it here.
+
 \section{Clinical Interpretation}
 
 \subsection{Threshold Values}
@@ -248,7 +414,11 @@ the function returns its degenerate $0.0$: maximal coherence classifies as coma 
 sign. What the construction measures is the \emph{spread} of the positive spectrum, and
 maximal coherence has no spread. Changing the sign would also saturate the logistic map at
 a mean off-diagonal coherence near $0.5$, leaving a usable range of roughly $0.1$ to $0.4$.
-The algorithm is therefore left as published rather than half-repaired.\revmark{RC.9}
+The algorithm is therefore not half-repaired.\revmark{RC.9} It is repaired instead in
+Section~\ref{sec:appc-repair}, by replacing it with the form this book's own settlement
+designates for the threshold --- under which vanishing at total coherence is a theorem
+rather than a degenerate branch, and the saturation problem does not arise because there
+is no logistic to saturate.\revmark{RC.10}
 
 \begin{table}[h]
 \centering
@@ -263,11 +433,16 @@ Coma/unconscious & $0.00 - 0.49$ & Intensive support \\
 \hline
 \end{tabular}
 \caption{ch$_2$ threshold interpretation guide. \textbf{Not a care protocol.} The
-statistic the listing above computes reaches none of the three bands above
-$0.49$ (Remark preceding this table), so no patient assessed by it can leave the
-bottom row; the actions in the third column are therefore unreachable as written
-rather than recommended. No action in this table should be taken on a ch$_2$
-value.\revmark{RC.8}}
+\emph{published} statistic reaches none of the three bands above $0.49$ (Remark
+preceding this table), so no patient assessed by it can leave the bottom row; the
+actions in the third column are therefore unreachable as written rather than
+recommended. The \emph{repaired} statistic of Section~\ref{sec:appc-repair} does
+span these bands, with two conditions that change how they must be read: it is a
+complexity measure and not a synchrony measure, so it is largest at many
+independent modes and vanishes at a single global mode, and its ceiling $1-1/n$
+puts the top band out of reach on any montage below $20$ channels. Neither
+statistic has been validated against outcome on any cohort. No action in this
+table should be taken on a ch$_2$ value.\revmark{RC.8}}
 \end{table}
 
 \subsection{Diagnostic Accuracy}

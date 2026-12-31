@@ -21686,7 +21686,7 @@ against that matrix and against the appendix's own listing before any sentence
 was touched. \textbf{Not one count has been moved, and no percentage has been
 brought into line with another by adjusting the number underneath it.} Where
 this appendix and Chapter~30 give different values for the same quantity, both
-are left standing and the entry says which the matrix supports. Seven entries
+are left standing and the entry says which the matrix supports. Ten entries
 follow. The acquisition checklist, the impedance and artifact criteria, the
 gray-zone language and the instruction to treat the result as one data point
 among several are untouched and are the part of this appendix that survives
@@ -21912,7 +21912,10 @@ claim a reader could be sent to the back about, and it now simply resolves.
 
 Dated 2026-12-18. Read from the appendix's own listing and from
 Chapter~\ref{ch:clinical-consciousness}'s matrix, not from this appendix's
-prose. Nothing here is machine-checked and no Lean theorem is cited by it.
+prose. Nothing here was machine-checked and no Lean theorem was cited by it.
+\textbf{Superseded in part, 2026-12-31:} the repaired computation recorded in RC.10
+cites four machine-checked results of \nolinkurl{PF/Ch2ThresholdSelection.lean}. The
+status items below are otherwise unchanged.
 
 \begin{itemize}
 \item \textbf{PROVED, by elementary algebra, and it is the governing fact.}
@@ -22020,6 +22023,86 @@ logistic argument does not saturate across the physiological range of the input,
 (iii) a defined value at rank-one and near-rank-one spectra, where the present degenerate
 branch returns $0$. Bands re-derived against whatever that construction turns out to be,
 and the four actions of the interpretation table revisited against them.
+
+\textbf{Condition met, 2026-12-31.} All three clauses are satisfied by the form this
+book's own settlement designates for the threshold. The repair is RC.10.
+
+\subsection*{RC.10 --- the repair, and the montage that cannot reach its own threshold}
+
+\textbf{What the defect was not.} A sign. RC.1 proves the published statistic is capped
+at $1/(1+e^5)$ and RC.9 proves the sign repair insufficient; neither reaches the
+underlying fact, which is that the listing computes none of the five quantities this
+corpus calls $\text{ch}_2$. Remark~\ref{rem:ch2-five-forms} assigns the \emph{name} to
+the normalised Chern--Weil density of Definition~\ref{def:ch2-hat-rigorous} and the
+\emph{threshold} to the entanglement form of
+Proposition~\ref{prop:quantum-consciousness}, the only one of the five that is rigorous,
+lies in $[0,1]$ and attains $0.95$. The listing's $F$ is antisymmetric, it divides by
+$8\pi^2$ rather than by any norm of $F$, and it closes with a logistic centred at $0.5$.
+Tracing $FF^{\mathsf T}$ repairs the first and leaves the other two.
+
+\textbf{The repair.} $\text{ch}_2 = 1 - \operatorname{Tr}(\rho^2)$ on
+$\rho = W/\operatorname{Tr}(W)$, printed in full as
+Section~\ref{sec:appc-repair} of the appendix. It meets RC.9's three-part removal
+condition exactly: the traced quantity is non-negative; there is no logistic to
+saturate, the range $[0,1-1/n]$ holding by construction; and the rank-one case returns
+$0$ as a theorem rather than through the \texttt{n < 2} branch.
+
+\textbf{Four machine-checked results}, \nolinkurl{PF/Ch2ThresholdSelection.lean}, no
+\texttt{sorry} in the module: \texttt{ch2OfPurity}~$p = 1 - p$ is the form;
+\texttt{ch2Ceiling}~$d = 1 - 1/d$ is its ceiling; \texttt{pure\_state\_is\_zero} gives
+$\text{ch}_2 = 0$ at purity $1$; and \texttt{ceiling\_threshold\_iff\_dimension} gives
+$19/20 \leq 1 - 1/d$ exactly when $20 \leq d$. The first and second were reproduced
+numerically before being cited, the fourth for $d = 1,\dots,399$.
+
+\textbf{A second defect, found by running the repair and not by reading for it.} The
+zero diagonal of \texttt{compute\_connectivity}. The published loop fills only
+off-diagonal entries, so $\operatorname{Tr}(W) = 0$, one eigenvalue survives the
+positive-semidefinite projection, purity is $1$, and the designated form returns $0$ for
+every input. It sat underneath RC.1's logistic bound where no output could reveal it, and
+RC.9 did not reach it: that entry's ``identity (no coupling)'' row is a unit-diagonal
+matrix, so RC.9 exercised \texttt{compute\_ch2} on proper coherence matrices and never on
+\texttt{compute\_connectivity}'s actual output. The defect is in the connectivity
+function; both are repaired.
+
+\textbf{The finding that matters clinically.} The ceiling is $1 - 1/n$ on an
+$n$-channel montage. This appendix's equipment list specified $19$ channels, where the
+ceiling is $0.9474$. \textbf{The montage could not reach the appendix's own $0.95$ band,
+and is one channel short of being able to.} Twenty channels give exactly $0.9500$;
+Chapter~\ref{ch:clinical-consciousness}'s $64$-channel cohort gives $0.9844$; the
+six-channel bedside arrays of the disorders-of-consciousness datasets give $0.8333$ and
+cannot reach the top band at all. The equipment requirement has been corrected to
+at least $20$ channels.
+
+\textbf{RC.9's table is reproduced, not contradicted.} A first run on uniform-$\rho$
+matrices disagreed with it mid-range, $0.0248$ against $0.0525$ at $\rho = 0.1$. The
+cause was measured rather than assumed: RC.9 reports at a range of \emph{mean}
+off-diagonal coherence, and a uniform-$\rho$ matrix has only two distinct eigenvalues and
+therefore no spectral spread. On a scattered fixture RC.9's value falls inside the
+measured range $0.0428$--$0.0698$. The asymmetry this exposed is itself a result: the
+sign-repaired statistic is fixture-sensitive, moving from $0.4832$ to $0.9897$--$1.0000$
+at $\rho = 0.3$ when scatter is introduced, while the designated form moves by at most
+$0.049$ across both fixtures and all seeds and stays monotone throughout. The table
+printed in the appendix uses the uniform fixture so that it can be reproduced without a
+seed.
+
+\textbf{The direction, which the book had never stated.} The designated form decreases
+in global coherence: maximal at many independent modes, zero at one. It is a complexity
+statistic, not a synchrony statistic. Neither this appendix nor
+Chapter~\ref{ch:clinical-consciousness} asserted a direction, so nothing is contradicted
+by supplying one, and the direction supplied is the one the comparison literature of
+Section~\ref{sec:ch30-benchmarks} supports. That is a consistency observation and not a
+validation.
+
+\textbf{What is still open, and is not closed by this entry.} The step from a normalised
+coherence matrix to a density matrix is an operationalization: the form, its range and
+the threshold arithmetic are inherited, but nothing proves that a scalp montage's
+alpha-band coherence matrix \emph{is} a reduced density matrix. Whether the repaired
+statistic separates clinical states is untested on any cohort. RC.2's missing
+$412$-patient table, RC.3's unsourced percentages and RC.7's missing
+$0.95 \pm 0.02$ coherence literature are untouched by this repair --- the comparison
+literature added to Section~\ref{sec:ch30-benchmarks} is the benchmark literature, not
+the source of that figure, and no citation has been invented to close it. The published
+listing is retained in full: it remains the only record of what was actually run.
 \section*{Appendix D --- Software API Quick Reference}
 
 Seven entries. What this appendix prints is an interface: the signatures of
