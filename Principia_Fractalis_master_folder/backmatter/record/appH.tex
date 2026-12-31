@@ -329,6 +329,41 @@ quotation marks, so they read as the appendix's own assertions. They are the
 dataset's internal labels and are now quoted as such. No proof of either
 conjecture exists in this corpus.
 
+
+
+\textbf{Correction, 2026-12-30 --- five of the six were present, and three sections said so
+in print.} This entry reported that six of the ten datasets the appendix cites are absent
+under their cited names, and three sections of the appendix printed ``the dataset cited for
+this section is not present in the corpus'' on that basis. Re-tested against the project's
+evidence corpus on its second machine, which carries a \texttt{FINAL\_VERIFICATION\_REPORT}
+dated 2025-11-05 with SHA256 hashes for every file:
+
+\begin{center}
+\begin{tabular}{lll}
+\hline
+\textbf{Cited at} & \textbf{Dataset} & \textbf{Status} \\
+\hline
+:318 & \texttt{cnt\_results (3).json} & present, 5{,}898~B, canonical v4 \\
+:340 & \nolinkurl{omega_space_theory_results.json} & present, 2{,}947~B, hash verified \\
+:362 & \nolinkurl{omega_bec_analysis_results.json} & present, 2{,}335~B \\
+:467 & \nolinkurl{lagrangian_analysis.json} & present, 328~B, hash verified \\
+:502 & \nolinkurl{Fractal_Resonance_Master.json} & present, 11{,}372~B \\
+:248 & \nolinkurl{xenon_nt_anomaly_analysis.json} & \textbf{not found under that name} \\
+\hline
+\end{tabular}
+\end{center}
+
+Only the last is genuinely missing, and the analysis it names is held as
+\nolinkurl{xenon_analysis.json}. So the correct statement throughout is \emph{unpublished},
+not \emph{absent} --- a referee told the data does not exist has been told something false,
+and three of our own results were withdrawn on that premise.
+
+Why the original sweep returned what it did: none of these files is on the machine the sweep
+ran on. The absence finding was accurate for every surface it searched and wrong about the
+corpus, because the figures rendered from these datasets are in the book while the datasets
+themselves sat on the other machine. The repair available and not taken here is to publish
+them; the sentences are corrected to say what is true meanwhile.
+
 \subsection*{RH.10 --- the appendix still asserted the identification the chapter
 had withdrawn}
 
