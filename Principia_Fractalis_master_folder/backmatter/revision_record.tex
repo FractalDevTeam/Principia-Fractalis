@@ -2359,9 +2359,21 @@ chapter as \texttt{fig:fractalstaircase}. Replaced by a reference to it.
 
 \subsection*{R1.8 --- withdrawn passages of this chapter, reproduced in full}
 
-Three passages of published text were dropped in an earlier pass of this
-revision and survive in neither place that could hold them: the revised chapter
-does not carry them, and no entry above quotes them. This edition's rule is that
+\textbf{Premise corrected, 2026-12-31.} This entry was written on the understanding
+that three passages of published text had been dropped in an earlier pass of this revision
+and survived in neither place that could hold them. That is false of at least two of the
+three, and the entry contradicted itself about one of them eleven lines below, where it
+notes that ``the other two findings in the list are untouched and still stand in the
+chapter''. Measured in the live chapter: the withdrawn line is printed at
+Chapter~\ref{ch:numbers}, corrected in place to ``Maximum value grows logarithmically, as
+$2\log_3 n$'' and carrying R1.4's marker, with the example's other two findings verbatim
+beside it; and a real figure caption now stands where the bracketed placeholder was,
+describing the same three-scale block structure the placeholder promised. Revision~2's
+mechanism is that a dated remark becomes inline prose plus a marker, so the absence of the
+old \emph{form} is not the loss of the \emph{content} --- an error made elsewhere in this
+campaign and caught, and made here about this entry's own chapter. The passages are
+reproduced below as published, which is worth doing on its own terms; what is withdrawn is
+the claim that they survive nowhere else. This edition's rule is that
 corrections are collected here in full and the text keeps a small marker
 pointing back, so a passage that exists nowhere at all is a defect in the
 revision and not in the published book. All three follow in their published
@@ -3492,11 +3504,25 @@ is a genuine structure; it does \emph{not} prove that the operator-algebraic
 $K_0(\mathcal{T}_\infty)$ equals $\mathbb{Z}[1/3]$, which would need
 operator $K$-theory that mathlib does not yet have.
 
-\item \textbf{EMPIRICAL HYPOTHESIS --- UNTESTED / NOT INDEPENDENTLY
-VALIDATED} --- the crystallisation threshold $\mathrm{ch}_2 > 0.95$ and the
-species table. In Lean the threshold is the chosen numeral
-$\texttt{ch2.value} \ge 19/20$; no measurement in this corpus sets it, and no
-proof assistant can.
+\item \textbf{ASSERTED, AND FITTED AGAINST A SINGLE TARGET} --- the
+crystallisation threshold $\mathrm{ch}_2 > 0.95$ and the species table. The
+``\textsc{untested / not independently validated}'' label this item carried until
+2026-12-31 understated it in the direction the Record's own rule forbids, and is
+withdrawn. In Lean the threshold is the chosen numeral
+$\texttt{ch2.value} \ge 19/20$ and
+\nolinkurl{PF/Consciousness/QuantumClassicalDecoherenceThreshold.lean} says so at its head:
+``\texttt{threshold\_ch2 := 19/20} is a literal rational number \ldots\ We do \textbf{not}
+derive the threshold value from first principles in Lean.'' No measurement \emph{determines}
+the value --- but the corpus does constrain it.
+\nolinkurl{PF/Consciousness/XENONExactMatch.lean} records that $0.95$ ``is a literal
+\texttt{def} and is the single adjustable constant here'', that it is fitted against one
+observation, and that ``reproducing $1.30$ exactly would require $0.9549$'', the agreement
+being ``$0.2\%$ relative, not exact''. So the honest status is one free constant fitted to a
+single target that it misses by a fifth of a percent --- stronger than untested, and not a
+refutation: the \textsc{refuted by existing measurement} idiom this Record uses elsewhere
+(see R8.x) is reserved for predictions exceeding their bound by orders of magnitude, which
+this is not. The species table is untested in the plain sense and nothing here changes
+that.
 
 \end{itemize}
 
