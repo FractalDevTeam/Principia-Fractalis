@@ -393,11 +393,16 @@ counteracts environmental decoherence. Only systems that achieve sufficient
 $\text{ch}_2$ can sustain quantum coherence long enough to be conscious.''
 \end{quote}
 
-\textbf{The defects.} Nothing in the Lean companion concerns decoherence --- a
-case-insensitive sweep of \texttt{PF/} for ``decoher'' returns no file --- so
-this is machine-checked nowhere. The sketch's two premises, a ``spectral gap''
-created by ``high organization in $\mathcal{T}_\infty$'' and ``fractal resonance
-amplification'', are not defined in this book. And the sketch contradicts the
+\textbf{The defects.} The displayed exponential law is machine-checked nowhere: no
+module of the Lean companion proves it. It is \emph{not} the case that nothing in the
+companion concerns decoherence --- see the correction below --- and the sketch's premises
+are not undefined either. A spectral gap created by high $\text{ch}_2$ is exactly
+Lemma~\ref{lem:spec-gap} of Chapter~\ref{ch:consciousness}, whose conclusion gives
+$\lambda_1^{\mathrm{sec}} \ge \Lambda_\star > 0$ with $\Lambda_\star$ independent of the
+bundle, and fractal resonance is the central definition of
+Chapter~\ref{ch:resonance}. What is genuinely unquantified is the
+\emph{amplification}: no rate, factor or mechanism is given for it here or anywhere, and
+Chapter~\ref{ch:physical-applications} records the same gap in its own voice. And the sketch contradicts the
 statement: substituting $\Delta E \sim \hbar\omega_0 \text{ch}_2$ into
 $\gamma_0 e^{-\Delta E/k_B T}$ forces $\alpha = \hbar\omega_0/(k_B T)$, so
 $\alpha$ is determined by $\omega_0$ and is not a free dimensionless constant;
@@ -771,8 +776,10 @@ chapter's prose.
 \item \textbf{HYPOTHESIS --- NOT DERIVED, NOT MACHINE-CHECKED, NOT TESTED.}
   Theorems~\ref{thm:consciousness-prevents-decoherence},
   \ref{thm:consciousness-collapses} and~\ref{thm:iit-chern-connection}; the
-  three experimental protocols; the observer effect. No file in \texttt{PF/}
-  mentions decoherence. No protocol in this chapter has been run.
+  three experimental protocols; the observer effect. No module of \texttt{PF/}
+  \emph{proves} the displayed law --- the earlier wording here, that no file in
+  \texttt{PF/} mentions decoherence, is withdrawn and is corrected under R18.11.
+  No protocol in this chapter has been run.
 
 \item \textbf{ARITHMETICALLY FALSE AS PRINTED, and the corrections are in the
   text.} $\hbar/(\gamma k_B T)$ is not a time and $10^{-20}$~s is $1/\gamma$
