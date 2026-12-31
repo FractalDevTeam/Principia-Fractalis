@@ -1,5 +1,7 @@
 % Radix Economy Plot - Q(b) = (log b)/b
-% Shows that base-3 minimizes the cost function
+% NOTE (2026-12-31): this figure is \input nowhere in the book. Its original caption
+% claimed base-3 MINIMISES (log b)/b; R15.16 establishes that ternary maximises it and
+% that minimising it selects no base at all. Caption corrected; figure retained.
 
 \begin{tikzpicture}[scale=1.5]
 \begin{axis}[
@@ -43,7 +45,7 @@
 % Highlight base-3 minimum
 \node[circle, draw=red, very thick, minimum size=0.5cm] at (axis cs:3,0.366204) {};
 \node[above right, font=\small, align=left] at (axis cs:3,0.366204) {
-    \textbf{Minimum at $b=3$}\\
+    \textbf{Local feature at $b=3$}\\
     $Q(3) = \frac{\ln 3}{3} \approx 0.366$
 };
 
@@ -62,8 +64,11 @@
 
 % Annotation box
 \node[anchor=north west, font=\footnotesize, align=left, draw, fill=yellow!10, rounded corners, text width=11cm] at (current bounding box.south west) {
-    \textbf{Radix Economy Theorem:} Among integer bases, $b=3$ minimizes $Q(b) = (\log b)/b$, the cost of\\
-    representing numbers. This is NOT arbitrary—nature uses base-3 because it is mathematically optimal.\\
+    \textbf{Radix economy, corrected:} $Q(b) = (\log b)/b$ is \emph{not} minimised at $b=3$. Past its\\
+    maximum it decreases monotonically and tends to $0$ as $b \to \infty$, so minimising it selects no\\
+    base at all, and among integer bases ternary \emph{maximises} it. The standard radix-economy\\
+    statement uses the reciprocal form $b/\ln b$, minimised at $b=e$. See R15.16: base-3 is not\\
+    selected by this cost function.\\
     The continuous minimum occurs at $b = e \approx 2.718$, but among integers, base-3 wins.
 };
 
