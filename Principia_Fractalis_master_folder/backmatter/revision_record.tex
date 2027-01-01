@@ -6853,6 +6853,77 @@ that the chapter was reaching for.
 
 \end{quote}
 
+\subsection*{R9.23 --- the Riemann-zeros exercise asked for a precision the research
+never claimed, on a formula the research never used}
+
+\textbf{Published wording.} Exercise~3 of this chapter, under the graduate-tier marker:
+\begin{quote}
+``\textbf{[Riemann zeros]} Verify numerically that the first 10 Riemann zeros have
+$\text{ch}_2 = 0.95 \pm 10^{-10}$ using the formula
+$\text{ch}_2(s) = 1 - \frac{1}{2\pi}\left|\int_0^1 \frac{\zeta'(s+x)}{\zeta(s+x)}\,
+dx\right|$.''
+\end{quote}
+
+\textbf{What the research says.} The project's modified-transfer-operator work is
+substantial and its own figures are these, read from
+\nolinkurl{Papers/PriorWork_Cohen2025_TransferOperatorRH/high_precision_verification_results.json}
+(dated 2025-06-12): five eigenvalue--zero co-localisations, best distance
+$0.0920052759779625$, average distance $0.4827381344275209$, at
+\texttt{matrix\_size}~$20$ and \texttt{scaling\_factor}~$10^{-6}$; the companion
+universality test records average distance $8.50$ at $N = 20$. Against the
+$t_1$--$t_2$ spacing of $6.887$ the best match is $1.3\%$ of the local inter-zero
+spacing and the third is $7.0\%$ --- the range of $1$--$24\%$ that the project's own
+millennium papers state. Those papers are explicit that the $150$ digits are ``the
+precision of the matrix-element / eigenvalue / $\zeta$-ordinate arithmetic, not the
+correspondence-distance precision''. In the data file, \texttt{precision\_digits: 150}
+sits under \texttt{metadata}: it is an arithmetic setting, not a measured agreement.
+
+\textbf{The defect.} The exercise is three established results welded into one
+sentence. The threshold identity $0.95 = 1 - \frac{1}{20}$ is the 2025 framework
+paper's (RC.10). The universal coupling $\pi/10$ is the project's, and in the Riemann
+work it enters as the eigenvalue-to-ordinate map $s = 10/(\pi\lambda)$ --- never as an
+integral of a logarithmic derivative. The precision figure is the $150$-digit
+arithmetic setting. The weld is visible in the arithmetic:
+$1 - \frac{1}{2\pi}\cdot\frac{\pi}{10} = 1 - \frac{1}{20} = 0.95$, so the integrand is
+exactly what it must be for ``$= \pi/10$'' to deliver ``$= 0.95$''.
+
+\textbf{And the formula cannot hold at the points it names}, whatever its provenance.
+$\int_0^1 \zeta'(s+x)/\zeta(s+x)\,dx = \log\zeta(s+1) - \log\zeta(s)$, and at a zero
+$\log\zeta$ is unbounded, so the integral diverges rather than approaching $\pi/10$.
+Measured on the first ten zeros: the integrand carries a simple pole of residue $1$ at
+$x = 0$, and the computed value falls by $0.7329$ per two decades of lower cutoff
+against the predicted $\log(100)/2\pi = 0.732936$. No cutoff rescues it either --- at
+$\varepsilon = 10^{-2}$ the ten values spread across $0.33$--$0.39$, and none is within
+$10^{-10}$ of $0.95$ at any cutoff tried.
+
+\textbf{Disposition: replaced, and the published wording preserved.} An exercise is an
+instruction to a reader rather than a record of a computation, so the disposition used
+for the appendix listing at RC.1 --- keep it, because it is the only record of what was
+run --- does not transfer here; leaving this one in place would continue asking readers
+to attempt something unattainable, under a marker that the prologue defines as carrying
+``complete formal definitions, theorems, and rigorous proofs''. The published sentence
+is quoted above and again in the chapter beneath the replacement. The new exercise asks
+for the correspondence the research actually established, at the distances it actually
+measured, and asks the reader to say what $150$-digit working precision does and does
+not certify.
+
+\textbf{Not propagated.} The bibliography entry \texttt{cohen2025riemanndata} describes
+its own source file as ``100-digit precision \dots\ Scaling ratio: 31136''. The file it
+names, \nolinkurl{complete_riemann_proof_results.json}, records a scaling ratio of
+$1272.43$ at $N = 20$, and the companion verification file records $150$ digits, not
+$100$. The figure $31136$ occurs in no file of that prior-work directory; its only
+occurrence anywhere in the project's papers is in an unrelated Mordell--Weil
+canonical-height figure. The entry is cited nowhere in this book and is not cited by the
+replacement; the mismatch is recorded here rather than carried into the chapter, and no
+claim is made about where the number came from.
+
+\textbf{Also standing, and disclosed by the research itself.} The same file records a
+theoretical scaling factor of $0.00636$ against the empirical $5 \times 10^{-6}$ in use,
+a ratio of $1272$, with the fitted factors rising in $N$ toward $0.081$ --- away from
+the value used. The transfer-operator manuscript states outright that the exact
+theoretical derivation of the scaling factor remains an open problem. That disclosure is
+the research's own and is not a finding of this revision.
+
 \subsection*{R9.21 --- the summary asserted what this chapter's own closing
 subsection marks REFUTED}
 

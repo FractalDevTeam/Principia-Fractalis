@@ -975,10 +975,28 @@ unrelated to this construction, and the present book claims no part of it.
 
 \item \textbf{[🟡 Operators]} Show that the operator $(Hf)(n) = \sum_{k=1}^{\infty} \frac{e^{i\pi \alpha D_3(k)}}{k} f(nk)$ is bounded on $L^2(\mathbb{N}, \mu)$ if and only if $\alpha \in \{\sqrt{2}, \varphi + 1/4\}$.
 
-\item \textbf{[🟡 Riemann zeros]} Verify numerically that the first 10 Riemann zeros have $\text{ch}_2 = 0.95 \pm 10^{-10}$ using the formula:
-\begin{equation}
-\text{ch}_2(s) = 1 - \frac{1}{2\pi} \left|\int_0^1 \frac{\zeta'(s+x)}{\zeta(s+x)} dx\right|
-\end{equation}
+\item \textbf{[🟡 Eigenvalue--zero co-localisation]} Reproduce the
+modified-transfer-operator correspondence of \cite{cohen2025riemannproof}. Build
+$\widetilde{T}_3^{(3/2)}$ on $L^2([0,1], dx/x)$ with phase factors
+$\{1, -i, -1\}$, truncate at $N = 20$, symmetrise, and read each eigenvalue as a
+candidate zero ordinate through the universal coupling $s = 10/(\pi\lambda)$ with
+the empirical scaling factor $5 \times 10^{-6}$. Five co-localisations are
+reported: $\lambda_5 \leftrightarrow t_1$ at distance $0.092$,
+$\lambda_3 \leftrightarrow t_1$ at $0.344$, $\lambda_8 \leftrightarrow t_2$ at
+$0.503$, and two further pairs, with mean distance $0.483$. Express each distance
+as a fraction of the local inter-zero spacing. Then state, from your own output,
+what the $150$-digit working precision does and does not certify. Compare with
+Mayer's transfer-operator route to the Selberg zeta
+function~\cite{mayer1991}.\revmark{R9.23}
+
+\emph{This replaces a different exercise printed here. The first edition asked the
+reader to ``Verify numerically that the first 10 Riemann zeros have
+$\text{\emph{ch}}_2 = 0.95 \pm 10^{-10}$'' using
+$\text{ch}_2(s) = 1 - \frac{1}{2\pi}|\int_0^1 \zeta'(s+x)/\zeta(s+x)\,dx|$. That
+integral equals $\log\zeta(s+1) - \log\zeta(s)$, which diverges at every zero, so
+no tolerance is attainable at the points named; and the $10^{-10}$ has no source
+in this project's research, whose measured correspondence distances are those
+above. R9.23 sets out both.}
 
 \item \textbf{[🔴 Research]} Prove that the spectral gap $\Delta = \lambda_0(H_P) - \lambda_0(H_{NP})$ is invariant under arbitrary continuous deformations of the energy functionals $E_P$ and $E_{NP}$ that preserve the total measure. This establishes topological protection of the gap.
 
