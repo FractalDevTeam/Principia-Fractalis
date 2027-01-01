@@ -379,13 +379,25 @@ $n = 64$ (Chapter~\ref{ch:clinical-consciousness}'s cohort) & $0.9844$ & yes \\
 \end{tabular}
 \end{center}
 
-\noindent This is not a numerical accident of the implementation. It is
-\texttt{ceiling\_threshold\_iff\_dimension}, which states that
+\noindent This is not a numerical accident of the implementation, and it is not a
+discovery of this revision either. The threshold was identified in this form in
+the project's own prior framework paper of 2025, which states full
+crystallization at $\text{ch}_2 = 0.95 = 1 - \tfrac{1}{20}$ and gives the
+accompanying spectrum $\text{ch}_2^{(n)} = 1 - 1/F_n$ over Fibonacci numbers.
+The identity itself is arithmetic --- $0.95 = 19/20 = 1 - \tfrac{1}{20}$ --- and
+needs no authority; what that paper supplies is the \emph{reading} of it, as the
+maximally mixed value at effective dimension $20$. The Lean companion formalises
+that reading rather than originating it:
+\texttt{ceiling\_threshold\_iff\_dimension} states that
 $19/20 \leq 1 - 1/d$ holds exactly when $20 \leq d$, and
-\texttt{threshold\_iff\_purity}, which states that the threshold is the condition
+\texttt{threshold\_iff\_purity} that the threshold is the condition
 $\operatorname{Tr}(\rho^2) \leq 1/20$ --- a statement about effective dimension,
-not about signal strength. The equipment requirement has been corrected
-accordingly.
+not about signal strength.
+
+\noindent What is new here is narrower: that this appendix's equipment list
+specified $19$ channels, and $19 < 20$. The threshold's structure was already
+known; the protocol had simply not been checked against it. The equipment
+requirement has been corrected accordingly.\revmark{RC.10}
 
 \noindent\textbf{Two things this repair does not establish, stated so that they
 are not read into it.} First, the step from a normalised coherence matrix to a

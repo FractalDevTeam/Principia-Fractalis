@@ -22047,12 +22047,34 @@ condition exactly: the traced quantity is non-negative; there is no logistic to
 saturate, the range $[0,1-1/n]$ holding by construction; and the rank-one case returns
 $0$ as a theorem rather than through the \texttt{n < 2} branch.
 
+\textbf{Provenance of the $1 - 1/d$ form, corrected 2026-12-31.} An earlier draft of
+this entry credited the Lean companion with the requirement that the threshold forces
+effective dimension $20$. That inverts the order. The form is stated as a theorem in
+this project's own prior framework paper of 2025 --- ``full crystallization at
+$\text{ch}_2 = 0.95 = 1 - \frac{1}{20}$'' --- together with a spectrum
+$\text{ch}_2^{(n)} = 1 - 1/F_n$ indexed by Fibonacci numbers, and the threshold itself
+appears in the book's own version log at version~0.05, dated 4~November~2025. The
+identity is in any case elementary: $0.95 = 19/20 = 1 - \frac{1}{20}$, true on
+inspection and requiring no source. What the prior paper contributes is the
+\emph{interpretation} --- that the threshold is the maximally mixed value at effective
+dimension $20$ --- and the Lean module formalises that interpretation rather than
+producing it. The paper is unpublished and is named here for priority only; R9.15
+establishes that an unpublished self-citation of this project carries no evidential
+weight, and none is claimed for it. Nothing in the repair depends on it, since the
+arithmetic is checkable without it.
+
+\textbf{What this revision contributed, stated narrowly.} Not the threshold's
+structure, which was already known, but the observation that this appendix's equipment
+list specified $19$ channels and that $19 < 20$ --- the protocol had never been checked
+against its own threshold.
+
 \textbf{Four machine-checked results}, \nolinkurl{PF/Ch2ThresholdSelection.lean}, no
 \texttt{sorry} in the module: \texttt{ch2OfPurity}~$p = 1 - p$ is the form;
 \texttt{ch2Ceiling}~$d = 1 - 1/d$ is its ceiling; \texttt{pure\_state\_is\_zero} gives
 $\text{ch}_2 = 0$ at purity $1$; and \texttt{ceiling\_threshold\_iff\_dimension} gives
 $19/20 \leq 1 - 1/d$ exactly when $20 \leq d$. The first and second were reproduced
-numerically before being cited, the fourth for $d = 1,\dots,399$.
+numerically before being cited, the fourth for $d = 1,\dots,399$. These are
+formalisations, not sources.
 
 \textbf{A second defect, found by running the repair and not by reading for it.} The
 zero diagonal of \texttt{compute\_connectivity}. The published loop fills only
