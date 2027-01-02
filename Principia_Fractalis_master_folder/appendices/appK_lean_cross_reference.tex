@@ -321,7 +321,13 @@ Ch~\ref{ch:resonance}
 & \nolinkurl{PrincipiaTractalis.Consciousness.chapter_three_headline}; \nolinkurl{fractalResonance_convergent_of_re_gt_one}; \nolinkurl{fractalResonance_alpha_zero}; \nolinkurl{fractalResonance_alpha_zero_eq_riemannZeta} (2026-09-12); \nolinkurl{exists_analytic_continuation_fractalResonance_alpha_zero} (2026-09-12); \nolinkurl{fractalResonance_alpha_zero_residue_one} (2026-09-12) (all in \nolinkurl{PF/Consciousness/FractalResonance.lean}).
 & --- \\
 Ch~\ref{ch:timeless-field}
-& Timeless Field substrate; K-theory inhabitation; partial-trace projective compatibility; \textbf{substrate rigidity} (Glimm $3^\infty$ classification, 2026-09-12).
+& Timeless Field substrate; partial-trace projective compatibility;
+\textbf{substrate rigidity} (Glimm $3^\infty$ classification, 2026-09-12). The
+first-named witness \texttt{ktheory\_dim\_matches\_hilbert\_dim} states
+$\lvert 3^k \rvert = 3^k$ over the integers and carries no $K_0$, no
+C\textsuperscript{*}-algebra and no Hilbert space, so it is not evidence of
+K-theory inhabitation; the content in that file attaches to the hand-built
+carrier instead.\revmark{RK.2}
 & \nolinkurl{PrincipiaTractalis.TimelessField.ktheory_dim_matches_hilbert_dim}; \nolinkurl{PrincipiaTractalis.TimelessField.partialTraceMorphism_projective_compatible}; \nolinkurl{PrincipiaTractalis.SubstrateRigidity.T_infinity_rigidity} (in \nolinkurl{PF/SubstrateRigidity.lean}, 2026-09-12; joint statement paper \nolinkurl{Papers/pf_substrate_rigidity_alpha_obstruction_2026-09-10.tex}).
 & Y \\
 Ch~\ref{ch:peixoto}
@@ -334,7 +340,7 @@ Ch~\ref{ch:consciousness}
 & Y \\
 Ch~\ref{ch:constants}
 & $\alpha$-rigidity skeleton; cross-Millennium invariants.
-& \nolinkurl{CrossMillenniumDerivedConsequences.alpha_system_rigidity}; \pfname{CrossMillenniumSharedInvariants} (11 identities).
+& \nolinkurl{CrossMillenniumDerivedConsequences.alpha_system_rigidity}; \pfname{CrossMillenniumSharedInvariants} ($11$ canonical field identities; $21$ theorems in the file).\revmark{RK.2}
 & Y \\
 Ch~\ref{ch:field-equations}
 & Field equations; $\Lambda_{\text{eff}}$ typed PDE.
@@ -374,7 +380,10 @@ Ch~\ref{ch:spectral-foundations}
 & --- \\
 Ch~\ref{ch:operator-theory}
 & Compactness / Hilbert-Schmidt / Mercer.
-& \texttt{T3SymCompactnessAttempt} (7 axiom-free theorems encoding Mayer 1991 \S3~\cite{mayer1991}).
+& \texttt{T3SymCompactnessAttempt} ($6$ axiom-free theorems and $1$ definition,
+encoding Mayer 1991 \S3~\cite{mayer1991}). Every theorem carries the
+Hilbert-Schmidt witness as a hypothesis and nothing in the tree discharges
+it.\revmark{RK.2}
 & --- \\
 Ch~\ref{ch:spectral-measures}
 & Spectral measures.
@@ -404,7 +413,12 @@ The six unsolved Clay axes plus the Perelman anchor.
 \textbf{Chapter} & \textbf{Principal Claim} & \textbf{Lean Theorem} & \textbf{Coq} \\
 \midrule
 Ch~\ref{ch:riemann-hypothesis} (RH)
-& Four Hilbert-P\'olya formulations collapse; $\alpha_{\text{RH}} = 3/2$.
+& $\alpha_{\text{RH}} = 3/2$. The four Hilbert-P\'olya names denote one
+typed proposition in this encoding, so the equivalence is four \texttt{Iff.rfl}
+steps and not four formulations shown to agree; all four are refuted axiom-free
+in \nolinkurl{PF/Analytic/PositiveCompleteOracleRefutation.lean}, and
+\texttt{hilbert\_polya\_implies\_RH} is modus ponens on an assumed implication
+whose consequent is RH. Not an axiom-free discharge (R20.4).\revmark{RK.2}
 & \nolinkurl{HilbertPolyaIdentificationPrecise.hilbert_polya_implies_RH}; \nolinkurl{HilbertPolyaIdentificationPrecise.hilbert_polya_formulations_equivalent}.
 & Y \\
 Ch~\ref{ch:riemann-hypothesis} (RH, \textbf{V2})
@@ -428,7 +442,12 @@ Ch~\ref{ch:navier-stokes} (NS)
 & \nolinkurl{PF.NavierStokes.NSSmoothnessProofAttemptViaAlphaRigidity.ns_smoothness_composite_substrate_discharge}; \nolinkurl{PF.NavierStokes.NSPDETypedUpgrade.UniformHadamardBoundAllN_substrate_clause}.
 & Y \\
 Ch~\ref{ch:navier-stokes} (NS, \textbf{V2})
-& Literal Beale-Kato-Majda 1984 fifth conjunct (V2.1.0); trivial \texttt{True} placeholder replaced.
+& Typed Beale-Kato-Majda 1984 fifth conjunct (V2.1.0), replacing a trivial
+\texttt{True} placeholder. Vacuous at this scope: \texttt{SolutionBlowsUpAt} is
+\texttt{False} on every typed Schwartz argument, so the iff holds with both
+sides \texttt{False}. The faithful carrier is
+Chapter~\ref{ch:navier-stokes}'s a~priori vorticity bound, which quantifies over
+the momentum equation.\revmark{RK.2}
 & \nolinkurl{PF.NavierStokes.NS3DRegularitySolutionV2.pf_NS_chain_yields_typed_regularityV2}; \nolinkurl{PF_NS_capstone_yields_Clay_NavierStokes_standardV2}; \nolinkurl{NS3DRegularitySolutionV2_implies_V1}.
 & --- \\
 Ch~\ref{ch:yang-mills} (YM)

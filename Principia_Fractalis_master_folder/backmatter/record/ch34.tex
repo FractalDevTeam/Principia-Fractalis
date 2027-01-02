@@ -725,3 +725,75 @@ were not a refutation of anything. On finding that, the file was restored --- bu
 the error was in the description, not in the act. A wrong account of a correct
 removal is repaired by correcting the account.
 
+
+\subsection*{R34.18 --- the consequence list cited a refuted Prop family, an aliasing
+proved by \texttt{Iff.rfl}, three arithmetic conjuncts and a vacuous Navier-Stokes
+encoding; and the chapter summary restated a sentence the chapter corrects twice}
+
+\textbf{Published wording, five sites.} (C1) ``the four Hilbert-P\'olya formulations
+\ldots collapse to one at the mathlib-API granularity''. (C23) two of the six conjuncts
+of the fractal-mathematics core, TF eternality and ternary scaling $3^k$. (C16) ``the
+holographic projection $\mathbb{R}^{13} \to \mathbb{R}^4$'' as a field of the
+Weinstein bundle. (C5) ``The typed Clay-Hodge statement is discharged on the
+general-surface substrate encoding''. The NS regularity V2 paragraph, ``the literal
+Beale-Kato-Majda criterion of [beale1984]''. And the Chapter Summary's
+framework-first bullet, ``The six Clay axes follow from the substrate \emph{by
+construction}''.
+
+\textbf{What the Lean says, measured at this revision.} The four Hilbert-P\'olya
+propositions are four character-identical definition bodies, so
+\texttt{hilbert\_polya\_formulations\_equivalent} proves its four equivalences by
+\texttt{Iff.rfl}; the file's own docstring directs that it not be cited as a proof
+that the four formulations are equivalent; and all four are refuted axiom-free in
+\nolinkurl{PF/Analytic/PositiveCompleteOracleRefutation.lean} at lines $184$, $190$,
+$196$ and $203$. \texttt{hilbert\_polya\_implies\_RH} is
+\texttt{h\_program h\_HP}, modus ponens on an assumed implication whose consequent is
+the Riemann Hypothesis. \texttt{tf\_eternal\_no\_max} is
+$\forall k, \exists k', k < k'$ and \texttt{tf\_ternary\_scaling} is
+$\forall k, \lvert \mathrm{Fin}(3^k) \rvert = 3^k$, at
+\nolinkurl{PF/Referee/FractalMathematicsCore.lean} lines $153$ and $156$.
+\texttt{holo\_zero}, at
+\nolinkurl{PF/Consciousness/WeinsteinGUResonantRescue.lean} line $401$, fixes the
+projection at the zero vector only. \texttt{HodgeAlgebraicRepresentation}, at
+\nolinkurl{PF/MillenniumSixReductions.lean} line $821$, takes both of its arguments
+as unused and its three conjuncts mention neither the variety nor the class index.
+\texttt{SolutionBlowsUpAt} is defined as \texttt{False}, so
+\texttt{bkm\_criterion\_axiom\_free} proves an iff with \texttt{False} on both sides,
+which the Lean file states in its own words.
+
+\textbf{The defect.} Each site names a Lean witness that does not carry the weight the
+sentence puts on it. The Hilbert-P\'olya case is the sharpest, because the cited file
+forbids the citation the chapter makes. Chapter~\ref{ch:riemann-hypothesis} already
+holds the adjudication at R20.4, which records the same eight refutations and notes
+that the external settlement of 2026-11-20 subsumes this route; this chapter never
+received it, and contains no mention of the refutations, the settlement or its date.
+The Navier-Stokes case replaces a conjunct the chapter criticises for being
+$\to \texttt{True}$ with one that is \texttt{False} on both sides, which is not an
+improvement. The summary bullet is the pattern RF0.18 and RF0.19 document: it restates
+a sentence that this chapter corrects twice, at the Correction of 2026-08-02 and again
+at the second Correction of 2026-12-03, and it carried no marker while the bullet
+directly above it carried one.
+
+\textbf{Revised to.} Each site states what its witness proves and stops there. (C1)
+names the aliasing, the four \texttt{Iff.rfl} steps, the refutation file with its
+lines, and that the witness is not an axiom-free discharge, and carries R20.4 here.
+(C23) grades the two arithmetic conjuncts. (C16) says the projection field fixes one
+point. (C5) says the algebraicity predicate's truth does not depend on which variety
+or class is supplied, and that it is not a placeholder proposition. The NS paragraph
+drops the word literal, states the vacuity, and points at
+Chapter~\ref{ch:navier-stokes}'s a~priori vorticity bound as the faithful carrier in
+this corpus, that being the statement which quantifies over a predicate containing the
+momentum equation with its pressure gradient and viscous Laplacian. The summary bullet
+now carries both Corrections and names the antecedent of the bundle theorem, which
+includes the RH surjectivity clause and the polylogarithmic eigenvalue conjecture.
+
+\textbf{This answers a question R34.13 left open.} That entry says, in terms, that
+settling how much of (C1) to (C25) is substantive ``requires running Lean against each
+conjunct, which this pass did not do and does not claim to have done''. The five
+gradings above are part of that measurement. They are not a new dispute with the
+chapter; they are the arithmetic R34.13 asked for.
+
+\textbf{Not changed.} The theory chain is intact. No consequence is deleted, no Lean
+name is renamed, and the surrounding arguments stand. The two sites RF0.18 deliberately
+left as published, this chapter's ``\textbf{PROVEN} content'' phrase and
+Chapter~\ref{ch:consciousness-quantification}'s cross-species sentence, are untouched.

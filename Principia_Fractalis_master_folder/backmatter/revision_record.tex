@@ -15095,6 +15095,32 @@ Problems}. It is a result carrying fifteen kernel-verified modules, not an
 implication, and it is now a section of its own ahead of that material. Its
 summary bullet was added to the Conclusion, the placement the companion
 manuscript used.
+
+
+\subsection*{R20.11 --- $\Real(s) = 1$ was called the critical line, against this
+chapter's own definition}
+
+\textbf{Published wording.} The paragraph heading ``Extra family on the critical line,
+disjoint from $\zeta$-zeros'', and in its second item, ``every member satisfies
+$(\mathtt{extraFamily}\,k).\mathtt{re} = 1$, i.e.\ the family lies exactly on the
+critical line $\mathrm{Re}\,s = 1$''.
+
+\textbf{The defect.} This chapter defines the critical line in boldface at its opening,
+as $\Real(s) = 1/2$, and states the Riemann Hypothesis over it. The line
+$\Real(s) = 1$ is the right edge of the critical strip. The theorem is correct, and
+\texttt{extraFamily\_re} does prove that the family sits on $\Real(s) = 1$; only the
+name of the line is wrong. The error is inherited from the Lean module name, which
+carries the phrase critical line, and from three of its docstrings.
+
+\textbf{Revised to.} The heading and the item name the line by its equation, and the
+item adds that this is the right edge of the critical strip and not the critical line
+of this chapter's own definition. The misleading module name is recorded here as a
+follow-up and is not renamed in this pass, because renaming a Lean module is not needed
+for the book text and a rename is a separate decision.
+
+\textbf{Not changed.} The three theorems of that paragraph keep their statements and
+their names, and the finding they establish, that the extra family is disjoint from the
+zeta zeros, is unaffected.
 \section*{Chapter 21 --- P vs NP through Consciousness Computation}
 
 The chapter states its own separation claim in a \texttt{conjecture}
@@ -15360,6 +15386,23 @@ display, and now carries the refutation at the point where the relation is
 introduced; the conclusion bullet records it as refuted, with the reason. The
 sine identity it was introduced to explain is a separate, numerical statement
 and is untouched.
+
+\textbf{Superseded in part, 2027-01-01. R21.12 and R21.13 control.} The
+conclusion of this entry stands: unitary conjugation preserves spectrum, so the
+golden-modulation relation cannot hold alongside a positive gap, and the
+conjecture is refuted. What does not stand is the citation. The kernel theorem
+\nolinkurl{unitary_conjugation_incompatible_with_spectral_gap} has the statement
+$\forall\,(\_ : \lambda_0^{P} = \lambda_0^{NP}),\ \mathrm{False}$, over the two
+defined constants $\pi/(10\sqrt{2})$ and $\pi/(10(\varphi + 1/4))$. No unitary,
+no operator and no spectrum occurs in it; those appear only in its docstring.
+Reaching the operator conclusion from it needs the reading of $\Delta$ as
+$\lambda_0(H_P) - \lambda_0(H_{NP})$, and R21.12 and R21.13 withdraw exactly
+that reading, because no ground-state eigenvalue of either operator is
+established in this chapter. Two entries on one page cannot both govern, and a
+withdrawn premise cannot carry a live conclusion. Until the premise is restored
+independently, this theorem gives no support to the operator reading and is
+retained as a conditional record of the arithmetic. The premise is not restored
+here.
 
 \subsection*{R21.9 --- the sine identity is false, and the block given for it verified nothing}
 
@@ -20822,6 +20865,78 @@ were not a refutation of anything. On finding that, the file was restored --- bu
 the error was in the description, not in the act. A wrong account of a correct
 removal is repaired by correcting the account.
 
+
+\subsection*{R34.18 --- the consequence list cited a refuted Prop family, an aliasing
+proved by \texttt{Iff.rfl}, three arithmetic conjuncts and a vacuous Navier-Stokes
+encoding; and the chapter summary restated a sentence the chapter corrects twice}
+
+\textbf{Published wording, five sites.} (C1) ``the four Hilbert-P\'olya formulations
+\ldots collapse to one at the mathlib-API granularity''. (C23) two of the six conjuncts
+of the fractal-mathematics core, TF eternality and ternary scaling $3^k$. (C16) ``the
+holographic projection $\mathbb{R}^{13} \to \mathbb{R}^4$'' as a field of the
+Weinstein bundle. (C5) ``The typed Clay-Hodge statement is discharged on the
+general-surface substrate encoding''. The NS regularity V2 paragraph, ``the literal
+Beale-Kato-Majda criterion of [beale1984]''. And the Chapter Summary's
+framework-first bullet, ``The six Clay axes follow from the substrate \emph{by
+construction}''.
+
+\textbf{What the Lean says, measured at this revision.} The four Hilbert-P\'olya
+propositions are four character-identical definition bodies, so
+\texttt{hilbert\_polya\_formulations\_equivalent} proves its four equivalences by
+\texttt{Iff.rfl}; the file's own docstring directs that it not be cited as a proof
+that the four formulations are equivalent; and all four are refuted axiom-free in
+\nolinkurl{PF/Analytic/PositiveCompleteOracleRefutation.lean} at lines $184$, $190$,
+$196$ and $203$. \texttt{hilbert\_polya\_implies\_RH} is
+\texttt{h\_program h\_HP}, modus ponens on an assumed implication whose consequent is
+the Riemann Hypothesis. \texttt{tf\_eternal\_no\_max} is
+$\forall k, \exists k', k < k'$ and \texttt{tf\_ternary\_scaling} is
+$\forall k, \lvert \mathrm{Fin}(3^k) \rvert = 3^k$, at
+\nolinkurl{PF/Referee/FractalMathematicsCore.lean} lines $153$ and $156$.
+\texttt{holo\_zero}, at
+\nolinkurl{PF/Consciousness/WeinsteinGUResonantRescue.lean} line $401$, fixes the
+projection at the zero vector only. \texttt{HodgeAlgebraicRepresentation}, at
+\nolinkurl{PF/MillenniumSixReductions.lean} line $821$, takes both of its arguments
+as unused and its three conjuncts mention neither the variety nor the class index.
+\texttt{SolutionBlowsUpAt} is defined as \texttt{False}, so
+\texttt{bkm\_criterion\_axiom\_free} proves an iff with \texttt{False} on both sides,
+which the Lean file states in its own words.
+
+\textbf{The defect.} Each site names a Lean witness that does not carry the weight the
+sentence puts on it. The Hilbert-P\'olya case is the sharpest, because the cited file
+forbids the citation the chapter makes. Chapter~\ref{ch:riemann-hypothesis} already
+holds the adjudication at R20.4, which records the same eight refutations and notes
+that the external settlement of 2026-11-20 subsumes this route; this chapter never
+received it, and contains no mention of the refutations, the settlement or its date.
+The Navier-Stokes case replaces a conjunct the chapter criticises for being
+$\to \texttt{True}$ with one that is \texttt{False} on both sides, which is not an
+improvement. The summary bullet is the pattern RF0.18 and RF0.19 document: it restates
+a sentence that this chapter corrects twice, at the Correction of 2026-08-02 and again
+at the second Correction of 2026-12-03, and it carried no marker while the bullet
+directly above it carried one.
+
+\textbf{Revised to.} Each site states what its witness proves and stops there. (C1)
+names the aliasing, the four \texttt{Iff.rfl} steps, the refutation file with its
+lines, and that the witness is not an axiom-free discharge, and carries R20.4 here.
+(C23) grades the two arithmetic conjuncts. (C16) says the projection field fixes one
+point. (C5) says the algebraicity predicate's truth does not depend on which variety
+or class is supplied, and that it is not a placeholder proposition. The NS paragraph
+drops the word literal, states the vacuity, and points at
+Chapter~\ref{ch:navier-stokes}'s a~priori vorticity bound as the faithful carrier in
+this corpus, that being the statement which quantifies over a predicate containing the
+momentum equation with its pressure gradient and viscous Laplacian. The summary bullet
+now carries both Corrections and names the antecedent of the bundle theorem, which
+includes the RH surjectivity clause and the polylogarithmic eigenvalue conjecture.
+
+\textbf{This answers a question R34.13 left open.} That entry says, in terms, that
+settling how much of (C1) to (C25) is substantive ``requires running Lean against each
+conjunct, which this pass did not do and does not claim to have done''. The five
+gradings above are part of that measurement. They are not a new dispute with the
+chapter; they are the arithmetic R34.13 asked for.
+
+\textbf{Not changed.} The theory chain is intact. No consequence is deleted, no Lean
+name is renamed, and the surrounding arguments stand. The two sites RF0.18 deliberately
+left as published, this chapter's ``\textbf{PROVEN} content'' phrase and
+Chapter~\ref{ch:consciousness-quantification}'s cross-species sentence, are untouched.
 \section*{Chapter 35 --- Software Architecture and Implementation}
 
 This chapter describes a Python package. The package is not in the repository,
@@ -25001,6 +25116,28 @@ appendix's prose.
   not an existence result, and nothing in this book says the substrate is
   forced.
 \end{itemize}
+
+
+\subsection*{RI.13 --- the module count, and the method for recounting it}
+
+\textbf{Published wording.} ``Modules under \texttt{PF\_Lean4\_Code/PF/}: 10,929'', and
+the same figure in the Build Status line.
+
+\textbf{Measured, 2027-01-01: the figure is exact.} An audit earlier on the same day
+recounted it as $10{,}928$ and reported the appendix as off by one. Between that
+measurement and this one a single file was restored to the tree,
+\nolinkurl{PF/TuringEncoding/BetaRealityForcesRationalAlpha_2026_12_16.lean}, which
+Chapter~\ref{ch:spectral_unity} cites and which had never been committed to this
+repository. With it present the count under \texttt{PF/} is $10{,}929$, which is what
+this appendix prints. The figure is therefore correct as published and is not changed.
+
+\textbf{Counting method, so this is reproducible.} Count \texttt{.lean} files under the
+named directory, excluding every path containing \texttt{/.lake/} and every filename
+containing \texttt{.pre-}, the latter being editor backups that have inflated counts in
+this project before. On that method: $10{,}929$ under \texttt{PF/}, and $10{,}931$ for
+the whole of \texttt{PF\_Lean4\_Code}, the difference being \texttt{PF.lean} and
+\texttt{Main.lean} at the root. A count without a stated scope is not checkable, which
+is the same point this appendix already makes about axiom counts.
 \section*{Appendix J --- Riemann Hypothesis: Complete $N \to \infty$ Convergence Proof}
 
 This appendix has twelve numbered environments --- three definitions, two
@@ -25956,3 +26093,42 @@ what is historical (the commit pin and the job counts). A closing sentence
 states what completing the recipe does and does not establish: that the cited
 theorems elaborate on the three-axiom bar, not that each says what the chapter
 citing it claims.
+
+
+\subsection*{RK.2 --- five rows named witnesses that do not carry the claim beside them}
+
+\textbf{Published wording.} Column 3 of this appendix is defined at its head as ``the
+exact Lean 4 theorem name (with its module path) that verifies the claim''. Five rows
+do not meet that description: the Riemann row's ``Four Hilbert-P\'olya formulations
+collapse''; the Timeless Field row's ``K-theory inhabitation''; the Navier-Stokes V2
+row's ``Literal Beale-Kato-Majda 1984 fifth conjunct''; the operator-theory row's
+``7 axiom-free theorems''; and the invariants row's ``11 identities''.
+
+\textbf{The defect, row by row, measured at this revision.} The four Hilbert-P\'olya
+names denote one typed proposition, the equivalence is four \texttt{Iff.rfl} steps, all
+four are refuted axiom-free, and the cited file's docstring forbids the citation this
+row makes. \texttt{ktheory\_dim\_matches\_hilbert\_dim} is
+$\lvert 3^k \rvert = 3^k$ over the integers, with no $K_0$ and no Hilbert space in the
+statement. The Beale-Kato-Majda encoding is an iff with \texttt{False} on both sides,
+because \texttt{SolutionBlowsUpAt} is defined as \texttt{False}.
+\texttt{T3SymCompactnessAttempt} holds six theorems and one definition, not seven
+theorems, and each theorem carries the Hilbert-Schmidt witness as a hypothesis that
+nothing in the tree discharges. \texttt{CrossMillenniumSharedInvariants} holds
+twenty-one theorems; eleven is the count of the canonical field set, which is a
+different quantity.
+
+\textbf{Counting method, so the next session can reproduce it.} Theorem counts are
+lines matching \texttt{\textasciicircum theorem} in the named file, definitions lines
+matching \texttt{\textasciicircum def}; module counts are \texttt{.lean} files found
+under the named directory with \texttt{*/.lake/*} excluded, and editor backups matching
+\texttt{.pre-} excluded from every count. The canonical eleven is the field set of
+\texttt{PFSubstrateConsequences}, not a count of any file.
+
+\textbf{Revised to.} Each of the five rows states what its witness proves. The two
+counts now print both numbers with the scope of each. R20.4's adjudication is carried
+into the Riemann row. This appendix's scope disclaimer already said that completing its
+recipe ``is not a check that each theorem says what the chapter citing it claims'';
+these five rows are that check, run.
+
+\textbf{Not changed.} No row is deleted and no Lean name is renamed. The remaining rows
+were checked against the live tree in the same pass and resolve as printed.

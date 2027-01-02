@@ -34,3 +34,42 @@ what is historical (the commit pin and the job counts). A closing sentence
 states what completing the recipe does and does not establish: that the cited
 theorems elaborate on the three-axiom bar, not that each says what the chapter
 citing it claims.
+
+
+\subsection*{RK.2 --- five rows named witnesses that do not carry the claim beside them}
+
+\textbf{Published wording.} Column 3 of this appendix is defined at its head as ``the
+exact Lean 4 theorem name (with its module path) that verifies the claim''. Five rows
+do not meet that description: the Riemann row's ``Four Hilbert-P\'olya formulations
+collapse''; the Timeless Field row's ``K-theory inhabitation''; the Navier-Stokes V2
+row's ``Literal Beale-Kato-Majda 1984 fifth conjunct''; the operator-theory row's
+``7 axiom-free theorems''; and the invariants row's ``11 identities''.
+
+\textbf{The defect, row by row, measured at this revision.} The four Hilbert-P\'olya
+names denote one typed proposition, the equivalence is four \texttt{Iff.rfl} steps, all
+four are refuted axiom-free, and the cited file's docstring forbids the citation this
+row makes. \texttt{ktheory\_dim\_matches\_hilbert\_dim} is
+$\lvert 3^k \rvert = 3^k$ over the integers, with no $K_0$ and no Hilbert space in the
+statement. The Beale-Kato-Majda encoding is an iff with \texttt{False} on both sides,
+because \texttt{SolutionBlowsUpAt} is defined as \texttt{False}.
+\texttt{T3SymCompactnessAttempt} holds six theorems and one definition, not seven
+theorems, and each theorem carries the Hilbert-Schmidt witness as a hypothesis that
+nothing in the tree discharges. \texttt{CrossMillenniumSharedInvariants} holds
+twenty-one theorems; eleven is the count of the canonical field set, which is a
+different quantity.
+
+\textbf{Counting method, so the next session can reproduce it.} Theorem counts are
+lines matching \texttt{\textasciicircum theorem} in the named file, definitions lines
+matching \texttt{\textasciicircum def}; module counts are \texttt{.lean} files found
+under the named directory with \texttt{*/.lake/*} excluded, and editor backups matching
+\texttt{.pre-} excluded from every count. The canonical eleven is the field set of
+\texttt{PFSubstrateConsequences}, not a count of any file.
+
+\textbf{Revised to.} Each of the five rows states what its witness proves. The two
+counts now print both numbers with the scope of each. R20.4's adjudication is carried
+into the Riemann row. This appendix's scope disclaimer already said that completing its
+recipe ``is not a check that each theorem says what the chapter citing it claims'';
+these five rows are that check, run.
+
+\textbf{Not changed.} No row is deleted and no Lean name is renamed. The remaining rows
+were checked against the live tree in the same pass and resolve as printed.

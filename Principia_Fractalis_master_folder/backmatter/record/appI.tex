@@ -561,3 +561,25 @@ appendix's prose.
   not an existence result, and nothing in this book says the substrate is
   forced.
 \end{itemize}
+
+
+\subsection*{RI.13 --- the module count, and the method for recounting it}
+
+\textbf{Published wording.} ``Modules under \texttt{PF\_Lean4\_Code/PF/}: 10,929'', and
+the same figure in the Build Status line.
+
+\textbf{Measured, 2027-01-01: the figure is exact.} An audit earlier on the same day
+recounted it as $10{,}928$ and reported the appendix as off by one. Between that
+measurement and this one a single file was restored to the tree,
+\nolinkurl{PF/TuringEncoding/BetaRealityForcesRationalAlpha_2026_12_16.lean}, which
+Chapter~\ref{ch:spectral_unity} cites and which had never been committed to this
+repository. With it present the count under \texttt{PF/} is $10{,}929$, which is what
+this appendix prints. The figure is therefore correct as published and is not changed.
+
+\textbf{Counting method, so this is reproducible.} Count \texttt{.lean} files under the
+named directory, excluding every path containing \texttt{/.lake/} and every filename
+containing \texttt{.pre-}, the latter being editor backups that have inflated counts in
+this project before. On that method: $10{,}929$ under \texttt{PF/}, and $10{,}931$ for
+the whole of \texttt{PF\_Lean4\_Code}, the difference being \texttt{PF.lean} and
+\texttt{Main.lean} at the root. A count without a stated scope is not checkable, which
+is the same point this appendix already makes about axiom counts.

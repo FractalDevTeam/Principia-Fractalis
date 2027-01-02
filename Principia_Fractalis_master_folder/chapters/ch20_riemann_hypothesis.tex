@@ -534,7 +534,7 @@ Commits \texttt{4ee47adb}, \texttt{e0f0bed6}, \texttt{1e0d9e42},
   $\mathtt{extraFamily}\,k = 1 + 2\pi i k / \log 2$.
 \end{itemize}
 
-\paragraph{Extra family on the critical line, disjoint from $\zeta$-zeros.}
+\paragraph{Extra family on the line $\Real(s) = 1$, disjoint from $\zeta$-zeros.}
 Commits \texttt{fbde4a18}, \texttt{32b066cb}, \texttt{795a62f7}:
 \begin{itemize}
 \item \texttt{extraFamily\_injective} --- the parameterisation
@@ -542,7 +542,11 @@ Commits \texttt{fbde4a18}, \texttt{32b066cb}, \texttt{795a62f7}:
   the extra family is a countably infinite set.
 \item \texttt{extraFamily\_re} --- every member satisfies
   $(\mathtt{extraFamily}\,k).\mathtt{re} = 1$, i.e.\ the family
-  lies exactly on the critical line $\mathrm{Re}\,s = 1$.
+  lies exactly on the line $\mathrm{Re}\,s = 1$. That line is the right
+  edge of the critical strip, not the critical line, which this chapter
+  defines as $\Real(s) = 1/2$. The Lean module carrying these results is
+  named for the critical line; the name is wrong and the theorem is
+  right.\revmark{R20.11}
 \item \nolinkurl{extraFamily_not_riemannZeta_zero} --- combined with
   mathlib's \nolinkurl{riemannZeta_ne_zero_of_one_le_re}, no
   extra-family point is a $\zeta$-zero.  The full iff is therefore

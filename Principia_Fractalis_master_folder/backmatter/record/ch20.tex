@@ -613,3 +613,29 @@ Problems}. It is a result carrying fifteen kernel-verified modules, not an
 implication, and it is now a section of its own ahead of that material. Its
 summary bullet was added to the Conclusion, the placement the companion
 manuscript used.
+
+
+\subsection*{R20.11 --- $\Real(s) = 1$ was called the critical line, against this
+chapter's own definition}
+
+\textbf{Published wording.} The paragraph heading ``Extra family on the critical line,
+disjoint from $\zeta$-zeros'', and in its second item, ``every member satisfies
+$(\mathtt{extraFamily}\,k).\mathtt{re} = 1$, i.e.\ the family lies exactly on the
+critical line $\mathrm{Re}\,s = 1$''.
+
+\textbf{The defect.} This chapter defines the critical line in boldface at its opening,
+as $\Real(s) = 1/2$, and states the Riemann Hypothesis over it. The line
+$\Real(s) = 1$ is the right edge of the critical strip. The theorem is correct, and
+\texttt{extraFamily\_re} does prove that the family sits on $\Real(s) = 1$; only the
+name of the line is wrong. The error is inherited from the Lean module name, which
+carries the phrase critical line, and from three of its docstrings.
+
+\textbf{Revised to.} The heading and the item name the line by its equation, and the
+item adds that this is the right edge of the critical strip and not the critical line
+of this chapter's own definition. The misleading module name is recorded here as a
+follow-up and is not renamed in this pass, because renaming a Lean module is not needed
+for the book text and a rename is a separate decision.
+
+\textbf{Not changed.} The three theorems of that paragraph keep their statements and
+their names, and the finding they establish, that the extra family is disjoint from the
+zeta zeros, is unaffected.

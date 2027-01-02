@@ -217,13 +217,23 @@ clarity, but they are bundled as a single typed Prop
 
 \begin{description}
 \item[\textnormal{(C1) Riemann Hypothesis.}]
-$\alpha_{\text{RH}} = 3/2$, and the four Hilbert\index{Hilbert}-P\'olya
-formulations~--- Berry-Keating; Connes\index{Connes}' adelic; Bost-Connes;
-the framework's $T_3^{\text{sym}}$~--- collapse to one at the
-mathlib-API granularity. Lean witness:
-\texttt{Hilbert\allowbreak{}Polya\allowbreak{}Identification\allowbreak{}Precise.hilbert\_\allowbreak{}polya\_\allowbreak{}implies\_\allowbreak{}RH}.
-Scope: conditional on the open \texttt{surjectivity}
-predicate in \texttt{PF/\allowbreak{}Referee/\allowbreak{}RHCapstone\allowbreak{}Typed\allowbreak{}Bridge.\allowbreak{}lean}.
+$\alpha_{\text{RH}} = 3/2$. The four Hilbert\index{Hilbert}-P\'olya
+formulations named in this corpus, Berry-Keating, Connes\index{Connes}'
+adelic, Bost-Connes and the framework's $T_3^{\text{sym}}$, are written in
+this encoding as four character-identical definition bodies, and
+\texttt{hilbert\_\allowbreak{}polya\_\allowbreak{}formulations\_\allowbreak{}equivalent}
+proves their equivalence by four \texttt{Iff.rfl} steps. That is one typed
+proposition under four names, not four independent formulations shown to
+agree, and the Lean file directs that the theorem not be cited as a proof
+that the four formulations are equivalent. All four propositions are in
+addition refuted axiom-free in
+\nolinkurl{PF/Analytic/PositiveCompleteOracleRefutation.lean} at lines
+$184$, $190$, $196$ and $203$. The witness
+\texttt{Hilbert\allowbreak{}Polya\allowbreak{}Identification\allowbreak{}Precise.hilbert\_\allowbreak{}polya\_\allowbreak{}implies\_\allowbreak{}RH}
+is modus ponens on an assumed implication whose consequent is the Riemann
+Hypothesis, so it is not an axiom-free discharge of it. R20.4 governs, and
+Chapter~\ref{ch:riemann-hypothesis} carries the same refutations; this
+entry brings that adjudication here.\revmark{R34.18}
 
 \item[\textnormal{(C2) Yang--Mills mass gap.}]
 $\alpha_{\text{YM}} = 2$, and an infinite-dimensional
@@ -298,7 +308,16 @@ formulation).
 The typed Clay-Hodge\index{Hodge} statement is discharged on the
 general-surface substrate encoding (with multi-substrate
 extension to K3, abelian, CY3 (2,2), CY4 (1,1)/(2,2)/(3,3)
-slices). Lean witness:
+slices). What that discharge establishes is bounded by the encoding's
+algebraicity predicate: in
+\nolinkurl{PF/MillenniumSixReductions.lean} the definition
+\texttt{Hodge\allowbreak{}Algebraic\allowbreak{}Representation} takes the
+ambient and the class index as unused arguments, and its three conjuncts
+name a $\sigma$-concentration witness, a rank bound of $20$ and the value
+$\pi/(10\varphi)$. It is not a placeholder proposition, and its truth does
+not depend on which variety or which class is supplied, so the discharge is
+uniform over the encoding rather than a statement about any particular
+class.\revmark{R34.18} Lean witness:
 \texttt{Voisin2007General\allowbreak{}Quintic\allowbreak{}Precision.hodge\_\allowbreak{}clay\_\allowbreak{}gap\_\allowbreak{}isolated\_\allowbreak{}to\_\allowbreak{}voisin\_\allowbreak{}2007}.
 Scope: codim~$\ge 2$ on the general smooth quintic
 outside the Dwork locus remains the named Voisin\index{Voisin}~2007
@@ -644,6 +663,10 @@ The eleven-field bundle including
 $|\Psi_{\text{RQG}}|^2 = \text{ch}_2 = 0.95$, the holographic
 projection $\mathbb{R}^{13} \to \mathbb{R}^4$, and the rest
 of the Geometric Unity\index{geometric unity} rescue (Appendix~\ref{app:weinstein}).
+The projection field of that bundle, \texttt{holo\_\allowbreak{}zero}, states
+only that the projection sends the zero vector of $\mathbb{R}^{13}$ to the
+zero vector of $\mathbb{R}^4$. It fixes the map at one point and carries no
+claim about the projection elsewhere.\revmark{R34.18}
 Lean witness:
 \texttt{Weinstein\allowbreak{}GUResonant\allowbreak{}Rescue.weinstein\_\allowbreak{}GU\_\allowbreak{}rescued\_\allowbreak{}capstone}.
 
@@ -693,7 +716,14 @@ Lean witness:
 The six-conjunct fractal-mathematics core: TF eternality;
 ternary scaling $3^k$; masslessness; information presence;
 sharp consciousness threshold; TF partial-trace projective
-compatibility. Lean witness:
+compatibility. Two of the six conjuncts carry no content beyond
+arithmetic: \texttt{tf\_\allowbreak{}eternal\_\allowbreak{}no\_\allowbreak{}max}
+is $\forall k, \exists k', k < k'$, which says that $\mathbb{N}$ has no
+greatest element, and
+\texttt{tf\_\allowbreak{}ternary\_\allowbreak{}scaling} is
+$\forall k, \lvert \mathrm{Fin}(3^k)\rvert = 3^k$, which is the cardinality
+of a finite type. Neither is evidence for eternality or for ternary
+structure in the substrate.\revmark{R34.18} Lean witness:
 \texttt{Fractal\allowbreak{}Mathematics\allowbreak{}Core.fractal\allowbreak{}Mathematics\allowbreak{}Core\_\allowbreak{}realized}.
 
 \item[\textnormal{(C24) Complete-framework bundle.}]
@@ -863,7 +893,7 @@ the future plug-in point for a real machine model (mathlib
 \item \textbf{NS regularity V2.}
 \texttt{PF.\allowbreak{}NavierStokes.\allowbreak{}NS3DRegularity\allowbreak{}Solution\allowbreak{}V2}. Replaces the
 trivial fifth conjunct of the V1 hypothesis bundle
-($\texttt{u0.isDivFree} \to \texttt{True}$) with the literal
+($\texttt{u0.isDivFree} \to \texttt{True}$) with a typed encoding of the
 Beale-Kato-Majda criterion of~\cite{beale1984}:
 \[
 \begin{aligned}
@@ -873,13 +903,21 @@ Beale-Kato-Majda criterion of~\cite{beale1984}:
 \texttt{FiniteVorticityIntegral}\,u\,0.
 \end{aligned}
 \]
-Both sub-clauses are axiom-free:
-\nolinkurl{bkm_criterion_axiom_free} encodes the 1984 bidirectional
-iff $\texttt{SolutionBlowsUpAt}\,T\,u \leftrightarrow
-\neg \texttt{FiniteVorticityIntegral}\,u\,T$, and
-\texttt{finite\allowbreak{}Vorticity\allowbreak{}Integral\_\allowbreak{}axiom\_\allowbreak{}free} routes the precise
-1984 hypothesis $\int_0^T \|\omega(t)\|_{L^\infty} \,dt < \infty$
-through \texttt{SchwartzMap.\allowbreak{}norm\_\allowbreak{}le\_\allowbreak{}seminorm}. Axiom-free composition
+Both sub-clauses are axiom-free, and both are vacuous at this
+scope. \nolinkurl{bkm_criterion_axiom_free} has the shape of the 1984
+bidirectional iff, $\texttt{SolutionBlowsUpAt}\,T\,u \leftrightarrow
+\neg \texttt{FiniteVorticityIntegral}\,u\,T$, but
+\texttt{SolutionBlowsUpAt} is defined as \texttt{False} on every typed
+Schwartz argument, so the iff is \texttt{False} on both sides and holds
+trivially. The Lean file states this in its own words. That is not stronger
+than the $\to \texttt{True}$ conjunct it replaced, and this passage no longer
+presents it as the Beale-Kato-Majda criterion itself. The faithful carrier in
+this corpus is the a~priori vorticity bound of
+Chapter~\ref{ch:navier-stokes}, which quantifies over a predicate containing
+the momentum equation with its pressure gradient and viscous Laplacian;
+\texttt{finite\allowbreak{}Vorticity\allowbreak{}Integral\_\allowbreak{}axiom\_\allowbreak{}free}
+closes by reflexivity because its norm does not depend on
+$t$.\revmark{R34.18} Axiom-free composition
 \texttt{pf\_\allowbreak{}NS\_\allowbreak{}chain\_\allowbreak{}yields\_\allowbreak{}typed\_\allowbreak{}regularityV2}; Clay substrate
 capstone
 \texttt{PF\_\allowbreak{}NS\_\allowbreak{}capstone\_\allowbreak{}yields\_\allowbreak{}Clay\_\allowbreak{}NavierStokes\_\allowbreak{}standardV2};
@@ -2560,9 +2598,20 @@ is not an existence result.\revmark{R34.15}
 \item Framework-first scoping: per-axis Clay-statement-form
 discharge at the literal Cook--Karp / Mayer-1991 / Voisin-2007 /
 continuum-SU($N$) tier is residual mathlib formalization, not a
-foundational gap in the substrate. The six Clay axes follow from
-the substrate \emph{by construction} via
-\texttt{unified\_\allowbreak{}clay\_\allowbreak{}closure\_\allowbreak{}via\_\allowbreak{}substrate\_\allowbreak{}linkage}.
+foundational gap in the substrate. \textbf{This bullet is corrected by
+the chapter it summarises.} The Correction of 2026-08-02 in
+Remark~\ref{rem:framework-first-scoping} records that the paragraph
+it restates overstates, and that the residual work includes items
+which are the open problems themselves. The second Correction of
+2026-12-03 adds that ``parametrically'' buys less than it appears to,
+because the same minimal hypothesis set pins every axis to a named
+constant, so the parameter ranges over a single point. The bundle
+\texttt{unified\allowbreak{}\_clay\allowbreak{}\_closure\allowbreak{}\_via\allowbreak{}\_substrate\allowbreak{}\_linkage}
+takes the open Clay residuals as hypotheses, among them the RH
+surjectivity clause and the polylogarithmic eigenvalue conjecture, so
+the six axes do not follow from the substrate alone.\revmark{R34.18}
+\texttt{unified\_\allowbreak{}clay\_\allowbreak{}closure\_\allowbreak{}via\_\allowbreak{}substrate\_\allowbreak{}linkage}
+remains the bundle theorem it always was.
 \end{itemize}
 
 \noindent For the complete catalogue of which Lean theorems
