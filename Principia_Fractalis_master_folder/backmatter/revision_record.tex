@@ -14734,13 +14734,60 @@ realise.}
 
 \medskip
 
+\subsection*{R20.10 --- the book's last \TeX{} error: two short tables declared as
+long ones}
+
+\textbf{Published material.} The two table environments of Section~``Numerical
+Implementation'': \emph{Selected eigenvalues for $N = 20$}, six data rows, and
+\emph{Eigenvalue-zero correspondences}, three. Both were declared as
+\texttt{longtable}.
+
+\textbf{The defect.} \TeX{} reported \emph{``Infinite glue shrinkage found in box being
+split''} at \nolinkurl{chapters/ch20_riemann_hypothesis.tex}:356 --- the single error
+this book's build emitted throughout this revision. The log brackets it with the page
+markers $[377]\,[378] \ldots [379]$, which is what it is about: \texttt{longtable} exists
+to break a table across pages, and \TeX{} was attempting to split a six-row table at a
+page boundary and failing on the infinitely shrinkable glue in its rules. Nothing was
+lost from the page --- both tables typeset and the error is recoverable --- which is why
+it survived every earlier pass.
+
+\textbf{A wrong diagnosis, recorded because the entry carried it.} This entry first
+attributed the error to caption placement: \verb|\caption| stood after the closing
+\verb|\hline| in both environments, which is not canonical \texttt{longtable} usage, and
+that was read off a truncated log line as the cause. It was not. Moving both captions to
+the head changed nothing: the error stayed at line 356, which is
+\verb|\end{longtable}| either way. The reading of ``Infinite glue shrink'' as a paragraph
+problem rather than a box-splitting one came from stopping at the line break in the log
+instead of reading the whole message.
+
+\textbf{Revised to.} \texttt{table} with \texttt{tabular}, the pattern used throughout
+this book. The page-split cannot arise, because neither table can now break. There are
+exactly three \texttt{longtable} environments in the book and the third,
+\nolinkurl{appendices/appA_zeros.tex}, carries a hundred rows and genuinely needs one.
+The captions return below their tables, where they were published, so the page reads as
+it always did.
+
+\textbf{Why it was not found before now.} It is invisible to every instrument this
+revision used. It breaks no claim, cites nothing and contradicts no sentence, so the
+citation-anchored and summary-layer sweeps could not see it; and the Record carried no
+entry under \emph{longtable}, \emph{caption}, \emph{overfull} or \emph{\TeX{} error} for
+a later sweep to find. It was reached only by reading the build log for the error it had
+been reporting all along.
+
+\textbf{Unchanged.} No row, value or caption wording is altered --- in particular the
+second table's distance of $0.092$ to the first Riemann zero, the figure the
+transfer-operator work reports, stands exactly as printed.
+
 \subsection*{R20.7 --- the self-adjointness proof has an algebra error, and its conclusion is contradicted by this record}
 
 \textbf{Published wording.} Theorem~\ref{thm:self-adjoint-transfer}: \emph{The
 modified transfer operator $\tilde{T}_3$\ldots is self-adjoint on its domain};
 the proof's closing line \emph{Therefore $\tilde{T}_3$ is self-adjoint}; and
-Corollary~\ref{cor:real-eigenvalues}, \emph{All eigenvalues of $\tilde{T}_3$
-are real}.
+the corollary \emph{Reality of Eigenvalues} that immediately
+follows it, \emph{All eigenvalues of $\tilde{T}_3$ are real}. That corollary is named
+here rather than cross-referenced: its label is declared a second time in
+Appendix~\ref{app:riemann-convergence}, so a reference to the key resolves there instead
+(RJ.9).
 
 \textbf{Defect, first: the algebra.} The substitution $u = (x+k)/3$ gives
 $dx = 3\,du$, and the integrand carries
@@ -25433,6 +25480,20 @@ with the restoration recorded at RJ.1.
 \textbf{Disposition.} Recorded, not repaired. Renaming a published label changes
 every reference that might be made to it and is the author's call, not this
 revision's; and of the two corollaries neither has a better claim to the key.
+
+\textbf{The measurement above has expired, 2027-01-01.} ``Referenced at none'' was true
+when this entry was written and is no longer. R20.7 quotes Chapter~\ref{ch:riemann-hypothesis}'s
+theorem and then its corollary, and did so through this key --- so it printed this
+appendix's number while naming that chapter's corollary, which is exactly the failure
+predicted two paragraphs above for ``the first reference anyone writes''. It was this
+revision's own text that wrote it, not the published edition.
+
+\textbf{Handled without touching either published label.} R20.7 now names the corollary
+in words and points here for the reason. The disposition is unchanged: both
+\texttt{\textbackslash label} declarations stand as published, the rename remains the
+author's call, and the multiply-defined warning is still emitted. What has changed is
+that no cross-reference in the book resolves to the wrong corollary --- which is the
+condition this entry was keeping watch for.
 The appendix's proof now states that the key is declared a second time in
 Chapter~\ref{ch:riemann-hypothesis}. Chapter~\ref{ch:riemann-hypothesis} is not
 edited here. Wherever this part would have cross-referenced the appendix's

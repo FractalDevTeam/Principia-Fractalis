@@ -477,6 +477,20 @@ with the restoration recorded at RJ.1.
 \textbf{Disposition.} Recorded, not repaired. Renaming a published label changes
 every reference that might be made to it and is the author's call, not this
 revision's; and of the two corollaries neither has a better claim to the key.
+
+\textbf{The measurement above has expired, 2027-01-01.} ``Referenced at none'' was true
+when this entry was written and is no longer. R20.7 quotes Chapter~\ref{ch:riemann-hypothesis}'s
+theorem and then its corollary, and did so through this key --- so it printed this
+appendix's number while naming that chapter's corollary, which is exactly the failure
+predicted two paragraphs above for ``the first reference anyone writes''. It was this
+revision's own text that wrote it, not the published edition.
+
+\textbf{Handled without touching either published label.} R20.7 now names the corollary
+in words and points here for the reason. The disposition is unchanged: both
+\texttt{\textbackslash label} declarations stand as published, the rename remains the
+author's call, and the multiply-defined warning is still emitted. What has changed is
+that no cross-reference in the book resolves to the wrong corollary --- which is the
+condition this entry was keeping watch for.
 The appendix's proof now states that the key is declared a second time in
 Chapter~\ref{ch:riemann-hypothesis}. Chapter~\ref{ch:riemann-hypothesis} is not
 edited here. Wherever this part would have cross-referenced the appendix's
