@@ -48,10 +48,22 @@ from lean_index import scan
 # revealed which tree had been read -- so the paths are now overridable AND printed.
 #
 # LEAN deliberately still points at the 2026-11-20 tree: the `compiled` column needs built
-# modules and the live tree carries 10,930 sources with no .lake at all. The two source sets
-# differ by exactly one file, IntervalArithmetic.lean, present there and absent from live,
-# so declaration resolution is permissive by that one module. Point LEAN at the live tree
-# as soon as it is built.
+# modules and the live tree carries 10,930 sources with no .lake at all. Point LEAN at the
+# live tree as soon as it is built.
+#
+# CORRECTION, 2027-01-01. An earlier version of this comment said the two source sets
+# "differ by exactly one file, IntervalArithmetic.lean, present there and absent from
+# live", implying a dangling citation in ch34A and appI. That was wrong.
+# PF/IntervalArithmetic.lean IS live -- 600 lines, 0 axiom, 0 sorry, 33 theorem/lemma,
+# imported by 56 live modules. The legion tree additionally carries a ROOT-LEVEL DUPLICATE
+# and a .before-signfix backup; a `find -printf '%P'` diff lists paths relative to each
+# root, so the root copy and the PF/ copy compared as different files and a dead
+# duplicate's absence was read as the module's. ch34A:2424 states the true position
+# exactly -- "the last project axioms in the tree stood in a single root module that
+# nothing imported, and they are gone: what the tree needed from them is proved as
+# theorems, with no axioms, in PF/IntervalArithmetic.lean" -- so the file that is absent
+# is precisely the one the book says was removed. The permissiveness is therefore inert:
+# a duplicate nothing imports, plus an editor backup.
 PUSH = os.environ.get('PF_GATE_BOOK_TREE', '/home/xluxx/pf-clean-20261225')
 LEAN = os.environ.get('PF_GATE_LEAN_TREE', '/home/xluxx/pf-legion-20261120/PF_Lean4_Code')
 PKGS = os.path.join(LEAN, '.lake/packages')
