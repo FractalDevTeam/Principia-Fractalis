@@ -5403,6 +5403,30 @@ heuristic. See \nolinkurl{codex/DERIVATION_ANALYSIS_alpha_NP.md}: the value $\va
 \end{itemize}
 \emph{None of the constants in this chapter are kernel-verified physics; the only machine-checked scientific content in the corpus is the operator-algebra substrate underlying $\mathcal{T}_\infty$ (Ch~\ref{ch:timeless-field}).}
 \end{quote}
+
+
+\subsection*{R7.24 --- the mathlib datum was printed under a name mathlib does not have}
+
+\textbf{Published wording.} Two sites, this chapter and
+Chapter~\ref{ch:spectral_unity}, print \texttt{CoxeterMatrix.H3}.
+
+\textbf{The defect.} Mathlib's datum is \texttt{CoxeterMatrix.H}$_3$, with a subscript
+three, and the corpus's own derivation uses it in that form:
+\nolinkurl{PF/H3CoxeterDiagramDerivation.lean} proves
+\texttt{orderOf H3\_coxeterElement = H3\_Coxeter\_number} from it by way of the Gram
+matrix, with exponents $\{1,5,9\}$ from the characteristic polynomial. The claim at both
+sites is true and only the printed identifier is wrong, so a reader resolving the name as
+printed finds nothing.
+
+\textbf{Revised to.} \texttt{CoxeterMatrix.H}$_3$ at both sites, set as a typewriter stem
+followed by a mathematical subscript. The Unicode subscript is deliberately not placed
+inside \verb|\texttt|: no file in this book does that, so it would be the first instance
+and would risk a missing glyph in the monospace font, whereas a typewriter stem followed
+by math mode is an idiom the book already uses.
+
+\textbf{Not changed.} Neither surrounding claim is altered. Both sites continue to say
+that the construction is a reparametrisation and not a derivation, which is the finding
+those passages carry.
 \section*{Chapter 8 --- Consciousness-Modified Field Equations}
 
 The chapter's field equations are postulates, and five of its quantitative
