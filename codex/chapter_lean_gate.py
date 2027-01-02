@@ -40,11 +40,50 @@ import io, os, re, sys, glob, json, subprocess, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lean_index import scan
 
-PUSH = '/home/xluxx/pf-push-20261120'
-LEAN = '/home/xluxx/pf-legion-20261120/PF_Lean4_Code'
+# TREE PARITY, 2027-01-01. These were hardcoded to the 2026-11-20 trees, so this gate
+# reported UNACCOUNTED = 0 against a book that is not the shipping manuscript: 37 chapters
+# against the live 36, ch09 at 769 lines against 1,045, newest file 2026-12-20. Re-pointed
+# at the live book the same run reports 31 UNACCOUNTED with every control still passing.
+# The totals were byte-identical across three weeks of editing, and nothing in the output
+# revealed which tree had been read -- so the paths are now overridable AND printed.
+#
+# LEAN deliberately still points at the 2026-11-20 tree: the `compiled` column needs built
+# modules and the live tree carries 10,930 sources with no .lake at all. The two source sets
+# differ by exactly one file, IntervalArithmetic.lean, present there and absent from live,
+# so declaration resolution is permissive by that one module. Point LEAN at the live tree
+# as soon as it is built.
+PUSH = os.environ.get('PF_GATE_BOOK_TREE', '/home/xluxx/pf-clean-20261225')
+LEAN = os.environ.get('PF_GATE_LEAN_TREE', '/home/xluxx/pf-legion-20261120/PF_Lean4_Code')
 PKGS = os.path.join(LEAN, '.lake/packages')
 BOOK = os.path.join(PUSH, 'Principia_Fractalis_master_folder')
 BUILD = os.path.join(LEAN, '.lake/build/lib/lean/PF')
+
+def _newest(d, *exts):
+    """Newest mtime under d, as a date string -- so a stale tree announces itself."""
+    import time
+    best = 0
+    for root, dirs, files in os.walk(d):
+        dirs[:] = [x for x in dirs if x not in ('.git', '.lake')]
+        for fn in files:
+            if exts and not fn.endswith(exts):
+                continue
+            if '.pre-' in fn:
+                continue
+            try:
+                m = os.path.getmtime(os.path.join(root, fn))
+            except OSError:
+                continue
+            if m > best:
+                best = m
+    return time.strftime('%Y-%m-%d', time.localtime(best)) if best else 'EMPTY'
+
+print('### TREES READ  (override with PF_GATE_BOOK_TREE / PF_GATE_LEAN_TREE)')
+print('  BOOK  %-52s newest .tex  %s' % (BOOK, _newest(BOOK, '.tex')))
+print('  LEAN  %-52s newest .lean %s' % (LEAN, _newest(LEAN, '.lean')))
+print('  BUILD %-52s %s' % (BUILD, 'present' if os.path.isdir(BUILD) else 'MISSING'))
+if not os.path.isdir(BOOK):
+    sys.exit('GATE VOID: book tree %s does not exist' % BOOK)
+print()
 
 # ----------------------------------------------------------------- extraction
 TOKENCMD = re.compile(r'\\(?:texttt|lstinline|lean|leanname)\s*\{')
