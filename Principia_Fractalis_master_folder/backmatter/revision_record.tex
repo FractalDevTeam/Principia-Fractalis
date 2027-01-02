@@ -4296,7 +4296,7 @@ Chapter~\ref{ch:p-vs-np} for the complete proof.'' Positivity of a defined
 spectral quantity separates complexity classes only through a faithful encoding,
 and this corpus's encoding of $\mathbf{P}$ is not faithful:
 \texttt{legacy\_ClassP\_eq\_pair} proves \texttt{ClassP = \{$\emptyset$, univ\}}
-(\nolinkurl{PF/TuringEncoding/InClassPRepair_2026_10_08.lean}, line~152), a
+(\nolinkurl{PF/TuringEncoding/InClassPRepair_2026_10_08.lean}, line~153), a
 two-element set, with \texttt{legacy\_InClassP\_trivial} proving every member is
 $\emptyset$ or \texttt{univ}. A separation statement about that set is a theorem
 about a specification defect. $\mathbf{P}$ versus $\mathbf{NP}$ is open.
@@ -5427,6 +5427,14 @@ by math mode is an idiom the book already uses.
 \textbf{Not changed.} Neither surrounding claim is altered. Both sites continue to say
 that the construction is a reparametrisation and not a derivation, which is the finding
 those passages carry.
+
+\textbf{A second site, the same kind of defect.} This chapter cited
+\nolinkurl{PF/TuringEncoding/InClassPRepair_2026_10_08.lean} at line~$152$ for
+\texttt{legacy\_ClassP\_eq\_pair}. Line~$152$ is the docstring; the declaration is at
+line~$153$. Every other line number in Chapters~1 to~18 points at the declaration
+keyword, sixteen of seventeen verified exact against the live tree, so the convention is
+settled and this was the one deviation. Corrected at both the chapter and the copy of the
+sentence carried into this record.
 \section*{Chapter 8 --- Consciousness-Modified Field Equations}
 
 The chapter's field equations are postulates, and five of its quantitative
