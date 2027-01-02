@@ -326,8 +326,13 @@ Ch~\ref{ch:timeless-field}
 first-named witness \texttt{ktheory\_dim\_matches\_hilbert\_dim} states
 $\lvert 3^k \rvert = 3^k$ over the integers and carries no $K_0$, no
 C\textsuperscript{*}-algebra and no Hilbert space, so it is not evidence of
-K-theory inhabitation; the content in that file attaches to the hand-built
-carrier instead.\revmark{RK.2}
+K-theory inhabitation. That file's load-bearing result is instead
+\texttt{canonical\_conn\_iter\_one}, which proves that the canonical carrier's
+connecting map iterated $k$ times sends the unit to $(3^k, 0)$, carrying the
+$3^k$ dimension growth of Chapter~\ref{ch:timeless-field} to the K-theory
+level. It holds of a hand-built carrier and not of $K_0$ of a
+C\textsuperscript{*}-algebra, which is the file's own stated
+scope.\revmark{RK.2}
 & \nolinkurl{PrincipiaTractalis.TimelessField.ktheory_dim_matches_hilbert_dim}; \nolinkurl{PrincipiaTractalis.TimelessField.partialTraceMorphism_projective_compatible}; \nolinkurl{PrincipiaTractalis.SubstrateRigidity.T_infinity_rigidity} (in \nolinkurl{PF/SubstrateRigidity.lean}, 2026-09-12; joint statement paper \nolinkurl{Papers/pf_substrate_rigidity_alpha_obstruction_2026-09-10.tex}).
 & Y \\
 Ch~\ref{ch:peixoto}
@@ -445,9 +450,13 @@ Ch~\ref{ch:navier-stokes} (NS, \textbf{V2})
 & Typed Beale-Kato-Majda 1984 fifth conjunct (V2.1.0), replacing a trivial
 \texttt{True} placeholder. Vacuous at this scope: \texttt{SolutionBlowsUpAt} is
 \texttt{False} on every typed Schwartz argument, so the iff holds with both
-sides \texttt{False}. The faithful carrier is
-Chapter~\ref{ch:navier-stokes}'s a~priori vorticity bound, which quantifies over
-the momentum equation.\revmark{RK.2}
+sides \texttt{False}. The cause is the carrier: \texttt{SchwartzMap} has no
+\texttt{NormedAddCommGroup} instance, so at that scope smoothness is automatic
+and blow-up is \texttt{False}. The corpus's Navier-Stokes content sits
+elsewhere: \nolinkurl{PF/NS3DLocalRegularityViaBKM.lean} for the local-in-time
+Leray-Hopf branch, and
+\texttt{Vortex\-Stretching\-Bounded\-Hypothesis}, a theorem since 2026-11-21 at
+the Galerkin level and expressly not the Clay bar.\revmark{RK.2}
 & \nolinkurl{PF.NavierStokes.NS3DRegularitySolutionV2.pf_NS_chain_yields_typed_regularityV2}; \nolinkurl{PF_NS_capstone_yields_Clay_NavierStokes_standardV2}; \nolinkurl{NS3DRegularitySolutionV2_implies_V1}.
 & --- \\
 Ch~\ref{ch:yang-mills} (YM)

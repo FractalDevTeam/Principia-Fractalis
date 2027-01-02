@@ -20909,7 +20909,40 @@ that the external settlement of 2026-11-20 subsumes this route; this chapter nev
 received it, and contains no mention of the refutations, the settlement or its date.
 The Navier-Stokes case replaces a conjunct the chapter criticises for being
 $\to \texttt{True}$ with one that is \texttt{False} on both sides, which is not an
-improvement. The summary bullet is the pattern RF0.18 and RF0.19 document: it restates
+improvement.
+
+\textbf{Corrected a second time, 2027-01-01, and against this entry.} The
+Navier-Stokes grading above was true of that conjunct and unfair as it stood,
+because it was made from one file without reading the lane. Three things belong
+with it. First, the vacuity has a diagnosed cause: \texttt{SchwartzMap} is a
+Fr\'echet space with no \texttt{NormedAddCommGroup} instance and
+\texttt{intervalIntegral} requires one, so Bochner integration into Schwartz
+space is structurally unavailable rather than unbuilt, and at that scope
+smoothness is automatic and blow-up is \texttt{False}. Second, the corpus's
+Beale-Kato-Majda work is elsewhere and is scoped honestly:
+\nolinkurl{PF/NS3DLocalRegularityViaBKM.lean} proves the local-in-time branch of
+Leray~1934 and Hopf~1951 in six axiom-free theorems and says in its own header
+that it is not the Clay problem. Third, the global content was isolated into one
+proposition and that proposition was corrected on 2026-11-21 to a theorem,
+proved for every $n$ with $K = 1$ at the finite-dimensional Galerkin level and
+expressly not the Clay bar, with the remaining mathlib content named: $H^s_\sigma$
+as a normed inner-product space and the Leray projection as a continuous linear
+map. This lane is the corpus's furthest-advanced analytic work, and a grading of
+one vacuous conjunct should not be read as a grading of it.
+
+\textbf{The same applies at two further sites, corrected with it.} A grading that
+says only what a cited witness fails to establish, and points nowhere, reads as a
+verdict on the subject. (C1) now records where the Riemann operator content sits,
+the modified transfer operator with its five co-localisations at distances of
+$0.092$ to $1.10$, about one to twenty-four per cent of the local inter-zero
+spacing, across thirty-three modules, with the residual named as surjectivity at
+the pinned witnesses. The appendix's K-theory row now names
+\texttt{canonical\_conn\_iter\_one}, which carries the $3^k$ dimension growth to
+the K-theory level on a hand-built carrier, that being the file's own stated scope,
+rather than leaving only the observation that
+\texttt{ktheory\_dim\_matches\_hilbert\_dim} is an identity on the integers.
+Neither correction restores a withdrawn claim; the witnesses still do not carry
+what stood beside them. The summary bullet is the pattern RF0.18 and RF0.19 document: it restates
 a sentence that this chapter corrects twice, at the Correction of 2026-08-02 and again
 at the second Correction of 2026-12-03, and it carried no marker while the bullet
 directly above it carried one.

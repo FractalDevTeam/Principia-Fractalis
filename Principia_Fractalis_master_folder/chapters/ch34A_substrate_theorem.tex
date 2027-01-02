@@ -233,7 +233,19 @@ $184$, $190$, $196$ and $203$. The witness
 is modus ponens on an assumed implication whose consequent is the Riemann
 Hypothesis, so it is not an axiom-free discharge of it. R20.4 governs, and
 Chapter~\ref{ch:riemann-hypothesis} carries the same refutations; this
-entry brings that adjudication here.\revmark{R34.18}
+entry brings that adjudication here.
+
+\noindent Where the corpus's Riemann operator content does sit is
+Chapter~\ref{ch:riemann-hypothesis} and
+Chapter~\ref{ch:operator-theory}: the modified transfer operator
+$\widetilde{T}_3^{(3/2)}$ on $L^2([0,1], dx/x)$, whose eigenvalues are read
+as candidate zero ordinates through the universal coupling
+$s = 10/(\pi\lambda)$, with five co-localisations at distances between
+$0.092$ and $1.10$, which is between about one and twenty-four per cent of
+the local inter-zero spacing. Thirty-three modules of the live tree carry
+that line of work, and the RH residual in it is named rather than implied:
+surjectivity at the pinned witnesses. None of that is a discharge of the
+Riemann Hypothesis, and this chapter claims none.\revmark{R34.18}
 
 \item[\textnormal{(C2) Yang--Mills mass gap.}]
 $\alpha_{\text{YM}} = 2$, and an infinite-dimensional
@@ -911,13 +923,30 @@ bidirectional iff, $\texttt{SolutionBlowsUpAt}\,T\,u \leftrightarrow
 Schwartz argument, so the iff is \texttt{False} on both sides and holds
 trivially. The Lean file states this in its own words. That is not stronger
 than the $\to \texttt{True}$ conjunct it replaced, and this passage no longer
-presents it as the Beale-Kato-Majda criterion itself. The faithful carrier in
-this corpus is the a~priori vorticity bound of
-Chapter~\ref{ch:navier-stokes}, which quantifies over a predicate containing
-the momentum equation with its pressure gradient and viscous Laplacian;
+presents it as the Beale-Kato-Majda criterion itself.
 \texttt{finite\allowbreak{}Vorticity\allowbreak{}Integral\_\allowbreak{}axiom\_\allowbreak{}free}
-closes by reflexivity because its norm does not depend on
-$t$.\revmark{R34.18} Axiom-free composition
+closes by reflexivity because its norm does not depend on $t$.
+
+\noindent The vacuity has a named cause, and it is not carelessness. The
+carrier is the obstruction: \texttt{SchwartzMap} is a Fr\'echet space with no
+\texttt{NormedAddCommGroup} instance, and \texttt{intervalIntegral} requires
+one, so Bochner integration into Schwartz space is structurally unavailable
+rather than merely unbuilt, and at that scope smoothness is automatic and
+blow-up is \texttt{False}. Switching the time-dependent field's codomain to a
+Banach space is the identified unblock.
+
+\noindent Nor is this the corpus's Navier-Stokes position, which is its
+strongest analytic lane. \nolinkurl{PF/NS3DLocalRegularityViaBKM.lean} carries
+the local-in-time branch of Leray~1934 and Hopf~1951 in six axiom-free
+theorems, and states in its own header that it is not the Clay problem, the
+Clay statement requiring $[0,\infty)$. The global content was isolated into one
+proposition, \texttt{Vortex\allowbreak{}Stretching\allowbreak{}Bounded\allowbreak{}Hypothesis},
+which was corrected on 2026-11-21 to a theorem proved for every $n$ with
+$K = 1$ and is expressly not the Clay bar; the discharge is at the
+finite-dimensional Galerkin level. What remains between that and the Clay
+statement is named rather than gestured at: $H^s_\sigma(\mathbb{T}^3,
+\mathbb{R}^3)$ as a normed inner-product space, and the Leray projection as a
+continuous linear map.\revmark{R34.18} Axiom-free composition
 \texttt{pf\_\allowbreak{}NS\_\allowbreak{}chain\_\allowbreak{}yields\_\allowbreak{}typed\_\allowbreak{}regularityV2}; Clay substrate
 capstone
 \texttt{PF\_\allowbreak{}NS\_\allowbreak{}capstone\_\allowbreak{}yields\_\allowbreak{}Clay\_\allowbreak{}NavierStokes\_\allowbreak{}standardV2};
